@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -119,13 +119,14 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setRootObject(self, a0: Optional[QAccessibleInterface]) -> None:
     """
     Qt's 'void QAccessibleBridge::setRootObject(QAccessibleInterface *a0)',
     an abstract method: a class built on QAccessibleBridge writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblebridge.html#setRootObject
@@ -136,7 +137,26 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
     a0 : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAccessibleBridge,
+      as 'super().setRootObject(a0)': Qt has no 'setRootObject' of its own to
+      run.
     """
+    #  void QAccessibleBridge::setRootObject(QAccessibleInterface *a0)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleBridge has no 'setRootObject' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN17QAccessibleBridge13setRootObjectEP20QAccessibleInterfac'
+        'e',
+        self._addressOf(a0),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,7 +206,7 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
 
   @overload(QAccessibleEvent)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def notifyAccessibilityUpdate(
       self,
       event: Optional[QAccessibleEvent],
@@ -194,8 +214,9 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QAccessibleBridge::notifyAccessibilityUpdate(QAccessibleEvent
     *event)', an abstract method: a class built on QAccessibleBridge writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblebridge.html#notifyAccessibilityUpdate
@@ -206,4 +227,25 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
     event : Optional[QAccessibleEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAccessibleBridge,
+      as 'super().notifyAccessibilityUpdate(event)': Qt has no
+      'notifyAccessibilityUpdate' of its own to run.
     """
+    #  void QAccessibleBridge::notifyAccessibilityUpdate(QAccessibleEvent
+    #      *event)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleBridge has no
+      'notifyAccessibilityUpdate' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN17QAccessibleBridge25notifyAccessibilityUpdateEP16QAccess'
+        'ibleEvent',
+        self._addressOf(event),
+    )

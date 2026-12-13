@@ -36,6 +36,13 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QEventLoopLocker: a plain Python object standing in
   front of one C++ QEventLoopLocker.
 
+  Nothing of Qt takes a QEventLoopLocker over once a program made it, so the
+  C++ QEventLoopLocker behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -47,7 +54,7 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QEventLoopLocker::~QEventLoopLocker()': the destructor: Python
-    never removes a C++ QEventLoopLocker.
+    removes its C++ QEventLoopLocker by it, and has no other use for it.
   - Qt's 'QEventLoopLocker::QEventLoopLocker(QEventLoopLocker &&other)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QEventLoopLocker &QEventLoopLocker::operator=(QEventLoopLocker
@@ -61,14 +68,20 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QEventLoopLocker is created at the first use, not by
-    'QEventLoopLocker(...)'.
+  - The C++ QEventLoopLocker is created by 'QEventLoopLocker(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QEventLoopLocker.
+  - Python removes the C++ QEventLoopLocker a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
+  - Each name of Qt's QEventLoopLocker that has no cute function yet,
+    'visit', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,6 +95,12 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QEventLoopLocker'
+
+  #  Qt's '~QEventLoopLocker()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QEventLoopLocker behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QEventLoopLockerD1Ev'
 
   #  Fallback Variables
 
@@ -129,9 +148,8 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, loop: Optional[QEventLoop]) -> None:
     """
-    Notes what was given, for Qt's
-    'QEventLoopLocker::QEventLoopLocker(QEventLoop *loop)', which is called
-    at the first use.
+    Calls Qt's 'QEventLoopLocker::QEventLoopLocker(QEventLoop *loop)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qeventlooplocker.html#QEventLoopLocker
@@ -148,13 +166,13 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QEventLoopLockerC1EP10QEventLoop',
         self._addressOf(loop),
     ))
+    self._getUglySide()
 
   @overload(QThread)
   def __init__(self, thread: Optional[QThread]) -> None:
     """
-    Notes what was given, for Qt's
-    'QEventLoopLocker::QEventLoopLocker(QThread *thread)', which is called at
-    the first use.
+    Calls Qt's 'QEventLoopLocker::QEventLoopLocker(QThread *thread)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qeventlooplocker.html#QEventLoopLocker
@@ -171,6 +189,7 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QEventLoopLockerC1EP7QThread',
         self._addressOf(thread),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,3 +229,14 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QEventLoopLocker4swapERS_', self._addressOf(other),
     )
+
+  @staticmethod
+  def visit(*__, **_) -> Never:
+    """
+    Qt's 'QEventLoopLocker::visit': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QEventLoopLocker.visit' has no cute function yet. Qt's "
+        "'QEventLoopLocker::visit': a template: a pattern and no single "
+        "function.")

@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import AbstractCute, CuteMixin
 from ..occult import Rituals
 from ..QtWidgets import QWidget
 
@@ -64,8 +64,9 @@ class QDesignerResourceBrowserInterface(QWidget):
   What to expect
   --------------
 
-  - The C++ QDesignerResourceBrowserInterface is created at the first use,
-    not by 'QDesignerResourceBrowserInterface(...)'.
+  - The C++ QDesignerResourceBrowserInterface is created by
+    'QDesignerResourceBrowserInterface(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -198,13 +199,15 @@ class QDesignerResourceBrowserInterface(QWidget):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def currentPath(self) -> str:
     """
     Qt's 'QString QDesignerResourceBrowserInterface::currentPath() const', an
     abstract method: a class built on QDesignerResourceBrowserInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerresourcebrowserinterface.html#currentPath
@@ -214,21 +217,40 @@ class QDesignerResourceBrowserInterface(QWidget):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerResourceBrowserInterface, as 'super().currentPath()': Qt has
+      no 'currentPath' of its own to run.
     """
+    #  QString QDesignerResourceBrowserInterface::currentPath() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerResourceBrowserInterface has no
+      'currentPath' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK33QDesignerResourceBrowserInterface11currentPathEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setCurrentPath(self, filePath: str) -> None:
     """
     Qt's 'void QDesignerResourceBrowserInterface::setCurrentPath(const
     QString &filePath)', an abstract method: a class built on
     QDesignerResourceBrowserInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerresourcebrowserinterface.html
@@ -238,7 +260,29 @@ class QDesignerResourceBrowserInterface(QWidget):
 
     filePath : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerResourceBrowserInterface, as
+      'super().setCurrentPath(filePath)': Qt has no 'setCurrentPath' of its
+      own to run.
     """
+    #  void QDesignerResourceBrowserInterface::setCurrentPath(const QString
+    #      &filePath)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerResourceBrowserInterface has no
+      'setCurrentPath' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN33QDesignerResourceBrowserInterface14setCurrentPathERK7QS'
+        'tring',
+        filePath,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,9 +301,9 @@ class QDesignerResourceBrowserInterface(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDesignerResourceBrowserInterface::QDesignerResourceBrowserInterface(
-    QWidget *parent)', which is called at the first use.
+    QWidget *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerresourcebrowserinterface.html

@@ -13,10 +13,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap, QMultiMap, QObject
 
@@ -812,7 +812,7 @@ class QAbstractOAuth(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def head(
       self,
       url: QUrl,
@@ -821,8 +821,10 @@ class QAbstractOAuth(QObject):
     """
     Qt's 'QNetworkReply *QAbstractOAuth::head(const QUrl &url, const
     QVariantMap &parameters)', an abstract method: a class built on
-    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractOAuth writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#head
 
@@ -843,10 +845,30 @@ class QAbstractOAuth(QObject):
     Optional[QNetworkReply]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().head(url, parameters)': Qt has no 'head' of its own to run.
     """
+    #  QNetworkReply *QAbstractOAuth::head(const QUrl &url, const QVariantMap
+    #      &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'head' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth4headERK4QUrlRK4QMapI7QString8QVariantE',
+        self._valueOf(url), self._valueOf(parameters),
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   @overload(QUrl, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def get(
       self,
       url: QUrl,
@@ -855,8 +877,10 @@ class QAbstractOAuth(QObject):
     """
     Qt's 'QNetworkReply *QAbstractOAuth::get(const QUrl &url, const
     QVariantMap &parameters)', an abstract method: a class built on
-    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractOAuth writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#get
 
@@ -877,10 +901,30 @@ class QAbstractOAuth(QObject):
     Optional[QNetworkReply]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().get(url, parameters)': Qt has no 'get' of its own to run.
     """
+    #  QNetworkReply *QAbstractOAuth::get(const QUrl &url, const QVariantMap
+    #      &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'get' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth3getERK4QUrlRK4QMapI7QString8QVariantE',
+        self._valueOf(url), self._valueOf(parameters),
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   @overload(QUrl, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def post(
       self,
       url: QUrl,
@@ -889,8 +933,10 @@ class QAbstractOAuth(QObject):
     """
     Qt's 'QNetworkReply *QAbstractOAuth::post(const QUrl &url, const
     QVariantMap &parameters)', an abstract method: a class built on
-    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractOAuth writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#post
 
@@ -911,10 +957,30 @@ class QAbstractOAuth(QObject):
     Optional[QNetworkReply]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().post(url, parameters)': Qt has no 'post' of its own to run.
     """
+    #  QNetworkReply *QAbstractOAuth::post(const QUrl &url, const QVariantMap
+    #      &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'post' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth4postERK4QUrlRK4QMapI7QString8QVariantE',
+        self._valueOf(url), self._valueOf(parameters),
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   @overload(QUrl, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def put(
       self,
       url: QUrl,
@@ -923,8 +989,10 @@ class QAbstractOAuth(QObject):
     """
     Qt's 'QNetworkReply *QAbstractOAuth::put(const QUrl &url, const
     QVariantMap &parameters)', an abstract method: a class built on
-    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractOAuth writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#put
 
@@ -945,10 +1013,30 @@ class QAbstractOAuth(QObject):
     Optional[QNetworkReply]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().put(url, parameters)': Qt has no 'put' of its own to run.
     """
+    #  QNetworkReply *QAbstractOAuth::put(const QUrl &url, const QVariantMap
+    #      &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'put' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth3putERK4QUrlRK4QMapI7QString8QVariantE',
+        self._valueOf(url), self._valueOf(parameters),
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   @overload(QUrl, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def deleteResource(
       self,
       url: QUrl,
@@ -957,8 +1045,10 @@ class QAbstractOAuth(QObject):
     """
     Qt's 'QNetworkReply *QAbstractOAuth::deleteResource(const QUrl &url,
     const QVariantMap &parameters)', an abstract method: a class built on
-    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractOAuth writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#deleteResource
 
@@ -979,11 +1069,33 @@ class QAbstractOAuth(QObject):
     Optional[QNetworkReply]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().deleteResource(url, parameters)': Qt has no 'deleteResource'
+      of its own to run.
     """
+    #  QNetworkReply *QAbstractOAuth::deleteResource(const QUrl &url, const
+    #      QVariantMap &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'deleteResource' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth14deleteResourceERK4QUrlRK4QMapI7QString8'
+        'QVariantE',
+        self._valueOf(url), self._valueOf(parameters),
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   @overload(QNetworkRequest, QByteArray, QByteArray)
   @overload(NoneType, QByteArray, QByteArray)
-  @abstract
+  @AbstractCute
   def prepareRequest(
       self,
       request: Optional[QNetworkRequest],
@@ -993,8 +1105,10 @@ class QAbstractOAuth(QObject):
     """
     Qt's 'void QAbstractOAuth::prepareRequest(QNetworkRequest *request, const
     QByteArray &verb, const QByteArray &body)', an abstract method: a class
-    built on QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QAbstractOAuth writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#prepareRequest
 
@@ -1012,17 +1126,53 @@ class QAbstractOAuth(QObject):
     body : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().prepareRequest(request, verb, body)': Qt has no
+      'prepareRequest' of its own to run.
+    """
+    #  void QAbstractOAuth::prepareRequest(QNetworkRequest *request, const
+    #      QByteArray &verb, const QByteArray &body)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'prepareRequest' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QB'
+        'yteArrayS4_',
+        self._addressOf(request), self._valueOf(verb), self._valueOf(body),
+    )
+
+  @AbstractCute
   def grant(self) -> None:
     """
     Qt's 'void QAbstractOAuth::grant()', an abstract method: a class built on
-    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractOAuth writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#grant
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractOAuth, as
+      'super().grant()': Qt has no 'grant' of its own to run.
     """
+    #  void QAbstractOAuth::grant()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuth has no 'grant' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN14QAbstractOAuth5grantEv')
 
   @overload(str)
   def clientIdentifierChanged(self, clientIdentifier: str) -> None:

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -243,17 +243,33 @@ class QVulkanWindowRenderer(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN21QVulkanWindowRenderer16releaseResourcesEv'
     self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def startNextFrame(self) -> None:
     """
     Qt's 'void QVulkanWindowRenderer::startNextFrame()', an abstract method:
     a class built on QVulkanWindowRenderer writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvulkanwindowrenderer.html#startNextFrame
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QVulkanWindowRenderer, as 'super().startNextFrame()': Qt has no
+      'startNextFrame' of its own to run.
     """
+    #  void QVulkanWindowRenderer::startNextFrame()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QVulkanWindowRenderer has no 'startNextFrame' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN21QVulkanWindowRenderer14startNextFrameEv')
 
   def physicalDeviceLost(self) -> None:
     """

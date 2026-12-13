@@ -39,6 +39,13 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QMimeDatabase: a plain Python object standing in
   front of one C++ QMimeDatabase.
 
+  Nothing of Qt takes a QMimeDatabase over once a program made it, so the C++
+  QMimeDatabase behind a cute one a program made is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes, and its destructor runs then, as it does in C++ at the end of a
+  block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -51,8 +58,8 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMimeDatabase::~QMimeDatabase()': the destructor: Python never
-    removes a C++ QMimeDatabase.
+  - Qt's 'QMimeDatabase::~QMimeDatabase()': the destructor: Python removes
+    its C++ QMimeDatabase by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -69,7 +76,9 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QMimeDatabase.
+  - Python removes the C++ QMimeDatabase a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   #  The enums Qt writes inside QMimeDatabase, each a class in here as in
@@ -96,6 +105,11 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMimeDatabase'
+
+  #  Qt's '~QMimeDatabase()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QMimeDatabase behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN13QMimeDatabaseD1Ev'
 
   #  Fallback Variables
 

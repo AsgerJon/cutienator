@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ...cute import CuteMixin, MetaCute, WAIT
+from ...cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -105,8 +105,10 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNativeInterface::QEGLContext::TypeInfo is created at the first
-      use, not by 'QNativeInterface::QEGLContext::TypeInfo(...)'.
+    - The C++ QNativeInterface::QEGLContext::TypeInfo is created by
+      'QNativeInterface::QEGLContext::TypeInfo(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -194,10 +196,9 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QEGLContext.TypeInfo) -> None:
       """
-      Notes what was given, for Qt's
-      'QNativeInterface::QEGLContext::TypeInfo::TypeInfo(const
-      QNativeInterface::QEGLContext::TypeInfo &other)', which is called at
-      the first use.
+      Calls Qt's 'QNativeInterface::QEGLContext::TypeInfo::TypeInfo(const
+      QNativeInterface::QEGLContext::TypeInfo &other)' at once, as C++ does:
+      Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnativeinterface-qeglcontext-typeinfo.html
@@ -216,6 +217,7 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
           'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,13 +353,14 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def nativeContext(self) -> Optional[int]:
     """
     Qt's 'EGLContext QNativeInterface::QEGLContext::nativeContext() const',
     an abstract method: a class built on QEGLContext writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#nativeContext
@@ -367,15 +370,33 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QEGLContext, as
+      'super().nativeContext()': Qt has no 'nativeContext' of its own to run.
+    """
+    #  EGLContext QNativeInterface::QEGLContext::nativeContext() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QEGLContext has no
+      'nativeContext' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QEGLContext13nativeContextEv',
+    )
+
+  @AbstractCute
   def config(self) -> Optional[int]:
     """
     Qt's 'EGLConfig QNativeInterface::QEGLContext::config() const', an
     abstract method: a class built on QEGLContext writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#config
@@ -385,15 +406,32 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QEGLContext, as
+      'super().config()': Qt has no 'config' of its own to run.
+    """
+    #  EGLConfig QNativeInterface::QEGLContext::config() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QEGLContext has no 'config' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QEGLContext6configEv',
+    )
+
+  @AbstractCute
   def display(self) -> Optional[int]:
     """
     Qt's 'EGLDisplay QNativeInterface::QEGLContext::display() const', an
     abstract method: a class built on QEGLContext writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html#display
@@ -403,7 +441,23 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QEGLContext, as
+      'super().display()': Qt has no 'display' of its own to run.
     """
+    #  EGLDisplay QNativeInterface::QEGLContext::display() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QEGLContext has no 'display' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QEGLContext7displayEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,14 +510,33 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def invalidateContext(self) -> None:
     """
     Qt's 'void QNativeInterface::QEGLContext::invalidateContext()', an
     abstract method: a class built on QEGLContext writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qeglcontext.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QEGLContext, as
+      'super().invalidateContext()': Qt has no 'invalidateContext' of its own
+      to run.
     """
+    #  void QNativeInterface::QEGLContext::invalidateContext()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QEGLContext has no
+      'invalidateContext' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN16QNativeInterface11QEGLContext17invalidateContextEv',
+    )

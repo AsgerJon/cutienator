@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -207,7 +207,7 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str, QVariant, str)
-  @abstract
+  @AbstractCute
   def convertFromMime(
       self,
       mime: str,
@@ -218,8 +218,9 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     Qt's 'QList<QByteArray> QUtiMimeConverter::convertFromMime(const QString
     &mime, const QVariant &data, const QString &uti) const', an abstract
     method: a class built on QUtiMimeConverter writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qutimimeconverter.html#convertFromMime
@@ -242,16 +243,39 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
 
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QUtiMimeConverter,
+      as 'super().convertFromMime(mime, data, uti)': Qt has no
+      'convertFromMime' of its own to run.
     """
+    #  QList<QByteArray> QUtiMimeConverter::convertFromMime(const QString
+    #      &mime, const QVariant &data, const QString &uti) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QUtiMimeConverter has no 'convertFromMime' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK17QUtiMimeConverter15convertFromMimeERK7QStringRK8QVaria'
+        'ntS2_',
+        mime, self._valueOf(data), uti,
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def utiForMime(self, mime: str) -> str:
     """
     Qt's 'QString QUtiMimeConverter::utiForMime(const QString &mime) const',
     an abstract method: a class built on QUtiMimeConverter writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qutimimeconverter.html#utiForMime
 
@@ -266,16 +290,34 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QUtiMimeConverter,
+      as 'super().utiForMime(mime)': Qt has no 'utiForMime' of its own to
+      run.
     """
+    #  QString QUtiMimeConverter::utiForMime(const QString &mime) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QUtiMimeConverter has no 'utiForMime' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK17QUtiMimeConverter10utiForMimeERK7QString', mime,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def mimeForUti(self, uti: str) -> str:
     """
     Qt's 'QString QUtiMimeConverter::mimeForUti(const QString &uti) const',
     an abstract method: a class built on QUtiMimeConverter writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qutimimeconverter.html#mimeForUti
 
@@ -290,10 +332,26 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QUtiMimeConverter,
+      as 'super().mimeForUti(uti)': Qt has no 'mimeForUti' of its own to run.
     """
+    #  QString QUtiMimeConverter::mimeForUti(const QString &uti) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QUtiMimeConverter has no 'mimeForUti' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK17QUtiMimeConverter10mimeForUtiERK7QString', uti,
+    )
 
   @overload(str, QList[QByteArray], str)
-  @abstract
+  @AbstractCute
   def convertToMime(
       self,
       mime: str,
@@ -304,8 +362,9 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     Qt's 'QVariant QUtiMimeConverter::convertToMime(const QString &mime,
     const QList<QByteArray> &data, const QString &uti) const', an abstract
     method: a class built on QUtiMimeConverter writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qutimimeconverter.html#convertToMime
@@ -329,7 +388,29 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QUtiMimeConverter,
+      as 'super().convertToMime(mime, data, uti)': Qt has no 'convertToMime'
+      of its own to run.
     """
+    #  QVariant QUtiMimeConverter::convertToMime(const QString &mime, const
+    #      QList<QByteArray> &data, const QString &uti) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QUtiMimeConverter has no 'convertToMime' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK17QUtiMimeConverter13convertToMimeERK7QStringRK5QListI10'
+        'QByteArrayES2_',
+        mime, self._valueOf(data), uti,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(QMimeData)
   @overload(NoneType)

@@ -770,6 +770,66 @@ class TestCuteSignal(BaseTest):
     clicky.number.emit(2)
     self.assertIs(timer.timerType(), self.Qt.TimerType.VeryCoarseTimer)
 
+  def test_a_whole_number_is_no_bool(self) -> None:
+    """A signal handing over a whole number connects to no form taking a
+    bool, as a bool connects to none taking a whole number: 'connect'
+    raises TypeError and connects nothing, where it connected and each
+    emission raised 'DispatchException' (the ledger's P69, his word of
+    2026-12-13). A function with a form for each is called in the one
+    for the whole number."""
+    from cutienator.QtCore import QObject
+
+    class Sender(QObject):
+      number = Signal(int)
+      flag = Signal(bool)
+
+    class Taker(QObject):
+
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.seen = []  # type: List[Any]
+
+      @overload(bool)
+      def flagged(self, flag: bool) -> None:
+        self.seen.append(('flagged', flag))
+
+      @overload(bool)
+      def either(self, flag: bool) -> None:
+        self.seen.append(('bool', flag))
+
+      @overload(int)
+      def either(self, number: int) -> None:
+        self.seen.append(('int', number))
+
+    sender, taker = Sender(), Taker()
+    with self.assertRaises(TypeError) as caught:
+      sender.number.connect(taker.flagged)
+    said = str(caught.exception)
+    self.assertIn("No form of 'flagged' takes what the signal hands", said)
+    self.assertIn('bool is not int', said)
+    #  Nothing was connected: the emission calls nothing, and raises
+    #  nothing.
+    sender.number.emit(5)
+    self.assertEqual(taker.seen, [])
+    sender.flag.connect(taker.flagged)
+    sender.flag.emit(True)
+    self.assertEqual(taker.seen, [('flagged', True)])
+    self.assertTrue(sender.flag.disconnect(taker.flagged))
+    del taker.seen[:]
+    sender.number.connect(taker.either)
+    sender.flag.connect(taker.either)
+    sender.number.emit(5)
+    sender.flag.emit(False)
+    self.assertEqual(taker.seen, [('int', 5), ('bool', False)])
+    #  The rule itself, either way, loose or not.
+    for loose in (False, True):
+      self.assertFalse(Signal._typeFits(int, bool, loose))
+      self.assertFalse(Signal._typeFits(bool, int, loose))
+      self.assertFalse(Signal._typeFits(bool, float, loose))
+      self.assertTrue(Signal._typeFits(bool, bool, loose))
+      self.assertTrue(Signal._typeFits(bool, object, loose))
+    self.assertTrue(Signal._typeFits(int, float, True))
+
   def test_method_of_a_passing_object(self) -> None:
     """A method of a QObject of a class of Qt read through a cute object
     made for the read alone lasts as long as its C++ object (finding

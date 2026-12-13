@@ -226,6 +226,11 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlFile'
 
+  #  Qt's '~QQmlFile()'. C++ cannot copy the class, and nothing of Qt takes
+  #  one over, so Python owns the C++ QQmlFile behind a cute one a program
+  #  made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN8QQmlFileD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -405,8 +410,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QUrl)
   def __init__(self, engine: Optional[QQmlEngine], url: QUrl) -> None:
     """
-    Notes what was given, for Qt's 'QQmlFile::QQmlFile(QQmlEngine *engine,
-    const QUrl &url)', which is called at the first use.
+    Calls Qt's 'QQmlFile::QQmlFile(QQmlEngine *engine, const QUrl &url)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlfile.html#QQmlFile
 
@@ -425,13 +430,14 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK4QUrl',
         self._addressOf(engine), self._valueOf(url),
     ))
+    self._getUglySide()
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
   def __init__(self, engine: Optional[QQmlEngine], url: str) -> None:
     """
-    Notes what was given, for Qt's 'QQmlFile::QQmlFile(QQmlEngine *engine,
-    const QString &url)', which is called at the first use.
+    Calls Qt's 'QQmlFile::QQmlFile(QQmlEngine *engine, const QString &url)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlfile.html#QQmlFile
 
@@ -450,6 +456,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK7QString',
         self._addressOf(engine), url,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

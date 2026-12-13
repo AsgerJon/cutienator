@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QItemSelectionModel, QList, QObject
 from . import QAbstractItemDelegate, QAbstractScrollArea, QWidget
@@ -128,8 +128,8 @@ class QAbstractItemView(QAbstractScrollArea):
   What to expect
   --------------
 
-  - The C++ QAbstractItemView is created at the first use, not by
-    'QAbstractItemView(...)'.
+  - The C++ QAbstractItemView is created by 'QAbstractItemView(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1035,13 +1035,14 @@ class QAbstractItemView(QAbstractScrollArea):
     ))
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def visualRect(self, index: QModelIndex) -> QRect:
     """
     Qt's 'QRect QAbstractItemView::visualRect(const QModelIndex &index)
     const', an abstract method: a class built on QAbstractItemView writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#visualRect
 
@@ -1057,16 +1058,37 @@ class QAbstractItemView(QAbstractScrollArea):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().visualRect(index)': Qt has no 'visualRect' of its own to
+      run.
     """
+    #  QRect QAbstractItemView::visualRect(const QModelIndex &index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'visualRect' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView10visualRectERK11QModelIndex',
+        self._valueOf(index),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @overload(QPoint)
-  @abstract
+  @AbstractCute
   def indexAt(self, point: QPoint) -> QModelIndex:
     """
     Qt's 'QModelIndex QAbstractItemView::indexAt(const QPoint &point) const',
     an abstract method: a class built on QAbstractItemView writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#indexAt
 
@@ -1082,7 +1104,26 @@ class QAbstractItemView(QAbstractScrollArea):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().indexAt(point)': Qt has no 'indexAt' of its own to run.
     """
+    #  QModelIndex QAbstractItemView::indexAt(const QPoint &point) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'indexAt' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView7indexAtERK6QPoint',
+        self._valueOf(point),
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
   def sizeHintForIndex(self, index: QModelIndex) -> QSize:
@@ -1374,38 +1415,75 @@ class QAbstractItemView(QAbstractScrollArea):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def horizontalOffset(self) -> int:
     """
     Qt's 'int QAbstractItemView::horizontalOffset() const', an abstract
     method: a class built on QAbstractItemView writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#horizontalOffset
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().horizontalOffset()': Qt has no 'horizontalOffset' of its
+      own to run.
+    """
+    #  int QAbstractItemView::horizontalOffset() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'horizontalOffset' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView16horizontalOffsetEv',
+    )
+
+  @AbstractCute
   def verticalOffset(self) -> int:
     """
     Qt's 'int QAbstractItemView::verticalOffset() const', an abstract method:
     a class built on QAbstractItemView writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#verticalOffset
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().verticalOffset()': Qt has no 'verticalOffset' of its own to
+      run.
     """
+    #  int QAbstractItemView::verticalOffset() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'verticalOffset' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView14verticalOffsetEv',
+    )
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def isIndexHidden(self, index: QModelIndex) -> bool:
     """
     Qt's 'bool QAbstractItemView::isIndexHidden(const QModelIndex &index)
     const', an abstract method: a class built on QAbstractItemView writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#isIndexHidden
@@ -1416,16 +1494,36 @@ class QAbstractItemView(QAbstractScrollArea):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().isIndexHidden(index)': Qt has no 'isIndexHidden' of its own
+      to run.
     """
+    #  bool QAbstractItemView::isIndexHidden(const QModelIndex &index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'isIndexHidden' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView13isIndexHiddenERK11QModelIndex',
+        self._valueOf(index),
+    )
 
   @overload(QItemSelection)
-  @abstract
+  @AbstractCute
   def visualRegionForSelection(self, selection: QItemSelection) -> QRegion:
     """
     Qt's 'QRegion QAbstractItemView::visualRegionForSelection(const
     QItemSelection &selection) const', an abstract method: a class built on
-    QAbstractItemView writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractItemView writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#visualRegionForSelection
@@ -1442,7 +1540,30 @@ class QAbstractItemView(QAbstractScrollArea):
 
     QRegion
       A new cute QRegion around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().visualRegionForSelection(selection)': Qt has no
+      'visualRegionForSelection' of its own to run.
     """
+    #  QRegion QAbstractItemView::visualRegionForSelection(const
+    #      QItemSelection &selection) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no
+      'visualRegionForSelection' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK17QAbstractItemView24visualRegionForSelectionERK14QItemS'
+        'election',
+        self._valueOf(selection),
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteOwning(address)
 
   def selectedIndexes(self) -> QList[QModelIndex]:
     """
@@ -2196,7 +2317,7 @@ class QAbstractItemView(QAbstractScrollArea):
     )
 
   @overload(QRect, QItemSelectionModel.SelectionFlags)
-  @abstract
+  @AbstractCute
   def setSelection(
       self,
       rect: QRect,
@@ -2206,8 +2327,9 @@ class QAbstractItemView(QAbstractScrollArea):
     Qt's 'void QAbstractItemView::setSelection(const QRect &rect,
     QItemSelectionModel::SelectionFlags command)', an abstract method: a
     class built on QAbstractItemView writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#setSelection
@@ -2220,7 +2342,27 @@ class QAbstractItemView(QAbstractScrollArea):
 
     command : QItemSelectionModel.SelectionFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().setSelection(rect, command)': Qt has no 'setSelection' of
+      its own to run.
     """
+    #  void QAbstractItemView::setSelection(const QRect &rect,
+    #      QItemSelectionModel::SelectionFlags command)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'setSelection' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN17QAbstractItemView12setSelectionERK5QRect6QFlagsIN19QIte'
+        'mSelectionModel13SelectionFlagEE',
+        self._valueOf(rect), command.value,
+    )
 
   @overload(State)
   def setState(self, state: State) -> None:
@@ -2279,9 +2421,8 @@ class QAbstractItemView(QAbstractScrollArea):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractItemView::QAbstractItemView(QWidget *parent)', which is called
-    at the first use.
+    Calls Qt's 'QAbstractItemView::QAbstractItemView(QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemview.html#QAbstractItemView
@@ -2365,13 +2506,15 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, search)
 
   @overload(QModelIndex, ScrollHint)
-  @abstract
+  @AbstractCute
   def scrollTo(self, index: QModelIndex, hint: ScrollHint) -> None:
     """
     Qt's 'void QAbstractItemView::scrollTo(const QModelIndex &index,
     ScrollHint hint)', an abstract method: a class built on QAbstractItemView
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#scrollTo
 
@@ -2384,7 +2527,27 @@ class QAbstractItemView(QAbstractScrollArea):
 
     hint : ScrollHint
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().scrollTo(index, hint)': Qt has no 'scrollTo' of its own to
+      run.
     """
+    #  void QAbstractItemView::scrollTo(const QModelIndex &index, ScrollHint
+    #      hint)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'scrollTo' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN17QAbstractItemView8scrollToERK11QModelIndexNS_10ScrollHi'
+        'ntE',
+        self._valueOf(index), hint.value,
+    )
 
   @overload(QModelIndex)
   def openPersistentEditor(self, index: QModelIndex) -> None:
@@ -3106,7 +3269,7 @@ class QAbstractItemView(QAbstractScrollArea):
     )
 
   @overload(CursorAction, Qt.KeyboardModifiers)
-  @abstract
+  @AbstractCute
   def moveCursor(
       self,
       cursorAction: CursorAction,
@@ -3116,8 +3279,9 @@ class QAbstractItemView(QAbstractScrollArea):
     Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
     cursorAction, Qt::KeyboardModifiers modifiers)', an abstract method: a
     class built on QAbstractItemView writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#moveCursor
 
@@ -3135,7 +3299,29 @@ class QAbstractItemView(QAbstractScrollArea):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractItemView,
+      as 'super().moveCursor(cursorAction, modifiers)': Qt has no
+      'moveCursor' of its own to run.
     """
+    #  QModelIndex QAbstractItemView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemView has no 'moveCursor' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN17QAbstractItemView10moveCursorENS_12CursorActionE6QFlags'
+        'IN2Qt16KeyboardModifierEE',
+        cursorAction.value, modifiers.value,
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(Qt.DropActions)
   def startDrag(self, supportedActions: Qt.DropActions) -> None:

@@ -29,6 +29,13 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QSystemSemaphore: a plain Python object standing in
   front of one C++ QSystemSemaphore.
 
+  Nothing of Qt takes a QSystemSemaphore over once a program made it, so the
+  C++ QSystemSemaphore behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -42,7 +49,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QSystemSemaphore::~QSystemSemaphore()': the destructor: Python
-    never removes a C++ QSystemSemaphore.
+    removes its C++ QSystemSemaphore by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -52,14 +59,17 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSystemSemaphore is created at the first use, not by
-    'QSystemSemaphore(...)'.
+  - The C++ QSystemSemaphore is created by 'QSystemSemaphore(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QSystemSemaphore.
+  - Python removes the C++ QSystemSemaphore a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QSystemSemaphore, each a class in here as in
@@ -253,6 +263,12 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
   #  'explicit'. A call given one of these where a QSystemSemaphore is taken
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QNativeIpcKey', 'str',)
+
+  #  Qt's '~QSystemSemaphore()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QSystemSemaphore behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QSystemSemaphoreD1Ev'
 
   #  Fallback Variables
 
@@ -468,9 +484,9 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
       mode: AccessMode = AccessMode.Open,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSystemSemaphore::QSystemSemaphore(const
-    QNativeIpcKey &key, int initialValue, AccessMode a2)', which is called at
-    the first use.
+    Calls Qt's 'QSystemSemaphore::QSystemSemaphore(const QNativeIpcKey &key,
+    int initialValue, AccessMode a2)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsystemsemaphore.html#QSystemSemaphore
@@ -496,6 +512,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QSystemSemaphoreC1ERK13QNativeIpcKeyiNS_10AccessModeE',
         self._valueOf(key), initialValue, mode.value,
     ))
+    self._getUglySide()
 
   @overload(str)
   @overload(str, int)

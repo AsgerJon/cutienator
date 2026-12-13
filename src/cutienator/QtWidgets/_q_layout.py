@@ -11,10 +11,10 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from . import QLayoutItem, QSizePolicy
@@ -89,7 +89,8 @@ class QLayout(QObject, QLayoutItem):
   What to expect
   --------------
 
-  - The C++ QLayout is created at the first use, not by 'QLayout(...)'.
+  - The C++ QLayout is created by 'QLayout(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -536,12 +537,14 @@ class QLayout(QObject, QLayoutItem):
     return QSize._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def itemAt(self, index: int) -> Optional[QLayoutItem]:
     """
     Qt's 'QLayoutItem *QLayout::itemAt(int index) const', an abstract method:
-    a class built on QLayout writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    a class built on QLayout writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#itemAt
 
@@ -557,7 +560,22 @@ class QLayout(QObject, QLayoutItem):
     Optional[QLayoutItem]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayout, as
+      'super().itemAt(index)': Qt has no 'itemAt' of its own to run.
     """
+    #  QLayoutItem *QLayout::itemAt(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayout has no 'itemAt' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK7QLayout6itemAtEi', index)
+    return QLayoutItem._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -600,15 +618,31 @@ class QLayout(QObject, QLayoutItem):
       ritual = 'ritual_own_ZNK7QLayout7indexOfEPK11QLayoutItem'
     return self.uglySide.call(ritual, self._addressOf(a0, 'QLayoutItem'))
 
-  @abstract
+  @AbstractCute
   def count(self) -> int:
     """
     Qt's 'int QLayout::count() const', an abstract method: a class built on
-    QLayout writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QLayout writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#count
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayout, as
+      'super().count()': Qt has no 'count' of its own to run.
     """
+    #  int QLayout::count() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayout has no 'count' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK7QLayout5countEv')
 
   def isEmpty(self) -> bool:
     """
@@ -1060,8 +1094,8 @@ class QLayout(QObject, QLayoutItem):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QLayout::QLayout(QWidget *parent)', which
-    is called at the first use.
+    Calls Qt's 'QLayout::QLayout(QWidget *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#QLayout
 
@@ -1185,12 +1219,14 @@ class QLayout(QObject, QLayoutItem):
 
   @overload(QLayoutItem)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def addItem(self, item: Optional[QLayoutItem]) -> None:
     """
     Qt's 'void QLayout::addItem(QLayoutItem *a0)', an abstract method: a
-    class built on QLayout writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    class built on QLayout writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#addItem
 
@@ -1200,7 +1236,24 @@ class QLayout(QObject, QLayoutItem):
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayout, as
+      'super().addItem(item)': Qt has no 'addItem' of its own to run.
     """
+    #  void QLayout::addItem(QLayoutItem *a0)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayout has no 'addItem' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN7QLayout7addItemEP11QLayoutItem',
+        self._addressOf(item, 'QLayoutItem'),
+    )
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1244,12 +1297,14 @@ class QLayout(QObject, QLayoutItem):
     )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def takeAt(self, index: int) -> Optional[QLayoutItem]:
     """
     Qt's 'QLayoutItem *QLayout::takeAt(int index)', an abstract method: a
-    class built on QLayout writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    class built on QLayout writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayout.html#takeAt
 
@@ -1265,7 +1320,22 @@ class QLayout(QObject, QLayoutItem):
     Optional[QLayoutItem]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayout, as
+      'super().takeAt(index)': Qt has no 'takeAt' of its own to run.
     """
+    #  QLayoutItem *QLayout::takeAt(int index)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayout has no 'takeAt' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZN7QLayout6takeAtEi', index)
+    return QLayoutItem._cuteAt(address)
 
   @overload(QWidget, QWidget)
   @overload(QWidget, NoneType)

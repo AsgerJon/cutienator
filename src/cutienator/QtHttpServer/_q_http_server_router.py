@@ -115,6 +115,12 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerRouter'
 
+  #  Qt's '~QHttpServerRouter()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QHttpServerRouter behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN17QHttpServerRouterD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -199,9 +205,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, server: Optional[QAbstractHttpServer]) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerRouter::QHttpServerRouter(QAbstractHttpServer *server)',
-    which is called at the first use.
+    Calls Qt's 'QHttpServerRouter::QHttpServerRouter(QAbstractHttpServer
+    *server)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverrouter.html#QHttpServerRouter
@@ -219,6 +224,7 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QHttpServerRouterC1EP19QAbstractHttpServer',
         self._addressOf(server),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

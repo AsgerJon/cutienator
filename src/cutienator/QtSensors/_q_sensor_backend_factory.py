@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -156,7 +156,7 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QSensor)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def createBackend(
       self,
       sensor: Optional[QSensor],
@@ -164,8 +164,10 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSensorBackend *QSensorBackendFactory::createBackend(QSensor
     *sensor)', an abstract method: a class built on QSensorBackendFactory
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsensorbackendfactory.html#createBackend
@@ -183,4 +185,24 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
     Optional[QSensorBackend]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QSensorBackendFactory, as 'super().createBackend(sensor)': Qt has no
+      'createBackend' of its own to run.
     """
+    #  QSensorBackend *QSensorBackendFactory::createBackend(QSensor *sensor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSensorBackendFactory has no 'createBackend' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN21QSensorBackendFactory13createBackendEP7QSensor',
+        self._addressOf(sensor),
+    )
+    from . import QSensorBackend
+    return QSensorBackend._cuteAt(address)

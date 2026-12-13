@@ -11,11 +11,11 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt, QEventLoop, QList, QObject
 
@@ -80,8 +80,8 @@ class QAbstractEventDispatcher(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractEventDispatcher is created at the first use, not by
-    'QAbstractEventDispatcher(...)'.
+  - The C++ QAbstractEventDispatcher is created by
+    'QAbstractEventDispatcher(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -125,8 +125,10 @@ class QAbstractEventDispatcher(QObject):
     What to expect
     --------------
 
-    - The C++ QAbstractEventDispatcher::TimerInfo is created at the first
-      use, not by 'QAbstractEventDispatcher::TimerInfo(...)'.
+    - The C++ QAbstractEventDispatcher::TimerInfo is created by
+      'QAbstractEventDispatcher::TimerInfo(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -336,10 +338,9 @@ class QAbstractEventDispatcher(QObject):
     @overload(THIS)
     def __init__(self, other: QAbstractEventDispatcher.TimerInfo) -> None:
       """
-      Notes what was given, for Qt's
-      'QAbstractEventDispatcher::TimerInfo::TimerInfo(const
-      QAbstractEventDispatcher::TimerInfo &other)', which is called at the
-      first use.
+      Calls Qt's 'QAbstractEventDispatcher::TimerInfo::TimerInfo(const
+      QAbstractEventDispatcher::TimerInfo &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qabstracteventdispatcher-timerinfo.html
@@ -359,6 +360,7 @@ class QAbstractEventDispatcher(QObject):
               'ritual_ZN24QAbstractEventDispatcher9TimerInfoC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,8 +429,10 @@ class QAbstractEventDispatcher(QObject):
     What to expect
     --------------
 
-    - The C++ QAbstractEventDispatcher::TimerInfoV2 is created at the first
-      use, not by 'QAbstractEventDispatcher::TimerInfoV2(...)'.
+    - The C++ QAbstractEventDispatcher::TimerInfoV2 is created by
+      'QAbstractEventDispatcher::TimerInfoV2(...)' at once where it is handed
+      a cute object, a list, a map or memory, which Qt reads as it is then,
+      as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -595,10 +599,9 @@ class QAbstractEventDispatcher(QObject):
     @overload(THIS)
     def __init__(self, other: QAbstractEventDispatcher.TimerInfoV2) -> None:
       """
-      Notes what was given, for Qt's
-      'QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2(const
-      QAbstractEventDispatcher::TimerInfoV2 &other)', which is called at the
-      first use.
+      Calls Qt's 'QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2(const
+      QAbstractEventDispatcher::TimerInfoV2 &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qabstracteventdispatcher-timerinfov2.html
@@ -618,6 +621,7 @@ class QAbstractEventDispatcher(QObject):
               'ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -879,13 +883,15 @@ class QAbstractEventDispatcher(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def registeredTimers(self, object: Optional[QObject]) -> QList[TimerInfo]:
     """
     Qt's 'QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
     *object) const', an abstract method: a class built on
-    QAbstractEventDispatcher writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractEventDispatcher writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registeredTimers
@@ -902,7 +908,28 @@ class QAbstractEventDispatcher(QObject):
 
     QList[TimerInfo]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().registeredTimers(object)': Qt has
+      no 'registeredTimers' of its own to run.
     """
+    #  QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
+    #      *object) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no
+      'registeredTimers' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK24QAbstractEventDispatcher16registeredTimersEP7QObject',
+        self._addressOf(object),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfo]._cuteOwning(address)
 
   @overload(QObject)
   @overload(NoneType)
@@ -956,9 +983,8 @@ class QAbstractEventDispatcher(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractEventDispatcher::QAbstractEventDispatcher(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QAbstractEventDispatcher::QAbstractEventDispatcher(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html
@@ -997,14 +1023,16 @@ class QAbstractEventDispatcher(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QEventLoop.ProcessEventsFlags)
-  @abstract
+  @AbstractCute
   def processEvents(self, flags: QEventLoop.ProcessEventsFlags) -> bool:
     """
     Qt's 'bool
     QAbstractEventDispatcher::processEvents(QEventLoop::ProcessEventsFlags
     flags)', an abstract method: a class built on QAbstractEventDispatcher
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#processEvents
@@ -1014,11 +1042,31 @@ class QAbstractEventDispatcher(QObject):
 
     flags : QEventLoop.ProcessEventsFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().processEvents(flags)': Qt has no
+      'processEvents' of its own to run.
     """
+    #  bool QAbstractEventDispatcher::processEvents(QEventLoop::
+    #      ProcessEventsFlags flags)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no 'processEvents'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher13processEventsE6QFlagsIN10QEve'
+        'ntLoop17ProcessEventsFlagEE',
+        flags.value,
+    )
 
   @overload(QSocketNotifier)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def registerSocketNotifier(
       self,
       notifier: Optional[QSocketNotifier],
@@ -1027,8 +1075,10 @@ class QAbstractEventDispatcher(QObject):
     Qt's 'void
     QAbstractEventDispatcher::registerSocketNotifier(QSocketNotifier
     *notifier)', an abstract method: a class built on
-    QAbstractEventDispatcher writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractEventDispatcher writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html
@@ -1039,11 +1089,33 @@ class QAbstractEventDispatcher(QObject):
     notifier : Optional[QSocketNotifier]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as
+      'super().registerSocketNotifier(notifier)': Qt has no
+      'registerSocketNotifier' of its own to run.
     """
+    #  void QAbstractEventDispatcher::registerSocketNotifier(QSocketNotifier
+    #      *notifier)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no
+      'registerSocketNotifier' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher22registerSocketNotifierEP15QSo'
+        'cketNotifier',
+        self._addressOf(notifier),
+    )
 
   @overload(QSocketNotifier)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def unregisterSocketNotifier(
       self,
       notifier: Optional[QSocketNotifier],
@@ -1052,8 +1124,10 @@ class QAbstractEventDispatcher(QObject):
     Qt's 'void
     QAbstractEventDispatcher::unregisterSocketNotifier(QSocketNotifier
     *notifier)', an abstract method: a class built on
-    QAbstractEventDispatcher writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractEventDispatcher writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html
@@ -1064,7 +1138,30 @@ class QAbstractEventDispatcher(QObject):
     notifier : Optional[QSocketNotifier]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as
+      'super().unregisterSocketNotifier(notifier)': Qt has no
+      'unregisterSocketNotifier' of its own to run.
     """
+    #  void
+    #      QAbstractEventDispatcher::unregisterSocketNotifier(QSocketNotifier
+    #      *notifier)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no
+      'unregisterSocketNotifier' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher24unregisterSocketNotifierEP15Q'
+        'SocketNotifier',
+        self._addressOf(notifier),
+    )
 
   @overload(int, Qt.TimerType, QObject)
   @overload(int, Qt.TimerType, NoneType)
@@ -1113,7 +1210,7 @@ class QAbstractEventDispatcher(QObject):
 
   @overload(int, int, Qt.TimerType, QObject)
   @overload(int, int, Qt.TimerType, NoneType)
-  @abstract
+  @AbstractCute
   def registerTimer(
       self,
       timerId: int,
@@ -1125,8 +1222,9 @@ class QAbstractEventDispatcher(QObject):
     Qt's 'void QAbstractEventDispatcher::registerTimer(int timerId, qint64
     interval, Qt::TimerType timerType, QObject *object)', an abstract method:
     a class built on QAbstractEventDispatcher writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registerTimer
@@ -1146,7 +1244,27 @@ class QAbstractEventDispatcher(QObject):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().registerTimer(timerId, interval,
+      timerType, object)': Qt has no 'registerTimer' of its own to run.
     """
+    #  void QAbstractEventDispatcher::registerTimer(int timerId, qint64
+    #      interval, Qt::TimerType timerType, QObject *object)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no 'registerTimer'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher13registerTimerEixN2Qt9TimerTyp'
+        'eEP7QObject',
+        timerId, interval, timerType.value, self._addressOf(object),
+    )
 
   @overload(Qt.TimerId, int, Qt.TimerType, QObject)
   @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
@@ -1191,13 +1309,14 @@ class QAbstractEventDispatcher(QObject):
     )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def unregisterTimer(self, timerId: int) -> bool:
     """
     Qt's 'bool QAbstractEventDispatcher::unregisterTimer(int timerId)', an
     abstract method: a class built on QAbstractEventDispatcher writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#unregisterTimer
@@ -1207,7 +1326,24 @@ class QAbstractEventDispatcher(QObject):
 
     timerId : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().unregisterTimer(timerId)': Qt has
+      no 'unregisterTimer' of its own to run.
     """
+    #  bool QAbstractEventDispatcher::unregisterTimer(int timerId)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no 'unregisterTimer'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher15unregisterTimerEi', timerId,
+    )
 
   @overload(Qt.TimerId)
   def unregisterTimer(self, timerId: Qt.TimerId) -> bool:
@@ -1232,13 +1368,14 @@ class QAbstractEventDispatcher(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def unregisterTimers(self, object: Optional[QObject]) -> bool:
     """
     Qt's 'bool QAbstractEventDispatcher::unregisterTimers(QObject *object)',
     an abstract method: a class built on QAbstractEventDispatcher writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#unregisterTimers
@@ -1249,16 +1386,36 @@ class QAbstractEventDispatcher(QObject):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().unregisterTimers(object)': Qt has
+      no 'unregisterTimers' of its own to run.
     """
+    #  bool QAbstractEventDispatcher::unregisterTimers(QObject *object)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no
+      'unregisterTimers' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher16unregisterTimersEP7QObject',
+        self._addressOf(object),
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def remainingTime(self, timerId: int) -> int:
     """
     Qt's 'int QAbstractEventDispatcher::remainingTime(int timerId)', an
     abstract method: a class built on QAbstractEventDispatcher writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#remainingTime
@@ -1268,7 +1425,24 @@ class QAbstractEventDispatcher(QObject):
 
     timerId : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().remainingTime(timerId)': Qt has
+      no 'remainingTime' of its own to run.
     """
+    #  int QAbstractEventDispatcher::remainingTime(int timerId)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no 'remainingTime'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN24QAbstractEventDispatcher13remainingTimeEi', timerId,
+    )
 
   @overload(Qt.TimerId)
   def remainingTime(self, timerId: Qt.TimerId) -> int:
@@ -1299,29 +1473,61 @@ class QAbstractEventDispatcher(QObject):
         timerId.value,
     )
 
-  @abstract
+  @AbstractCute
   def wakeUp(self) -> None:
     """
     Qt's 'void QAbstractEventDispatcher::wakeUp()', an abstract method: a
     class built on QAbstractEventDispatcher writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#wakeUp
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().wakeUp()': Qt has no 'wakeUp' of
+      its own to run.
+    """
+    #  void QAbstractEventDispatcher::wakeUp()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no 'wakeUp' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN24QAbstractEventDispatcher6wakeUpEv')
+
+  @AbstractCute
   def interrupt(self) -> None:
     """
     Qt's 'void QAbstractEventDispatcher::interrupt()', an abstract method: a
     class built on QAbstractEventDispatcher writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#interrupt
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcher, as 'super().interrupt()': Qt has no
+      'interrupt' of its own to run.
     """
+    #  void QAbstractEventDispatcher::interrupt()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractEventDispatcher has no 'interrupt' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN24QAbstractEventDispatcher9interruptEv')
 
   def startingUp(self) -> None:
     """

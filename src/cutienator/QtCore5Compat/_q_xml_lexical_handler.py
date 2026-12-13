@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -133,13 +133,14 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def errorString(self) -> str:
     """
     Qt's 'QString QXmlLexicalHandler::errorString() const', an abstract
     method: a class built on QXmlLexicalHandler writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmllexicalhandler.html#errorString
@@ -149,7 +150,25 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().errorString()': Qt has no 'errorString'
+      of its own to run.
     """
+    #  QString QXmlLexicalHandler::errorString() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'errorString' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler',
+        'ritual_ZNK18QXmlLexicalHandler11errorStringEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,14 +222,15 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str, str)
-  @abstract
+  @AbstractCute
   def startDTD(self, name: str, publicId: str, systemId: str) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::startDTD(const QString &name, const
     QString &publicId, const QString &systemId)', an abstract method: a class
-    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#startDTD
 
@@ -225,27 +245,66 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
 
     systemId : str
       Passed on as it is: a QString is made of it for the call.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().startDTD(name, publicId, systemId)': Qt
+      has no 'startDTD' of its own to run.
+    """
+    #  bool QXmlLexicalHandler::startDTD(const QString &name, const QString
+    #      &publicId, const QString &systemId)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'startDTD' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler',
+        'ritual_ZN18QXmlLexicalHandler8startDTDERK7QStringS2_S2_',
+        name, publicId, systemId,
+    )
+
+  @AbstractCute
   def endDTD(self) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::endDTD()', an abstract method: a class
-    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#endDTD
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().endDTD()': Qt has no 'endDTD' of its
+      own to run.
     """
+    #  bool QXmlLexicalHandler::endDTD()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'endDTD' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler', 'ritual_ZN18QXmlLexicalHandler6endDTDEv',
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def startEntity(self, name: str) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::startEntity(const QString &name)', an
     abstract method: a class built on QXmlLexicalHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmllexicalhandler.html#startEntity
@@ -255,16 +314,36 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().startEntity(name)': Qt has no
+      'startEntity' of its own to run.
     """
+    #  bool QXmlLexicalHandler::startEntity(const QString &name)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'startEntity' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler',
+        'ritual_ZN18QXmlLexicalHandler11startEntityERK7QString',
+        name,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def endEntity(self, name: str) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::endEntity(const QString &name)', an
     abstract method: a class built on QXmlLexicalHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#endEntity
 
@@ -273,38 +352,94 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().endEntity(name)': Qt has no 'endEntity'
+      of its own to run.
+    """
+    #  bool QXmlLexicalHandler::endEntity(const QString &name)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'endEntity' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler',
+        'ritual_ZN18QXmlLexicalHandler9endEntityERK7QString',
+        name,
+    )
+
+  @AbstractCute
   def startCDATA(self) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::startCDATA()', an abstract method: a class
-    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#startCDATA
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().startCDATA()': Qt has no 'startCDATA'
+      of its own to run.
+    """
+    #  bool QXmlLexicalHandler::startCDATA()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'startCDATA' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler', 'ritual_ZN18QXmlLexicalHandler10startCDATAEv',
+    )
+
+  @AbstractCute
   def endCDATA(self) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::endCDATA()', an abstract method: a class
-    built on QXmlLexicalHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QXmlLexicalHandler writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#endCDATA
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().endCDATA()': Qt has no 'endCDATA' of
+      its own to run.
     """
+    #  bool QXmlLexicalHandler::endCDATA()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'endCDATA' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler', 'ritual_ZN18QXmlLexicalHandler8endCDATAEv',
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def comment(self, ch: str) -> bool:
     """
     Qt's 'bool QXmlLexicalHandler::comment(const QString &ch)', an abstract
     method: a class built on QXmlLexicalHandler writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllexicalhandler.html#comment
 
@@ -313,4 +448,23 @@ class QXmlLexicalHandler(CuteMixin, metaclass=MetaCute):
 
     ch : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlLexicalHandler, as 'super().comment(ch)': Qt has no 'comment' of
+      its own to run.
     """
+    #  bool QXmlLexicalHandler::comment(const QString &ch)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLexicalHandler has no 'comment' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlLexicalHandler',
+        'ritual_ZN18QXmlLexicalHandler7commentERK7QString',
+        ch,
+    )

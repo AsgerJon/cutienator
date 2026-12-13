@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import AbstractCute, CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -62,8 +62,9 @@ class QDesignerMetaDataBaseInterface(QObject):
   What to expect
   --------------
 
-  - The C++ QDesignerMetaDataBaseInterface is created at the first use, not
-    by 'QDesignerMetaDataBaseInterface(...)'.
+  - The C++ QDesignerMetaDataBaseInterface is created by
+    'QDesignerMetaDataBaseInterface(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -215,7 +216,7 @@ class QDesignerMetaDataBaseInterface(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def item(
       self,
       object: Optional[QObject],
@@ -224,8 +225,9 @@ class QDesignerMetaDataBaseInterface(QObject):
     Qt's 'QDesignerMetaDataBaseItemInterface
     *QDesignerMetaDataBaseInterface::item(QObject *object) const', an
     abstract method: a class built on QDesignerMetaDataBaseInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#item
@@ -243,15 +245,38 @@ class QDesignerMetaDataBaseInterface(QObject):
     Optional[QDesignerMetaDataBaseItemInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseInterface, as 'super().item(object)': Qt has no
+      'item' of its own to run.
+    """
+    #  QDesignerMetaDataBaseItemInterface
+    #      *QDesignerMetaDataBaseInterface::item(QObject *object) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseInterface has no 'item' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK30QDesignerMetaDataBaseInterface4itemEP7QObject',
+        self._addressOf(object),
+    )
+    from . import QDesignerMetaDataBaseItemInterface
+    return QDesignerMetaDataBaseItemInterface._cuteAt(address)
+
+  @AbstractCute
   def objects(self) -> QList[QObject]:
     """
     Qt's 'QList<QObject *> QDesignerMetaDataBaseInterface::objects() const',
     an abstract method: a class built on QDesignerMetaDataBaseInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#objects
@@ -261,16 +286,35 @@ class QDesignerMetaDataBaseInterface(QObject):
 
     QList[QObject]
       A new cute list around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseInterface, as 'super().objects()': Qt has no
+      'objects' of its own to run.
+    """
+    #  QList<QObject *> QDesignerMetaDataBaseInterface::objects() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseInterface has no 'objects'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK30QDesignerMetaDataBaseInterface7objectsEv',
+    )
+    return QList[QObject]._cuteOwning(address)
+
+  @AbstractCute
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
     Qt's 'QDesignerFormEditorInterface
     *QDesignerMetaDataBaseInterface::core() const', an abstract method: a
     class built on QDesignerMetaDataBaseInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#core
@@ -281,7 +325,27 @@ class QDesignerMetaDataBaseInterface(QObject):
     Optional[QDesignerFormEditorInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseInterface, as 'super().core()': Qt has no 'core'
+      of its own to run.
     """
+    #  QDesignerFormEditorInterface *QDesignerMetaDataBaseInterface::core()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseInterface has no 'core' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK30QDesignerMetaDataBaseInterface4coreEv',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,9 +368,9 @@ class QDesignerMetaDataBaseInterface(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html
@@ -349,13 +413,14 @@ class QDesignerMetaDataBaseInterface(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def add(self, object: Optional[QObject]) -> None:
     """
     Qt's 'void QDesignerMetaDataBaseInterface::add(QObject *object)', an
     abstract method: a class built on QDesignerMetaDataBaseInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#add
@@ -366,17 +431,36 @@ class QDesignerMetaDataBaseInterface(QObject):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseInterface, as 'super().add(object)': Qt has no
+      'add' of its own to run.
     """
+    #  void QDesignerMetaDataBaseInterface::add(QObject *object)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseInterface has no 'add' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN30QDesignerMetaDataBaseInterface3addEP7QObject',
+        self._addressOf(object),
+    )
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def remove(self, object: Optional[QObject]) -> None:
     """
     Qt's 'void QDesignerMetaDataBaseInterface::remove(QObject *object)', an
     abstract method: a class built on QDesignerMetaDataBaseInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#remove
@@ -387,7 +471,25 @@ class QDesignerMetaDataBaseInterface(QObject):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseInterface, as 'super().remove(object)': Qt has no
+      'remove' of its own to run.
     """
+    #  void QDesignerMetaDataBaseInterface::remove(QObject *object)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseInterface has no 'remove' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN30QDesignerMetaDataBaseInterface6removeEP7QObject',
+        self._addressOf(object),
+    )
 
   def changed(self) -> None:
     """

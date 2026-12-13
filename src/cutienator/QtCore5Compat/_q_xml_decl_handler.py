@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -116,13 +116,14 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def errorString(self) -> str:
     """
     Qt's 'QString QXmlDeclHandler::errorString() const', an abstract method:
     a class built on QXmlDeclHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmldeclhandler.html#errorString
 
@@ -131,7 +132,23 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlDeclHandler,
+      as 'super().errorString()': Qt has no 'errorString' of its own to run.
     """
+    #  QString QXmlDeclHandler::errorString() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlDeclHandler has no 'errorString' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlDeclHandler', 'ritual_ZNK15QXmlDeclHandler11errorStringEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,7 +201,7 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str, str, str, str)
-  @abstract
+  @AbstractCute
   def attributeDecl(
       self,
       eName: str,
@@ -197,8 +214,10 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QXmlDeclHandler::attributeDecl(const QString &eName, const
     QString &aName, const QString &type, const QString &valueDefault, const
     QString &value)', an abstract method: a class built on QXmlDeclHandler
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmldeclhandler.html#attributeDecl
 
@@ -219,16 +238,39 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
 
     value : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlDeclHandler,
+      as 'super().attributeDecl(eName, aName, type, valueDefault, value)': Qt
+      has no 'attributeDecl' of its own to run.
     """
+    #  bool QXmlDeclHandler::attributeDecl(const QString &eName, const
+    #      QString &aName, const QString &type, const QString &valueDefault,
+    #      const QString &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlDeclHandler has no 'attributeDecl' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlDeclHandler',
+        'ritual_ZN15QXmlDeclHandler13attributeDeclERK7QStringS2_S2_S2_S2_',
+        eName, aName, type, valueDefault, value,
+    )
 
   @overload(str, str)
-  @abstract
+  @AbstractCute
   def internalEntityDecl(self, name: str, value: str) -> bool:
     """
     Qt's 'bool QXmlDeclHandler::internalEntityDecl(const QString &name, const
     QString &value)', an abstract method: a class built on QXmlDeclHandler
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmldeclhandler.html#internalEntityDecl
@@ -241,10 +283,30 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
 
     value : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlDeclHandler,
+      as 'super().internalEntityDecl(name, value)': Qt has no
+      'internalEntityDecl' of its own to run.
     """
+    #  bool QXmlDeclHandler::internalEntityDecl(const QString &name, const
+    #      QString &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlDeclHandler has no 'internalEntityDecl' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlDeclHandler',
+        'ritual_ZN15QXmlDeclHandler18internalEntityDeclERK7QStringS2_',
+        name, value,
+    )
 
   @overload(str, str, str)
-  @abstract
+  @AbstractCute
   def externalEntityDecl(
       self,
       name: str,
@@ -254,8 +316,10 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QXmlDeclHandler::externalEntityDecl(const QString &name, const
     QString &publicId, const QString &systemId)', an abstract method: a class
-    built on QXmlDeclHandler writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QXmlDeclHandler writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmldeclhandler.html#externalEntityDecl
@@ -271,4 +335,24 @@ class QXmlDeclHandler(CuteMixin, metaclass=MetaCute):
 
     systemId : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlDeclHandler,
+      as 'super().externalEntityDecl(name, publicId, systemId)': Qt has no
+      'externalEntityDecl' of its own to run.
     """
+    #  bool QXmlDeclHandler::externalEntityDecl(const QString &name, const
+    #      QString &publicId, const QString &systemId)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlDeclHandler has no 'externalEntityDecl' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlDeclHandler',
+        'ritual_ZN15QXmlDeclHandler18externalEntityDeclERK7QStringS2_S2_',
+        name, publicId, systemId,
+    )

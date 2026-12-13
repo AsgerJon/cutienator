@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from ..QtWidgets import QWidget
@@ -70,8 +70,9 @@ class QDesignerPropertyEditorInterface(QWidget):
   What to expect
   --------------
 
-  - The C++ QDesignerPropertyEditorInterface is created at the first use, not
-    by 'QDesignerPropertyEditorInterface(...)'.
+  - The C++ QDesignerPropertyEditorInterface is created by
+    'QDesignerPropertyEditorInterface(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -259,25 +260,45 @@ class QDesignerPropertyEditorInterface(QWidget):
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def isReadOnly(self) -> bool:
     """
     Qt's 'bool QDesignerPropertyEditorInterface::isReadOnly() const', an
     abstract method: a class built on QDesignerPropertyEditorInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#isReadOnly
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertyEditorInterface, as 'super().isReadOnly()': Qt has no
+      'isReadOnly' of its own to run.
+    """
+    #  bool QDesignerPropertyEditorInterface::isReadOnly() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertyEditorInterface has no
+      'isReadOnly' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK32QDesignerPropertyEditorInterface10isReadOnlyEv',
+    )
+
+  @AbstractCute
   def object(self) -> Optional[QObject]:
     """
     Qt's 'QObject *QDesignerPropertyEditorInterface::object() const', an
     abstract method: a class built on QDesignerPropertyEditorInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#object
@@ -288,16 +309,35 @@ class QDesignerPropertyEditorInterface(QWidget):
     Optional[QObject]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertyEditorInterface, as 'super().object()': Qt has no
+      'object' of its own to run.
+    """
+    #  QObject *QDesignerPropertyEditorInterface::object() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertyEditorInterface has no 'object'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK32QDesignerPropertyEditorInterface6objectEv',
+    )
+    return QObject._cuteAt(address)
+
+  @AbstractCute
   def currentPropertyName(self) -> str:
     """
     Qt's 'QString QDesignerPropertyEditorInterface::currentPropertyName()
     const', an abstract method: a class built on
     QDesignerPropertyEditorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html
@@ -307,7 +347,26 @@ class QDesignerPropertyEditorInterface(QWidget):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertyEditorInterface, as 'super().currentPropertyName()':
+      Qt has no 'currentPropertyName' of its own to run.
     """
+    #  QString QDesignerPropertyEditorInterface::currentPropertyName() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertyEditorInterface has no
+      'currentPropertyName' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK32QDesignerPropertyEditorInterface19currentPropertyNameE'
+        'v',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,13 +374,15 @@ class QDesignerPropertyEditorInterface(QWidget):
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setObject(self, object: Optional[QObject]) -> None:
     """
     Qt's 'void QDesignerPropertyEditorInterface::setObject(QObject *object)',
     an abstract method: a class built on QDesignerPropertyEditorInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#setObject
@@ -332,10 +393,29 @@ class QDesignerPropertyEditorInterface(QWidget):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertyEditorInterface, as 'super().setObject(object)': Qt
+      has no 'setObject' of its own to run.
     """
+    #  void QDesignerPropertyEditorInterface::setObject(QObject *object)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertyEditorInterface has no
+      'setObject' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QDesignerPropertyEditorInterface9setObjectEP7QObject',
+        self._addressOf(object),
+    )
 
   @overload(str, QVariant, bool)
-  @abstract
+  @AbstractCute
   def setPropertyValue(
       self,
       name: str,
@@ -346,8 +426,9 @@ class QDesignerPropertyEditorInterface(QWidget):
     Qt's 'void QDesignerPropertyEditorInterface::setPropertyValue(const
     QString &name, const QVariant &value, bool changed)', an abstract method:
     a class built on QDesignerPropertyEditorInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html
@@ -364,16 +445,39 @@ class QDesignerPropertyEditorInterface(QWidget):
 
     changed : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertyEditorInterface, as 'super().setPropertyValue(name,
+      value, changed)': Qt has no 'setPropertyValue' of its own to run.
     """
+    #  void QDesignerPropertyEditorInterface::setPropertyValue(const QString
+    #      &name, const QVariant &value, bool changed)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertyEditorInterface has no
+      'setPropertyValue' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QDesignerPropertyEditorInterface16setPropertyValueERK7Q'
+        'StringRK8QVariantb',
+        name, self._valueOf(value), changed,
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setReadOnly(self, readOnly: bool) -> None:
     """
     Qt's 'void QDesignerPropertyEditorInterface::setReadOnly(bool readOnly)',
     an abstract method: a class built on QDesignerPropertyEditorInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html#setReadOnly
@@ -383,7 +487,26 @@ class QDesignerPropertyEditorInterface(QWidget):
 
     readOnly : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertyEditorInterface, as 'super().setReadOnly(readOnly)':
+      Qt has no 'setReadOnly' of its own to run.
     """
+    #  void QDesignerPropertyEditorInterface::setReadOnly(bool readOnly)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertyEditorInterface has no
+      'setReadOnly' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QDesignerPropertyEditorInterface11setReadOnlyEb',
+        readOnly,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,10 +530,10 @@ class QDesignerPropertyEditorInterface(QWidget):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDesignerPropertyEditorInterface::QDesignerPropertyEditorInterface(
-    QWidget *parent, Qt::WindowFlags flags)', which is called at the first
-    use.
+    QWidget *parent, Qt::WindowFlags flags)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertyeditorinterface.html

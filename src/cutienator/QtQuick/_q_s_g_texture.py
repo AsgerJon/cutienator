@@ -11,15 +11,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
 else:
@@ -273,23 +273,40 @@ class QSGTexture(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def comparisonKey(self) -> int:
     """
     Qt's 'qint64 QSGTexture::comparisonKey() const', an abstract method: a
-    class built on QSGTexture writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTexture writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#comparisonKey
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTexture, as
+      'super().comparisonKey()': Qt has no 'comparisonKey' of its own to run.
+    """
+    #  qint64 QSGTexture::comparisonKey() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTexture has no 'comparisonKey' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK10QSGTexture13comparisonKeyEv')
+
+  @AbstractCute
   def textureSize(self) -> QSize:
     """
     Qt's 'QSize QSGTexture::textureSize() const', an abstract method: a class
-    built on QSGTexture writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGTexture writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#textureSize
 
@@ -298,28 +315,76 @@ class QSGTexture(QObject):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTexture, as
+      'super().textureSize()': Qt has no 'textureSize' of its own to run.
+    """
+    #  QSize QSGTexture::textureSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTexture has no 'textureSize' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QSGTexture11textureSizeEv')
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @AbstractCute
   def hasAlphaChannel(self) -> bool:
     """
     Qt's 'bool QSGTexture::hasAlphaChannel() const', an abstract method: a
-    class built on QSGTexture writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTexture writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#hasAlphaChannel
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTexture, as
+      'super().hasAlphaChannel()': Qt has no 'hasAlphaChannel' of its own to
+      run.
+    """
+    #  bool QSGTexture::hasAlphaChannel() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTexture has no 'hasAlphaChannel' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK10QSGTexture15hasAlphaChannelEv')
+
+  @AbstractCute
   def hasMipmaps(self) -> bool:
     """
     Qt's 'bool QSGTexture::hasMipmaps() const', an abstract method: a class
-    built on QSGTexture writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGTexture writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#hasMipmaps
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTexture, as
+      'super().hasMipmaps()': Qt has no 'hasMipmaps' of its own to run.
     """
+    #  bool QSGTexture::hasMipmaps() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTexture has no 'hasMipmaps' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK10QSGTexture10hasMipmapsEv')
 
   def normalizedTextureSubRect(self) -> QRectF:
     """
@@ -628,8 +693,8 @@ class QSGTexture(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QSGTexture::QSGTexture()', which is
-    called at the first use.
+    Calls Qt's 'QSGTexture::QSGTexture()' at once: Qt watches the object from
+    then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#QSGTexture
     """

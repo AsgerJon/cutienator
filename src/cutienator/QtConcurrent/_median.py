@@ -70,7 +70,6 @@ class Median(CuteMixin, metaclass=MetaCute):
   #  says 'invented=True', and 'Median.Size.isInvented()' gives True; see
   #  ShortNameMeta. Written by hand on 2026-12-13; see
   #  bin/dev_tooling/by_hand.txt.
-
   class Size(CuteNum, invented=True):
     """
     The enum Qt writes in QtConcurrent::Median without a name, with the one

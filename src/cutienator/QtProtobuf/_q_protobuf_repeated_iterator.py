@@ -104,6 +104,12 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProtobufRepeatedIterator'
 
+  #  Qt's '~QProtobufRepeatedIterator()'. C++ cannot copy the class, and
+  #  nothing of Qt takes one over, so Python owns the C++
+  #  QProtobufRepeatedIterator behind a cute one a program made, and removes
+  #  it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN25QProtobufRepeatedIteratorD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -264,6 +270,17 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     """
     #  void QProtobufRepeatedIterator::push()
     self.uglySide.call('ritual_ZN25QProtobufRepeatedIterator4pushEv')
+
+  @staticmethod
+  def MakeImpl(*__, **_) -> Never:
+    """
+    Qt's 'QProtobufRepeatedIterator::MakeImpl': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QProtobufRepeatedIterator.MakeImpl' has no cute function yet. "
+        "Qt's 'QProtobufRepeatedIterator::MakeImpl': a template: a pattern "
+        "and no single function.")
 
   @staticmethod
   def fromHash(hash: object) -> QProtobufRepeatedIterator:

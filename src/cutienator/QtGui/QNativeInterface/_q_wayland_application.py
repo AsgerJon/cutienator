@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ...cute import CuteMixin, MetaCute
+from ...cute import AbstractCute, CuteMixin, MetaCute
 from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -96,9 +96,10 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNativeInterface::QWaylandApplication::TypeInfo is created at
-      the first use, not by
-      'QNativeInterface::QWaylandApplication::TypeInfo(...)'.
+    - The C++ QNativeInterface::QWaylandApplication::TypeInfo is created by
+      'QNativeInterface::QWaylandApplication::TypeInfo(...)' at once where it
+      is handed a cute object, a list, a map or memory, which Qt reads as it
+      is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -190,10 +191,10 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QWaylandApplication.TypeInfo) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QNativeInterface::QWaylandApplication::TypeInfo::TypeInfo(const
-      QNativeInterface::QWaylandApplication::TypeInfo &other)', which is
-      called at the first use.
+      QNativeInterface::QWaylandApplication::TypeInfo &other)' at once, as
+      C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication-typeinfo.html
@@ -215,6 +216,7 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
               'RKS1_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,13 +319,14 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def display(self) -> Optional[int]:
     """
     Qt's 'wl_display *QNativeInterface::QWaylandApplication::display()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#display
@@ -333,15 +336,34 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().display()': Qt has no 'display' of its
+      own to run.
+    """
+    #  wl_display *QNativeInterface::QWaylandApplication::display() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'display' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication7displayEv',
+    )
+
+  @AbstractCute
   def compositor(self) -> Optional[int]:
     """
     Qt's 'wl_compositor *QNativeInterface::QWaylandApplication::compositor()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
@@ -351,15 +373,35 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().compositor()': Qt has no 'compositor'
+      of its own to run.
+    """
+    #  wl_compositor *QNativeInterface::QWaylandApplication::compositor()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'compositor' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication10compositorEv',
+    )
+
+  @AbstractCute
   def seat(self) -> Optional[int]:
     """
     Qt's 'wl_seat *QNativeInterface::QWaylandApplication::seat() const', an
     abstract method: a class built on QWaylandApplication writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#seat
@@ -369,15 +411,34 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().seat()': Qt has no 'seat' of its own
+      to run.
+    """
+    #  wl_seat *QNativeInterface::QWaylandApplication::seat() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'seat' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication4seatEv',
+    )
+
+  @AbstractCute
   def keyboard(self) -> Optional[int]:
     """
     Qt's 'wl_keyboard *QNativeInterface::QWaylandApplication::keyboard()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#keyboard
@@ -387,15 +448,34 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().keyboard()': Qt has no 'keyboard' of
+      its own to run.
+    """
+    #  wl_keyboard *QNativeInterface::QWaylandApplication::keyboard() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'keyboard' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication8keyboardEv',
+    )
+
+  @AbstractCute
   def pointer(self) -> Optional[int]:
     """
     Qt's 'wl_pointer *QNativeInterface::QWaylandApplication::pointer()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#pointer
@@ -405,15 +485,34 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().pointer()': Qt has no 'pointer' of its
+      own to run.
+    """
+    #  wl_pointer *QNativeInterface::QWaylandApplication::pointer() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'pointer' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication7pointerEv',
+    )
+
+  @AbstractCute
   def touch(self) -> Optional[int]:
     """
     Qt's 'wl_touch *QNativeInterface::QWaylandApplication::touch() const', an
     abstract method: a class built on QWaylandApplication writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html#touch
@@ -423,27 +522,66 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().touch()': Qt has no 'touch' of its own
+      to run.
+    """
+    #  wl_touch *QNativeInterface::QWaylandApplication::touch() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'touch' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication5touchEv',
+    )
+
+  @AbstractCute
   def lastInputSerial(self) -> int:
     """
     Qt's 'uint QNativeInterface::QWaylandApplication::lastInputSerial()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().lastInputSerial()': Qt has no
+      'lastInputSerial' of its own to run.
+    """
+    #  uint QNativeInterface::QWaylandApplication::lastInputSerial() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'lastInputSerial' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication15lastInputSerial'
+        'Ev',
+    )
+
+  @AbstractCute
   def lastInputSeat(self) -> Optional[int]:
     """
     Qt's 'wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
@@ -453,15 +591,34 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().lastInputSeat()': Qt has no
+      'lastInputSeat' of its own to run.
+    """
+    #  wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'lastInputSeat' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication13lastInputSeatEv',
+    )
+
+  @AbstractCute
   def xkbContext(self) -> Optional[int]:
     """
     Qt's 'xkb_context *QNativeInterface::QWaylandApplication::xkbContext()
     const', an abstract method: a class built on QWaylandApplication writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qwaylandapplication.html
@@ -471,7 +628,25 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandApplication, as 'super().xkbContext()': Qt has no 'xkbContext'
+      of its own to run.
     """
+    #  xkb_context *QNativeInterface::QWaylandApplication::xkbContext() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QWaylandApplication has no
+      'xkbContext' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface19QWaylandApplication10xkbContextEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

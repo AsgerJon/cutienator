@@ -129,8 +129,10 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCanFrameProcessor::ParseResult is created at the first use,
-      not by 'QCanFrameProcessor::ParseResult(...)'.
+    - The C++ QCanFrameProcessor::ParseResult is created by
+      'QCanFrameProcessor::ParseResult(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -261,10 +263,9 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QCanFrameProcessor.ParseResult) -> None:
       """
-      Notes what was given, for Qt's
-      'QCanFrameProcessor::ParseResult::ParseResult(const
-      QCanFrameProcessor::ParseResult &other)', which is called at the first
-      use.
+      Calls Qt's 'QCanFrameProcessor::ParseResult::ParseResult(const
+      QCanFrameProcessor::ParseResult &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcanframeprocessor-parseresult.html#ParseResult
@@ -284,6 +285,7 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
               'ritual_ZN18QCanFrameProcessor11ParseResultC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +318,12 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanFrameProcessor'
+
+  #  Qt's '~QCanFrameProcessor()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QCanFrameProcessor behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN18QCanFrameProcessorD1Ev'
 
   #  Fallback Variables
 

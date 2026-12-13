@@ -24,6 +24,13 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QDirIterator: a plain Python object standing in front
   of one C++ QDirIterator.
 
+  Nothing of Qt takes a QDirIterator over once a program made it, so the C++
+  QDirIterator behind a cute one a program made is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes, and its destructor runs then, as it does in C++ at the end of a
+  block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -35,8 +42,8 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDirIterator::~QDirIterator()': the destructor: Python never
-    removes a C++ QDirIterator.
+  - Qt's 'QDirIterator::~QDirIterator()': the destructor: Python removes its
+    C++ QDirIterator by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -46,14 +53,17 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDirIterator is created at the first use, not by
-    'QDirIterator(...)'.
+  - The C++ QDirIterator is created by 'QDirIterator(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QDirIterator.
+  - Python removes the C++ QDirIterator a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   #  The enums Qt writes inside QDirIterator, each a class in here as in C++,
@@ -89,6 +99,11 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
   #  'explicit'. A call given one of these where a QDirIterator is taken
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QDir', 'str',)
+
+  #  Qt's '~QDirIterator()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QDirIterator behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN12QDirIteratorD1Ev'
 
   #  Fallback Variables
 
@@ -197,8 +212,8 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
       flags: IteratorFlags = IteratorFlags.NoIteratorFlags,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDirIterator::QDirIterator(const QDir
-    &dir, IteratorFlags flags)', which is called at the first use.
+    Calls Qt's 'QDirIterator::QDirIterator(const QDir &dir, IteratorFlags
+    flags)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdiriterator.html#QDirIterator
 
@@ -218,6 +233,7 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QDirIteratorC1ERK4QDir6QFlagsINS_12IteratorFlagEE',
         self._valueOf(dir), flags.value,
     ))
+    self._getUglySide()
 
   @overload(str)
   @overload(str, IteratorFlags)
@@ -297,9 +313,9 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
       flags: IteratorFlags = IteratorFlags.NoIteratorFlags,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDirIterator::QDirIterator(const QString
-    &path, const QStringList &nameFilters, QDir::Filters filters,
-    IteratorFlags flags)', which is called at the first use.
+    Calls Qt's 'QDirIterator::QDirIterator(const QString &path, const
+    QStringList &nameFilters, QDir::Filters filters, IteratorFlags flags)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdiriterator.html#QDirIterator
 
@@ -330,6 +346,7 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
         'lterEES7_INS_12IteratorFlagEE',
         path, self._valueOf(nameFilters), filters.value, flags.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

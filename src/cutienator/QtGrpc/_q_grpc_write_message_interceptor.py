@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -154,7 +154,7 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGrpcInterceptionContext, QProtobufMessage)
-  @abstract
+  @AbstractCute
   def onWriteMessage(
       self,
       context: QGrpcInterceptionContext,
@@ -164,9 +164,10 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     QGrpcWriteMessageInterceptor::onWriteMessage(QGrpcInterceptionContext
     &context, QProtobufMessage &message)', an abstract method: a class built
-    on QGrpcWriteMessageInterceptor writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    on QGrpcWriteMessageInterceptor writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpcwritemessageinterceptor.html#onWriteMessage
@@ -181,4 +182,25 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
     message : QProtobufMessage
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGrpcWriteMessageInterceptor, as 'super().onWriteMessage(context,
+      message)': Qt has no 'onWriteMessage' of its own to run.
     """
+    #  void QGrpcWriteMessageInterceptor::onWriteMessage(
+    #      QGrpcInterceptionContext &context, QProtobufMessage &message)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGrpcWriteMessageInterceptor has no
+      'onWriteMessage' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN28QGrpcWriteMessageInterceptor14onWriteMessageER24QGrpcIn'
+        'terceptionContextR16QProtobufMessage',
+        self._addressOf(context), self._addressOf(message),
+    )

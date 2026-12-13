@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import AbstractCute, CuteMixin
 from ..occult import Rituals
 from . import QSGTexture
 
@@ -58,8 +58,8 @@ class QSGDynamicTexture(QSGTexture):
   What to expect
   --------------
 
-  - The C++ QSGDynamicTexture is created at the first use, not by
-    'QSGDynamicTexture(...)'.
+  - The C++ QSGDynamicTexture is created by 'QSGDynamicTexture(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -194,8 +194,8 @@ class QSGDynamicTexture(QSGTexture):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QSGDynamicTexture::QSGDynamicTexture()',
-    which is called at the first use.
+    Calls Qt's 'QSGDynamicTexture::QSGDynamicTexture()' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdynamictexture.html#QSGDynamicTexture
@@ -225,14 +225,32 @@ class QSGDynamicTexture(QSGTexture):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def updateTexture(self) -> bool:
     """
     Qt's 'bool QSGDynamicTexture::updateTexture()', an abstract method: a
     class built on QSGDynamicTexture writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdynamictexture.html#updateTexture
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGDynamicTexture,
+      as 'super().updateTexture()': Qt has no 'updateTexture' of its own to
+      run.
     """
+    #  bool QSGDynamicTexture::updateTexture()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGDynamicTexture has no 'updateTexture' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN17QSGDynamicTexture13updateTextureEv',
+    )

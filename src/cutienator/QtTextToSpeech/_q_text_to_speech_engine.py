@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QTextToSpeech, QVoice
@@ -74,8 +74,8 @@ class QTextToSpeechEngine(QObject):
   What to expect
   --------------
 
-  - The C++ QTextToSpeechEngine is created at the first use, not by
-    'QTextToSpeechEngine(...)'.
+  - The C++ QTextToSpeechEngine is created by 'QTextToSpeechEngine(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -421,13 +421,14 @@ class QTextToSpeechEngine(QObject):
       ritual = 'ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv'
     return QTextToSpeech.Capabilities(self.uglySide.call(ritual))
 
-  @abstract
+  @AbstractCute
   def availableLocales(self) -> QList[QLocale]:
     """
     Qt's 'QList<QLocale> QTextToSpeechEngine::availableLocales() const', an
     abstract method: a class built on QTextToSpeechEngine writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#availableLocales
@@ -437,15 +438,35 @@ class QTextToSpeechEngine(QObject):
 
     QList[QLocale]
       A new cute list around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().availableLocales()': Qt has no
+      'availableLocales' of its own to run.
+    """
+    #  QList<QLocale> QTextToSpeechEngine::availableLocales() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'availableLocales' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK19QTextToSpeechEngine16availableLocalesEv',
+    )
+    from ..QtCore import QLocale
+    return QList[QLocale]._cuteOwning(address)
+
+  @AbstractCute
   def availableVoices(self) -> QList[QVoice]:
     """
     Qt's 'QList<QVoice> QTextToSpeechEngine::availableVoices() const', an
     abstract method: a class built on QTextToSpeechEngine writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#availableVoices
@@ -455,37 +476,88 @@ class QTextToSpeechEngine(QObject):
 
     QList[QVoice]
       A new cute list around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().availableVoices()': Qt has no
+      'availableVoices' of its own to run.
+    """
+    #  QList<QVoice> QTextToSpeechEngine::availableVoices() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'availableVoices' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK19QTextToSpeechEngine15availableVoicesEv',
+    )
+    return QList[QVoice]._cuteOwning(address)
+
+  @AbstractCute
   def rate(self) -> float:
     """
     Qt's 'double QTextToSpeechEngine::rate() const', an abstract method: a
     class built on QTextToSpeechEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#rate
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().rate()': Qt has no 'rate' of its own
+      to run.
+    """
+    #  double QTextToSpeechEngine::rate() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'rate' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK19QTextToSpeechEngine4rateEv')
+
+  @AbstractCute
   def pitch(self) -> float:
     """
     Qt's 'double QTextToSpeechEngine::pitch() const', an abstract method: a
     class built on QTextToSpeechEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#pitch
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().pitch()': Qt has no 'pitch' of its own
+      to run.
+    """
+    #  double QTextToSpeechEngine::pitch() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'pitch' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK19QTextToSpeechEngine5pitchEv')
+
+  @AbstractCute
   def locale(self) -> QLocale:
     """
     Qt's 'QLocale QTextToSpeechEngine::locale() const', an abstract method: a
     class built on QTextToSpeechEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#locale
 
@@ -494,26 +566,60 @@ class QTextToSpeechEngine(QObject):
 
     QLocale
       A new cute QLocale around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().locale()': Qt has no 'locale' of its
+      own to run.
+    """
+    #  QLocale QTextToSpeechEngine::locale() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'locale' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK19QTextToSpeechEngine6localeEv')
+    from ..QtCore import QLocale
+    return QLocale._cuteOwning(address)
+
+  @AbstractCute
   def volume(self) -> float:
     """
     Qt's 'double QTextToSpeechEngine::volume() const', an abstract method: a
     class built on QTextToSpeechEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#volume
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().volume()': Qt has no 'volume' of its
+      own to run.
+    """
+    #  double QTextToSpeechEngine::volume() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'volume' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK19QTextToSpeechEngine6volumeEv')
+
+  @AbstractCute
   def voice(self) -> QVoice:
     """
     Qt's 'QVoice QTextToSpeechEngine::voice() const', an abstract method: a
     class built on QTextToSpeechEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#voice
 
@@ -522,15 +628,32 @@ class QTextToSpeechEngine(QObject):
 
     QVoice
       A new cute QVoice around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().voice()': Qt has no 'voice' of its own
+      to run.
+    """
+    #  QVoice QTextToSpeechEngine::voice() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'voice' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK19QTextToSpeechEngine5voiceEv')
+    return QVoice._cuteOwning(address)
+
+  @AbstractCute
   def state(self) -> QTextToSpeech.State:
     """
     Qt's 'QTextToSpeech::State QTextToSpeechEngine::state() const', an
     abstract method: a class built on QTextToSpeechEngine writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#state
 
@@ -541,15 +664,33 @@ class QTextToSpeechEngine(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QTextToSpeech.State(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().state()': Qt has no 'state' of its own
+      to run.
+    """
+    #  QTextToSpeech::State QTextToSpeechEngine::state() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'state' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QTextToSpeech.State(self.uglySide.call(
+        'ritual_ZNK19QTextToSpeechEngine5stateEv',
+    ))
+
+  @AbstractCute
   def errorReason(self) -> QTextToSpeech.ErrorReason:
     """
     Qt's 'QTextToSpeech::ErrorReason QTextToSpeechEngine::errorReason()
     const', an abstract method: a class built on QTextToSpeechEngine writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#errorReason
@@ -561,15 +702,33 @@ class QTextToSpeechEngine(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QTextToSpeech.ErrorReason(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().errorReason()': Qt has no
+      'errorReason' of its own to run.
+    """
+    #  QTextToSpeech::ErrorReason QTextToSpeechEngine::errorReason() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'errorReason' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QTextToSpeech.ErrorReason(self.uglySide.call(
+        'ritual_ZNK19QTextToSpeechEngine11errorReasonEv',
+    ))
+
+  @AbstractCute
   def errorString(self) -> str:
     """
     Qt's 'QString QTextToSpeechEngine::errorString() const', an abstract
     method: a class built on QTextToSpeechEngine writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#errorString
@@ -579,20 +738,38 @@ class QTextToSpeechEngine(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().errorString()': Qt has no
+      'errorString' of its own to run.
     """
+    #  QString QTextToSpeechEngine::errorString() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'errorString' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK19QTextToSpeechEngine11errorStringEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  @abstract
+  @AbstractCute
   def setRate(self, rate: float) -> bool:
     """
     Qt's 'bool QTextToSpeechEngine::setRate(double rate)', an abstract
     method: a class built on QTextToSpeechEngine writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#setRate
 
@@ -601,16 +778,34 @@ class QTextToSpeechEngine(QObject):
 
     rate : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().setRate(rate)': Qt has no 'setRate' of
+      its own to run.
     """
+    #  bool QTextToSpeechEngine::setRate(double rate)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'setRate' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine7setRateEd', rate,
+    )
 
   @overload(float)
-  @abstract
+  @AbstractCute
   def setPitch(self, pitch: float) -> bool:
     """
     Qt's 'bool QTextToSpeechEngine::setPitch(double pitch)', an abstract
     method: a class built on QTextToSpeechEngine writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#setPitch
 
@@ -619,16 +814,34 @@ class QTextToSpeechEngine(QObject):
 
     pitch : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().setPitch(pitch)': Qt has no 'setPitch'
+      of its own to run.
     """
+    #  bool QTextToSpeechEngine::setPitch(double pitch)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'setPitch' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine8setPitchEd', pitch,
+    )
 
   @overload(QLocale)
-  @abstract
+  @AbstractCute
   def setLocale(self, locale: QLocale) -> bool:
     """
     Qt's 'bool QTextToSpeechEngine::setLocale(const QLocale &locale)', an
     abstract method: a class built on QTextToSpeechEngine writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#setLocale
 
@@ -638,16 +851,35 @@ class QTextToSpeechEngine(QObject):
     locale : QLocale
       Passed on as a value: Qt reads the C++ QLocale, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().setLocale(locale)': Qt has no
+      'setLocale' of its own to run.
     """
+    #  bool QTextToSpeechEngine::setLocale(const QLocale &locale)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'setLocale' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine9setLocaleERK7QLocale',
+        self._valueOf(locale),
+    )
 
   @overload(float)
-  @abstract
+  @AbstractCute
   def setVolume(self, volume: float) -> bool:
     """
     Qt's 'bool QTextToSpeechEngine::setVolume(double volume)', an abstract
     method: a class built on QTextToSpeechEngine writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#setVolume
 
@@ -656,16 +888,34 @@ class QTextToSpeechEngine(QObject):
 
     volume : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().setVolume(volume)': Qt has no
+      'setVolume' of its own to run.
     """
+    #  bool QTextToSpeechEngine::setVolume(double volume)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'setVolume' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine9setVolumeEd', volume,
+    )
 
   @overload(QVoice)
-  @abstract
+  @AbstractCute
   def setVoice(self, voice: QVoice) -> bool:
     """
     Qt's 'bool QTextToSpeechEngine::setVoice(const QVoice &voice)', an
     abstract method: a class built on QTextToSpeechEngine writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#setVoice
 
@@ -675,7 +925,25 @@ class QTextToSpeechEngine(QObject):
     voice : QVoice
       Passed on as a value: Qt reads the C++ QVoice, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().setVoice(voice)': Qt has no 'setVoice'
+      of its own to run.
     """
+    #  bool QTextToSpeechEngine::setVoice(const QVoice &voice)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'setVoice' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine8setVoiceERK6QVoice',
+        self._valueOf(voice),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -694,9 +962,8 @@ class QTextToSpeechEngine(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#QTextToSpeechEngine
@@ -735,13 +1002,14 @@ class QTextToSpeechEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def say(self, text: str) -> None:
     """
     Qt's 'void QTextToSpeechEngine::say(const QString &text)', an abstract
     method: a class built on QTextToSpeechEngine writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#say
 
@@ -750,16 +1018,32 @@ class QTextToSpeechEngine(QObject):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().say(text)': Qt has no 'say' of its own
+      to run.
     """
+    #  void QTextToSpeechEngine::say(const QString &text)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'say' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN19QTextToSpeechEngine3sayERK7QString', text)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def synthesize(self, text: str) -> None:
     """
     Qt's 'void QTextToSpeechEngine::synthesize(const QString &text)', an
     abstract method: a class built on QTextToSpeechEngine writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#synthesize
@@ -769,16 +1053,35 @@ class QTextToSpeechEngine(QObject):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().synthesize(text)': Qt has no
+      'synthesize' of its own to run.
     """
+    #  void QTextToSpeechEngine::synthesize(const QString &text)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'synthesize' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine10synthesizeERK7QString', text,
+    )
 
   @overload(QTextToSpeech.BoundaryHint)
-  @abstract
+  @AbstractCute
   def stop(self, boundaryHint: QTextToSpeech.BoundaryHint) -> None:
     """
     Qt's 'void QTextToSpeechEngine::stop(QTextToSpeech::BoundaryHint
     boundaryHint)', an abstract method: a class built on QTextToSpeechEngine
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#stop
 
@@ -787,16 +1090,38 @@ class QTextToSpeechEngine(QObject):
 
     boundaryHint : QTextToSpeech.BoundaryHint
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().stop(boundaryHint)': Qt has no 'stop'
+      of its own to run.
     """
+    #  void QTextToSpeechEngine::stop(QTextToSpeech::BoundaryHint
+    #      boundaryHint)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'stop' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine4stopEN13QTextToSpeech12BoundaryHint'
+        'E',
+        boundaryHint.value,
+    )
 
   @overload(QTextToSpeech.BoundaryHint)
-  @abstract
+  @AbstractCute
   def pause(self, boundaryHint: QTextToSpeech.BoundaryHint) -> None:
     """
     Qt's 'void QTextToSpeechEngine::pause(QTextToSpeech::BoundaryHint
     boundaryHint)', an abstract method: a class built on QTextToSpeechEngine
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#pause
 
@@ -805,18 +1130,54 @@ class QTextToSpeechEngine(QObject):
 
     boundaryHint : QTextToSpeech.BoundaryHint
       Passed on as its number.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().pause(boundaryHint)': Qt has no
+      'pause' of its own to run.
+    """
+    #  void QTextToSpeechEngine::pause(QTextToSpeech::BoundaryHint
+    #      boundaryHint)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'pause' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN19QTextToSpeechEngine5pauseEN13QTextToSpeech12BoundaryHin'
+        'tE',
+        boundaryHint.value,
+    )
+
+  @AbstractCute
   def resume(self) -> None:
     """
     Qt's 'void QTextToSpeechEngine::resume()', an abstract method: a class
-    built on QTextToSpeechEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QTextToSpeechEngine writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeechengine.html#resume
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextToSpeechEngine, as 'super().resume()': Qt has no 'resume' of its
+      own to run.
     """
+    #  void QTextToSpeechEngine::resume()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextToSpeechEngine has no 'resume' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN19QTextToSpeechEngine6resumeEv')
 
   @overload(QTextToSpeech.State)
   def stateChanged(self, state: QTextToSpeech.State) -> None:

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -158,14 +158,15 @@ class QModbusTcpConnectionObserver(CuteMixin, metaclass=MetaCute):
 
   @overload(QTcpSocket)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def acceptNewConnection(self, newClient: Optional[QTcpSocket]) -> bool:
     """
     Qt's 'bool QModbusTcpConnectionObserver::acceptNewConnection(QTcpSocket
     *newClient)', an abstract method: a class built on
-    QModbusTcpConnectionObserver writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QModbusTcpConnectionObserver writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbustcpconnectionobserver.html
@@ -176,4 +177,26 @@ class QModbusTcpConnectionObserver(CuteMixin, metaclass=MetaCute):
     newClient : Optional[QTcpSocket]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QModbusTcpConnectionObserver, as
+      'super().acceptNewConnection(newClient)': Qt has no
+      'acceptNewConnection' of its own to run.
     """
+    #  bool QModbusTcpConnectionObserver::acceptNewConnection(QTcpSocket
+    #      *newClient)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QModbusTcpConnectionObserver has no
+      'acceptNewConnection' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN28QModbusTcpConnectionObserver19acceptNewConnectionEP10QT'
+        'cpSocket',
+        self._addressOf(newClient),
+    )

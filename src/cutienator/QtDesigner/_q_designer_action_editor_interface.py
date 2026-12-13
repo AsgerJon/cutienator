@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtWidgets import QWidget
@@ -69,8 +69,9 @@ class QDesignerActionEditorInterface(QWidget):
   What to expect
   --------------
 
-  - The C++ QDesignerActionEditorInterface is created at the first use, not
-    by 'QDesignerActionEditorInterface(...)'.
+  - The C++ QDesignerActionEditorInterface is created by
+    'QDesignerActionEditorInterface(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -243,7 +244,7 @@ class QDesignerActionEditorInterface(QWidget):
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
@@ -252,8 +253,9 @@ class QDesignerActionEditorInterface(QWidget):
     Qt's 'void QDesignerActionEditorInterface::setFormWindow(
     QDesignerFormWindowInterface *formWindow)', an abstract method: a class
     built on QDesignerActionEditorInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html#setFormWindow
@@ -264,7 +266,28 @@ class QDesignerActionEditorInterface(QWidget):
     formWindow : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerActionEditorInterface, as 'super().setFormWindow(formWindow)':
+      Qt has no 'setFormWindow' of its own to run.
     """
+    #  void QDesignerActionEditorInterface::setFormWindow(
+    #      QDesignerFormWindowInterface *formWindow)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerActionEditorInterface has no
+      'setFormWindow' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN30QDesignerActionEditorInterface13setFormWindowEP28QDesig'
+        'nerFormWindowInterface',
+        self._addressOf(formWindow),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,9 +311,10 @@ class QDesignerActionEditorInterface(QWidget):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDesignerActionEditorInterface::QDesignerActionEditorInterface(QWidget
-    *parent, Qt::WindowFlags flags)', which is called at the first use.
+    *parent, Qt::WindowFlags flags)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html
@@ -338,14 +362,15 @@ class QDesignerActionEditorInterface(QWidget):
 
   @overload(QAction)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def manageAction(self, action: Optional[QAction]) -> None:
     """
     Qt's 'void QDesignerActionEditorInterface::manageAction(QAction
     *action)', an abstract method: a class built on
-    QDesignerActionEditorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerActionEditorInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html#manageAction
@@ -356,18 +381,38 @@ class QDesignerActionEditorInterface(QWidget):
     action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerActionEditorInterface, as 'super().manageAction(action)': Qt
+      has no 'manageAction' of its own to run.
     """
+    #  void QDesignerActionEditorInterface::manageAction(QAction *action)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerActionEditorInterface has no
+      'manageAction' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN30QDesignerActionEditorInterface12manageActionEP7QAction',
+        self._addressOf(action),
+    )
 
   @overload(QAction)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def unmanageAction(self, action: Optional[QAction]) -> None:
     """
     Qt's 'void QDesignerActionEditorInterface::unmanageAction(QAction
     *action)', an abstract method: a class built on
-    QDesignerActionEditorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerActionEditorInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneractioneditorinterface.html#unmanageAction
@@ -378,4 +423,24 @@ class QDesignerActionEditorInterface(QWidget):
     action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerActionEditorInterface, as 'super().unmanageAction(action)': Qt
+      has no 'unmanageAction' of its own to run.
     """
+    #  void QDesignerActionEditorInterface::unmanageAction(QAction *action)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerActionEditorInterface has no
+      'unmanageAction' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN30QDesignerActionEditorInterface14unmanageActionEP7QActio'
+        'n',
+        self._addressOf(action),
+    )

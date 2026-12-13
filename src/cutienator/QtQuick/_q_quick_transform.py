@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -67,8 +67,8 @@ class QQuickTransform(QObject):
   What to expect
   --------------
 
-  - The C++ QQuickTransform is created at the first use, not by
-    'QQuickTransform(...)'.
+  - The C++ QQuickTransform is created by 'QQuickTransform(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -205,8 +205,8 @@ class QQuickTransform(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickTransform::QQuickTransform(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QQuickTransform::QQuickTransform(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktransform.html#QQuickTransform
@@ -288,13 +288,14 @@ class QQuickTransform(QObject):
 
   @overload(QMatrix4x4)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def applyTo(self, matrix: Optional[QMatrix4x4]) -> None:
     """
     Qt's 'void QQuickTransform::applyTo(QMatrix4x4 *matrix) const', an
     abstract method: a class built on QQuickTransform writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qquicktransform.html#applyTo
 
@@ -304,7 +305,24 @@ class QQuickTransform(QObject):
     matrix : Optional[QMatrix4x4]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QQuickTransform,
+      as 'super().applyTo(matrix)': Qt has no 'applyTo' of its own to run.
     """
+    #  void QQuickTransform::applyTo(QMatrix4x4 *matrix) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickTransform has no 'applyTo' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK15QQuickTransform7applyToEP10QMatrix4x4',
+        self._addressOf(matrix),
+    )
 
   def update(self) -> None:
     """

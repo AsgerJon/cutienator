@@ -21,6 +21,13 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QTemporaryDir: a plain Python object standing in
   front of one C++ QTemporaryDir.
 
+  Nothing of Qt takes a QTemporaryDir over once a program made it, so the C++
+  QTemporaryDir behind a cute one a program made is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes, and its destructor runs then, as it does in C++ at the end of a
+  block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -36,8 +43,8 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QTemporaryDir &QTemporaryDir::operator=(QTemporaryDir &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QTemporaryDir::~QTemporaryDir()': the destructor: Python never
-    removes a C++ QTemporaryDir.
+  - Qt's 'QTemporaryDir::~QTemporaryDir()': the destructor: Python removes
+    its C++ QTemporaryDir by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -54,7 +61,9 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QTemporaryDir.
+  - Python removes the C++ QTemporaryDir a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -68,6 +77,11 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTemporaryDir'
+
+  #  Qt's '~QTemporaryDir()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QTemporaryDir behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN13QTemporaryDirD1Ev'
 
   #  Fallback Variables
 

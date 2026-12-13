@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import AbstractCute, WAIT
 from ..occult import Rituals
 from . import QSensorFilter
 
@@ -165,13 +165,14 @@ class QTapFilter(QSensorFilter):
 
   @overload(QTapReading)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def filter(self, reading: Optional[QTapReading]) -> bool:
     """
     Qt's 'bool QTapFilter::filter(QTapReading *reading)', an abstract method:
-    a class built on QTapFilter writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    a class built on QTapFilter writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtapfilter.html#filter
 
@@ -181,7 +182,24 @@ class QTapFilter(QSensorFilter):
     reading : Optional[QTapReading]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QTapFilter, as
+      'super().filter(reading)': Qt has no 'filter' of its own to run.
     """
+    #  bool QTapFilter::filter(QTapReading *reading)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTapFilter has no 'filter' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN10QTapFilter6filterEP11QTapReading',
+        self._addressOf(reading),
+    )
 
   @overload(QSensorReading)
   def filter(self, reading: Optional[QSensorReading]) -> bool:

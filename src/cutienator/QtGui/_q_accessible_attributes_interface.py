@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QAccessible
@@ -106,14 +106,15 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def attributeKeys(self) -> QList[QAccessible.Attribute]:
     """
     Qt's 'QList<QAccessible::Attribute>
     QAccessibleAttributesInterface::attributeKeys() const', an abstract
     method: a class built on QAccessibleAttributesInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleattributesinterface.html#attributeKeys
@@ -123,18 +124,40 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
 
     QList[QAccessible.Attribute]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleAttributesInterface, as 'super().attributeKeys()': Qt has no
+      'attributeKeys' of its own to run.
     """
+    #  QList<QAccessible::Attribute>
+    #      QAccessibleAttributesInterface::attributeKeys() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleAttributesInterface has no
+      'attributeKeys' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QAccessibleAttributesInterface',
+        'ritual_ZNK30QAccessibleAttributesInterface13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
-  @abstract
+  @AbstractCute
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:
     """
     Qt's 'QVariant
     QAccessibleAttributesInterface::attributeValue(QAccessible::Attribute
     key) const', an abstract method: a class built on
-    QAccessibleAttributesInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAccessibleAttributesInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleattributesinterface.html#attributeValue
@@ -150,7 +173,31 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleAttributesInterface, as 'super().attributeValue(key)': Qt
+      has no 'attributeValue' of its own to run.
     """
+    #  QVariant QAccessibleAttributesInterface::attributeValue(QAccessible::
+    #      Attribute key) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleAttributesInterface has no
+      'attributeValue' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QAccessibleAttributesInterface',
+        'ritual_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAcc'
+        'essible9AttributeE',
+        key.value,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

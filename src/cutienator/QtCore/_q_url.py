@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QHash, QList, QMultiMap, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QByteArray, QByteArrayView, QUrlQuery
 else:
@@ -1687,37 +1687,29 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     )
     return QUrl._cuteOwning(address)
 
-  def data_ptr(self) -> Optional[int]:
+  @staticmethod
+  def data_ptr(*__, **_) -> Never:
     """
-    Calls Qt's 'DataPtr &QUrl::data_ptr()', where 'DataPtr' is
-    'QUrlPrivate *', the QUrl's pointer to its data, and gives where that
-    data is, as a number; None where the QUrl has none, as 'QUrl()'.
-    Written by hand on 2026-12-12, on the ritual RitualGenerator writes,
-    'ritual_ZN4QUrl8data_ptrEv', which gives where the pointer is: the
-    pointer is read there.
+    Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', the QUrl's
+    pointer to its own data.
 
-    Qt declares QUrlPrivate inside 'qurl.cpp' alone, so C++ outside Qt
-    can do with it what Python can: hold the address and compare it.
-    Two QUrl give the same while they share their data, as a copy does
-    until one of them is changed:
-
-      url = QUrl('https://qt.io')
-      copy = QUrl(url)
-      url.data_ptr() == copy.data_ptr()  # True
-
-    C++ may also write through the reference Qt gives, and put another
-    QUrlPrivate in the place of the QUrl's own; Python has no way to,
-    and nothing outside Qt has a QUrlPrivate to put there.
-
-    Returns
-    -------
-
-    Optional[int]
-      The address of the QUrlPrivate of this QUrl, None for none.
+    Edited by hand on 2026-12-13: a stub, as 'data_ptr' of QUrlQuery,
+    QByteArray, QString and the other classes that have one. Qt marks the
+    function internal in its documentation, so it is no part of Qt's
+    public API, and a pointer of Qt to its own data is the inside of a
+    class, nothing for Python (ruling (b) of the ledger's row 4). On
+    2026-12-12 it gave the address of the QUrlPrivate as a number, against
+    that ruling. QUrlPrivate is defined in qurl.cpp alone, so nothing
+    reads through the pointer; read and write what it holds through the
+    QUrl's own functions.
     """
-    #  DataPtr &QUrl::data_ptr()
-    place = self.uglySide.call('ritual_ZN4QUrl8data_ptrEv')
-    return ctypes.c_void_p.from_address(place).value
+    raise NotImplementedError(
+        "'QUrl.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QUrl::data_ptr()' gives Qt's own d pointer, 'QUrlPrivate *', the "
+        "inside of the QUrl: Qt marks the function internal, and "
+        "QUrlPrivate is defined in qurl.cpp alone, so nothing on Qt's "
+        "public API reads through it. Read and write what it holds through "
+        "the QUrl's own functions, as 'toString' and 'setUrl'.")
 
   def matches(self, url: QUrl, options: Any) -> bool:
     """

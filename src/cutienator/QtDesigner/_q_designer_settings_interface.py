@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -141,13 +141,15 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def contains(self, key: str) -> bool:
     """
     Qt's 'bool QDesignerSettingsInterface::contains(const QString &key)
     const', an abstract method: a class built on QDesignerSettingsInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#contains
@@ -157,17 +159,35 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
 
     key : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerSettingsInterface, as 'super().contains(key)': Qt has no
+      'contains' of its own to run.
     """
+    #  bool QDesignerSettingsInterface::contains(const QString &key) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerSettingsInterface has no 'contains' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerSettingsInterface8containsERK7QString', key,
+    )
 
   @overload(str, QVariant)
-  @abstract
+  @AbstractCute
   def value(self, key: str, defaultValue: QVariant) -> QVariant:
     """
     Qt's 'QVariant QDesignerSettingsInterface::value(const QString &key,
     const QVariant &defaultValue) const', an abstract method: a class built
-    on QDesignerSettingsInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    on QDesignerSettingsInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#value
@@ -187,21 +207,43 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerSettingsInterface, as 'super().value(key, defaultValue)': Qt
+      has no 'value' of its own to run.
     """
+    #  QVariant QDesignerSettingsInterface::value(const QString &key, const
+    #      QVariant &defaultValue) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerSettingsInterface has no 'value' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK26QDesignerSettingsInterface5valueERK7QStringRK8QVariant',
+        key, self._valueOf(defaultValue),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QVariant)
-  @abstract
+  @AbstractCute
   def setValue(self, key: str, value: QVariant) -> None:
     """
     Qt's 'void QDesignerSettingsInterface::setValue(const QString &key, const
     QVariant &value)', an abstract method: a class built on
-    QDesignerSettingsInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerSettingsInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#setValue
@@ -215,7 +257,27 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerSettingsInterface, as 'super().setValue(key, value)': Qt has
+      no 'setValue' of its own to run.
     """
+    #  void QDesignerSettingsInterface::setValue(const QString &key, const
+    #      QVariant &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerSettingsInterface has no 'setValue' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN26QDesignerSettingsInterface8setValueERK7QStringRK8QVaria'
+        'nt',
+        key, self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,14 +327,15 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def beginGroup(self, prefix: str) -> None:
     """
     Qt's 'void QDesignerSettingsInterface::beginGroup(const QString
     &prefix)', an abstract method: a class built on
-    QDesignerSettingsInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerSettingsInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#beginGroup
@@ -282,28 +345,63 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
 
     prefix : str
       Passed on as it is: a QString is made of it for the call.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerSettingsInterface, as 'super().beginGroup(prefix)': Qt has no
+      'beginGroup' of its own to run.
+    """
+    #  void QDesignerSettingsInterface::beginGroup(const QString &prefix)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerSettingsInterface has no 'beginGroup' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN26QDesignerSettingsInterface10beginGroupERK7QString',
+        prefix,
+    )
+
+  @AbstractCute
   def endGroup(self) -> None:
     """
     Qt's 'void QDesignerSettingsInterface::endGroup()', an abstract method: a
     class built on QDesignerSettingsInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#endGroup
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerSettingsInterface, as 'super().endGroup()': Qt has no
+      'endGroup' of its own to run.
     """
+    #  void QDesignerSettingsInterface::endGroup()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerSettingsInterface has no 'endGroup' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN26QDesignerSettingsInterface8endGroupEv')
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def remove(self, key: str) -> None:
     """
     Qt's 'void QDesignerSettingsInterface::remove(const QString &key)', an
     abstract method: a class built on QDesignerSettingsInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignersettingsinterface.html#remove
@@ -313,4 +411,21 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
 
     key : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerSettingsInterface, as 'super().remove(key)': Qt has no
+      'remove' of its own to run.
     """
+    #  void QDesignerSettingsInterface::remove(const QString &key)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerSettingsInterface has no 'remove' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN26QDesignerSettingsInterface6removeERK7QString', key,
+    )

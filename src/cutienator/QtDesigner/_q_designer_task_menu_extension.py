@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -128,13 +128,14 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def taskActions(self) -> QList[QAction]:
     """
     Qt's 'QList<QAction *> QDesignerTaskMenuExtension::taskActions() const',
     an abstract method: a class built on QDesignerTaskMenuExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignertaskmenuextension.html#taskActions
@@ -144,7 +145,26 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
 
     QList[QAction]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerTaskMenuExtension, as 'super().taskActions()': Qt has no
+      'taskActions' of its own to run.
     """
+    #  QList<QAction *> QDesignerTaskMenuExtension::taskActions() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerTaskMenuExtension has no 'taskActions'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK26QDesignerTaskMenuExtension11taskActionsEv',
+    )
+    from ..QtGui import QAction
+    return QList[QAction]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

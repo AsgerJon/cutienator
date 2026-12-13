@@ -15,11 +15,11 @@ QWindowsMimeConverter binding of the Qt C++
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-
-from worktoy.dispatch import abstract, overload
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from worktoy.dispatch import overload
+
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -224,136 +224,17 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  #  Written by hand on 2026-12-12, with 'object' in the place of the
-  #  QMimeData: a signature naming the waiting QMimeData would hide the
-  #  declaration from worktoy's 'ABCMeta' as the class is made, and no
-  #  object would be refused; see QAbstractNativeEventFilter.
-  @overload(bytes, object)
-  @abstract
-  def canConvertFromMime(
-      self,
-      formatetc: bytes,
-      mimeData: Optional[QMimeData],
-  ) -> bool:
-    """
-    Qt's 'bool QWindowsMimeConverter::canConvertFromMime(const FORMATETC
-    &formatetc, const QMimeData *mimeData) const', an abstract method: a
-    class built on QWindowsMimeConverter writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten. Written by hand on 2026-12-12.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#canConvertFromMime
-
-    Parameters
-    ----------
-
-    formatetc : bytes
-      Windows' FORMATETC Qt hands, a copy of the whole struct, as many
-      bytes as C++'s 'sizeof(FORMATETC)'.
-
-    mimeData : Optional[QMimeData]
-      The cute object standing for the QMimeData Qt hands, which Qt keeps
-      owning. None where Qt hands none.
-
-    Returns
-    -------
-
-    bool
-      Whether the converter can convert the data to the format.
-    """
-
-  @overload(bytes, object, int)
-  @overload(bytes, object, NoneType)
-  @abstract
-  def convertFromMime(
-      self,
-      formatetc: bytes,
-      mimeData: Optional[QMimeData],
-      pmedium: Optional[int],
-  ) -> bool:
-    """
-    Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC
-    &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const', an
-    abstract method: a class built on QWindowsMimeConverter writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten. Written by hand on 2026-12-12.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#convertFromMime
-
-    Parameters
-    ----------
-
-    formatetc : bytes
-      Windows' FORMATETC Qt hands, a copy of the whole struct, as many
-      bytes as C++'s 'sizeof(FORMATETC)'.
-
-    mimeData : Optional[QMimeData]
-      The cute object standing for the QMimeData Qt hands, which Qt keeps
-      owning. None where Qt hands none.
-
-    pmedium : Optional[int]
-      The address of Windows' STGMEDIUM Qt hands to fill, a whole number,
-      as a 'c_void_p' of ctypes holds it: the function writes the data it
-      converted there itself, as C++ does. None where Qt hands no address.
-
-    Returns
-    -------
-
-    bool
-      Whether the conversion was made.
-    """
-
-  @overload(str, object)
-  @abstract
-  def formatsForMime(
-      self,
-      mimeType: str,
-      mimeData: Optional[QMimeData],
-  ) -> List[bytes]:
-    """
-    Qt's 'QList<FORMATETC> QWindowsMimeConverter::formatsForMime(const
-    QString &mimeType, const QMimeData *mimeData) const', an abstract
-    method: a class built on QWindowsMimeConverter writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten. Written by hand on 2026-12-12: no cute class holds
-    Windows' FORMATETC, so the function gives a list of the bytes of each,
-    which '_handFormatsToQt' makes Qt's QList<FORMATETC> of.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#formatsForMime
-
-    Parameters
-    ----------
-
-    mimeType : str
-      The text Qt hands.
-
-    mimeData : Optional[QMimeData]
-      The cute object standing for the QMimeData Qt hands, which Qt keeps
-      owning. None where Qt hands none.
-
-    Returns
-    -------
-
-    List[bytes]
-      For each format of Windows the data can be given in, the bytes of
-      its FORMATETC, as many as C++'s 'sizeof(FORMATETC)'; any iterable of
-      'bytes', 'bytearray' or 'memoryview' is taken. An empty list for
-      none.
-    """
-
   @overload(str, int)
   @overload(str, NoneType)
-  @abstract
+  @AbstractCute
   def canConvertToMime(self, mimeType: str, pDataObj: Optional[int]) -> bool:
     """
     Qt's 'bool QWindowsMimeConverter::canConvertToMime(const QString
     &mimeType, IDataObject *pDataObj) const', an abstract method: a class
-    built on QWindowsMimeConverter writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QWindowsMimeConverter writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwindowsmimeconverter.html#canConvertToMime
@@ -367,11 +248,31 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     pDataObj : Optional[int]
       The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
       it. None where Qt hands no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWindowsMimeConverter, as 'super().canConvertToMime(mimeType,
+      pDataObj)': Qt has no 'canConvertToMime' of its own to run.
     """
+    #  bool QWindowsMimeConverter::canConvertToMime(const QString &mimeType,
+    #      IDataObject *pDataObj) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QWindowsMimeConverter has no 'canConvertToMime'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK21QWindowsMimeConverter16canConvertToMimeERK7QStringP11I'
+        'DataObject',
+        mimeType, pDataObj,
+    )
 
   @overload(str, int, object)
   @overload(str, NoneType, object)
-  @abstract
+  @AbstractCute
   def convertToMime(
       self,
       mimeType: str,
@@ -382,8 +283,9 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     Qt's 'QVariant QWindowsMimeConverter::convertToMime(const QString
     &mimeType, IDataObject *pDataObj, QMetaType preferredType) const', an
     abstract method: a class built on QWindowsMimeConverter writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwindowsmimeconverter.html#convertToMime
@@ -407,35 +309,29 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWindowsMimeConverter, as 'super().convertToMime(mimeType, pDataObj,
+      preferredType)': Qt has no 'convertToMime' of its own to run.
     """
-
-  @overload(bytes)
-  @abstract
-  def mimeForFormat(self, formatetc: bytes) -> str:
-    """
-    Qt's 'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC
-    &formatetc) const', an abstract method: a class built on
-    QWindowsMimeConverter writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
-    Written by hand on 2026-12-12.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#mimeForFormat
-
-    Parameters
-    ----------
-
-    formatetc : bytes
-      Windows' FORMATETC Qt hands, a copy of the whole struct, as many
-      bytes as C++'s 'sizeof(FORMATETC)'.
-
-    Returns
-    -------
-
-    str
-      The MIME type made of the format, or an empty text where the
-      converter does not take the format.
-    """
+    #  QVariant QWindowsMimeConverter::convertToMime(const QString &mimeType,
+    #      IDataObject *pDataObj, QMetaType preferredType) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QWindowsMimeConverter has no 'convertToMime' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK21QWindowsMimeConverter13convertToMimeERK7QStringP11IDat'
+        'aObject9QMetaType',
+        mimeType, pDataObj, self._valueOf(preferredType),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,26 +399,6 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWindowsMimeConverter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QWindowsMimeConverterC1Ev'))
     self._getUglySide()
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def _handFormatsToQt(
       self,
@@ -622,3 +498,191 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
       name = '_handFormatsToQt'
     return super(QWindowsMimeConverter, cls)._createTakenCall(
         name, gives, takes)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Written by hand on 2026-12-12, with 'object' in the place of the
+  #  QMimeData: a signature naming the waiting QMimeData would hide the
+  #  declaration from worktoy's 'ABCMeta' as the class is made, and no
+  #  object would be refused; see QAbstractNativeEventFilter.
+  @overload(bytes, object)
+  @AbstractCute
+  def canConvertFromMime(
+      self,
+      formatetc: bytes,
+      mimeData: Optional[QMimeData],
+  ) -> bool:
+    """
+    Qt's 'bool QWindowsMimeConverter::canConvertFromMime(const FORMATETC
+    &formatetc, const QMimeData *mimeData) const', an abstract method: a
+    class built on QWindowsMimeConverter writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten. Written by hand on 2026-12-12.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#canConvertFromMime
+
+    Parameters
+    ----------
+
+    formatetc : bytes
+      Windows' FORMATETC Qt hands, a copy of the whole struct, as many
+      bytes as C++'s 'sizeof(FORMATETC)'.
+
+    mimeData : Optional[QMimeData]
+      The cute object standing for the QMimeData Qt hands, which Qt keeps
+      owning. None where Qt hands none.
+
+    Returns
+    -------
+
+    bool
+      Whether the converter can convert the data to the format.
+    """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'canConvertFromMime'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
+
+  @overload(bytes, object, int)
+  @overload(bytes, object, NoneType)
+  @AbstractCute
+  def convertFromMime(
+      self,
+      formatetc: bytes,
+      mimeData: Optional[QMimeData],
+      pmedium: Optional[int],
+  ) -> bool:
+    """
+    Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC
+    &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const', an
+    abstract method: a class built on QWindowsMimeConverter writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten. Written by hand on 2026-12-12.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#convertFromMime
+
+    Parameters
+    ----------
+
+    formatetc : bytes
+      Windows' FORMATETC Qt hands, a copy of the whole struct, as many
+      bytes as C++'s 'sizeof(FORMATETC)'.
+
+    mimeData : Optional[QMimeData]
+      The cute object standing for the QMimeData Qt hands, which Qt keeps
+      owning. None where Qt hands none.
+
+    pmedium : Optional[int]
+      The address of Windows' STGMEDIUM Qt hands to fill, a whole number,
+      as a 'c_void_p' of ctypes holds it: the function writes the data it
+      converted there itself, as C++ does. None where Qt hands no address.
+
+    Returns
+    -------
+
+    bool
+      Whether the conversion was made.
+    """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'convertFromMime'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
+
+  @overload(str, object)
+  @AbstractCute
+  def formatsForMime(
+      self,
+      mimeType: str,
+      mimeData: Optional[QMimeData],
+  ) -> List[bytes]:
+    """
+    Qt's 'QList<FORMATETC> QWindowsMimeConverter::formatsForMime(const
+    QString &mimeType, const QMimeData *mimeData) const', an abstract
+    method: a class built on QWindowsMimeConverter writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten. Written by hand on 2026-12-12: no cute class holds
+    Windows' FORMATETC, so the function gives a list of the bytes of each,
+    which '_handFormatsToQt' makes Qt's QList<FORMATETC> of.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#formatsForMime
+
+    Parameters
+    ----------
+
+    mimeType : str
+      The text Qt hands.
+
+    mimeData : Optional[QMimeData]
+      The cute object standing for the QMimeData Qt hands, which Qt keeps
+      owning. None where Qt hands none.
+
+    Returns
+    -------
+
+    List[bytes]
+      For each format of Windows the data can be given in, the bytes of
+      its FORMATETC, as many as C++'s 'sizeof(FORMATETC)'; any iterable of
+      'bytes', 'bytearray' or 'memoryview' is taken. An empty list for
+      none.
+    """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'formatsForMime'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
+
+  @overload(bytes)
+  @AbstractCute
+  def mimeForFormat(self, formatetc: bytes) -> str:
+    """
+    Qt's 'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC
+    &formatetc) const', an abstract method: a class built on
+    QWindowsMimeConverter writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
+    Written by hand on 2026-12-12.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsmimeconverter.html#mimeForFormat
+
+    Parameters
+    ----------
+
+    formatetc : bytes
+      Windows' FORMATETC Qt hands, a copy of the whole struct, as many
+      bytes as C++'s 'sizeof(FORMATETC)'.
+
+    Returns
+    -------
+
+    str
+      The MIME type made of the format, or an empty text where the
+      converter does not take the format.
+    """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'mimeForFormat'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))

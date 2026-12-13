@@ -97,7 +97,6 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
   #  'invented=True', and 'QGraphicsRectItem.ItemType.isInvented()' gives
   #  True; see ShortNameMeta. Written by hand on 2026-12-13; see
   #  bin/dev_tooling/by_hand.txt.
-
   class ItemType(CuteNum, invented=True):
     """
     The enum Qt writes in QGraphicsRectItem without a name, with the one name

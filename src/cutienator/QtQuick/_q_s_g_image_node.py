@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from . import QSGGeometryNode, QSGTexture
 
@@ -284,12 +284,14 @@ class QSGImageNode(QSGGeometryNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def rect(self) -> QRectF:
     """
     Qt's 'QRectF QSGImageNode::rect() const', an abstract method: a class
-    built on QSGImageNode writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGImageNode writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#rect
 
@@ -298,15 +300,32 @@ class QSGImageNode(QSGGeometryNode):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().rect()': Qt has no 'rect' of its own to run.
+    """
+    #  QRectF QSGImageNode::rect() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'rect' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK12QSGImageNode4rectEv')
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @AbstractCute
   def sourceRect(self) -> QRectF:
     """
     Qt's 'QRectF QSGImageNode::sourceRect() const', an abstract method: a
-    class built on QSGImageNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGImageNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#sourceRect
 
@@ -315,15 +334,32 @@ class QSGImageNode(QSGGeometryNode):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().sourceRect()': Qt has no 'sourceRect' of its own to run.
+    """
+    #  QRectF QSGImageNode::sourceRect() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'sourceRect' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK12QSGImageNode10sourceRectEv')
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @AbstractCute
   def texture(self) -> Optional[QSGTexture]:
     """
     Qt's 'QSGTexture *QSGImageNode::texture() const', an abstract method: a
-    class built on QSGImageNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGImageNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#texture
 
@@ -333,15 +369,31 @@ class QSGImageNode(QSGGeometryNode):
     Optional[QSGTexture]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().texture()': Qt has no 'texture' of its own to run.
+    """
+    #  QSGTexture *QSGImageNode::texture() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'texture' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK12QSGImageNode7textureEv')
+    return QSGTexture._cuteAt(address)
+
+  @AbstractCute
   def filtering(self) -> QSGTexture.Filtering:
     """
     Qt's 'QSGTexture::Filtering QSGImageNode::filtering() const', an abstract
     method: a class built on QSGImageNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#filtering
 
@@ -352,15 +404,32 @@ class QSGImageNode(QSGGeometryNode):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QSGTexture.Filtering(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().filtering()': Qt has no 'filtering' of its own to run.
+    """
+    #  QSGTexture::Filtering QSGImageNode::filtering() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'filtering' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_ZNK12QSGImageNode9filteringEv',
+    ))
+
+  @AbstractCute
   def mipmapFiltering(self) -> QSGTexture.Filtering:
     """
     Qt's 'QSGTexture::Filtering QSGImageNode::mipmapFiltering() const', an
     abstract method: a class built on QSGImageNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#mipmapFiltering
 
@@ -371,15 +440,33 @@ class QSGImageNode(QSGGeometryNode):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QSGTexture.Filtering(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().mipmapFiltering()': Qt has no 'mipmapFiltering' of its own to
+      run.
+    """
+    #  QSGTexture::Filtering QSGImageNode::mipmapFiltering() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'mipmapFiltering' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_ZNK12QSGImageNode15mipmapFilteringEv',
+    ))
+
+  @AbstractCute
   def anisotropyLevel(self) -> QSGTexture.AnisotropyLevel:
     """
     Qt's 'QSGTexture::AnisotropyLevel QSGImageNode::anisotropyLevel() const',
     an abstract method: a class built on QSGImageNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#anisotropyLevel
 
@@ -390,16 +477,34 @@ class QSGImageNode(QSGGeometryNode):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QSGTexture.AnisotropyLevel(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().anisotropyLevel()': Qt has no 'anisotropyLevel' of its own to
+      run.
+    """
+    #  QSGTexture::AnisotropyLevel QSGImageNode::anisotropyLevel() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'anisotropyLevel' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGTexture.AnisotropyLevel(self.uglySide.call(
+        'ritual_ZNK12QSGImageNode15anisotropyLevelEv',
+    ))
+
+  @AbstractCute
   def textureCoordinatesTransform(self) -> TextureCoordinatesTransformMode:
     """
     Qt's 'TextureCoordinatesTransformMode
     QSGImageNode::textureCoordinatesTransform() const', an abstract method: a
-    class built on QSGImageNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGImageNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#textureCoordinatesTransform
@@ -409,31 +514,65 @@ class QSGImageNode(QSGGeometryNode):
 
     TextureCoordinatesTransformMode
       The value standing for the combination Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().textureCoordinatesTransform()': Qt has no
+      'textureCoordinatesTransform' of its own to run.
+    """
+    #  TextureCoordinatesTransformMode
+    #      QSGImageNode::textureCoordinatesTransform() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'textureCoordinatesTransform'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGImageNode.TextureCoordinatesTransformMode(self.uglySide.call(
+        'ritual_ZNK12QSGImageNode27textureCoordinatesTransformEv',
+    ))
+
+  @AbstractCute
   def ownsTexture(self) -> bool:
     """
     Qt's 'bool QSGImageNode::ownsTexture() const', an abstract method: a
-    class built on QSGImageNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGImageNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#ownsTexture
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().ownsTexture()': Qt has no 'ownsTexture' of its own to run.
     """
+    #  bool QSGImageNode::ownsTexture() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'ownsTexture' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12QSGImageNode11ownsTextureEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
-  @abstract
+  @AbstractCute
   def setRect(self, rect: QRectF) -> None:
     """
     Qt's 'void QSGImageNode::setRect(const QRectF &rect)', an abstract
     method: a class built on QSGImageNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setRect
 
@@ -443,7 +582,23 @@ class QSGImageNode(QSGGeometryNode):
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setRect(rect)': Qt has no 'setRect' of its own to run.
     """
+    #  void QSGImageNode::setRect(const QRectF &rect)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setRect' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode7setRectERK6QRectF', self._valueOf(rect),
+    )
 
   @overload(float, float, float, float)
   def setRect(self, x: float, y: float, w: float, h: float) -> None:
@@ -472,13 +627,14 @@ class QSGImageNode(QSGGeometryNode):
     self.uglySide.call('ritual_ZN12QSGImageNode7setRectEdddd', x, y, w, h)
 
   @overload(QRectF)
-  @abstract
+  @AbstractCute
   def setSourceRect(self, r: QRectF) -> None:
     """
     Qt's 'void QSGImageNode::setSourceRect(const QRectF &r)', an abstract
     method: a class built on QSGImageNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setSourceRect
 
@@ -488,7 +644,24 @@ class QSGImageNode(QSGGeometryNode):
     r : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setSourceRect(r)': Qt has no 'setSourceRect' of its own to
+      run.
     """
+    #  void QSGImageNode::setSourceRect(const QRectF &r)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setSourceRect' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode13setSourceRectERK6QRectF', self._valueOf(r),
+    )
 
   @overload(float, float, float, float)
   def setSourceRect(self, x: float, y: float, w: float, h: float) -> None:
@@ -520,13 +693,14 @@ class QSGImageNode(QSGGeometryNode):
 
   @overload(QSGTexture)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setTexture(self, texture: Optional[QSGTexture]) -> None:
     """
     Qt's 'void QSGImageNode::setTexture(QSGTexture *texture)', an abstract
     method: a class built on QSGImageNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setTexture
 
@@ -536,16 +710,35 @@ class QSGImageNode(QSGGeometryNode):
     texture : Optional[QSGTexture]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setTexture(texture)': Qt has no 'setTexture' of its own to
+      run.
     """
+    #  void QSGImageNode::setTexture(QSGTexture *texture)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setTexture' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode10setTextureEP10QSGTexture',
+        self._addressOf(texture),
+    )
 
   @overload(QSGTexture.Filtering)
-  @abstract
+  @AbstractCute
   def setFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
     Qt's 'void QSGImageNode::setFiltering(QSGTexture::Filtering filtering)',
     an abstract method: a class built on QSGImageNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setFiltering
 
@@ -554,16 +747,35 @@ class QSGImageNode(QSGGeometryNode):
 
     filtering : QSGTexture.Filtering
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setFiltering(filtering)': Qt has no 'setFiltering' of its own
+      to run.
     """
+    #  void QSGImageNode::setFiltering(QSGTexture::Filtering filtering)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setFiltering' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode12setFilteringEN10QSGTexture9FilteringE',
+        filtering.value,
+    )
 
   @overload(QSGTexture.Filtering)
-  @abstract
+  @AbstractCute
   def setMipmapFiltering(self, filtering: QSGTexture.Filtering) -> None:
     """
     Qt's 'void QSGImageNode::setMipmapFiltering(QSGTexture::Filtering
     filtering)', an abstract method: a class built on QSGImageNode writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#setMipmapFiltering
@@ -573,16 +785,36 @@ class QSGImageNode(QSGGeometryNode):
 
     filtering : QSGTexture.Filtering
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setMipmapFiltering(filtering)': Qt has no 'setMipmapFiltering'
+      of its own to run.
     """
+    #  void QSGImageNode::setMipmapFiltering(QSGTexture::Filtering filtering)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setMipmapFiltering' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode18setMipmapFilteringEN10QSGTexture9Filterin'
+        'gE',
+        filtering.value,
+    )
 
   @overload(QSGTexture.AnisotropyLevel)
-  @abstract
+  @AbstractCute
   def setAnisotropyLevel(self, level: QSGTexture.AnisotropyLevel) -> None:
     """
     Qt's 'void QSGImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel
     level)', an abstract method: a class built on QSGImageNode writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#setAnisotropyLevel
@@ -592,10 +824,30 @@ class QSGImageNode(QSGGeometryNode):
 
     level : QSGTexture.AnisotropyLevel
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setAnisotropyLevel(level)': Qt has no 'setAnisotropyLevel' of
+      its own to run.
     """
+    #  void QSGImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel
+    #      level)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setAnisotropyLevel' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode18setAnisotropyLevelEN10QSGTexture15Anisotr'
+        'opyLevelE',
+        level.value,
+    )
 
   @overload(TextureCoordinatesTransformMode)
-  @abstract
+  @AbstractCute
   def setTextureCoordinatesTransform(
       self,
       mode: TextureCoordinatesTransformMode,
@@ -603,8 +855,10 @@ class QSGImageNode(QSGGeometryNode):
     """
     Qt's 'void QSGImageNode::setTextureCoordinatesTransform(
     TextureCoordinatesTransformMode mode)', an abstract method: a class built
-    on QSGImageNode writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QSGImageNode writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgimagenode.html#setTextureCoordinatesTransform
@@ -614,16 +868,38 @@ class QSGImageNode(QSGGeometryNode):
 
     mode : TextureCoordinatesTransformMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setTextureCoordinatesTransform(mode)': Qt has no
+      'setTextureCoordinatesTransform' of its own to run.
     """
+    #  void QSGImageNode::setTextureCoordinatesTransform(
+    #      TextureCoordinatesTransformMode mode)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no
+      'setTextureCoordinatesTransform' of its own: it is an abstract
+      method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QSGImageNode30setTextureCoordinatesTransformE6QFlagsINS'
+        '_31TextureCoordinatesTransformFlagEE',
+        mode.value,
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setOwnsTexture(self, owns: bool) -> None:
     """
     Qt's 'void QSGImageNode::setOwnsTexture(bool owns)', an abstract method:
-    a class built on QSGImageNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    a class built on QSGImageNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#setOwnsTexture
 
@@ -632,7 +908,22 @@ class QSGImageNode(QSGGeometryNode):
 
     owns : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGImageNode, as
+      'super().setOwnsTexture(owns)': Qt has no 'setOwnsTexture' of its own
+      to run.
     """
+    #  void QSGImageNode::setOwnsTexture(bool owns)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGImageNode has no 'setOwnsTexture' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN12QSGImageNode14setOwnsTextureEb', owns)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

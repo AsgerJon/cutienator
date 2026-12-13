@@ -119,8 +119,8 @@ to fix' below, of each gap row in the tables after it.
 | P2  | fault     | Rituals class files name that no sigil file lists           |     13 | hand work for 7; 6 deferred (HTTP) |
 | P3  | fault     | QDomNodeList begin/end name a class that does not exist     |      6 | hand work |
 | P4  | fault     | QPaintEngineState and QTextItem made of nothing end the program |  4 | hand work: refuse making them |
-| P5  | fault     | QFormDataBuilder().buildMultiPart() ends the program        |      1 | cause not known |
-| P6  | fault     | Programs that end badly as Python goes (QThread, 2 Qt3D windows) |  3 | cause not known |
+| P5  | fault     | Rituals that hold a 'std::unique_ptr' whole where the class file takes its object | 5 | by hand in 2 ritual files, then Summon of QtNetwork and QtGrpc |
+| P6  | fault     | Programs that end badly as Python goes (QThread, 2 Qt3D windows) |  3 | QThread: cause found, his word; Qt3D windows: not known |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
@@ -137,7 +137,6 @@ to fix' below, of each gap row in the tables after it.
 | P28 | untested  | ClassTester: starred calls, test in the scratch folder alone |     1 | move the test |
 | P29 | fault     | Two wrong counts in the Log entry of 2026-12-12             |      2 | hand work |
 | P30 | fault     | Stale texts (archive, QQmlListProperty, QWindow.nativeInterface) |  3 | hand work |
-| P40 | fault     | QUrl.data_ptr covered against ruling (b)                    |      1 | with P70 |
 | P41 | fault     | QtQmlCompiler: a hand edit the class run takes back         |      2 | hand work |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P43 | fault     | CuteValue.fromVariant on a removed QObject ends the program |      1 | hand work |
@@ -157,23 +156,25 @@ to fix' below, of each gap row in the tables after it.
 | P57 | fault     | Small: a docstring, skips, order of tests, wording, nits    |    ~20 | hand work |
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P61 | decision  | Ritual files that read a private header of Qt               |    ~77 | his word |
-| P62 | decision  | Classes with no Cute++ class for a destructor read as private | 75-120 | his word |
-| P63 | decision  | QtWaylandCompositorQtShell change: keep or take out         |  ~150 rituals | his word |
-| P64 | fault     | Abstract methods give None on an eldritch object             | 875 in 216 files | his go 2026-12-13: ClassGenerator, then a class run on gcheap |
-| P65 | decision  | Classes C++ cannot copy have no delete ritual               |   ~119 | his word |
+| P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 31 | hand work, file by file |
+| P62 | fault     | Classes with no Cute++ class for a destructor read as private |     35 | tooling mended 2026-12-13; the next finishing class run and Summon |
+| P63 | gap       | QtWaylandCompositorQtShell: 4 stand-ins, the road half built |      4 | RitualGenerator for the 4 classes, then Summon of the part |
+| P79 | fault     | Hand-kept abstract methods with no call to Qt written       |     11 | hand work |
+| P80 | fault     | Class files behind ClassText since 2026-12-12               | not counted | the next full class run |
+| P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
-| P67 | decision  | QtCharts and QtGraphs share names in one process            |   ~490 | his word |
-| P68 | decision  | CuteMap has no 'remove' or 'replace'                        |      - | his word |
-| P69 | decision  | int signal to an '@overload(bool)' function raises at emission |   - | his word |
-| P70 | decision  | Ruling (b) on Qt's pointers to its own data                 |      - | his word |
-| P71 | decision  | Nested classes by hand in no '__late_names__'               |      6 | his word |
-| P72 | decision  | About 30 rituals taking 'const E &' made by value           |    ~30 | his word |
+| P67 | fault     | QtCharts and QtGraphs share names in one process            |   ~490 | mine to solve (his word of 2026-11-24); needs trials with Summon on gcheap |
+| P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
+| P72 | fault     | Functions taking 'const E &' planned as left out            |    ~30 | by hand, after the next finishing class run (his rule of 100) |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 
-In all: 119 gaps in 16 rows, and 54 problems (on 2026-12-13: row 34
-closed; P1, P10, P11, P66, P74 and P75 struck; P76 and P77 new and
-struck the same day; P78 new).
+In all: 119 gaps in 16 rows, and 51 problems (on 2026-12-13: row 34
+closed; P1, P10, P11, P40, P64, P66, P69, P70, P71, P74 and P75
+struck; P76, P77 and P81 new and struck the same day; P78, P79 and P80
+new; P65 done
+for 80 classes; of the ten older "decisions" two were his, P65 and
+P69, both done, and eight were none: P61, P62, P63, P67, P68, P70,
+P71, P72).
 
 ## Measured 2026-12-13 (stubs_detail_20261213.tsv; public only)
 
@@ -255,12 +256,33 @@ calls). Neither has a name from him yet.
   day, see the Log; what is left of P4 is to see it in the test of
   every class on gcheap.
 - P5. `QFormDataBuilder().buildMultiPart()` ends the program; the same
-  call in C++ comes back. Cause not known (it gives a
-  'std::unique_ptr<QHttpMultiPart>').
+  call in C++ comes back. Cause found 2026-12-13: the ritual file is
+  stale. Its ritual gives the address of a 'std::unique_ptr' made with
+  'new', holding the pointer whole, as RitualGenerator wrote it before
+  SmartPointerExpert; the class file hands that address to
+  'CuteMixin._cuteTaken', which takes it for the object itself, as
+  SmartPointerExpert's ritual gives it ('return (...).release();'). The
+  finishing class run adds a ritual a file lacks and never writes one
+  anew, so the old one stayed. 5 rituals are so: 'buildMultiPart' of
+  QFormDataBuilder, and 'call', 'serverStream', 'clientStream' and
+  'bidiStream' of QGrpcClientBase, which the test of every class does
+  not reach. To do: the five written by hand as SmartPointerExpert
+  writes them, in `q_form_data_builder.cpp` and
+  `q_grpc_client_base.cpp`, then Summon of the two target files.
 - P6. Three programs end badly as Python goes, after every call came
-  back: the class file of QThread (suspected: 'QThread.currentThread()'
-  and CuteMixin._finishDeletes), of Qt3DExtras::Qt3DWindow and of
+  back: the class file of QThread, of Qt3DExtras::Qt3DWindow and of
   Qt3DExtras::Quick::Qt3DQuickWindow ('corrupted double-linked list').
+  Cause found for QThread, 2026-12-13, on his PC: 'QThread().start()'
+  and nothing more. The thread runs its event loop; the program lets
+  go of the cute object; cutienator asks Qt to remove the C++ QThread
+  ('deleteLater'), which 'CuteMixin._finishDeletes' carries out as
+  Python ends; and Qt ends the program when a QThread that still runs
+  is removed, in C++ as well. With 'quit()' and 'wait()' before it is
+  let go, the program ends well. His to decide, as it is a question of
+  how long an object lives: either a program has to stop its threads,
+  as in C++ and in PySide6, and the test of every class is wrong to
+  start one and let it go; or cutienator holds a QThread for as long
+  as it runs. The two Qt3D windows are not looked at.
 - P7. Six signals cannot be connected: Signal cannot hand Python a
   'QList<uchar>' (QCustom3DVolume.textureDataChanged, in two parts), a
   'const QPointerEvent' (QPointingDevice.grabChanged), a 'QSqlRecord'
@@ -342,8 +364,7 @@ As listed on 2026-12-12; not looked at again since.
 Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
 'g1', by the number in brackets.
 
-- P40 [12]. QUrl.data_ptr is covered as an address, against ruling
-  (b), which QBrush and QUrlQuery follow. Turns with P70.
+- P40. Struck 2026-12-13: done with P70, see there.
 - P41 [14]. `QtQmlCompiler/_q_qml_s_a__binding.py` and `..._method.py`:
   a hand edit of the names brought in ('Never') that the class run
   takes back.
@@ -400,25 +421,97 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P60. QHttpServer.sendResponse (P10): a stub; an exception to Qt's
   public API alone; or the handlers after a request kept and run in
   Python (suggested).
-- P61. About 77 ritual files still read a private header of Qt.
-- P62. CuteClassExpert takes the destructor the compiler writes itself
-  for private, so 75 to 120 classes get no Cute++ class.
-- P63. The change for QtWaylandCompositorQtShell in `_rituals.py`,
-  `_linux.py` and RitualFileExpert (about 150 rituals): keep it or
-  take it out.
-- P64. An abstract method of worktoy has no body, so on an object Qt
-  made it gives None and never reaches Qt: 875 functions in 216 class
-  files. Seen 2026-12-13: `QListWidget().model().rowCount(QModelIndex())`
-  gives None, where Qt's answer is the number of rows, and
-  `.data(index, 0)` gives None. The object is eldritch (Qt's own
-  QListModel, which a program is handed and cannot make), shown as the
-  nearest class cutienator has, QAbstractListModel. The settled design
-  stays: a class of a program must write an abstract method. To fix
-  (his go of 2026-12-13, "yes, fix it"): a call of such a method on an
-  object Qt made goes to Qt. ClassGenerator and ClassText write it,
-  then a class run on gcheap, about three hours; after his commit.
-- P65. About 119 classes C++ cannot copy have no delete ritual:
-  QSignalBlocker, QPainter, QMutexLocker never run their destructor.
+- P61. 77 of the 2,233 ritual files read a private header of Qt
+  (counted 2026-12-13). No decision of his: two settled designs answer
+  46 of them. 32 hold code copied from Qt's source, which reads those
+  headers (his order of 2026-11-29: missing code is copied, never a
+  refused ritual). 14 read a '...global_p.h' alone, for a feature switch
+  of Qt that wraps a ritual (his design of 2026-11-23: one text for
+  every system, in Qt's own 'QT_CONFIG'). Left to look at file by file,
+  by hand: 10 that read a '...global_p.h' and use no switch, 8 written
+  by hand, 13 others (QtBluetooth 4, QtGraphs 2, and one each of
+  QLoggingCategory, QVariant::PrivateShared, QPixmapCache::KeyData,
+  QHttpServerRequest, QSslConfiguration, QNearFieldTarget
+  ::RequestIdPrivate, QSerialPortInfo): each either needs the header
+  for a public function, and keeps it, or does not, and loses it.
+  Surveyed 2026-12-13 (`tmp/keep/p61_survey.py`, its table in
+  `tmp/keep/review/p61_survey_20261213.txt`): 23 of the 31 hold no word
+  of code from Qt's source. 11 of those 23 name something their private
+  header declares (the 4 of QtBluetooth name QLowEnergyServicePrivate
+  and QBluetoothServiceInfoPrivate; `cute_slot_object.cpp` names
+  QMetaObjectBuilder, for Signal and Slot, his exception; QGraphsTheme
+  names QQuickGradient; ...); 12 name nothing it declares, so they read
+  it for a whole type or for nothing, which only a compile without the
+  line tells: on gcheap.
+- P62. No decision of his: a misreading, mended in the tooling on
+  2026-12-13. CuteClassExpert took the destructor the compiler writes
+  itself, where Qt declares none, for a private one when its record
+  came after 'private:', and gave the class no Cute++ class: a class of
+  a program built on it cannot write a function Qt calls itself anew
+  ('_refuseLeftOut' refuses it), as 'data' in a class built on
+  QStringListModel. Measured in the class files: 57 of the 2,055 cute
+  classes have functions Qt calls itself and no Cute++ class; for 35 of
+  them Qt's header declares no destructor (the misreading:
+  QStringListModel, QStyleHints, QPaintDeviceWindow, QScxmlStateMachine,
+  QOAuth1, ...), 10 are 'final', 7 declare their destructor private (as
+  QClipboard), 2 have another cause (Qt3DAnimation's QAbstractAnimation
+  and QAnimationGroup, not looked at), and for 3 of QtWebEngine the
+  count found no header. '_findCuteClass' now skips a destructor marked
+  'isImplicit', as MetaTypeExpert already did
+  (`tests/test_ledger_p62_implicit_destructor.py`). The 35 get their
+  Cute++ class at the next finishing class run and Summon; until then
+  nothing in the shipped files changes.
+- P63. No decision of his: his rule of 2026-11-25 answers it (support
+  everything; "nothing to write" is never an end). The 4 classes of
+  QtWaylandCompositorQtShell (QWaylandQtShell, QWaylandQtShellSurface,
+  QWaylandQtShellChrome, QWaylandQtShellQuickExtension) are stand-ins:
+  Qt builds the part as a QML plugin alone and installs none of its
+  headers. The work of 2026-12-12 built the first half of the road, and
+  it stays: RitualFileExpert writes Qt's text of a header no Qt
+  installs in the place of the line pulling it in, and Summon joins
+  the target file of such a part to the plugin (`_rituals.py`,
+  `_linux.py`; tested in `test_occult_rituals.py` and
+  `test_integrate_20261212_other7.py`). Left: RitualGenerator and
+  ClassGenerator for the 4 classes (about 150 rituals), then Summon of
+  the part on gcheap. Linux alone.
+- P64. Struck 2026-12-13: done, see the Log; what it left is P79.
+- P79. 11 of the 884 abstract methods of the class files are kept by
+  hand, have a ritual, and have no call to Qt written for an object Qt
+  made: called on one they raise NotImplementedError (until 2026-12-13
+  they gave None). To write by hand, each with its own handing of
+  memory: QIODevice.readData, QAbstractNativeEventFilter
+  .nativeEventFilter, QScxmlCompiler.Loader.load,
+  QDesignerFormWindowInterface.simplifySelection,
+  QDesignerPromotionInterface.promotedClasses,
+  QGrpcInitialMetadataInterceptor.onInitialMetadata,
+  QGrpcTrailingMetadataInterceptor.onTrailingMetadata, and the four of
+  QWindowsMimeConverter (Windows alone). 7 more raise it for good: Qt
+  declares them private, so nothing but Qt calls them. Done by hand
+  on 2026-12-13: QValidator.validate, which the validator of a QSpinBox
+  now answers.
+- P80. ClassText changed on 2026-12-12 and no full class run followed:
+  the class files of the classes built on QObject say in their
+  docstrings that the C++ object is made at the first use, where it is
+  made at once; a default of Qt's null QString is written '' where
+  ClassText now writes None; a 'str' of one letter is not checked
+  before the ritual. The sample run of P64 brought 218 class files up
+  to ClassText; the others wait for the next full class run.
+- P65. His decision of 2026-12-13 for the first 80 ("Yes, remove as
+  recommended"), done the same day, see the Log. Left: 270 of the
+  2,055 cute classes that a program can make, that are not built on
+  QObject and that C++ cannot copy are still never removed by Python.
+  208 of them have a destructor ritual and functions Qt calls itself
+  (QGraphicsItem, QRunnable, QUndoCommand, QSGNode, QIconEngine, ...):
+  Qt takes many of those over, as a scene its items, so who removes
+  one has to be designed first. 62 have no destructor ritual
+  (QStylePainter, QStringDecoder, the filters of QtSensors, ...).
+- P81. Struck 2026-12-13: done. The class run keeps a member a hand
+  wrote with the comment right above it, and dropped a comment that
+  stood one blank line above: so written over 19 invented enumerating
+  class names, and lost for two of them in the sample runs of the day.
+  The blank line is taken out by hand in the 19 class files, so each
+  comment is part of its member ('ClassGenerator._findMembers' gives
+  it so for all 19); no tooling change.
 - P66. Struck 2026-12-13: done, see the Log.
 - P74. Struck 2026-12-13: done, see the Log.
 - P75. Struck 2026-12-13: done on his PC, see the Log; what is not
@@ -432,19 +525,64 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   so the file goes, unless something of QtBluetooth is handed one.
   Deferred by his word of 2026-12-13 ("The bluetooth thing is deferred
   for now").
-- P67. QtCharts and QtGraphs share about 490 names in one process, so
-  their rituals cross: a crash in QLineSeries.
-- P68. CuteMap has 'insert' and no 'remove' or 'replace'.
-- P69. An int signal connected to a function declared '@overload(bool)'
-  connects and raises at the emission.
-- P70. Ruling (b) on Qt's pointers to its own data: stands, or is
-  overruled for QArrayDataPointer.
-- P71. Nested classes written by hand (the reverse iterators of
-  QByteArray, QString, QVersionNumber; QCborMap's key-value iterators)
-  are in no '__late_names__'.
-- P72. About 30 rituals taking 'const E &' made by value at the
-  finishing class run: by hand in 15 class files, or four changes in
-  the generators.
+- P67. No decision of his: his word of 2026-11-24 makes it mine to
+  solve and show working, never to skip and never to put to him.
+  QtCharts and QtGraphs share about 490 names in one process (Qt's own
+  libraries define classes of one name, as QLineSeries), so their
+  rituals cross once both are loaded: a crash in QLineSeries. To do:
+  have each of the two target files bind the names of its own library
+  of Qt alone, tried with Summon on gcheap.
+- P68. No decision of his: a gap, and his rule is to support
+  everything. A cute map (`QMap[...]`, `QHash[...]`) has 'size',
+  'contains', 'value', 'insert', 'keys', 'values', 'items' and reading
+  by 'm[key]'; nothing takes an entry out: no 'remove', 'take',
+  'clear', 'del m[key]', and no 'm[key] = value'. Each specialization
+  has nine rituals ('make', 'put', 'get', 'has', 'key', 'value',
+  'size', 'drop', 'meta') and none that removes. 'insert' already puts
+  a new value in the place of an old one, as Qt's does. To do:
+  RitualGenerator's MapExpert writes the ritual that removes and the
+  one that empties, CuteMap gets the functions, then the finishing
+  class run and Summon.
+- P69. Struck 2026-12-13: done (his word: "You are correct about that
+  refusal"). 'connect' refuses, with TypeError, a function of overloads
+  none of whose forms takes what the signal hands over, as its
+  docstring always said; a signal handing over a whole number was let
+  through to a form taking a bool, since Python builds 'bool' on 'int',
+  and each emission then raised 'DispatchException'. Mended in
+  'Signal._typeFits': a bool fits a bool alone, either way.
+  `tests/test_cute_signal.py`, 'test_a_whole_number_is_no_bool'.
+- P70. Struck 2026-12-13: no decision of his, and done. Ruling (b)
+  stands: Qt marks 'data_ptr()' internal in its documentation (qurl.cpp
+  and qbytearray.cpp say '\\internal' over it, and QArrayDataPointer
+  is in Qt's own list of classes not to document), so it is no part of
+  Qt's public API. 11 of the 13 'data_ptr' functions of the class
+  files were stubs saying why already; QVariant's gives
+  'QVariant::Private', a public class with a cute class, and stays;
+  QUrl's gave the address of the QUrlPrivate since 2026-12-12 and is a
+  stub again, by hand (P40).
+- P71. Struck 2026-12-13: no decision of his, and done on his PC. 6
+  classes written by hand inside a class file ('const_iterator' and
+  'const_reverse_iterator' of QVersionNumber, 'const_reverse_iterator'
+  of QByteArray and of QString, 'key_value_iterator' and
+  'const_key_value_iterator' of QCborMap) were in no '__late_names__':
+  PackageGenerator took the classes from the tree, which knows none of
+  them, so each went by the bare name of its class statement, three by
+  the same one, and a 'WAIT' naming one would have waited for good.
+  'PackageGenerator.getLateNames' now also reads the class files of the
+  kept folder for a class inside another whose body names its
+  '__qt_class__' ('_getInnerHandLateNames', tested); the six bodies
+  name theirs, by hand; the table of QtCore has the six, written by the
+  writer of PackageGenerator from its tables. Not run yet:
+  PackageGenerator over every package on gcheap, which is to give the
+  186 files as they are.
+- P72. No decision of his: his rule of 2026-11-25 answers it (a
+  generator is changed for more than 100, else by hand). About 30
+  functions take an enumerating class by 'const E &' (in QLocale,
+  QBrush, QPen, QScxmlEvent, QWaylandOutput, ...). The finishing class
+  run writes their rituals, taking the member by value, and
+  ClassGenerator plans the cute function as left out, with a reason
+  that is not true. By hand in about 15 class files, each with its
+  heading and by_hand line, after the next finishing class run.
 - P73. For his knowledge: two plugin ritual files read
   'qtmochelpers.h', which Qt installs and marks 'not part of the Qt
   API'.
@@ -887,6 +1025,80 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-13, P65 for 80 classes (his word: "Yes, remove as
+  recommended"). Python removes the C++ object of a class C++ cannot
+  copy when its cute object goes, where nothing of Qt takes such an
+  object over: the class is not built on QObject and has no function
+  Qt calls itself (`ClassGenerator.isLeftToPython`, in `_canBeOwned`).
+  80 classes now name their `__delete_ritual__`: QPainter,
+  QSignalBlocker, QReadLocker, QWriteLocker, QTemporaryDir, QLockFile,
+  QMutex, QXmlStreamWriter, QImageWriter, ... An object handed to Qt
+  by its address is Python's no more, as before (`_addressOf`). Where
+  its constructor is handed an object, such a class is now made at
+  once, so `QSignalBlocker(o)` blocks from its own line. A sample run
+  on gcheap of the 108 class files concerned (`tmp/keep/p65/`, four
+  runs of about 6 minutes, 0 raised). Found by the suite and mended:
+  (1) a cute class built on one left to Python inherited its ritual:
+  `QTextCodec`, built on `QStringConverterBase`, was removed by Python
+  and by Qt, and the program crashed as it ended. Such a class now
+  names `__delete_ritual__ = None` (`isBuiltOnLeftToPython`; 7 classes:
+  QTextCodec, QStringDecoder, QStringEncoder, QStylePainter,
+  QPropertyNotifier, QQmlSA::ElementPass and PropertyPass); a ritual
+  inherited from a class C++ can copy, as QEvent's, stays. (2) The hand
+  work of 2026-12-12 had set the delete ritual itself in 7 places of 5
+  class files (QStringConverterBase.State, QObjectData,
+  QHttpServerResponder, QHttpServer twice, QGrpcInterceptorChain); the
+  class does it now, so each became `_getUglySide()`, by hand. (3) One
+  test expected a QProtobufRepeatedIterator a program made never to be
+  removed; the test was wrong after the change, and is mended. Checked
+  on gcheap: 164 test files, 1,973 tests, 92 skipped, all OK; the test
+  of every class fails the same 4 of its 10 tests (P2, P3, P5, P6),
+  none from this work. Seen on his PC: the folder of a QTemporaryDir
+  goes with its object, a QSignalBlocker lets the signals through when
+  it goes (`tests/test_ledger_p65_left_to_python.py`, 6 tests). The
+  class docstrings of those files say it. Also in those 108 files:
+  what P80 names. Reports: `tmp/keep/review/p65_20261213/`.
+
+- 2026-12-13, three older "decisions" were none: P61 (ritual files on
+  private headers: two settled designs answer 46 of 77), P62 (a
+  misreading of the compiler's own destructor in CuteClassExpert,
+  mended, 35 classes), P63 (QtWaylandCompositorQtShell: his rule
+  "support everything" keeps the road). Each under its number above.
+  The name `AbstractCute` is his ("AbstractCute rather than
+  CuteAbstract I think").
+
+- 2026-12-13, P64 done (his go "yes, fix it", and "yes, use that
+  gcheap!"): a call of an abstract method on an eldritch object goes to
+  Qt. `AbstractCute` (`cute/_abstract_cute.py`; his name) is
+  worktoy's `abstract` with a body: to worktoy an abstract as any
+  other, so a class of a program must write the method; read on an
+  object it gives the function under it, the call to Qt, which refuses
+  an object of a Cute++ class with NotImplementedError
+  (`super().rowCount(parent)`, which gave None). ClassText writes
+  `@AbstractCute`, the docstring and the body of any other function. A
+  sample run on gcheap, not the full class run (my choice, said to him
+  first): the 218 class files that declare an abstract method
+  (`tmp/keep/p64/p64_run.py`, 453 s, 0 raised, 48 meetings with hand
+  work, each kept). 865 of the 884 declarations got the call to Qt;
+  the 19 kept by hand were declared with `@AbstractCute` by hand over a
+  body that raises NotImplementedError (P79: 12 to write, 7 private in
+  Qt). Mended by hand after the run: the comment over
+  `QGraphicsItem.ItemType`, which the run dropped; 'Never' and worktoy's
+  'abstract' brought in and used nowhere; `QAbstractFunctor
+  .functor_cast`, which took None from the abstract 'id' for "still to
+  be written" and now asks whether it is a `AbstractCute`. Besides the
+  abstract methods the run brought those 218 files up to ClassText of
+  2026-12-12 (P80). Checked on gcheap, which now also has the eldritch
+  classes and signals, the 37 removals and the HTTP skips of the
+  morning: 162 test files, 1,963 tests, 89 skipped, all OK; the test of
+  every class fails the same 4 of its 10 tests as before, each a
+  problem of this list (P2: 13 rituals; P3: 6 calls of QDomNodeList;
+  P5: buildMultiPart; P6 and the two Qt3D windows: 3 programs ending
+  badly), none of them from this work. Seen on his PC:
+  `QListWidget().model().rowCount(QModelIndex())` gives 2, `.data(index,
+  0).value()` gives 'b'. Tests: `tests/test_cute_abstract_cute.py`.
+  Reports: `tmp/keep/review/p64_20261213/`.
 
 - 2026-12-13, his definition of three words, by what a program can do
   with a class and by nothing else: public, a program can make one;

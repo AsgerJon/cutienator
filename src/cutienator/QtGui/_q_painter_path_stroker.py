@@ -30,6 +30,13 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QPainterPathStroker: a plain Python object standing
   in front of one C++ QPainterPathStroker.
 
+  Nothing of Qt takes a QPainterPathStroker over once a program made it, so
+  the C++ QPainterPathStroker behind a cute one a program made is Python's
+  own: it is removed, by the ritual named in '__delete_ritual__', when the
+  cute object goes, and its destructor runs then, as it does in C++ at the
+  end of a block. One handed to Qt by its address is Python's no more, and is
+  never removed by Python.
+
   What exists
   -----------
 
@@ -44,7 +51,8 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QPainterPathStroker::~QPainterPathStroker()': the destructor:
-    Python never removes a C++ QPainterPathStroker.
+    Python removes its C++ QPainterPathStroker by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -54,14 +62,17 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPainterPathStroker is created at the first use, not by
-    'QPainterPathStroker(...)'.
+  - The C++ QPainterPathStroker is created by 'QPainterPathStroker(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QPainterPathStroker.
+  - Python removes the C++ QPainterPathStroker a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,6 +86,12 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPainterPathStroker'
+
+  #  Qt's '~QPainterPathStroker()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QPainterPathStroker behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN19QPainterPathStrokerD1Ev'
 
   #  Fallback Variables
 
@@ -415,9 +432,8 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   @overload(QPen)
   def __init__(self, pen: QPen) -> None:
     """
-    Notes what was given, for Qt's
-    'QPainterPathStroker::QPainterPathStroker(const QPen &pen)', which is
-    called at the first use.
+    Calls Qt's 'QPainterPathStroker::QPainterPathStroker(const QPen &pen)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpainterpathstroker.html#QPainterPathStroker
@@ -433,6 +449,7 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN19QPainterPathStrokerC1ERK4QPen',
         self._valueOf(pen),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

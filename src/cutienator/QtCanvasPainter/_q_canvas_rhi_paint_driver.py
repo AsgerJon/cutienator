@@ -124,6 +124,12 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanvasRhiPaintDriver'
 
+  #  Qt's '~QCanvasRhiPaintDriver()'. C++ cannot copy the class, and nothing
+  #  of Qt takes one over, so Python owns the C++ QCanvasRhiPaintDriver
+  #  behind a cute one a program made, and removes it by this ritual when the
+  #  cute object goes.
+  __delete_ritual__ = 'ritual_ZN21QCanvasRhiPaintDriverD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables

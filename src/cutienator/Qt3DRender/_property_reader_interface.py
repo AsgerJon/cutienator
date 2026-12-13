@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -151,13 +151,15 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  @abstract
+  @AbstractCute
   def readProperty(self, v: QVariant) -> QVariant:
     """
     Qt's 'QVariant Qt3DRender::PropertyReaderInterface::readProperty(const
     QVariant &v)', an abstract method: a class built on
-    PropertyReaderInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    PropertyReaderInterface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-propertyreaderinterface.html
@@ -174,4 +176,27 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      PropertyReaderInterface, as 'super().readProperty(v)': Qt has no
+      'readProperty' of its own to run.
     """
+    #  QVariant Qt3DRender::PropertyReaderInterface::readProperty(const
+    #      QVariant &v)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DRender::PropertyReaderInterface has no
+      'readProperty' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender23PropertyReaderInterface12readPropertyERK8QV'
+        'ariant',
+        self._valueOf(v),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)

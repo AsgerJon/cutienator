@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -142,22 +142,54 @@ class QAbstractUndoItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def undo(self) -> None:
     """
     Qt's 'void QAbstractUndoItem::undo()', an abstract method: a class built
-    on QAbstractUndoItem writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QAbstractUndoItem writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractundoitem.html#undo
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractUndoItem,
+      as 'super().undo()': Qt has no 'undo' of its own to run.
+    """
+    #  void QAbstractUndoItem::undo()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractUndoItem has no 'undo' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN17QAbstractUndoItem4undoEv')
+
+  @AbstractCute
   def redo(self) -> None:
     """
     Qt's 'void QAbstractUndoItem::redo()', an abstract method: a class built
-    on QAbstractUndoItem writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QAbstractUndoItem writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractundoitem.html#redo
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractUndoItem,
+      as 'super().redo()': Qt has no 'redo' of its own to run.
     """
+    #  void QAbstractUndoItem::redo()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractUndoItem has no 'redo' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN17QAbstractUndoItem4redoEv')

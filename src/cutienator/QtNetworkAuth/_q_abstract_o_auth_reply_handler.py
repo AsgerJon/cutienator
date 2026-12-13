@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap, QObject
 from . import QAbstractOAuth
@@ -70,8 +70,8 @@ class QAbstractOAuthReplyHandler(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractOAuthReplyHandler is created at the first use, not by
-    'QAbstractOAuthReplyHandler(...)'.
+  - The C++ QAbstractOAuthReplyHandler is created by
+    'QAbstractOAuthReplyHandler(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -204,13 +204,14 @@ class QAbstractOAuthReplyHandler(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def callback(self) -> str:
     """
     Qt's 'QString QAbstractOAuthReplyHandler::callback() const', an abstract
     method: a class built on QAbstractOAuthReplyHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauthreplyhandler.html#callback
@@ -220,7 +221,24 @@ class QAbstractOAuthReplyHandler(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractOAuthReplyHandler, as 'super().callback()': Qt has no
+      'callback' of its own to run.
     """
+    #  QString QAbstractOAuthReplyHandler::callback() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuthReplyHandler has no 'callback' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QAbstractOAuthReplyHandler8callbackEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,9 +261,9 @@ class QAbstractOAuthReplyHandler(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractOAuthReplyHandler::QAbstractOAuthReplyHandler(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's
+    'QAbstractOAuthReplyHandler::QAbstractOAuthReplyHandler(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauthreplyhandler.html
@@ -286,13 +304,15 @@ class QAbstractOAuthReplyHandler(QObject):
 
   @overload(QNetworkReply)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def networkReplyFinished(self, reply: Optional[QNetworkReply]) -> None:
     """
     Qt's 'void QAbstractOAuthReplyHandler::networkReplyFinished(QNetworkReply
     *reply)', an abstract method: a class built on QAbstractOAuthReplyHandler
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauthreplyhandler.html
@@ -303,7 +323,28 @@ class QAbstractOAuthReplyHandler(QObject):
     reply : Optional[QNetworkReply]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractOAuthReplyHandler, as 'super().networkReplyFinished(reply)':
+      Qt has no 'networkReplyFinished' of its own to run.
     """
+    #  void QAbstractOAuthReplyHandler::networkReplyFinished(QNetworkReply
+    #      *reply)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractOAuthReplyHandler has no
+      'networkReplyFinished' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN26QAbstractOAuthReplyHandler20networkReplyFinishedEP13QNe'
+        'tworkReply',
+        self._addressOf(reply),
+    )
 
   @overload(QMap[str, QVariant])
   def callbackReceived(self, values: QMap[str, QVariant]) -> None:

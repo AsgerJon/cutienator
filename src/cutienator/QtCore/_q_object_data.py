@@ -16,9 +16,9 @@ from worktoy.desc import Field
 from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
 from worktoy.keenum import Kee
-
-from ..cute import CuteMixin, MetaCute, CuteNum
 from ..occult import Rituals
+
+from ..cute import CuteMixin, CuteNum, MetaCute
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -92,7 +92,6 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   #  statement says 'invented=True', and 'QObjectData.Limit.isInvented()'
   #  gives True; see ShortNameMeta. Written by hand on 2026-12-13; see
   #  bin/dev_tooling/by_hand.txt.
-
   class Limit(CuteNum, invented=True):
     """
     The enum Qt writes in QObjectData without a name, with the one name Qt
@@ -117,13 +116,19 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QObjectData'
 
-  #  Fallback Variables
-
-  #  Private Variables
   #  Whether Python made the C++ QObjectData, by 'QObjectData()', which
   #  has no QDynamicMetaObjectData, so that 'dynamicMetaObject' refuses
   #  where Qt would read through nullptr (by hand, 2026-12-12).
   __made_by_python__ = False
+
+  #  Qt's '~QObjectData()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QObjectData behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN11QObjectDataD1Ev'
+
+  #  Fallback Variables
+
+  #  Private Variables
 
   #  Public Variables
   #  The data members of Qt's QObjectData, each read and written by rituals
@@ -610,12 +615,12 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QObjectData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QObjectDataC1Ev',
     ))
-    #  Made at once, and made Python's own here: the class names no
-    #  '__delete_ritual__', since a C++ QObjectData another class hands out
-    #  by its address is not Python's to remove.
-    #  QObjectData::~QObjectData(), virtual: it runs that of the Cute++
-    #  class, then Qt's.
-    self.uglySide.setDeleteRitual('ritual_ZN11QObjectDataD1Ev')
+    #  Made at once. It is Python's own by the '__delete_ritual__' the
+    #  class names (since 2026-12-13, the ledger's P65); a C++ QObjectData
+    #  another class hands out by its address is not Python's to remove,
+    #  and is not removed. QObjectData::~QObjectData(), virtual: it runs
+    #  that of the Cute++ class, then Qt's.
+    self._getUglySide()
     self.__made_by_python__ = True
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

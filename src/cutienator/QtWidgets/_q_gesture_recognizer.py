@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 
@@ -295,7 +295,7 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QObject, NoneType)
   @overload(NoneType, NoneType, QEvent)
   @overload(NoneType, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def recognize(
       self,
       state: Optional[QGesture],
@@ -305,8 +305,10 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'Result QGestureRecognizer::recognize(QGesture *state, QObject
     *watched, QEvent *event)', an abstract method: a class built on
-    QGestureRecognizer writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QGestureRecognizer writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgesturerecognizer.html#recognize
 
@@ -330,7 +332,28 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
 
     Result
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGestureRecognizer, as 'super().recognize(state, watched, event)': Qt
+      has no 'recognize' of its own to run.
     """
+    #  Result QGestureRecognizer::recognize(QGesture *state, QObject
+    #      *watched, QEvent *event)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGestureRecognizer has no 'recognize' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QGestureRecognizer.Result(self.uglySide.call(
+        'ritual_ZN18QGestureRecognizer9recognizeEP8QGestureP7QObjectP6QEven'
+        't',
+        self._addressOf(state), self._addressOf(watched),
+        self._addressOf(event),
+    ))
 
   @overload(QGesture)
   @overload(NoneType)

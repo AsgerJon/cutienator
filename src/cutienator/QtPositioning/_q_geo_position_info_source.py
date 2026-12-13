@@ -12,15 +12,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QBindable, QMetaObject, QVariant
   from . import QGeoPositionInfo
@@ -529,7 +529,7 @@ class QGeoPositionInfoSource(QObject):
     ))
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def lastKnownPosition(
       self,
       fromSatellitePositioningMethodsOnly: bool,
@@ -537,9 +537,10 @@ class QGeoPositionInfoSource(QObject):
     """
     Qt's 'QGeoPositionInfo QGeoPositionInfoSource::lastKnownPosition(bool
     fromSatellitePositioningMethodsOnly) const', an abstract method: a class
-    built on QGeoPositionInfoSource writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QGeoPositionInfoSource writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#lastKnownPosition
@@ -556,16 +557,39 @@ class QGeoPositionInfoSource(QObject):
     QGeoPositionInfo
       A new cute QGeoPositionInfo around the copy Qt gave back. Python owns
       it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as
+      'super().lastKnownPosition(fromSatellitePositioningMethodsOnly)': Qt
+      has no 'lastKnownPosition' of its own to run.
+    """
+    #  QGeoPositionInfo QGeoPositionInfoSource::lastKnownPosition(bool
+    #      fromSatellitePositioningMethodsOnly) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no 'lastKnownPosition'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK22QGeoPositionInfoSource17lastKnownPositionEb',
+        fromSatellitePositioningMethodsOnly,
+    )
+    from . import QGeoPositionInfo
+    return QGeoPositionInfo._cuteOwning(address)
+
+  @AbstractCute
   def supportedPositioningMethods(self) -> PositioningMethods:
     """
     Qt's 'PositioningMethods
     QGeoPositionInfoSource::supportedPositioningMethods() const', an abstract
     method: a class built on QGeoPositionInfoSource writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html
@@ -575,19 +599,57 @@ class QGeoPositionInfoSource(QObject):
 
     PositioningMethods
       The value standing for the combination Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as 'super().supportedPositioningMethods()': Qt
+      has no 'supportedPositioningMethods' of its own to run.
+    """
+    #  PositioningMethods
+    #      QGeoPositionInfoSource::supportedPositioningMethods() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no
+      'supportedPositioningMethods' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QGeoPositionInfoSource.PositioningMethods(self.uglySide.call(
+        'ritual_ZNK22QGeoPositionInfoSource27supportedPositioningMethodsEv',
+    ))
+
+  @AbstractCute
   def minimumUpdateInterval(self) -> int:
     """
     Qt's 'int QGeoPositionInfoSource::minimumUpdateInterval() const', an
     abstract method: a class built on QGeoPositionInfoSource writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#minimumUpdateInterval
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as 'super().minimumUpdateInterval()': Qt has no
+      'minimumUpdateInterval' of its own to run.
     """
+    #  int QGeoPositionInfoSource::minimumUpdateInterval() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no
+      'minimumUpdateInterval' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK22QGeoPositionInfoSource21minimumUpdateIntervalEv',
+    )
 
   def sourceName(self) -> str:
     """
@@ -639,13 +701,14 @@ class QGeoPositionInfoSource(QObject):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def error(self) -> Error:
     """
     Qt's 'Error QGeoPositionInfoSource::error() const', an abstract method: a
     class built on QGeoPositionInfoSource writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopositioninfosource.html#error
 
@@ -655,7 +718,24 @@ class QGeoPositionInfoSource(QObject):
     Error
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as 'super().error()': Qt has no 'error' of its
+      own to run.
     """
+    #  Error QGeoPositionInfoSource::error() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no 'error' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QGeoPositionInfoSource.Error(self.uglySide.call(
+        'ritual_ZNK22QGeoPositionInfoSource5errorEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -757,9 +837,8 @@ class QGeoPositionInfoSource(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QGeoPositionInfoSource::QGeoPositionInfoSource(QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QGeoPositionInfoSource::QGeoPositionInfoSource(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#QGeoPositionInfoSource
@@ -797,38 +876,71 @@ class QGeoPositionInfoSource(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def startUpdates(self) -> None:
     """
     Qt's 'void QGeoPositionInfoSource::startUpdates()', an abstract method: a
     class built on QGeoPositionInfoSource writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#startUpdates
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as 'super().startUpdates()': Qt has no
+      'startUpdates' of its own to run.
+    """
+    #  void QGeoPositionInfoSource::startUpdates()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no 'startUpdates' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN22QGeoPositionInfoSource12startUpdatesEv')
+
+  @AbstractCute
   def stopUpdates(self) -> None:
     """
     Qt's 'void QGeoPositionInfoSource::stopUpdates()', an abstract method: a
     class built on QGeoPositionInfoSource writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#stopUpdates
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as 'super().stopUpdates()': Qt has no
+      'stopUpdates' of its own to run.
     """
+    #  void QGeoPositionInfoSource::stopUpdates()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no 'stopUpdates' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN22QGeoPositionInfoSource11stopUpdatesEv')
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def requestUpdate(self, timeout: int) -> None:
     """
     Qt's 'void QGeoPositionInfoSource::requestUpdate(int timeout)', an
     abstract method: a class built on QGeoPositionInfoSource writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosource.html#requestUpdate
@@ -838,7 +950,24 @@ class QGeoPositionInfoSource(QObject):
 
     timeout : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSource, as 'super().requestUpdate(timeout)': Qt has no
+      'requestUpdate' of its own to run.
     """
+    #  void QGeoPositionInfoSource::requestUpdate(int timeout)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSource has no 'requestUpdate' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN22QGeoPositionInfoSource13requestUpdateEi', timeout,
+    )
 
   @overload(QGeoPositionInfo)
   def positionUpdated(self, update: QGeoPositionInfo) -> None:

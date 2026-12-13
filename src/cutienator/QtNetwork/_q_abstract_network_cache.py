@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -67,8 +67,8 @@ class QAbstractNetworkCache(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractNetworkCache is created at the first use, not by
-    'QAbstractNetworkCache(...)'.
+  - The C++ QAbstractNetworkCache is created by 'QAbstractNetworkCache(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -234,17 +234,35 @@ class QAbstractNetworkCache(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def cacheSize(self) -> int:
     """
     Qt's 'qint64 QAbstractNetworkCache::cacheSize() const', an abstract
     method: a class built on QAbstractNetworkCache writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#cacheSize
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().cacheSize()': Qt has no 'cacheSize'
+      of its own to run.
     """
+    #  qint64 QAbstractNetworkCache::cacheSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'cacheSize' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK21QAbstractNetworkCache9cacheSizeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,9 +285,8 @@ class QAbstractNetworkCache(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractNetworkCache::QAbstractNetworkCache(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QAbstractNetworkCache::QAbstractNetworkCache(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#QAbstractNetworkCache
@@ -308,13 +325,14 @@ class QAbstractNetworkCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  @abstract
+  @AbstractCute
   def metaData(self, url: QUrl) -> QNetworkCacheMetaData:
     """
     Qt's 'QNetworkCacheMetaData QAbstractNetworkCache::metaData(const QUrl
     &url)', an abstract method: a class built on QAbstractNetworkCache writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#metaData
@@ -331,16 +349,38 @@ class QAbstractNetworkCache(QObject):
     QNetworkCacheMetaData
       A new cute QNetworkCacheMetaData around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().metaData(url)': Qt has no 'metaData'
+      of its own to run.
     """
+    #  QNetworkCacheMetaData QAbstractNetworkCache::metaData(const QUrl &url)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'metaData' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN21QAbstractNetworkCache8metaDataERK4QUrl',
+        self._valueOf(url),
+    )
+    from . import QNetworkCacheMetaData
+    return QNetworkCacheMetaData._cuteOwning(address)
 
   @overload(QNetworkCacheMetaData)
-  @abstract
+  @AbstractCute
   def updateMetaData(self, metaData: QNetworkCacheMetaData) -> None:
     """
     Qt's 'void QAbstractNetworkCache::updateMetaData(const
     QNetworkCacheMetaData &metaData)', an abstract method: a class built on
-    QAbstractNetworkCache writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractNetworkCache writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnetworkcache.html#updateMetaData
@@ -351,16 +391,37 @@ class QAbstractNetworkCache(QObject):
     metaData : QNetworkCacheMetaData
       Passed on as a value: Qt reads the C++ QNetworkCacheMetaData, which
       stays Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().updateMetaData(metaData)': Qt has no
+      'updateMetaData' of its own to run.
     """
+    #  void QAbstractNetworkCache::updateMetaData(const QNetworkCacheMetaData
+    #      &metaData)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'updateMetaData' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN21QAbstractNetworkCache14updateMetaDataERK21QNetworkCache'
+        'MetaData',
+        self._valueOf(metaData),
+    )
 
   @overload(QUrl)
-  @abstract
+  @AbstractCute
   def data(self, url: QUrl) -> Optional[QIODevice]:
     """
     Qt's 'QIODevice *QAbstractNetworkCache::data(const QUrl &url)', an
     abstract method: a class built on QAbstractNetworkCache writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#data
 
@@ -376,16 +437,36 @@ class QAbstractNetworkCache(QObject):
     Optional[QIODevice]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().data(url)': Qt has no 'data' of its
+      own to run.
     """
+    #  QIODevice *QAbstractNetworkCache::data(const QUrl &url)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'data' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN21QAbstractNetworkCache4dataERK4QUrl', self._valueOf(url),
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   @overload(QUrl)
-  @abstract
+  @AbstractCute
   def remove(self, url: QUrl) -> bool:
     """
     Qt's 'bool QAbstractNetworkCache::remove(const QUrl &url)', an abstract
     method: a class built on QAbstractNetworkCache writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#remove
 
@@ -394,16 +475,36 @@ class QAbstractNetworkCache(QObject):
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().remove(url)': Qt has no 'remove' of
+      its own to run.
     """
+    #  bool QAbstractNetworkCache::remove(const QUrl &url)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'remove' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN21QAbstractNetworkCache6removeERK4QUrl',
+        self._valueOf(url),
+    )
 
   @overload(QNetworkCacheMetaData)
-  @abstract
+  @AbstractCute
   def prepare(self, metaData: QNetworkCacheMetaData) -> Optional[QIODevice]:
     """
     Qt's 'QIODevice *QAbstractNetworkCache::prepare(const
     QNetworkCacheMetaData &metaData)', an abstract method: a class built on
-    QAbstractNetworkCache writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractNetworkCache writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#prepare
 
@@ -420,17 +521,39 @@ class QAbstractNetworkCache(QObject):
     Optional[QIODevice]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().prepare(metaData)': Qt has no
+      'prepare' of its own to run.
     """
+    #  QIODevice *QAbstractNetworkCache::prepare(const QNetworkCacheMetaData
+    #      &metaData)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'prepare' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN21QAbstractNetworkCache7prepareERK21QNetworkCacheMetaData',
+        self._valueOf(metaData),
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   @overload(QIODevice)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def insert(self, device: Optional[QIODevice]) -> None:
     """
     Qt's 'void QAbstractNetworkCache::insert(QIODevice *device)', an abstract
     method: a class built on QAbstractNetworkCache writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#insert
 
@@ -440,15 +563,49 @@ class QAbstractNetworkCache(QObject):
     device : Optional[QIODevice]
       Passed on as the address of its C++ object. None is passed on as no
       object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().insert(device)': Qt has no 'insert'
+      of its own to run.
+    """
+    #  void QAbstractNetworkCache::insert(QIODevice *device)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'insert' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN21QAbstractNetworkCache6insertEP9QIODevice',
+        self._addressOf(device),
+    )
+
+  @AbstractCute
   def clear(self) -> None:
     """
     Qt's 'void QAbstractNetworkCache::clear()', an abstract method: a class
-    built on QAbstractNetworkCache writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QAbstractNetworkCache writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#clear
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNetworkCache, as 'super().clear()': Qt has no 'clear' of its
+      own to run.
     """
+    #  void QAbstractNetworkCache::clear()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNetworkCache has no 'clear' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN21QAbstractNetworkCache5clearEv')

@@ -11,16 +11,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QIODevice, QList, QObject
 from . import QHttpHeaders, QNetworkAccessManager, QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import List, Never, Optional, Tuple
+  from typing import List, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QMetaObject, QUrl
   from ..QtCore import QVariant
@@ -918,8 +918,8 @@ class QNetworkReply(QIODevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkReply::QNetworkReply(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QNetworkReply::QNetworkReply(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkreply.html#QNetworkReply
 
@@ -1003,15 +1003,31 @@ class QNetworkReply(QIODevice):
       ritual = 'ritual_own_ZN13QNetworkReply15ignoreSslErrorsEv'
     self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def abort(self) -> None:
     """
     Qt's 'void QNetworkReply::abort()', an abstract method: a class built on
-    QNetworkReply writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QNetworkReply writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkreply.html#abort
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QNetworkReply, as
+      'super().abort()': Qt has no 'abort' of its own to run.
     """
+    #  void QNetworkReply::abort()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNetworkReply has no 'abort' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN13QNetworkReply5abortEv')
 
   def socketStartedConnecting(self) -> None:
     """

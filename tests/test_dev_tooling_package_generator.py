@@ -380,6 +380,38 @@ class TestPackageGenerator(unittest.TestCase):
     self.assertNotIn('Gone', text)
     self.assertIn('_limits.py', generator.getKnownFiles())
 
+  def test_class_a_hand_wrote_inside_a_class_file(self) -> None:
+    """A class a hand wrote inside a class file ClassGenerator writes,
+    which the tree knows nothing of, goes by what its own body says in
+    '__qt_class__', and the table of late names has it (the ledger's
+    P71); one whose body names no class of Qt is not listed, nor is
+    anything without a folder set by 'ClassGenerator.setKeptFolder'."""
+    text = '\n'.join((
+        '"""Made."""',
+        '#  Written by dev_tooling.ClassGenerator. Changes made here are',
+        "#  lost, save 'walker', kept by hand.",
+        'class QThing:',
+        "  __qt_class__ = 'QNs::QThing'",
+        '',
+        '  class walker:',
+        "    __qt_class__ = 'QNs::QThing::walker'",
+        '',
+        '  class helper:',
+        '    pass',
+        ''))
+    self._put('kept', 'QtSpaced', 'QNs', '_q_thing.py', text=text)
+    generator = self._generator('QtSpaced', cls=_Spaced)
+    generator.setCuteNames(
+        ('QtSpaced', 'QNs::QThing'), ('QtSpaced', 'QNs::QInner::QDeep'))
+    before = generator.getLateNames('QNs')
+    self.assertEqual(before, {('_q_thing', 'QThing'): 'QNs.QThing'})
+    ClassGenerator.setKeptFolder(os.path.join(self.work, 'kept'))
+    after = generator.getLateNames('QNs')
+    self.assertEqual(after, {
+        ('_q_thing', 'QThing'): 'QNs.QThing',
+        ('_q_thing', 'QThing.walker'): 'QNs.QThing.walker'})
+    self.assertEqual([*after], sorted(after))
+
   def test_a_long_name_takes_two_lines(self) -> None:
     """The line that shows a type checker a class of a long name, as
     'QNormalDiffuseSpecularMapMaterial' of Qt3DExtras, takes two lines,

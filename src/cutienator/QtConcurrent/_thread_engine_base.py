@@ -14,18 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
-
-from ..cute import WAIT
+from ..cute import AbstractCute, WAIT
 from ..occult import Rituals
+
 from ..QtCore import QRunnable
 from .. import QtConcurrent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
   from ..QtCore import QThreadPool
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -516,7 +515,7 @@ class ThreadEngineBase(QRunnable):
           'eadEv')
     return self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def asynchronousFinish(self) -> None:
     """
     Qt's 'void QtConcurrent::ThreadEngineBase::asynchronousFinish()', an
@@ -529,6 +528,12 @@ class ThreadEngineBase(QRunnable):
     Qt's own words:
     https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """Qt declares 'asynchronousFinish' private: Qt alone
+    calls it, on the class that wrote it, and '%s' has none of
+    Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
   def run(self) -> None:
     """

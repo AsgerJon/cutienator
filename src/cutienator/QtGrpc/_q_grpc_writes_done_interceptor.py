@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -150,15 +150,16 @@ class QGrpcWritesDoneInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGrpcInterceptionContext)
-  @abstract
+  @AbstractCute
   def onWritesDone(self, context: QGrpcInterceptionContext) -> None:
     """
     Qt's 'void
     QGrpcWritesDoneInterceptor::onWritesDone(QGrpcInterceptionContext
     &context)', an abstract method: a class built on
-    QGrpcWritesDoneInterceptor writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QGrpcWritesDoneInterceptor writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpcwritesdoneinterceptor.html#onWritesDone
@@ -169,4 +170,24 @@ class QGrpcWritesDoneInterceptor(CuteMixin, metaclass=MetaCute):
     context : QGrpcInterceptionContext
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGrpcWritesDoneInterceptor, as 'super().onWritesDone(context)': Qt has
+      no 'onWritesDone' of its own to run.
     """
+    #  void QGrpcWritesDoneInterceptor::onWritesDone(QGrpcInterceptionContext
+    #      &context)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGrpcWritesDoneInterceptor has no 'onWritesDone'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN26QGrpcWritesDoneInterceptor12onWritesDoneER24QGrpcInterc'
+        'eptionContext',
+        self._addressOf(context),
+    )

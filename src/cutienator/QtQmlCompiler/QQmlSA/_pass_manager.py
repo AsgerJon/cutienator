@@ -207,7 +207,7 @@ class PassManager(CuteMixin, metaclass=MetaCute):
       pass_: Optional[QQmlSA.PropertyPass],
       moduleName: str,
       typeName: str,
-      propertyName: str = '',
+      propertyName: Optional[str] = None,
       allowInheritance: bool = True,
   ) -> bool:
     """
@@ -234,9 +234,10 @@ class PassManager(CuteMixin, metaclass=MetaCute):
     typeName : str
       Passed on as it is: a QString is made of it for the call.
 
-    propertyName : str
+    propertyName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     allowInheritance : bool
       Passed on as it is. May be left out, as in Qt: it is then True.

@@ -9,11 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QSizePolicy
@@ -199,12 +199,14 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
         'QLayoutItem', 'ritual_get_11QLayoutItem5align',
     ))
 
-  @abstract
+  @AbstractCute
   def sizeHint(self) -> QSize:
     """
     Qt's 'QSize QLayoutItem::sizeHint() const', an abstract method: a class
-    built on QLayoutItem writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QLayoutItem writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#sizeHint
 
@@ -213,15 +215,34 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().sizeHint()': Qt has no 'sizeHint' of its own to run.
+    """
+    #  QSize QLayoutItem::sizeHint() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'sizeHint' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QLayoutItem', 'ritual_ZNK11QLayoutItem8sizeHintEv',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @AbstractCute
   def minimumSize(self) -> QSize:
     """
     Qt's 'QSize QLayoutItem::minimumSize() const', an abstract method: a
-    class built on QLayoutItem writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QLayoutItem writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#minimumSize
 
@@ -230,15 +251,34 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().minimumSize()': Qt has no 'minimumSize' of its own to run.
+    """
+    #  QSize QLayoutItem::minimumSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'minimumSize' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QLayoutItem', 'ritual_ZNK11QLayoutItem11minimumSizeEv',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @AbstractCute
   def maximumSize(self) -> QSize:
     """
     Qt's 'QSize QLayoutItem::maximumSize() const', an abstract method: a
-    class built on QLayoutItem writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QLayoutItem writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#maximumSize
 
@@ -247,15 +287,34 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().maximumSize()': Qt has no 'maximumSize' of its own to run.
+    """
+    #  QSize QLayoutItem::maximumSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'maximumSize' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QLayoutItem', 'ritual_ZNK11QLayoutItem11maximumSizeEv',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @AbstractCute
   def expandingDirections(self) -> Qt.Orientations:
     """
     Qt's 'Qt::Orientations QLayoutItem::expandingDirections() const', an
     abstract method: a class built on QLayoutItem writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlayoutitem.html#expandingDirections
@@ -265,14 +324,33 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 
     Qt.Orientations
       The value standing for the combination Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().expandingDirections()': Qt has no 'expandingDirections' of its
+      own to run.
+    """
+    #  Qt::Orientations QLayoutItem::expandingDirections() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'expandingDirections' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return Qt.Orientations(self._callAs(
+        'QLayoutItem', 'ritual_ZNK11QLayoutItem19expandingDirectionsEv',
+    ))
+
+  @AbstractCute
   def geometry(self) -> QRect:
     """
     Qt's 'QRect QLayoutItem::geometry() const', an abstract method: a class
-    built on QLayoutItem writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QLayoutItem writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#geometry
 
@@ -281,17 +359,51 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().geometry()': Qt has no 'geometry' of its own to run.
+    """
+    #  QRect QLayoutItem::geometry() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'geometry' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QLayoutItem', 'ritual_ZNK11QLayoutItem8geometryEv',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
+
+  @AbstractCute
   def isEmpty(self) -> bool:
     """
     Qt's 'bool QLayoutItem::isEmpty() const', an abstract method: a class
-    built on QLayoutItem writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QLayoutItem writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#isEmpty
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().isEmpty()': Qt has no 'isEmpty' of its own to run.
     """
+    #  bool QLayoutItem::isEmpty() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'isEmpty' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs('QLayoutItem', 'ritual_ZNK11QLayoutItem7isEmptyEv')
 
   def hasHeightForWidth(self) -> bool:
     """
@@ -418,13 +530,14 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect)
-  @abstract
+  @AbstractCute
   def setGeometry(self, a0: QRect) -> None:
     """
     Qt's 'void QLayoutItem::setGeometry(const QRect &a0)', an abstract
     method: a class built on QLayoutItem writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlayoutitem.html#setGeometry
 
@@ -433,7 +546,24 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 
     a0 : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLayoutItem, as
+      'super().setGeometry(a0)': Qt has no 'setGeometry' of its own to run.
     """
+    #  void QLayoutItem::setGeometry(const QRect &a0)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLayoutItem has no 'setGeometry' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self._callAs(
+        'QLayoutItem', 'ritual_ZN11QLayoutItem11setGeometryERK5QRect',
+        self._valueOf(a0),
+    )
 
   @overload(Qt.Alignment)
   def setAlignment(self, a: Qt.Alignment) -> None:

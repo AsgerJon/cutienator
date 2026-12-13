@@ -829,9 +829,9 @@ class QHttpServer(QAbstractHttpServer):
         raise TypeError(info)
       try:
         response = QHttpServerResponse(given)
-        #  Made here, and nothing in C++ knows of it: Python's own.
-        response.uglySide.setDeleteRitual(
-            'ritual_ZN19QHttpServerResponseD1Ev')
+        #  Made here, at once, and nothing in C++ knows of it: Python's
+        #  own, by the '__delete_ritual__' its class names.
+        response._getUglySide()
       except TypeError as typeError:
         raise TypeError(info) from typeError
     #  void QHttpServer::sendResponse(QHttpServerResponse &&response, const
@@ -1256,8 +1256,9 @@ class QHttpServer(QAbstractHttpServer):
           from ..QtCore import QByteArray
           response = QByteArray(bytes(response))
         made = QHttpServerResponse(response)
-        #  Made here, and nothing in C++ knows of it: Python's own.
-        made.uglySide.setDeleteRitual('ritual_ZN19QHttpServerResponseD1Ev')
+        #  Made here, at once, and nothing in C++ knows of it: Python's
+        #  own, by the '__delete_ritual__' its class names.
+        made._getUglySide()
       except TypeError as typeError:
         raise TypeError(info) from typeError
       response = made

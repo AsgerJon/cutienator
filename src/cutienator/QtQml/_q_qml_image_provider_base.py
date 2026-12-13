@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -60,8 +60,8 @@ class QQmlImageProviderBase(QObject):
   What to expect
   --------------
 
-  - The C++ QQmlImageProviderBase is created at the first use, not by
-    'QQmlImageProviderBase(...)'.
+  - The C++ QQmlImageProviderBase is created by 'QQmlImageProviderBase(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -210,13 +210,14 @@ class QQmlImageProviderBase(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def imageType(self) -> ImageType:
     """
     Qt's 'ImageType QQmlImageProviderBase::imageType() const', an abstract
     method: a class built on QQmlImageProviderBase writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlimageproviderbase.html#imageType
@@ -227,15 +228,33 @@ class QQmlImageProviderBase(QObject):
     ImageType
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'ImageType(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlImageProviderBase, as 'super().imageType()': Qt has no 'imageType'
+      of its own to run.
+    """
+    #  ImageType QQmlImageProviderBase::imageType() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlImageProviderBase has no 'imageType' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QQmlImageProviderBase.ImageType(self.uglySide.call(
+        'ritual_ZNK21QQmlImageProviderBase9imageTypeEv',
+    ))
+
+  @AbstractCute
   def flags(self) -> Flags:
     """
     Qt's 'Flags QQmlImageProviderBase::flags() const', an abstract method: a
     class built on QQmlImageProviderBase writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlimageproviderbase.html#flags
 
@@ -244,7 +263,24 @@ class QQmlImageProviderBase(QObject):
 
     Flags
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlImageProviderBase, as 'super().flags()': Qt has no 'flags' of its
+      own to run.
     """
+    #  Flags QQmlImageProviderBase::flags() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlImageProviderBase has no 'flags' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QQmlImageProviderBase.Flags(self.uglySide.call(
+        'ritual_ZNK21QQmlImageProviderBase5flagsEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

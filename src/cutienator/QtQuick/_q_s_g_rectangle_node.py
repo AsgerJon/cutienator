@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import AbstractCute, WAIT
 from ..occult import Rituals
 from . import QSGGeometryNode
 
@@ -120,13 +120,14 @@ class QSGRectangleNode(QSGGeometryNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def rect(self) -> QRectF:
     """
     Qt's 'QRectF QSGRectangleNode::rect() const', an abstract method: a class
-    built on QSGRectangleNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QSGRectangleNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#rect
 
@@ -135,15 +136,32 @@ class QSGRectangleNode(QSGGeometryNode):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGRectangleNode,
+      as 'super().rect()': Qt has no 'rect' of its own to run.
+    """
+    #  QRectF QSGRectangleNode::rect() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRectangleNode has no 'rect' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK16QSGRectangleNode4rectEv')
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @AbstractCute
   def color(self) -> QColor:
     """
     Qt's 'QColor QSGRectangleNode::color() const', an abstract method: a
-    class built on QSGRectangleNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGRectangleNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#color
 
@@ -152,20 +170,37 @@ class QSGRectangleNode(QSGGeometryNode):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGRectangleNode,
+      as 'super().color()': Qt has no 'color' of its own to run.
     """
+    #  QColor QSGRectangleNode::color() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRectangleNode has no 'color' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK16QSGRectangleNode5colorEv')
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
-  @abstract
+  @AbstractCute
   def setRect(self, rect: QRectF) -> None:
     """
     Qt's 'void QSGRectangleNode::setRect(const QRectF &rect)', an abstract
     method: a class built on QSGRectangleNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#setRect
 
@@ -175,7 +210,23 @@ class QSGRectangleNode(QSGGeometryNode):
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGRectangleNode,
+      as 'super().setRect(rect)': Qt has no 'setRect' of its own to run.
     """
+    #  void QSGRectangleNode::setRect(const QRectF &rect)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRectangleNode has no 'setRect' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN16QSGRectangleNode7setRectERK6QRectF', self._valueOf(rect),
+    )
 
   @overload(float, float, float, float)
   def setRect(self, x: float, y: float, w: float, h: float) -> None:
@@ -206,13 +257,14 @@ class QSGRectangleNode(QSGGeometryNode):
     )
 
   @overload(QColor)
-  @abstract
+  @AbstractCute
   def setColor(self, color: QColor) -> None:
     """
     Qt's 'void QSGRectangleNode::setColor(const QColor &color)', an abstract
     method: a class built on QSGRectangleNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrectanglenode.html#setColor
 
@@ -222,7 +274,24 @@ class QSGRectangleNode(QSGGeometryNode):
     color : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGRectangleNode,
+      as 'super().setColor(color)': Qt has no 'setColor' of its own to run.
     """
+    #  void QSGRectangleNode::setColor(const QColor &color)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRectangleNode has no 'setColor' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN16QSGRectangleNode8setColorERK6QColor',
+        self._valueOf(color),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

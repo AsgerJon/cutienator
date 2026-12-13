@@ -28,6 +28,7 @@ from ._class_info import ClassInfo
 from ._signal import Signal
 from ._cute_space import CuteSpace
 from ._eldritch_error import EldritchError
+from ._abstract_cute import AbstractCute
 from ._meta_cute import MetaCute
 
 #  worktoy's 'WAIT' read through 'MetaCute': 'WAIT['QThread']' stands in
@@ -67,6 +68,7 @@ __all__ = (
     'Signal',
     'CuteSpace',
     'EldritchError',
+    'AbstractCute',
     'EventClasses',
     'MetaCute',
     'WAIT',

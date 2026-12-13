@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QImage
 
@@ -310,15 +311,31 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def canRead(self) -> bool:
     """
     Qt's 'bool QImageIOHandler::canRead() const', an abstract method: a class
-    built on QImageIOHandler writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QImageIOHandler writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageiohandler.html#canRead
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QImageIOHandler,
+      as 'super().canRead()': Qt has no 'canRead' of its own to run.
     """
+    #  bool QImageIOHandler::canRead() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QImageIOHandler has no 'canRead' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK15QImageIOHandler7canReadEv')
 
   @overload(ImageOption)
   def option(self, option: ImageOption) -> QVariant:
@@ -562,13 +579,14 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
 
   @overload(QImage)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def read(self, image: Optional[QImage]) -> bool:
     """
     Qt's 'bool QImageIOHandler::read(QImage *image)', an abstract method: a
-    class built on QImageIOHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QImageIOHandler writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageiohandler.html#read
 
@@ -578,7 +596,23 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     image : Optional[QImage]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QImageIOHandler,
+      as 'super().read(image)': Qt has no 'read' of its own to run.
     """
+    #  bool QImageIOHandler::read(QImage *image)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QImageIOHandler has no 'read' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN15QImageIOHandler4readEP6QImage', self._addressOf(image),
+    )
 
   @overload(QImage)
   def write(self, image: QImage) -> bool:

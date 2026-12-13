@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -113,13 +113,14 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def anchor(self) -> str:
     """
     Qt's 'QString QAccessibleHyperlinkInterface::anchor() const', an abstract
     method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#anchor
@@ -129,15 +130,33 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleHyperlinkInterface, as 'super().anchor()': Qt has no
+      'anchor' of its own to run.
+    """
+    #  QString QAccessibleHyperlinkInterface::anchor() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleHyperlinkInterface has no 'anchor' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QAccessibleHyperlinkInterface6anchorEv',
+    )
+
+  @AbstractCute
   def anchorTarget(self) -> str:
     """
     Qt's 'QString QAccessibleHyperlinkInterface::anchorTarget() const', an
     abstract method: a class built on QAccessibleHyperlinkInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#anchorTarget
@@ -147,43 +166,115 @@ class QAccessibleHyperlinkInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleHyperlinkInterface, as 'super().anchorTarget()': Qt has no
+      'anchorTarget' of its own to run.
+    """
+    #  QString QAccessibleHyperlinkInterface::anchorTarget() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleHyperlinkInterface has no
+      'anchorTarget' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QAccessibleHyperlinkInterface12anchorTargetEv',
+    )
+
+  @AbstractCute
   def startIndex(self) -> int:
     """
     Qt's 'int QAccessibleHyperlinkInterface::startIndex() const', an abstract
     method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#startIndex
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleHyperlinkInterface, as 'super().startIndex()': Qt has no
+      'startIndex' of its own to run.
+    """
+    #  int QAccessibleHyperlinkInterface::startIndex() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleHyperlinkInterface has no 'startIndex'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QAccessibleHyperlinkInterface10startIndexEv',
+    )
+
+  @AbstractCute
   def endIndex(self) -> int:
     """
     Qt's 'int QAccessibleHyperlinkInterface::endIndex() const', an abstract
     method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#endIndex
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleHyperlinkInterface, as 'super().endIndex()': Qt has no
+      'endIndex' of its own to run.
+    """
+    #  int QAccessibleHyperlinkInterface::endIndex() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleHyperlinkInterface has no 'endIndex'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QAccessibleHyperlinkInterface8endIndexEv',
+    )
+
+  @AbstractCute
   def isValid(self) -> bool:
     """
     Qt's 'bool QAccessibleHyperlinkInterface::isValid() const', an abstract
     method: a class built on QAccessibleHyperlinkInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblehyperlinkinterface.html#isValid
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleHyperlinkInterface, as 'super().isValid()': Qt has no
+      'isValid' of its own to run.
     """
+    #  bool QAccessibleHyperlinkInterface::isValid() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleHyperlinkInterface has no 'isValid' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QAccessibleHyperlinkInterface7isValidEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

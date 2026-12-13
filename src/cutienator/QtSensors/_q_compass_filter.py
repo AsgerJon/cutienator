@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import AbstractCute, WAIT
 from ..occult import Rituals
 from . import QSensorFilter
 
@@ -166,13 +166,14 @@ class QCompassFilter(QSensorFilter):
 
   @overload(QCompassReading)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def filter(self, reading: Optional[QCompassReading]) -> bool:
     """
     Qt's 'bool QCompassFilter::filter(QCompassReading *reading)', an abstract
     method: a class built on QCompassFilter writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qcompassfilter.html#filter
 
@@ -182,7 +183,24 @@ class QCompassFilter(QSensorFilter):
     reading : Optional[QCompassReading]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCompassFilter, as
+      'super().filter(reading)': Qt has no 'filter' of its own to run.
     """
+    #  bool QCompassFilter::filter(QCompassReading *reading)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCompassFilter has no 'filter' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN14QCompassFilter6filterEP15QCompassReading',
+        self._addressOf(reading),
+    )
 
   @overload(QSensorReading)
   def filter(self, reading: Optional[QSensorReading]) -> bool:

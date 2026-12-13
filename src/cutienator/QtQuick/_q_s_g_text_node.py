@@ -14,10 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum, WAIT
+from ..cute import AbstractCute, CuteNum, WAIT
 from ..occult import Rituals
 from . import QSGTexture, QSGTransformNode
 
@@ -301,12 +301,14 @@ class QSGTextNode(QSGTransformNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def color(self) -> QColor:
     """
     Qt's 'QColor QSGTextNode::color() const', an abstract method: a class
-    built on QSGTextNode writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGTextNode writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#color
 
@@ -315,15 +317,32 @@ class QSGTextNode(QSGTransformNode):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().color()': Qt has no 'color' of its own to run.
+    """
+    #  QColor QSGTextNode::color() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'color' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QSGTextNode5colorEv')
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  @AbstractCute
   def styleColor(self) -> QColor:
     """
     Qt's 'QColor QSGTextNode::styleColor() const', an abstract method: a
-    class built on QSGTextNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTextNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#styleColor
 
@@ -332,14 +351,32 @@ class QSGTextNode(QSGTransformNode):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().styleColor()': Qt has no 'styleColor' of its own to run.
+    """
+    #  QColor QSGTextNode::styleColor() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'styleColor' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QSGTextNode10styleColorEv')
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  @AbstractCute
   def linkColor(self) -> QColor:
     """
     Qt's 'QColor QSGTextNode::linkColor() const', an abstract method: a class
-    built on QSGTextNode writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGTextNode writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#linkColor
 
@@ -348,15 +385,32 @@ class QSGTextNode(QSGTransformNode):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().linkColor()': Qt has no 'linkColor' of its own to run.
+    """
+    #  QColor QSGTextNode::linkColor() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'linkColor' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QSGTextNode9linkColorEv')
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  @AbstractCute
   def selectionColor(self) -> QColor:
     """
     Qt's 'QColor QSGTextNode::selectionColor() const', an abstract method: a
-    class built on QSGTextNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTextNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#selectionColor
 
@@ -365,15 +419,33 @@ class QSGTextNode(QSGTransformNode):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().selectionColor()': Qt has no 'selectionColor' of its own to
+      run.
+    """
+    #  QColor QSGTextNode::selectionColor() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'selectionColor' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QSGTextNode14selectionColorEv')
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  @AbstractCute
   def selectionTextColor(self) -> QColor:
     """
     Qt's 'QColor QSGTextNode::selectionTextColor() const', an abstract
     method: a class built on QSGTextNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgtextnode.html#selectionTextColor
@@ -383,15 +455,35 @@ class QSGTextNode(QSGTransformNode):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().selectionTextColor()': Qt has no 'selectionTextColor' of its
+      own to run.
+    """
+    #  QColor QSGTextNode::selectionTextColor() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'selectionTextColor' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK11QSGTextNode18selectionTextColorEv',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteOwning(address)
+
+  @AbstractCute
   def renderType(self) -> RenderType:
     """
     Qt's 'RenderType QSGTextNode::renderType() const', an abstract method: a
-    class built on QSGTextNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTextNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#renderType
 
@@ -402,26 +494,59 @@ class QSGTextNode(QSGTransformNode):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'RenderType(number)'
       gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().renderType()': Qt has no 'renderType' of its own to run.
+    """
+    #  RenderType QSGTextNode::renderType() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'renderType' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGTextNode.RenderType(self.uglySide.call(
+        'ritual_ZNK11QSGTextNode10renderTypeEv',
+    ))
+
+  @AbstractCute
   def renderTypeQuality(self) -> int:
     """
     Qt's 'int QSGTextNode::renderTypeQuality() const', an abstract method: a
-    class built on QSGTextNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTextNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#renderTypeQuality
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().renderTypeQuality()': Qt has no 'renderTypeQuality' of its own
+      to run.
+    """
+    #  int QSGTextNode::renderTypeQuality() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'renderTypeQuality' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK11QSGTextNode17renderTypeQualityEv')
+
+  @AbstractCute
   def filtering(self) -> QSGTexture.Filtering:
     """
     Qt's 'QSGTexture::Filtering QSGTextNode::filtering() const', an abstract
     method: a class built on QSGTextNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#filtering
 
@@ -432,14 +557,32 @@ class QSGTextNode(QSGTransformNode):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QSGTexture.Filtering(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().filtering()': Qt has no 'filtering' of its own to run.
+    """
+    #  QSGTexture::Filtering QSGTextNode::filtering() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'filtering' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_ZNK11QSGTextNode9filteringEv',
+    ))
+
+  @AbstractCute
   def viewport(self) -> QRectF:
     """
     Qt's 'QRectF QSGTextNode::viewport() const', an abstract method: a class
-    built on QSGTextNode writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGTextNode writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#viewport
 
@@ -448,20 +591,37 @@ class QSGTextNode(QSGTransformNode):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().viewport()': Qt has no 'viewport' of its own to run.
     """
+    #  QRectF QSGTextNode::viewport() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'viewport' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QSGTextNode8viewportEv')
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QColor)
-  @abstract
+  @AbstractCute
   def setColor(self, color: QColor) -> None:
     """
     Qt's 'void QSGTextNode::setColor(QColor color)', an abstract method: a
-    class built on QSGTextNode writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGTextNode writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setColor
 
@@ -471,16 +631,33 @@ class QSGTextNode(QSGTransformNode):
     color : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setColor(color)': Qt has no 'setColor' of its own to run.
     """
+    #  void QSGTextNode::setColor(QColor color)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setColor' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode8setColorE6QColor', self._valueOf(color),
+    )
 
   @overload(TextStyle)
-  @abstract
+  @AbstractCute
   def setTextStyle(self, textStyle: TextStyle) -> None:
     """
     Qt's 'void QSGTextNode::setTextStyle(TextStyle textStyle)', an abstract
     method: a class built on QSGTextNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setTextStyle
 
@@ -489,16 +666,35 @@ class QSGTextNode(QSGTransformNode):
 
     textStyle : TextStyle
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setTextStyle(textStyle)': Qt has no 'setTextStyle' of its own
+      to run.
     """
+    #  void QSGTextNode::setTextStyle(TextStyle textStyle)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setTextStyle' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode12setTextStyleENS_9TextStyleE',
+        textStyle.value,
+    )
 
   @overload(QColor)
-  @abstract
+  @AbstractCute
   def setStyleColor(self, styleColor: QColor) -> None:
     """
     Qt's 'void QSGTextNode::setStyleColor(QColor styleColor)', an abstract
     method: a class built on QSGTextNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setStyleColor
 
@@ -508,16 +704,35 @@ class QSGTextNode(QSGTransformNode):
     styleColor : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setStyleColor(styleColor)': Qt has no 'setStyleColor' of its
+      own to run.
     """
+    #  void QSGTextNode::setStyleColor(QColor styleColor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setStyleColor' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode13setStyleColorE6QColor',
+        self._valueOf(styleColor),
+    )
 
   @overload(QColor)
-  @abstract
+  @AbstractCute
   def setLinkColor(self, linkColor: QColor) -> None:
     """
     Qt's 'void QSGTextNode::setLinkColor(QColor linkColor)', an abstract
     method: a class built on QSGTextNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setLinkColor
 
@@ -527,16 +742,35 @@ class QSGTextNode(QSGTransformNode):
     linkColor : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setLinkColor(linkColor)': Qt has no 'setLinkColor' of its own
+      to run.
     """
+    #  void QSGTextNode::setLinkColor(QColor linkColor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setLinkColor' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode12setLinkColorE6QColor',
+        self._valueOf(linkColor),
+    )
 
   @overload(QColor)
-  @abstract
+  @AbstractCute
   def setSelectionColor(self, selectionColor: QColor) -> None:
     """
     Qt's 'void QSGTextNode::setSelectionColor(QColor selectionColor)', an
     abstract method: a class built on QSGTextNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setSelectionColor
 
@@ -546,16 +780,36 @@ class QSGTextNode(QSGTransformNode):
     selectionColor : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setSelectionColor(selectionColor)': Qt has no
+      'setSelectionColor' of its own to run.
     """
+    #  void QSGTextNode::setSelectionColor(QColor selectionColor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setSelectionColor' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode17setSelectionColorE6QColor',
+        self._valueOf(selectionColor),
+    )
 
   @overload(QColor)
-  @abstract
+  @AbstractCute
   def setSelectionTextColor(self, selectionTextColor: QColor) -> None:
     """
     Qt's 'void QSGTextNode::setSelectionTextColor(QColor
     selectionTextColor)', an abstract method: a class built on QSGTextNode
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgtextnode.html#setSelectionTextColor
@@ -566,16 +820,35 @@ class QSGTextNode(QSGTransformNode):
     selectionTextColor : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setSelectionTextColor(selectionTextColor)': Qt has no
+      'setSelectionTextColor' of its own to run.
     """
+    #  void QSGTextNode::setSelectionTextColor(QColor selectionTextColor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setSelectionTextColor' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode21setSelectionTextColorE6QColor',
+        self._valueOf(selectionTextColor),
+    )
 
   @overload(RenderType)
-  @abstract
+  @AbstractCute
   def setRenderType(self, renderType: RenderType) -> None:
     """
     Qt's 'void QSGTextNode::setRenderType(RenderType renderType)', an
     abstract method: a class built on QSGTextNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setRenderType
 
@@ -584,16 +857,35 @@ class QSGTextNode(QSGTransformNode):
 
     renderType : RenderType
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setRenderType(renderType)': Qt has no 'setRenderType' of its
+      own to run.
     """
+    #  void QSGTextNode::setRenderType(RenderType renderType)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setRenderType' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode13setRenderTypeENS_10RenderTypeE',
+        renderType.value,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def setRenderTypeQuality(self, renderTypeQuality: int) -> None:
     """
     Qt's 'void QSGTextNode::setRenderTypeQuality(int renderTypeQuality)', an
     abstract method: a class built on QSGTextNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgtextnode.html#setRenderTypeQuality
@@ -603,16 +895,34 @@ class QSGTextNode(QSGTransformNode):
 
     renderTypeQuality : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setRenderTypeQuality(renderTypeQuality)': Qt has no
+      'setRenderTypeQuality' of its own to run.
     """
+    #  void QSGTextNode::setRenderTypeQuality(int renderTypeQuality)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setRenderTypeQuality' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode20setRenderTypeQualityEi', renderTypeQuality,
+    )
 
   @overload(QSGTexture.Filtering)
-  @abstract
+  @AbstractCute
   def setFiltering(self, a0: QSGTexture.Filtering) -> None:
     """
     Qt's 'void QSGTextNode::setFiltering(QSGTexture::Filtering a0)', an
     abstract method: a class built on QSGTextNode writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setFiltering
 
@@ -621,16 +931,34 @@ class QSGTextNode(QSGTransformNode):
 
     a0 : QSGTexture.Filtering
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setFiltering(a0)': Qt has no 'setFiltering' of its own to run.
     """
+    #  void QSGTextNode::setFiltering(QSGTexture::Filtering a0)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setFiltering' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode12setFilteringEN10QSGTexture9FilteringE',
+        a0.value,
+    )
 
   @overload(QRectF)
-  @abstract
+  @AbstractCute
   def setViewport(self, viewport: QRectF) -> None:
     """
     Qt's 'void QSGTextNode::setViewport(const QRectF &viewport)', an abstract
     method: a class built on QSGTextNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#setViewport
 
@@ -640,7 +968,25 @@ class QSGTextNode(QSGTransformNode):
     viewport : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().setViewport(viewport)': Qt has no 'setViewport' of its own to
+      run.
     """
+    #  void QSGTextNode::setViewport(const QRectF &viewport)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'setViewport' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QSGTextNode11setViewportERK6QRectF',
+        self._valueOf(viewport),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,12 +1039,14 @@ class QSGTextNode(QSGTransformNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def textStyle(self) -> TextStyle:
     """
     Qt's 'TextStyle QSGTextNode::textStyle()', an abstract method: a class
-    built on QSGTextNode writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSGTextNode writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#textStyle
 
@@ -708,17 +1056,49 @@ class QSGTextNode(QSGTransformNode):
     TextStyle
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'TextStyle(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().textStyle()': Qt has no 'textStyle' of its own to run.
+    """
+    #  TextStyle QSGTextNode::textStyle()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'textStyle' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGTextNode.TextStyle(self.uglySide.call(
+        'ritual_ZN11QSGTextNode9textStyleEv',
+    ))
+
+  @AbstractCute
   def clear(self) -> None:
     """
     Qt's 'void QSGTextNode::clear()', an abstract method: a class built on
-    QSGTextNode writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QSGTextNode writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#clear
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGTextNode, as
+      'super().clear()': Qt has no 'clear' of its own to run.
     """
+    #  void QSGTextNode::clear()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGTextNode has no 'clear' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN11QSGTextNode5clearEv')
 
   @overload(QPointF, QTextLayout)
   @overload(QPointF, NoneType)
@@ -824,7 +1204,7 @@ class QSGTextNode(QSGTransformNode):
 
   @overload(QPointF, QTextLayout, int, int, int, int)
   @overload(QPointF, NoneType, int, int, int, int)
-  @abstract
+  @AbstractCute
   def doAddTextLayout(
       self,
       position: QPointF,
@@ -871,10 +1251,16 @@ class QSGTextNode(QSGTransformNode):
     lineCount : int
       How many lines to add, -1 for all from 'lineStart' on.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """Qt declares 'doAddTextLayout' private: Qt alone
+    calls it, on the class that wrote it, and '%s' has none of
+    Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
   @overload(QPointF, QTextDocument, int, int)
   @overload(QPointF, NoneType, int, int)
-  @abstract
+  @AbstractCute
   def doAddTextDocument(
       self,
       position: QPointF,
@@ -913,3 +1299,9 @@ class QSGTextNode(QSGTransformNode):
     selectionCount : int
       How long the selection is, -1 for none.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """Qt declares 'doAddTextDocument' private: Qt alone
+    calls it, on the class that wrote it, and '%s' has none of
+    Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))

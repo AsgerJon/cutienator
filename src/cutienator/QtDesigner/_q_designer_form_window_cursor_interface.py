@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -233,14 +233,15 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def formWindow(self) -> Optional[QDesignerFormWindowInterface]:
     """
     Qt's 'QDesignerFormWindowInterface
     *QDesignerFormWindowCursorInterface::formWindow() const', an abstract
     method: a class built on QDesignerFormWindowCursorInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html#formWindow
@@ -251,27 +252,70 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     Optional[QDesignerFormWindowInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().formWindow()': Qt has
+      no 'formWindow' of its own to run.
+    """
+    #  QDesignerFormWindowInterface
+    #      *QDesignerFormWindowCursorInterface::formWindow() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'formWindow' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface10formWindowEv',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @AbstractCute
   def position(self) -> int:
     """
     Qt's 'int QDesignerFormWindowCursorInterface::position() const', an
     abstract method: a class built on QDesignerFormWindowCursorInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html#position
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().position()': Qt has no
+      'position' of its own to run.
+    """
+    #  int QDesignerFormWindowCursorInterface::position() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'position' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface8positionEv',
+    )
+
+  @AbstractCute
   def current(self) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerFormWindowCursorInterface::current() const', an
     abstract method: a class built on QDesignerFormWindowCursorInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html#current
@@ -282,29 +326,70 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().current()': Qt has no
+      'current' of its own to run.
+    """
+    #  QWidget *QDesignerFormWindowCursorInterface::current() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'current' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface7currentEv',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @AbstractCute
   def widgetCount(self) -> int:
     """
     Qt's 'int QDesignerFormWindowCursorInterface::widgetCount() const', an
     abstract method: a class built on QDesignerFormWindowCursorInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().widgetCount()': Qt has
+      no 'widgetCount' of its own to run.
     """
+    #  int QDesignerFormWindowCursorInterface::widgetCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'widgetCount' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface11widgetCountEv',
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def widget(self, index: int) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerFormWindowCursorInterface::widget(int index)
     const', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html#widget
@@ -321,42 +406,103 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().widget(index)': Qt has
+      no 'widget' of its own to run.
+    """
+    #  QWidget *QDesignerFormWindowCursorInterface::widget(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'widget' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface6widgetEi', index,
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @AbstractCute
   def hasSelection(self) -> bool:
     """
     Qt's 'bool QDesignerFormWindowCursorInterface::hasSelection() const', an
     abstract method: a class built on QDesignerFormWindowCursorInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().hasSelection()': Qt has
+      no 'hasSelection' of its own to run.
+    """
+    #  bool QDesignerFormWindowCursorInterface::hasSelection() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'hasSelection' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface12hasSelectionEv',
+    )
+
+  @AbstractCute
   def selectedWidgetCount(self) -> int:
     """
     Qt's 'int QDesignerFormWindowCursorInterface::selectedWidgetCount()
     const', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().selectedWidgetCount()':
+      Qt has no 'selectedWidgetCount' of its own to run.
     """
+    #  int QDesignerFormWindowCursorInterface::selectedWidgetCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'selectedWidgetCount' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface19selectedWidgetCoun'
+        'tEv',
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def selectedWidget(self, index: int) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerFormWindowCursorInterface::selectedWidget(int
     index) const', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
@@ -373,7 +519,29 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().selectedWidget(index)':
+      Qt has no 'selectedWidget' of its own to run.
     """
+    #  QWidget *QDesignerFormWindowCursorInterface::selectedWidget(int index)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'selectedWidget' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerFormWindowCursorInterface14selectedWidgetEi',
+        index,
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -406,14 +574,15 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, MoveMode)
-  @abstract
+  @AbstractCute
   def setPosition(self, pos: int, mode: MoveMode) -> None:
     """
     Qt's 'void QDesignerFormWindowCursorInterface::setPosition(int pos,
     MoveMode mode)', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
@@ -426,17 +595,39 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
 
     mode : MoveMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().setPosition(pos,
+      mode)': Qt has no 'setPosition' of its own to run.
     """
+    #  void QDesignerFormWindowCursorInterface::setPosition(int pos, MoveMode
+    #      mode)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'setPosition' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerFormWindowCursorInterface11setPositionEiNS_8Mo'
+        'veModeE',
+        pos, mode.value,
+    )
 
   @overload(str, QVariant)
-  @abstract
+  @AbstractCute
   def setProperty(self, name: str, value: QVariant) -> None:
     """
     Qt's 'void QDesignerFormWindowCursorInterface::setProperty(const QString
     &name, const QVariant &value)', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
@@ -450,11 +641,32 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().setProperty(name,
+      value)': Qt has no 'setProperty' of its own to run.
     """
+    #  void QDesignerFormWindowCursorInterface::setProperty(const QString
+    #      &name, const QVariant &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'setProperty' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerFormWindowCursorInterface11setPropertyERK7QStr'
+        'ingRK8QVariant',
+        name, self._valueOf(value),
+    )
 
   @overload(QWidget, str, QVariant)
   @overload(NoneType, str, QVariant)
-  @abstract
+  @AbstractCute
   def setWidgetProperty(
       self,
       widget: Optional[QWidget],
@@ -465,8 +677,9 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     Qt's 'void QDesignerFormWindowCursorInterface::setWidgetProperty(QWidget
     *widget, const QString &name, const QVariant &value)', an abstract
     method: a class built on QDesignerFormWindowCursorInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
@@ -484,7 +697,29 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as
+      'super().setWidgetProperty(widget, name, value)': Qt has no
+      'setWidgetProperty' of its own to run.
     """
+    #  void QDesignerFormWindowCursorInterface::setWidgetProperty(QWidget
+    #      *widget, const QString &name, const QVariant &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'setWidgetProperty' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerFormWindowCursorInterface17setWidgetPropertyEP'
+        '7QWidgetRK7QStringRK8QVariant',
+        self._addressOf(widget), name, self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -537,14 +772,15 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(MoveOperation, MoveMode)
-  @abstract
+  @AbstractCute
   def movePosition(self, op: MoveOperation, mode: MoveMode) -> bool:
     """
     Qt's 'bool QDesignerFormWindowCursorInterface::movePosition(MoveOperation
     op, MoveMode mode)', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
@@ -557,11 +793,32 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
 
     mode : MoveMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as 'super().movePosition(op,
+      mode)': Qt has no 'movePosition' of its own to run.
     """
+    #  bool QDesignerFormWindowCursorInterface::movePosition(MoveOperation
+    #      op, MoveMode mode)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'movePosition' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN34QDesignerFormWindowCursorInterface12movePositionENS_13M'
+        'oveOperationENS_8MoveModeE',
+        op.value, mode.value,
+    )
 
   @overload(QWidget, str)
   @overload(NoneType, str)
-  @abstract
+  @AbstractCute
   def resetWidgetProperty(
       self,
       widget: Optional[QWidget],
@@ -572,8 +829,9 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
     QDesignerFormWindowCursorInterface::resetWidgetProperty(QWidget *widget,
     const QString &name)', an abstract method: a class built on
     QDesignerFormWindowCursorInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowcursorinterface.html
@@ -587,4 +845,26 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowCursorInterface, as
+      'super().resetWidgetProperty(widget, name)': Qt has no
+      'resetWidgetProperty' of its own to run.
     """
+    #  void QDesignerFormWindowCursorInterface::resetWidgetProperty(QWidget
+    #      *widget, const QString &name)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowCursorInterface has no
+      'resetWidgetProperty' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerFormWindowCursorInterface19resetWidgetProperty'
+        'EP7QWidgetRK7QString',
+        self._addressOf(widget), name,
+    )

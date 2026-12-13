@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 
@@ -76,8 +76,8 @@ class QGeoAreaMonitorSource(QObject):
   What to expect
   --------------
 
-  - The C++ QGeoAreaMonitorSource is created at the first use, not by
-    'QGeoAreaMonitorSource(...)'.
+  - The C++ QGeoAreaMonitorSource is created by 'QGeoAreaMonitorSource(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -443,13 +443,14 @@ class QGeoAreaMonitorSource(QObject):
         'ritual_ZNK21QGeoAreaMonitorSource10sourceNameEv',
     )
 
-  @abstract
+  @AbstractCute
   def error(self) -> Error:
     """
     Qt's 'Error QGeoAreaMonitorSource::error() const', an abstract method: a
     class built on QGeoAreaMonitorSource writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeoareamonitorsource.html#error
 
@@ -459,16 +460,34 @@ class QGeoAreaMonitorSource(QObject):
     Error
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().error()': Qt has no 'error' of its
+      own to run.
+    """
+    #  Error QGeoAreaMonitorSource::error() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no 'error' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QGeoAreaMonitorSource.Error(self.uglySide.call(
+        'ritual_ZNK21QGeoAreaMonitorSource5errorEv',
+    ))
+
+  @AbstractCute
   def supportedAreaMonitorFeatures(self) -> AreaMonitorFeatures:
     """
     Qt's 'AreaMonitorFeatures
     QGeoAreaMonitorSource::supportedAreaMonitorFeatures() const', an abstract
     method: a class built on QGeoAreaMonitorSource writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html
@@ -478,16 +497,36 @@ class QGeoAreaMonitorSource(QObject):
 
     AreaMonitorFeatures
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().supportedAreaMonitorFeatures()': Qt
+      has no 'supportedAreaMonitorFeatures' of its own to run.
     """
+    #  AreaMonitorFeatures
+    #      QGeoAreaMonitorSource::supportedAreaMonitorFeatures() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no
+      'supportedAreaMonitorFeatures' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QGeoAreaMonitorSource.AreaMonitorFeatures(self.uglySide.call(
+        'ritual_ZNK21QGeoAreaMonitorSource28supportedAreaMonitorFeaturesEv',
+    ))
 
   @overload()
-  @abstract
+  @AbstractCute
   def activeMonitors(self) -> QList[QGeoAreaMonitorInfo]:
     """
     Qt's 'QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors()
     const', an abstract method: a class built on QGeoAreaMonitorSource writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#activeMonitors
@@ -497,10 +536,30 @@ class QGeoAreaMonitorSource(QObject):
 
     QList[QGeoAreaMonitorInfo]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().activeMonitors()': Qt has no
+      'activeMonitors' of its own to run.
     """
+    #  QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no 'activeMonitors' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK21QGeoAreaMonitorSource14activeMonitorsEv',
+    )
+    from . import QGeoAreaMonitorInfo
+    return QList[QGeoAreaMonitorInfo]._cuteOwning(address)
 
   @overload(QGeoShape)
-  @abstract
+  @AbstractCute
   def activeMonitors(
       self,
       lookupArea: QGeoShape,
@@ -509,8 +568,9 @@ class QGeoAreaMonitorSource(QObject):
     Qt's 'QList<QGeoAreaMonitorInfo>
     QGeoAreaMonitorSource::activeMonitors(const QGeoShape &lookupArea)
     const', an abstract method: a class built on QGeoAreaMonitorSource writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#activeMonitors
@@ -527,7 +587,28 @@ class QGeoAreaMonitorSource(QObject):
 
     QList[QGeoAreaMonitorInfo]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().activeMonitors(lookupArea)': Qt has
+      no 'activeMonitors' of its own to run.
     """
+    #  QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors(const
+    #      QGeoShape &lookupArea) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no 'activeMonitors' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK21QGeoAreaMonitorSource14activeMonitorsERK9QGeoShape',
+        self._valueOf(lookupArea),
+    )
+    from . import QGeoAreaMonitorInfo
+    return QList[QGeoAreaMonitorInfo]._cuteOwning(address)
 
   @overload(str)
   def backendProperty(self, name: str) -> QVariant:
@@ -643,9 +724,8 @@ class QGeoAreaMonitorSource(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#QGeoAreaMonitorSource
@@ -684,13 +764,15 @@ class QGeoAreaMonitorSource(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGeoAreaMonitorInfo)
-  @abstract
+  @AbstractCute
   def startMonitoring(self, monitor: QGeoAreaMonitorInfo) -> bool:
     """
     Qt's 'bool QGeoAreaMonitorSource::startMonitoring(const
     QGeoAreaMonitorInfo &monitor)', an abstract method: a class built on
-    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#startMonitoring
@@ -701,16 +783,38 @@ class QGeoAreaMonitorSource(QObject):
     monitor : QGeoAreaMonitorInfo
       Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().startMonitoring(monitor)': Qt has no
+      'startMonitoring' of its own to run.
     """
+    #  bool QGeoAreaMonitorSource::startMonitoring(const QGeoAreaMonitorInfo
+    #      &monitor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no 'startMonitoring' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN21QGeoAreaMonitorSource15startMonitoringERK19QGeoAreaMoni'
+        'torInfo',
+        self._valueOf(monitor),
+    )
 
   @overload(QGeoAreaMonitorInfo)
-  @abstract
+  @AbstractCute
   def stopMonitoring(self, monitor: QGeoAreaMonitorInfo) -> bool:
     """
     Qt's 'bool QGeoAreaMonitorSource::stopMonitoring(const
     QGeoAreaMonitorInfo &monitor)', an abstract method: a class built on
-    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#stopMonitoring
@@ -721,11 +825,31 @@ class QGeoAreaMonitorSource(QObject):
     monitor : QGeoAreaMonitorInfo
       Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().stopMonitoring(monitor)': Qt has no
+      'stopMonitoring' of its own to run.
     """
+    #  bool QGeoAreaMonitorSource::stopMonitoring(const QGeoAreaMonitorInfo
+    #      &monitor)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no 'stopMonitoring' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN21QGeoAreaMonitorSource14stopMonitoringERK19QGeoAreaMonit'
+        'orInfo',
+        self._valueOf(monitor),
+    )
 
   @overload(object, str)
   @overload(object, NoneType)
-  @abstract
+  @AbstractCute
   def requestUpdate(
       self,
       monitor: QGeoAreaMonitorInfo,
@@ -734,8 +858,10 @@ class QGeoAreaMonitorSource(QObject):
     """
     Qt's 'bool QGeoAreaMonitorSource::requestUpdate(const QGeoAreaMonitorInfo
     &monitor, const char *signal)', an abstract method: a class built on
-    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#requestUpdate
@@ -750,7 +876,27 @@ class QGeoAreaMonitorSource(QObject):
     signal : Optional[str]
       The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
       where Qt hands no text.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoAreaMonitorSource, as 'super().requestUpdate(monitor, signal)': Qt
+      has no 'requestUpdate' of its own to run.
     """
+    #  bool QGeoAreaMonitorSource::requestUpdate(const QGeoAreaMonitorInfo
+    #      &monitor, const char *signal)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoAreaMonitorSource has no 'requestUpdate' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN21QGeoAreaMonitorSource13requestUpdateERK19QGeoAreaMonito'
+        'rInfoPKc',
+        self._valueOf(monitor), self._bytesOf(signal),
+    )
 
   @overload(QGeoAreaMonitorInfo, QGeoPositionInfo)
   def areaEntered(

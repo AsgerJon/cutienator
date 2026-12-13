@@ -556,11 +556,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     #  Class Variables
-    #  The class of Qt this class stands for is
-    #  'QString::const_reverse_iterator'. Its '__qt_class__' says so once the
-    #  table of late names of QtCore, '__late_names__', holds
-    #  'QString.const_reverse_iterator': MetaCute refuses a class whose body
-    #  names a class of Qt the table does not know.
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QString::const_reverse_iterator'
 
     #  The ritual removing a C++ QString::const_reverse_iterator a ritual
     #  made for Python. Naming it makes Python own every one behind a cute

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ...cute import WAIT
+from ...cute import AbstractCute, WAIT
 from ...occult import Rituals
 from .. import QQmlSA
 
@@ -42,7 +42,9 @@ class ElementPass(QQmlSA.GenericPass):
   --------------
 
   - The C++ QQmlSA::ElementPass is created at the first use, not by
-    'QQmlSA::ElementPass(...)'.
+    'QQmlSA::ElementPass(...)': Python never removes it, and what its
+    destructor undoes would last for good. Qt reads what it was handed as
+    that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -94,6 +96,11 @@ class ElementPass(QQmlSA.GenericPass):
            )),
       ),
   }
+
+  #  Python never removes a C++ QQmlSA::ElementPass. The ritual of the class
+  #  it is built on removes an object of that class alone, and is not
+  #  inherited.
+  __delete_ritual__ = None
 
   #  Fallback Variables
 
@@ -189,13 +196,14 @@ class ElementPass(QQmlSA.GenericPass):
     return self.uglySide.call(ritual, self._valueOf(element))
 
   @overload(WAIT['QQmlSA.Element'])
-  @abstract
+  @AbstractCute
   def run(self, element: QQmlSA.Element) -> None:
     """
     Qt's 'void QQmlSA::ElementPass::run(const Element &element)', an abstract
     method: a class built on ElementPass writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-elementpass.html#run
 
@@ -205,4 +213,21 @@ class ElementPass(QQmlSA.GenericPass):
     element : QQmlSA.Element
       Passed on as a value: Qt reads the C++ QQmlSA::Element, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on ElementPass, as
+      'super().run(element)': Qt has no 'run' of its own to run.
     """
+    #  void QQmlSA::ElementPass::run(const Element &element)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlSA::ElementPass has no 'run' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN6QQmlSA11ElementPass3runERKNS_7ElementE',
+        self._valueOf(element),
+    )

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QStringList
 
@@ -436,13 +436,14 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def actionNames(self) -> QStringList:
     """
     Qt's 'QStringList QAccessibleActionInterface::actionNames() const', an
     abstract method: a class built on QAccessibleActionInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html#actionNames
@@ -452,7 +453,26 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
 
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleActionInterface, as 'super().actionNames()': Qt has no
+      'actionNames' of its own to run.
     """
+    #  QStringList QAccessibleActionInterface::actionNames() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleActionInterface has no 'actionNames'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QAccessibleActionInterface',
+        'ritual_ZNK26QAccessibleActionInterface11actionNamesEv',
+    )
+    return QStringList._cuteOwning(address)
 
   @overload(str)
   def localizedActionName(self, name: str) -> str:
@@ -520,14 +540,15 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     return self._callAs('QAccessibleActionInterface', ritual, name)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def keyBindingsForAction(self, actionName: str) -> QStringList:
     """
     Qt's 'QStringList QAccessibleActionInterface::keyBindingsForAction(const
     QString &actionName) const', an abstract method: a class built on
-    QAccessibleActionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAccessibleActionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html
@@ -543,7 +564,31 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
 
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleActionInterface, as
+      'super().keyBindingsForAction(actionName)': Qt has no
+      'keyBindingsForAction' of its own to run.
     """
+    #  QStringList QAccessibleActionInterface::keyBindingsForAction(const
+    #      QString &actionName) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleActionInterface has no
+      'keyBindingsForAction' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QAccessibleActionInterface',
+        'ritual_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QS'
+        'tring',
+        actionName,
+    )
+    return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,14 +642,15 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def doAction(self, actionName: str) -> None:
     """
     Qt's 'void QAccessibleActionInterface::doAction(const QString
     &actionName)', an abstract method: a class built on
-    QAccessibleActionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAccessibleActionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html#doAction
@@ -614,4 +660,23 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
 
     actionName : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleActionInterface, as 'super().doAction(actionName)': Qt has
+      no 'doAction' of its own to run.
     """
+    #  void QAccessibleActionInterface::doAction(const QString &actionName)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleActionInterface has no 'doAction' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self._callAs(
+        'QAccessibleActionInterface',
+        'ritual_ZN26QAccessibleActionInterface8doActionERK7QString',
+        actionName,
+    )

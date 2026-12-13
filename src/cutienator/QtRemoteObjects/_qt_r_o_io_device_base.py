@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject, QSet
 
@@ -255,13 +255,14 @@ class QtROIoDeviceBase(QObject):
       ritual = 'ritual_own_ZNK16QtROIoDeviceBase14bytesAvailableEv'
     return self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def connection(self) -> Optional[QIODevice]:
     """
     Qt's 'QIODevice *QtROIoDeviceBase::connection() const', an abstract
     method: a class built on QtROIoDeviceBase writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#connection
 
@@ -271,7 +272,25 @@ class QtROIoDeviceBase(QObject):
     Optional[QIODevice]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QtROIoDeviceBase,
+      as 'super().connection()': Qt has no 'connection' of its own to run.
     """
+    #  QIODevice *QtROIoDeviceBase::connection() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QtROIoDeviceBase has no 'connection' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK16QtROIoDeviceBase10connectionEv',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   def isClosing(self) -> bool:
     """
@@ -301,13 +320,14 @@ class QtROIoDeviceBase(QObject):
     )
     return QSet[str]._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def deviceType(self) -> str:
     """
     Qt's 'QString QtROIoDeviceBase::deviceType() const', an abstract method:
     a class built on QtROIoDeviceBase writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#deviceType
 
@@ -316,7 +336,21 @@ class QtROIoDeviceBase(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QtROIoDeviceBase,
+      as 'super().deviceType()': Qt has no 'deviceType' of its own to run.
     """
+    #  QString QtROIoDeviceBase::deviceType() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QtROIoDeviceBase has no 'deviceType' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK16QtROIoDeviceBase10deviceTypeEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,9 +373,8 @@ class QtROIoDeviceBase(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QtROIoDeviceBase::QtROIoDeviceBase(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QtROIoDeviceBase::QtROIoDeviceBase(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroiodevicebase.html#QtROIoDeviceBase
@@ -499,16 +532,31 @@ class QtROIoDeviceBase(QObject):
     #  void QtROIoDeviceBase::disconnected()
     self.uglySide.call('ritual_ZN16QtROIoDeviceBase12disconnectedEv')
 
-  @abstract
+  @AbstractCute
   def doClose(self) -> None:
     """
     Qt's 'void QtROIoDeviceBase::doClose()', an abstract method: a class
-    built on QtROIoDeviceBase writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QtROIoDeviceBase writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#doClose
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QtROIoDeviceBase,
+      as 'super().doClose()': Qt has no 'doClose' of its own to run.
     """
+    #  void QtROIoDeviceBase::doClose()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QtROIoDeviceBase has no 'doClose' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN16QtROIoDeviceBase7doCloseEv')
 
   def read(
       self) -> Tuple[bool, QtRemoteObjects.QRemoteObjectPacketTypeEnum, str]:

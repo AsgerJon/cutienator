@@ -13,9 +13,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMultiHash
 
@@ -170,7 +170,7 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGrpcInterceptionContext, QMultiHash[QByteArray, QByteArray])
-  @abstract
+  @AbstractCute
   def onTrailingMetadata(
       self,
       context: QGrpcInterceptionContext,
@@ -203,3 +203,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
       Keep a copy, as 'QMultiHash[QByteArray, QByteArray](
       metadata.items())', of what is to outlive the call.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'onTrailingMetadata'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))

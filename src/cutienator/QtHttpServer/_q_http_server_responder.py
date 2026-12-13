@@ -173,6 +173,12 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerResponder'
 
+  #  Qt's '~QHttpServerResponder()'. C++ cannot copy the class, and nothing
+  #  of Qt takes one over, so Python owns the C++ QHttpServerResponder behind
+  #  a cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN20QHttpServerResponderD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -256,11 +262,11 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
         'QtHttpServer', 'ritual_ZN20QHttpServerResponderC1EOS_',
         self._valueOf(other),
     ))
-    #  Made at once, as the move takes the answer from 'other' now, and
-    #  made Python's own here: the class names no '__delete_ritual__', since
-    #  a responder Qt hands a handler is Qt's.
-    #  QHttpServerResponder::~QHttpServerResponder()
-    self.uglySide.setDeleteRitual('ritual_ZN20QHttpServerResponderD1Ev')
+    #  Made at once, as the move takes the answer from 'other' now. It is
+    #  Python's own by the '__delete_ritual__' the class names (since
+    #  2026-12-13, the ledger's P65); a responder Qt hands a handler is
+    #  Qt's, and is not removed.
+    self._getUglySide()
     other.uglySide.setEmptied(
         "it was moved from by 'QHttpServerResponder(other)', and the one "
         "made then gives the answer")

@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -268,13 +268,15 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::name() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#name
@@ -284,15 +286,35 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().name()': Qt has no
+      'name' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'name' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface4nameEv',
+    )
+
+  @AbstractCute
   def group(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::group() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#group
@@ -302,15 +324,35 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().group()': Qt has no
+      'group' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::group() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'group' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface5groupEv',
+    )
+
+  @AbstractCute
   def toolTip(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::toolTip() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#toolTip
@@ -320,15 +362,35 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().toolTip()': Qt has no
+      'toolTip' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::toolTip() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'toolTip' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface7toolTipEv',
+    )
+
+  @AbstractCute
   def whatsThis(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::whatsThis() const',
     an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -338,15 +400,35 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().whatsThis()': Qt has
+      no 'whatsThis' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::whatsThis() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'whatsThis' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface9whatsThisEv',
+    )
+
+  @AbstractCute
   def includeFile(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::includeFile() const',
     an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -356,15 +438,35 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().includeFile()': Qt
+      has no 'includeFile' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::includeFile() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'includeFile' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface11includeFileEv',
+    )
+
+  @AbstractCute
   def icon(self) -> QIcon:
     """
     Qt's 'QIcon QDesignerWidgetDataBaseItemInterface::icon() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#icon
@@ -374,51 +476,133 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().icon()': Qt has no
+      'icon' of its own to run.
+    """
+    #  QIcon QDesignerWidgetDataBaseItemInterface::icon() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'icon' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface4iconEv',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
+
+  @AbstractCute
   def isCompat(self) -> bool:
     """
     Qt's 'bool QDesignerWidgetDataBaseItemInterface::isCompat() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#isCompat
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().isCompat()': Qt has
+      no 'isCompat' of its own to run.
+    """
+    #  bool QDesignerWidgetDataBaseItemInterface::isCompat() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'isCompat' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface8isCompatEv',
+    )
+
+  @AbstractCute
   def isContainer(self) -> bool:
     """
     Qt's 'bool QDesignerWidgetDataBaseItemInterface::isContainer() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().isContainer()': Qt
+      has no 'isContainer' of its own to run.
+    """
+    #  bool QDesignerWidgetDataBaseItemInterface::isContainer() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'isContainer' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface11isContainerEv',
+    )
+
+  @AbstractCute
   def isCustom(self) -> bool:
     """
     Qt's 'bool QDesignerWidgetDataBaseItemInterface::isCustom() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#isCustom
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().isCustom()': Qt has
+      no 'isCustom' of its own to run.
+    """
+    #  bool QDesignerWidgetDataBaseItemInterface::isCustom() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'isCustom' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface8isCustomEv',
+    )
+
+  @AbstractCute
   def pluginPath(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::pluginPath() const',
     an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -428,27 +612,67 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().pluginPath()': Qt has
+      no 'pluginPath' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::pluginPath() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'pluginPath' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface10pluginPathEv',
+    )
+
+  @AbstractCute
   def isPromoted(self) -> bool:
     """
     Qt's 'bool QDesignerWidgetDataBaseItemInterface::isPromoted() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().isPromoted()': Qt has
+      no 'isPromoted' of its own to run.
+    """
+    #  bool QDesignerWidgetDataBaseItemInterface::isPromoted() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'isPromoted' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface10isPromotedEv',
+    )
+
+  @AbstractCute
   def extends(self) -> str:
     """
     Qt's 'QString QDesignerWidgetDataBaseItemInterface::extends() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#extends
@@ -458,16 +682,36 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().extends()': Qt has no
+      'extends' of its own to run.
+    """
+    #  QString QDesignerWidgetDataBaseItemInterface::extends() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'extends' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface7extendsEv',
+    )
+
+  @AbstractCute
   def defaultPropertyValues(self) -> QList[QVariant]:
     """
     Qt's 'QList<QVariant>
     QDesignerWidgetDataBaseItemInterface::defaultPropertyValues() const', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -477,21 +721,46 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     QList[QVariant]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as
+      'super().defaultPropertyValues()': Qt has no 'defaultPropertyValues' of
+      its own to run.
     """
+    #  QList<QVariant>
+    #      QDesignerWidgetDataBaseItemInterface::defaultPropertyValues()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'defaultPropertyValues' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface21defaultPropertyV'
+        'aluesEv',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setName(self, name: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setName(const QString
     &name)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#setName
@@ -501,17 +770,38 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setName(name)': Qt
+      has no 'setName' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setName(const QString
+    #      &name)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setName' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface7setNameERK7QString',
+        name,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setGroup(self, group: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setGroup(const QString
     &group)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#setGroup
@@ -521,17 +811,39 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     group : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setGroup(group)': Qt
+      has no 'setGroup' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setGroup(const QString
+    #      &group)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setGroup' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface8setGroupERK7QStrin'
+        'g',
+        group,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setToolTip(self, toolTip: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setToolTip(const QString
     &toolTip)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -541,17 +853,39 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     toolTip : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setToolTip(toolTip)':
+      Qt has no 'setToolTip' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setToolTip(const QString
+    #      &toolTip)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setToolTip' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface10setToolTipERK7QSt'
+        'ring',
+        toolTip,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setWhatsThis(self, whatsThis: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setWhatsThis(const
     QString &whatsThis)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -561,17 +895,40 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     whatsThis : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as
+      'super().setWhatsThis(whatsThis)': Qt has no 'setWhatsThis' of its own
+      to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setWhatsThis(const QString
+    #      &whatsThis)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setWhatsThis' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface12setWhatsThisERK7Q'
+        'String',
+        whatsThis,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setIncludeFile(self, includeFile: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setIncludeFile(const
     QString &includeFile)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -581,17 +938,40 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     includeFile : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as
+      'super().setIncludeFile(includeFile)': Qt has no 'setIncludeFile' of
+      its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setIncludeFile(const
+    #      QString &includeFile)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setIncludeFile' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface14setIncludeFileERK'
+        '7QString',
+        includeFile,
+    )
 
   @overload(QIcon)
-  @abstract
+  @AbstractCute
   def setIcon(self, icon: QIcon) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setIcon(const QIcon
     &icon)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html#setIcon
@@ -601,16 +981,37 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     icon : QIcon
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setIcon(icon)': Qt
+      has no 'setIcon' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setIcon(const QIcon &icon)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setIcon' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface7setIconERK5QIcon',
+        self._valueOf(icon),
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setCompat(self, compat: bool) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setCompat(bool compat)',
     an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -620,17 +1021,37 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     compat : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setCompat(compat)':
+      Qt has no 'setCompat' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setCompat(bool compat)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setCompat' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface9setCompatEb',
+        compat,
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setContainer(self, container: bool) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setContainer(bool
     container)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -640,16 +1061,39 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     container : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as
+      'super().setContainer(container)': Qt has no 'setContainer' of its own
+      to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setContainer(bool
+    #      container)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setContainer' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface12setContainerEb',
+        container,
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setCustom(self, custom: bool) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setCustom(bool custom)',
     an abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -659,17 +1103,37 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     custom : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setCustom(custom)':
+      Qt has no 'setCustom' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setCustom(bool custom)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setCustom' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface9setCustomEb',
+        custom,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setPluginPath(self, path: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setPluginPath(const
     QString &path)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -679,16 +1143,39 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     path : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setPluginPath(path)':
+      Qt has no 'setPluginPath' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setPluginPath(const QString
+    #      &path)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setPluginPath' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface13setPluginPathERK7'
+        'QString',
+        path,
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setPromoted(self, b: bool) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setPromoted(bool b)', an
     abstract method: a class built on QDesignerWidgetDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -698,17 +1185,36 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     b : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setPromoted(b)': Qt
+      has no 'setPromoted' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setPromoted(bool b)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setPromoted' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface11setPromotedEb', b,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setExtends(self, s: str) -> None:
     """
     Qt's 'void QDesignerWidgetDataBaseItemInterface::setExtends(const QString
     &s)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -718,18 +1224,40 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     s : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as 'super().setExtends(s)': Qt
+      has no 'setExtends' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setExtends(const QString
+    #      &s)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setExtends' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface10setExtendsERK7QSt'
+        'ring',
+        s,
+    )
 
   @overload(QList[QVariant])
-  @abstract
+  @AbstractCute
   def setDefaultPropertyValues(self, list: QList[QVariant]) -> None:
     """
     Qt's 'void
     QDesignerWidgetDataBaseItemInterface::setDefaultPropertyValues(const
     QList<QVariant> &list)', an abstract method: a class built on
     QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -741,7 +1269,29 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerWidgetDataBaseItemInterface, as
+      'super().setDefaultPropertyValues(list)': Qt has no
+      'setDefaultPropertyValues' of its own to run.
     """
+    #  void QDesignerWidgetDataBaseItemInterface::setDefaultPropertyValues(
+    #      const QList<QVariant> &list)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerWidgetDataBaseItemInterface has no
+      'setDefaultPropertyValues' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN36QDesignerWidgetDataBaseItemInterface24setDefaultPropert'
+        'yValuesERK5QListI8QVariantE',
+        self._valueOf(list),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

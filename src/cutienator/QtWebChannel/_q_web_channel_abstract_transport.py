@@ -11,9 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -66,8 +66,9 @@ class QWebChannelAbstractTransport(QObject):
   What to expect
   --------------
 
-  - The C++ QWebChannelAbstractTransport is created at the first use, not by
-    'QWebChannelAbstractTransport(...)'.
+  - The C++ QWebChannelAbstractTransport is created by
+    'QWebChannelAbstractTransport(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -213,9 +214,9 @@ class QWebChannelAbstractTransport(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QWebChannelAbstractTransport::QWebChannelAbstractTransport(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebchannelabstracttransport.html
@@ -257,14 +258,15 @@ class QWebChannelAbstractTransport(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QJsonObject)
-  @abstract
+  @AbstractCute
   def sendMessage(self, message: QJsonObject) -> None:
     """
     Qt's 'void QWebChannelAbstractTransport::sendMessage(const QJsonObject
     &message)', an abstract method: a class built on
-    QWebChannelAbstractTransport writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QWebChannelAbstractTransport writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebchannelabstracttransport.html#sendMessage
@@ -275,7 +277,27 @@ class QWebChannelAbstractTransport(QObject):
     message : QJsonObject
       Passed on as a value: Qt reads the C++ QJsonObject, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWebChannelAbstractTransport, as 'super().sendMessage(message)': Qt has
+      no 'sendMessage' of its own to run.
     """
+    #  void QWebChannelAbstractTransport::sendMessage(const QJsonObject
+    #      &message)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QWebChannelAbstractTransport has no 'sendMessage'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN28QWebChannelAbstractTransport11sendMessageERK11QJsonObje'
+        'ct',
+        self._valueOf(message),
+    )
 
   @overload(QJsonObject, THIS)
   @overload(QJsonObject, NoneType)

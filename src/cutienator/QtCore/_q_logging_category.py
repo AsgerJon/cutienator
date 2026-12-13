@@ -29,6 +29,13 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QLoggingCategory: a plain Python object standing in
   front of one C++ QLoggingCategory.
 
+  Nothing of Qt takes a QLoggingCategory over once a program made it, so the
+  C++ QLoggingCategory behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -42,7 +49,7 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QLoggingCategory::~QLoggingCategory()': the destructor: Python
-    never removes a C++ QLoggingCategory.
+    removes its C++ QLoggingCategory by it, and has no other use for it.
   - Qt's 'const QLoggingCategory &QLoggingCategory::operator()() const':
     takes in Python what 'QLoggingCategory &QLoggingCategory::operator()()'
     takes.
@@ -62,7 +69,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QLoggingCategory.
+  - Python removes the C++ QLoggingCategory a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +159,12 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLoggingCategory'
+
+  #  Qt's '~QLoggingCategory()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QLoggingCategory behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QLoggingCategoryD1Ev'
 
   #  Fallback Variables
 

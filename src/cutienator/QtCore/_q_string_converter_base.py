@@ -144,6 +144,12 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QStringConverterBase::State'
 
+    #  Qt's '~QStringConverterBase::State()'. C++ cannot copy the class, and
+    #  nothing of Qt takes one over, so Python owns the C++
+    #  QStringConverterBase::State behind a cute one a program made, and
+    #  removes it by this ritual when the cute object goes.
+    __delete_ritual__ = 'ritual_ZN20QStringConverterBase5StateD1Ev'
+
     #  Fallback Variables
 
     #  Private Variables
@@ -320,10 +326,9 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
               'ritual_ZN20QStringConverterBase5StateC1E6QFlagsINS_4FlagEE',
               flags.value,
           ))
-      #  Made at once and made Python's own here: the class names no
-      #  '__delete_ritual__', as Qt forbids copying a State.
-      self.uglySide.setDeleteRitual(
-          'ritual_ZN20QStringConverterBase5StateD1Ev')
+      #  Made at once. It is Python's own by the '__delete_ritual__' the
+      #  class names (since 2026-12-13, the ledger's P65).
+      self._getUglySide()
 
     @overload(CuteMixin)
     def __init__(self, other: CuteMixin) -> None:
@@ -369,10 +374,9 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
               'QtCore', 'ritual_ZN20QStringConverterBase5StateC1EOS0_',
               self._valueOf(other),
           ))
-      #  Made at once, so the move takes 'other' as it stands now, and
-      #  made Python's own here, as in the other form.
-      self.uglySide.setDeleteRitual(
-          'ritual_ZN20QStringConverterBase5StateD1Ev')
+      #  Made at once, so the move takes 'other' as it stands now. It is
+      #  Python's own, as in the other form.
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,6 +429,12 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringConverterBase'
+
+  #  Qt's '~QStringConverterBase()'. C++ cannot copy the class, and nothing
+  #  of Qt takes one over, so Python owns the C++ QStringConverterBase behind
+  #  a cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN20QStringConverterBaseD1Ev'
 
   #  Fallback Variables
 

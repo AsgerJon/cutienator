@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList, Qt
 from . import QSql
@@ -74,7 +74,9 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSqlResult is created at the first use, not by 'QSqlResult(...)'.
+  - The C++ QSqlResult is created at the first use, not by 'QSqlResult(...)':
+    Python never removes it, and what its destructor undoes would last for
+    good. Qt reads what it was handed as that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1110,12 +1112,14 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN10QSqlResult5clearEv')
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def data(self, i: int) -> QVariant:
     """
     Qt's 'QVariant QSqlResult::data(int i)', an abstract method: a class
-    built on QSqlResult writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSqlResult writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#data
 
@@ -1130,15 +1134,33 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().data(i)': Qt has no 'data' of its own to run.
     """
+    #  QVariant QSqlResult::data(int i)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'data' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZN10QSqlResult4dataEi', i)
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isNull(self, i: int) -> bool:
     """
     Qt's 'bool QSqlResult::isNull(int i)', an abstract method: a class built
-    on QSqlResult writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QSqlResult writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#isNull
 
@@ -1147,16 +1169,31 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().isNull(i)': Qt has no 'isNull' of its own to run.
     """
+    #  bool QSqlResult::isNull(int i)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'isNull' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN10QSqlResult6isNullEi', i)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def reset(self, sqlquery: str) -> bool:
     """
     Qt's 'bool QSqlResult::reset(const QString &sqlquery)', an abstract
     method: a class built on QSqlResult writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#reset
 
@@ -1165,15 +1202,33 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
 
     sqlquery : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().reset(sqlquery)': Qt has no 'reset' of its own to run.
     """
+    #  bool QSqlResult::reset(const QString &sqlquery)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'reset' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN10QSqlResult5resetERK7QString', sqlquery,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def fetch(self, i: int) -> bool:
     """
     Qt's 'bool QSqlResult::fetch(int i)', an abstract method: a class built
-    on QSqlResult writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QSqlResult writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#fetch
 
@@ -1182,7 +1237,21 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().fetch(i)': Qt has no 'fetch' of its own to run.
     """
+    #  bool QSqlResult::fetch(int i)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'fetch' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN10QSqlResult5fetchEi', i)
 
   def fetchNext(self) -> bool:
     """
@@ -1208,45 +1277,110 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN10QSqlResult13fetchPreviousEv'
     return self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def fetchFirst(self) -> bool:
     """
     Qt's 'bool QSqlResult::fetchFirst()', an abstract method: a class built
-    on QSqlResult writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QSqlResult writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#fetchFirst
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().fetchFirst()': Qt has no 'fetchFirst' of its own to run.
+    """
+    #  bool QSqlResult::fetchFirst()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'fetchFirst' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN10QSqlResult10fetchFirstEv')
+
+  @AbstractCute
   def fetchLast(self) -> bool:
     """
     Qt's 'bool QSqlResult::fetchLast()', an abstract method: a class built on
-    QSqlResult writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QSqlResult writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#fetchLast
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().fetchLast()': Qt has no 'fetchLast' of its own to run.
+    """
+    #  bool QSqlResult::fetchLast()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'fetchLast' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN10QSqlResult9fetchLastEv')
+
+  @AbstractCute
   def size(self) -> int:
     """
     Qt's 'int QSqlResult::size()', an abstract method: a class built on
-    QSqlResult writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QSqlResult writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#size
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().size()': Qt has no 'size' of its own to run.
+    """
+    #  int QSqlResult::size()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'size' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN10QSqlResult4sizeEv')
+
+  @AbstractCute
   def numRowsAffected(self) -> int:
     """
     Qt's 'int QSqlResult::numRowsAffected()', an abstract method: a class
-    built on QSqlResult writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QSqlResult writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#numRowsAffected
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlResult, as
+      'super().numRowsAffected()': Qt has no 'numRowsAffected' of its own to
+      run.
     """
+    #  int QSqlResult::numRowsAffected()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlResult has no 'numRowsAffected' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN10QSqlResult15numRowsAffectedEv')
 
   @overload(int, object)
   def virtual_hook(self, id: int, data: object) -> None:

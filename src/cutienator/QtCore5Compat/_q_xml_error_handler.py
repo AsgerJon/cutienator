@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -116,13 +116,14 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def errorString(self) -> str:
     """
     Qt's 'QString QXmlErrorHandler::errorString() const', an abstract method:
     a class built on QXmlErrorHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#errorString
 
@@ -131,7 +132,23 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlErrorHandler,
+      as 'super().errorString()': Qt has no 'errorString' of its own to run.
     """
+    #  QString QXmlErrorHandler::errorString() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlErrorHandler has no 'errorString' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlErrorHandler', 'ritual_ZNK16QXmlErrorHandler11errorStringEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,13 +201,15 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QXmlParseException)
-  @abstract
+  @AbstractCute
   def warning(self, exception: QXmlParseException) -> bool:
     """
     Qt's 'bool QXmlErrorHandler::warning(const QXmlParseException
     &exception)', an abstract method: a class built on QXmlErrorHandler
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#warning
 
@@ -200,16 +219,35 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
     exception : QXmlParseException
       Passed on as a value: Qt reads the C++ QXmlParseException, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlErrorHandler,
+      as 'super().warning(exception)': Qt has no 'warning' of its own to run.
     """
+    #  bool QXmlErrorHandler::warning(const QXmlParseException &exception)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlErrorHandler has no 'warning' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlErrorHandler',
+        'ritual_ZN16QXmlErrorHandler7warningERK18QXmlParseException',
+        self._valueOf(exception),
+    )
 
   @overload(QXmlParseException)
-  @abstract
+  @AbstractCute
   def error(self, exception: QXmlParseException) -> bool:
     """
     Qt's 'bool QXmlErrorHandler::error(const QXmlParseException &exception)',
     an abstract method: a class built on QXmlErrorHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#error
 
@@ -219,16 +257,36 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
     exception : QXmlParseException
       Passed on as a value: Qt reads the C++ QXmlParseException, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlErrorHandler,
+      as 'super().error(exception)': Qt has no 'error' of its own to run.
     """
+    #  bool QXmlErrorHandler::error(const QXmlParseException &exception)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlErrorHandler has no 'error' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlErrorHandler',
+        'ritual_ZN16QXmlErrorHandler5errorERK18QXmlParseException',
+        self._valueOf(exception),
+    )
 
   @overload(QXmlParseException)
-  @abstract
+  @AbstractCute
   def fatalError(self, exception: QXmlParseException) -> bool:
     """
     Qt's 'bool QXmlErrorHandler::fatalError(const QXmlParseException
     &exception)', an abstract method: a class built on QXmlErrorHandler
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlerrorhandler.html#fatalError
 
@@ -238,4 +296,23 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
     exception : QXmlParseException
       Passed on as a value: Qt reads the C++ QXmlParseException, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlErrorHandler,
+      as 'super().fatalError(exception)': Qt has no 'fatalError' of its own
+      to run.
     """
+    #  bool QXmlErrorHandler::fatalError(const QXmlParseException &exception)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlErrorHandler has no 'fatalError' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self._callAs(
+        'QXmlErrorHandler',
+        'ritual_ZN16QXmlErrorHandler10fatalErrorERK18QXmlParseException',
+        self._valueOf(exception),
+    )

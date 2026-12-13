@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -154,26 +154,46 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def selectedItemCount(self) -> int:
     """
     Qt's 'int QAccessibleSelectionInterface::selectedItemCount() const', an
     abstract method: a class built on QAccessibleSelectionInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleSelectionInterface, as 'super().selectedItemCount()': Qt has
+      no 'selectedItemCount' of its own to run.
+    """
+    #  int QAccessibleSelectionInterface::selectedItemCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleSelectionInterface has no
+      'selectedItemCount' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QAccessibleSelectionInterface17selectedItemCountEv',
+    )
+
+  @AbstractCute
   def selectedItems(self) -> QList[QAccessibleInterface]:
     """
     Qt's 'QList<QAccessibleInterface *>
     QAccessibleSelectionInterface::selectedItems() const', an abstract
     method: a class built on QAccessibleSelectionInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#selectedItems
@@ -183,7 +203,28 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
 
     QList[QAccessibleInterface]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleSelectionInterface, as 'super().selectedItems()': Qt has no
+      'selectedItems' of its own to run.
     """
+    #  QList<QAccessibleInterface *>
+    #      QAccessibleSelectionInterface::selectedItems() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleSelectionInterface has no
+      'selectedItems' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK29QAccessibleSelectionInterface13selectedItemsEv',
+    )
+    from . import QAccessibleInterface
+    return QList[QAccessibleInterface]._cuteOwning(address)
 
   @overload(int)
   def selectedItem(
@@ -303,14 +344,15 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def select(self, childItem: Optional[QAccessibleInterface]) -> bool:
     """
     Qt's 'bool QAccessibleSelectionInterface::select(QAccessibleInterface
     *childItem)', an abstract method: a class built on
-    QAccessibleSelectionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAccessibleSelectionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#select
@@ -321,18 +363,39 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     childItem : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleSelectionInterface, as 'super().select(childItem)': Qt has
+      no 'select' of its own to run.
     """
+    #  bool QAccessibleSelectionInterface::select(QAccessibleInterface
+    #      *childItem)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleSelectionInterface has no 'select' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN29QAccessibleSelectionInterface6selectEP20QAccessibleInte'
+        'rface',
+        self._addressOf(childItem),
+    )
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def unselect(self, childItem: Optional[QAccessibleInterface]) -> bool:
     """
     Qt's 'bool QAccessibleSelectionInterface::unselect(QAccessibleInterface
     *childItem)', an abstract method: a class built on
-    QAccessibleSelectionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAccessibleSelectionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#unselect
@@ -343,28 +406,84 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     childItem : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleSelectionInterface, as 'super().unselect(childItem)': Qt has
+      no 'unselect' of its own to run.
+    """
+    #  bool QAccessibleSelectionInterface::unselect(QAccessibleInterface
+    #      *childItem)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleSelectionInterface has no 'unselect'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN29QAccessibleSelectionInterface8unselectEP20QAccessibleIn'
+        'terface',
+        self._addressOf(childItem),
+    )
+
+  @AbstractCute
   def selectAll(self) -> bool:
     """
     Qt's 'bool QAccessibleSelectionInterface::selectAll()', an abstract
     method: a class built on QAccessibleSelectionInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#selectAll
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleSelectionInterface, as 'super().selectAll()': Qt has no
+      'selectAll' of its own to run.
+    """
+    #  bool QAccessibleSelectionInterface::selectAll()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleSelectionInterface has no 'selectAll'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN29QAccessibleSelectionInterface9selectAllEv',
+    )
+
+  @AbstractCute
   def clear(self) -> bool:
     """
     Qt's 'bool QAccessibleSelectionInterface::clear()', an abstract method: a
     class built on QAccessibleSelectionInterface writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#clear
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleSelectionInterface, as 'super().clear()': Qt has no 'clear'
+      of its own to run.
     """
+    #  bool QAccessibleSelectionInterface::clear()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleSelectionInterface has no 'clear' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN29QAccessibleSelectionInterface5clearEv',
+    )

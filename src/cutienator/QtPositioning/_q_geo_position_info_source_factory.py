@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
 
@@ -183,7 +183,7 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def positionInfoSource(
       self,
       parent: Optional[QObject],
@@ -193,9 +193,10 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     Qt's 'QGeoPositionInfoSource
     *QGeoPositionInfoSourceFactory::positionInfoSource(QObject *parent, const
     QVariantMap &parameters)', an abstract method: a class built on
-    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html
@@ -218,11 +219,35 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     Optional[QGeoPositionInfoSource]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSourceFactory, as 'super().positionInfoSource(parent,
+      parameters)': Qt has no 'positionInfoSource' of its own to run.
     """
+    #  QGeoPositionInfoSource
+    #      *QGeoPositionInfoSourceFactory::positionInfoSource(QObject
+    #      *parent, const QVariantMap &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSourceFactory has no
+      'positionInfoSource' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN29QGeoPositionInfoSourceFactory18positionInfoSourceEP7QOb'
+        'jectRK4QMapI7QString8QVariantE',
+        self._addressOf(parent), self._valueOf(parameters),
+    )
+    from . import QGeoPositionInfoSource
+    return QGeoPositionInfoSource._cuteAt(address)
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def satelliteInfoSource(
       self,
       parent: Optional[QObject],
@@ -232,9 +257,10 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     Qt's 'QGeoSatelliteInfoSource
     *QGeoPositionInfoSourceFactory::satelliteInfoSource(QObject *parent,
     const QVariantMap &parameters)', an abstract method: a class built on
-    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html
@@ -257,11 +283,35 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     Optional[QGeoSatelliteInfoSource]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSourceFactory, as 'super().satelliteInfoSource(parent,
+      parameters)': Qt has no 'satelliteInfoSource' of its own to run.
     """
+    #  QGeoSatelliteInfoSource
+    #      *QGeoPositionInfoSourceFactory::satelliteInfoSource(QObject
+    #      *parent, const QVariantMap &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSourceFactory has no
+      'satelliteInfoSource' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN29QGeoPositionInfoSourceFactory19satelliteInfoSourceEP7QO'
+        'bjectRK4QMapI7QString8QVariantE',
+        self._addressOf(parent), self._valueOf(parameters),
+    )
+    from . import QGeoSatelliteInfoSource
+    return QGeoSatelliteInfoSource._cuteAt(address)
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def areaMonitor(
       self,
       parent: Optional[QObject],
@@ -271,9 +321,10 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     Qt's 'QGeoAreaMonitorSource
     *QGeoPositionInfoSourceFactory::areaMonitor(QObject *parent, const
     QVariantMap &parameters)', an abstract method: a class built on
-    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html#areaMonitor
@@ -296,4 +347,28 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     Optional[QGeoAreaMonitorSource]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoPositionInfoSourceFactory, as 'super().areaMonitor(parent,
+      parameters)': Qt has no 'areaMonitor' of its own to run.
     """
+    #  QGeoAreaMonitorSource
+    #      *QGeoPositionInfoSourceFactory::areaMonitor(QObject *parent, const
+    #      QVariantMap &parameters)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoPositionInfoSourceFactory has no
+      'areaMonitor' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN29QGeoPositionInfoSourceFactory11areaMonitorEP7QObjectRK4'
+        'QMapI7QString8QVariantE',
+        self._addressOf(parent), self._valueOf(parameters),
+    )
+    from . import QGeoAreaMonitorSource
+    return QGeoAreaMonitorSource._cuteAt(address)

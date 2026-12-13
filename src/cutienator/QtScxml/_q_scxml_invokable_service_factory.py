@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QScxmlExecutableContent
@@ -64,8 +64,9 @@ class QScxmlInvokableServiceFactory(QObject):
   What to expect
   --------------
 
-  - The C++ QScxmlInvokableServiceFactory is created at the first use, not by
-    'QScxmlInvokableServiceFactory(...)'.
+  - The C++ QScxmlInvokableServiceFactory is created by
+    'QScxmlInvokableServiceFactory(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -287,12 +288,12 @@ class QScxmlInvokableServiceFactory(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(const
     QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
     QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html
@@ -355,7 +356,7 @@ class QScxmlInvokableServiceFactory(QObject):
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def invoke(
       self,
       parentStateMachine: Optional[QScxmlStateMachine],
@@ -364,9 +365,10 @@ class QScxmlInvokableServiceFactory(QObject):
     Qt's 'QScxmlInvokableService
     *QScxmlInvokableServiceFactory::invoke(QScxmlStateMachine
     *parentStateMachine)', an abstract method: a class built on
-    QScxmlInvokableServiceFactory writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QScxmlInvokableServiceFactory writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html#invoke
@@ -384,4 +386,27 @@ class QScxmlInvokableServiceFactory(QObject):
     Optional[QScxmlInvokableService]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlInvokableServiceFactory, as 'super().invoke(parentStateMachine)':
+      Qt has no 'invoke' of its own to run.
     """
+    #  QScxmlInvokableService
+    #      *QScxmlInvokableServiceFactory::invoke(QScxmlStateMachine
+    #      *parentStateMachine)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlInvokableServiceFactory has no 'invoke' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN29QScxmlInvokableServiceFactory6invokeEP18QScxmlStateMach'
+        'ine',
+        self._addressOf(parentStateMachine),
+    )
+    from . import QScxmlInvokableService
+    return QScxmlInvokableService._cuteAt(address)

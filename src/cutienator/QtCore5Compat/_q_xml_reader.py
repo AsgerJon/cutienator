@@ -7,11 +7,12 @@ QXmlReader binding of the Qt C++
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -244,13 +245,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def feature(self, name: str) -> Tuple[bool, bool]:
     """
     Qt's 'bool QXmlReader::feature(const QString &name, bool *ok) const', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#feature
 
@@ -266,16 +268,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Tuple[bool, bool]
       The result Qt takes, then the number Qt takes back for 'ok', written
       nowhere where Qt hands no place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().feature(name)': Qt has no 'feature' of its own to run.
     """
+    #  bool QXmlReader::feature(const QString &name, bool *ok) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'feature' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QXmlReader7featureERK7QStringPb',
+        name, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def hasFeature(self, name: str) -> bool:
     """
     Qt's 'bool QXmlReader::hasFeature(const QString &name) const', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#hasFeature
 
@@ -284,16 +306,33 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().hasFeature(name)': Qt has no 'hasFeature' of its own to run.
     """
+    #  bool QXmlReader::hasFeature(const QString &name) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'hasFeature' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK10QXmlReader10hasFeatureERK7QString', name,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def property(self, name: str) -> Tuple[Optional[int], bool]:
     """
     Qt's 'void *QXmlReader::property(const QString &name, bool *ok) const',
     an abstract method: a class built on QXmlReader writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#property
 
@@ -309,16 +348,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Tuple[Optional[int], bool]
       The result Qt takes, then the number Qt takes back for 'ok', written
       nowhere where Qt hands no place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().property(name)': Qt has no 'property' of its own to run.
     """
+    #  void *QXmlReader::property(const QString &name, bool *ok) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'property' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QXmlReader8propertyERK7QStringPb',
+        name, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def hasProperty(self, name: str) -> bool:
     """
     Qt's 'bool QXmlReader::hasProperty(const QString &name) const', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#hasProperty
 
@@ -327,15 +386,32 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().hasProperty(name)': Qt has no 'hasProperty' of its own to run.
+    """
+    #  bool QXmlReader::hasProperty(const QString &name) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'hasProperty' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK10QXmlReader11hasPropertyERK7QString', name,
+    )
+
+  @AbstractCute
   def entityResolver(self) -> Optional[QXmlEntityResolver]:
     """
     Qt's 'QXmlEntityResolver *QXmlReader::entityResolver() const', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#entityResolver
 
@@ -345,15 +421,33 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Optional[QXmlEntityResolver]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().entityResolver()': Qt has no 'entityResolver' of its own to
+      run.
+    """
+    #  QXmlEntityResolver *QXmlReader::entityResolver() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'entityResolver' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QXmlReader14entityResolverEv')
+    from . import QXmlEntityResolver
+    return QXmlEntityResolver._cuteAt(address)
+
+  @AbstractCute
   def DTDHandler(self) -> Optional[QXmlDTDHandler]:
     """
     Qt's 'QXmlDTDHandler *QXmlReader::DTDHandler() const', an abstract
     method: a class built on QXmlReader writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#DTDHandler
 
@@ -363,15 +457,32 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Optional[QXmlDTDHandler]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().DTDHandler()': Qt has no 'DTDHandler' of its own to run.
+    """
+    #  QXmlDTDHandler *QXmlReader::DTDHandler() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'DTDHandler' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QXmlReader10DTDHandlerEv')
+    from . import QXmlDTDHandler
+    return QXmlDTDHandler._cuteAt(address)
+
+  @AbstractCute
   def contentHandler(self) -> Optional[QXmlContentHandler]:
     """
     Qt's 'QXmlContentHandler *QXmlReader::contentHandler() const', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#contentHandler
 
@@ -381,15 +492,33 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Optional[QXmlContentHandler]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().contentHandler()': Qt has no 'contentHandler' of its own to
+      run.
+    """
+    #  QXmlContentHandler *QXmlReader::contentHandler() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'contentHandler' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QXmlReader14contentHandlerEv')
+    from . import QXmlContentHandler
+    return QXmlContentHandler._cuteAt(address)
+
+  @AbstractCute
   def errorHandler(self) -> Optional[QXmlErrorHandler]:
     """
     Qt's 'QXmlErrorHandler *QXmlReader::errorHandler() const', an abstract
     method: a class built on QXmlReader writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#errorHandler
 
@@ -399,15 +528,32 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Optional[QXmlErrorHandler]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().errorHandler()': Qt has no 'errorHandler' of its own to run.
+    """
+    #  QXmlErrorHandler *QXmlReader::errorHandler() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'errorHandler' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QXmlReader12errorHandlerEv')
+    from . import QXmlErrorHandler
+    return QXmlErrorHandler._cuteAt(address)
+
+  @AbstractCute
   def lexicalHandler(self) -> Optional[QXmlLexicalHandler]:
     """
     Qt's 'QXmlLexicalHandler *QXmlReader::lexicalHandler() const', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#lexicalHandler
 
@@ -417,15 +563,33 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Optional[QXmlLexicalHandler]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().lexicalHandler()': Qt has no 'lexicalHandler' of its own to
+      run.
+    """
+    #  QXmlLexicalHandler *QXmlReader::lexicalHandler() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'lexicalHandler' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QXmlReader14lexicalHandlerEv')
+    from . import QXmlLexicalHandler
+    return QXmlLexicalHandler._cuteAt(address)
+
+  @AbstractCute
   def declHandler(self) -> Optional[QXmlDeclHandler]:
     """
     Qt's 'QXmlDeclHandler *QXmlReader::declHandler() const', an abstract
     method: a class built on QXmlReader writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#declHandler
 
@@ -435,20 +599,37 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     Optional[QXmlDeclHandler]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().declHandler()': Qt has no 'declHandler' of its own to run.
     """
+    #  QXmlDeclHandler *QXmlReader::declHandler() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'declHandler' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QXmlReader11declHandlerEv')
+    from . import QXmlDeclHandler
+    return QXmlDeclHandler._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, bool)
-  @abstract
+  @AbstractCute
   def setFeature(self, name: str, value: bool) -> None:
     """
     Qt's 'void QXmlReader::setFeature(const QString &name, bool value)', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setFeature
 
@@ -460,16 +641,34 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
 
     value : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setFeature(name, value)': Qt has no 'setFeature' of its own to
+      run.
     """
+    #  void QXmlReader::setFeature(const QString &name, bool value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setFeature' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader10setFeatureERK7QStringb', name, value,
+    )
 
   @overload(str, object)
-  @abstract
+  @AbstractCute
   def setProperty(self, name: str, value: Optional[int]) -> None:
     """
     Qt's 'void QXmlReader::setProperty(const QString &name, void *value)', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setProperty
 
@@ -482,17 +681,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     value : Optional[int]
       The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
       it. None where Qt hands no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setProperty(name, value)': Qt has no 'setProperty' of its own
+      to run.
     """
+    #  void QXmlReader::setProperty(const QString &name, void *value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setProperty' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    value = self._memoryOf(value, None, True)
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader11setPropertyERK7QStringPv', name, value[0],
+    )
 
   @overload(QXmlEntityResolver)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setEntityResolver(self, handler: Optional[QXmlEntityResolver]) -> None:
     """
     Qt's 'void QXmlReader::setEntityResolver(QXmlEntityResolver *handler)',
     an abstract method: a class built on QXmlReader writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setEntityResolver
 
@@ -502,17 +720,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     handler : Optional[QXmlEntityResolver]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setEntityResolver(handler)': Qt has no 'setEntityResolver' of
+      its own to run.
     """
+    #  void QXmlReader::setEntityResolver(QXmlEntityResolver *handler)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setEntityResolver' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader17setEntityResolverEP18QXmlEntityResolver',
+        self._addressOf(handler, 'QXmlEntityResolver'),
+    )
 
   @overload(QXmlDTDHandler)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setDTDHandler(self, handler: Optional[QXmlDTDHandler]) -> None:
     """
     Qt's 'void QXmlReader::setDTDHandler(QXmlDTDHandler *handler)', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setDTDHandler
 
@@ -522,17 +759,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     handler : Optional[QXmlDTDHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setDTDHandler(handler)': Qt has no 'setDTDHandler' of its own
+      to run.
     """
+    #  void QXmlReader::setDTDHandler(QXmlDTDHandler *handler)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setDTDHandler' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader13setDTDHandlerEP14QXmlDTDHandler',
+        self._addressOf(handler, 'QXmlDTDHandler'),
+    )
 
   @overload(QXmlContentHandler)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setContentHandler(self, handler: Optional[QXmlContentHandler]) -> None:
     """
     Qt's 'void QXmlReader::setContentHandler(QXmlContentHandler *handler)',
     an abstract method: a class built on QXmlReader writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setContentHandler
 
@@ -542,17 +798,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     handler : Optional[QXmlContentHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setContentHandler(handler)': Qt has no 'setContentHandler' of
+      its own to run.
     """
+    #  void QXmlReader::setContentHandler(QXmlContentHandler *handler)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setContentHandler' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader17setContentHandlerEP18QXmlContentHandler',
+        self._addressOf(handler),
+    )
 
   @overload(QXmlErrorHandler)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setErrorHandler(self, handler: Optional[QXmlErrorHandler]) -> None:
     """
     Qt's 'void QXmlReader::setErrorHandler(QXmlErrorHandler *handler)', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setErrorHandler
 
@@ -562,17 +837,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     handler : Optional[QXmlErrorHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setErrorHandler(handler)': Qt has no 'setErrorHandler' of its
+      own to run.
     """
+    #  void QXmlReader::setErrorHandler(QXmlErrorHandler *handler)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setErrorHandler' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader15setErrorHandlerEP16QXmlErrorHandler',
+        self._addressOf(handler, 'QXmlErrorHandler'),
+    )
 
   @overload(QXmlLexicalHandler)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setLexicalHandler(self, handler: Optional[QXmlLexicalHandler]) -> None:
     """
     Qt's 'void QXmlReader::setLexicalHandler(QXmlLexicalHandler *handler)',
     an abstract method: a class built on QXmlReader writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setLexicalHandler
 
@@ -582,17 +876,36 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     handler : Optional[QXmlLexicalHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setLexicalHandler(handler)': Qt has no 'setLexicalHandler' of
+      its own to run.
     """
+    #  void QXmlReader::setLexicalHandler(QXmlLexicalHandler *handler)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setLexicalHandler' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader17setLexicalHandlerEP18QXmlLexicalHandler',
+        self._addressOf(handler, 'QXmlLexicalHandler'),
+    )
 
   @overload(QXmlDeclHandler)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setDeclHandler(self, handler: Optional[QXmlDeclHandler]) -> None:
     """
     Qt's 'void QXmlReader::setDeclHandler(QXmlDeclHandler *handler)', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#setDeclHandler
 
@@ -602,7 +915,25 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     handler : Optional[QXmlDeclHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().setDeclHandler(handler)': Qt has no 'setDeclHandler' of its
+      own to run.
     """
+    #  void QXmlReader::setDeclHandler(QXmlDeclHandler *handler)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'setDeclHandler' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10QXmlReader14setDeclHandlerEP15QXmlDeclHandler',
+        self._addressOf(handler, 'QXmlDeclHandler'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,13 +981,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QXmlInputSource)
-  @abstract
+  @AbstractCute
   def parse(self, input: QXmlInputSource) -> bool:
     """
     Qt's 'bool QXmlReader::parse(const QXmlInputSource &input)', an abstract
     method: a class built on QXmlReader writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#parse
 
@@ -666,16 +998,34 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     input : QXmlInputSource
       Passed on as a value: Qt reads the C++ QXmlInputSource, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().parse(input)': Qt has no 'parse' of its own to run.
     """
+    #  bool QXmlReader::parse(const QXmlInputSource &input)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'parse' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN10QXmlReader5parseERK15QXmlInputSource',
+        self._valueOf(input),
+    )
 
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def parse(self, input: Optional[QXmlInputSource]) -> bool:
     """
     Qt's 'bool QXmlReader::parse(const QXmlInputSource *input)', an abstract
     method: a class built on QXmlReader writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#parse
 
@@ -685,4 +1035,21 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     input : Optional[QXmlInputSource]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlReader, as
+      'super().parse(input)': Qt has no 'parse' of its own to run.
     """
+    #  bool QXmlReader::parse(const QXmlInputSource *input)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlReader has no 'parse' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN10QXmlReader5parseEPK15QXmlInputSource',
+        self._addressOf(input),
+    )

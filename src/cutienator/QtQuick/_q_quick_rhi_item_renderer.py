@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -174,13 +174,14 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuickRhiItem)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def synchronize(self, item: Optional[QQuickRhiItem]) -> None:
     """
     Qt's 'void QQuickRhiItemRenderer::synchronize(QQuickRhiItem *item)', an
     abstract method: a class built on QQuickRhiItemRenderer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#synchronize
@@ -191,7 +192,25 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
     item : Optional[QQuickRhiItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuickRhiItemRenderer, as 'super().synchronize(item)': Qt has no
+      'synchronize' of its own to run.
     """
+    #  void QQuickRhiItemRenderer::synchronize(QQuickRhiItem *item)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickRhiItemRenderer has no 'synchronize' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem',
+        self._addressOf(item),
+    )
 
   def update(self) -> None:
     """

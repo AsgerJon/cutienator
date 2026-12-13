@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -168,14 +168,15 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def deleteText(self, startOffset: int, endOffset: int) -> None:
     """
     Qt's 'void QAccessibleEditableTextInterface::deleteText(int startOffset,
     int endOffset)', an abstract method: a class built on
     QAccessibleEditableTextInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleeditabletextinterface.html#deleteText
@@ -188,17 +189,38 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
 
     endOffset : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleEditableTextInterface, as 'super().deleteText(startOffset,
+      endOffset)': Qt has no 'deleteText' of its own to run.
     """
+    #  void QAccessibleEditableTextInterface::deleteText(int startOffset, int
+    #      endOffset)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleEditableTextInterface has no
+      'deleteText' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QAccessibleEditableTextInterface10deleteTextEii',
+        startOffset, endOffset,
+    )
 
   @overload(int, str)
-  @abstract
+  @AbstractCute
   def insertText(self, offset: int, text: str) -> None:
     """
     Qt's 'void QAccessibleEditableTextInterface::insertText(int offset, const
     QString &text)', an abstract method: a class built on
     QAccessibleEditableTextInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleeditabletextinterface.html#insertText
@@ -211,17 +233,39 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleEditableTextInterface, as 'super().insertText(offset,
+      text)': Qt has no 'insertText' of its own to run.
     """
+    #  void QAccessibleEditableTextInterface::insertText(int offset, const
+    #      QString &text)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleEditableTextInterface has no
+      'insertText' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QAccessibleEditableTextInterface10insertTextEiRK7QStrin'
+        'g',
+        offset, text,
+    )
 
   @overload(int, int, str)
-  @abstract
+  @AbstractCute
   def replaceText(self, startOffset: int, endOffset: int, text: str) -> None:
     """
     Qt's 'void QAccessibleEditableTextInterface::replaceText(int startOffset,
     int endOffset, const QString &text)', an abstract method: a class built
     on QAccessibleEditableTextInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleeditabletextinterface.html#replaceText
@@ -237,4 +281,25 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleEditableTextInterface, as 'super().replaceText(startOffset,
+      endOffset, text)': Qt has no 'replaceText' of its own to run.
     """
+    #  void QAccessibleEditableTextInterface::replaceText(int startOffset,
+    #      int endOffset, const QString &text)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleEditableTextInterface has no
+      'replaceText' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QAccessibleEditableTextInterface11replaceTextEiiRK7QStr'
+        'ing',
+        startOffset, endOffset, text,
+    )

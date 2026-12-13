@@ -151,6 +151,12 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMessageAuthenticationCode'
 
+  #  Qt's '~QMessageAuthenticationCode()'. C++ cannot copy the class, and
+  #  nothing of Qt takes one over, so Python owns the C++
+  #  QMessageAuthenticationCode behind a cute one a program made, and removes
+  #  it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN26QMessageAuthenticationCodeD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -249,10 +255,9 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
       key: Optional[QByteArrayView] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QMessageAuthenticationCode::QMessageAuthenticationCode(
-    QCryptographicHash::Algorithm method, QByteArrayView key)', which is
-    called at the first use.
+    Calls Qt's 'QMessageAuthenticationCode::QMessageAuthenticationCode(
+    QCryptographicHash::Algorithm method, QByteArrayView key)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmessageauthenticationcode.html
@@ -279,6 +284,7 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
         'rithmE14QByteArrayView',
         method.value, self._valueOf(key),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

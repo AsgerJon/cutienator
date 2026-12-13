@@ -205,12 +205,8 @@ class ClassText:
     worktoy = []
     if 'THIS' in top:
       worktoy.append('from worktoy.core.sentinels import THIS')
-    if 'overload' in top and self._hasAbstract():
-      worktoy.append('from worktoy.dispatch import abstract, overload')
-    elif 'overload' in top:
+    if 'overload' in top:
       worktoy.append('from worktoy.dispatch import overload')
-    elif self._hasAbstract():
-      worktoy.append('from worktoy.dispatch import abstract')
     if 'desc' in top:
       worktoy.append('from worktoy import desc')
     if 'Field' in top:
@@ -224,13 +220,26 @@ class ClassText:
     cute = [name for name in (
         'CuteMixin', 'CuteFlags', 'CuteNum', 'MetaCute', 'WAIT',
     ) if name in top]
+    if self._hasAbstract():
+      #  What an abstract method of the class is declared with; see
+      #  '_writeFunction'.
+      cute.insert(0, 'AbstractCute')
     ours = []
     #  The dots that lead from the file up to the package 'cutienator':
     #  two from the folder of a part, and one more for each folder of a
     #  namespace the file lies in; see 'ClassGenerator.getSpaceFolders'.
     up = self._getUp()
-    if cute:
-      ours.append('from %scute import %s' % (up, ', '.join(cute)))
+    #  As many names on a line as fit, and the import written again for
+    #  the rest, as '_writeAsking' writes those of a part.
+    opening, line = 'from %scute import ' % up, ''
+    for name in cute:
+      longer = '%s, %s' % (line, name) if line else '%s%s' % (opening, name)
+      if line and len(longer) > _width():
+        ours.append(line)
+        longer = '%s%s' % (opening, name)
+      line = longer
+    if line:
+      ours.append(line)
     if 'Rituals' in top:
       ours.append('from %soccult import Rituals' % up)
     classes = [n for n in needed['classes'] if n != className]
@@ -417,7 +426,15 @@ class ClassText:
         reflected."""
         info = '%s%s' % (info, infoSpec % (className, parent))
       paragraphs.append(info)
-    if owned:
+    if owned and viewer.isLeftToPython():
+      infoSpec = """Nothing of Qt takes a %s over once a program made
+      it, so the C++ %s behind a cute one a program made is Python's
+      own: it is removed, by the ritual named in '__delete_ritual__',
+      when the cute object goes, and its destructor runs then, as it
+      does in C++ at the end of a block. One handed to Qt by its address
+      is Python's no more, and is never removed by Python."""
+      paragraphs.append(infoSpec % (className, className))
+    elif owned:
       infoSpec = """C++ hands a %s around as a copy, so every C++ %s
       behind a cute one is Python's own: it is removed, by the ritual
       named in '__delete_ritual__', when the cute object goes."""
@@ -504,7 +521,12 @@ class ClassText:
     address, or text as C has it, and is passed on as nothing. Whether
     Qt can do with nothing there is as in C++."""
     expected.append(infoSpec)
-    if owned:
+    if owned and viewer.isLeftToPython():
+      infoSpec = """Python removes the C++ %s a program made when its
+      cute object goes, unless Qt was handed its address. One Qt made
+      and handed out is Qt's, and stays."""
+      expected.append(infoSpec % className)
+    elif owned:
       infoSpec = """A function giving a %s back gives a copy the ritual
       made for Python, in a new cute %s."""
       expected.append(infoSpec % (className, className))
@@ -718,12 +740,24 @@ class ClassText:
       infoSpec = """Qt's '~%s()'. Naming it makes this a value class:
       Python owns every C++ %s behind a cute one, and removes it by
       this ritual."""
+      if viewer.isLeftToPython():
+        infoSpec = """Qt's '~%s()'. C++ cannot copy the class, and
+        nothing of Qt takes one over, so Python owns the C++ %s behind
+        a cute one a program made, and removes it by this ritual when
+        the cute object goes."""
       info = infoSpec % (className, className)
       lines.extend(self._wrapWords(info, '  #  '))
       line = "  __delete_ritual__ = '%s'" % deleteRitual
       if len(line) > _width():
         line = "  __delete_ritual__ = (\n      '%s')" % deleteRitual
       lines.append(line)
+    elif viewer.isBuiltOnLeftToPython():
+      lines.append('')
+      infoSpec = """Python never removes a C++ %s. The ritual of the
+      class it is built on removes an object of that class alone, and
+      is not inherited."""
+      lines.extend(self._wrapWords(infoSpec % className, '  #  '))
+      lines.append('  __delete_ritual__ = None')
     lines.extend((
         '', '  #  Fallback Variables', '', '  #  Private Variables',
         '', '  #  Public Variables', '', '  #  Virtual Variables',
@@ -974,8 +1008,10 @@ class ClassText:
       anchor = viewer.getPythonName()
     elif self._isAbstract(function):
       infoSpec = """Qt's '%%s', an abstract method: a class built on
-      %s writes it, and Qt calls what it wrote. worktoy's '@abstract'
-      makes no object of a class that leaves it unwritten.""" % (
+      %s writes it, and Qt calls what it wrote. No object is made of a
+      class that leaves it unwritten; see 'AbstractCute'. Called on an
+      eldritch object, one Qt made of a class of its own that writes
+      the method in C++, it calls Qt.""" % (
           viewer.getLocalName())
       anchor = plan['name']
     else:
@@ -1099,7 +1135,7 @@ class ClassText:
       lines.extend(('', '    Returns', '    -------', ''))
       lines.append('    %s' % gives['annotation'])
       lines.extend(self._wrapWords(words, '      '))
-    if apart:
+    if apart or self._isAbstract(function):
       names = [p['name'] for p in function['parameters']
                if not p.get('hidden')]
       infoSpec = """Called on an object of a class of a program built on
@@ -1823,9 +1859,13 @@ class ClassText:
     Says whether a function is an abstract method of the class: one Qt
     leaves for every class built on this one to write, and which Python
     can write, Qt calling what Python wrote; see '_findOwnPure'. It is
-    declared with worktoy's '@abstract', so no object is made of the
-    cute class, nor of a class of a program built on it that leaves it
-    unwritten, as Qt makes none of its class: 'QValidator.validate'.
+    declared with cutienator's '@AbstractCute', which is worktoy's
+    '@abstract' with a body, so no object is made of the cute class, nor
+    of a class of a program built on it that leaves it unwritten, as Qt
+    makes none of its class: 'QValidator.validate'. Its body is the
+    call to Qt, which runs on an eldritch object, one Qt made of a class
+    of its own that writes the method in C++: 'rowCount' of the model
+    'QListWidget.model' gives; see '_writeFunction'.
 
     One whose shape has a word of memory or of a number Qt takes back,
     see '_hasMemoryWords', is one only where no cute class built on the
@@ -2101,8 +2141,8 @@ class ClassText:
 
   def _hasAbstract(self) -> bool:
     """Says whether the class, or a class Qt writes inside it, declares
-    an abstract method, which brings in worktoy's '@abstract': the file
-    of 'QAccessible' imports it for 'QAccessible.ActivationObserver'."""
+    an abstract method, which brings in 'AbstractCute': the file of
+    'QAccessible' brings it in for 'QAccessible.ActivationObserver'."""
     viewer = self.getViewer()
     if any(self._isAbstract(function)
            for function in viewer.getFunctions()):
@@ -2115,15 +2155,21 @@ class ClassText:
   def _writeFunction(self, function: Record) -> List[str]:
     """
     Gives every line of one function of the class body. An abstract
-    method, see '_isAbstract', is declared with worktoy's '@abstract'
-    over a body of its docstring alone.
+    method, see '_isAbstract', is declared with '@AbstractCute' over the
+    body of any other function, the call to Qt: it runs on an eldritch
+    object, whose class of Qt writes the method in C++, and refuses an
+    object of a Cute++ class, where Qt has no function of its own to
+    run; see '_writeBody'.
     """
     if self._isAbstract(function):
       written = self._writeDef(function)
       at = max(index for index, line in enumerate(written)
                if line.startswith('  def '))
-      written.insert(at, '  @abstract')
-      return [*written, *self._writeDocstring(function)]
+      written.insert(at, '  @AbstractCute')
+      return [
+          *written, *self._writeDocstring(function),
+          *self._writeBody(function),
+      ]
     lines = [
         *self._writeDef(function), *self._writeDocstring(function),
         *self._writeBody(function),
@@ -2652,9 +2698,8 @@ class ClassText:
     imports = self._writeImports()
     body = self._getClassLines()
     lists = self._writeListSpecializations()
-    #  The body of an abstract method is its docstring alone, so what its
-    #  plan noted it would need, as 'ctypes' for a number Qt changes, may
-    #  be needed nowhere: such a module is not brought in.
+    #  What a plan noted it would need, as 'ctypes' for a number Qt
+    #  changes, may be needed nowhere: such a module is not brought in.
     if 'import ctypes' in imports and not any(
         'ctypes.' in line for line in (*body, *lists)):
       imports = [line for line in imports if line != 'import ctypes']

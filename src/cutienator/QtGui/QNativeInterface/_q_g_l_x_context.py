@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ...cute import CuteMixin, MetaCute, WAIT
+from ...cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -104,8 +104,10 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNativeInterface::QGLXContext::TypeInfo is created at the first
-      use, not by 'QNativeInterface::QGLXContext::TypeInfo(...)'.
+    - The C++ QNativeInterface::QGLXContext::TypeInfo is created by
+      'QNativeInterface::QGLXContext::TypeInfo(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -193,10 +195,9 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QGLXContext.TypeInfo) -> None:
       """
-      Notes what was given, for Qt's
-      'QNativeInterface::QGLXContext::TypeInfo::TypeInfo(const
-      QNativeInterface::QGLXContext::TypeInfo &other)', which is called at
-      the first use.
+      Calls Qt's 'QNativeInterface::QGLXContext::TypeInfo::TypeInfo(const
+      QNativeInterface::QGLXContext::TypeInfo &other)' at once, as C++ does:
+      Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnativeinterface-qglxcontext-typeinfo.html
@@ -215,6 +216,7 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
           'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,13 +388,14 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def nativeContext(self) -> Optional[int]:
     """
     Qt's 'GLXContext QNativeInterface::QGLXContext::nativeContext() const',
     an abstract method: a class built on QGLXContext writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qglxcontext.html#nativeContext
@@ -402,7 +405,24 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGLXContext, as
+      'super().nativeContext()': Qt has no 'nativeContext' of its own to run.
     """
+    #  GLXContext QNativeInterface::QGLXContext::nativeContext() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QGLXContext has no
+      'nativeContext' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface11QGLXContext13nativeContextEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

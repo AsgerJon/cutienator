@@ -15,10 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -253,14 +253,16 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(QLayout)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def widgets(self, layout: Optional[QLayout]) -> QList[QWidget]:
     """
     Qt's 'QList<QWidget *>
     QDesignerLayoutDecorationExtension::widgets(QLayout *layout) const', an
     abstract method: a class built on QDesignerLayoutDecorationExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#widgets
@@ -277,17 +279,40 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     QList[QWidget]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().widgets(layout)': Qt
+      has no 'widgets' of its own to run.
     """
+    #  QList<QWidget *> QDesignerLayoutDecorationExtension::widgets(QLayout
+    #      *layout) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'widgets' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension7widgetsEP7QLayout',
+        self._addressOf(layout),
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def itemInfo(self, index: int) -> QRect:
     """
     Qt's 'QRect QDesignerLayoutDecorationExtension::itemInfo(int index)
     const', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#itemInfo
@@ -303,18 +328,39 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().itemInfo(index)': Qt
+      has no 'itemInfo' of its own to run.
     """
+    #  QRect QDesignerLayoutDecorationExtension::itemInfo(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'itemInfo' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension8itemInfoEi', index,
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @overload(QWidget)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def indexOf(self, widget: Optional[QWidget]) -> int:
     """
     Qt's 'int QDesignerLayoutDecorationExtension::indexOf(QWidget *widget)
     const', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#indexOf
@@ -325,17 +371,37 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().indexOf(widget)': Qt
+      has no 'indexOf' of its own to run.
     """
+    #  int QDesignerLayoutDecorationExtension::indexOf(QWidget *widget) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'indexOf' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension7indexOfEP7QWidget',
+        self._addressOf(widget),
+    )
 
   @overload(QLayoutItem)
-  @abstract
+  @AbstractCute
   def indexOf(self, item: Optional[QLayoutItem]) -> int:
     """
     Qt's 'int QDesignerLayoutDecorationExtension::indexOf(QLayoutItem *item)
     const', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#indexOf
@@ -346,16 +412,38 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().indexOf(item)': Qt has
+      no 'indexOf' of its own to run.
+    """
+    #  int QDesignerLayoutDecorationExtension::indexOf(QLayoutItem *item)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'indexOf' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension7indexOfEP11QLayoutI'
+        'tem',
+        self._addressOf(item, 'QLayoutItem'),
+    )
+
+  @AbstractCute
   def currentInsertMode(self) -> InsertMode:
     """
     Qt's 'InsertMode QDesignerLayoutDecorationExtension::currentInsertMode()
     const', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -367,29 +455,70 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'InsertMode(number)'
       gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().currentInsertMode()':
+      Qt has no 'currentInsertMode' of its own to run.
+    """
+    #  InsertMode QDesignerLayoutDecorationExtension::currentInsertMode()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'currentInsertMode' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QDesignerLayoutDecorationExtension.InsertMode(self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension17currentInsertModeE'
+        'v',
+    ))
+
+  @AbstractCute
   def currentIndex(self) -> int:
     """
     Qt's 'int QDesignerLayoutDecorationExtension::currentIndex() const', an
     abstract method: a class built on QDesignerLayoutDecorationExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().currentIndex()': Qt has
+      no 'currentIndex' of its own to run.
     """
+    #  int QDesignerLayoutDecorationExtension::currentIndex() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'currentIndex' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension12currentIndexEv',
+    )
 
   @overload(QPoint)
-  @abstract
+  @AbstractCute
   def findItemAt(self, pos: QPoint) -> int:
     """
     Qt's 'int QDesignerLayoutDecorationExtension::findItemAt(const QPoint
     &pos) const', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#findItemAt
@@ -400,17 +529,39 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().findItemAt(pos)': Qt
+      has no 'findItemAt' of its own to run.
     """
+    #  int QDesignerLayoutDecorationExtension::findItemAt(const QPoint &pos)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'findItemAt' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension10findItemAtERK6QPoi'
+        'nt',
+        self._valueOf(pos),
+    )
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def findItemAt(self, row: int, column: int) -> int:
     """
     Qt's 'int QDesignerLayoutDecorationExtension::findItemAt(int row, int
     column) const', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#findItemAt
@@ -423,7 +574,27 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     column : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().findItemAt(row,
+      column)': Qt has no 'findItemAt' of its own to run.
     """
+    #  int QDesignerLayoutDecorationExtension::findItemAt(int row, int
+    #      column) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'findItemAt' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii',
+        row, column,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,14 +675,15 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def removeWidget(self, widget: Optional[QWidget]) -> None:
     """
     Qt's 'void QDesignerLayoutDecorationExtension::removeWidget(QWidget
     *widget)', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -522,16 +694,38 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().removeWidget(widget)':
+      Qt has no 'removeWidget' of its own to run.
     """
+    #  void QDesignerLayoutDecorationExtension::removeWidget(QWidget *widget)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'removeWidget' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWid'
+        'get',
+        self._addressOf(widget),
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def insertRow(self, row: int) -> None:
     """
     Qt's 'void QDesignerLayoutDecorationExtension::insertRow(int row)', an
     abstract method: a class built on QDesignerLayoutDecorationExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#insertRow
@@ -541,16 +735,36 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     row : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().insertRow(row)': Qt has
+      no 'insertRow' of its own to run.
     """
+    #  void QDesignerLayoutDecorationExtension::insertRow(int row)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'insertRow' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerLayoutDecorationExtension9insertRowEi', row,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def insertColumn(self, column: int) -> None:
     """
     Qt's 'void QDesignerLayoutDecorationExtension::insertColumn(int column)',
     an abstract method: a class built on QDesignerLayoutDecorationExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -560,29 +774,68 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     column : int
       Passed on as it is.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().insertColumn(column)':
+      Qt has no 'insertColumn' of its own to run.
+    """
+    #  void QDesignerLayoutDecorationExtension::insertColumn(int column)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'insertColumn' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerLayoutDecorationExtension12insertColumnEi',
+        column,
+    )
+
+  @AbstractCute
   def simplify(self) -> None:
     """
     Qt's 'void QDesignerLayoutDecorationExtension::simplify()', an abstract
     method: a class built on QDesignerLayoutDecorationExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#simplify
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().simplify()': Qt has no
+      'simplify' of its own to run.
     """
+    #  void QDesignerLayoutDecorationExtension::simplify()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'simplify' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerLayoutDecorationExtension8simplifyEv',
+    )
 
   @overload(QPoint, int)
-  @abstract
+  @AbstractCute
   def adjustIndicator(self, pos: QPoint, index: int) -> None:
     """
     Qt's 'void QDesignerLayoutDecorationExtension::adjustIndicator(const
     QPoint &pos, int index)', an abstract method: a class built on
     QDesignerLayoutDecorationExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -596,7 +849,28 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().adjustIndicator(pos,
+      index)': Qt has no 'adjustIndicator' of its own to run.
     """
+    #  void QDesignerLayoutDecorationExtension::adjustIndicator(const QPoint
+    #      &pos, int index)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'adjustIndicator' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerLayoutDecorationExtension15adjustIndicatorERK6'
+        'QPointi',
+        self._valueOf(pos), index,
+    )
 
   def currentCell(self) -> tuple:
     """

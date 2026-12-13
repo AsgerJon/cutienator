@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -73,8 +73,8 @@ class QSyntaxHighlighter(QObject):
   What to expect
   --------------
 
-  - The C++ QSyntaxHighlighter is created at the first use, not by
-    'QSyntaxHighlighter(...)'.
+  - The C++ QSyntaxHighlighter is created by 'QSyntaxHighlighter(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -479,9 +479,8 @@ class QSyntaxHighlighter(QObject):
   @overload(QTextDocument)
   def __init__(self, parent: Optional[QTextDocument]) -> None:
     """
-    Notes what was given, for Qt's
-    'QSyntaxHighlighter::QSyntaxHighlighter(QTextDocument *parent)', which is
-    called at the first use.
+    Calls Qt's 'QSyntaxHighlighter::QSyntaxHighlighter(QTextDocument
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsyntaxhighlighter.html#QSyntaxHighlighter
@@ -503,9 +502,8 @@ class QSyntaxHighlighter(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QSyntaxHighlighter::QSyntaxHighlighter(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QSyntaxHighlighter::QSyntaxHighlighter(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsyntaxhighlighter.html#QSyntaxHighlighter
@@ -576,13 +574,14 @@ class QSyntaxHighlighter(QObject):
     )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def highlightBlock(self, text: str) -> None:
     """
     Qt's 'void QSyntaxHighlighter::highlightBlock(const QString &text)', an
     abstract method: a class built on QSyntaxHighlighter writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsyntaxhighlighter.html#highlightBlock
@@ -592,4 +591,21 @@ class QSyntaxHighlighter(QObject):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QSyntaxHighlighter, as 'super().highlightBlock(text)': Qt has no
+      'highlightBlock' of its own to run.
     """
+    #  void QSyntaxHighlighter::highlightBlock(const QString &text)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSyntaxHighlighter has no 'highlightBlock' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN18QSyntaxHighlighter14highlightBlockERK7QString', text,
+    )

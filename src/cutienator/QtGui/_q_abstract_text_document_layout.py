@@ -11,11 +11,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
@@ -86,8 +86,9 @@ class QAbstractTextDocumentLayout(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractTextDocumentLayout is created at the first use, not by
-    'QAbstractTextDocumentLayout(...)'.
+  - The C++ QAbstractTextDocumentLayout is created by
+    'QAbstractTextDocumentLayout(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -139,8 +140,10 @@ class QAbstractTextDocumentLayout(QObject):
     What to expect
     --------------
 
-    - The C++ QAbstractTextDocumentLayout::PaintContext is created at the
-      first use, not by 'QAbstractTextDocumentLayout::PaintContext(...)'.
+    - The C++ QAbstractTextDocumentLayout::PaintContext is created by
+      'QAbstractTextDocumentLayout::PaintContext(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -340,10 +343,10 @@ class QAbstractTextDocumentLayout(QObject):
         other: QAbstractTextDocumentLayout.PaintContext,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QAbstractTextDocumentLayout::PaintContext::PaintContext(const
-      QAbstractTextDocumentLayout::PaintContext &other)', which is called at
-      the first use.
+      QAbstractTextDocumentLayout::PaintContext &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qabstracttextdocumentlayout-paintcontext.html
@@ -363,6 +366,7 @@ class QAbstractTextDocumentLayout(QObject):
               'ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,8 +418,10 @@ class QAbstractTextDocumentLayout(QObject):
     What to expect
     --------------
 
-    - The C++ QAbstractTextDocumentLayout::Selection is created at the first
-      use, not by 'QAbstractTextDocumentLayout::Selection(...)'.
+    - The C++ QAbstractTextDocumentLayout::Selection is created by
+      'QAbstractTextDocumentLayout::Selection(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -581,10 +587,9 @@ class QAbstractTextDocumentLayout(QObject):
     @overload(THIS)
     def __init__(self, other: QAbstractTextDocumentLayout.Selection) -> None:
       """
-      Notes what was given, for Qt's
-      'QAbstractTextDocumentLayout::Selection::Selection(const
-      QAbstractTextDocumentLayout::Selection &other)', which is called at the
-      first use.
+      Calls Qt's 'QAbstractTextDocumentLayout::Selection::Selection(const
+      QAbstractTextDocumentLayout::Selection &other)' at once, as C++ does:
+      Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qabstracttextdocumentlayout-selection.html
@@ -604,6 +609,7 @@ class QAbstractTextDocumentLayout(QObject):
               'ritual_ZN27QAbstractTextDocumentLayout9SelectionC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -833,14 +839,15 @@ class QAbstractTextDocumentLayout(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(QPointF, Qt.HitTestAccuracy)
-  @abstract
+  @AbstractCute
   def hitTest(self, point: QPointF, accuracy: Qt.HitTestAccuracy) -> int:
     """
     Qt's 'int QAbstractTextDocumentLayout::hitTest(const QPointF &point,
     Qt::HitTestAccuracy accuracy) const', an abstract method: a class built
-    on QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    on QAbstractTextDocumentLayout writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#hitTest
@@ -854,7 +861,27 @@ class QAbstractTextDocumentLayout(QObject):
 
     accuracy : Qt.HitTestAccuracy
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().hitTest(point, accuracy)': Qt
+      has no 'hitTest' of its own to run.
     """
+    #  int QAbstractTextDocumentLayout::hitTest(const QPointF &point,
+    #      Qt::HitTestAccuracy accuracy) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no 'hitTest' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK27QAbstractTextDocumentLayout7hitTestERK7QPointFN2Qt15Hi'
+        'tTestAccuracyE',
+        self._valueOf(point), accuracy.value,
+    )
 
   @overload(QPointF)
   def anchorAt(self, pos: QPointF) -> str:
@@ -977,25 +1004,44 @@ class QAbstractTextDocumentLayout(QObject):
     from . import QTextBlock
     return QTextBlock._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def pageCount(self) -> int:
     """
     Qt's 'int QAbstractTextDocumentLayout::pageCount() const', an abstract
     method: a class built on QAbstractTextDocumentLayout writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#pageCount
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().pageCount()': Qt has no
+      'pageCount' of its own to run.
+    """
+    #  int QAbstractTextDocumentLayout::pageCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no 'pageCount' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK27QAbstractTextDocumentLayout9pageCountEv',
+    )
+
+  @AbstractCute
   def documentSize(self) -> QSizeF:
     """
     Qt's 'QSizeF QAbstractTextDocumentLayout::documentSize() const', an
     abstract method: a class built on QAbstractTextDocumentLayout writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#documentSize
@@ -1005,18 +1051,38 @@ class QAbstractTextDocumentLayout(QObject):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().documentSize()': Qt has no
+      'documentSize' of its own to run.
     """
+    #  QSizeF QAbstractTextDocumentLayout::documentSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no 'documentSize'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QAbstractTextDocumentLayout12documentSizeEv',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteOwning(address)
 
   @overload(QTextFrame)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def frameBoundingRect(self, frame: Optional[QTextFrame]) -> QRectF:
     """
     Qt's 'QRectF QAbstractTextDocumentLayout::frameBoundingRect(QTextFrame
     *frame) const', an abstract method: a class built on
-    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#frameBoundingRect
@@ -1033,17 +1099,41 @@ class QAbstractTextDocumentLayout(QObject):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().frameBoundingRect(frame)': Qt
+      has no 'frameBoundingRect' of its own to run.
     """
+    #  QRectF QAbstractTextDocumentLayout::frameBoundingRect(QTextFrame
+    #      *frame) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no
+      'frameBoundingRect' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QAbstractTextDocumentLayout17frameBoundingRectEP10QTex'
+        'tFrame',
+        self._addressOf(frame),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   @overload(QTextBlock)
-  @abstract
+  @AbstractCute
   def blockBoundingRect(self, block: QTextBlock) -> QRectF:
     """
     Qt's 'QRectF QAbstractTextDocumentLayout::blockBoundingRect(const
     QTextBlock &block) const', an abstract method: a class built on
-    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#blockBoundingRect
@@ -1060,7 +1150,30 @@ class QAbstractTextDocumentLayout(QObject):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().blockBoundingRect(block)': Qt
+      has no 'blockBoundingRect' of its own to run.
     """
+    #  QRectF QAbstractTextDocumentLayout::blockBoundingRect(const QTextBlock
+    #      &block) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no
+      'blockBoundingRect' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QAbstractTextDocumentLayout17blockBoundingRectERK10QTe'
+        'xtBlock',
+        self._valueOf(block),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   def paintDevice(self) -> Optional[QPaintDevice]:
     """
@@ -1185,9 +1298,9 @@ class QAbstractTextDocumentLayout(QObject):
   @overload(NoneType)
   def __init__(self, doc: Optional[QTextDocument]) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(QTextDocument
-    *doc)', which is called at the first use.
+    *doc)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html
@@ -1228,14 +1341,15 @@ class QAbstractTextDocumentLayout(QObject):
 
   @overload(QPainter, PaintContext)
   @overload(NoneType, PaintContext)
-  @abstract
+  @AbstractCute
   def draw(self, painter: Optional[QPainter], context: PaintContext) -> None:
     """
     Qt's 'void QAbstractTextDocumentLayout::draw(QPainter *painter, const
     PaintContext &context)', an abstract method: a class built on
-    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#draw
@@ -1250,7 +1364,27 @@ class QAbstractTextDocumentLayout(QObject):
     context : PaintContext
       Passed on as a value: Qt reads the C++
       QAbstractTextDocumentLayout::PaintContext, which stays Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().draw(painter, context)': Qt
+      has no 'draw' of its own to run.
     """
+    #  void QAbstractTextDocumentLayout::draw(QPainter *painter, const
+    #      PaintContext &context)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no 'draw' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN27QAbstractTextDocumentLayout4drawEP8QPainterRKNS_12Paint'
+        'ContextE',
+        self._addressOf(painter), self._valueOf(context),
+    )
 
   @overload(int, QObject)
   @overload(int, NoneType)
@@ -1410,7 +1544,7 @@ class QAbstractTextDocumentLayout(QObject):
     )
 
   @overload(int, int, int)
-  @abstract
+  @AbstractCute
   def documentChanged(
       self,
       from_: int,
@@ -1420,9 +1554,10 @@ class QAbstractTextDocumentLayout(QObject):
     """
     Qt's 'void QAbstractTextDocumentLayout::documentChanged(int from, int
     charsRemoved, int charsAdded)', an abstract method: a class built on
-    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractTextDocumentLayout writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#documentChanged
@@ -1438,7 +1573,28 @@ class QAbstractTextDocumentLayout(QObject):
 
     charsAdded : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractTextDocumentLayout, as 'super().documentChanged(from_,
+      charsRemoved, charsAdded)': Qt has no 'documentChanged' of its own to
+      run.
     """
+    #  void QAbstractTextDocumentLayout::documentChanged(int from, int
+    #      charsRemoved, int charsAdded)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractTextDocumentLayout has no
+      'documentChanged' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN27QAbstractTextDocumentLayout15documentChangedEiii',
+        from_, charsRemoved, charsAdded,
+    )
 
   @overload(QTextInlineObject, int, QTextFormat)
   def resizeInlineObject(

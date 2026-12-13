@@ -10,12 +10,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QCanBusFrame
@@ -76,8 +77,8 @@ class QCanBusDevice(QObject):
   What to expect
   --------------
 
-  - The C++ QCanBusDevice is created at the first use, not by
-    'QCanBusDevice(...)'.
+  - The C++ QCanBusDevice is created by 'QCanBusDevice(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -203,8 +204,10 @@ class QCanBusDevice(QObject):
     What to expect
     --------------
 
-    - The C++ QCanBusDevice::Filter is created at the first use, not by
-      'QCanBusDevice::Filter(...)'.
+    - The C++ QCanBusDevice::Filter is created by
+      'QCanBusDevice::Filter(...)' at once where it is handed a cute object,
+      a list, a map or memory, which Qt reads as it is then, as C++ does;
+      else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -476,8 +479,8 @@ class QCanBusDevice(QObject):
     @overload(THIS)
     def __init__(self, other: QCanBusDevice.Filter) -> None:
       """
-      Notes what was given, for Qt's 'QCanBusDevice::Filter::Filter(const
-      QCanBusDevice::Filter &other)', which is called at the first use.
+      Calls Qt's 'QCanBusDevice::Filter::Filter(const QCanBusDevice::Filter
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice-filter.html#Filter
 
@@ -493,6 +496,7 @@ class QCanBusDevice(QObject):
           'QtSerialBus', 'ritual_ZN13QCanBusDevice6FilterC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1069,8 +1073,8 @@ class QCanBusDevice(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCanBusDevice::QCanBusDevice(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QCanBusDevice::QCanBusDevice(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#QCanBusDevice
 
@@ -1108,13 +1112,14 @@ class QCanBusDevice(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QCanBusFrame)
-  @abstract
+  @AbstractCute
   def writeFrame(self, frame: QCanBusFrame) -> bool:
     """
     Qt's 'bool QCanBusDevice::writeFrame(const QCanBusFrame &frame)', an
     abstract method: a class built on QCanBusDevice writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#writeFrame
 
@@ -1124,7 +1129,24 @@ class QCanBusDevice(QObject):
     frame : QCanBusFrame
       Passed on as a value: Qt reads the C++ QCanBusFrame, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCanBusDevice, as
+      'super().writeFrame(frame)': Qt has no 'writeFrame' of its own to run.
     """
+    #  bool QCanBusDevice::writeFrame(const QCanBusFrame &frame)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanBusDevice has no 'writeFrame' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN13QCanBusDevice10writeFrameERK12QCanBusFrame',
+        self._valueOf(frame),
+    )
 
   def readFrame(self) -> QCanBusFrame:
     """
@@ -1273,13 +1295,14 @@ class QCanBusDevice(QObject):
     self.uglySide.call('ritual_ZN13QCanBusDevice16disconnectDeviceEv')
 
   @overload(QCanBusFrame)
-  @abstract
+  @AbstractCute
   def interpretErrorFrame(self, errorFrame: QCanBusFrame) -> str:
     """
     Qt's 'QString QCanBusDevice::interpretErrorFrame(const QCanBusFrame
     &errorFrame)', an abstract method: a class built on QCanBusDevice writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanbusdevice.html#interpretErrorFrame
@@ -1296,7 +1319,26 @@ class QCanBusDevice(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCanBusDevice, as
+      'super().interpretErrorFrame(errorFrame)': Qt has no
+      'interpretErrorFrame' of its own to run.
     """
+    #  QString QCanBusDevice::interpretErrorFrame(const QCanBusFrame
+    #      &errorFrame)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanBusDevice has no 'interpretErrorFrame' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN13QCanBusDevice19interpretErrorFrameERK12QCanBusFrame',
+        self._valueOf(errorFrame),
+    )
 
   @overload(CanBusError)
   def errorOccurred(self, a0: CanBusError) -> None:
@@ -1442,22 +1484,54 @@ class QCanBusDevice(QObject):
     from . import QCanBusFrame
     return QCanBusFrame._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def open(self) -> bool:
     """
     Qt's 'bool QCanBusDevice::open()', an abstract method: a class built on
-    QCanBusDevice writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QCanBusDevice writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#open
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCanBusDevice, as
+      'super().open()': Qt has no 'open' of its own to run.
+    """
+    #  bool QCanBusDevice::open()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanBusDevice has no 'open' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN13QCanBusDevice4openEv')
+
+  @AbstractCute
   def close(self) -> None:
     """
     Qt's 'void QCanBusDevice::close()', an abstract method: a class built on
-    QCanBusDevice writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QCanBusDevice writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice.html#close
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCanBusDevice, as
+      'super().close()': Qt has no 'close' of its own to run.
     """
+    #  void QCanBusDevice::close()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanBusDevice has no 'close' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN13QCanBusDevice5closeEv')

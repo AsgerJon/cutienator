@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from ..QtGui import QIcon, QPalette
@@ -86,7 +86,8 @@ class QStyle(QObject):
   What to expect
   --------------
 
-  - The C++ QStyle is created at the first use, not by 'QStyle(...)'.
+  - The C++ QStyle is created by 'QStyle(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1443,7 +1444,7 @@ class QStyle(QObject):
   @overload(SubElement, QStyleOption, NoneType)
   @overload(SubElement, NoneType, QWidget)
   @overload(SubElement, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def subElementRect(
       self,
       subElement: SubElement,
@@ -1453,8 +1454,10 @@ class QStyle(QObject):
     """
     Qt's 'QRect QStyle::subElementRect(SubElement subElement, const
     QStyleOption *option, const QWidget *widget) const', an abstract method:
-    a class built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    a class built on QStyle writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#subElementRect
 
@@ -1477,13 +1480,35 @@ class QStyle(QObject):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().subElementRect(subElement, option, widget)': Qt has no
+      'subElementRect' of its own to run.
     """
+    #  QRect QStyle::subElementRect(SubElement subElement, const QStyleOption
+    #      *option, const QWidget *widget) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'subElementRect' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK6QStyle14subElementRectENS_10SubElementEPK12QStyleOption'
+        'PK7QWidget',
+        subElement.value, self._addressOf(option), self._addressOf(widget),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @overload(ComplexControl, QStyleOptionComplex, QPoint, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, QPoint, NoneType)
   @overload(ComplexControl, NoneType, QPoint, QWidget)
   @overload(ComplexControl, NoneType, QPoint, NoneType)
-  @abstract
+  @AbstractCute
   def hitTestComplexControl(
       self,
       cc: ComplexControl,
@@ -1495,8 +1520,9 @@ class QStyle(QObject):
     Qt's 'SubControl QStyle::hitTestComplexControl(ComplexControl cc, const
     QStyleOptionComplex *opt, const QPoint &pt, const QWidget *widget)
     const', an abstract method: a class built on QStyle writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#hitTestComplexControl
 
@@ -1525,13 +1551,35 @@ class QStyle(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'SubControl(number)'
       gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().hitTestComplexControl(cc, opt, pt, widget)': Qt has no
+      'hitTestComplexControl' of its own to run.
     """
+    #  SubControl QStyle::hitTestComplexControl(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, const QPoint &pt, const QWidget *widget)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'hitTestComplexControl' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QStyle.SubControl(self.uglySide.call(
+        'ritual_ZNK6QStyle21hitTestComplexControlENS_14ComplexControlEPK19Q'
+        'StyleOptionComplexRK6QPointPK7QWidget',
+        cc.value, self._addressOf(opt), self._valueOf(pt),
+        self._addressOf(widget),
+    ))
 
   @overload(ComplexControl, QStyleOptionComplex, SubControl, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, SubControl, NoneType)
   @overload(ComplexControl, NoneType, SubControl, QWidget)
   @overload(ComplexControl, NoneType, SubControl, NoneType)
-  @abstract
+  @AbstractCute
   def subControlRect(
       self,
       cc: ComplexControl,
@@ -1543,8 +1591,9 @@ class QStyle(QObject):
     Qt's 'QRect QStyle::subControlRect(ComplexControl cc, const
     QStyleOptionComplex *opt, SubControl sc, const QWidget *widget) const',
     an abstract method: a class built on QStyle writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#subControlRect
 
@@ -1570,13 +1619,36 @@ class QStyle(QObject):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().subControlRect(cc, opt, sc, widget)': Qt has no
+      'subControlRect' of its own to run.
     """
+    #  QRect QStyle::subControlRect(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, SubControl sc, const QWidget *widget)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'subControlRect' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK6QStyle14subControlRectENS_14ComplexControlEPK19QStyleOp'
+        'tionComplexNS_10SubControlEPK7QWidget',
+        cc.value, self._addressOf(opt), sc.value, self._addressOf(widget),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @overload(PixelMetric, QStyleOption, QWidget)
   @overload(PixelMetric, QStyleOption, NoneType)
   @overload(PixelMetric, NoneType, QWidget)
   @overload(PixelMetric, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def pixelMetric(
       self,
       metric: PixelMetric,
@@ -1586,8 +1658,10 @@ class QStyle(QObject):
     """
     Qt's 'int QStyle::pixelMetric(PixelMetric metric, const QStyleOption
     *option, const QWidget *widget) const', an abstract method: a class built
-    on QStyle writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    on QStyle writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#pixelMetric
 
@@ -1604,13 +1678,33 @@ class QStyle(QObject):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().pixelMetric(metric, option, widget)': Qt has no 'pixelMetric'
+      of its own to run.
     """
+    #  int QStyle::pixelMetric(PixelMetric metric, const QStyleOption
+    #      *option, const QWidget *widget) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'pixelMetric' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK6QStyle11pixelMetricENS_11PixelMetricEPK12QStyleOptionPK'
+        '7QWidget',
+        metric.value, self._addressOf(option), self._addressOf(widget),
+    )
 
   @overload(ContentsType, QStyleOption, QSize, QWidget)
   @overload(ContentsType, QStyleOption, QSize, NoneType)
   @overload(ContentsType, NoneType, QSize, QWidget)
   @overload(ContentsType, NoneType, QSize, NoneType)
-  @abstract
+  @AbstractCute
   def sizeFromContents(
       self,
       ct: ContentsType,
@@ -1621,9 +1715,10 @@ class QStyle(QObject):
     """
     Qt's 'QSize QStyle::sizeFromContents(ContentsType ct, const QStyleOption
     *opt, const QSize &contentsSize, const QWidget *w) const', an abstract
-    method: a class built on QStyle writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    method: a class built on QStyle writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#sizeFromContents
 
@@ -1649,7 +1744,30 @@ class QStyle(QObject):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().sizeFromContents(ct, opt, contentsSize, w)': Qt has no
+      'sizeFromContents' of its own to run.
     """
+    #  QSize QStyle::sizeFromContents(ContentsType ct, const QStyleOption
+    #      *opt, const QSize &contentsSize, const QWidget *w) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'sizeFromContents' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK6QStyle16sizeFromContentsENS_12ContentsTypeEPK12QStyleOp'
+        'tionRK5QSizePK7QWidget',
+        ct.value, self._addressOf(opt), self._valueOf(contentsSize),
+        self._addressOf(w),
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
 
   @overload(StyleHint, QStyleOption, QWidget, QStyleHintReturn)
   @overload(StyleHint, QStyleOption, QWidget, NoneType)
@@ -1659,7 +1777,7 @@ class QStyle(QObject):
   @overload(StyleHint, NoneType, QWidget, NoneType)
   @overload(StyleHint, NoneType, NoneType, QStyleHintReturn)
   @overload(StyleHint, NoneType, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def styleHint(
       self,
       stylehint: StyleHint,
@@ -1670,9 +1788,10 @@ class QStyle(QObject):
     """
     Qt's 'int QStyle::styleHint(StyleHint stylehint, const QStyleOption *opt,
     const QWidget *widget, QStyleHintReturn *returnData) const', an abstract
-    method: a class built on QStyle writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    method: a class built on QStyle writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#styleHint
 
@@ -1693,13 +1812,34 @@ class QStyle(QObject):
     returnData : Optional[QStyleHintReturn]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().styleHint(stylehint, opt, widget, returnData)': Qt has no
+      'styleHint' of its own to run.
     """
+    #  int QStyle::styleHint(StyleHint stylehint, const QStyleOption *opt,
+    #      const QWidget *widget, QStyleHintReturn *returnData) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'styleHint' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK6QStyle9styleHintENS_9StyleHintEPK12QStyleOptionPK7QWidg'
+        'etP16QStyleHintReturn',
+        stylehint.value, self._addressOf(opt), self._addressOf(widget),
+        self._addressOf(returnData),
+    )
 
   @overload(StandardPixmap, QStyleOption, QWidget)
   @overload(StandardPixmap, QStyleOption, NoneType)
   @overload(StandardPixmap, NoneType, QWidget)
   @overload(StandardPixmap, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def standardPixmap(
       self,
       standardPixmap: StandardPixmap,
@@ -1709,8 +1849,10 @@ class QStyle(QObject):
     """
     Qt's 'QPixmap QStyle::standardPixmap(StandardPixmap standardPixmap, const
     QStyleOption *opt, const QWidget *widget) const', an abstract method: a
-    class built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    class built on QStyle writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#standardPixmap
 
@@ -1733,13 +1875,35 @@ class QStyle(QObject):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().standardPixmap(standardPixmap, opt, widget)': Qt has no
+      'standardPixmap' of its own to run.
     """
+    #  QPixmap QStyle::standardPixmap(StandardPixmap standardPixmap, const
+    #      QStyleOption *opt, const QWidget *widget) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'standardPixmap' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK6QStyle14standardPixmapENS_14StandardPixmapEPK12QStyleOp'
+        'tionPK7QWidget',
+        standardPixmap.value, self._addressOf(opt), self._addressOf(widget),
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteOwning(address)
 
   @overload(StandardPixmap, QStyleOption, QWidget)
   @overload(StandardPixmap, QStyleOption, NoneType)
   @overload(StandardPixmap, NoneType, QWidget)
   @overload(StandardPixmap, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def standardIcon(
       self,
       standardIcon: StandardPixmap,
@@ -1749,8 +1913,10 @@ class QStyle(QObject):
     """
     Qt's 'QIcon QStyle::standardIcon(StandardPixmap standardIcon, const
     QStyleOption *option, const QWidget *widget) const', an abstract method:
-    a class built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    a class built on QStyle writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#standardIcon
 
@@ -1773,11 +1939,32 @@ class QStyle(QObject):
 
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().standardIcon(standardIcon, option, widget)': Qt has no
+      'standardIcon' of its own to run.
     """
+    #  QIcon QStyle::standardIcon(StandardPixmap standardIcon, const
+    #      QStyleOption *option, const QWidget *widget) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'standardIcon' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK6QStyle12standardIconENS_14StandardPixmapEPK12QStyleOpti'
+        'onPK7QWidget',
+        standardIcon.value, self._addressOf(option), self._addressOf(widget),
+    )
+    return QIcon._cuteOwning(address)
 
   @overload(QIcon.Mode, QPixmap, QStyleOption)
   @overload(QIcon.Mode, QPixmap, NoneType)
-  @abstract
+  @AbstractCute
   def generatedIconPixmap(
       self,
       iconMode: QIcon.Mode,
@@ -1787,8 +1974,10 @@ class QStyle(QObject):
     """
     Qt's 'QPixmap QStyle::generatedIconPixmap(QIcon::Mode iconMode, const
     QPixmap &pixmap, const QStyleOption *opt) const', an abstract method: a
-    class built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    class built on QStyle writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#generatedIconPixmap
 
@@ -1811,7 +2000,29 @@ class QStyle(QObject):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().generatedIconPixmap(iconMode, pixmap, opt)': Qt has no
+      'generatedIconPixmap' of its own to run.
     """
+    #  QPixmap QStyle::generatedIconPixmap(QIcon::Mode iconMode, const
+    #      QPixmap &pixmap, const QStyleOption *opt) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'generatedIconPixmap' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK6QStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixmapPK12'
+        'QStyleOption',
+        iconMode.value, self._valueOf(pixmap), self._addressOf(opt),
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteOwning(address)
 
   @overload(
       QSizePolicy.ControlType, QSizePolicy.ControlType, Qt.Orientation,
@@ -1829,7 +2040,7 @@ class QStyle(QObject):
       QSizePolicy.ControlType, QSizePolicy.ControlType, Qt.Orientation,
       NoneType, NoneType,
   )
-  @abstract
+  @AbstractCute
   def layoutSpacing(
       self,
       control1: QSizePolicy.ControlType,
@@ -1842,8 +2053,10 @@ class QStyle(QObject):
     Qt's 'int QStyle::layoutSpacing(QSizePolicy::ControlType control1,
     QSizePolicy::ControlType control2, Qt::Orientation orientation, const
     QStyleOption *option, const QWidget *widget) const', an abstract method:
-    a class built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    a class built on QStyle writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#layoutSpacing
 
@@ -1866,7 +2079,29 @@ class QStyle(QObject):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().layoutSpacing(control1, control2, orientation, option,
+      widget)': Qt has no 'layoutSpacing' of its own to run.
     """
+    #  int QStyle::layoutSpacing(QSizePolicy::ControlType control1,
+    #      QSizePolicy::ControlType control2, Qt::Orientation orientation,
+    #      const QStyleOption *option, const QWidget *widget) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'layoutSpacing' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK6QStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2'
+        'Qt11OrientationEPK12QStyleOptionPK7QWidget',
+        control1.value, control2.value, orientation.value,
+        self._addressOf(option), self._addressOf(widget),
+    )
 
   @overload(
       QSizePolicy.ControlTypes, QSizePolicy.ControlTypes, Qt.Orientation,
@@ -1976,8 +2211,8 @@ class QStyle(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QStyle::QStyle()', which is called at the
-    first use.
+    Calls Qt's 'QStyle::QStyle()' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#QStyle
     """
@@ -2226,7 +2461,7 @@ class QStyle(QObject):
   @overload(PrimitiveElement, NoneType, QPainter, NoneType)
   @overload(PrimitiveElement, NoneType, NoneType, QWidget)
   @overload(PrimitiveElement, NoneType, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def drawPrimitive(
       self,
       pe: PrimitiveElement,
@@ -2237,8 +2472,10 @@ class QStyle(QObject):
     """
     Qt's 'void QStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption
     *opt, QPainter *p, const QWidget *w) const', an abstract method: a class
-    built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QStyle writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#drawPrimitive
 
@@ -2259,7 +2496,28 @@ class QStyle(QObject):
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().drawPrimitive(pe, opt, p, w)': Qt has no 'drawPrimitive' of
+      its own to run.
     """
+    #  void QStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption
+    #      *opt, QPainter *p, const QWidget *w) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'drawPrimitive' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK6QStyle13drawPrimitiveENS_16PrimitiveElementEPK12QStyleO'
+        'ptionP8QPainterPK7QWidget',
+        pe.value, self._addressOf(opt), self._addressOf(p),
+        self._addressOf(w),
+    )
 
   @overload(ControlElement, QStyleOption, QPainter, QWidget)
   @overload(ControlElement, QStyleOption, QPainter, NoneType)
@@ -2269,7 +2527,7 @@ class QStyle(QObject):
   @overload(ControlElement, NoneType, QPainter, NoneType)
   @overload(ControlElement, NoneType, NoneType, QWidget)
   @overload(ControlElement, NoneType, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def drawControl(
       self,
       element: ControlElement,
@@ -2280,8 +2538,10 @@ class QStyle(QObject):
     """
     Qt's 'void QStyle::drawControl(ControlElement element, const QStyleOption
     *opt, QPainter *p, const QWidget *w) const', an abstract method: a class
-    built on QStyle writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QStyle writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#drawControl
 
@@ -2302,7 +2562,28 @@ class QStyle(QObject):
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().drawControl(element, opt, p, w)': Qt has no 'drawControl' of
+      its own to run.
     """
+    #  void QStyle::drawControl(ControlElement element, const QStyleOption
+    #      *opt, QPainter *p, const QWidget *w) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'drawControl' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK6QStyle11drawControlENS_14ControlElementEPK12QStyleOptio'
+        'nP8QPainterPK7QWidget',
+        element.value, self._addressOf(opt), self._addressOf(p),
+        self._addressOf(w),
+    )
 
   @overload(ComplexControl, QStyleOptionComplex, QPainter, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, QPainter, NoneType)
@@ -2312,7 +2593,7 @@ class QStyle(QObject):
   @overload(ComplexControl, NoneType, QPainter, NoneType)
   @overload(ComplexControl, NoneType, NoneType, QWidget)
   @overload(ComplexControl, NoneType, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def drawComplexControl(
       self,
       cc: ComplexControl,
@@ -2324,8 +2605,9 @@ class QStyle(QObject):
     Qt's 'void QStyle::drawComplexControl(ComplexControl cc, const
     QStyleOptionComplex *opt, QPainter *p, const QWidget *widget) const', an
     abstract method: a class built on QStyle writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qstyle.html#drawComplexControl
 
@@ -2346,4 +2628,26 @@ class QStyle(QObject):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QStyle, as
+      'super().drawComplexControl(cc, opt, p, widget)': Qt has no
+      'drawComplexControl' of its own to run.
     """
+    #  void QStyle::drawComplexControl(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, QPainter *p, const QWidget *widget)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QStyle has no 'drawComplexControl' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK6QStyle18drawComplexControlENS_14ComplexControlEPK19QSty'
+        'leOptionComplexP8QPainterPK7QWidget',
+        cc.value, self._addressOf(opt), self._addressOf(p),
+        self._addressOf(widget),
+    )

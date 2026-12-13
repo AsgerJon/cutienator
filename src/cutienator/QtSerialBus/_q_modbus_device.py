@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -67,8 +67,8 @@ class QModbusDevice(QObject):
   What to expect
   --------------
 
-  - The C++ QModbusDevice is created at the first use, not by
-    'QModbusDevice(...)'.
+  - The C++ QModbusDevice is created by 'QModbusDevice(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -450,8 +450,8 @@ class QModbusDevice(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QModbusDevice::QModbusDevice(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QModbusDevice::QModbusDevice(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#QModbusDevice
 
@@ -545,22 +545,54 @@ class QModbusDevice(QObject):
         'ritual_ZN13QModbusDevice12stateChangedENS_5StateE', state.value,
     )
 
-  @abstract
+  @AbstractCute
   def open(self) -> bool:
     """
     Qt's 'bool QModbusDevice::open()', an abstract method: a class built on
-    QModbusDevice writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QModbusDevice writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#open
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QModbusDevice, as
+      'super().open()': Qt has no 'open' of its own to run.
+    """
+    #  bool QModbusDevice::open()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QModbusDevice has no 'open' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN13QModbusDevice4openEv')
+
+  @AbstractCute
   def close(self) -> None:
     """
     Qt's 'void QModbusDevice::close()', an abstract method: a class built on
-    QModbusDevice writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QModbusDevice writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#close
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QModbusDevice, as
+      'super().close()': Qt has no 'close' of its own to run.
     """
+    #  void QModbusDevice::close()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QModbusDevice has no 'close' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN13QModbusDevice5closeEv')

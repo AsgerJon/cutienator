@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -68,8 +68,8 @@ class QQuickTextureFactory(QObject):
   What to expect
   --------------
 
-  - The C++ QQuickTextureFactory is created at the first use, not by
-    'QQuickTextureFactory(...)'.
+  - The C++ QQuickTextureFactory is created by 'QQuickTextureFactory(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -240,7 +240,7 @@ class QQuickTextureFactory(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def createTexture(
       self,
       window: Optional[QQuickWindow],
@@ -248,8 +248,10 @@ class QQuickTextureFactory(QObject):
     """
     Qt's 'QSGTexture *QQuickTextureFactory::createTexture(QQuickWindow
     *window) const', an abstract method: a class built on
-    QQuickTextureFactory writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QQuickTextureFactory writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#createTexture
@@ -267,15 +269,37 @@ class QQuickTextureFactory(QObject):
     Optional[QSGTexture]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuickTextureFactory, as 'super().createTexture(window)': Qt has no
+      'createTexture' of its own to run.
+    """
+    #  QSGTexture *QQuickTextureFactory::createTexture(QQuickWindow *window)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickTextureFactory has no 'createTexture' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickTextureFactory13createTextureEP12QQuickWindow',
+        self._addressOf(window),
+    )
+    from . import QSGTexture
+    return QSGTexture._cuteAt(address)
+
+  @AbstractCute
   def textureSize(self) -> QSize:
     """
     Qt's 'QSize QQuickTextureFactory::textureSize() const', an abstract
     method: a class built on QQuickTextureFactory writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#textureSize
@@ -285,19 +309,56 @@ class QQuickTextureFactory(QObject):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuickTextureFactory, as 'super().textureSize()': Qt has no
+      'textureSize' of its own to run.
+    """
+    #  QSize QQuickTextureFactory::textureSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickTextureFactory has no 'textureSize' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickTextureFactory11textureSizeEv',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @AbstractCute
   def textureByteCount(self) -> int:
     """
     Qt's 'int QQuickTextureFactory::textureByteCount() const', an abstract
     method: a class built on QQuickTextureFactory writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#textureByteCount
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuickTextureFactory, as 'super().textureByteCount()': Qt has no
+      'textureByteCount' of its own to run.
     """
+    #  int QQuickTextureFactory::textureByteCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickTextureFactory has no 'textureByteCount' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK20QQuickTextureFactory16textureByteCountEv',
+    )
 
   def image(self) -> QImage:
     """
@@ -338,9 +399,8 @@ class QQuickTextureFactory(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuickTextureFactory::QQuickTextureFactory()', which is called at the
-    first use.
+    Calls Qt's 'QQuickTextureFactory::QQuickTextureFactory()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktexturefactory.html#QQuickTextureFactory

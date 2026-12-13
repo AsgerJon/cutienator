@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -65,8 +65,8 @@ class QDBusVirtualObject(QObject):
   What to expect
   --------------
 
-  - The C++ QDBusVirtualObject is created at the first use, not by
-    'QDBusVirtualObject(...)'.
+  - The C++ QDBusVirtualObject is created by 'QDBusVirtualObject(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -194,13 +194,14 @@ class QDBusVirtualObject(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def introspect(self, path: str) -> str:
     """
     Qt's 'QString QDBusVirtualObject::introspect(const QString &path) const',
     an abstract method: a class built on QDBusVirtualObject writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusvirtualobject.html#introspect
 
@@ -215,7 +216,24 @@ class QDBusVirtualObject(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDBusVirtualObject, as 'super().introspect(path)': Qt has no
+      'introspect' of its own to run.
     """
+    #  QString QDBusVirtualObject::introspect(const QString &path) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDBusVirtualObject has no 'introspect' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK18QDBusVirtualObject10introspectERK7QString', path,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,9 +256,8 @@ class QDBusVirtualObject(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QDBusVirtualObject::QDBusVirtualObject(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QDBusVirtualObject::QDBusVirtualObject(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusvirtualobject.html#QDBusVirtualObject
@@ -279,7 +296,7 @@ class QDBusVirtualObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QDBusMessage, QDBusConnection)
-  @abstract
+  @AbstractCute
   def handleMessage(
       self,
       message: QDBusMessage,
@@ -288,8 +305,10 @@ class QDBusVirtualObject(QObject):
     """
     Qt's 'bool QDBusVirtualObject::handleMessage(const QDBusMessage &message,
     const QDBusConnection &connection)', an abstract method: a class built on
-    QDBusVirtualObject writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QDBusVirtualObject writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusvirtualobject.html#handleMessage
@@ -304,4 +323,24 @@ class QDBusVirtualObject(QObject):
     connection : QDBusConnection
       Passed on as a value: Qt reads the C++ QDBusConnection, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDBusVirtualObject, as 'super().handleMessage(message, connection)': Qt
+      has no 'handleMessage' of its own to run.
     """
+    #  bool QDBusVirtualObject::handleMessage(const QDBusMessage &message,
+    #      const QDBusConnection &connection)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDBusVirtualObject has no 'handleMessage' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QDBusVirtualObject13handleMessageERK12QDBusMessageRK15Q'
+        'DBusConnection',
+        self._valueOf(message), self._valueOf(connection),
+    )

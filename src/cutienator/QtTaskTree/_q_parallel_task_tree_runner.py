@@ -91,6 +91,12 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::QParallelTaskTreeRunner'
 
+  #  Qt's '~QtTaskTree::QParallelTaskTreeRunner()'. C++ cannot copy the
+  #  class, and nothing of Qt takes one over, so Python owns the C++
+  #  QtTaskTree::QParallelTaskTreeRunner behind a cute one a program made,
+  #  and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN10QtTaskTree23QParallelTaskTreeRunnerD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables

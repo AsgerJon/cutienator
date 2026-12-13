@@ -25,6 +25,13 @@ class QReadWriteLock(QBasicReadWriteLock):
   It is built on the cute 'QBasicReadWriteLock', as Qt's QReadWriteLock is
   built on Qt's QBasicReadWriteLock, and has everything that class has.
 
+  Nothing of Qt takes a QReadWriteLock over once a program made it, so the
+  C++ QReadWriteLock behind a cute one a program made is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes, and its destructor runs then, as it does in C++ at the end of a
+  block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -35,8 +42,8 @@ class QReadWriteLock(QBasicReadWriteLock):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QReadWriteLock::~QReadWriteLock()': the destructor: Python never
-    removes a C++ QReadWriteLock.
+  - Qt's 'QReadWriteLock::~QReadWriteLock()': the destructor: Python removes
+    its C++ QReadWriteLock by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -53,7 +60,9 @@ class QReadWriteLock(QBasicReadWriteLock):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QReadWriteLock.
+  - Python removes the C++ QReadWriteLock a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   #  The enums Qt writes inside QReadWriteLock, each a class in here as in
@@ -79,6 +88,11 @@ class QReadWriteLock(QBasicReadWriteLock):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QReadWriteLock'
+
+  #  Qt's '~QReadWriteLock()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QReadWriteLock behind a cute one
+  #  a program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN14QReadWriteLockD1Ev'
 
   #  Fallback Variables
 

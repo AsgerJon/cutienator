@@ -12,17 +12,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QAccessibleEvent, QAccessibleInterface
@@ -486,15 +487,16 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @overload(bool)
-    @abstract
+    @AbstractCute
     def accessibilityActiveChanged(self, active: bool) -> None:
       """
       Qt's 'void
       QAccessible::ActivationObserver::accessibilityActiveChanged(bool
       active)', an abstract method: a class built on
       QAccessible.ActivationObserver writes it, and Qt calls what it wrote.
-      worktoy's '@abstract' makes no object of a class that leaves it
-      unwritten.
+      No object is made of a class that leaves it unwritten; see
+      'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+      its own that writes the method in C++, it calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qaccessible-activationobserver.html
@@ -504,7 +506,30 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
 
       active : bool
         Passed on as it is.
+
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QAccessible.ActivationObserver, as
+        'super().accessibilityActiveChanged(active)': Qt has no
+        'accessibilityActiveChanged' of its own to run.
       """
+      #  void
+      #      QAccessible::ActivationObserver::accessibilityActiveChanged(bool
+      #      active)
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QAccessible::ActivationObserver has no
+        'accessibilityActiveChanged' of its own: it is an abstract method,
+        which '%s' writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      self.uglySide.call(
+          'ritual_ZN11QAccessible18ActivationObserver26accessibilityActiveC'
+          'hangedEb',
+          active,
+      )
 
   class State(CuteMixin, metaclass=MetaCute):
     """
@@ -540,8 +565,9 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QAccessible::State is created at the first use, not by
-      'QAccessible::State(...)'.
+    - The C++ QAccessible::State is created by 'QAccessible::State(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1461,8 +1487,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QAccessible.State) -> None:
       """
-      Notes what was given, for Qt's 'QAccessible::State::State(const
-      QAccessible::State &other)', which is called at the first use.
+      Calls Qt's 'QAccessible::State::State(const QAccessible::State &other)'
+      at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qaccessible-state.html#State
 
@@ -1478,6 +1504,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN11QAccessible5StateC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1954,8 +1981,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QAccessible) -> None:
     """
-    Notes what was given, for Qt's 'QAccessible::QAccessible(const
-    QAccessible &other)', which is called at the first use.
+    Calls Qt's 'QAccessible::QAccessible(const QAccessible &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessible.html#QAccessible
 
@@ -1970,6 +1997,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAccessible, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QAccessibleC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

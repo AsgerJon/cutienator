@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -65,8 +65,8 @@ class QImageIOPlugin(QObject):
   What to expect
   --------------
 
-  - The C++ QImageIOPlugin is created at the first use, not by
-    'QImageIOPlugin(...)'.
+  - The C++ QImageIOPlugin is created by 'QImageIOPlugin(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -209,7 +209,7 @@ class QImageIOPlugin(QObject):
 
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
-  @abstract
+  @AbstractCute
   def capabilities(
       self,
       device: Optional[QIODevice],
@@ -218,8 +218,10 @@ class QImageIOPlugin(QObject):
     """
     Qt's 'Capabilities QImageIOPlugin::capabilities(QIODevice *device, const
     QByteArray &format) const', an abstract method: a class built on
-    QImageIOPlugin writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QImageIOPlugin writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageioplugin.html#capabilities
 
@@ -239,11 +241,30 @@ class QImageIOPlugin(QObject):
 
     Capabilities
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QImageIOPlugin, as
+      'super().capabilities(device, format)': Qt has no 'capabilities' of its
+      own to run.
     """
+    #  Capabilities QImageIOPlugin::capabilities(QIODevice *device, const
+    #      QByteArray &format) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QImageIOPlugin has no 'capabilities' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QImageIOPlugin.Capabilities(self.uglySide.call(
+        'ritual_ZNK14QImageIOPlugin12capabilitiesEP9QIODeviceRK10QByteArray',
+        self._addressOf(device), self._valueOf(format),
+    ))
 
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
-  @abstract
+  @AbstractCute
   def create(
       self,
       device: Optional[QIODevice],
@@ -252,8 +273,10 @@ class QImageIOPlugin(QObject):
     """
     Qt's 'QImageIOHandler *QImageIOPlugin::create(QIODevice *device, const
     QByteArray &format) const', an abstract method: a class built on
-    QImageIOPlugin writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QImageIOPlugin writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageioplugin.html#create
 
@@ -274,7 +297,27 @@ class QImageIOPlugin(QObject):
     Optional[QImageIOHandler]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QImageIOPlugin, as
+      'super().create(device, format)': Qt has no 'create' of its own to run.
     """
+    #  QImageIOHandler *QImageIOPlugin::create(QIODevice *device, const
+    #      QByteArray &format) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QImageIOPlugin has no 'create' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK14QImageIOPlugin6createEP9QIODeviceRK10QByteArray',
+        self._addressOf(device), self._valueOf(format),
+    )
+    from . import QImageIOHandler
+    return QImageIOHandler._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,8 +340,8 @@ class QImageIOPlugin(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QImageIOPlugin::QImageIOPlugin(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QImageIOPlugin::QImageIOPlugin(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qimageioplugin.html#QImageIOPlugin
 

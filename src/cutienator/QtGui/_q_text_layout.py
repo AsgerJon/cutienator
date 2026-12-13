@@ -48,6 +48,13 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QTextLayout: a plain Python object standing in front
   of one C++ QTextLayout.
 
+  Nothing of Qt takes a QTextLayout over once a program made it, so the C++
+  QTextLayout behind a cute one a program made is Python's own: it is
+  removed, by the ritual named in '__delete_ritual__', when the cute object
+  goes, and its destructor runs then, as it does in C++ at the end of a
+  block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -66,8 +73,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTextLayout::~QTextLayout()': the destructor: Python never removes
-    a C++ QTextLayout.
+  - Qt's 'QTextLayout::~QTextLayout()': the destructor: Python removes its
+    C++ QTextLayout by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -77,14 +84,17 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTextLayout is created at the first use, not by
-    'QTextLayout(...)'.
+  - The C++ QTextLayout is created by 'QTextLayout(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QTextLayout.
+  - Python removes the C++ QTextLayout a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   #  The enums Qt writes inside QTextLayout, each a class in here as in C++,
@@ -147,8 +157,10 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QTextLayout::FormatRange is created at the first use, not by
-      'QTextLayout::FormatRange(...)'.
+    - The C++ QTextLayout::FormatRange is created by
+      'QTextLayout::FormatRange(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -383,9 +395,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QTextLayout.FormatRange) -> None:
       """
-      Notes what was given, for Qt's
-      'QTextLayout::FormatRange::FormatRange(const QTextLayout::FormatRange
-      &other)', which is called at the first use.
+      Calls Qt's 'QTextLayout::FormatRange::FormatRange(const
+      QTextLayout::FormatRange &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qtextlayout-formatrange.html#FormatRange
@@ -403,6 +415,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN11QTextLayout11FormatRangeC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,6 +467,11 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  call given one of these where a QTextLayout is taken makes one of it;
   #  see 'CuteSpace'.
   __implicit_from__ = ('str', 'QTextBlock',)
+
+  #  Qt's '~QTextLayout()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QTextLayout behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN11QTextLayoutD1Ev'
 
   #  Fallback Variables
 
@@ -1138,9 +1156,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       paintdevice: Optional[QPaintDevice] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTextLayout::QTextLayout(const QString
-    &text, const QFont &font, const QPaintDevice *paintdevice)', which is
-    called at the first use.
+    Calls Qt's 'QTextLayout::QTextLayout(const QString &text, const QFont
+    &font, const QPaintDevice *paintdevice)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#QTextLayout
 
@@ -1165,12 +1183,13 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
         text, self._valueOf(font), self._addressOf(paintdevice,
         'QPaintDevice'),
     ))
+    self._getUglySide()
 
   @overload(QTextBlock)
   def __init__(self, b: QTextBlock) -> None:
     """
-    Notes what was given, for Qt's 'QTextLayout::QTextLayout(const QTextBlock
-    &b)', which is called at the first use.
+    Calls Qt's 'QTextLayout::QTextLayout(const QTextBlock &b)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#QTextLayout
 
@@ -1185,6 +1204,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock', self._valueOf(b),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

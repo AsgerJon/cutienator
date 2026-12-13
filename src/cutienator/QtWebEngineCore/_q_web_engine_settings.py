@@ -21,6 +21,13 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QWebEngineSettings: a plain Python object standing in
   front of one C++ QWebEngineSettings.
 
+  Nothing of Qt takes a QWebEngineSettings over once a program made it, so
+  the C++ QWebEngineSettings behind a cute one a program made is Python's
+  own: it is removed, by the ritual named in '__delete_ritual__', when the
+  cute object goes, and its destructor runs then, as it does in C++ at the
+  end of a block. One handed to Qt by its address is Python's no more, and is
+  never removed by Python.
+
   What exists
   -----------
 
@@ -38,7 +45,7 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QWebEngineSettings::~QWebEngineSettings()': the destructor: Python
-    never removes a C++ QWebEngineSettings.
+    removes its C++ QWebEngineSettings by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -55,7 +62,9 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QWebEngineSettings.
+  - Python removes the C++ QWebEngineSettings a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QWebEngineSettings, each a class in here as
@@ -166,6 +175,12 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineSettings'
+
+  #  Qt's '~QWebEngineSettings()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QWebEngineSettings behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN18QWebEngineSettingsD1Ev'
 
   #  Fallback Variables
 

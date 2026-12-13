@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
@@ -81,8 +81,8 @@ class QAbstractAxis(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractAxis is created at the first use, not by
-    'QAbstractAxis(...)'.
+  - The C++ QAbstractAxis is created by 'QAbstractAxis(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -226,12 +226,14 @@ class QAbstractAxis(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def type(self) -> AxisType:
     """
     Qt's 'AxisType QAbstractAxis::type() const', an abstract method: a class
-    built on QAbstractAxis writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QAbstractAxis writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#type
 
@@ -241,7 +243,23 @@ class QAbstractAxis(QObject):
     AxisType
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'AxisType(number)' gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractAxis, as
+      'super().type()': Qt has no 'type' of its own to run.
     """
+    #  AxisType QAbstractAxis::type() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractAxis has no 'type' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QAbstractAxis.AxisType(self.uglySide.call(
+        'ritual_ZNK13QAbstractAxis4typeEv',
+    ))
 
   def isVisible(self) -> bool:
     """

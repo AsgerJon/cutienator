@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import AbstractCute, CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QSensor
@@ -324,8 +324,8 @@ class QSensorBackend(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSensorBackend::QSensorBackend(QSensor
-    *sensor, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QSensorBackend::QSensorBackend(QSensor *sensor, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#QSensorBackend
 
@@ -366,25 +366,57 @@ class QSensorBackend(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def start(self) -> None:
     """
     Qt's 'void QSensorBackend::start()', an abstract method: a class built on
-    QSensorBackend writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QSensorBackend writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#start
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSensorBackend, as
+      'super().start()': Qt has no 'start' of its own to run.
+    """
+    #  void QSensorBackend::start()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSensorBackend has no 'start' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN14QSensorBackend5startEv')
+
+  @AbstractCute
   def stop(self) -> None:
     """
     Qt's 'void QSensorBackend::stop()', an abstract method: a class built on
-    QSensorBackend writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QSensorBackend writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#stop
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSensorBackend, as
+      'super().stop()': Qt has no 'stop' of its own to run.
     """
+    #  void QSensorBackend::stop()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSensorBackend has no 'stop' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN14QSensorBackend4stopEv')
 
   @overload(float, float)
   def addDataRate(self, min: float, max: float) -> None:

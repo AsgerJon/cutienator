@@ -27,14 +27,14 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QMap, QRangeModelDetails
+from . import Qt, QHash, QList, QRangeModelDetails, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QAbstractItemModel, QByteArray, QCollator, QMetaObject
-  from . import QMetaProperty, QMimeData, QModelIndex, QModelRoleDataSpan
-  from . import QObject, QRangeModel, QStringList, QVariant
+  from . import QMetaProperty, QMimeData, QModelIndex, QObject, QRangeModel
+  from . import QModelRoleDataSpan, QStringList, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -744,14 +744,15 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRangeModelImplBase'
 
-  #  Fallback Variables
-
-  #  Private Variables
   #  Whether Python made the C++ QRangeModelImplBase itself, by '__init__':
   #  a QRangeModelImplBase alone, which no QRangeModelImpl filled in, so
   #  that the functions it fills in have nothing to run; see
   #  '_requireFilledIn'. Written by hand on 2026-12-12.
   __bare_interface__ = False
+
+  #  Fallback Variables
+
+  #  Private Variables
 
   #  Public Variables
 
@@ -943,10 +944,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         self._addressOf(itemModel),
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _requireFilledIn(self, name: str, since: int = 0) -> None:
     """
     Refuses a call of one of the 31 functions Qt declares in
@@ -1008,6 +1005,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
           since >> 16, (since >> 8) & 0xFF,
           'no version' if version < 0 else '0x%06X' % version, name)
       raise RuntimeError(' '.join(info.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

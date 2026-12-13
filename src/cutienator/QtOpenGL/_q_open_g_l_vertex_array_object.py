@@ -60,8 +60,8 @@ class QOpenGLVertexArrayObject(QObject):
   What to expect
   --------------
 
-  - The C++ QOpenGLVertexArrayObject is created at the first use, not by
-    'QOpenGLVertexArrayObject(...)'.
+  - The C++ QOpenGLVertexArrayObject is created by
+    'QOpenGLVertexArrayObject(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -81,6 +81,13 @@ class QOpenGLVertexArrayObject(QObject):
     The cute side of Qt's QOpenGLVertexArrayObject::Binder: a plain Python
     object standing in front of one C++ QOpenGLVertexArrayObject::Binder.
 
+    Nothing of Qt takes a QOpenGLVertexArrayObject::Binder over once a
+    program made it, so the C++ QOpenGLVertexArrayObject::Binder behind a
+    cute one a program made is Python's own: it is removed, by the ritual
+    named in '__delete_ritual__', when the cute object goes, and its
+    destructor runs then, as it does in C++ at the end of a block. One handed
+    to Qt by its address is Python's no more, and is never removed by Python.
+
     What exists
     -----------
 
@@ -92,7 +99,8 @@ class QOpenGLVertexArrayObject(QObject):
     ------------------------------------------
 
     - Qt's 'QOpenGLVertexArrayObject::Binder::~Binder()': the destructor:
-      Python never removes a C++ QOpenGLVertexArrayObject::Binder.
+      Python removes its C++ QOpenGLVertexArrayObject::Binder by it, and has
+      no other use for it.
 
     What has no ritual
     ------------------
@@ -102,14 +110,17 @@ class QOpenGLVertexArrayObject(QObject):
     What to expect
     --------------
 
-    - The C++ QOpenGLVertexArrayObject::Binder is created at the first use,
-      not by 'QOpenGLVertexArrayObject::Binder(...)'.
+    - The C++ QOpenGLVertexArrayObject::Binder is created by
+      'QOpenGLVertexArrayObject::Binder(...)' at once, as C++ creates it: Qt
+      reads what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
-    - Python never removes the C++ QOpenGLVertexArrayObject::Binder.
+    - Python removes the C++ QOpenGLVertexArrayObject::Binder a program made
+      when its cute object goes, unless Qt was handed its address. One Qt
+      made and handed out is Qt's, and stays.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -136,6 +147,12 @@ class QOpenGLVertexArrayObject(QObject):
     #  where a QOpenGLVertexArrayObject::Binder is taken makes one of it; see
     #  'CuteSpace'.
     __implicit_from__ = ('QOpenGLVertexArrayObject',)
+
+    #  Qt's '~QOpenGLVertexArrayObject::Binder()'. C++ cannot copy the class,
+    #  and nothing of Qt takes one over, so Python owns the C++
+    #  QOpenGLVertexArrayObject::Binder behind a cute one a program made, and
+    #  removes it by this ritual when the cute object goes.
+    __delete_ritual__ = 'ritual_ZN24QOpenGLVertexArrayObject6BinderD1Ev'
 
     #  Fallback Variables
 
@@ -169,9 +186,9 @@ class QOpenGLVertexArrayObject(QObject):
     @overload(NoneType)
     def __init__(self, v: Optional[QOpenGLVertexArrayObject]) -> None:
       """
-      Notes what was given, for Qt's
-      'QOpenGLVertexArrayObject::Binder::Binder(QOpenGLVertexArrayObject
-      *v)', which is called at the first use.
+      Calls Qt's
+      'QOpenGLVertexArrayObject::Binder::Binder(QOpenGLVertexArrayObject *v)'
+      at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qopenglvertexarrayobject-binder.html#Binder
@@ -190,6 +207,7 @@ class QOpenGLVertexArrayObject(QObject):
               'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObject6BinderC1EPS_',
               self._addressOf(v),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,9 +393,8 @@ class QOpenGLVertexArrayObject(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglvertexarrayobject.html

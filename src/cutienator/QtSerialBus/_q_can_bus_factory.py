@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -115,7 +115,7 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(str, QString)
   @overload(str, NoneType)
-  @abstract
+  @AbstractCute
   def createDevice(
       self,
       interfaceName: str,
@@ -124,9 +124,10 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QCanBusDevice *QCanBusFactory::createDevice(const QString
     &interfaceName, QString *errorMessage) const', an abstract method: a
-    class built on QCanBusFactory writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QCanBusFactory writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusfactory.html#createDevice
 
@@ -146,11 +147,32 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     Optional[QCanBusDevice]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCanBusFactory, as
+      'super().createDevice(interfaceName, errorMessage)': Qt has no
+      'createDevice' of its own to run.
     """
+    #  QCanBusDevice *QCanBusFactory::createDevice(const QString
+    #      &interfaceName, QString *errorMessage) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanBusFactory has no 'createDevice' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK14QCanBusFactory12createDeviceERK7QStringPS0_',
+        interfaceName, self._addressOf(errorMessage),
+    )
+    from . import QCanBusDevice
+    return QCanBusDevice._cuteAt(address)
 
   @overload(QString)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def availableDevices(
       self,
       errorMessage: Optional[QString],
@@ -158,8 +180,10 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QList<QCanBusDeviceInfo> QCanBusFactory::availableDevices(QString
     *errorMessage) const', an abstract method: a class built on
-    QCanBusFactory writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QCanBusFactory writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanbusfactory.html#availableDevices
@@ -176,7 +200,28 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
 
     QList[QCanBusDeviceInfo]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QCanBusFactory, as
+      'super().availableDevices(errorMessage)': Qt has no 'availableDevices'
+      of its own to run.
     """
+    #  QList<QCanBusDeviceInfo> QCanBusFactory::availableDevices(QString
+    #      *errorMessage) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanBusFactory has no 'availableDevices' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK14QCanBusFactory16availableDevicesEP7QString',
+        self._addressOf(errorMessage),
+    )
+    from . import QCanBusDeviceInfo
+    return QList[QCanBusDeviceInfo]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

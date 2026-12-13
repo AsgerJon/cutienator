@@ -14,9 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap, QObject
 from . import QVirtualKeyboardInputEngine, QVirtualKeyboardSelectionListModel
@@ -438,7 +438,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QVirtualKeyboardInputEngine.InputMode)
-  @abstract
+  @AbstractCute
   def setInputMode(
       self,
       locale: str,
@@ -448,8 +448,10 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     Qt's 'bool QVirtualKeyboardAbstractInputMethod::setInputMode(const
     QString &locale, QVirtualKeyboardInputEngine::InputMode inputMode)', an
     abstract method: a class built on QVirtualKeyboardAbstractInputMethod
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -462,10 +464,31 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
 
     inputMode : QVirtualKeyboardInputEngine.InputMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QVirtualKeyboardAbstractInputMethod, as 'super().setInputMode(locale,
+      inputMode)': Qt has no 'setInputMode' of its own to run.
     """
+    #  bool QVirtualKeyboardAbstractInputMethod::setInputMode(const QString
+    #      &locale, QVirtualKeyboardInputEngine::InputMode inputMode)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QVirtualKeyboardAbstractInputMethod has no
+      'setInputMode' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN35QVirtualKeyboardAbstractInputMethod12setInputModeERK7QS'
+        'tringN27QVirtualKeyboardInputEngine9InputModeE',
+        locale, inputMode.value,
+    )
 
   @overload(QVirtualKeyboardInputEngine.TextCase)
-  @abstract
+  @AbstractCute
   def setTextCase(
       self,
       textCase: QVirtualKeyboardInputEngine.TextCase,
@@ -474,8 +497,9 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     Qt's 'bool QVirtualKeyboardAbstractInputMethod::setTextCase(
     QVirtualKeyboardInputEngine::TextCase textCase)', an abstract method: a
     class built on QVirtualKeyboardAbstractInputMethod writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -485,7 +509,29 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
 
     textCase : QVirtualKeyboardInputEngine.TextCase
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QVirtualKeyboardAbstractInputMethod, as
+      'super().setTextCase(textCase)': Qt has no 'setTextCase' of its own to
+      run.
     """
+    #  bool QVirtualKeyboardAbstractInputMethod::setTextCase(
+    #      QVirtualKeyboardInputEngine::TextCase textCase)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QVirtualKeyboardAbstractInputMethod has no
+      'setTextCase' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN35QVirtualKeyboardAbstractInputMethod11setTextCaseEN27QVi'
+        'rtualKeyboardInputEngine8TextCaseE',
+        textCase.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,9 +550,9 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QVirtualKeyboardAbstractInputMethod::
-    QVirtualKeyboardAbstractInputMethod(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QVirtualKeyboardAbstractInputMethod::
+    QVirtualKeyboardAbstractInputMethod(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -548,7 +594,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def inputModes(
       self,
       locale: str,
@@ -557,8 +603,10 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
     QVirtualKeyboardAbstractInputMethod::inputModes(const QString &locale)',
     an abstract method: a class built on QVirtualKeyboardAbstractInputMethod
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -574,10 +622,33 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
 
     QList[QVirtualKeyboardInputEngine.InputMode]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QVirtualKeyboardAbstractInputMethod, as 'super().inputModes(locale)':
+      Qt has no 'inputModes' of its own to run.
     """
+    #  QList<QVirtualKeyboardInputEngine::InputMode>
+    #      QVirtualKeyboardAbstractInputMethod::inputModes(const QString
+    #      &locale)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QVirtualKeyboardAbstractInputMethod has no
+      'inputModes' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN35QVirtualKeyboardAbstractInputMethod10inputModesERK7QStr'
+        'ing',
+        locale,
+    )
+    return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)
-  @abstract
+  @AbstractCute
   def keyEvent(
       self,
       key: Qt.Key,
@@ -588,8 +659,9 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     Qt's 'bool QVirtualKeyboardAbstractInputMethod::keyEvent(Qt::Key key,
     const QString &text, Qt::KeyboardModifiers modifiers)', an abstract
     method: a class built on QVirtualKeyboardAbstractInputMethod writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html#keyEvent
@@ -605,7 +677,28 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
 
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QVirtualKeyboardAbstractInputMethod, as 'super().keyEvent(key, text,
+      modifiers)': Qt has no 'keyEvent' of its own to run.
     """
+    #  bool QVirtualKeyboardAbstractInputMethod::keyEvent(Qt::Key key, const
+    #      QString &text, Qt::KeyboardModifiers modifiers)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QVirtualKeyboardAbstractInputMethod has no
+      'keyEvent' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN35QVirtualKeyboardAbstractInputMethod8keyEventEN2Qt3KeyER'
+        'K7QString6QFlagsINS0_16KeyboardModifierEE',
+        key.value, text, modifiers.value,
+    )
 
   def selectionLists(self) -> QList[QVirtualKeyboardSelectionListModel.Type]:
     """

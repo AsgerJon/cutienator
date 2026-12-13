@@ -11,15 +11,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, Signal, WAIT
+from ..cute import AbstractCute, CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QItemSelection, QMetaObject, QMimeData
   from . import QBindable, QModelIndex, QSize, QVariant
@@ -256,13 +256,15 @@ class QAbstractProxyModel(QAbstractItemModel):
     return QAbstractItemModel._cuteAt(address)
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def mapToSource(self, proxyIndex: QModelIndex) -> QModelIndex:
     """
     Qt's 'QModelIndex QAbstractProxyModel::mapToSource(const QModelIndex
     &proxyIndex) const', an abstract method: a class built on
-    QAbstractProxyModel writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractProxyModel writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractproxymodel.html#mapToSource
@@ -279,16 +281,39 @@ class QAbstractProxyModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractProxyModel, as 'super().mapToSource(proxyIndex)': Qt has no
+      'mapToSource' of its own to run.
     """
+    #  QModelIndex QAbstractProxyModel::mapToSource(const QModelIndex
+    #      &proxyIndex) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractProxyModel has no 'mapToSource' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK19QAbstractProxyModel11mapToSourceERK11QModelIndex',
+        self._valueOf(proxyIndex),
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def mapFromSource(self, sourceIndex: QModelIndex) -> QModelIndex:
     """
     Qt's 'QModelIndex QAbstractProxyModel::mapFromSource(const QModelIndex
     &sourceIndex) const', an abstract method: a class built on
-    QAbstractProxyModel writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractProxyModel writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractproxymodel.html#mapFromSource
@@ -305,7 +330,28 @@ class QAbstractProxyModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractProxyModel, as 'super().mapFromSource(sourceIndex)': Qt has no
+      'mapFromSource' of its own to run.
     """
+    #  QModelIndex QAbstractProxyModel::mapFromSource(const QModelIndex
+    #      &sourceIndex) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractProxyModel has no 'mapFromSource' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK19QAbstractProxyModel13mapFromSourceERK11QModelIndex',
+        self._valueOf(sourceIndex),
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QItemSelection)
   def mapSelectionToSource(
@@ -1060,9 +1106,8 @@ class QAbstractProxyModel(QAbstractItemModel):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractProxyModel::QAbstractProxyModel(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QAbstractProxyModel::QAbstractProxyModel(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractproxymodel.html#QAbstractProxyModel

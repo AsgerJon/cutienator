@@ -10,12 +10,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QIcon
@@ -69,7 +69,9 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   --------------
 
   - The C++ QIconEngine is created at the first use, not by
-    'QIconEngine(...)'.
+    'QIconEngine(...)': Python never removes it, and what its destructor
+    undoes would last for good. Qt reads what it was handed as that is at the
+    first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -128,8 +130,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QIconEngine::ScaledPixmapArgument is created at the first use,
-      not by 'QIconEngine::ScaledPixmapArgument(...)'.
+    - The C++ QIconEngine::ScaledPixmapArgument is created by
+      'QIconEngine::ScaledPixmapArgument(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -373,10 +377,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QIconEngine.ScaledPixmapArgument) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument(const
-      QIconEngine::ScaledPixmapArgument &other)', which is called at the
-      first use.
+      QIconEngine::ScaledPixmapArgument &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qiconengine-scaledpixmapargument.html
@@ -396,6 +400,7 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
               'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -581,13 +586,14 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK11QIconEngine3keyEv'
     return self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def clone(self) -> Optional[QIconEngine]:
     """
     Qt's 'QIconEngine *QIconEngine::clone() const', an abstract method: a
-    class built on QIconEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QIconEngine writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#clone
 
@@ -597,7 +603,22 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     Optional[QIconEngine]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QIconEngine, as
+      'super().clone()': Qt has no 'clone' of its own to run.
     """
+    #  QIconEngine *QIconEngine::clone() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QIconEngine has no 'clone' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QIconEngine5cloneEv')
+    return QIconEngine._cuteAt(address)
 
   @overload(QDataStream)
   def write(self, out: QDataStream) -> bool:
@@ -690,7 +711,7 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
 
   @overload(QPainter, QRect, QIcon.Mode, QIcon.State)
   @overload(NoneType, QRect, QIcon.Mode, QIcon.State)
-  @abstract
+  @AbstractCute
   def paint(
       self,
       painter: Optional[QPainter],
@@ -701,8 +722,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QIconEngine::paint(QPainter *painter, const QRect &rect,
     QIcon::Mode mode, QIcon::State state)', an abstract method: a class built
-    on QIconEngine writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QIconEngine writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#paint
 
@@ -721,7 +744,28 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
 
     state : QIcon.State
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QIconEngine, as
+      'super().paint(painter, rect, mode, state)': Qt has no 'paint' of its
+      own to run.
     """
+    #  void QIconEngine::paint(QPainter *painter, const QRect &rect,
+    #      QIcon::Mode mode, QIcon::State state)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QIconEngine has no 'paint' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN11QIconEngine5paintEP8QPainterRK5QRectN5QIcon4ModeENS5_5S'
+        'tateE',
+        self._addressOf(painter), self._valueOf(rect), mode.value,
+        state.value,
+    )
 
   @overload(QSize, QIcon.Mode, QIcon.State)
   def actualSize(

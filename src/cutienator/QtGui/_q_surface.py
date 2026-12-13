@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -209,12 +209,14 @@ class QSurface(CuteMixin, metaclass=MetaCute):
         'QSurface', 'ritual_ZNK8QSurface12surfaceClassEv',
     ))
 
-  @abstract
+  @AbstractCute
   def format(self) -> QSurfaceFormat:
     """
     Qt's 'QSurfaceFormat QSurface::format() const', an abstract method: a
-    class built on QSurface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    class built on QSurface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#format
 
@@ -223,14 +225,32 @@ class QSurface(CuteMixin, metaclass=MetaCute):
 
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSurface, as
+      'super().format()': Qt has no 'format' of its own to run.
+    """
+    #  QSurfaceFormat QSurface::format() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSurface has no 'format' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs('QSurface', 'ritual_ZNK8QSurface6formatEv')
+    from . import QSurfaceFormat
+    return QSurfaceFormat._cuteOwning(address)
+
+  @AbstractCute
   def surfaceType(self) -> SurfaceType:
     """
     Qt's 'SurfaceType QSurface::surfaceType() const', an abstract method: a
-    class built on QSurface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    class built on QSurface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#surfaceType
 
@@ -241,7 +261,23 @@ class QSurface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'SurfaceType(number)'
       gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSurface, as
+      'super().surfaceType()': Qt has no 'surfaceType' of its own to run.
     """
+    #  SurfaceType QSurface::surfaceType() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSurface has no 'surfaceType' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSurface.SurfaceType(self._callAs(
+        'QSurface', 'ritual_ZNK8QSurface11surfaceTypeEv',
+    ))
 
   def supportsOpenGL(self) -> bool:
     """
@@ -252,12 +288,14 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     #  bool QSurface::supportsOpenGL() const
     return self._callAs('QSurface', 'ritual_ZNK8QSurface14supportsOpenGLEv')
 
-  @abstract
+  @AbstractCute
   def size(self) -> QSize:
     """
     Qt's 'QSize QSurface::size() const', an abstract method: a class built on
-    QSurface writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QSurface writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#size
 
@@ -266,7 +304,23 @@ class QSurface(CuteMixin, metaclass=MetaCute):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSurface, as
+      'super().size()': Qt has no 'size' of its own to run.
     """
+    #  QSize QSurface::size() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSurface has no 'size' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs('QSurface', 'ritual_ZNK8QSurface4sizeEv')
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

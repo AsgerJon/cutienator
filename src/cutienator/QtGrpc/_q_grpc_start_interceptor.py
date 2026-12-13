@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -169,7 +169,7 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGrpcInterceptionContext, QProtobufMessage, QGrpcCallOptions)
-  @abstract
+  @AbstractCute
   def onStart(
       self,
       context: QGrpcInterceptionContext,
@@ -181,8 +181,9 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
     QGrpcStartInterceptor::onStart(QGrpcInterceptionContext &context,
     QProtobufMessage &message, QGrpcCallOptions &callOptions)', an abstract
     method: a class built on QGrpcStartInterceptor writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgrpcstartinterceptor.html#onStart
 
@@ -208,4 +209,26 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Continuation(number)'
       gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGrpcStartInterceptor, as 'super().onStart(context, message,
+      callOptions)': Qt has no 'onStart' of its own to run.
     """
+    #  Continuation QGrpcStartInterceptor::onStart(QGrpcInterceptionContext
+    #      &context, QProtobufMessage &message, QGrpcCallOptions
+    #      &callOptions)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGrpcStartInterceptor has no 'onStart' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QGrpcStartInterceptor.Continuation(self.uglySide.call(
+        'ritual_ZN21QGrpcStartInterceptor7onStartER24QGrpcInterceptionConte'
+        'xtR16QProtobufMessageR16QGrpcCallOptions',
+        self._addressOf(context), self._addressOf(message),
+        self._addressOf(callOptions),
+    ))

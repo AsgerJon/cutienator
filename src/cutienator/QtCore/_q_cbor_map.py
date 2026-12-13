@@ -1425,11 +1425,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     #  Class Variables
-    #  The class of Qt this class stands for is
-    #  'QCborMap::key_value_iterator'. Its '__qt_class__' says so once the
-    #  table of late names of QtCore, '__late_names__', holds
-    #  'QCborMap.key_value_iterator': MetaCute refuses a class whose body
-    #  names a class of Qt the table does not know.
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QCborMap::key_value_iterator'
 
     #  The ritual removing a C++ QCborMap::key_value_iterator a ritual made
     #  for Python. Naming it makes Python own every one behind a cute one.
@@ -1670,11 +1667,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     #  Class Variables
-    #  The class of Qt this class stands for is
-    #  'QCborMap::const_key_value_iterator'. Its '__qt_class__' says so once
-    #  the table of late names of QtCore, '__late_names__', holds
-    #  'QCborMap.const_key_value_iterator': MetaCute refuses a class whose
-    #  body names a class of Qt the table does not know.
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QCborMap::const_key_value_iterator'
 
     #  The ritual removing a C++ QCborMap::const_key_value_iterator a ritual
     #  made for Python. Naming it makes Python own every one behind a cute

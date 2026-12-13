@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -66,8 +66,8 @@ class QScxmlInvokableService(QObject):
   What to expect
   --------------
 
-  - The C++ QScxmlInvokableService is created at the first use, not by
-    'QScxmlInvokableService(...)'.
+  - The C++ QScxmlInvokableService is created by
+    'QScxmlInvokableService(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -225,13 +225,14 @@ class QScxmlInvokableService(QObject):
     from . import QScxmlStateMachine
     return QScxmlStateMachine._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def id(self) -> str:
     """
     Qt's 'QString QScxmlInvokableService::id() const', an abstract method: a
     class built on QScxmlInvokableService writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#id
 
@@ -240,15 +241,31 @@ class QScxmlInvokableService(QObject):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlInvokableService, as 'super().id()': Qt has no 'id' of its own to
+      run.
+    """
+    #  QString QScxmlInvokableService::id() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlInvokableService has no 'id' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK22QScxmlInvokableService2idEv')
+
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString QScxmlInvokableService::name() const', an abstract method:
     a class built on QScxmlInvokableService writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#name
 
@@ -257,7 +274,22 @@ class QScxmlInvokableService(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlInvokableService, as 'super().name()': Qt has no 'name' of its
+      own to run.
     """
+    #  QString QScxmlInvokableService::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlInvokableService has no 'name' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK22QScxmlInvokableService4nameEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,10 +317,10 @@ class QScxmlInvokableService(QObject):
       parent: Optional[QScxmlInvokableServiceFactory],
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QScxmlInvokableService::QScxmlInvokableService(QScxmlStateMachine
-    *parentStateMachine, QScxmlInvokableServiceFactory *parent)', which is
-    called at the first use.
+    *parentStateMachine, QScxmlInvokableServiceFactory *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlinvokableservice.html#QScxmlInvokableService
@@ -333,26 +365,43 @@ class QScxmlInvokableService(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def start(self) -> bool:
     """
     Qt's 'bool QScxmlInvokableService::start()', an abstract method: a class
-    built on QScxmlInvokableService writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QScxmlInvokableService writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#start
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlInvokableService, as 'super().start()': Qt has no 'start' of its
+      own to run.
     """
+    #  bool QScxmlInvokableService::start()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlInvokableService has no 'start' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN22QScxmlInvokableService5startEv')
 
   @overload(QScxmlEvent)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def postEvent(self, event: Optional[QScxmlEvent]) -> None:
     """
     Qt's 'void QScxmlInvokableService::postEvent(QScxmlEvent *event)', an
     abstract method: a class built on QScxmlInvokableService writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlinvokableservice.html#postEvent
@@ -363,7 +412,25 @@ class QScxmlInvokableService(QObject):
     event : Optional[QScxmlEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlInvokableService, as 'super().postEvent(event)': Qt has no
+      'postEvent' of its own to run.
     """
+    #  void QScxmlInvokableService::postEvent(QScxmlEvent *event)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlInvokableService has no 'postEvent' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN22QScxmlInvokableService9postEventEP11QScxmlEvent',
+        self._addressOf(event),
+    )
 
 
 #  Qt's 'QList<QScxmlInvokableService *>': the list of

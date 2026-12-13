@@ -41,6 +41,13 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QXmlStreamWriter: a plain Python object standing in
   front of one C++ QXmlStreamWriter.
 
+  Nothing of Qt takes a QXmlStreamWriter over once a program made it, so the
+  C++ QXmlStreamWriter behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -60,7 +67,7 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QXmlStreamWriter::~QXmlStreamWriter()': the destructor: Python
-    never removes a C++ QXmlStreamWriter.
+    removes its C++ QXmlStreamWriter by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -70,14 +77,17 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QXmlStreamWriter is created at the first use, not by
-    'QXmlStreamWriter(...)'.
+  - The C++ QXmlStreamWriter is created by 'QXmlStreamWriter(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QXmlStreamWriter.
+  - Python removes the C++ QXmlStreamWriter a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QXmlStreamWriter, each a class in here as in
@@ -107,6 +117,12 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXmlStreamWriter'
+
+  #  Qt's '~QXmlStreamWriter()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QXmlStreamWriter behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QXmlStreamWriterD1Ev'
 
   #  Fallback Variables
 
@@ -330,9 +346,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, device: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's
-    'QXmlStreamWriter::QXmlStreamWriter(QIODevice *device)', which is called
-    at the first use.
+    Calls Qt's 'QXmlStreamWriter::QXmlStreamWriter(QIODevice *device)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlstreamwriter.html#QXmlStreamWriter
@@ -349,13 +364,13 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP9QIODevice',
         self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(QByteArray)
   def __init__(self, array: Optional[QByteArray]) -> None:
     """
-    Notes what was given, for Qt's
-    'QXmlStreamWriter::QXmlStreamWriter(QByteArray *array)', which is called
-    at the first use.
+    Calls Qt's 'QXmlStreamWriter::QXmlStreamWriter(QByteArray *array)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlstreamwriter.html#QXmlStreamWriter
@@ -372,13 +387,13 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP10QByteArray',
         self._addressOf(array),
     ))
+    self._getUglySide()
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:
     """
-    Notes what was given, for Qt's
-    'QXmlStreamWriter::QXmlStreamWriter(QString *string)', which is called at
-    the first use.
+    Calls Qt's 'QXmlStreamWriter::QXmlStreamWriter(QString *string)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlstreamwriter.html#QXmlStreamWriter
@@ -395,6 +410,7 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP7QString',
         self._addressOf(string),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -739,7 +755,11 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(str, str)
-  def writeNamespace(self, namespaceUri: str, prefix: str = '') -> None:
+  def writeNamespace(
+      self,
+      namespaceUri: str,
+      prefix: Optional[str] = None,
+  ) -> None:
     """
     Calls Qt's 'void QXmlStreamWriter::writeNamespace(QAnyStringView
     namespaceUri, QAnyStringView prefix)'.
@@ -753,9 +773,10 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     namespaceUri : str
       Passed on as it is: a QString is made of it for the call.
 
-    prefix : str
+    prefix : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QXmlStreamWriter::writeNamespace(QAnyStringView namespaceUri,
     #      QAnyStringView prefix)
@@ -789,7 +810,11 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(str, str)
-  def writeProcessingInstruction(self, target: str, data: str = '') -> None:
+  def writeProcessingInstruction(
+      self,
+      target: str,
+      data: Optional[str] = None,
+  ) -> None:
     """
     Calls Qt's 'void
     QXmlStreamWriter::writeProcessingInstruction(QAnyStringView target,
@@ -804,9 +829,10 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     target : str
       Passed on as it is: a QString is made of it for the call.
 
-    data : str
+    data : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QXmlStreamWriter::writeProcessingInstruction(QAnyStringView
     #      target, QAnyStringView data)

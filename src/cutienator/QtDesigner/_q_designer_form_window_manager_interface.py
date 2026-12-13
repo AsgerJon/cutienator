@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
@@ -85,8 +85,9 @@ class QDesignerFormWindowManagerInterface(QObject):
   What to expect
   --------------
 
-  - The C++ QDesignerFormWindowManagerInterface is created at the first use,
-    not by 'QDesignerFormWindowManagerInterface(...)'.
+  - The C++ QDesignerFormWindowManagerInterface is created by
+    'QDesignerFormWindowManagerInterface(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -354,14 +355,15 @@ class QDesignerFormWindowManagerInterface(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(Action)
-  @abstract
+  @AbstractCute
   def action(self, action: Action) -> Optional[QAction]:
     """
     Qt's 'QAction *QDesignerFormWindowManagerInterface::action(Action action)
     const', an abstract method: a class built on
     QDesignerFormWindowManagerInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html#action
@@ -378,18 +380,41 @@ class QDesignerFormWindowManagerInterface(QObject):
     Optional[QAction]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().action(action)': Qt
+      has no 'action' of its own to run.
     """
+    #  QAction *QDesignerFormWindowManagerInterface::action(Action action)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'action' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface6actionENS_6ActionE',
+        action.value,
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
 
   @overload(ActionGroup)
-  @abstract
+  @AbstractCute
   def actionGroup(self, actionGroup: ActionGroup) -> Optional[QActionGroup]:
     """
     Qt's 'QActionGroup
     *QDesignerFormWindowManagerInterface::actionGroup(ActionGroup
     actionGroup) const', an abstract method: a class built on
     QDesignerFormWindowManagerInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -406,7 +431,32 @@ class QDesignerFormWindowManagerInterface(QObject):
     Optional[QActionGroup]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as
+      'super().actionGroup(actionGroup)': Qt has no 'actionGroup' of its own
+      to run.
     """
+    #  QActionGroup
+    #      *QDesignerFormWindowManagerInterface::actionGroup(ActionGroup
+    #      actionGroup) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'actionGroup' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface11actionGroupENS_11'
+        'ActionGroupE',
+        actionGroup.value,
+    )
+    from ..QtGui import QActionGroup
+    return QActionGroup._cuteAt(address)
 
   def actionCut(self) -> Optional[QAction]:
     """
@@ -819,14 +869,16 @@ class QDesignerFormWindowManagerInterface(QObject):
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def activeFormWindow(self) -> Optional[QDesignerFormWindowInterface]:
     """
     Qt's 'QDesignerFormWindowInterface
     *QDesignerFormWindowManagerInterface::activeFormWindow() const', an
     abstract method: a class built on QDesignerFormWindowManagerInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -837,29 +889,73 @@ class QDesignerFormWindowManagerInterface(QObject):
     Optional[QDesignerFormWindowInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().activeFormWindow()':
+      Qt has no 'activeFormWindow' of its own to run.
+    """
+    #  QDesignerFormWindowInterface
+    #      *QDesignerFormWindowManagerInterface::activeFormWindow() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'activeFormWindow' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface16activeFormWindowE'
+        'v',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @AbstractCute
   def formWindowCount(self) -> int:
     """
     Qt's 'int QDesignerFormWindowManagerInterface::formWindowCount() const',
     an abstract method: a class built on QDesignerFormWindowManagerInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().formWindowCount()': Qt
+      has no 'formWindowCount' of its own to run.
     """
+    #  int QDesignerFormWindowManagerInterface::formWindowCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'formWindowCount' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface15formWindowCountEv',
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def formWindow(self, index: int) -> Optional[QDesignerFormWindowInterface]:
     """
     Qt's 'QDesignerFormWindowInterface
     *QDesignerFormWindowManagerInterface::formWindow(int index) const', an
     abstract method: a class built on QDesignerFormWindowManagerInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -876,16 +972,39 @@ class QDesignerFormWindowManagerInterface(QObject):
     Optional[QDesignerFormWindowInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().formWindow(index)': Qt
+      has no 'formWindow' of its own to run.
+    """
+    #  QDesignerFormWindowInterface
+    #      *QDesignerFormWindowManagerInterface::formWindow(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'formWindow' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface10formWindowEi',
+        index,
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @AbstractCute
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
     Qt's 'QDesignerFormEditorInterface
     *QDesignerFormWindowManagerInterface::core() const', an abstract method:
     a class built on QDesignerFormWindowManagerInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html#core
@@ -896,16 +1015,37 @@ class QDesignerFormWindowManagerInterface(QObject):
     Optional[QDesignerFormEditorInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().core()': Qt has no
+      'core' of its own to run.
+    """
+    #  QDesignerFormEditorInterface
+    #      *QDesignerFormWindowManagerInterface::core() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no 'core'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface4coreEv',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @AbstractCute
   def createPreviewPixmap(self) -> QPixmap:
     """
     Qt's 'QPixmap QDesignerFormWindowManagerInterface::createPreviewPixmap()
     const', an abstract method: a class built on
     QDesignerFormWindowManagerInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -915,7 +1055,30 @@ class QDesignerFormWindowManagerInterface(QObject):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as
+      'super().createPreviewPixmap()': Qt has no 'createPreviewPixmap' of its
+      own to run.
     """
+    #  QPixmap QDesignerFormWindowManagerInterface::createPreviewPixmap()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'createPreviewPixmap' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK35QDesignerFormWindowManagerInterface19createPreviewPixm'
+        'apEv',
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -923,7 +1086,7 @@ class QDesignerFormWindowManagerInterface(QObject):
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setActiveFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
@@ -932,8 +1095,9 @@ class QDesignerFormWindowManagerInterface(QObject):
     Qt's 'void QDesignerFormWindowManagerInterface::setActiveFormWindow(
     QDesignerFormWindowInterface *formWindow)', an abstract method: a class
     built on QDesignerFormWindowManagerInterface writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -944,7 +1108,29 @@ class QDesignerFormWindowManagerInterface(QObject):
     formWindow : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as
+      'super().setActiveFormWindow(formWindow)': Qt has no
+      'setActiveFormWindow' of its own to run.
     """
+    #  void QDesignerFormWindowManagerInterface::setActiveFormWindow(
+    #      QDesignerFormWindowInterface *formWindow)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'setActiveFormWindow' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface19setActiveFormWindo'
+        'wEP28QDesignerFormWindowInterface',
+        self._addressOf(formWindow),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -963,9 +1149,9 @@ class QDesignerFormWindowManagerInterface(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QDesignerFormWindowManagerInterface::
-    QDesignerFormWindowManagerInterface(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QDesignerFormWindowManagerInterface::
+    QDesignerFormWindowManagerInterface(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -1008,7 +1194,7 @@ class QDesignerFormWindowManagerInterface(QObject):
 
   @overload(QWidget, Qt.WindowFlags)
   @overload(NoneType, Qt.WindowFlags)
-  @abstract
+  @AbstractCute
   def createFormWindow(
       self,
       parentWidget: Optional[QWidget],
@@ -1019,8 +1205,9 @@ class QDesignerFormWindowManagerInterface(QObject):
     *QDesignerFormWindowManagerInterface::createFormWindow(QWidget
     *parentWidget, Qt::WindowFlags flags)', an abstract method: a class built
     on QDesignerFormWindowManagerInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -1041,17 +1228,43 @@ class QDesignerFormWindowManagerInterface(QObject):
     Optional[QDesignerFormWindowInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as
+      'super().createFormWindow(parentWidget, flags)': Qt has no
+      'createFormWindow' of its own to run.
     """
+    #  QDesignerFormWindowInterface
+    #      *QDesignerFormWindowManagerInterface::createFormWindow(QWidget
+    #      *parentWidget, Qt::WindowFlags flags)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'createFormWindow' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface16createFormWindowEP'
+        '7QWidget6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(parentWidget), flags.value,
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
 
   @overload(QList[QDesignerDnDItemInterface])
-  @abstract
+  @AbstractCute
   def dragItems(self, item_list: QList[QDesignerDnDItemInterface]) -> None:
     """
     Qt's 'void QDesignerFormWindowManagerInterface::dragItems(const
     QList<QDesignerDnDItemInterface *> &item_list)', an abstract method: a
     class built on QDesignerFormWindowManagerInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html#dragItems
@@ -1063,7 +1276,28 @@ class QDesignerFormWindowManagerInterface(QObject):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().dragItems(item_list)':
+      Qt has no 'dragItems' of its own to run.
     """
+    #  void QDesignerFormWindowManagerInterface::dragItems(const
+    #      QList<QDesignerDnDItemInterface *> &item_list)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'dragItems' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface9dragItemsERK5QListI'
+        'P25QDesignerDnDItemInterfaceE',
+        self._valueOf(item_list),
+    )
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
@@ -1181,7 +1415,7 @@ class QDesignerFormWindowManagerInterface(QObject):
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def addFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
@@ -1190,8 +1424,9 @@ class QDesignerFormWindowManagerInterface(QObject):
     Qt's 'void QDesignerFormWindowManagerInterface::addFormWindow(
     QDesignerFormWindowInterface *formWindow)', an abstract method: a class
     built on QDesignerFormWindowManagerInterface writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -1202,11 +1437,33 @@ class QDesignerFormWindowManagerInterface(QObject):
     formWindow : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as
+      'super().addFormWindow(formWindow)': Qt has no 'addFormWindow' of its
+      own to run.
     """
+    #  void QDesignerFormWindowManagerInterface::addFormWindow(
+    #      QDesignerFormWindowInterface *formWindow)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'addFormWindow' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface13addFormWindowEP28Q'
+        'DesignerFormWindowInterface',
+        self._addressOf(formWindow),
+    )
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def removeFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
@@ -1215,8 +1472,9 @@ class QDesignerFormWindowManagerInterface(QObject):
     Qt's 'void QDesignerFormWindowManagerInterface::removeFormWindow(
     QDesignerFormWindowInterface *formWindow)', an abstract method: a class
     built on QDesignerFormWindowManagerInterface writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
@@ -1227,40 +1485,122 @@ class QDesignerFormWindowManagerInterface(QObject):
     formWindow : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as
+      'super().removeFormWindow(formWindow)': Qt has no 'removeFormWindow' of
+      its own to run.
+    """
+    #  void QDesignerFormWindowManagerInterface::removeFormWindow(
+    #      QDesignerFormWindowInterface *formWindow)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'removeFormWindow' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface16removeFormWindowEP'
+        '28QDesignerFormWindowInterface',
+        self._addressOf(formWindow),
+    )
+
+  @AbstractCute
   def showPreview(self) -> None:
     """
     Qt's 'void QDesignerFormWindowManagerInterface::showPreview()', an
     abstract method: a class built on QDesignerFormWindowManagerInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().showPreview()': Qt has
+      no 'showPreview' of its own to run.
+    """
+    #  void QDesignerFormWindowManagerInterface::showPreview()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'showPreview' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface11showPreviewEv',
+    )
+
+  @AbstractCute
   def closeAllPreviews(self) -> None:
     """
     Qt's 'void QDesignerFormWindowManagerInterface::closeAllPreviews()', an
     abstract method: a class built on QDesignerFormWindowManagerInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().closeAllPreviews()':
+      Qt has no 'closeAllPreviews' of its own to run.
+    """
+    #  void QDesignerFormWindowManagerInterface::closeAllPreviews()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'closeAllPreviews' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface16closeAllPreviewsEv',
+    )
+
+  @AbstractCute
   def showPluginDialog(self) -> None:
     """
     Qt's 'void QDesignerFormWindowManagerInterface::showPluginDialog()', an
     abstract method: a class built on QDesignerFormWindowManagerInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowManagerInterface, as 'super().showPluginDialog()':
+      Qt has no 'showPluginDialog' of its own to run.
     """
+    #  void QDesignerFormWindowManagerInterface::showPluginDialog()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowManagerInterface has no
+      'showPluginDialog' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QDesignerFormWindowManagerInterface16showPluginDialogEv',
+    )

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -95,15 +95,16 @@ class QDesignerCustomWidgetCollectionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def customWidgets(self) -> QList[QDesignerCustomWidgetInterface]:
     """
     Qt's 'QList<QDesignerCustomWidgetInterface *>
     QDesignerCustomWidgetCollectionInterface::customWidgets() const', an
     abstract method: a class built on
     QDesignerCustomWidgetCollectionInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignercustomwidgetcollectioninterface.html
@@ -113,7 +114,29 @@ class QDesignerCustomWidgetCollectionInterface(CuteMixin, metaclass=MetaCute):
 
     QList[QDesignerCustomWidgetInterface]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerCustomWidgetCollectionInterface, as 'super().customWidgets()':
+      Qt has no 'customWidgets' of its own to run.
     """
+    #  QList<QDesignerCustomWidgetInterface *>
+    #      QDesignerCustomWidgetCollectionInterface::customWidgets() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerCustomWidgetCollectionInterface has no
+      'customWidgets' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK40QDesignerCustomWidgetCollectionInterface13customWidget'
+        'sEv',
+    )
+    from . import QDesignerCustomWidgetInterface
+    return QList[QDesignerCustomWidgetInterface]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

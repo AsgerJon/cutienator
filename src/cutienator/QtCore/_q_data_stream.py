@@ -254,6 +254,11 @@ class QDataStream(QIODeviceBase):
   #  see 'CuteSpace'.
   __implicit_from__ = ('QByteArray',)
 
+  #  Qt's '~QDataStream()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QDataStream behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN11QDataStreamD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -625,8 +630,8 @@ class QDataStream(QIODeviceBase):
   @overload(NoneType)
   def __init__(self, a0: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's 'QDataStream::QDataStream(QIODevice *a0)',
-    which is called at the first use.
+    Calls Qt's 'QDataStream::QDataStream(QIODevice *a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#QDataStream
 
@@ -642,6 +647,7 @@ class QDataStream(QIODeviceBase):
         'QtCore', 'ritual_ZN11QDataStreamC1EP9QIODevice',
         self._addressOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QByteArray, QIODeviceBase.OpenMode)
   @overload(NoneType, QIODeviceBase.OpenMode)
@@ -651,8 +657,8 @@ class QDataStream(QIODeviceBase):
       flags: QIODeviceBase.OpenMode,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDataStream::QDataStream(QByteArray *a0,
-    OpenMode flags)', which is called at the first use.
+    Calls Qt's 'QDataStream::QDataStream(QByteArray *a0, OpenMode flags)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#QDataStream
 
@@ -673,12 +679,13 @@ class QDataStream(QIODeviceBase):
         'enModeFlagEE',
         self._addressOf(a), flags.value,
     ))
+    self._getUglySide()
 
   @overload(QByteArray)
   def __init__(self, a0: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QDataStream::QDataStream(const QByteArray
-    &a0)', which is called at the first use.
+    Calls Qt's 'QDataStream::QDataStream(const QByteArray &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#QDataStream
 
@@ -694,6 +701,7 @@ class QDataStream(QIODeviceBase):
         'QtCore', 'ritual_ZN11QDataStreamC1ERK10QByteArray',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

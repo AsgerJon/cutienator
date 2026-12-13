@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
 
@@ -108,13 +108,14 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QNodeId'])
-  @abstract
+  @AbstractCute
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
     """
     Qt's 'QBackendNode *Qt3DCore::QBackendNodeMapper::create(QNodeId id)
     const', an abstract method: a class built on QBackendNodeMapper writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html#create
@@ -132,16 +133,36 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
     Optional[Qt3DCore.QBackendNode]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QBackendNodeMapper, as 'super().create(id)': Qt has no 'create' of its
+      own to run.
     """
+    #  QBackendNode *Qt3DCore::QBackendNodeMapper::create(QNodeId id) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DCore::QBackendNodeMapper has no 'create' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore18QBackendNodeMapper6createENS_7QNodeIdE',
+        self._valueOf(id),
+    )
+    return Qt3DCore.QBackendNode._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
-  @abstract
+  @AbstractCute
   def get(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
     """
     Qt's 'QBackendNode *Qt3DCore::QBackendNodeMapper::get(QNodeId id) const',
     an abstract method: a class built on QBackendNodeMapper writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html#get
@@ -159,7 +180,26 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
     Optional[Qt3DCore.QBackendNode]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QBackendNodeMapper, as 'super().get(id)': Qt has no 'get' of its own to
+      run.
     """
+    #  QBackendNode *Qt3DCore::QBackendNodeMapper::get(QNodeId id) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DCore::QBackendNodeMapper has no 'get' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore18QBackendNodeMapper3getENS_7QNodeIdE',
+        self._valueOf(id),
+    )
+    return Qt3DCore.QBackendNode._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,13 +253,14 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QNodeId'])
-  @abstract
+  @AbstractCute
   def destroy(self, id: Qt3DCore.QNodeId) -> None:
     """
     Qt's 'void Qt3DCore::QBackendNodeMapper::destroy(QNodeId id) const', an
     abstract method: a class built on QBackendNodeMapper writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qbackendnodemapper.html#destroy
@@ -230,4 +271,22 @@ class QBackendNodeMapper(CuteMixin, metaclass=MetaCute):
     id : Qt3DCore.QNodeId
       Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QBackendNodeMapper, as 'super().destroy(id)': Qt has no 'destroy' of
+      its own to run.
     """
+    #  void Qt3DCore::QBackendNodeMapper::destroy(QNodeId id) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DCore::QBackendNodeMapper has no 'destroy' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK8Qt3DCore18QBackendNodeMapper7destroyENS_7QNodeIdE',
+        self._valueOf(id),
+    )

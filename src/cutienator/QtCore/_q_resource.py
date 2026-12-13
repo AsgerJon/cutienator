@@ -33,6 +33,13 @@ class QResource(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QResource: a plain Python object standing in front of
   one C++ QResource.
 
+  Nothing of Qt takes a QResource over once a program made it, so the C++
+  QResource behind a cute one a program made is Python's own: it is removed,
+  by the ritual named in '__delete_ritual__', when the cute object goes, and
+  its destructor runs then, as it does in C++ at the end of a block. One
+  handed to Qt by its address is Python's no more, and is never removed by
+  Python.
+
   What exists
   -----------
 
@@ -46,8 +53,8 @@ class QResource(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QResource::~QResource()': the destructor: Python never removes a
-    C++ QResource.
+  - Qt's 'QResource::~QResource()': the destructor: Python removes its C++
+    QResource by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -57,13 +64,16 @@ class QResource(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QResource is created at the first use, not by 'QResource(...)'.
+  - The C++ QResource is created by 'QResource(...)' at once, as C++ creates
+    it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QResource.
+  - Python removes the C++ QResource a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   #  The enums Qt writes inside QResource, each a class in here as in C++,
@@ -85,7 +95,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(str)
   @overload(str, str)
-  def registerResource(rccFilename: str, resourceRoot: str = '') -> bool:
+  def registerResource(
+      rccFilename: str,
+      resourceRoot: Optional[str] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QResource::registerResource(const QString &rccFilename,
     const QString &resourceRoot)'.
@@ -98,9 +111,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
     rccFilename : str
       Passed on as it is: a QString is made of it for the call.
 
-    resourceRoot : str
+    resourceRoot : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QResource::registerResource(const QString &rccFilename, const
     #      QString &resourceRoot)
@@ -112,7 +126,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(object)
   @overload(object, str)
-  def registerResource(rccData: object, resourceRoot: str = '') -> bool:
+  def registerResource(
+      rccData: object,
+      resourceRoot: Optional[str] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QResource::registerResource(const uchar *rccData, const
     QString &resourceRoot)'.
@@ -129,9 +146,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
       made into numbers as C has them for the call. An int is taken as an
       address and passed on as it is, and None as no address.
 
-    resourceRoot : str
+    resourceRoot : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QResource::registerResource(const uchar *rccData, const QString
     #      &resourceRoot)
@@ -144,7 +162,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(str)
   @overload(str, str)
-  def unregisterResource(rccFilename: str, resourceRoot: str = '') -> bool:
+  def unregisterResource(
+      rccFilename: str,
+      resourceRoot: Optional[str] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QResource::unregisterResource(const QString
     &rccFilename, const QString &resourceRoot)'.
@@ -157,9 +178,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
     rccFilename : str
       Passed on as it is: a QString is made of it for the call.
 
-    resourceRoot : str
+    resourceRoot : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QResource::unregisterResource(const QString &rccFilename, const
     #      QString &resourceRoot)
@@ -171,7 +193,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(object)
   @overload(object, str)
-  def unregisterResource(rccData: object, resourceRoot: str = '') -> bool:
+  def unregisterResource(
+      rccData: object,
+      resourceRoot: Optional[str] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QResource::unregisterResource(const uchar *rccData,
     const QString &resourceRoot)'.
@@ -188,9 +213,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
       made into numbers as C has them for the call. An int is taken as an
       address and passed on as it is, and None as no address.
 
-    resourceRoot : str
+    resourceRoot : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QResource::unregisterResource(const uchar *rccData, const QString
     #      &resourceRoot)
@@ -213,6 +239,11 @@ class QResource(CuteMixin, metaclass=MetaCute):
   #  given one of these where a QResource is taken makes one of it; see
   #  'CuteSpace'.
   __implicit_from__ = ('str',)
+
+  #  Qt's '~QResource()'. C++ cannot copy the class, and nothing of Qt takes
+  #  one over, so Python owns the C++ QResource behind a cute one a program
+  #  made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN9QResourceD1Ev'
 
   #  Fallback Variables
 
@@ -460,21 +491,22 @@ class QResource(CuteMixin, metaclass=MetaCute):
   @overload(str, QLocale)
   def __init__(
       self,
-      file: str = '',
+      file: Optional[str] = None,
       locale: Optional[QLocale] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QResource::QResource(const QString &file,
-    const QLocale &locale)', which is called at the first use.
+    Calls Qt's 'QResource::QResource(const QString &file, const QLocale
+    &locale)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qresource.html#QResource
 
     Parameters
     ----------
 
-    file : str
+    file : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     locale : Optional[QLocale]
       Passed on as a value: Qt reads the C++ QLocale, which stays Python's
@@ -488,6 +520,7 @@ class QResource(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QResourceC1ERK7QStringRK7QLocale',
         file, self._valueOf(locale),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

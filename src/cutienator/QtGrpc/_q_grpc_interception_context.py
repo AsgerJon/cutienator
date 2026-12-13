@@ -30,6 +30,13 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QGrpcInterceptionContext: a plain Python object
   standing in front of one C++ QGrpcInterceptionContext.
 
+  Nothing of Qt takes a QGrpcInterceptionContext over once a program made it,
+  so the C++ QGrpcInterceptionContext behind a cute one a program made is
+  Python's own: it is removed, by the ritual named in '__delete_ritual__',
+  when the cute object goes, and its destructor runs then, as it does in C++
+  at the end of a block. One handed to Qt by its address is Python's no more,
+  and is never removed by Python.
+
   What exists
   -----------
 
@@ -44,7 +51,8 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QGrpcInterceptionContext::~QGrpcInterceptionContext()': the
-    destructor: Python never removes a C++ QGrpcInterceptionContext.
+    destructor: Python removes its C++ QGrpcInterceptionContext by it, and
+    has no other use for it.
 
   What has no ritual
   ------------------
@@ -61,7 +69,9 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QGrpcInterceptionContext.
+  - Python removes the C++ QGrpcInterceptionContext a program made when its
+    cute object goes, unless Qt was handed its address. One Qt made and
+    handed out is Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,6 +85,12 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcInterceptionContext'
+
+  #  Qt's '~QGrpcInterceptionContext()'. C++ cannot copy the class, and
+  #  nothing of Qt takes one over, so Python owns the C++
+  #  QGrpcInterceptionContext behind a cute one a program made, and removes
+  #  it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN24QGrpcInterceptionContextD1Ev'
 
   #  Fallback Variables
 

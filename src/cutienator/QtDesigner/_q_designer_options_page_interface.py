@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -124,13 +124,14 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString QDesignerOptionsPageInterface::name() const', an abstract
     method: a class built on QDesignerOptionsPageInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#name
@@ -140,7 +141,24 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerOptionsPageInterface, as 'super().name()': Qt has no 'name' of
+      its own to run.
     """
+    #  QString QDesignerOptionsPageInterface::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerOptionsPageInterface has no 'name' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerOptionsPageInterface4nameEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,14 +214,15 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def createPage(self, parent: Optional[QWidget]) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerOptionsPageInterface::createPage(QWidget
     *parent)', an abstract method: a class built on
-    QDesignerOptionsPageInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerOptionsPageInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#createPage
@@ -221,31 +240,83 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerOptionsPageInterface, as 'super().createPage(parent)': Qt has
+      no 'createPage' of its own to run.
+    """
+    #  QWidget *QDesignerOptionsPageInterface::createPage(QWidget *parent)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerOptionsPageInterface has no 'createPage'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN29QDesignerOptionsPageInterface10createPageEP7QWidget',
+        self._addressOf(parent),
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @AbstractCute
   def apply(self) -> None:
     """
     Qt's 'void QDesignerOptionsPageInterface::apply()', an abstract method: a
     class built on QDesignerOptionsPageInterface writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#apply
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerOptionsPageInterface, as 'super().apply()': Qt has no 'apply'
+      of its own to run.
+    """
+    #  void QDesignerOptionsPageInterface::apply()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerOptionsPageInterface has no 'apply' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN29QDesignerOptionsPageInterface5applyEv')
+
+  @AbstractCute
   def finish(self) -> None:
     """
     Qt's 'void QDesignerOptionsPageInterface::finish()', an abstract method:
     a class built on QDesignerOptionsPageInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigneroptionspageinterface.html#finish
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerOptionsPageInterface, as 'super().finish()': Qt has no
+      'finish' of its own to run.
     """
+    #  void QDesignerOptionsPageInterface::finish()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerOptionsPageInterface has no 'finish' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN29QDesignerOptionsPageInterface6finishEv')
 
 
 #  Qt's 'QList<QDesignerOptionsPageInterface *>': the list of

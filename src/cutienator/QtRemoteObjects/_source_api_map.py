@@ -10,11 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMetaMethod
 
@@ -308,12 +308,14 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_12SourceApiMap12m_subclasses')
     return QList[SourceApiMap]._cuteInside(address, self)
 
-  @abstract
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString SourceApiMap::name() const', an abstract method: a class
-    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on SourceApiMap writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#name
 
@@ -322,16 +324,31 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().name()': Qt has no 'name' of its own to run.
     """
+    #  QString SourceApiMap::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'name' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12SourceApiMap4nameEv')
 
   @overload()
-  @abstract
+  @AbstractCute
   def typeName(self) -> str:
     """
     Qt's 'QString SourceApiMap::typeName() const', an abstract method: a
-    class built on SourceApiMap writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on SourceApiMap writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#typeName
 
@@ -340,16 +357,31 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().typeName()': Qt has no 'typeName' of its own to run.
     """
+    #  QString SourceApiMap::typeName() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'typeName' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12SourceApiMap8typeNameEv')
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def typeName(self, index: int) -> QByteArray:
     """
     Qt's 'const QByteArray SourceApiMap::typeName(int index) const', an
     abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#typeName
 
@@ -364,7 +396,25 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().typeName(index)': Qt has no 'typeName' of its own to run.
     """
+    #  const QByteArray SourceApiMap::typeName(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'typeName' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK12SourceApiMap8typeNameEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def className(self) -> QByteArray:
     """
@@ -386,55 +436,119 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def enumCount(self) -> int:
     """
     Qt's 'int SourceApiMap::enumCount() const', an abstract method: a class
-    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on SourceApiMap writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#enumCount
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().enumCount()': Qt has no 'enumCount' of its own to run.
+    """
+    #  int SourceApiMap::enumCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'enumCount' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12SourceApiMap9enumCountEv')
+
+  @AbstractCute
   def propertyCount(self) -> int:
     """
     Qt's 'int SourceApiMap::propertyCount() const', an abstract method: a
-    class built on SourceApiMap writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on SourceApiMap writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#propertyCount
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().propertyCount()': Qt has no 'propertyCount' of its own to run.
+    """
+    #  int SourceApiMap::propertyCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'propertyCount' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12SourceApiMap13propertyCountEv')
+
+  @AbstractCute
   def signalCount(self) -> int:
     """
     Qt's 'int SourceApiMap::signalCount() const', an abstract method: a class
-    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on SourceApiMap writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#signalCount
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().signalCount()': Qt has no 'signalCount' of its own to run.
+    """
+    #  int SourceApiMap::signalCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'signalCount' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12SourceApiMap11signalCountEv')
+
+  @AbstractCute
   def methodCount(self) -> int:
     """
     Qt's 'int SourceApiMap::methodCount() const', an abstract method: a class
-    built on SourceApiMap writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on SourceApiMap writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#methodCount
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().methodCount()': Qt has no 'methodCount' of its own to run.
     """
+    #  int SourceApiMap::methodCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'methodCount' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK12SourceApiMap11methodCountEv')
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def sourceEnumIndex(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::sourceEnumIndex(int index) const', an abstract
     method: a class built on SourceApiMap writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#sourceEnumIndex
 
@@ -443,16 +557,34 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().sourceEnumIndex(index)': Qt has no 'sourceEnumIndex' of its
+      own to run.
     """
+    #  int SourceApiMap::sourceEnumIndex(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'sourceEnumIndex' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap15sourceEnumIndexEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def sourcePropertyIndex(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::sourcePropertyIndex(int index) const', an
     abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#sourcePropertyIndex
@@ -462,16 +594,34 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().sourcePropertyIndex(index)': Qt has no 'sourcePropertyIndex'
+      of its own to run.
     """
+    #  int SourceApiMap::sourcePropertyIndex(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'sourcePropertyIndex' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap19sourcePropertyIndexEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def sourceSignalIndex(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::sourceSignalIndex(int index) const', an abstract
     method: a class built on SourceApiMap writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#sourceSignalIndex
@@ -481,16 +631,34 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().sourceSignalIndex(index)': Qt has no 'sourceSignalIndex' of
+      its own to run.
     """
+    #  int SourceApiMap::sourceSignalIndex(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'sourceSignalIndex' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap17sourceSignalIndexEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def sourceMethodIndex(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::sourceMethodIndex(int index) const', an abstract
     method: a class built on SourceApiMap writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#sourceMethodIndex
@@ -500,16 +668,34 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().sourceMethodIndex(index)': Qt has no 'sourceMethodIndex' of
+      its own to run.
     """
+    #  int SourceApiMap::sourceMethodIndex(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'sourceMethodIndex' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap17sourceMethodIndexEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def signalParameterCount(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::signalParameterCount(int index) const', an
     abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#signalParameterCount
@@ -519,16 +705,34 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().signalParameterCount(index)': Qt has no 'signalParameterCount'
+      of its own to run.
     """
+    #  int SourceApiMap::signalParameterCount(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'signalParameterCount' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap20signalParameterCountEi', index,
+    )
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def signalParameterType(self, sigIndex: int, paramIndex: int) -> int:
     """
     Qt's 'int SourceApiMap::signalParameterType(int sigIndex, int paramIndex)
     const', an abstract method: a class built on SourceApiMap writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#signalParameterType
@@ -541,16 +745,36 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     paramIndex : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().signalParameterType(sigIndex, paramIndex)': Qt has no
+      'signalParameterType' of its own to run.
     """
+    #  int SourceApiMap::signalParameterType(int sigIndex, int paramIndex)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'signalParameterType' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap19signalParameterTypeEii',
+        sigIndex, paramIndex,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def signalSignature(self, index: int) -> QByteArray:
     """
     Qt's 'const QByteArray SourceApiMap::signalSignature(int index) const',
     an abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#signalSignature
 
@@ -565,16 +789,36 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().signalSignature(index)': Qt has no 'signalSignature' of its
+      own to run.
     """
+    #  const QByteArray SourceApiMap::signalSignature(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'signalSignature' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK12SourceApiMap15signalSignatureEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def signalParameterNames(self, index: int) -> QList[QByteArray]:
     """
     Qt's 'QByteArrayList SourceApiMap::signalParameterNames(int index)
     const', an abstract method: a class built on SourceApiMap writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#signalParameterNames
@@ -590,16 +834,36 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().signalParameterNames(index)': Qt has no 'signalParameterNames'
+      of its own to run.
     """
+    #  QByteArrayList SourceApiMap::signalParameterNames(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'signalParameterNames' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK12SourceApiMap20signalParameterNamesEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def methodParameterCount(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::methodParameterCount(int index) const', an
     abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#methodParameterCount
@@ -609,16 +873,35 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().methodParameterCount(index)': Qt has no 'methodParameterCount'
+      of its own to run.
     """
+    #  int SourceApiMap::methodParameterCount(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'methodParameterCount' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap20methodParameterCountEi', index,
+    )
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def methodParameterType(self, methodIndex: int, paramIndex: int) -> int:
     """
     Qt's 'int SourceApiMap::methodParameterType(int methodIndex, int
     paramIndex) const', an abstract method: a class built on SourceApiMap
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#methodParameterType
@@ -631,16 +914,36 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     paramIndex : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().methodParameterType(methodIndex, paramIndex)': Qt has no
+      'methodParameterType' of its own to run.
     """
+    #  int SourceApiMap::methodParameterType(int methodIndex, int paramIndex)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'methodParameterType' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap19methodParameterTypeEii',
+        methodIndex, paramIndex,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def methodSignature(self, index: int) -> QByteArray:
     """
     Qt's 'const QByteArray SourceApiMap::methodSignature(int index) const',
     an abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#methodSignature
 
@@ -655,16 +958,36 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().methodSignature(index)': Qt has no 'methodSignature' of its
+      own to run.
     """
+    #  const QByteArray SourceApiMap::methodSignature(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'methodSignature' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK12SourceApiMap15methodSignatureEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def methodType(self, index: int) -> QMetaMethod.MethodType:
     """
     Qt's 'QMetaMethod::MethodType SourceApiMap::methodType(int index) const',
     an abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#methodType
 
@@ -681,16 +1004,33 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QMetaMethod.MethodType(number)' gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().methodType(index)': Qt has no 'methodType' of its own to run.
     """
+    #  QMetaMethod::MethodType SourceApiMap::methodType(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'methodType' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QMetaMethod.MethodType(self.uglySide.call(
+        'ritual_ZNK12SourceApiMap10methodTypeEi', index,
+    ))
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def methodParameterNames(self, index: int) -> QList[QByteArray]:
     """
     Qt's 'QByteArrayList SourceApiMap::methodParameterNames(int index)
     const', an abstract method: a class built on SourceApiMap writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#methodParameterNames
@@ -706,16 +1046,36 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().methodParameterNames(index)': Qt has no 'methodParameterNames'
+      of its own to run.
     """
+    #  QByteArrayList SourceApiMap::methodParameterNames(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'methodParameterNames' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK12SourceApiMap20methodParameterNamesEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def propertyIndexFromSignal(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::propertyIndexFromSignal(int index) const', an
     abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#propertyIndexFromSignal
@@ -725,16 +1085,34 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().propertyIndexFromSignal(index)': Qt has no
+      'propertyIndexFromSignal' of its own to run.
     """
+    #  int SourceApiMap::propertyIndexFromSignal(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'propertyIndexFromSignal' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap23propertyIndexFromSignalEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def propertyRawIndexFromSignal(self, index: int) -> int:
     """
     Qt's 'int SourceApiMap::propertyRawIndexFromSignal(int index) const', an
     abstract method: a class built on SourceApiMap writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#propertyRawIndexFromSignal
@@ -744,15 +1122,33 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().propertyRawIndexFromSignal(index)': Qt has no
+      'propertyRawIndexFromSignal' of its own to run.
+    """
+    #  int SourceApiMap::propertyRawIndexFromSignal(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'propertyRawIndexFromSignal'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK12SourceApiMap26propertyRawIndexFromSignalEi', index,
+    )
+
+  @AbstractCute
   def objectSignature(self) -> QByteArray:
     """
     Qt's 'QByteArray SourceApiMap::objectSignature() const', an abstract
     method: a class built on SourceApiMap writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#objectSignature
 
@@ -761,7 +1157,26 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on SourceApiMap, as
+      'super().objectSignature()': Qt has no 'objectSignature' of its own to
+      run.
     """
+    #  QByteArray SourceApiMap::objectSignature() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's SourceApiMap has no 'objectSignature' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK12SourceApiMap15objectSignatureEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def isDynamic(self) -> bool:
     """

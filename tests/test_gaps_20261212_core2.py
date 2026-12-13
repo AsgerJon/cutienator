@@ -132,16 +132,18 @@ class TestGaps20261212Core2(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_url_data_ptr(self) -> None:
-    """Where the QUrlPrivate of a QUrl is: shared by a copy until one of
-    them is changed; None for an empty QUrl."""
+    """'data_ptr' of a QUrl is a stub that says why, as that of QUrlQuery
+    and of the other classes (the ledger's P40 and P70, 2026-12-13): Qt
+    marks it internal, and its pointer to its own data is nothing for
+    Python. A copy still shares until one of the two is changed, which
+    their own functions show."""
     from cutienator.QtCore import QUrl
-    self.assertIsNone(QUrl().data_ptr())
     url = QUrl('https://qt.io/a')
+    with self.assertRaises(NotImplementedError) as caught:
+      url.data_ptr()
+    self.assertIn('Qt marks the function internal', str(caught.exception))
     copy = QUrl(url)
-    self.assertIsInstance(url.data_ptr(), int)
-    self.assertEqual(url.data_ptr(), copy.data_ptr())
     copy.setPath('/b')
-    self.assertNotEqual(url.data_ptr(), copy.data_ptr())
     self.assertEqual(url.path(), '/a')
     self.assertEqual(copy.path(), '/b')
 

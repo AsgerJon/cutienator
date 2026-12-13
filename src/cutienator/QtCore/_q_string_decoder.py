@@ -108,6 +108,10 @@ class QStringDecoder(QStringConverter):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringDecoder'
 
+  #  Python never removes a C++ QStringDecoder. The ritual of the class it is
+  #  built on removes an object of that class alone, and is not inherited.
+  __delete_ritual__ = None
+
   #  Fallback Variables
 
   #  Private Variables

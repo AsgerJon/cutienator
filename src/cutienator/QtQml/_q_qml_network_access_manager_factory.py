@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -161,7 +161,7 @@ class QQmlNetworkAccessManagerFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def create(
       self,
       parent: Optional[QObject],
@@ -170,8 +170,9 @@ class QQmlNetworkAccessManagerFactory(CuteMixin, metaclass=MetaCute):
     Qt's 'QNetworkAccessManager
     *QQmlNetworkAccessManagerFactory::create(QObject *parent)', an abstract
     method: a class built on QQmlNetworkAccessManagerFactory writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlnetworkaccessmanagerfactory.html#create
@@ -189,4 +190,25 @@ class QQmlNetworkAccessManagerFactory(CuteMixin, metaclass=MetaCute):
     Optional[QNetworkAccessManager]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlNetworkAccessManagerFactory, as 'super().create(parent)': Qt has no
+      'create' of its own to run.
     """
+    #  QNetworkAccessManager *QQmlNetworkAccessManagerFactory::create(QObject
+    #      *parent)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlNetworkAccessManagerFactory has no 'create'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN31QQmlNetworkAccessManagerFactory6createEP7QObject',
+        self._addressOf(parent),
+    )
+    from ..QtNetwork import QNetworkAccessManager
+    return QNetworkAccessManager._cuteAt(address)

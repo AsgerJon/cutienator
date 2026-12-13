@@ -11,16 +11,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from . import QAbstractAxis, QLegendData
@@ -245,13 +245,14 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def type(self) -> SeriesType:
     """
     Qt's 'SeriesType QAbstractSeries::type() const', an abstract method: a
-    class built on QAbstractSeries writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QAbstractSeries writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractseries.html#type
 
@@ -262,7 +263,23 @@ class QAbstractSeries(QObject, QQmlParserStatus):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'SeriesType(number)'
       gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractSeries,
+      as 'super().type()': Qt has no 'type' of its own to run.
     """
+    #  SeriesType QAbstractSeries::type() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractSeries has no 'type' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QAbstractSeries.SeriesType(self.uglySide.call(
+        'ritual_ZNK15QAbstractSeries4typeEv',
+    ))
 
   def name(self) -> str:
     """

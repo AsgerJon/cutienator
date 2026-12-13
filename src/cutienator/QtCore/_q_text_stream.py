@@ -200,6 +200,11 @@ class QTextStream(QIODeviceBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextStream'
 
+  #  Qt's '~QTextStream()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QTextStream behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN11QTextStreamD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -1076,8 +1081,8 @@ class QTextStream(QIODeviceBase):
   @overload(NoneType)
   def __init__(self, device: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's 'QTextStream::QTextStream(QIODevice
-    *device)', which is called at the first use.
+    Calls Qt's 'QTextStream::QTextStream(QIODevice *device)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#QTextStream
 
@@ -1093,6 +1098,7 @@ class QTextStream(QIODeviceBase):
         'QtCore', 'ritual_ZN11QTextStreamC1EP9QIODevice',
         self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(QString)
   @overload(QString, QIODeviceBase.OpenMode)
@@ -1103,8 +1109,8 @@ class QTextStream(QIODeviceBase):
       openMode: QIODeviceBase.OpenMode = QIODeviceBase.OpenMode.ReadWrite,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTextStream::QTextStream(QString *string,
-    OpenMode openMode)', which is called at the first use.
+    Calls Qt's 'QTextStream::QTextStream(QString *string, OpenMode openMode)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#QTextStream
 
@@ -1126,6 +1132,7 @@ class QTextStream(QIODeviceBase):
         'deFlagEE',
         self._addressOf(string), openMode.value,
     ))
+    self._getUglySide()
 
   @overload(QByteArray)
   @overload(QByteArray, QIODeviceBase.OpenMode)
@@ -1135,8 +1142,8 @@ class QTextStream(QIODeviceBase):
       openMode: QIODeviceBase.OpenMode = QIODeviceBase.OpenMode.ReadWrite,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTextStream::QTextStream(QByteArray
-    *array, OpenMode openMode)', which is called at the first use.
+    Calls Qt's 'QTextStream::QTextStream(QByteArray *array, OpenMode
+    openMode)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#QTextStream
 
@@ -1158,6 +1165,7 @@ class QTextStream(QIODeviceBase):
         'enModeFlagEE',
         self._addressOf(array), openMode.value,
     ))
+    self._getUglySide()
 
   @overload(int)
   @overload(int, QIODeviceBase.OpenMode)

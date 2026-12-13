@@ -17,16 +17,16 @@ import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
 from worktoy.waitaminute import TypeException
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QHash, QList
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List, Never, Optional, Tuple
+  from typing import Any, List, Optional, Tuple
 
   from ..QtCore import QObject, QRect
   from . import QAccessibleActionInterface, QAccessibleAttributesInterface
@@ -248,24 +248,41 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def isValid(self) -> bool:
     """
     Qt's 'bool QAccessibleInterface::isValid() const', an abstract method: a
     class built on QAccessibleInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#isValid
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().isValid()': Qt has no 'isValid' of
+      its own to run.
+    """
+    #  bool QAccessibleInterface::isValid() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'isValid' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK20QAccessibleInterface7isValidEv')
+
+  @AbstractCute
   def object(self) -> Optional[QObject]:
     """
     Qt's 'QObject *QAccessibleInterface::object() const', an abstract method:
     a class built on QAccessibleInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#object
 
@@ -275,7 +292,24 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     Optional[QObject]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().object()': Qt has no 'object' of its
+      own to run.
     """
+    #  QObject *QAccessibleInterface::object() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'object' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK20QAccessibleInterface6objectEv')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def window(self) -> Optional[QWindow]:
     """
@@ -321,13 +355,14 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     return QAccessibleInterface._cuteAt(address)
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def childAt(self, x: int, y: int) -> Optional[QAccessibleInterface]:
     """
     Qt's 'QAccessibleInterface *QAccessibleInterface::childAt(int x, int y)
     const', an abstract method: a class built on QAccessibleInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#childAt
 
@@ -346,15 +381,35 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     Optional[QAccessibleInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().childAt(x, y)': Qt has no 'childAt'
+      of its own to run.
+    """
+    #  QAccessibleInterface *QAccessibleInterface::childAt(int x, int y)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'childAt' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK20QAccessibleInterface7childAtEii', x, y,
+    )
+    return QAccessibleInterface._cuteAt(address)
+
+  @AbstractCute
   def parent(self) -> Optional[QAccessibleInterface]:
     """
     Qt's 'QAccessibleInterface *QAccessibleInterface::parent() const', an
     abstract method: a class built on QAccessibleInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#parent
 
@@ -364,16 +419,33 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     Optional[QAccessibleInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().parent()': Qt has no 'parent' of its
+      own to run.
     """
+    #  QAccessibleInterface *QAccessibleInterface::parent() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'parent' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK20QAccessibleInterface6parentEv')
+    return QAccessibleInterface._cuteAt(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def child(self, index: int) -> Optional[QAccessibleInterface]:
     """
     Qt's 'QAccessibleInterface *QAccessibleInterface::child(int index)
     const', an abstract method: a class built on QAccessibleInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#child
 
@@ -389,29 +461,67 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     Optional[QAccessibleInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().child(index)': Qt has no 'child' of
+      its own to run.
+    """
+    #  QAccessibleInterface *QAccessibleInterface::child(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'child' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK20QAccessibleInterface5childEi', index,
+    )
+    return QAccessibleInterface._cuteAt(address)
+
+  @AbstractCute
   def childCount(self) -> int:
     """
     Qt's 'int QAccessibleInterface::childCount() const', an abstract method:
     a class built on QAccessibleInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleinterface.html#childCount
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().childCount()': Qt has no 'childCount'
+      of its own to run.
     """
+    #  int QAccessibleInterface::childCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'childCount' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK20QAccessibleInterface10childCountEv',
+    )
 
   @overload(THIS)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def indexOfChild(self, child: Optional[QAccessibleInterface]) -> int:
     """
     Qt's 'int QAccessibleInterface::indexOfChild(const QAccessibleInterface
     *a0) const', an abstract method: a class built on QAccessibleInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleinterface.html#indexOfChild
@@ -422,16 +532,36 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     child : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().indexOfChild(child)': Qt has no
+      'indexOfChild' of its own to run.
     """
+    #  int QAccessibleInterface::indexOfChild(const QAccessibleInterface *a0)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'indexOfChild' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK20QAccessibleInterface12indexOfChildEPKS_',
+        self._addressOf(child),
+    )
 
   @overload(QAccessible.Text)
-  @abstract
+  @AbstractCute
   def text(self, t: QAccessible.Text) -> str:
     """
     Qt's 'QString QAccessibleInterface::text(QAccessible::Text t) const', an
     abstract method: a class built on QAccessibleInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#text
 
@@ -446,15 +576,34 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().text(t)': Qt has no 'text' of its own
+      to run.
+    """
+    #  QString QAccessibleInterface::text(QAccessible::Text t) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'text' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK20QAccessibleInterface4textEN11QAccessible4TextE',
+        t.value,
+    )
+
+  @AbstractCute
   def rect(self) -> QRect:
     """
     Qt's 'QRect QAccessibleInterface::rect() const', an abstract method: a
     class built on QAccessibleInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#rect
 
@@ -463,15 +612,33 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().rect()': Qt has no 'rect' of its own
+      to run.
+    """
+    #  QRect QAccessibleInterface::rect() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'rect' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK20QAccessibleInterface4rectEv')
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
+
+  @AbstractCute
   def role(self) -> QAccessible.Role:
     """
     Qt's 'QAccessible::Role QAccessibleInterface::role() const', an abstract
     method: a class built on QAccessibleInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#role
 
@@ -482,15 +649,33 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'QAccessible.Role(number)'
       gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().role()': Qt has no 'role' of its own
+      to run.
+    """
+    #  QAccessible::Role QAccessibleInterface::role() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'role' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QAccessible.Role(self.uglySide.call(
+        'ritual_ZNK20QAccessibleInterface4roleEv',
+    ))
+
+  @AbstractCute
   def state(self) -> QAccessible.State:
     """
     Qt's 'QAccessible::State QAccessibleInterface::state() const', an
     abstract method: a class built on QAccessibleInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#state
 
@@ -500,7 +685,23 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     QAccessible.State
       A new cute QAccessible::State around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().state()': Qt has no 'state' of its
+      own to run.
     """
+    #  QAccessible::State QAccessibleInterface::state() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'state' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK20QAccessibleInterface5stateEv')
+    return QAccessible.State._cuteOwning(address)
 
   def foregroundColor(self) -> QColor:
     """
@@ -549,13 +750,15 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAccessible.Text, str)
-  @abstract
+  @AbstractCute
   def setText(self, t: QAccessible.Text, text: str) -> None:
     """
     Qt's 'void QAccessibleInterface::setText(QAccessible::Text t, const
     QString &text)', an abstract method: a class built on
-    QAccessibleInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAccessibleInterface writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibleinterface.html#setText
 
@@ -567,7 +770,27 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleInterface, as 'super().setText(t, text)': Qt has no
+      'setText' of its own to run.
     """
+    #  void QAccessibleInterface::setText(QAccessible::Text t, const QString
+    #      &text)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleInterface has no 'setText' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN20QAccessibleInterface7setTextEN11QAccessible4TextERK7QSt'
+        'ring',
+        t.value, text,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

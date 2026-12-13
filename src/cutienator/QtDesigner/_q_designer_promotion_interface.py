@@ -15,16 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
   from . import QDesignerWidgetDataBaseItemInterface
@@ -118,8 +118,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QDesignerPromotionInterface::PromotedClass is created at the
-      first use, not by 'QDesignerPromotionInterface::PromotedClass(...)'.
+    - The C++ QDesignerPromotionInterface::PromotedClass is created by
+      'QDesignerPromotionInterface::PromotedClass(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -295,10 +297,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
         other: QDesignerPromotionInterface.PromotedClass,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QDesignerPromotionInterface::PromotedClass::PromotedClass(const
-      QDesignerPromotionInterface::PromotedClass &other)', which is called at
-      the first use.
+      QDesignerPromotionInterface::PromotedClass &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdesignerpromotioninterface-promotedclass.html
@@ -320,6 +322,7 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
               '_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,7 +451,7 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def promotedClasses(
       self,
   ) -> QList[QDesignerPromotionInterface.PromotedClass]:
@@ -472,15 +475,21 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       PromotedClass is made into one; anything else is refused with
       'TypeError' where Qt calls the function.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'promotedClasses'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
-  @abstract
+  @AbstractCute
   def referencedPromotedClassNames(self) -> QSet[str]:
     """
     Qt's 'QSet<QString>
     QDesignerPromotionInterface::referencedPromotedClassNames() const', an
     abstract method: a class built on QDesignerPromotionInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -490,9 +499,31 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
     QSet[str]
       A new cute set around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as
+      'super().referencedPromotedClassNames()': Qt has no
+      'referencedPromotedClassNames' of its own to run.
+    """
+    #  QSet<QString>
+    #      QDesignerPromotionInterface::referencedPromotedClassNames() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'referencedPromotedClassNames' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QDesignerPromotionInterface28referencedPromotedClassNa'
+        'mesEv',
+    )
+    return QSet[str]._cuteOwning(address)
+
+  @AbstractCute
   def promotionBaseClasses(
       self,
   ) -> QList[QDesignerWidgetDataBaseItemInterface]:
@@ -500,8 +531,9 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     Qt's 'QList<QDesignerWidgetDataBaseItemInterface *>
     QDesignerPromotionInterface::promotionBaseClasses() const', an abstract
     method: a class built on QDesignerPromotionInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -511,7 +543,28 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
     QList[QDesignerWidgetDataBaseItemInterface]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as 'super().promotionBaseClasses()': Qt
+      has no 'promotionBaseClasses' of its own to run.
     """
+    #  QList<QDesignerWidgetDataBaseItemInterface *>
+    #      QDesignerPromotionInterface::promotionBaseClasses() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'promotionBaseClasses' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QDesignerPromotionInterface20promotionBaseClassesEv',
+    )
+    from . import QDesignerWidgetDataBaseItemInterface
+    return QList[QDesignerWidgetDataBaseItemInterface]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,7 +572,7 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(str, str, QString)
   @overload(str, str, NoneType)
-  @abstract
+  @AbstractCute
   def setPromotedClassIncludeFile(
       self,
       className: str,
@@ -530,8 +583,9 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QDesignerPromotionInterface::setPromotedClassIncludeFile(const
     QString &className, const QString &includeFile, QString *errorMessage)',
     an abstract method: a class built on QDesignerPromotionInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -548,7 +602,31 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as
+      'super().setPromotedClassIncludeFile(className, includeFile,
+      errorMessage)': Qt has no 'setPromotedClassIncludeFile' of its own to
+      run.
     """
+    #  bool QDesignerPromotionInterface::setPromotedClassIncludeFile(const
+    #      QString &className, const QString &includeFile, QString
+    #      *errorMessage)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'setPromotedClassIncludeFile' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerPromotionInterface27setPromotedClassIncludeFil'
+        'eERK7QStringS2_PS0_',
+        className, includeFile, self._addressOf(errorMessage),
+    )
 
   @staticmethod
   def _createPromotedClassList() -> type:
@@ -620,7 +698,7 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(str, str, str, QString)
   @overload(str, str, str, NoneType)
-  @abstract
+  @AbstractCute
   def addPromotedClass(
       self,
       baseClass: str,
@@ -632,9 +710,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QDesignerPromotionInterface::addPromotedClass(const QString
     &baseClass, const QString &className, const QString &includeFile, QString
     *errorMessage)', an abstract method: a class built on
-    QDesignerPromotionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPromotionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#addPromotedClass
@@ -654,11 +733,34 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as 'super().addPromotedClass(baseClass,
+      className, includeFile, errorMessage)': Qt has no 'addPromotedClass' of
+      its own to run.
     """
+    #  bool QDesignerPromotionInterface::addPromotedClass(const QString
+    #      &baseClass, const QString &className, const QString &includeFile,
+    #      QString *errorMessage)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'addPromotedClass' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerPromotionInterface16addPromotedClassERK7QStrin'
+        'gS2_S2_PS0_',
+        baseClass, className, includeFile, self._addressOf(errorMessage),
+    )
 
   @overload(str, QString)
   @overload(str, NoneType)
-  @abstract
+  @AbstractCute
   def removePromotedClass(
       self,
       className: str,
@@ -667,9 +769,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QDesignerPromotionInterface::removePromotedClass(const QString
     &className, QString *errorMessage)', an abstract method: a class built on
-    QDesignerPromotionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPromotionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -683,11 +786,32 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as 'super().removePromotedClass(className,
+      errorMessage)': Qt has no 'removePromotedClass' of its own to run.
     """
+    #  bool QDesignerPromotionInterface::removePromotedClass(const QString
+    #      &className, QString *errorMessage)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'removePromotedClass' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerPromotionInterface19removePromotedClassERK7QSt'
+        'ringPS0_',
+        className, self._addressOf(errorMessage),
+    )
 
   @overload(str, str, QString)
   @overload(str, str, NoneType)
-  @abstract
+  @AbstractCute
   def changePromotedClassName(
       self,
       oldClassName: str,
@@ -698,9 +822,10 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QDesignerPromotionInterface::changePromotedClassName(const
     QString &oldClassName, const QString &newClassName, QString
     *errorMessage)', an abstract method: a class built on
-    QDesignerPromotionInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPromotionInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpromotioninterface.html
@@ -717,7 +842,30 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as
+      'super().changePromotedClassName(oldClassName, newClassName,
+      errorMessage)': Qt has no 'changePromotedClassName' of its own to run.
     """
+    #  bool QDesignerPromotionInterface::changePromotedClassName(const
+    #      QString &oldClassName, const QString &newClassName, QString
+    #      *errorMessage)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'changePromotedClassName' of its own: it is an abstract method,
+      which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerPromotionInterface23changePromotedClassNameERK'
+        '7QStringS2_PS0_',
+        oldClassName, newClassName, self._addressOf(errorMessage),
+    )
 
 
 #  Qt's 'QList<QDesignerPromotionInterface::PromotedClass>', completed by

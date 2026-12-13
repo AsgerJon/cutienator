@@ -14,9 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QScxmlExecutableContent
 
@@ -184,13 +184,14 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def string(self, id: int) -> str:
     """
     Qt's 'QString QScxmlTableData::string(QScxmlExecutableContent::StringId
     id) const', an abstract method: a class built on QScxmlTableData writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#string
 
@@ -205,10 +206,25 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().string(id)': Qt has no 'string' of its own to run.
     """
+    #  QString QScxmlTableData::string(QScxmlExecutableContent::StringId id)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'string' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK15QScxmlTableData6stringEi', id)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluatorInfo(
       self,
       evaluatorId: int,
@@ -217,8 +233,10 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     Qt's 'QScxmlExecutableContent::EvaluatorInfo
     QScxmlTableData::evaluatorInfo(QScxmlExecutableContent::EvaluatorId
     evaluatorId) const', an abstract method: a class built on QScxmlTableData
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#evaluatorInfo
 
@@ -234,10 +252,30 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     QScxmlExecutableContent.EvaluatorInfo
       A new cute QScxmlExecutableContent::EvaluatorInfo around the copy Qt
       gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().evaluatorInfo(evaluatorId)': Qt has no 'evaluatorInfo' of
+      its own to run.
     """
+    #  QScxmlExecutableContent::EvaluatorInfo
+    #      QScxmlTableData::evaluatorInfo(QScxmlExecutableContent::
+    #      EvaluatorId evaluatorId) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'evaluatorInfo' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData13evaluatorInfoEi', evaluatorId,
+    )
+    return QScxmlExecutableContent.EvaluatorInfo._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def assignmentInfo(
       self,
       assignmentId: int,
@@ -246,8 +284,10 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     Qt's 'QScxmlExecutableContent::AssignmentInfo
     QScxmlTableData::assignmentInfo(QScxmlExecutableContent::EvaluatorId
     assignmentId) const', an abstract method: a class built on
-    QScxmlTableData writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QScxmlTableData writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmltabledata.html#assignmentInfo
@@ -264,10 +304,30 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     QScxmlExecutableContent.AssignmentInfo
       A new cute QScxmlExecutableContent::AssignmentInfo around the copy Qt
       gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().assignmentInfo(assignmentId)': Qt has no 'assignmentInfo'
+      of its own to run.
     """
+    #  QScxmlExecutableContent::AssignmentInfo
+    #      QScxmlTableData::assignmentInfo(QScxmlExecutableContent::
+    #      EvaluatorId assignmentId) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'assignmentInfo' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData14assignmentInfoEi', assignmentId,
+    )
+    return QScxmlExecutableContent.AssignmentInfo._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def foreachInfo(
       self,
       foreachId: int,
@@ -276,8 +336,10 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     Qt's 'QScxmlExecutableContent::ForeachInfo
     QScxmlTableData::foreachInfo(QScxmlExecutableContent::EvaluatorId
     foreachId) const', an abstract method: a class built on QScxmlTableData
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#foreachInfo
 
@@ -293,25 +355,65 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     QScxmlExecutableContent.ForeachInfo
       A new cute QScxmlExecutableContent::ForeachInfo around the copy Qt gave
       back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().foreachInfo(foreachId)': Qt has no 'foreachInfo' of its own
+      to run.
+    """
+    #  QScxmlExecutableContent::ForeachInfo
+    #      QScxmlTableData::foreachInfo(QScxmlExecutableContent::EvaluatorId
+    #      foreachId) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'foreachInfo' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData11foreachInfoEi', foreachId,
+    )
+    return QScxmlExecutableContent.ForeachInfo._cuteOwning(address)
+
+  @AbstractCute
   def initialSetup(self) -> int:
     """
     Qt's 'QScxmlExecutableContent::ContainerId
     QScxmlTableData::initialSetup() const', an abstract method: a class built
-    on QScxmlTableData writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QScxmlTableData writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#initialSetup
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().initialSetup()': Qt has no 'initialSetup' of its own to
+      run.
+    """
+    #  QScxmlExecutableContent::ContainerId QScxmlTableData::initialSetup()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'initialSetup' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK15QScxmlTableData12initialSetupEv')
+
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString QScxmlTableData::name() const', an abstract method: a class
-    built on QScxmlTableData writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QScxmlTableData writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#name
 
@@ -320,15 +422,30 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().name()': Qt has no 'name' of its own to run.
+    """
+    #  QString QScxmlTableData::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'name' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK15QScxmlTableData4nameEv')
+
+  @AbstractCute
   def stateMachineTable(self) -> Optional[int]:
     """
     Qt's 'const qint32 *QScxmlTableData::stateMachineTable() const', an
     abstract method: a class built on QScxmlTableData writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmltabledata.html#stateMachineTable
@@ -338,10 +455,27 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().stateMachineTable()': Qt has no 'stateMachineTable' of its
+      own to run.
     """
+    #  const qint32 *QScxmlTableData::stateMachineTable() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'stateMachineTable' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData17stateMachineTableEv',
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def serviceFactory(
       self,
       id: int,
@@ -349,8 +483,9 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QScxmlInvokableServiceFactory *QScxmlTableData::serviceFactory(int
     id) const', an abstract method: a class built on QScxmlTableData writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmltabledata.html#serviceFactory
@@ -367,7 +502,27 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     Optional[QScxmlInvokableServiceFactory]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlTableData,
+      as 'super().serviceFactory(id)': Qt has no 'serviceFactory' of its own
+      to run.
     """
+    #  QScxmlInvokableServiceFactory *QScxmlTableData::serviceFactory(int id)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'serviceFactory' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData14serviceFactoryEi', id,
+    )
+    from . import QScxmlInvokableServiceFactory
+    return QScxmlInvokableServiceFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -136,13 +136,15 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString QDesignerMetaDataBaseItemInterface::name() const', an
     abstract method: a class built on QDesignerMetaDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#name
@@ -152,16 +154,34 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseItemInterface, as 'super().name()': Qt has no
+      'name' of its own to run.
+    """
+    #  QString QDesignerMetaDataBaseItemInterface::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseItemInterface has no 'name'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerMetaDataBaseItemInterface4nameEv',
+    )
+
+  @AbstractCute
   def tabOrder(self) -> QList[QWidget]:
     """
     Qt's 'QList<QWidget *> QDesignerMetaDataBaseItemInterface::tabOrder()
     const', an abstract method: a class built on
     QDesignerMetaDataBaseItemInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#tabOrder
@@ -171,33 +191,74 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     QList[QWidget]
       A new cute list around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseItemInterface, as 'super().tabOrder()': Qt has no
+      'tabOrder' of its own to run.
+    """
+    #  QList<QWidget *> QDesignerMetaDataBaseItemInterface::tabOrder() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseItemInterface has no
+      'tabOrder' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK34QDesignerMetaDataBaseItemInterface8tabOrderEv',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteOwning(address)
+
+  @AbstractCute
   def enabled(self) -> bool:
     """
     Qt's 'bool QDesignerMetaDataBaseItemInterface::enabled() const', an
     abstract method: a class built on QDesignerMetaDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#enabled
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseItemInterface, as 'super().enabled()': Qt has no
+      'enabled' of its own to run.
     """
+    #  bool QDesignerMetaDataBaseItemInterface::enabled() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseItemInterface has no
+      'enabled' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK34QDesignerMetaDataBaseItemInterface7enabledEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def setName(self, name: str) -> None:
     """
     Qt's 'void QDesignerMetaDataBaseItemInterface::setName(const QString
     &name)', an abstract method: a class built on
     QDesignerMetaDataBaseItemInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#setName
@@ -207,17 +268,37 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseItemInterface, as 'super().setName(name)': Qt has
+      no 'setName' of its own to run.
     """
+    #  void QDesignerMetaDataBaseItemInterface::setName(const QString &name)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseItemInterface has no
+      'setName' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerMetaDataBaseItemInterface7setNameERK7QString',
+        name,
+    )
 
   @overload(QList[QWidget])
-  @abstract
+  @AbstractCute
   def setTabOrder(self, tabOrder: QList[QWidget]) -> None:
     """
     Qt's 'void QDesignerMetaDataBaseItemInterface::setTabOrder(const
     QList<QWidget *> &tabOrder)', an abstract method: a class built on
     QDesignerMetaDataBaseItemInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html
@@ -229,16 +310,39 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseItemInterface, as 'super().setTabOrder(tabOrder)':
+      Qt has no 'setTabOrder' of its own to run.
     """
+    #  void QDesignerMetaDataBaseItemInterface::setTabOrder(const
+    #      QList<QWidget *> &tabOrder)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseItemInterface has no
+      'setTabOrder' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerMetaDataBaseItemInterface11setTabOrderERK5QLis'
+        'tIP7QWidgetE',
+        self._valueOf(tabOrder),
+    )
 
   @overload(bool)
-  @abstract
+  @AbstractCute
   def setEnabled(self, b: bool) -> None:
     """
     Qt's 'void QDesignerMetaDataBaseItemInterface::setEnabled(bool b)', an
     abstract method: a class built on QDesignerMetaDataBaseItemInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#setEnabled
@@ -248,7 +352,25 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
     b : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMetaDataBaseItemInterface, as 'super().setEnabled(b)': Qt has
+      no 'setEnabled' of its own to run.
     """
+    #  void QDesignerMetaDataBaseItemInterface::setEnabled(bool b)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMetaDataBaseItemInterface has no
+      'setEnabled' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN34QDesignerMetaDataBaseItemInterface10setEnabledEb', b,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -129,7 +129,7 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, str)
   @overload(NoneType, str)
-  @abstract
+  @AbstractCute
   def extension(
       self,
       object: Optional[QObject],
@@ -138,9 +138,10 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QObject *QAbstractExtensionManager::extension(QObject *object,
     const QString &iid) const', an abstract method: a class built on
-    QAbstractExtensionManager writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractExtensionManager writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractextensionmanager.html#extension
@@ -161,7 +162,30 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     Optional[QObject]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractExtensionManager, as 'super().extension(object, iid)': Qt has
+      no 'extension' of its own to run.
     """
+    #  QObject *QAbstractExtensionManager::extension(QObject *object, const
+    #      QString &iid) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractExtensionManager has no 'extension' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QAbstractExtensionManager',
+        'ritual_ZNK25QAbstractExtensionManager9extensionEP7QObjectRK7QStrin'
+        'g',
+        self._addressOf(object), iid,
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,7 +240,7 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
   @overload(QAbstractExtensionFactory, str)
   @overload(NoneType, str)
-  @abstract
+  @AbstractCute
   def registerExtensions(
       self,
       factory: Optional[QAbstractExtensionFactory],
@@ -226,9 +250,10 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     QAbstractExtensionManager::registerExtensions(QAbstractExtensionFactory
     *factory, const QString &iid)', an abstract method: a class built on
-    QAbstractExtensionManager writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractExtensionManager writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractextensionmanager.html#registerExtensions
@@ -242,11 +267,33 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
     iid : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractExtensionManager, as 'super().registerExtensions(factory,
+      iid)': Qt has no 'registerExtensions' of its own to run.
     """
+    #  void QAbstractExtensionManager::registerExtensions(
+    #      QAbstractExtensionFactory *factory, const QString &iid)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractExtensionManager has no
+      'registerExtensions' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self._callAs(
+        'QAbstractExtensionManager',
+        'ritual_ZN25QAbstractExtensionManager18registerExtensionsEP25QAbstr'
+        'actExtensionFactoryRK7QString',
+        self._addressOf(factory, 'QAbstractExtensionFactory'), iid,
+    )
 
   @overload(QAbstractExtensionFactory, str)
   @overload(NoneType, str)
-  @abstract
+  @AbstractCute
   def unregisterExtensions(
       self,
       factory: Optional[QAbstractExtensionFactory],
@@ -256,9 +303,10 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     QAbstractExtensionManager::unregisterExtensions(QAbstractExtensionFactory
     *factory, const QString &iid)', an abstract method: a class built on
-    QAbstractExtensionManager writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QAbstractExtensionManager writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractextensionmanager.html
@@ -272,4 +320,26 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
     iid : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractExtensionManager, as 'super().unregisterExtensions(factory,
+      iid)': Qt has no 'unregisterExtensions' of its own to run.
     """
+    #  void QAbstractExtensionManager::unregisterExtensions(
+    #      QAbstractExtensionFactory *factory, const QString &iid)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractExtensionManager has no
+      'unregisterExtensions' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self._callAs(
+        'QAbstractExtensionManager',
+        'ritual_ZN25QAbstractExtensionManager20unregisterExtensionsEP25QAbs'
+        'tractExtensionFactoryRK7QString',
+        self._addressOf(factory, 'QAbstractExtensionFactory'), iid,
+    )

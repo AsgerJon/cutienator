@@ -118,6 +118,11 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSManagedValue'
 
+  #  Qt's '~QJSManagedValue()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QJSManagedValue behind a cute one
+  #  a program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN15QJSManagedValueD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -939,8 +944,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   @overload(QJSValue, NoneType)
   def __init__(self, value: QJSValue, engine: Optional[QJSEngine]) -> None:
     """
-    Notes what was given, for Qt's 'QJSManagedValue::QJSManagedValue(QJSValue
-    value, QJSEngine *engine)', which is called at the first use.
+    Calls Qt's 'QJSManagedValue::QJSManagedValue(QJSValue value, QJSEngine
+    *engine)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsmanagedvalue.html#QJSManagedValue
@@ -961,6 +966,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN15QJSManagedValueC1E8QJSValueP9QJSEngine',
         self._valueOf(value), self._addressOf(engine),
     ))
+    self._getUglySide()
 
   @overload(QJSPrimitiveValue, QJSEngine)
   @overload(QJSPrimitiveValue, NoneType)
@@ -970,9 +976,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       engine: Optional[QJSEngine],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QJSManagedValue::QJSManagedValue(const
-    QJSPrimitiveValue &value, QJSEngine *engine)', which is called at the
-    first use.
+    Calls Qt's 'QJSManagedValue::QJSManagedValue(const QJSPrimitiveValue
+    &value, QJSEngine *engine)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsmanagedvalue.html#QJSManagedValue
@@ -995,13 +1001,15 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QJSManagedValueC1ERK17QJSPrimitiveValueP9QJSEngine',
         self._valueOf(value), self._addressOf(engine),
     ))
+    self._getUglySide()
 
   @overload(QVariant, QJSEngine)
   @overload(QVariant, NoneType)
   def __init__(self, variant: QVariant, engine: Optional[QJSEngine]) -> None:
     """
-    Notes what was given, for Qt's 'QJSManagedValue::QJSManagedValue(const
-    QVariant &variant, QJSEngine *engine)', which is called at the first use.
+    Calls Qt's 'QJSManagedValue::QJSManagedValue(const QVariant &variant,
+    QJSEngine *engine)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsmanagedvalue.html#QJSManagedValue
@@ -1023,13 +1031,15 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN15QJSManagedValueC1ERK8QVariantP9QJSEngine',
         self._valueOf(variant), self._addressOf(engine),
     ))
+    self._getUglySide()
 
   @overload(str, QJSEngine)
   @overload(str, NoneType)
   def __init__(self, string: str, engine: Optional[QJSEngine]) -> None:
     """
-    Notes what was given, for Qt's 'QJSManagedValue::QJSManagedValue(const
-    QString &string, QJSEngine *engine)', which is called at the first use.
+    Calls Qt's 'QJSManagedValue::QJSManagedValue(const QString &string,
+    QJSEngine *engine)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsmanagedvalue.html#QJSManagedValue
@@ -1050,6 +1060,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN15QJSManagedValueC1ERK7QStringP9QJSEngine',
         string, self._addressOf(engine),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

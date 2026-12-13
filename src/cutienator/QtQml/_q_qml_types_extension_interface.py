@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -156,13 +156,14 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def registerTypes(self, uri: Optional[str]) -> None:
     """
     Qt's 'void QQmlTypesExtensionInterface::registerTypes(const char *uri)',
     an abstract method: a class built on QQmlTypesExtensionInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmltypesextensioninterface.html#registerTypes
@@ -173,4 +174,24 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
     uri : Optional[str]
       The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
       where Qt hands no text.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlTypesExtensionInterface, as 'super().registerTypes(uri)': Qt has no
+      'registerTypes' of its own to run.
     """
+    #  void QQmlTypesExtensionInterface::registerTypes(const char *uri)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlTypesExtensionInterface has no
+      'registerTypes' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self._callAs(
+        'QQmlTypesExtensionInterface',
+        'ritual_ZN27QQmlTypesExtensionInterface13registerTypesEPKc',
+        self._bytesOf(uri),
+    )

@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QLocale, QMap, QObject
 from . import QGeoRouteReply, QGeoRouteRequest
@@ -77,8 +77,8 @@ class QGeoRoutingManagerEngine(QObject):
   What to expect
   --------------
 
-  - The C++ QGeoRoutingManagerEngine is created at the first use, not by
-    'QGeoRoutingManagerEngine(...)'.
+  - The C++ QGeoRoutingManagerEngine is created by
+    'QGeoRoutingManagerEngine(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -639,9 +639,9 @@ class QGeoRoutingManagerEngine(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QGeoRoutingManagerEngine::QGeoRoutingManagerEngine(const QVariantMap
-    &parameters, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QGeoRoutingManagerEngine::QGeoRoutingManagerEngine(const
+    QVariantMap &parameters, QObject *parent)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoroutingmanagerengine.html
@@ -688,7 +688,7 @@ class QGeoRoutingManagerEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGeoRouteRequest)
-  @abstract
+  @AbstractCute
   def calculateRoute(
       self,
       request: QGeoRouteRequest,
@@ -696,8 +696,10 @@ class QGeoRoutingManagerEngine(QObject):
     """
     Qt's 'QGeoRouteReply *QGeoRoutingManagerEngine::calculateRoute(const
     QGeoRouteRequest &request)', an abstract method: a class built on
-    QGeoRoutingManagerEngine writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QGeoRoutingManagerEngine writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoroutingmanagerengine.html#calculateRoute
@@ -715,7 +717,28 @@ class QGeoRoutingManagerEngine(QObject):
     Optional[QGeoRouteReply]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGeoRoutingManagerEngine, as 'super().calculateRoute(request)': Qt has
+      no 'calculateRoute' of its own to run.
     """
+    #  QGeoRouteReply *QGeoRoutingManagerEngine::calculateRoute(const
+    #      QGeoRouteRequest &request)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGeoRoutingManagerEngine has no 'calculateRoute'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN24QGeoRoutingManagerEngine14calculateRouteERK16QGeoRouteR'
+        'equest',
+        self._valueOf(request),
+    )
+    return QGeoRouteReply._cuteAt(address)
 
   @overload(QGeoRoute, QGeoCoordinate)
   def updateRoute(
@@ -793,7 +816,7 @@ class QGeoRoutingManagerEngine(QObject):
       self,
       reply: Optional[QGeoRouteReply],
       error: QGeoRouteReply.Error,
-      errorString: str = '',
+      errorString: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QGeoRoutingManagerEngine::errorOccurred(QGeoRouteReply
@@ -812,9 +835,10 @@ class QGeoRoutingManagerEngine(QObject):
     error : QGeoRouteReply.Error
       Passed on as its number.
 
-    errorString : str
+    errorString : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QGeoRoutingManagerEngine::errorOccurred(QGeoRouteReply *reply,
     #      QGeoRouteReply::Error error, const QString &errorString)

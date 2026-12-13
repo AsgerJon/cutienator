@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -192,27 +192,46 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def count(self) -> int:
     """
     Qt's 'int QDesignerMemberSheetExtension::count() const', an abstract
     method: a class built on QDesignerMemberSheetExtension writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#count
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().count()': Qt has no 'count'
+      of its own to run.
     """
+    #  int QDesignerMemberSheetExtension::count() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'count' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension5countEv',
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def indexOf(self, name: str) -> int:
     """
     Qt's 'int QDesignerMemberSheetExtension::indexOf(const QString &name)
     const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#indexOf
@@ -222,17 +241,35 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().indexOf(name)': Qt has no
+      'indexOf' of its own to run.
     """
+    #  int QDesignerMemberSheetExtension::indexOf(const QString &name) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'indexOf' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension7indexOfERK7QString', name,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def memberName(self, index: int) -> str:
     """
     Qt's 'QString QDesignerMemberSheetExtension::memberName(int index)
     const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#memberName
@@ -248,17 +285,35 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().memberName(index)': Qt has
+      no 'memberName' of its own to run.
     """
+    #  QString QDesignerMemberSheetExtension::memberName(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'memberName'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension10memberNameEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def memberGroup(self, index: int) -> str:
     """
     Qt's 'QString QDesignerMemberSheetExtension::memberGroup(int index)
     const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#memberGroup
@@ -274,16 +329,35 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().memberGroup(index)': Qt has
+      no 'memberGroup' of its own to run.
     """
+    #  QString QDesignerMemberSheetExtension::memberGroup(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no
+      'memberGroup' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension11memberGroupEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isVisible(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerMemberSheetExtension::isVisible(int index) const', an
     abstract method: a class built on QDesignerMemberSheetExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#isVisible
@@ -293,16 +367,34 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().isVisible(index)': Qt has no
+      'isVisible' of its own to run.
     """
+    #  bool QDesignerMemberSheetExtension::isVisible(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'isVisible'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension9isVisibleEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isSignal(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerMemberSheetExtension::isSignal(int index) const', an
     abstract method: a class built on QDesignerMemberSheetExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#isSignal
@@ -312,16 +404,34 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().isSignal(index)': Qt has no
+      'isSignal' of its own to run.
     """
+    #  bool QDesignerMemberSheetExtension::isSignal(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'isSignal'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension8isSignalEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isSlot(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerMemberSheetExtension::isSlot(int index) const', an
     abstract method: a class built on QDesignerMemberSheetExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#isSlot
@@ -331,17 +441,35 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().isSlot(index)': Qt has no
+      'isSlot' of its own to run.
     """
+    #  bool QDesignerMemberSheetExtension::isSlot(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'isSlot' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension6isSlotEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def inheritedFromWidget(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerMemberSheetExtension::inheritedFromWidget(int index)
     const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html
@@ -351,17 +479,38 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().inheritedFromWidget(index)':
+      Qt has no 'inheritedFromWidget' of its own to run.
     """
+    #  bool QDesignerMemberSheetExtension::inheritedFromWidget(int index)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no
+      'inheritedFromWidget' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension19inheritedFromWidgetEi',
+        index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def declaredInClass(self, index: int) -> str:
     """
     Qt's 'QString QDesignerMemberSheetExtension::declaredInClass(int index)
     const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#declaredInClass
@@ -377,16 +526,37 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().declaredInClass(index)': Qt
+      has no 'declaredInClass' of its own to run.
     """
+    #  QString QDesignerMemberSheetExtension::declaredInClass(int index)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no
+      'declaredInClass' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension15declaredInClassEi',
+        index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def signature(self, index: int) -> str:
     """
     Qt's 'QString QDesignerMemberSheetExtension::signature(int index) const',
     an abstract method: a class built on QDesignerMemberSheetExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#signature
@@ -402,17 +572,35 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().signature(index)': Qt has no
+      'signature' of its own to run.
     """
+    #  QString QDesignerMemberSheetExtension::signature(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'signature'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension9signatureEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def parameterTypes(self, index: int) -> QList[QByteArray]:
     """
     Qt's 'QList<QByteArray> QDesignerMemberSheetExtension::parameterTypes(int
     index) const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#parameterTypes
@@ -428,17 +616,39 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().parameterTypes(index)': Qt
+      has no 'parameterTypes' of its own to run.
     """
+    #  QList<QByteArray> QDesignerMemberSheetExtension::parameterTypes(int
+    #      index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no
+      'parameterTypes' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension14parameterTypesEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def parameterNames(self, index: int) -> QList[QByteArray]:
     """
     Qt's 'QList<QByteArray> QDesignerMemberSheetExtension::parameterNames(int
     index) const', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#parameterNames
@@ -454,21 +664,43 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().parameterNames(index)': Qt
+      has no 'parameterNames' of its own to run.
     """
+    #  QList<QByteArray> QDesignerMemberSheetExtension::parameterNames(int
+    #      index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no
+      'parameterNames' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK29QDesignerMemberSheetExtension14parameterNamesEi', index,
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, str)
-  @abstract
+  @AbstractCute
   def setMemberGroup(self, index: int, group: str) -> None:
     """
     Qt's 'void QDesignerMemberSheetExtension::setMemberGroup(int index, const
     QString &group)', an abstract method: a class built on
-    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#setMemberGroup
@@ -481,16 +713,38 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     group : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().setMemberGroup(index,
+      group)': Qt has no 'setMemberGroup' of its own to run.
     """
+    #  void QDesignerMemberSheetExtension::setMemberGroup(int index, const
+    #      QString &group)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no
+      'setMemberGroup' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN29QDesignerMemberSheetExtension14setMemberGroupEiRK7QStri'
+        'ng',
+        index, group,
+    )
 
   @overload(int, bool)
-  @abstract
+  @AbstractCute
   def setVisible(self, index: int, b: bool) -> None:
     """
     Qt's 'void QDesignerMemberSheetExtension::setVisible(int index, bool b)',
     an abstract method: a class built on QDesignerMemberSheetExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#setVisible
@@ -503,7 +757,24 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
 
     b : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerMemberSheetExtension, as 'super().setVisible(index, b)': Qt
+      has no 'setVisible' of its own to run.
     """
+    #  void QDesignerMemberSheetExtension::setVisible(int index, bool b)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerMemberSheetExtension has no 'setVisible'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN29QDesignerMemberSheetExtension10setVisibleEib', index, b,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

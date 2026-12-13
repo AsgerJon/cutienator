@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringConverterBase
 
@@ -474,6 +474,10 @@ class QTextCodec(QStringConverterBase):
       ),
   }
 
+  #  Python never removes a C++ QTextCodec. The ritual of the class it is
+  #  built on removes an object of that class alone, and is not inherited.
+  __delete_ritual__ = None
+
   #  Fallback Variables
 
   #  Private Variables
@@ -749,12 +753,14 @@ class QTextCodec(QStringConverterBase):
     from . import QTextEncoder
     return QTextEncoder._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def name(self) -> QByteArray:
     """
     Qt's 'QByteArray QTextCodec::name() const', an abstract method: a class
-    built on QTextCodec writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QTextCodec writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#name
 
@@ -763,7 +769,23 @@ class QTextCodec(QStringConverterBase):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QTextCodec, as
+      'super().name()': Qt has no 'name' of its own to run.
     """
+    #  QByteArray QTextCodec::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextCodec has no 'name' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QTextCodec4nameEv')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   def aliases(self) -> QList[QByteArray]:
     """
@@ -785,25 +807,43 @@ class QTextCodec(QStringConverterBase):
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def mibEnum(self) -> int:
     """
     Qt's 'int QTextCodec::mibEnum() const', an abstract method: a class built
-    on QTextCodec writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QTextCodec writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#mibEnum
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QTextCodec, as
+      'super().mibEnum()': Qt has no 'mibEnum' of its own to run.
     """
+    #  int QTextCodec::mibEnum() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextCodec has no 'mibEnum' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK10QTextCodec7mibEnumEv')
 
   @overload(bytes, int)
   @overload(bytes, NoneType)
-  @abstract
+  @AbstractCute
   def convertToUnicode(self, in_: bytes, state: Optional[int]) -> str:
     """
     Qt's 'QString QTextCodec::convertToUnicode(const char *in, int length,
     ConverterState *state) const', an abstract method: a class built on
-    QTextCodec writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QTextCodec writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#convertToUnicode
 
@@ -822,11 +862,31 @@ class QTextCodec(QStringConverterBase):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QTextCodec, as
+      'super().convertToUnicode(in_, state)': Qt has no 'convertToUnicode' of
+      its own to run.
     """
+    #  QString QTextCodec::convertToUnicode(const char *in, int length,
+    #      ConverterState *state) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextCodec has no 'convertToUnicode' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterB'
+        'ase5StateE',
+        in_, len(in_), state,
+    )
 
   @overload(object, int, int)
   @overload(object, int, NoneType)
-  @abstract
+  @AbstractCute
   def convertFromUnicode(
       self,
       in_: Optional[QChar],
@@ -836,8 +896,10 @@ class QTextCodec(QStringConverterBase):
     """
     Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in, int
     length, ConverterState *state) const', an abstract method: a class built
-    on QTextCodec writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QTextCodec writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#convertFromUnicode
 
@@ -860,7 +922,29 @@ class QTextCodec(QStringConverterBase):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QTextCodec, as
+      'super().convertFromUnicode(in_, length, state)': Qt has no
+      'convertFromUnicode' of its own to run.
     """
+    #  QByteArray QTextCodec::convertFromUnicode(const QChar *in, int length,
+    #      ConverterState *state) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextCodec has no 'convertFromUnicode' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringCon'
+        'verterBase5StateE',
+        self._addressOf(in_), length, state,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import ast
 import os
+import re
 import textwrap
 from typing import TYPE_CHECKING
 
@@ -590,6 +591,7 @@ class PackageGenerator:
     kept, keptNames = (set(), dict()) if folders else (
         self._getKeptLateNames())
     found = dict(keptNames)  # type: Dict[Key, str]
+    stems = set()  # type: Set[str]
     for part, name in self.getCuteNames():
       if part != partName:
         continue
@@ -599,12 +601,62 @@ class PackageGenerator:
       stem = viewer.getFileStem(name)
       if stem in kept:
         continue
+      stems.add(stem)
       lateName = name.replace('::', '.')
       if name in shared:
         lateName = '%s:%s' % (partName, lateName)
       if lateName != cuteName.getPythonName():
         found[stem, cuteName.getLocalName()] = lateName
+    #  A class a hand wrote inside a class file, which the tree knows
+    #  nothing of, goes by what its own body says as well.
+    for key, lateName in self._getInnerHandLateNames(folders, stems):
+      found.setdefault(key, lateName)
     return {key: found[key] for key in sorted(found)}
+
+  def _getInnerHandLateNames(
+      self,
+      folders: Tuple[str, ...],
+      stems: Set[str],
+  ) -> List[Tuple[Key, str]]:
+    """
+    Gives the name each class goes by that a hand wrote inside a class
+    file ClassGenerator writes, by the stem of the file and its
+    qualified name, read from the bodies of the class files in the
+    folder of 'ClassGenerator.setKeptFolder': a class inside another
+    whose own '__qt_class__' names it, as the hand's
+    'QByteArray.const_reverse_iterator', C++'s 'std::reverse_iterator',
+    which the tree has as no class. 'getLateNames' takes each the tree
+    did not give already. Nothing where no folder is set.
+
+    Parameters
+    ----------
+
+    folders : Tuple[str, ...]
+      The folders of the package of the namespace, inside the folder of
+      the part; see 'getSpaceFolders'.
+
+    stems : Set[str]
+      The stems of the class files of that package.
+    """
+    keptFolder = ClassGenerator.getKeptFolder()
+    if keptFolder is None:
+      return []
+    found = []  # type: List[Tuple[Key, str]]
+    for stem in sorted(stems):
+      classFile = os.path.join(
+          keptFolder, self.getPartName(), *folders, '%s.py' % stem)
+      if not os.path.isfile(classFile):
+        continue
+      with open(classFile) as file:
+        text = file.read()
+      #  Only a class inside another names its class of Qt this deep.
+      if re.search(r"^ {4,}__qt_class__ = ", text, re.M) is None:
+        continue
+      body = ast.parse(text, classFile).body
+      for qualName, lateName in self._readLateNames(body, ()):
+        if '.' in qualName:
+          found.append(((stem, qualName), lateName))
+    return found
 
   def _getKeptLateNames(self) -> Tuple[Set[str], Dict[Key, str]]:
     """Gives the stem of each file a hand wrote whole, as

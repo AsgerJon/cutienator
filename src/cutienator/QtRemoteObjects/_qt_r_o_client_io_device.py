@@ -11,9 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QRemoteObjectNode, QtROIoDeviceBase
@@ -68,8 +68,8 @@ class QtROClientIoDevice(QtROIoDeviceBase):
   What to expect
   --------------
 
-  - The C++ QtROClientIoDevice is created at the first use, not by
-    'QtROClientIoDevice(...)'.
+  - The C++ QtROClientIoDevice is created by 'QtROClientIoDevice(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -288,9 +288,8 @@ class QtROClientIoDevice(QtROIoDeviceBase):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QtROClientIoDevice::QtROClientIoDevice(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QtROClientIoDevice::QtROClientIoDevice(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientiodevice.html#QtROClientIoDevice
@@ -340,17 +339,33 @@ class QtROClientIoDevice(QtROIoDeviceBase):
         'ritual_ZN18QtROClientIoDevice20disconnectFromServerEv',
     )
 
-  @abstract
+  @AbstractCute
   def connectToServer(self) -> None:
     """
     Qt's 'void QtROClientIoDevice::connectToServer()', an abstract method: a
     class built on QtROClientIoDevice writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientiodevice.html#connectToServer
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QtROClientIoDevice, as 'super().connectToServer()': Qt has no
+      'connectToServer' of its own to run.
     """
+    #  void QtROClientIoDevice::connectToServer()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QtROClientIoDevice has no 'connectToServer' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN18QtROClientIoDevice15connectToServerEv')
 
   @overload(THIS)
   @overload(NoneType)
@@ -375,14 +390,33 @@ class QtROClientIoDevice(QtROIoDeviceBase):
         self._addressOf(a0),
     )
 
-  @abstract
+  @AbstractCute
   def doDisconnectFromServer(self) -> None:
     """
     Qt's 'void QtROClientIoDevice::doDisconnectFromServer()', an abstract
     method: a class built on QtROClientIoDevice writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientiodevice.html#doDisconnectFromServer
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QtROClientIoDevice, as 'super().doDisconnectFromServer()': Qt has no
+      'doDisconnectFromServer' of its own to run.
     """
+    #  void QtROClientIoDevice::doDisconnectFromServer()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QtROClientIoDevice has no
+      'doDisconnectFromServer' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN18QtROClientIoDevice22doDisconnectFromServerEv',
+    )

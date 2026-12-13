@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -216,27 +216,46 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def count(self) -> int:
     """
     Qt's 'int QDesignerPropertySheetExtension::count() const', an abstract
     method: a class built on QDesignerPropertySheetExtension writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#count
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().count()': Qt has no
+      'count' of its own to run.
     """
+    #  int QDesignerPropertySheetExtension::count() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no 'count' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension5countEv',
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def indexOf(self, name: str) -> int:
     """
     Qt's 'int QDesignerPropertySheetExtension::indexOf(const QString &name)
     const', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#indexOf
@@ -246,17 +265,37 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().indexOf(name)': Qt has no
+      'indexOf' of its own to run.
     """
+    #  int QDesignerPropertySheetExtension::indexOf(const QString &name)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no 'indexOf'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension7indexOfERK7QString',
+        name,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def propertyName(self, index: int) -> str:
     """
     Qt's 'QString QDesignerPropertySheetExtension::propertyName(int index)
     const', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#propertyName
@@ -272,17 +311,36 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().propertyName(index)': Qt
+      has no 'propertyName' of its own to run.
     """
+    #  QString QDesignerPropertySheetExtension::propertyName(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'propertyName' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension12propertyNameEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def propertyGroup(self, index: int) -> str:
     """
     Qt's 'QString QDesignerPropertySheetExtension::propertyGroup(int index)
     const', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#propertyGroup
@@ -298,16 +356,38 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().propertyGroup(index)': Qt
+      has no 'propertyGroup' of its own to run.
     """
+    #  QString QDesignerPropertySheetExtension::propertyGroup(int index)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'propertyGroup' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension13propertyGroupEi',
+        index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def hasReset(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerPropertySheetExtension::hasReset(int index) const',
     an abstract method: a class built on QDesignerPropertySheetExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#hasReset
@@ -317,16 +397,35 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().hasReset(index)': Qt has
+      no 'hasReset' of its own to run.
     """
+    #  bool QDesignerPropertySheetExtension::hasReset(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no 'hasReset'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension8hasResetEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isVisible(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerPropertySheetExtension::isVisible(int index) const',
     an abstract method: a class built on QDesignerPropertySheetExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isVisible
@@ -336,17 +435,36 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().isVisible(index)': Qt has
+      no 'isVisible' of its own to run.
     """
+    #  bool QDesignerPropertySheetExtension::isVisible(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'isVisible' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension9isVisibleEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isAttribute(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerPropertySheetExtension::isAttribute(int index)
     const', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isAttribute
@@ -356,17 +474,36 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().isAttribute(index)': Qt
+      has no 'isAttribute' of its own to run.
     """
+    #  bool QDesignerPropertySheetExtension::isAttribute(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'isAttribute' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension11isAttributeEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def property(self, index: int) -> QVariant:
     """
     Qt's 'QVariant QDesignerPropertySheetExtension::property(int index)
     const', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#property
@@ -382,16 +519,37 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().property(index)': Qt has
+      no 'property' of its own to run.
     """
+    #  QVariant QDesignerPropertySheetExtension::property(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no 'property'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension8propertyEi', index,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isChanged(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerPropertySheetExtension::isChanged(int index) const',
     an abstract method: a class built on QDesignerPropertySheetExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isChanged
@@ -401,16 +559,36 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().isChanged(index)': Qt has
+      no 'isChanged' of its own to run.
     """
+    #  bool QDesignerPropertySheetExtension::isChanged(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'isChanged' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension9isChangedEi', index,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def isEnabled(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerPropertySheetExtension::isEnabled(int index) const',
     an abstract method: a class built on QDesignerPropertySheetExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#isEnabled
@@ -420,21 +598,40 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().isEnabled(index)': Qt has
+      no 'isEnabled' of its own to run.
     """
+    #  bool QDesignerPropertySheetExtension::isEnabled(int index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'isEnabled' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerPropertySheetExtension9isEnabledEi', index,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, str)
-  @abstract
+  @AbstractCute
   def setPropertyGroup(self, index: int, group: str) -> None:
     """
     Qt's 'void QDesignerPropertySheetExtension::setPropertyGroup(int index,
     const QString &group)', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html
@@ -447,16 +644,39 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     group : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().setPropertyGroup(index,
+      group)': Qt has no 'setPropertyGroup' of its own to run.
     """
+    #  void QDesignerPropertySheetExtension::setPropertyGroup(int index,
+    #      const QString &group)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'setPropertyGroup' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN31QDesignerPropertySheetExtension16setPropertyGroupEiRK7Q'
+        'String',
+        index, group,
+    )
 
   @overload(int, bool)
-  @abstract
+  @AbstractCute
   def setVisible(self, index: int, b: bool) -> None:
     """
     Qt's 'void QDesignerPropertySheetExtension::setVisible(int index, bool
     b)', an abstract method: a class built on QDesignerPropertySheetExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setVisible
@@ -469,16 +689,37 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     b : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().setVisible(index, b)': Qt
+      has no 'setVisible' of its own to run.
     """
+    #  void QDesignerPropertySheetExtension::setVisible(int index, bool b)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'setVisible' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN31QDesignerPropertySheetExtension10setVisibleEib',
+        index, b,
+    )
 
   @overload(int, bool)
-  @abstract
+  @AbstractCute
   def setAttribute(self, index: int, b: bool) -> None:
     """
     Qt's 'void QDesignerPropertySheetExtension::setAttribute(int index, bool
     b)', an abstract method: a class built on QDesignerPropertySheetExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setAttribute
@@ -491,17 +732,37 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     b : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().setAttribute(index, b)':
+      Qt has no 'setAttribute' of its own to run.
     """
+    #  void QDesignerPropertySheetExtension::setAttribute(int index, bool b)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'setAttribute' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN31QDesignerPropertySheetExtension12setAttributeEib',
+        index, b,
+    )
 
   @overload(int, QVariant)
-  @abstract
+  @AbstractCute
   def setProperty(self, index: int, value: QVariant) -> None:
     """
     Qt's 'void QDesignerPropertySheetExtension::setProperty(int index, const
     QVariant &value)', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setProperty
@@ -515,17 +776,39 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().setProperty(index,
+      value)': Qt has no 'setProperty' of its own to run.
     """
+    #  void QDesignerPropertySheetExtension::setProperty(int index, const
+    #      QVariant &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'setProperty' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN31QDesignerPropertySheetExtension11setPropertyEiRK8QVaria'
+        'nt',
+        index, self._valueOf(value),
+    )
 
   @overload(int, bool)
-  @abstract
+  @AbstractCute
   def setChanged(self, index: int, changed: bool) -> None:
     """
     Qt's 'void QDesignerPropertySheetExtension::setChanged(int index, bool
     changed)', an abstract method: a class built on
-    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerPropertySheetExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#setChanged
@@ -538,7 +821,27 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     changed : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().setChanged(index,
+      changed)': Qt has no 'setChanged' of its own to run.
     """
+    #  void QDesignerPropertySheetExtension::setChanged(int index, bool
+    #      changed)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no
+      'setChanged' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN31QDesignerPropertySheetExtension10setChangedEib',
+        index, changed,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,13 +892,14 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def reset(self, index: int) -> bool:
     """
     Qt's 'bool QDesignerPropertySheetExtension::reset(int index)', an
     abstract method: a class built on QDesignerPropertySheetExtension writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerpropertysheetextension.html#reset
@@ -605,4 +909,21 @@ class QDesignerPropertySheetExtension(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPropertySheetExtension, as 'super().reset(index)': Qt has no
+      'reset' of its own to run.
     """
+    #  bool QDesignerPropertySheetExtension::reset(int index)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPropertySheetExtension has no 'reset' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN31QDesignerPropertySheetExtension5resetEi', index,
+    )

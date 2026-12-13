@@ -10,9 +10,9 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QAccessible
 
@@ -236,38 +236,76 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def selectionCount(self) -> int:
     """
     Qt's 'int QAccessibleTextInterface::selectionCount() const', an abstract
     method: a class built on QAccessibleTextInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#selectionCount
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().selectionCount()': Qt has no
+      'selectionCount' of its own to run.
+    """
+    #  int QAccessibleTextInterface::selectionCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'selectionCount'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface14selectionCountEv',
+    )
+
+  @AbstractCute
   def cursorPosition(self) -> int:
     """
     Qt's 'int QAccessibleTextInterface::cursorPosition() const', an abstract
     method: a class built on QAccessibleTextInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#cursorPosition
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().cursorPosition()': Qt has no
+      'cursorPosition' of its own to run.
     """
+    #  int QAccessibleTextInterface::cursorPosition() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'cursorPosition'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface14cursorPositionEv',
+    )
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def text(self, startOffset: int, endOffset: int) -> str:
     """
     Qt's 'QString QAccessibleTextInterface::text(int startOffset, int
     endOffset) const', an abstract method: a class built on
-    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qaccessibletextinterface.html#text
 
@@ -285,7 +323,26 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().text(startOffset, endOffset)': Qt
+      has no 'text' of its own to run.
     """
+    #  QString QAccessibleTextInterface::text(int startOffset, int endOffset)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'text' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface4textEii',
+        startOffset, endOffset,
+    )
 
   @overload(int, QAccessible.TextBoundaryType)
   def textBeforeOffset(
@@ -434,26 +491,45 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     )
     return given, startOffset.value, endOffset.value
 
-  @abstract
+  @AbstractCute
   def characterCount(self) -> int:
     """
     Qt's 'int QAccessibleTextInterface::characterCount() const', an abstract
     method: a class built on QAccessibleTextInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#characterCount
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().characterCount()': Qt has no
+      'characterCount' of its own to run.
     """
+    #  int QAccessibleTextInterface::characterCount() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'characterCount'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface14characterCountEv',
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def characterRect(self, offset: int) -> QRect:
     """
     Qt's 'QRect QAccessibleTextInterface::characterRect(int offset) const',
     an abstract method: a class built on QAccessibleTextInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#characterRect
@@ -469,16 +545,37 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().characterRect(offset)': Qt has no
+      'characterRect' of its own to run.
     """
+    #  QRect QAccessibleTextInterface::characterRect(int offset) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'characterRect'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface13characterRectEi', offset,
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   @overload(QPoint)
-  @abstract
+  @AbstractCute
   def offsetAtPoint(self, point: QPoint) -> int:
     """
     Qt's 'int QAccessibleTextInterface::offsetAtPoint(const QPoint &point)
     const', an abstract method: a class built on QAccessibleTextInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#offsetAtPoint
@@ -489,17 +586,36 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     point : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().offsetAtPoint(point)': Qt has no
+      'offsetAtPoint' of its own to run.
     """
+    #  int QAccessibleTextInterface::offsetAtPoint(const QPoint &point) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'offsetAtPoint'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint',
+        self._valueOf(point),
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def attributes(self, offset: int) -> Tuple[str, int, int]:
     """
     Qt's 'QString QAccessibleTextInterface::attributes(int offset, int
     *startOffset, int *endOffset) const', an abstract method: a class built
-    on QAccessibleTextInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    on QAccessibleTextInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#attributes
@@ -516,14 +632,36 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     Tuple[str, int, int]
       The result Qt takes, then the numbers Qt takes back for 'startOffset'
       and 'endOffset', written nowhere where Qt hands no place for one.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().attributes(offset)': Qt has no
+      'attributes' of its own to run.
     """
+    #  QString QAccessibleTextInterface::attributes(int offset, int
+    #      *startOffset, int *endOffset) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'attributes' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface10attributesEiPiS0_',
+        offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, int, int)
-  @abstract
+  @AbstractCute
   def setSelection(
       self,
       selectionIndex: int,
@@ -533,8 +671,10 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QAccessibleTextInterface::setSelection(int selectionIndex, int
     startOffset, int endOffset)', an abstract method: a class built on
-    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#setSelection
@@ -550,16 +690,36 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     endOffset : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().setSelection(selectionIndex,
+      startOffset, endOffset)': Qt has no 'setSelection' of its own to run.
     """
+    #  void QAccessibleTextInterface::setSelection(int selectionIndex, int
+    #      startOffset, int endOffset)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'setSelection' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAccessibleTextInterface12setSelectionEiii',
+        selectionIndex, startOffset, endOffset,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def setCursorPosition(self, position: int) -> None:
     """
     Qt's 'void QAccessibleTextInterface::setCursorPosition(int position)', an
     abstract method: a class built on QAccessibleTextInterface writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#setCursorPosition
@@ -569,7 +729,25 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     position : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().setCursorPosition(position)': Qt
+      has no 'setCursorPosition' of its own to run.
     """
+    #  void QAccessibleTextInterface::setCursorPosition(int position)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no
+      'setCursorPosition' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAccessibleTextInterface17setCursorPositionEi', position,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,14 +797,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def selection(self, selectionIndex: int) -> Tuple[int, int]:
     """
     Qt's 'void QAccessibleTextInterface::selection(int selectionIndex, int
     *startOffset, int *endOffset) const', an abstract method: a class built
-    on QAccessibleTextInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    on QAccessibleTextInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#selection
@@ -643,16 +822,41 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     Tuple[int, int]
       The numbers Qt takes back for 'startOffset' and 'endOffset', written
       nowhere where Qt hands no place for one.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().selection(selectionIndex)': Qt
+      has no 'selection' of its own to run.
     """
+    #  void QAccessibleTextInterface::selection(int selectionIndex, int
+    #      *startOffset, int *endOffset) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'selection' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK24QAccessibleTextInterface9selectionEiPiS0_',
+        selectionIndex, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return startOffset.value, endOffset.value
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def addSelection(self, startOffset: int, endOffset: int) -> None:
     """
     Qt's 'void QAccessibleTextInterface::addSelection(int startOffset, int
     endOffset)', an abstract method: a class built on
-    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#addSelection
@@ -665,16 +869,37 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     endOffset : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().addSelection(startOffset,
+      endOffset)': Qt has no 'addSelection' of its own to run.
     """
+    #  void QAccessibleTextInterface::addSelection(int startOffset, int
+    #      endOffset)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'addSelection' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAccessibleTextInterface12addSelectionEii',
+        startOffset, endOffset,
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def removeSelection(self, selectionIndex: int) -> None:
     """
     Qt's 'void QAccessibleTextInterface::removeSelection(int
     selectionIndex)', an abstract method: a class built on
-    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#removeSelection
@@ -684,16 +909,36 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     selectionIndex : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().removeSelection(selectionIndex)':
+      Qt has no 'removeSelection' of its own to run.
     """
+    #  void QAccessibleTextInterface::removeSelection(int selectionIndex)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no 'removeSelection'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAccessibleTextInterface15removeSelectionEi',
+        selectionIndex,
+    )
 
   @overload(int, int)
-  @abstract
+  @AbstractCute
   def scrollToSubstring(self, startIndex: int, endIndex: int) -> None:
     """
     Qt's 'void QAccessibleTextInterface::scrollToSubstring(int startIndex,
     int endIndex)', an abstract method: a class built on
-    QAccessibleTextInterface writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAccessibleTextInterface writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#scrollToSubstring
@@ -706,4 +951,24 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
 
     endIndex : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleTextInterface, as 'super().scrollToSubstring(startIndex,
+      endIndex)': Qt has no 'scrollToSubstring' of its own to run.
     """
+    #  void QAccessibleTextInterface::scrollToSubstring(int startIndex, int
+    #      endIndex)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleTextInterface has no
+      'scrollToSubstring' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN24QAccessibleTextInterface17scrollToSubstringEii',
+        startIndex, endIndex,
+    )

@@ -15,9 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -216,7 +216,7 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
 
     @overload(str, str, QList[str])
     @overload(str, str, NoneType)
-    @abstract
+    @AbstractCute
     def load(
         self,
         name: str,
@@ -257,6 +257,11 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
         else, 'bytes' among it, is refused with TypeError where Python
         called Qt, so 'QByteArray(data)' is given in its place.
       """
+      #  Written by hand on 2026-12-13.
+      infoSpec = """cutienator has no call to Qt's 'load' written
+      yet, for an object Qt made, and '%s' has none of Python's."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,9 +418,8 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, xmlReader: Optional[QXmlStreamReader]) -> None:
     """
-    Notes what was given, for Qt's
-    'QScxmlCompiler::QScxmlCompiler(QXmlStreamReader *xmlReader)', which is
-    called at the first use.
+    Calls Qt's 'QScxmlCompiler::QScxmlCompiler(QXmlStreamReader *xmlReader)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler.html#QScxmlCompiler
 
@@ -431,12 +435,13 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
         'QtScxml', 'ritual_ZN14QScxmlCompilerC1EP16QXmlStreamReader',
         self._addressOf(xmlReader),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QScxmlCompiler) -> None:
     """
-    Notes what was given, for Qt's 'QScxmlCompiler::QScxmlCompiler(const
-    QScxmlCompiler &other)', which is called at the first use.
+    Calls Qt's 'QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler.html#QScxmlCompiler
 
@@ -451,6 +456,7 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScxmlCompiler, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN14QScxmlCompilerC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

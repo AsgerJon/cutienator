@@ -243,8 +243,10 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QPainter::PixmapFragment is created at the first use, not by
-      'QPainter::PixmapFragment(...)'.
+    - The C++ QPainter::PixmapFragment is created by
+      'QPainter::PixmapFragment(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -634,9 +636,9 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QPainter.PixmapFragment) -> None:
       """
-      Notes what was given, for Qt's
-      'QPainter::PixmapFragment::PixmapFragment(const
-      QPainter::PixmapFragment &other)', which is called at the first use.
+      Calls Qt's 'QPainter::PixmapFragment::PixmapFragment(const
+      QPainter::PixmapFragment &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qpainter-pixmapfragment.html#PixmapFragment
@@ -654,6 +656,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN8QPainter14PixmapFragmentC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -699,6 +702,11 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPainter'
+
+  #  Qt's '~QPainter()'. C++ cannot copy the class, and nothing of Qt takes
+  #  one over, so Python owns the C++ QPainter behind a cute one a program
+  #  made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN8QPainterD1Ev'
 
   #  Fallback Variables
 
@@ -1910,8 +1918,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, pd: Optional[QPaintDevice]) -> None:
     """
-    Notes what was given, for Qt's 'QPainter::QPainter(QPaintDevice *a0)',
-    which is called at the first use.
+    Calls Qt's 'QPainter::QPainter(QPaintDevice *a0)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#QPainter
 
@@ -1927,6 +1935,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN8QPainterC1EP12QPaintDevice',
         self._addressOf(pd, 'QPaintDevice'),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

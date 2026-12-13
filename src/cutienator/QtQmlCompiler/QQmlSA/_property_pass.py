@@ -42,7 +42,9 @@ class PropertyPass(QQmlSA.GenericPass):
   --------------
 
   - The C++ QQmlSA::PropertyPass is created at the first use, not by
-    'QQmlSA::PropertyPass(...)'.
+    'QQmlSA::PropertyPass(...)': Python never removes it, and what its
+    destructor undoes would last for good. Qt reads what it was handed as
+    that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -126,6 +128,11 @@ class PropertyPass(QQmlSA.GenericPass):
            )),
       ),
   }
+
+  #  Python never removes a C++ QQmlSA::PropertyPass. The ritual of the class
+  #  it is built on removes an object of that class alone, and is not
+  #  inherited.
+  __delete_ritual__ = None
 
   #  Fallback Variables
 

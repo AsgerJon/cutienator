@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -166,13 +166,14 @@ class QAnimationCallback(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  @abstract
+  @AbstractCute
   def valueChanged(self, value: QVariant) -> None:
     """
     Qt's 'void Qt3DAnimation::QAnimationCallback::valueChanged(const QVariant
     &value)', an abstract method: a class built on QAnimationCallback writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qanimationcallback.html#valueChanged
@@ -183,4 +184,25 @@ class QAnimationCallback(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAnimationCallback, as 'super().valueChanged(value)': Qt has no
+      'valueChanged' of its own to run.
     """
+    #  void Qt3DAnimation::QAnimationCallback::valueChanged(const QVariant
+    #      &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DAnimation::QAnimationCallback has no
+      'valueChanged' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QAnimationCallback12valueChangedERK8QVar'
+        'iant',
+        self._valueOf(value),
+    )

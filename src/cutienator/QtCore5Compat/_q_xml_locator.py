@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -92,25 +92,57 @@ class QXmlLocator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def columnNumber(self) -> int:
     """
     Qt's 'int QXmlLocator::columnNumber() const', an abstract method: a class
-    built on QXmlLocator writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QXmlLocator writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllocator.html#columnNumber
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlLocator, as
+      'super().columnNumber()': Qt has no 'columnNumber' of its own to run.
+    """
+    #  int QXmlLocator::columnNumber() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLocator has no 'columnNumber' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK11QXmlLocator12columnNumberEv')
+
+  @AbstractCute
   def lineNumber(self) -> int:
     """
     Qt's 'int QXmlLocator::lineNumber() const', an abstract method: a class
-    built on QXmlLocator writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QXmlLocator writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmllocator.html#lineNumber
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QXmlLocator, as
+      'super().lineNumber()': Qt has no 'lineNumber' of its own to run.
     """
+    #  int QXmlLocator::lineNumber() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlLocator has no 'lineNumber' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK11QXmlLocator10lineNumberEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import AbstractCute, CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -59,8 +59,8 @@ class QSqlDriverPlugin(QObject):
   What to expect
   --------------
 
-  - The C++ QSqlDriverPlugin is created at the first use, not by
-    'QSqlDriverPlugin(...)'.
+  - The C++ QSqlDriverPlugin is created by 'QSqlDriverPlugin(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -199,9 +199,8 @@ class QSqlDriverPlugin(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QSqlDriverPlugin::QSqlDriverPlugin(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QSqlDriverPlugin::QSqlDriverPlugin(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsqldriverplugin.html#QSqlDriverPlugin
@@ -240,13 +239,14 @@ class QSqlDriverPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def create(self, key: str) -> Optional[QSqlDriver]:
     """
     Qt's 'QSqlDriver *QSqlDriverPlugin::create(const QString &key)', an
     abstract method: a class built on QSqlDriverPlugin writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriverplugin.html#create
 
@@ -262,4 +262,22 @@ class QSqlDriverPlugin(QObject):
     Optional[QSqlDriver]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlDriverPlugin,
+      as 'super().create(key)': Qt has no 'create' of its own to run.
     """
+    #  QSqlDriver *QSqlDriverPlugin::create(const QString &key)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlDriverPlugin has no 'create' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN16QSqlDriverPlugin6createERK7QString', key,
+    )
+    from . import QSqlDriver
+    return QSqlDriver._cuteAt(address)

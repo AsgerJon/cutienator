@@ -9,12 +9,13 @@ QValidator binding of the Qt C++
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -225,7 +226,7 @@ class QValidator(QObject):
     return QLocale._cuteOwning(address)
 
   @overload(str, int)
-  @abstract
+  @AbstractCute
   def validate(self, input: str, pos: int) -> Tuple[State, str, int]:
     """
     Qt's 'State QValidator::validate(QString &input, int &pos) const', an
@@ -255,6 +256,22 @@ class QValidator(QObject):
     Tuple[State, str, int]
       The state of the text, the text and the place of the cursor.
     """
+    #  Written by hand on 2026-12-13 (the ledger's P64 and P79): the call
+    #  to Qt, for a validator Qt made of a class of its own, as the one of
+    #  a QSpinBox, in the shape ClassGenerator writes for QIntValidator.
+    #  State QValidator::validate(QString &input, int &pos) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QValidator has no 'validate' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK10QValidator8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

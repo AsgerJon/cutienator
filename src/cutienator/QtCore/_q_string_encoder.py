@@ -19,8 +19,8 @@ from ..occult import Rituals
 from . import QStringConverter, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
   from . import QByteArray
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -88,6 +88,10 @@ class QStringEncoder(QStringConverter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringEncoder'
+
+  #  Python never removes a C++ QStringEncoder. The ritual of the class it is
+  #  built on removes an object of that class alone, and is not inherited.
+  __delete_ritual__ = None
 
   #  Fallback Variables
 

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ...cute import CuteMixin, MetaCute, WAIT
+from ...cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ...occult import Rituals
 from .. import QQmlSA
 
@@ -155,7 +155,7 @@ class LintPlugin(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlSA.PassManager'], WAIT['QQmlSA.Element'])
   @overload(NoneType, WAIT['QQmlSA.Element'])
-  @abstract
+  @AbstractCute
   def registerPasses(
       self,
       manager: Optional[QQmlSA.PassManager],
@@ -164,8 +164,10 @@ class LintPlugin(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlSA::LintPlugin::registerPasses(PassManager *manager, const
     Element &rootElement)', an abstract method: a class built on LintPlugin
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-lintplugin.html#registerPasses
@@ -180,4 +182,24 @@ class LintPlugin(CuteMixin, metaclass=MetaCute):
     rootElement : QQmlSA.Element
       Passed on as a value: Qt reads the C++ QQmlSA::Element, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on LintPlugin, as
+      'super().registerPasses(manager, rootElement)': Qt has no
+      'registerPasses' of its own to run.
     """
+    #  void QQmlSA::LintPlugin::registerPasses(PassManager *manager, const
+    #      Element &rootElement)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlSA::LintPlugin has no 'registerPasses' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN6QQmlSA10LintPlugin14registerPassesEPNS_11PassManagerERKN'
+        'S_7ElementE',
+        self._addressOf(manager), self._valueOf(rootElement),
+    )

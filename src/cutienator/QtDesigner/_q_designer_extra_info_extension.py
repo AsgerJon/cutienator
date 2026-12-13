@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -141,13 +141,15 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
     Qt's 'QDesignerFormEditorInterface *QDesignerExtraInfoExtension::core()
     const', an abstract method: a class built on QDesignerExtraInfoExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#core
@@ -158,15 +160,36 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
     Optional[QDesignerFormEditorInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerExtraInfoExtension, as 'super().core()': Qt has no 'core' of
+      its own to run.
+    """
+    #  QDesignerFormEditorInterface *QDesignerExtraInfoExtension::core()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerExtraInfoExtension has no 'core' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QDesignerExtraInfoExtension4coreEv',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @AbstractCute
   def widget(self) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerExtraInfoExtension::widget() const', an abstract
     method: a class built on QDesignerExtraInfoExtension writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#widget
@@ -177,7 +200,26 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerExtraInfoExtension, as 'super().widget()': Qt has no 'widget'
+      of its own to run.
     """
+    #  QWidget *QDesignerExtraInfoExtension::widget() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerExtraInfoExtension has no 'widget' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QDesignerExtraInfoExtension6widgetEv',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   def workingDirectory(self) -> str:
     """

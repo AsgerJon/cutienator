@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -69,8 +69,9 @@ class QRemoteObjectAbstractPersistedStore(QObject):
   What to expect
   --------------
 
-  - The C++ QRemoteObjectAbstractPersistedStore is created at the first use,
-    not by 'QRemoteObjectAbstractPersistedStore(...)'.
+  - The C++ QRemoteObjectAbstractPersistedStore is created by
+    'QRemoteObjectAbstractPersistedStore(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -234,9 +235,9 @@ class QRemoteObjectAbstractPersistedStore(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QRemoteObjectAbstractPersistedStore::
-    QRemoteObjectAbstractPersistedStore(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QRemoteObjectAbstractPersistedStore::
+    QRemoteObjectAbstractPersistedStore(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectabstractpersistedstore.html
@@ -278,7 +279,7 @@ class QRemoteObjectAbstractPersistedStore(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QByteArray, QList[QVariant])
-  @abstract
+  @AbstractCute
   def saveProperties(
       self,
       repName: str,
@@ -289,8 +290,10 @@ class QRemoteObjectAbstractPersistedStore(QObject):
     Qt's 'void QRemoteObjectAbstractPersistedStore::saveProperties(const
     QString &repName, const QByteArray &repSig, const QVariantList &values)',
     an abstract method: a class built on QRemoteObjectAbstractPersistedStore
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectabstractpersistedstore.html
@@ -309,10 +312,32 @@ class QRemoteObjectAbstractPersistedStore(QObject):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QRemoteObjectAbstractPersistedStore, as
+      'super().saveProperties(repName, repSig, values)': Qt has no
+      'saveProperties' of its own to run.
     """
+    #  void QRemoteObjectAbstractPersistedStore::saveProperties(const QString
+    #      &repName, const QByteArray &repSig, const QVariantList &values)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QRemoteObjectAbstractPersistedStore has no
+      'saveProperties' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN35QRemoteObjectAbstractPersistedStore14savePropertiesERK7'
+        'QStringRK10QByteArrayRK5QListI8QVariantE',
+        repName, self._valueOf(repSig), self._valueOf(values),
+    )
 
   @overload(str, QByteArray)
-  @abstract
+  @AbstractCute
   def restoreProperties(
       self,
       repName: str,
@@ -323,8 +348,9 @@ class QRemoteObjectAbstractPersistedStore(QObject):
     QRemoteObjectAbstractPersistedStore::restoreProperties(const QString
     &repName, const QByteArray &repSig)', an abstract method: a class built
     on QRemoteObjectAbstractPersistedStore writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectabstractpersistedstore.html
@@ -344,4 +370,29 @@ class QRemoteObjectAbstractPersistedStore(QObject):
 
     QList[QVariant]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QRemoteObjectAbstractPersistedStore, as
+      'super().restoreProperties(repName, repSig)': Qt has no
+      'restoreProperties' of its own to run.
     """
+    #  QVariantList
+    #      QRemoteObjectAbstractPersistedStore::restoreProperties(const
+    #      QString &repName, const QByteArray &repSig)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QRemoteObjectAbstractPersistedStore has no
+      'restoreProperties' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN35QRemoteObjectAbstractPersistedStore17restorePropertiesE'
+        'RK7QStringRK10QByteArray',
+        repName, self._valueOf(repSig),
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteOwning(address)

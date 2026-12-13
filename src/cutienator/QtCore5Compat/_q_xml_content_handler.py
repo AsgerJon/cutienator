@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -186,13 +186,14 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def errorString(self) -> str:
     """
     Qt's 'QString QXmlContentHandler::errorString() const', an abstract
     method: a class built on QXmlContentHandler writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#errorString
@@ -202,7 +203,24 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().errorString()': Qt has no 'errorString'
+      of its own to run.
     """
+    #  QString QXmlContentHandler::errorString() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'errorString' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK18QXmlContentHandler11errorStringEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,13 +228,14 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
   @overload(QXmlLocator)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setDocumentLocator(self, locator: Optional[QXmlLocator]) -> None:
     """
     Qt's 'void QXmlContentHandler::setDocumentLocator(QXmlLocator *locator)',
     an abstract method: a class built on QXmlContentHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#setDocumentLocator
@@ -227,7 +246,25 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     locator : Optional[QXmlLocator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().setDocumentLocator(locator)': Qt has no
+      'setDocumentLocator' of its own to run.
     """
+    #  void QXmlContentHandler::setDocumentLocator(QXmlLocator *locator)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'setDocumentLocator' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler18setDocumentLocatorEP11QXmlLocator',
+        self._addressOf(locator),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,38 +313,74 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def startDocument(self) -> bool:
     """
     Qt's 'bool QXmlContentHandler::startDocument()', an abstract method: a
     class built on QXmlContentHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#startDocument
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().startDocument()': Qt has no
+      'startDocument' of its own to run.
+    """
+    #  bool QXmlContentHandler::startDocument()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'startDocument' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler13startDocumentEv',
+    )
+
+  @AbstractCute
   def endDocument(self) -> bool:
     """
     Qt's 'bool QXmlContentHandler::endDocument()', an abstract method: a
     class built on QXmlContentHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#endDocument
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().endDocument()': Qt has no 'endDocument'
+      of its own to run.
     """
+    #  bool QXmlContentHandler::endDocument()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'endDocument' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN18QXmlContentHandler11endDocumentEv')
 
   @overload(str, str)
-  @abstract
+  @AbstractCute
   def startPrefixMapping(self, prefix: str, uri: str) -> bool:
     """
     Qt's 'bool QXmlContentHandler::startPrefixMapping(const QString &prefix,
     const QString &uri)', an abstract method: a class built on
-    QXmlContentHandler writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QXmlContentHandler writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#startPrefixMapping
@@ -320,16 +393,36 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     uri : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().startPrefixMapping(prefix, uri)': Qt
+      has no 'startPrefixMapping' of its own to run.
     """
+    #  bool QXmlContentHandler::startPrefixMapping(const QString &prefix,
+    #      const QString &uri)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'startPrefixMapping' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler18startPrefixMappingERK7QStringS2_',
+        prefix, uri,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def endPrefixMapping(self, prefix: str) -> bool:
     """
     Qt's 'bool QXmlContentHandler::endPrefixMapping(const QString &prefix)',
     an abstract method: a class built on QXmlContentHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#endPrefixMapping
@@ -339,10 +432,27 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     prefix : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().endPrefixMapping(prefix)': Qt has no
+      'endPrefixMapping' of its own to run.
     """
+    #  bool QXmlContentHandler::endPrefixMapping(const QString &prefix)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'endPrefixMapping' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler16endPrefixMappingERK7QString', prefix,
+    )
 
   @overload(str, str, str, QXmlAttributes)
-  @abstract
+  @AbstractCute
   def startElement(
       self,
       namespaceURI: str,
@@ -354,8 +464,9 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QXmlContentHandler::startElement(const QString &namespaceURI,
     const QString &localName, const QString &qName, const QXmlAttributes
     &atts)', an abstract method: a class built on QXmlContentHandler writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#startElement
@@ -375,10 +486,31 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     atts : QXmlAttributes
       Passed on as a value: Qt reads the C++ QXmlAttributes, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().startElement(namespaceURI, localName,
+      qName, atts)': Qt has no 'startElement' of its own to run.
     """
+    #  bool QXmlContentHandler::startElement(const QString &namespaceURI,
+    #      const QString &localName, const QString &qName, const
+    #      QXmlAttributes &atts)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'startElement' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler12startElementERK7QStringS2_S2_RK14QX'
+        'mlAttributes',
+        namespaceURI, localName, qName, self._valueOf(atts),
+    )
 
   @overload(str, str, str)
-  @abstract
+  @AbstractCute
   def endElement(
       self,
       namespaceURI: str,
@@ -389,8 +521,9 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QXmlContentHandler::endElement(const QString &namespaceURI,
     const QString &localName, const QString &qName)', an abstract method: a
     class built on QXmlContentHandler writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlcontenthandler.html#endElement
 
@@ -405,16 +538,36 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     qName : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().endElement(namespaceURI, localName,
+      qName)': Qt has no 'endElement' of its own to run.
     """
+    #  bool QXmlContentHandler::endElement(const QString &namespaceURI, const
+    #      QString &localName, const QString &qName)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'endElement' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler10endElementERK7QStringS2_S2_',
+        namespaceURI, localName, qName,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def characters(self, ch: str) -> bool:
     """
     Qt's 'bool QXmlContentHandler::characters(const QString &ch)', an
     abstract method: a class built on QXmlContentHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlcontenthandler.html#characters
 
@@ -423,16 +576,34 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     ch : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().characters(ch)': Qt has no 'characters'
+      of its own to run.
     """
+    #  bool QXmlContentHandler::characters(const QString &ch)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'characters' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler10charactersERK7QString', ch,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def ignorableWhitespace(self, ch: str) -> bool:
     """
     Qt's 'bool QXmlContentHandler::ignorableWhitespace(const QString &ch)',
     an abstract method: a class built on QXmlContentHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#ignorableWhitespace
@@ -442,16 +613,35 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     ch : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().ignorableWhitespace(ch)': Qt has no
+      'ignorableWhitespace' of its own to run.
     """
+    #  bool QXmlContentHandler::ignorableWhitespace(const QString &ch)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'ignorableWhitespace'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler19ignorableWhitespaceERK7QString', ch,
+    )
 
   @overload(str, str)
-  @abstract
+  @AbstractCute
   def processingInstruction(self, target: str, data: str) -> bool:
     """
     Qt's 'bool QXmlContentHandler::processingInstruction(const QString
     &target, const QString &data)', an abstract method: a class built on
-    QXmlContentHandler writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QXmlContentHandler writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#processingInstruction
@@ -464,16 +654,36 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     data : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().processingInstruction(target, data)':
+      Qt has no 'processingInstruction' of its own to run.
     """
+    #  bool QXmlContentHandler::processingInstruction(const QString &target,
+    #      const QString &data)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'processingInstruction'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler21processingInstructionERK7QStringS2_',
+        target, data,
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def skippedEntity(self, name: str) -> bool:
     """
     Qt's 'bool QXmlContentHandler::skippedEntity(const QString &name)', an
     abstract method: a class built on QXmlContentHandler writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlcontenthandler.html#skippedEntity
@@ -483,4 +693,21 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QXmlContentHandler, as 'super().skippedEntity(name)': Qt has no
+      'skippedEntity' of its own to run.
     """
+    #  bool QXmlContentHandler::skippedEntity(const QString &name)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QXmlContentHandler has no 'skippedEntity' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN18QXmlContentHandler13skippedEntityERK7QString', name,
+    )

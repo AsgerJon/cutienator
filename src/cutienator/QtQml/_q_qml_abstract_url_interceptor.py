@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -167,14 +167,15 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl, DataType)
-  @abstract
+  @AbstractCute
   def intercept(self, path: QUrl, type: DataType) -> QUrl:
     """
     Qt's 'QUrl QQmlAbstractUrlInterceptor::intercept(const QUrl &path,
     DataType type)', an abstract method: a class built on
-    QQmlAbstractUrlInterceptor writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QQmlAbstractUrlInterceptor writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstracturlinterceptor.html#intercept
@@ -193,7 +194,29 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
 
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlAbstractUrlInterceptor, as 'super().intercept(path, type)': Qt has
+      no 'intercept' of its own to run.
     """
+    #  QUrl QQmlAbstractUrlInterceptor::intercept(const QUrl &path, DataType
+    #      type)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlAbstractUrlInterceptor has no 'intercept' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN26QQmlAbstractUrlInterceptor9interceptERK4QUrlNS_8DataTyp'
+        'eE',
+        self._valueOf(path), type.value,
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteOwning(address)
 
 
 #  Qt's 'QList<QQmlAbstractUrlInterceptor *>': the list of

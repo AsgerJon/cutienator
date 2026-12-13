@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
 from .. import Qt3DRender
@@ -70,8 +70,9 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QPaintedTextureImage is created at the first use, not
-    by 'Qt3DRender::QPaintedTextureImage(...)'.
+  - The C++ Qt3DRender::QPaintedTextureImage is created by
+    'Qt3DRender::QPaintedTextureImage(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -350,9 +351,9 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DRender::QPaintedTextureImage::QPaintedTextureImage(Qt3DCore::QNode
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpaintedtextureimage.html
@@ -479,13 +480,14 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
 
   @overload(QPainter)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def paint(self, painter: Optional[QPainter]) -> None:
     """
     Qt's 'void Qt3DRender::QPaintedTextureImage::paint(QPainter *painter)',
     an abstract method: a class built on QPaintedTextureImage writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpaintedtextureimage.html#paint
@@ -496,4 +498,22 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
     painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QPaintedTextureImage, as 'super().paint(painter)': Qt has no 'paint' of
+      its own to run.
     """
+    #  void Qt3DRender::QPaintedTextureImage::paint(QPainter *painter)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DRender::QPaintedTextureImage has no 'paint'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender20QPaintedTextureImage5paintEP8QPainter',
+        self._addressOf(painter),
+    )

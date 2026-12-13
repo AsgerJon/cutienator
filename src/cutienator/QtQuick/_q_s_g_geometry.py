@@ -451,8 +451,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGGeometry.Attribute) -> None:
       """
-      Notes what was given, for Qt's 'QSGGeometry::Attribute::Attribute(const
-      QSGGeometry::Attribute &other)', which is called at the first use.
+      Calls Qt's 'QSGGeometry::Attribute::Attribute(const
+      QSGGeometry::Attribute &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsggeometry-attribute.html#Attribute
@@ -470,6 +471,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
           'QtQuick', 'ritual_ZN11QSGGeometry9AttributeC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,8 +592,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QSGGeometry::AttributeSet is created at the first use, not by
-      'QSGGeometry::AttributeSet(...)'.
+    - The C++ QSGGeometry::AttributeSet is created by
+      'QSGGeometry::AttributeSet(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -730,9 +734,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGGeometry.AttributeSet) -> None:
       """
-      Notes what was given, for Qt's
-      'QSGGeometry::AttributeSet::AttributeSet(const
-      QSGGeometry::AttributeSet &other)', which is called at the first use.
+      Calls Qt's 'QSGGeometry::AttributeSet::AttributeSet(const
+      QSGGeometry::AttributeSet &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsggeometry-attributeset.html#AttributeSet
@@ -750,6 +754,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
           'QtQuick', 'ritual_ZN11QSGGeometry12AttributeSetC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -800,8 +805,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QSGGeometry::ColoredPoint2D is created at the first use, not by
-      'QSGGeometry::ColoredPoint2D(...)'.
+    - The C++ QSGGeometry::ColoredPoint2D is created by
+      'QSGGeometry::ColoredPoint2D(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1013,9 +1020,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGGeometry.ColoredPoint2D) -> None:
       """
-      Notes what was given, for Qt's
-      'QSGGeometry::ColoredPoint2D::ColoredPoint2D(const
-      QSGGeometry::ColoredPoint2D &other)', which is called at the first use.
+      Calls Qt's 'QSGGeometry::ColoredPoint2D::ColoredPoint2D(const
+      QSGGeometry::ColoredPoint2D &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsggeometry-coloredpoint2d.html#ColoredPoint2D
@@ -1034,6 +1041,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
               'QtQuick', 'ritual_ZN11QSGGeometry14ColoredPoint2DC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1127,8 +1135,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QSGGeometry::Point2D is created at the first use, not by
-      'QSGGeometry::Point2D(...)'.
+    - The C++ QSGGeometry::Point2D is created by 'QSGGeometry::Point2D(...)'
+      at once where it is handed a cute object, a list, a map or memory,
+      which Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1256,8 +1265,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGGeometry.Point2D) -> None:
       """
-      Notes what was given, for Qt's 'QSGGeometry::Point2D::Point2D(const
-      QSGGeometry::Point2D &other)', which is called at the first use.
+      Calls Qt's 'QSGGeometry::Point2D::Point2D(const QSGGeometry::Point2D
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qsggeometry-point2d.html#Point2D
 
@@ -1273,6 +1282,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
           'QtQuick', 'ritual_ZN11QSGGeometry7Point2DC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1342,8 +1352,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QSGGeometry::TexturedPoint2D is created at the first use, not
-      by 'QSGGeometry::TexturedPoint2D(...)'.
+    - The C++ QSGGeometry::TexturedPoint2D is created by
+      'QSGGeometry::TexturedPoint2D(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1531,10 +1543,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGGeometry.TexturedPoint2D) -> None:
       """
-      Notes what was given, for Qt's
-      'QSGGeometry::TexturedPoint2D::TexturedPoint2D(const
-      QSGGeometry::TexturedPoint2D &other)', which is called at the first
-      use.
+      Calls Qt's 'QSGGeometry::TexturedPoint2D::TexturedPoint2D(const
+      QSGGeometry::TexturedPoint2D &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsggeometry-texturedpoint2d.html#TexturedPoint2D
@@ -1553,6 +1564,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
               'QtQuick', 'ritual_ZN11QSGGeometry15TexturedPoint2DC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1785,6 +1797,11 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGGeometry'
+
+  #  Qt's '~QSGGeometry()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QSGGeometry behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN11QSGGeometryD1Ev'
 
   #  Fallback Variables
 
@@ -2088,9 +2105,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       indexType: int = 5123,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSGGeometry::QSGGeometry(const
-    QSGGeometry::AttributeSet &attribs, int vertexCount, int indexCount, int
-    indexType)', which is called at the first use.
+    Calls Qt's 'QSGGeometry::QSGGeometry(const QSGGeometry::AttributeSet
+    &attribs, int vertexCount, int indexCount, int indexType)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#QSGGeometry
 
@@ -2116,6 +2133,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
         'QtQuick', 'ritual_ZN11QSGGeometryC1ERKNS_12AttributeSetEiii',
         self._valueOf(attribs), vertexCount, indexCount, indexType,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

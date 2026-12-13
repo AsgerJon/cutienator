@@ -11,14 +11,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, Signal, WAIT
+from ..cute import AbstractCute, CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QBindable, QEvent, QMetaObject
   from . import QState, QStateMachine
@@ -273,8 +273,8 @@ class QAbstractState(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's 'QAbstractState::QAbstractState(QState
-    *parent)', which is called at the first use.
+    Calls Qt's 'QAbstractState::QAbstractState(QState *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#QAbstractState
 
@@ -351,13 +351,14 @@ class QAbstractState(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def onEntry(self, event: Optional[QEvent]) -> None:
     """
     Qt's 'void QAbstractState::onEntry(QEvent *event)', an abstract method: a
-    class built on QAbstractState writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QAbstractState writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#onEntry
 
@@ -367,17 +368,34 @@ class QAbstractState(QObject):
     event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractState, as
+      'super().onEntry(event)': Qt has no 'onEntry' of its own to run.
     """
+    #  void QAbstractState::onEntry(QEvent *event)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractState has no 'onEntry' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN14QAbstractState7onEntryEP6QEvent', self._addressOf(event),
+    )
 
   @overload(QEvent)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def onExit(self, event: Optional[QEvent]) -> None:
     """
     Qt's 'void QAbstractState::onExit(QEvent *event)', an abstract method: a
-    class built on QAbstractState writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QAbstractState writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#onExit
 
@@ -387,7 +405,23 @@ class QAbstractState(QObject):
     event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractState, as
+      'super().onExit(event)': Qt has no 'onExit' of its own to run.
     """
+    #  void QAbstractState::onExit(QEvent *event)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractState has no 'onExit' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN14QAbstractState6onExitEP6QEvent', self._addressOf(event),
+    )
 
   @overload(QEvent)
   @overload(NoneType)

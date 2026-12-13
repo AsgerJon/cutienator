@@ -108,6 +108,11 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRecursiveMutex'
 
+  #  Qt's '~QRecursiveMutex()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QRecursiveMutex behind a cute one
+  #  a program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN15QRecursiveMutexD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables

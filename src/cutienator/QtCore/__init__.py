@@ -931,6 +931,9 @@ else:
       ('_q_byte_array',
        'QByteArray.FromBase64Result'):
           'QByteArray.FromBase64Result',
+      ('_q_byte_array',
+       'QByteArray.const_reverse_iterator'):
+          'QByteArray.const_reverse_iterator',
       ('_q_calendar', 'QCalendar.SystemId'): 'QCalendar.SystemId',
       ('_q_calendar', 'QCalendar.YearMonthDay'): 'QCalendar.YearMonthDay',
       ('_q_cbor_array',
@@ -939,6 +942,12 @@ else:
       ('_q_cbor_array', 'QCborArray.Iterator'): 'QCborArray.Iterator',
       ('_q_cbor_map', 'QCborMap.ConstIterator'): 'QCborMap.ConstIterator',
       ('_q_cbor_map', 'QCborMap.Iterator'): 'QCborMap.Iterator',
+      ('_q_cbor_map',
+       'QCborMap.const_key_value_iterator'):
+          'QCborMap.const_key_value_iterator',
+      ('_q_cbor_map',
+       'QCborMap.key_value_iterator'):
+          'QCborMap.key_value_iterator',
       ('_q_dir_listing', 'QDirListing.DirEntry'): 'QDirListing.DirEntry',
       ('_q_dir_listing',
        'QDirListing.const_iterator'):
@@ -973,6 +982,9 @@ else:
       ('_q_process',
        'QProcess.UnixProcessParameters'):
           'QProcess.UnixProcessParameters',
+      ('_q_string',
+       'QString.const_reverse_iterator'):
+          'QString.const_reverse_iterator',
       ('_q_string_converter',
        'QStringConverter.Interface'):
           'QStringConverter.Interface',
@@ -989,6 +1001,12 @@ else:
           'QVLABaseBase.free_deleter',
       ('_q_variant', 'QVariant.Private'): 'QVariant.Private',
       ('_q_variant', 'QVariant.PrivateShared'): 'QVariant.PrivateShared',
+      ('_q_version_number',
+       'QVersionNumber.const_iterator'):
+          'QVersionNumber.const_iterator',
+      ('_q_version_number',
+       'QVersionNumber.const_reverse_iterator'):
+          'QVersionNumber.const_reverse_iterator',
   }
 
 

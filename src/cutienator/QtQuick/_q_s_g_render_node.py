@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 from . import QSGNode
 
@@ -219,13 +219,15 @@ class QSGRenderNode(QSGNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @abstract
+    @AbstractCute
     def projectionMatrix(self) -> Optional[QMatrix4x4]:
       """
       Qt's 'const QMatrix4x4 *QSGRenderNode::RenderState::projectionMatrix()
       const', an abstract method: a class built on QSGRenderNode.RenderState
-      writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-      object of a class that leaves it unwritten.
+      writes it, and Qt calls what it wrote. No object is made of a class
+      that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+      object, one Qt made of a class of its own that writes the method in
+      C++, it calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#projectionMatrix
@@ -236,15 +238,37 @@ class QSGRenderNode(QSGNode):
       Optional[QMatrix4x4]
         The cute object standing for what Qt gave back. None when Qt gave
         back no object.
-      """
 
-    @abstract
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QSGRenderNode.RenderState, as 'super().projectionMatrix()': Qt has no
+        'projectionMatrix' of its own to run.
+      """
+      #  const QMatrix4x4 *QSGRenderNode::RenderState::projectionMatrix()
+      #      const
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QSGRenderNode::RenderState has no
+        'projectionMatrix' of its own: it is an abstract method, which
+        '%s' writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      address = self.uglySide.call(
+          'ritual_ZNK13QSGRenderNode11RenderState16projectionMatrixEv',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteAt(address)
+
+    @AbstractCute
     def scissorRect(self) -> QRect:
       """
       Qt's 'QRect QSGRenderNode::RenderState::scissorRect() const', an
       abstract method: a class built on QSGRenderNode.RenderState writes it,
-      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-      class that leaves it unwritten.
+      and Qt calls what it wrote. No object is made of a class that leaves it
+      unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+      made of a class of its own that writes the method in C++, it calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#scissorRect
@@ -254,51 +278,129 @@ class QSGRenderNode(QSGNode):
 
       QRect
         A new cute QRect around the copy Qt gave back. Python owns it.
-      """
 
-    @abstract
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QSGRenderNode.RenderState, as 'super().scissorRect()': Qt has no
+        'scissorRect' of its own to run.
+      """
+      #  QRect QSGRenderNode::RenderState::scissorRect() const
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QSGRenderNode::RenderState has no 'scissorRect'
+        of its own: it is an abstract method, which '%s' writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      address = self.uglySide.call(
+          'ritual_ZNK13QSGRenderNode11RenderState11scissorRectEv',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteOwning(address)
+
+    @AbstractCute
     def scissorEnabled(self) -> bool:
       """
       Qt's 'bool QSGRenderNode::RenderState::scissorEnabled() const', an
       abstract method: a class built on QSGRenderNode.RenderState writes it,
-      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-      class that leaves it unwritten.
+      and Qt calls what it wrote. No object is made of a class that leaves it
+      unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+      made of a class of its own that writes the method in C++, it calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#scissorEnabled
-      """
 
-    @abstract
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QSGRenderNode.RenderState, as 'super().scissorEnabled()': Qt has no
+        'scissorEnabled' of its own to run.
+      """
+      #  bool QSGRenderNode::RenderState::scissorEnabled() const
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QSGRenderNode::RenderState has no
+        'scissorEnabled' of its own: it is an abstract method, which '%s'
+        writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      return self.uglySide.call(
+          'ritual_ZNK13QSGRenderNode11RenderState14scissorEnabledEv',
+      )
+
+    @AbstractCute
     def stencilValue(self) -> int:
       """
       Qt's 'int QSGRenderNode::RenderState::stencilValue() const', an
       abstract method: a class built on QSGRenderNode.RenderState writes it,
-      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-      class that leaves it unwritten.
+      and Qt calls what it wrote. No object is made of a class that leaves it
+      unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+      made of a class of its own that writes the method in C++, it calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#stencilValue
-      """
 
-    @abstract
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QSGRenderNode.RenderState, as 'super().stencilValue()': Qt has no
+        'stencilValue' of its own to run.
+      """
+      #  int QSGRenderNode::RenderState::stencilValue() const
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QSGRenderNode::RenderState has no
+        'stencilValue' of its own: it is an abstract method, which '%s'
+        writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      return self.uglySide.call(
+          'ritual_ZNK13QSGRenderNode11RenderState12stencilValueEv',
+      )
+
+    @AbstractCute
     def stencilEnabled(self) -> bool:
       """
       Qt's 'bool QSGRenderNode::RenderState::stencilEnabled() const', an
       abstract method: a class built on QSGRenderNode.RenderState writes it,
-      and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-      class that leaves it unwritten.
+      and Qt calls what it wrote. No object is made of a class that leaves it
+      unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+      made of a class of its own that writes the method in C++, it calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#stencilEnabled
-      """
 
-    @abstract
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QSGRenderNode.RenderState, as 'super().stencilEnabled()': Qt has no
+        'stencilEnabled' of its own to run.
+      """
+      #  bool QSGRenderNode::RenderState::stencilEnabled() const
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QSGRenderNode::RenderState has no
+        'stencilEnabled' of its own: it is an abstract method, which '%s'
+        writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      return self.uglySide.call(
+          'ritual_ZNK13QSGRenderNode11RenderState14stencilEnabledEv',
+      )
+
+    @AbstractCute
     def clipRegion(self) -> Optional[QRegion]:
       """
       Qt's 'const QRegion *QSGRenderNode::RenderState::clipRegion() const',
       an abstract method: a class built on QSGRenderNode.RenderState writes
-      it, and Qt calls what it wrote. worktoy's '@abstract' makes no object
-      of a class that leaves it unwritten.
+      it, and Qt calls what it wrote. No object is made of a class that
+      leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+      one Qt made of a class of its own that writes the method in C++, it
+      calls Qt.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#clipRegion
@@ -309,7 +411,26 @@ class QSGRenderNode(QSGNode):
       Optional[QRegion]
         The cute object standing for what Qt gave back. None when Qt gave
         back no object.
+
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QSGRenderNode.RenderState, as 'super().clipRegion()': Qt has no
+        'clipRegion' of its own to run.
       """
+      #  const QRegion *QSGRenderNode::RenderState::clipRegion() const
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QSGRenderNode::RenderState has no 'clipRegion'
+        of its own: it is an abstract method, which '%s' writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      address = self.uglySide.call(
+          'ritual_ZNK13QSGRenderNode11RenderState10clipRegionEv',
+      )
+      from ..QtGui import QRegion
+      return QRegion._cuteAt(address)
 
     @overload(str)
     @overload(NoneType)
@@ -673,13 +794,14 @@ class QSGRenderNode(QSGNode):
 
   @overload(RenderState)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def render(self, state: Optional[RenderState]) -> None:
     """
     Qt's 'void QSGRenderNode::render(const RenderState *state)', an abstract
     method: a class built on QSGRenderNode writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#render
 
@@ -689,7 +811,24 @@ class QSGRenderNode(QSGNode):
     state : Optional[RenderState]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGRenderNode, as
+      'super().render(state)': Qt has no 'render' of its own to run.
     """
+    #  void QSGRenderNode::render(const RenderState *state)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRenderNode has no 'render' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN13QSGRenderNode6renderEPKNS_11RenderStateE',
+        self._addressOf(state),
+    )
 
   def releaseResources(self) -> None:
     """

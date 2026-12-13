@@ -14,11 +14,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
 from .. import Qt3DInput
@@ -138,9 +138,10 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     What to expect
     --------------
 
-    - The C++ Qt3DExtras::QAbstractCameraController::InputState is created at
-      the first use, not by
-      'Qt3DExtras::QAbstractCameraController::InputState(...)'.
+    - The C++ Qt3DExtras::QAbstractCameraController::InputState is created by
+      'Qt3DExtras::QAbstractCameraController::InputState(...)' at once where
+      it is handed a cute object, a list, a map or memory, which Qt reads as
+      it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -557,10 +558,10 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     @overload(THIS)
     def __init__(self, other: QAbstractCameraController.InputState) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'Qt3DExtras::QAbstractCameraController::InputState::InputState(const
-      Qt3DExtras::QAbstractCameraController::InputState &other)', which is
-      called at the first use.
+      Qt3DExtras::QAbstractCameraController::InputState &other)' at once, as
+      C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qt3dextras-qabstractcameracontroller-inputstate.html
@@ -582,6 +583,7 @@ class QAbstractCameraController(Qt3DCore.QEntity):
               'C1ERKS1_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1016,28 +1018,8 @@ class QAbstractCameraController(Qt3DCore.QEntity):
         self._addressOf(parent),
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @overload(InputState, float)
-  @abstract
+  @AbstractCute
   def moveCamera(self, state: QAbstractCameraController.InputState,
                  dt: float) -> None:
     """
@@ -1060,6 +1042,31 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     dt : float
       The seconds since the last frame.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """Qt declares 'moveCamera' private: Qt alone calls it,
+    on the class that wrote it, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def cameraChanged(self) -> None:
     """

@@ -11,9 +11,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QSizePolicy
@@ -72,7 +72,9 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   --------------
 
   - The C++ QGraphicsLayoutItem is created at the first use, not by
-    'QGraphicsLayoutItem(...)'.
+    'QGraphicsLayoutItem(...)': Python never removes it, and what its
+    destructor undoes would last for good. Qt reads what it was handed as
+    that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -484,13 +486,15 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(Qt.SizeHint, QSizeF)
-  @abstract
+  @AbstractCute
   def sizeHint(self, which: Qt.SizeHint, constraint: QSizeF) -> QSizeF:
     """
     Qt's 'QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const
     QSizeF &constraint) const', an abstract method: a class built on
-    QGraphicsLayoutItem writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QGraphicsLayoutItem writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayoutitem.html#sizeHint
 
@@ -509,7 +513,29 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGraphicsLayoutItem, as 'super().sizeHint(which, constraint)': Qt has
+      no 'sizeHint' of its own to run.
     """
+    #  QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF
+    #      &constraint) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsLayoutItem has no 'sizeHint' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QGraphicsLayoutItem',
+        'ritual_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF',
+        which.value, self._valueOf(constraint),
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

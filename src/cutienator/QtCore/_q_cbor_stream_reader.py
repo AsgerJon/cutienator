@@ -160,6 +160,12 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCborStreamReader'
 
+  #  Qt's '~QCborStreamReader()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QCborStreamReader behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN17QCborStreamReaderD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -683,9 +689,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, data: QByteArray) -> None:
     """
-    Notes what was given, for Qt's
-    'QCborStreamReader::QCborStreamReader(const QByteArray &data)', which is
-    called at the first use.
+    Calls Qt's 'QCborStreamReader::QCborStreamReader(const QByteArray &data)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
@@ -702,14 +707,14 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QCborStreamReaderC1ERK10QByteArray',
         self._valueOf(data),
     ))
+    self._getUglySide()
 
   @overload(QIODevice)
   @overload(NoneType)
   def __init__(self, device: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's
-    'QCborStreamReader::QCborStreamReader(QIODevice *device)', which is
-    called at the first use.
+    Calls Qt's 'QCborStreamReader::QCborStreamReader(QIODevice *device)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
@@ -726,13 +731,14 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QCborStreamReaderC1EP9QIODevice',
         self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(object, int)
   def __init__(self, data: object, len: int) -> None:
     """
-    Notes what was given, for Qt's
-    'QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
-    len)', which is called at the first use.
+    Calls Qt's 'QCborStreamReader::QCborStreamReader(const quint8 *data,
+    qsizetype len)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
@@ -756,6 +762,7 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

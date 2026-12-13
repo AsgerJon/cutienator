@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 from . import QSql
@@ -77,7 +77,8 @@ class QSqlDriver(QObject):
   What to expect
   --------------
 
-  - The C++ QSqlDriver is created at the first use, not by 'QSqlDriver(...)'.
+  - The C++ QSqlDriver is created by 'QSqlDriver(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -691,13 +692,14 @@ class QSqlDriver(QObject):
     return QVariant._cuteOwning(address)
 
   @overload(DriverFeature)
-  @abstract
+  @AbstractCute
   def hasFeature(self, f: DriverFeature) -> bool:
     """
     Qt's 'bool QSqlDriver::hasFeature(DriverFeature f) const', an abstract
     method: a class built on QSqlDriver writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#hasFeature
 
@@ -706,15 +708,32 @@ class QSqlDriver(QObject):
 
     f : DriverFeature
       Passed on as its number.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlDriver, as
+      'super().hasFeature(f)': Qt has no 'hasFeature' of its own to run.
+    """
+    #  bool QSqlDriver::hasFeature(DriverFeature f) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlDriver has no 'hasFeature' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK10QSqlDriver10hasFeatureENS_13DriverFeatureE', f.value,
+    )
+
+  @AbstractCute
   def createResult(self) -> Optional[QSqlResult]:
     """
     Qt's 'QSqlResult *QSqlDriver::createResult() const', an abstract method:
-    a class built on QSqlDriver writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    a class built on QSqlDriver writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#createResult
 
@@ -724,7 +743,23 @@ class QSqlDriver(QObject):
     Optional[QSqlResult]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlDriver, as
+      'super().createResult()': Qt has no 'createResult' of its own to run.
     """
+    #  QSqlResult *QSqlDriver::createResult() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlDriver has no 'createResult' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK10QSqlDriver12createResultEv')
+    from . import QSqlResult
+    return QSqlResult._cuteAt(address)
 
   def subscribedToNotifications(self) -> QStringList:
     """
@@ -999,8 +1034,8 @@ class QSqlDriver(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSqlDriver::QSqlDriver(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSqlDriver::QSqlDriver(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#QSqlDriver
 
@@ -1074,18 +1109,34 @@ class QSqlDriver(QObject):
       ritual = 'ritual_own_ZN10QSqlDriver19rollbackTransactionEv'
     return self.uglySide.call(ritual)
 
-  @abstract
+  @AbstractCute
   def close(self) -> None:
     """
     Qt's 'void QSqlDriver::close()', an abstract method: a class built on
-    QSqlDriver writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QSqlDriver writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#close
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlDriver, as
+      'super().close()': Qt has no 'close' of its own to run.
     """
+    #  void QSqlDriver::close()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlDriver has no 'close' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN10QSqlDriver5closeEv')
 
   @overload(str, str, str, str, int, str)
-  @abstract
+  @AbstractCute
   def open(
       self,
       db: str,
@@ -1099,8 +1150,9 @@ class QSqlDriver(QObject):
     Qt's 'bool QSqlDriver::open(const QString &db, const QString &user, const
     QString &password, const QString &host, int port, const QString
     &connOpts)', an abstract method: a class built on QSqlDriver writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#open
 
@@ -1124,7 +1176,27 @@ class QSqlDriver(QObject):
 
     connOpts : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSqlDriver, as
+      'super().open(db, user, password, host, port, connOpts)': Qt has no
+      'open' of its own to run.
     """
+    #  bool QSqlDriver::open(const QString &db, const QString &user, const
+    #      QString &password, const QString &host, int port, const QString
+    #      &connOpts)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSqlDriver has no 'open' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN10QSqlDriver4openERK7QStringS2_S2_S2_iS2_',
+        db, user, password, host, port, connOpts,
+    )
 
   @overload(str)
   def subscribeToNotification(self, name: str) -> bool:

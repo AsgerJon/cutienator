@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
@@ -70,8 +70,8 @@ class QGraphicsEffect(QObject):
   What to expect
   --------------
 
-  - The C++ QGraphicsEffect is created at the first use, not by
-    'QGraphicsEffect(...)'.
+  - The C++ QGraphicsEffect is created by 'QGraphicsEffect(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -430,8 +430,8 @@ class QGraphicsEffect(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QGraphicsEffect::QGraphicsEffect(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QGraphicsEffect::QGraphicsEffect(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicseffect.html#QGraphicsEffect
@@ -499,13 +499,14 @@ class QGraphicsEffect(QObject):
 
   @overload(QPainter)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def draw(self, painter: Optional[QPainter]) -> None:
     """
     Qt's 'void QGraphicsEffect::draw(QPainter *painter)', an abstract method:
     a class built on QGraphicsEffect writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicseffect.html#draw
 
@@ -515,7 +516,24 @@ class QGraphicsEffect(QObject):
     painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGraphicsEffect,
+      as 'super().draw(painter)': Qt has no 'draw' of its own to run.
     """
+    #  void QGraphicsEffect::draw(QPainter *painter)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsEffect has no 'draw' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN15QGraphicsEffect4drawEP8QPainter',
+        self._addressOf(painter),
+    )
 
   @overload(ChangeFlags)
   def sourceChanged(self, flags: ChangeFlags) -> None:

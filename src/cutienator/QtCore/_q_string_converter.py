@@ -43,6 +43,13 @@ class QStringConverter(QStringConverterBase):
   It is built on the cute 'QStringConverterBase', as Qt's QStringConverter is
   built on Qt's QStringConverterBase, and has everything that class has.
 
+  Nothing of Qt takes a QStringConverter over once a program made it, so the
+  C++ QStringConverter behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -57,7 +64,7 @@ class QStringConverter(QStringConverterBase):
   ------------------------------------------
 
   - Qt's 'QStringConverter::~QStringConverter()': the destructor: Python
-    never removes a C++ QStringConverter.
+    removes its C++ QStringConverter by it, and has no other use for it.
   - Qt's 'QStringConverter::QStringConverter(QStringConverter &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'QStringConverter &QStringConverter::operator=(QStringConverter
@@ -66,14 +73,17 @@ class QStringConverter(QStringConverterBase):
   What to expect
   --------------
 
-  - The C++ QStringConverter is created at the first use, not by
-    'QStringConverter(...)'.
+  - The C++ QStringConverter is created by 'QStringConverter(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QStringConverter.
+  - Python removes the C++ QStringConverter a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QStringConverter, each a class in here as in
@@ -151,8 +161,10 @@ class QStringConverter(QStringConverterBase):
     What to expect
     --------------
 
-    - The C++ QStringConverter::Interface is created at the first use, not by
-      'QStringConverter::Interface(...)'.
+    - The C++ QStringConverter::Interface is created by
+      'QStringConverter::Interface(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -324,9 +336,9 @@ class QStringConverter(QStringConverterBase):
     @overload(THIS)
     def __init__(self, other: QStringConverter.Interface) -> None:
       """
-      Notes what was given, for Qt's
-      'QStringConverter::Interface::Interface(const
-      QStringConverter::Interface &other)', which is called at the first use.
+      Calls Qt's 'QStringConverter::Interface::Interface(const
+      QStringConverter::Interface &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstringconverter-interface.html#Interface
@@ -345,6 +357,7 @@ class QStringConverter(QStringConverterBase):
               'QtCore', 'ritual_ZN16QStringConverter9InterfaceC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,6 +559,12 @@ class QStringConverter(QStringConverterBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringConverter'
 
+  #  Qt's '~QStringConverter()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QStringConverter behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QStringConverterD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -688,8 +707,8 @@ class QStringConverter(QStringConverterBase):
   @overload(NoneType)
   def __init__(self, i: Optional[Interface]) -> None:
     """
-    Notes what was given, for Qt's 'QStringConverter::QStringConverter(const
-    Interface *i)', which is called at the first use.
+    Calls Qt's 'QStringConverter::QStringConverter(const Interface *i)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstringconverter.html#QStringConverter
@@ -706,6 +725,7 @@ class QStringConverter(QStringConverterBase):
         'QtCore', 'ritual_ZN16QStringConverterC1EPKNS_9InterfaceE',
         self._addressOf(i),
     ))
+    self._getUglySide()
 
   @overload(str, QStringConverterBase.Flags)
   def __init__(self, name: str, f: QStringConverterBase.Flags) -> None:

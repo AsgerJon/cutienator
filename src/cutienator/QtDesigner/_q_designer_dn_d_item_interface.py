@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -156,13 +156,14 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def widget(self) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerDnDItemInterface::widget() const', an abstract
     method: a class built on QDesignerDnDItemInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#widget
@@ -173,15 +174,35 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerDnDItemInterface, as 'super().widget()': Qt has no 'widget' of
+      its own to run.
+    """
+    #  QWidget *QDesignerDnDItemInterface::widget() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerDnDItemInterface has no 'widget' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QDesignerDnDItemInterface6widgetEv',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @AbstractCute
   def decoration(self) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerDnDItemInterface::decoration() const', an
     abstract method: a class built on QDesignerDnDItemInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#decoration
@@ -192,15 +213,35 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerDnDItemInterface, as 'super().decoration()': Qt has no
+      'decoration' of its own to run.
+    """
+    #  QWidget *QDesignerDnDItemInterface::decoration() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerDnDItemInterface has no 'decoration' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QDesignerDnDItemInterface10decorationEv',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @AbstractCute
   def hotSpot(self) -> QPoint:
     """
     Qt's 'QPoint QDesignerDnDItemInterface::hotSpot() const', an abstract
     method: a class built on QDesignerDnDItemInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#hotSpot
@@ -210,15 +251,35 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
 
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerDnDItemInterface, as 'super().hotSpot()': Qt has no 'hotSpot'
+      of its own to run.
+    """
+    #  QPoint QDesignerDnDItemInterface::hotSpot() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerDnDItemInterface has no 'hotSpot' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QDesignerDnDItemInterface7hotSpotEv',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteOwning(address)
+
+  @AbstractCute
   def type(self) -> DropType:
     """
     Qt's 'DropType QDesignerDnDItemInterface::type() const', an abstract
     method: a class built on QDesignerDnDItemInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#type
@@ -229,15 +290,33 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     DropType
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'DropType(number)' gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerDnDItemInterface, as 'super().type()': Qt has no 'type' of its
+      own to run.
+    """
+    #  DropType QDesignerDnDItemInterface::type() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerDnDItemInterface has no 'type' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QDesignerDnDItemInterface.DropType(self.uglySide.call(
+        'ritual_ZNK25QDesignerDnDItemInterface4typeEv',
+    ))
+
+  @AbstractCute
   def source(self) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QDesignerDnDItemInterface::source() const', an abstract
     method: a class built on QDesignerDnDItemInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#source
@@ -248,7 +327,26 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerDnDItemInterface, as 'super().source()': Qt has no 'source' of
+      its own to run.
     """
+    #  QWidget *QDesignerDnDItemInterface::source() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerDnDItemInterface has no 'source' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QDesignerDnDItemInterface6sourceEv',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

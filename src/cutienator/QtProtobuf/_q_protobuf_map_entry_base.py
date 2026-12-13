@@ -38,6 +38,13 @@ class QProtobufMapEntryBase(QProtobufMessage):
   It is built on the cute 'QProtobufMessage', as Qt's QProtobufMapEntryBase
   is built on Qt's QProtobufMessage, and has everything that class has.
 
+  Nothing of Qt takes a QProtobufMapEntryBase over once a program made it, so
+  the C++ QProtobufMapEntryBase behind a cute one a program made is Python's
+  own: it is removed, by the ritual named in '__delete_ritual__', when the
+  cute object goes, and its destructor runs then, as it does in C++ at the
+  end of a block. One handed to Qt by its address is Python's no more, and is
+  never removed by Python.
+
   What exists
   -----------
 
@@ -48,7 +55,8 @@ class QProtobufMapEntryBase(QProtobufMessage):
   ------------------------------------------
 
   - Qt's 'QProtobufMapEntryBase::~QProtobufMapEntryBase()': the destructor:
-    Python never removes a C++ QProtobufMapEntryBase.
+    Python removes its C++ QProtobufMapEntryBase by it, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -58,14 +66,16 @@ class QProtobufMapEntryBase(QProtobufMessage):
   What to expect
   --------------
 
-  - The C++ QProtobufMapEntryBase is created at the first use, not by
-    'QProtobufMapEntryBase(...)'.
+  - The C++ QProtobufMapEntryBase is created by 'QProtobufMapEntryBase(...)'
+    at once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QProtobufMapEntryBase.
+  - Python removes the C++ QProtobufMapEntryBase a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -79,6 +89,12 @@ class QProtobufMapEntryBase(QProtobufMessage):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProtobufMapEntryBase'
+
+  #  Qt's '~QProtobufMapEntryBase()'. C++ cannot copy the class, and nothing
+  #  of Qt takes one over, so Python owns the C++ QProtobufMapEntryBase
+  #  behind a cute one a program made, and removes it by this ritual when the
+  #  cute object goes.
+  __delete_ritual__ = 'ritual_ZN21QProtobufMapEntryBaseD1Ev'
 
   #  Fallback Variables
 
@@ -117,9 +133,9 @@ class QProtobufMapEntryBase(QProtobufMessage):
       metaCall: Optional[int],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key, QMetaType
-    value, StaticMetaCallFn metaCall)', which is called at the first use.
+    Calls Qt's 'QProtobufMapEntryBase::QProtobufMapEntryBase(QMetaType key,
+    QMetaType value, StaticMetaCallFn metaCall)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufmapentrybase.html#QProtobufMapEntryBase
@@ -148,6 +164,7 @@ class QProtobufMapEntryBase(QProtobufMessage):
         'taObject4CallEiPPvE',
         self._valueOf(key), self._valueOf(value), metaCall,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

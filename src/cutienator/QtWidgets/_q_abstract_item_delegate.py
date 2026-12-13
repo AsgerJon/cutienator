@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -77,8 +77,8 @@ class QAbstractItemDelegate(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractItemDelegate is created at the first use, not by
-    'QAbstractItemDelegate(...)'.
+  - The C++ QAbstractItemDelegate is created by 'QAbstractItemDelegate(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -304,7 +304,7 @@ class QAbstractItemDelegate(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(QStyleOptionViewItem, QModelIndex)
-  @abstract
+  @AbstractCute
   def sizeHint(
       self,
       option: QStyleOptionViewItem,
@@ -313,9 +313,10 @@ class QAbstractItemDelegate(QObject):
     """
     Qt's 'QSize QAbstractItemDelegate::sizeHint(const QStyleOptionViewItem
     &option, const QModelIndex &index) const', an abstract method: a class
-    built on QAbstractItemDelegate writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QAbstractItemDelegate writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemdelegate.html#sizeHint
@@ -336,7 +337,29 @@ class QAbstractItemDelegate(QObject):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemDelegate, as 'super().sizeHint(option, index)': Qt has no
+      'sizeHint' of its own to run.
     """
+    #  QSize QAbstractItemDelegate::sizeHint(const QStyleOptionViewItem
+    #      &option, const QModelIndex &index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemDelegate has no 'sizeHint' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK21QAbstractItemDelegate8sizeHintERK20QStyleOptionViewIte'
+        'mRK11QModelIndex',
+        self._valueOf(option), self._valueOf(index),
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
 
   @overload(QWidget, QStyleOptionViewItem, QModelIndex)
   @overload(NoneType, QStyleOptionViewItem, QModelIndex)
@@ -515,9 +538,8 @@ class QAbstractItemDelegate(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractItemDelegate::QAbstractItemDelegate(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QAbstractItemDelegate::QAbstractItemDelegate(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemdelegate.html#QAbstractItemDelegate
@@ -557,7 +579,7 @@ class QAbstractItemDelegate(QObject):
 
   @overload(QPainter, QStyleOptionViewItem, QModelIndex)
   @overload(NoneType, QStyleOptionViewItem, QModelIndex)
-  @abstract
+  @AbstractCute
   def paint(
       self,
       painter: Optional[QPainter],
@@ -568,8 +590,9 @@ class QAbstractItemDelegate(QObject):
     Qt's 'void QAbstractItemDelegate::paint(QPainter *painter, const
     QStyleOptionViewItem &option, const QModelIndex &index) const', an
     abstract method: a class built on QAbstractItemDelegate writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemdelegate.html#paint
 
@@ -587,7 +610,28 @@ class QAbstractItemDelegate(QObject):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemDelegate, as 'super().paint(painter, option, index)': Qt
+      has no 'paint' of its own to run.
     """
+    #  void QAbstractItemDelegate::paint(QPainter *painter, const
+    #      QStyleOptionViewItem &option, const QModelIndex &index) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemDelegate has no 'paint' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK21QAbstractItemDelegate5paintEP8QPainterRK20QStyleOption'
+        'ViewItemRK11QModelIndex',
+        self._addressOf(painter), self._valueOf(option),
+        self._valueOf(index),
+    )
 
   @overload(QWidget, QModelIndex)
   @overload(NoneType, QModelIndex)

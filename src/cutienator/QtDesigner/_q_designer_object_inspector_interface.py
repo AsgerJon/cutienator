@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtWidgets import QWidget
@@ -71,8 +71,9 @@ class QDesignerObjectInspectorInterface(QWidget):
   What to expect
   --------------
 
-  - The C++ QDesignerObjectInspectorInterface is created at the first use,
-    not by 'QDesignerObjectInspectorInterface(...)'.
+  - The C++ QDesignerObjectInspectorInterface is created by
+    'QDesignerObjectInspectorInterface(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -233,7 +234,7 @@ class QDesignerObjectInspectorInterface(QWidget):
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def setFormWindow(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
@@ -242,8 +243,9 @@ class QDesignerObjectInspectorInterface(QWidget):
     Qt's 'void QDesignerObjectInspectorInterface::setFormWindow(
     QDesignerFormWindowInterface *formWindow)', an abstract method: a class
     built on QDesignerObjectInspectorInterface writes it, and Qt calls what
-    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerobjectinspectorinterface.html
@@ -254,7 +256,29 @@ class QDesignerObjectInspectorInterface(QWidget):
     formWindow : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerObjectInspectorInterface, as
+      'super().setFormWindow(formWindow)': Qt has no 'setFormWindow' of its
+      own to run.
     """
+    #  void QDesignerObjectInspectorInterface::setFormWindow(
+    #      QDesignerFormWindowInterface *formWindow)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerObjectInspectorInterface has no
+      'setFormWindow' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN33QDesignerObjectInspectorInterface13setFormWindowEP28QDe'
+        'signerFormWindowInterface',
+        self._addressOf(formWindow),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,10 +302,10 @@ class QDesignerObjectInspectorInterface(QWidget):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDesignerObjectInspectorInterface::QDesignerObjectInspectorInterface(
-    QWidget *parent, Qt::WindowFlags flags)', which is called at the first
-    use.
+    QWidget *parent, Qt::WindowFlags flags)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerobjectinspectorinterface.html

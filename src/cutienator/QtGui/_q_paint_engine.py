@@ -10,12 +10,13 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
@@ -519,12 +520,14 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def type(self) -> Type:
     """
     Qt's 'Type QPaintEngine::type() const', an abstract method: a class built
-    on QPaintEngine writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    on QPaintEngine writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#type
 
@@ -534,7 +537,23 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     Type
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Type(number)' gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QPaintEngine, as
+      'super().type()': Qt has no 'type' of its own to run.
     """
+    #  Type QPaintEngine::type() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPaintEngine has no 'type' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QPaintEngine.Type(self.uglySide.call(
+        'ritual_ZNK12QPaintEngine4typeEv',
+    ))
 
   @overload(PaintEngineFeatures)
   def hasFeature(self, feature: PaintEngineFeatures) -> bool:
@@ -802,13 +821,14 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
   @overload(QPaintDevice)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def begin(self, pdev: Optional[QPaintDevice]) -> bool:
     """
     Qt's 'bool QPaintEngine::begin(QPaintDevice *pdev)', an abstract method:
-    a class built on QPaintEngine writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    a class built on QPaintEngine writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#begin
 
@@ -818,26 +838,60 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     pdev : Optional[QPaintDevice]
       Passed on as the address of its C++ object. None is passed on as no
       object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QPaintEngine, as
+      'super().begin(pdev)': Qt has no 'begin' of its own to run.
+    """
+    #  bool QPaintEngine::begin(QPaintDevice *pdev)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPaintEngine has no 'begin' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN12QPaintEngine5beginEP12QPaintDevice',
+        self._addressOf(pdev, 'QPaintDevice'),
+    )
+
+  @AbstractCute
   def end(self) -> bool:
     """
     Qt's 'bool QPaintEngine::end()', an abstract method: a class built on
-    QPaintEngine writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QPaintEngine writes it, and Qt calls what it wrote. No object is made of
+    a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#end
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QPaintEngine, as
+      'super().end()': Qt has no 'end' of its own to run.
     """
+    #  bool QPaintEngine::end()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPaintEngine has no 'end' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN12QPaintEngine3endEv')
 
   @overload(QPaintEngineState)
-  @abstract
+  @AbstractCute
   def updateState(self, state: QPaintEngineState) -> None:
     """
     Qt's 'void QPaintEngine::updateState(const QPaintEngineState &state)', an
     abstract method: a class built on QPaintEngine writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#updateState
 
@@ -847,7 +901,25 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     state : QPaintEngineState
       Passed on as a value: Qt reads the C++ QPaintEngineState, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QPaintEngine, as
+      'super().updateState(state)': Qt has no 'updateState' of its own to
+      run.
     """
+    #  void QPaintEngine::updateState(const QPaintEngineState &state)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPaintEngine has no 'updateState' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QPaintEngine11updateStateERK17QPaintEngineState',
+        self._valueOf(state),
+    )
 
   @overload(QList[QRect])
   def drawRects(self, rects: QList[QRect]) -> None:
@@ -1313,13 +1385,15 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRectF, QPixmap, QRectF)
-  @abstract
+  @AbstractCute
   def drawPixmap(self, r: QRectF, pm: QPixmap, sr: QRectF) -> None:
     """
     Qt's 'void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm,
     const QRectF &sr)', an abstract method: a class built on QPaintEngine
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawPixmap
 
@@ -1337,7 +1411,26 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     sr : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QPaintEngine, as
+      'super().drawPixmap(r, pm, sr)': Qt has no 'drawPixmap' of its own to
+      run.
     """
+    #  void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm,
+    #      const QRectF &sr)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPaintEngine has no 'drawPixmap' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN12QPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_',
+        self._valueOf(r), self._valueOf(pm), self._valueOf(sr),
+    )
 
   @overload(QPointF, QTextItem)
   def drawTextItem(self, p: QPointF, textItem: QTextItem) -> None:

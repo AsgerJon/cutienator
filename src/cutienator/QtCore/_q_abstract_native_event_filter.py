@@ -10,12 +10,13 @@ QAbstractNativeEventFilter binding of the Qt C++
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
-
-from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from worktoy.dispatch import overload
+
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QList
 
@@ -181,7 +182,7 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  QByteArray would hide the declaration from worktoy's 'ABCMeta' as
   #  the class is made, and no object would be refused.
   @overload(object, object)
-  @abstract
+  @AbstractCute
   def nativeEventFilter(
       self,
       eventType: QByteArray,
@@ -222,3 +223,8 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
       its result, and nowhere where Qt hands no place for it. A result C++
       cannot hold in a 'qintptr' is refused with 'OverflowError'.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'nativeEventFilter'
+    written yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))

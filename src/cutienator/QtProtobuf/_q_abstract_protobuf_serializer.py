@@ -16,10 +16,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -28,10 +28,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QByteArrayView
   from . import QProtobufMessage
 else:
+  QByteArray = WAIT['QByteArray']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QProtobufMessage = WAIT['QProtobufMessage']
 
@@ -243,13 +243,14 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
         self._addressOf(message), self._valueOf(data),
     )
 
-  @abstract
+  @AbstractCute
   def lastError(self) -> Error:
     """
     Qt's 'Error QAbstractProtobufSerializer::lastError() const', an abstract
     method: a class built on QAbstractProtobufSerializer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html#lastError
@@ -260,11 +261,28 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     Error
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Error(number)' gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractProtobufSerializer, as 'super().lastError()': Qt has no
+      'lastError' of its own to run.
     """
+    #  Error QAbstractProtobufSerializer::lastError() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractProtobufSerializer has no 'lastError' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QAbstractProtobufSerializer.Error(self.uglySide.call(
+        'ritual_ZNK27QAbstractProtobufSerializer9lastErrorEv',
+    ))
 
   @overload(QProtobufMessage)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def serializeMessage(
       self,
       message: Optional[QProtobufMessage],
@@ -291,10 +309,16 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     QByteArray
       The bytes of the message. Qt copies them.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """Qt declares 'serializeMessage' private: Qt alone
+    calls it, on the class that wrote it, and '%s' has none of
+    Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
   @overload(QProtobufMessage, QByteArrayView)
   @overload(NoneType, QByteArrayView)
-  @abstract
+  @AbstractCute
   def deserializeMessage(
       self,
       message: Optional[QProtobufMessage],
@@ -327,14 +351,21 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     bool
       Whether the bytes were read.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """Qt declares 'deserializeMessage' private: Qt alone
+    calls it, on the class that wrote it, and '%s' has none of
+    Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
-  @abstract
+  @AbstractCute
   def lastErrorString(self) -> str:
     """
     Qt's 'QString QAbstractProtobufSerializer::lastErrorString() const', an
     abstract method: a class built on QAbstractProtobufSerializer writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractprotobufserializer.html#lastErrorString
@@ -344,7 +375,25 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractProtobufSerializer, as 'super().lastErrorString()': Qt has no
+      'lastErrorString' of its own to run.
     """
+    #  QString QAbstractProtobufSerializer::lastErrorString() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractProtobufSerializer has no
+      'lastErrorString' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK27QAbstractProtobufSerializer15lastErrorStringEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

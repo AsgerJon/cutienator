@@ -153,8 +153,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QDirListing::DirEntry is created at the first use, not by
-      'QDirListing::DirEntry(...)'.
+    - The C++ QDirListing::DirEntry is created by
+      'QDirListing::DirEntry(...)' at once where it is handed a cute object,
+      a list, a map or memory, which Qt reads as it is then, as C++ does;
+      else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -833,30 +835,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  copy it, so ClassGenerator took it for no value.
     __delete_ritual__ = 'ritual_ZN11QDirListing14const_iteratorD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
     def __iter__(self) -> Iterator[QDirListing.DirEntry]:
       """
       Gives each entry of the listing, from the one this iterator stands
@@ -907,6 +885,30 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         yield entry
         #  const_iterator &QDirListing::const_iterator::operator++()
         self.uglySide.call('ritual_ZN11QDirListing14const_iteratorppEv')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -974,8 +976,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QDirListing::sentinel is created at the first use, not by
-      'QDirListing::sentinel(...)'.
+    - The C++ QDirListing::sentinel is created by
+      'QDirListing::sentinel(...)' at once where it is handed a cute object,
+      a list, a map or memory, which Qt reads as it is then, as C++ does;
+      else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1119,8 +1123,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QDirListing.sentinel) -> None:
       """
-      Notes what was given, for Qt's 'QDirListing::sentinel::sentinel(const
-      QDirListing::sentinel &other)', which is called at the first use.
+      Calls Qt's 'QDirListing::sentinel::sentinel(const QDirListing::sentinel
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdirlisting-sentinel.html#sentinel
@@ -1137,6 +1141,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QDirListing8sentinelC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1288,18 +1293,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QDirListing8constEndEv')
     return QDirListing.sentinel._cuteOwning(address)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def __iter__(self) -> Iterator[QDirListing.DirEntry]:
     """
     Gives each entry of the listing in turn, as C++'s 'for (const auto
@@ -1319,6 +1312,18 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       owns.
     """
     return iter(self.begin())
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1363,9 +1368,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       flags: IteratorFlags = IteratorFlags.Default,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDirListing::QDirListing(const QString
-    &path, const QStringList &nameFilters, IteratorFlags flags)', which is
-    called at the first use.
+    Calls Qt's 'QDirListing::QDirListing(const QString &path, const
+    QStringList &nameFilters, IteratorFlags flags)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#QDirListing
 
@@ -1392,6 +1397,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         'torFlagEE',
         path, self._valueOf(nameFilters), flags.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

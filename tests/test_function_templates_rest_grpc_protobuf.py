@@ -145,10 +145,13 @@ class TestFunctionTemplatesRestGrpcProtobuf(BaseTest):
     del walker
     gc.collect()
     self.assertIsNone(mark())
-    #  One Python made itself is as before: not valid, and never removed.
+    #  One Python made itself is not valid, and is Python's own as well:
+    #  the class is left to Python to remove (the ledger's P65).
     plain = QProtobufRepeatedIterator()
     self.assertFalse(plain.isValid())
-    self.assertIsNone(plain.uglySide.getDeleteRitual())
+    self.assertEqual(
+        plain.uglySide.getDeleteRitual(),
+        'ritual_ZN25QProtobufRepeatedIteratorD1Ev')
 
   def test_iterator_refuses(self) -> None:
     """What is no QHash, and a QHash of types Qt's template refuses."""

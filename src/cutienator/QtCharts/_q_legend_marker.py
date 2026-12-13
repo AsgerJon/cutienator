@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QLegend
@@ -74,8 +74,8 @@ class QLegendMarker(QObject):
   What to expect
   --------------
 
-  - The C++ QLegendMarker is created at the first use, not by
-    'QLegendMarker(...)'.
+  - The C++ QLegendMarker is created by 'QLegendMarker(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -490,13 +490,14 @@ class QLegendMarker(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def type(self) -> LegendMarkerType:
     """
     Qt's 'LegendMarkerType QLegendMarker::type()', an abstract method: a
-    class built on QLegendMarker writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QLegendMarker writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlegendmarker.html#type
 
@@ -507,15 +508,32 @@ class QLegendMarker(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'LegendMarkerType(number)'
       gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLegendMarker, as
+      'super().type()': Qt has no 'type' of its own to run.
+    """
+    #  LegendMarkerType QLegendMarker::type()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLegendMarker has no 'type' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QLegendMarker.LegendMarkerType(self.uglySide.call(
+        'ritual_ZN13QLegendMarker4typeEv',
+    ))
+
+  @AbstractCute
   def series(self) -> Optional[QAbstractSeries]:
     """
     Qt's 'QAbstractSeries *QLegendMarker::series()', an abstract method: a
-    class built on QLegendMarker writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QLegendMarker writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qlegendmarker.html#series
 
@@ -525,7 +543,23 @@ class QLegendMarker(QObject):
     Optional[QAbstractSeries]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QLegendMarker, as
+      'super().series()': Qt has no 'series' of its own to run.
     """
+    #  QAbstractSeries *QLegendMarker::series()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QLegendMarker has no 'series' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZN13QLegendMarker6seriesEv')
+    from . import QAbstractSeries
+    return QAbstractSeries._cuteAt(address)
 
   def clicked(self) -> None:
     """

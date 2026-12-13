@@ -10,9 +10,9 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import AbstractCute, WAIT
 from ..occult import Rituals
 from . import QGraphicsLayoutItem
 
@@ -64,7 +64,9 @@ class QGraphicsLayout(QGraphicsLayoutItem):
   --------------
 
   - The C++ QGraphicsLayout is created at the first use, not by
-    'QGraphicsLayout(...)'.
+    'QGraphicsLayout(...)': Python never removes it, and what its destructor
+    undoes would last for good. Qt reads what it was handed as that is at the
+    first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -192,24 +194,41 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     #  bool QGraphicsLayout::isActivated() const
     return self.uglySide.call('ritual_ZNK15QGraphicsLayout11isActivatedEv')
 
-  @abstract
+  @AbstractCute
   def count(self) -> int:
     """
     Qt's 'int QGraphicsLayout::count() const', an abstract method: a class
-    built on QGraphicsLayout writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QGraphicsLayout writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#count
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGraphicsLayout,
+      as 'super().count()': Qt has no 'count' of its own to run.
     """
+    #  int QGraphicsLayout::count() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsLayout has no 'count' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK15QGraphicsLayout5countEv')
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def itemAt(self, i: int) -> Optional[QGraphicsLayoutItem]:
     """
     Qt's 'QGraphicsLayoutItem *QGraphicsLayout::itemAt(int i) const', an
     abstract method: a class built on QGraphicsLayout writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#itemAt
 
@@ -225,7 +244,22 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     Optional[QGraphicsLayoutItem]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGraphicsLayout,
+      as 'super().itemAt(i)': Qt has no 'itemAt' of its own to run.
     """
+    #  QGraphicsLayoutItem *QGraphicsLayout::itemAt(int i) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsLayout has no 'itemAt' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK15QGraphicsLayout6itemAtEi', i)
+    return QGraphicsLayoutItem._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,13 +446,14 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def removeAt(self, index: int) -> None:
     """
     Qt's 'void QGraphicsLayout::removeAt(int index)', an abstract method: a
-    class built on QGraphicsLayout writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QGraphicsLayout writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#removeAt
 
@@ -427,7 +462,21 @@ class QGraphicsLayout(QGraphicsLayoutItem):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGraphicsLayout,
+      as 'super().removeAt(index)': Qt has no 'removeAt' of its own to run.
     """
+    #  void QGraphicsLayout::removeAt(int index)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsLayout has no 'removeAt' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN15QGraphicsLayout8removeAtEi', index)
 
   @overload(QGraphicsLayoutItem)
   @overload(NoneType)

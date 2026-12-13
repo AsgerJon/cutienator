@@ -12,15 +12,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAnimationGroup, QBindable, QEvent, QMetaObject
 else:
@@ -358,16 +358,32 @@ class QAbstractAnimation(QObject):
         'ritual_ZNK18QAbstractAnimation11currentLoopEv',
     )
 
-  @abstract
+  @AbstractCute
   def duration(self) -> int:
     """
     Qt's 'int QAbstractAnimation::duration() const', an abstract method: a
     class built on QAbstractAnimation writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractanimation.html#duration
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractAnimation, as 'super().duration()': Qt has no 'duration' of
+      its own to run.
     """
+    #  int QAbstractAnimation::duration() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractAnimation has no 'duration' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK18QAbstractAnimation8durationEv')
 
   def totalDuration(self) -> int:
     """
@@ -476,9 +492,8 @@ class QAbstractAnimation(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractAnimation::QAbstractAnimation(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QAbstractAnimation::QAbstractAnimation(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimation.html#QAbstractAnimation
@@ -669,13 +684,14 @@ class QAbstractAnimation(QObject):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def updateCurrentTime(self, currentTime: int) -> None:
     """
     Qt's 'void QAbstractAnimation::updateCurrentTime(int currentTime)', an
     abstract method: a class built on QAbstractAnimation writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractanimation.html#updateCurrentTime
@@ -685,7 +701,24 @@ class QAbstractAnimation(QObject):
 
     currentTime : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractAnimation, as 'super().updateCurrentTime(currentTime)': Qt has
+      no 'updateCurrentTime' of its own to run.
     """
+    #  void QAbstractAnimation::updateCurrentTime(int currentTime)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractAnimation has no 'updateCurrentTime' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN18QAbstractAnimation17updateCurrentTimeEi', currentTime,
+    )
 
   @overload(State, State)
   def updateState(self, newState: State, oldState: State) -> None:

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtWidgets import QWidget
 
@@ -69,8 +69,9 @@ class QDesignerNewFormWidgetInterface(QWidget):
   What to expect
   --------------
 
-  - The C++ QDesignerNewFormWidgetInterface is created at the first use, not
-    by 'QDesignerNewFormWidgetInterface(...)'.
+  - The C++ QDesignerNewFormWidgetInterface is created by
+    'QDesignerNewFormWidgetInterface(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -249,17 +250,37 @@ class QDesignerNewFormWidgetInterface(QWidget):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def hasCurrentTemplate(self) -> bool:
     """
     Qt's 'bool QDesignerNewFormWidgetInterface::hasCurrentTemplate() const',
     an abstract method: a class built on QDesignerNewFormWidgetInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignernewformwidgetinterface.html
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerNewFormWidgetInterface, as 'super().hasCurrentTemplate()': Qt
+      has no 'hasCurrentTemplate' of its own to run.
     """
+    #  bool QDesignerNewFormWidgetInterface::hasCurrentTemplate() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerNewFormWidgetInterface has no
+      'hasCurrentTemplate' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK31QDesignerNewFormWidgetInterface18hasCurrentTemplateEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,9 +303,9 @@ class QDesignerNewFormWidgetInterface(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDesignerNewFormWidgetInterface::QDesignerNewFormWidgetInterface(QWidget
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignernewformwidgetinterface.html
@@ -327,14 +348,15 @@ class QDesignerNewFormWidgetInterface(QWidget):
 
   @overload(QString)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def currentTemplate(self, errorMessage: Optional[QString]) -> str:
     """
     Qt's 'QString QDesignerNewFormWidgetInterface::currentTemplate(QString
     *errorMessage)', an abstract method: a class built on
-    QDesignerNewFormWidgetInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerNewFormWidgetInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignernewformwidgetinterface.html
@@ -351,7 +373,29 @@ class QDesignerNewFormWidgetInterface(QWidget):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerNewFormWidgetInterface, as
+      'super().currentTemplate(errorMessage)': Qt has no 'currentTemplate' of
+      its own to run.
     """
+    #  QString QDesignerNewFormWidgetInterface::currentTemplate(QString
+    #      *errorMessage)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerNewFormWidgetInterface has no
+      'currentTemplate' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN31QDesignerNewFormWidgetInterface15currentTemplateEP7QStr'
+        'ing',
+        self._addressOf(errorMessage),
+    )
 
   def templateActivated(self) -> None:
     """

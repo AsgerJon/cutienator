@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never
+  from typing import Any
 
 
 class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
@@ -104,16 +104,31 @@ class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def id(self) -> int:
     """
     Qt's 'qintptr Qt3DCore::QAbstractFunctor::id() const', an abstract
     method: a class built on QAbstractFunctor writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qabstractfunctor.html#id
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAbstractFunctor,
+      as 'super().id()': Qt has no 'id' of its own to run.
     """
+    #  qintptr Qt3DCore::QAbstractFunctor::id() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DCore::QAbstractFunctor has no 'id' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK8Qt3DCore16QAbstractFunctor2idEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,11 +240,12 @@ class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
       return None
     #  'other->id() == functorTypeId<T>()': the number of the class is
     #  what its own 'id' gives, here for 'other', which is of the class.
-    number = cls.id(other)
-    if number is None:
+    declared = cls.id
+    if isinstance(declared, AbstractCute):
       #  The 'id' of the class is still to be written: it gives no
       #  number, and no functor is of that class alone.
       return None
+    number = declared(other)
     if other.id() == number:
       return other
     return None

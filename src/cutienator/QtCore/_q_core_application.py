@@ -134,7 +134,6 @@ class QCoreApplication(QObject):
   #  'QCoreApplication.CompiledVersion.isInvented()' gives True; see
   #  ShortNameMeta. Written by hand on 2026-12-13; see
   #  bin/dev_tooling/by_hand.txt.
-
   class CompiledVersion(CuteNum, invented=True):
     """
     The enum Qt writes in QCoreApplication without a name, with the one name

@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ...cute import CuteMixin, MetaCute
+from ...cute import AbstractCute, CuteMixin, MetaCute
 from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -93,8 +93,10 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNativeInterface::QX11Application::TypeInfo is created at the
-      first use, not by 'QNativeInterface::QX11Application::TypeInfo(...)'.
+    - The C++ QNativeInterface::QX11Application::TypeInfo is created by
+      'QNativeInterface::QX11Application::TypeInfo(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -183,10 +185,9 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QX11Application.TypeInfo) -> None:
       """
-      Notes what was given, for Qt's
-      'QNativeInterface::QX11Application::TypeInfo::TypeInfo(const
-      QNativeInterface::QX11Application::TypeInfo &other)', which is called
-      at the first use.
+      Calls Qt's 'QNativeInterface::QX11Application::TypeInfo::TypeInfo(const
+      QNativeInterface::QX11Application::TypeInfo &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnativeinterface-qx11application-typeinfo.html
@@ -206,6 +207,7 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
           'ritual_ZN16QNativeInterface15QX11Application8TypeInfoC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,13 +275,14 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def display(self) -> Optional[int]:
     """
     Qt's 'Display *QNativeInterface::QX11Application::display() const', an
     abstract method: a class built on QX11Application writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qx11application.html#display
@@ -289,15 +292,33 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QX11Application,
+      as 'super().display()': Qt has no 'display' of its own to run.
+    """
+    #  Display *QNativeInterface::QX11Application::display() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QX11Application has no
+      'display' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface15QX11Application7displayEv',
+    )
+
+  @AbstractCute
   def connection(self) -> Optional[int]:
     """
     Qt's 'xcb_connection_t *QNativeInterface::QX11Application::connection()
     const', an abstract method: a class built on QX11Application writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qx11application.html#connection
@@ -307,7 +328,25 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       The address to give Qt, a whole number, or None for no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QX11Application,
+      as 'super().connection()': Qt has no 'connection' of its own to run.
     """
+    #  xcb_connection_t *QNativeInterface::QX11Application::connection()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QNativeInterface::QX11Application has no
+      'connection' of its own: it is an abstract method, which '%s' writes
+      itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface15QX11Application10connectionEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

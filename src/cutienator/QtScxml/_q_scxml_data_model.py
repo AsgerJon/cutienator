@@ -18,14 +18,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QBindable, QMetaObject, QVariant
   from . import QScxmlEvent, QScxmlStateMachine
@@ -569,13 +569,14 @@ class QScxmlDataModel(QObject):
     return QScxmlStateMachine._cuteAt(address)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def scxmlProperty(self, name: str) -> QVariant:
     """
     Qt's 'QVariant QScxmlDataModel::scxmlProperty(const QString &name)
     const', an abstract method: a class built on QScxmlDataModel writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#scxmlProperty
 
@@ -590,16 +591,36 @@ class QScxmlDataModel(QObject):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().scxmlProperty(name)': Qt has no 'scxmlProperty' of its own
+      to run.
     """
+    #  QVariant QScxmlDataModel::scxmlProperty(const QString &name) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'scxmlProperty' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK15QScxmlDataModel13scxmlPropertyERK7QString', name,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def hasScxmlProperty(self, name: str) -> bool:
     """
     Qt's 'bool QScxmlDataModel::hasScxmlProperty(const QString &name) const',
     an abstract method: a class built on QScxmlDataModel writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#hasScxmlProperty
@@ -609,7 +630,24 @@ class QScxmlDataModel(QObject):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().hasScxmlProperty(name)': Qt has no 'hasScxmlProperty' of
+      its own to run.
     """
+    #  bool QScxmlDataModel::hasScxmlProperty(const QString &name) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'hasScxmlProperty' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK15QScxmlDataModel16hasScxmlPropertyERK7QString', name,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,13 +681,14 @@ class QScxmlDataModel(QObject):
     )
 
   @overload(QScxmlEvent)
-  @abstract
+  @AbstractCute
   def setScxmlEvent(self, event: QScxmlEvent) -> None:
     """
     Qt's 'void QScxmlDataModel::setScxmlEvent(const QScxmlEvent &event)', an
     abstract method: a class built on QScxmlDataModel writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#setScxmlEvent
 
@@ -659,10 +698,28 @@ class QScxmlDataModel(QObject):
     event : QScxmlEvent
       Passed on as a value: Qt reads the C++ QScxmlEvent, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().setScxmlEvent(event)': Qt has no 'setScxmlEvent' of its own
+      to run.
     """
+    #  void QScxmlDataModel::setScxmlEvent(const QScxmlEvent &event)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'setScxmlEvent' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel13setScxmlEventERK11QScxmlEvent',
+        self._valueOf(event),
+    )
 
   @overload(str, QVariant, str)
-  @abstract
+  @AbstractCute
   def setScxmlProperty(
       self,
       name: str,
@@ -672,8 +729,10 @@ class QScxmlDataModel(QObject):
     """
     Qt's 'bool QScxmlDataModel::setScxmlProperty(const QString &name, const
     QVariant &value, const QString &context)', an abstract method: a class
-    built on QScxmlDataModel writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QScxmlDataModel writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#setScxmlProperty
@@ -690,7 +749,27 @@ class QScxmlDataModel(QObject):
 
     context : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().setScxmlProperty(name, value, context)': Qt has no
+      'setScxmlProperty' of its own to run.
     """
+    #  bool QScxmlDataModel::setScxmlProperty(const QString &name, const
+    #      QVariant &value, const QString &context)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'setScxmlProperty' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel16setScxmlPropertyERK7QStringRK8QVariant'
+        'S2_',
+        name, self._valueOf(value), context,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -709,8 +788,8 @@ class QScxmlDataModel(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QScxmlDataModel::QScxmlDataModel(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QScxmlDataModel::QScxmlDataModel(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#QScxmlDataModel
@@ -749,13 +828,14 @@ class QScxmlDataModel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def setup(self, initialDataValues: QMap[str, QVariant]) -> bool:
     """
     Qt's 'bool QScxmlDataModel::setup(const QVariantMap &initialDataValues)',
     an abstract method: a class built on QScxmlDataModel writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#setup
 
@@ -766,17 +846,37 @@ class QScxmlDataModel(QObject):
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().setup(initialDataValues)': Qt has no 'setup' of its own to
+      run.
     """
+    #  bool QScxmlDataModel::setup(const QVariantMap &initialDataValues)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'setup' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel5setupERK4QMapI7QString8QVariantE',
+        self._valueOf(initialDataValues),
+    )
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluateToString(self, id: int) -> Tuple[str, bool]:
     """
     Qt's 'QString
     QScxmlDataModel::evaluateToString(QScxmlExecutableContent::EvaluatorId
     id, bool *ok)', an abstract method: a class built on QScxmlDataModel
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToString
@@ -793,17 +893,39 @@ class QScxmlDataModel(QObject):
     Tuple[str, bool]
       The result Qt takes, then the number Qt takes back for 'ok', written
       nowhere where Qt hands no place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateToString(id)': Qt has no 'evaluateToString' of its
+      own to run.
     """
+    #  QString QScxmlDataModel::evaluateToString(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateToString' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel16evaluateToStringEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluateToBool(self, id: int) -> Tuple[bool, bool]:
     """
     Qt's 'bool
     QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::EvaluatorId id,
     bool *ok)', an abstract method: a class built on QScxmlDataModel writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToBool
@@ -820,17 +942,40 @@ class QScxmlDataModel(QObject):
     Tuple[bool, bool]
       The result Qt takes, then the number Qt takes back for 'ok', written
       nowhere where Qt hands no place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateToBool(id)': Qt has no 'evaluateToBool' of its own
+      to run.
     """
+    #  bool QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateToBool' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel14evaluateToBoolEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluateToVariant(self, id: int) -> Tuple[QVariant, bool]:
     """
     Qt's 'QVariant
     QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::EvaluatorId
     id, bool *ok)', an abstract method: a class built on QScxmlDataModel
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToVariant
@@ -847,17 +992,41 @@ class QScxmlDataModel(QObject):
     Tuple[QVariant, bool]
       The result Qt takes, then the number Qt takes back for 'ok', written
       nowhere where Qt hands no place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateToVariant(id)': Qt has no 'evaluateToVariant' of
+      its own to run.
     """
+    #  QVariant QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateToVariant' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel17evaluateToVariantEiPb',
+        id, ctypes.addressof(ok),
+    )
+    from ..QtCore import QVariant
+    given = QVariant._cuteOwning(address)
+    return given, ok.value
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluateToVoid(self, id: int) -> bool:
     """
     Qt's 'void
     QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::EvaluatorId id,
     bool *ok)', an abstract method: a class built on QScxmlDataModel writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToVoid
@@ -874,17 +1043,40 @@ class QScxmlDataModel(QObject):
     bool
       The number Qt takes back for 'ok', written nowhere where Qt hands no
       place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateToVoid(id)': Qt has no 'evaluateToVoid' of its own
+      to run.
     """
+    #  void QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateToVoid' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel14evaluateToVoidEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluateAssignment(self, id: int) -> bool:
     """
     Qt's 'void
     QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::EvaluatorId
     id, bool *ok)', an abstract method: a class built on QScxmlDataModel
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateAssignment
@@ -901,17 +1093,40 @@ class QScxmlDataModel(QObject):
     bool
       The number Qt takes back for 'ok', written nowhere where Qt hands no
       place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateAssignment(id)': Qt has no 'evaluateAssignment' of
+      its own to run.
     """
+    #  void QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateAssignment' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel18evaluateAssignmentEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
 
   @overload(int)
-  @abstract
+  @AbstractCute
   def evaluateInitialization(self, id: int) -> bool:
     """
     Qt's 'void
     QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
     EvaluatorId id, bool *ok)', an abstract method: a class built on
-    QScxmlDataModel writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QScxmlDataModel writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateInitialization
@@ -928,11 +1143,32 @@ class QScxmlDataModel(QObject):
     bool
       The number Qt takes back for 'ok', written nowhere where Qt hands no
       place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateInitialization(id)': Qt has no
+      'evaluateInitialization' of its own to run.
     """
+    #  void QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateInitialization'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel22evaluateInitializationEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
 
   @overload(int, ForeachLoopBody)
   @overload(int, NoneType)
-  @abstract
+  @AbstractCute
   def evaluateForeach(
       self,
       id: int,
@@ -942,8 +1178,10 @@ class QScxmlDataModel(QObject):
     Qt's 'void
     QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId id,
     bool *ok, ForeachLoopBody *body)', an abstract method: a class built on
-    QScxmlDataModel writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QScxmlDataModel writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateForeach
@@ -964,7 +1202,29 @@ class QScxmlDataModel(QObject):
     bool
       The number Qt takes back for 'ok', written nowhere where Qt hands no
       place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QScxmlDataModel,
+      as 'super().evaluateForeach(id, body)': Qt has no 'evaluateForeach' of
+      its own to run.
     """
+    #  void QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok, ForeachLoopBody *body)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlDataModel has no 'evaluateForeach' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel15evaluateForeachEiPbPNS_15ForeachLoopBo'
+        'dyE',
+        id, ctypes.addressof(ok), self._addressOf(body),
+    )
+    return ok.value
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)

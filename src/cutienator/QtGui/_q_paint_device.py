@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -248,13 +248,14 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
         'QPaintDevice', 'ritual_ZNK12QPaintDevice14paintingActiveEv',
     )
 
-  @abstract
+  @AbstractCute
   def paintEngine(self) -> Optional[QPaintEngine]:
     """
     Qt's 'QPaintEngine *QPaintDevice::paintEngine() const', an abstract
     method: a class built on QPaintDevice writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintdevice.html#paintEngine
 
@@ -264,7 +265,25 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     Optional[QPaintEngine]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QPaintDevice, as
+      'super().paintEngine()': Qt has no 'paintEngine' of its own to run.
     """
+    #  QPaintEngine *QPaintDevice::paintEngine() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPaintDevice has no 'paintEngine' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QPaintDevice', 'ritual_ZNK12QPaintDevice11paintEngineEv',
+    )
+    from . import QPaintEngine
+    return QPaintEngine._cuteAt(address)
 
   def width(self) -> int:
     """

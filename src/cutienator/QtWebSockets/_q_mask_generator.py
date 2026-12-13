@@ -9,8 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
+from ..cute import AbstractCute
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -51,8 +52,8 @@ class QMaskGenerator(QObject):
   What to expect
   --------------
 
-  - The C++ QMaskGenerator is created at the first use, not by
-    'QMaskGenerator(...)'.
+  - The C++ QMaskGenerator is created by 'QMaskGenerator(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -131,8 +132,8 @@ class QMaskGenerator(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QMaskGenerator::QMaskGenerator(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QMaskGenerator::QMaskGenerator(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmaskgenerator.html#QMaskGenerator
 
@@ -169,22 +170,54 @@ class QMaskGenerator(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def seed(self) -> bool:
     """
     Qt's 'bool QMaskGenerator::seed()', an abstract method: a class built on
-    QMaskGenerator writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QMaskGenerator writes it, and Qt calls what it wrote. No object is made
+    of a class that leaves it unwritten; see 'AbstractCute'. Called on an
+    eldritch object, one Qt made of a class of its own that writes the method
+    in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qmaskgenerator.html#seed
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QMaskGenerator, as
+      'super().seed()': Qt has no 'seed' of its own to run.
+    """
+    #  bool QMaskGenerator::seed()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QMaskGenerator has no 'seed' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN14QMaskGenerator4seedEv')
+
+  @AbstractCute
   def nextMask(self) -> int:
     """
     Qt's 'quint32 QMaskGenerator::nextMask()', an abstract method: a class
-    built on QMaskGenerator writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QMaskGenerator writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qmaskgenerator.html#nextMask
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QMaskGenerator, as
+      'super().nextMask()': Qt has no 'nextMask' of its own to run.
     """
+    #  quint32 QMaskGenerator::nextMask()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QMaskGenerator has no 'nextMask' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZN14QMaskGenerator8nextMaskEv')

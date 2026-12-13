@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import AbstractCute, WAIT
 from ..occult import Rituals
 from . import QQuickImageProvider
 
@@ -52,8 +52,8 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
   What to expect
   --------------
 
-  - The C++ QQuickAsyncImageProvider is created at the first use, not by
-    'QQuickAsyncImageProvider(...)'.
+  - The C++ QQuickAsyncImageProvider is created by
+    'QQuickAsyncImageProvider(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -129,9 +129,8 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuickAsyncImageProvider::QQuickAsyncImageProvider()', which is called
-    at the first use.
+    Calls Qt's 'QQuickAsyncImageProvider::QQuickAsyncImageProvider()' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickasyncimageprovider.html
@@ -162,7 +161,7 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QSize)
-  @abstract
+  @AbstractCute
   def requestImageResponse(
       self,
       id: str,
@@ -172,8 +171,10 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
     Qt's 'QQuickImageResponse
     *QQuickAsyncImageProvider::requestImageResponse(const QString &id, const
     QSize &requestedSize)', an abstract method: a class built on
-    QQuickAsyncImageProvider writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QQuickAsyncImageProvider writes it, and Qt calls what it wrote. No object
+    is made of a class that leaves it unwritten; see 'AbstractCute'. Called
+    on an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickasyncimageprovider.html#requestImageResponse
@@ -193,4 +194,28 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
     Optional[QQuickImageResponse]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuickAsyncImageProvider, as 'super().requestImageResponse(id,
+      requestedSize)': Qt has no 'requestImageResponse' of its own to run.
     """
+    #  QQuickImageResponse
+    #      *QQuickAsyncImageProvider::requestImageResponse(const QString &id,
+    #      const QSize &requestedSize)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickAsyncImageProvider has no
+      'requestImageResponse' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN24QQuickAsyncImageProvider20requestImageResponseERK7QStri'
+        'ngRK5QSize',
+        id, self._valueOf(requestedSize),
+    )
+    from . import QQuickImageResponse
+    return QQuickImageResponse._cuteAt(address)

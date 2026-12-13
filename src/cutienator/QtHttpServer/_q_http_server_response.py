@@ -104,6 +104,12 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerResponse'
 
+  #  Qt's '~QHttpServerResponse()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QHttpServerResponse behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN19QHttpServerResponseD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -297,9 +303,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
           QHttpServerResponder.StatusCode.Ok),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerResponse::QHttpServerResponse(const QByteArray &data,
-    StatusCode status)', which is called at the first use.
+    Calls Qt's 'QHttpServerResponse::QHttpServerResponse(const QByteArray
+    &data, StatusCode status)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverresponse.html#QHttpServerResponse
@@ -323,6 +329,7 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
         'nder10StatusCodeE',
         self._valueOf(data), status.value,
     ))
+    self._getUglySide()
 
   @overload(QJsonObject)
   @overload(QJsonObject, QHttpServerResponder.StatusCode)
@@ -333,9 +340,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
           QHttpServerResponder.StatusCode.Ok),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerResponse::QHttpServerResponse(const QJsonObject &data,
-    StatusCode status)', which is called at the first use.
+    Calls Qt's 'QHttpServerResponse::QHttpServerResponse(const QJsonObject
+    &data, StatusCode status)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverresponse.html#QHttpServerResponse
@@ -359,6 +366,7 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
         'onder10StatusCodeE',
         self._valueOf(data), status.value,
     ))
+    self._getUglySide()
 
   @overload(QJsonArray)
   @overload(QJsonArray, QHttpServerResponder.StatusCode)
@@ -369,9 +377,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
           QHttpServerResponder.StatusCode.Ok),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerResponse::QHttpServerResponse(const QJsonArray &data,
-    StatusCode status)', which is called at the first use.
+    Calls Qt's 'QHttpServerResponse::QHttpServerResponse(const QJsonArray
+    &data, StatusCode status)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverresponse.html#QHttpServerResponse
@@ -395,6 +403,7 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
         'nder10StatusCodeE',
         self._valueOf(data), status.value,
     ))
+    self._getUglySide()
 
   @overload(QByteArray, QByteArray)
   @overload(QByteArray, QByteArray, QHttpServerResponder.StatusCode)
@@ -406,10 +415,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
           QHttpServerResponder.StatusCode.Ok),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerResponse::QHttpServerResponse(const QByteArray &mimeType,
-    const QByteArray &data, StatusCode status)', which is called at the first
-    use.
+    Calls Qt's 'QHttpServerResponse::QHttpServerResponse(const QByteArray
+    &mimeType, const QByteArray &data, StatusCode status)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverresponse.html#QHttpServerResponse
@@ -437,6 +445,7 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
         'sponder10StatusCodeE',
         self._valueOf(mimeType), self._valueOf(data), status.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

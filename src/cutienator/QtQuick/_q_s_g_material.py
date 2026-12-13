@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 from . import QSGRendererInterface
 
@@ -140,13 +140,14 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def type(self) -> Optional[QSGMaterialType]:
     """
     Qt's 'QSGMaterialType *QSGMaterial::type() const', an abstract method: a
-    class built on QSGMaterial writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QSGMaterial writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgmaterial.html#type
 
@@ -156,10 +157,26 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     Optional[QSGMaterialType]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGMaterial, as
+      'super().type()': Qt has no 'type' of its own to run.
     """
+    #  QSGMaterialType *QSGMaterial::type() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGMaterial has no 'type' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK11QSGMaterial4typeEv')
+    from . import QSGMaterialType
+    return QSGMaterialType._cuteAt(address)
 
   @overload(QSGRendererInterface.RenderMode)
-  @abstract
+  @AbstractCute
   def createShader(
       self,
       renderMode: QSGRendererInterface.RenderMode,
@@ -168,8 +185,9 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     Qt's 'QSGMaterialShader
     *QSGMaterial::createShader(QSGRendererInterface::RenderMode renderMode)
     const', an abstract method: a class built on QSGMaterial writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsgmaterial.html#createShader
 
@@ -185,7 +203,30 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     Optional[QSGMaterialShader]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSGMaterial, as
+      'super().createShader(renderMode)': Qt has no 'createShader' of its own
+      to run.
     """
+    #  QSGMaterialShader
+    #      *QSGMaterial::createShader(QSGRendererInterface::RenderMode
+    #      renderMode) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGMaterial has no 'createShader' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK11QSGMaterial12createShaderEN20QSGRendererInterface10Ren'
+        'derModeE',
+        renderMode.value,
+    )
+    from . import QSGMaterialShader
+    return QSGMaterialShader._cuteAt(address)
 
   @overload(THIS)
   @overload(NoneType)

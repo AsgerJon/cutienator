@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -123,13 +123,14 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def contentSize(self) -> QSizeF:
     """
     Qt's 'QSizeF QAccessibleViewportInterface::contentSize() const', an
     abstract method: a class built on QAccessibleViewportInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#contentSize
@@ -139,15 +140,35 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleViewportInterface, as 'super().contentSize()': Qt has no
+      'contentSize' of its own to run.
+    """
+    #  QSizeF QAccessibleViewportInterface::contentSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleViewportInterface has no 'contentSize'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK28QAccessibleViewportInterface11contentSizeEv',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteOwning(address)
+
+  @AbstractCute
   def position(self) -> QPointF:
     """
     Qt's 'QPointF QAccessibleViewportInterface::position() const', an
     abstract method: a class built on QAccessibleViewportInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#position
@@ -157,15 +178,35 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
 
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleViewportInterface, as 'super().position()': Qt has no
+      'position' of its own to run.
+    """
+    #  QPointF QAccessibleViewportInterface::position() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleViewportInterface has no 'position' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK28QAccessibleViewportInterface8positionEv',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @AbstractCute
   def viewportSize(self) -> QSizeF:
     """
     Qt's 'QSizeF QAccessibleViewportInterface::viewportSize() const', an
     abstract method: a class built on QAccessibleViewportInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#viewportSize
@@ -175,32 +216,71 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleViewportInterface, as 'super().viewportSize()': Qt has no
+      'viewportSize' of its own to run.
+    """
+    #  QSizeF QAccessibleViewportInterface::viewportSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleViewportInterface has no
+      'viewportSize' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK28QAccessibleViewportInterface12viewportSizeEv',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteOwning(address)
+
+  @AbstractCute
   def isIndexed(self) -> bool:
     """
     Qt's 'bool QAccessibleViewportInterface::isIndexed() const', an abstract
     method: a class built on QAccessibleViewportInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#isIndexed
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleViewportInterface, as 'super().isIndexed()': Qt has no
+      'isIndexed' of its own to run.
     """
+    #  bool QAccessibleViewportInterface::isIndexed() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleViewportInterface has no 'isIndexed'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK28QAccessibleViewportInterface9isIndexedEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPointF)
-  @abstract
+  @AbstractCute
   def setPosition(self, position: QPointF) -> None:
     """
     Qt's 'void QAccessibleViewportInterface::setPosition(QPointF position)',
     an abstract method: a class built on QAccessibleViewportInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleviewportinterface.html#setPosition
@@ -211,7 +291,25 @@ class QAccessibleViewportInterface(CuteMixin, metaclass=MetaCute):
     position : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleViewportInterface, as 'super().setPosition(position)': Qt
+      has no 'setPosition' of its own to run.
     """
+    #  void QAccessibleViewportInterface::setPosition(QPointF position)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleViewportInterface has no 'setPosition'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN28QAccessibleViewportInterface11setPositionE7QPointF',
+        self._valueOf(position),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap, QMultiHash, QObject
 
@@ -64,8 +64,8 @@ class QOpcUaPlugin(QObject):
   What to expect
   --------------
 
-  - The C++ QOpcUaPlugin is created at the first use, not by
-    'QOpcUaPlugin(...)'.
+  - The C++ QOpcUaPlugin is created by 'QOpcUaPlugin(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -202,8 +202,8 @@ class QOpcUaPlugin(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaPlugin::QOpcUaPlugin(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QOpcUaPlugin::QOpcUaPlugin(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaplugin.html#QOpcUaPlugin
 
@@ -241,7 +241,7 @@ class QOpcUaPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMap[str, QVariant])
-  @abstract
+  @AbstractCute
   def createClient(
       self,
       backendProperties: QMap[str, QVariant],
@@ -249,8 +249,10 @@ class QOpcUaPlugin(QObject):
     """
     Qt's 'QOpcUaClient *QOpcUaPlugin::createClient(const QVariantMap
     &backendProperties)', an abstract method: a class built on QOpcUaPlugin
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaplugin.html#createClient
 
@@ -268,7 +270,28 @@ class QOpcUaPlugin(QObject):
     Optional[QOpcUaClient]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QOpcUaPlugin, as
+      'super().createClient(backendProperties)': Qt has no 'createClient' of
+      its own to run.
     """
+    #  QOpcUaClient *QOpcUaPlugin::createClient(const QVariantMap
+    #      &backendProperties)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QOpcUaPlugin has no 'createClient' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN12QOpcUaPlugin12createClientERK4QMapI7QString8QVariantE',
+        self._valueOf(backendProperties),
+    )
+    from . import QOpcUaClient
+    return QOpcUaClient._cuteAt(address)
 
 
 #  Qt's 'QMultiHash<QString, QOpcUaPlugin *>', which 'QMultiHash[str,

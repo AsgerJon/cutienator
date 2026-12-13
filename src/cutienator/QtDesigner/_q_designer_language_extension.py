@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -188,13 +188,14 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def name(self) -> str:
     """
     Qt's 'QString QDesignerLanguageExtension::name() const', an abstract
     method: a class built on QDesignerLanguageExtension writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#name
@@ -204,17 +205,35 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as 'super().name()': Qt has no 'name' of
+      its own to run.
     """
+    #  QString QDesignerLanguageExtension::name() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no 'name' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerLanguageExtension4nameEv',
+    )
 
   @overload(str)
-  @abstract
+  @AbstractCute
   def isLanguageResource(self, path: str) -> bool:
     """
     Qt's 'bool QDesignerLanguageExtension::isLanguageResource(const QString
     &path) const', an abstract method: a class built on
-    QDesignerLanguageExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerLanguageExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#isLanguageResource
@@ -224,17 +243,40 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     path : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as 'super().isLanguageResource(path)': Qt
+      has no 'isLanguageResource' of its own to run.
     """
+    #  bool QDesignerLanguageExtension::isLanguageResource(const QString
+    #      &path) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'isLanguageResource' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerLanguageExtension18isLanguageResourceERK7QStr'
+        'ing',
+        path,
+    )
 
   @overload(QObject)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def classNameOf(self, object: Optional[QObject]) -> str:
     """
     Qt's 'QString QDesignerLanguageExtension::classNameOf(QObject *object)
     const', an abstract method: a class built on QDesignerLanguageExtension
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#classNameOf
@@ -251,17 +293,36 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as 'super().classNameOf(object)': Qt has no
+      'classNameOf' of its own to run.
     """
+    #  QString QDesignerLanguageExtension::classNameOf(QObject *object) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no 'classNameOf'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerLanguageExtension11classNameOfEP7QObject',
+        self._addressOf(object),
+    )
 
   @overload(str, str)
-  @abstract
+  @AbstractCute
   def signalMatchesSlot(self, signal: str, slot: str) -> bool:
     """
     Qt's 'bool QDesignerLanguageExtension::signalMatchesSlot(const QString
     &signal, const QString &slot) const', an abstract method: a class built
-    on QDesignerLanguageExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    on QDesignerLanguageExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#signalMatchesSlot
@@ -274,15 +335,37 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     slot : str
       Passed on as it is: a QString is made of it for the call.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as 'super().signalMatchesSlot(signal,
+      slot)': Qt has no 'signalMatchesSlot' of its own to run.
+    """
+    #  bool QDesignerLanguageExtension::signalMatchesSlot(const QString
+    #      &signal, const QString &slot) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'signalMatchesSlot' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerLanguageExtension17signalMatchesSlotERK7QStri'
+        'ngS2_',
+        signal, slot,
+    )
+
+  @AbstractCute
   def widgetBoxContents(self) -> str:
     """
     Qt's 'QString QDesignerLanguageExtension::widgetBoxContents() const', an
     abstract method: a class built on QDesignerLanguageExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#widgetBoxContents
@@ -292,15 +375,34 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as 'super().widgetBoxContents()': Qt has no
+      'widgetBoxContents' of its own to run.
+    """
+    #  QString QDesignerLanguageExtension::widgetBoxContents() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'widgetBoxContents' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerLanguageExtension17widgetBoxContentsEv',
+    )
+
+  @AbstractCute
   def uiExtension(self) -> str:
     """
     Qt's 'QString QDesignerLanguageExtension::uiExtension() const', an
     abstract method: a class built on QDesignerLanguageExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html#uiExtension
@@ -310,7 +412,24 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as 'super().uiExtension()': Qt has no
+      'uiExtension' of its own to run.
     """
+    #  QString QDesignerLanguageExtension::uiExtension() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no 'uiExtension'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK26QDesignerLanguageExtension11uiExtensionEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +486,7 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
   @overload(QDesignerFormWindowInterface, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def createFormWindowSettingsDialog(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
@@ -378,8 +497,9 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     *QDesignerLanguageExtension::createFormWindowSettingsDialog(
     QDesignerFormWindowInterface *formWindow, QWidget *parentWidget)', an
     abstract method: a class built on QDesignerLanguageExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -401,11 +521,35 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     Optional[QDialog]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as
+      'super().createFormWindowSettingsDialog(formWindow, parentWidget)': Qt
+      has no 'createFormWindowSettingsDialog' of its own to run.
     """
+    #  QDialog *QDesignerLanguageExtension::createFormWindowSettingsDialog(
+    #      QDesignerFormWindowInterface *formWindow, QWidget *parentWidget)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'createFormWindowSettingsDialog' of its own: it is an abstract
+      method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN26QDesignerLanguageExtension30createFormWindowSettingsDia'
+        'logEP28QDesignerFormWindowInterfaceP7QWidget',
+        self._addressOf(formWindow), self._addressOf(parentWidget),
+    )
+    from ..QtWidgets import QDialog
+    return QDialog._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def createResourceBrowser(
       self,
       parentWidget: Optional[QWidget],
@@ -414,9 +558,10 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     Qt's 'QDesignerResourceBrowserInterface
     *QDesignerLanguageExtension::createResourceBrowser(QWidget
     *parentWidget)', an abstract method: a class built on
-    QDesignerLanguageExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerLanguageExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -434,13 +579,38 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     Optional[QDesignerResourceBrowserInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as
+      'super().createResourceBrowser(parentWidget)': Qt has no
+      'createResourceBrowser' of its own to run.
     """
+    #  QDesignerResourceBrowserInterface
+    #      *QDesignerLanguageExtension::createResourceBrowser(QWidget
+    #      *parentWidget)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'createResourceBrowser' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN26QDesignerLanguageExtension21createResourceBrowserEP7QWi'
+        'dget',
+        self._addressOf(parentWidget),
+    )
+    from . import QDesignerResourceBrowserInterface
+    return QDesignerResourceBrowserInterface._cuteAt(address)
 
   @overload(QDesignerFormEditorInterface, QWidget)
   @overload(QDesignerFormEditorInterface, NoneType)
   @overload(NoneType, QWidget)
   @overload(NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def createPromotionDialog(
       self,
       formEditor: Optional[QDesignerFormEditorInterface],
@@ -450,8 +620,9 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     Qt's 'QDialog *QDesignerLanguageExtension::createPromotionDialog(
     QDesignerFormEditorInterface *formEditor, QWidget *parentWidget)', an
     abstract method: a class built on QDesignerLanguageExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -473,7 +644,31 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     Optional[QDialog]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as
+      'super().createPromotionDialog(formEditor, parentWidget)': Qt has no
+      'createPromotionDialog' of its own to run.
     """
+    #  QDialog *QDesignerLanguageExtension::createPromotionDialog(
+    #      QDesignerFormEditorInterface *formEditor, QWidget *parentWidget)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'createPromotionDialog' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN26QDesignerLanguageExtension21createPromotionDialogEP28QD'
+        'esignerFormEditorInterfaceP7QWidget',
+        self._addressOf(formEditor), self._addressOf(parentWidget),
+    )
+    from ..QtWidgets import QDialog
+    return QDialog._cuteAt(address)
 
   @overload(QDesignerFormEditorInterface, str, QString, QWidget)
   @overload(QDesignerFormEditorInterface, str, QString, NoneType)
@@ -483,7 +678,7 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, str, QString, NoneType)
   @overload(NoneType, str, NoneType, QWidget)
   @overload(NoneType, str, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def createPromotionDialog(
       self,
       formEditor: Optional[QDesignerFormEditorInterface],
@@ -496,9 +691,10 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     QDesignerFormEditorInterface *formEditor, const QString
     &promotableWidgetClassName, QString *promoteToClassName, QWidget
     *parentWidget)', an abstract method: a class built on
-    QDesignerLanguageExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QDesignerLanguageExtension writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlanguageextension.html
@@ -527,4 +723,32 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     Optional[QDialog]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerLanguageExtension, as
+      'super().createPromotionDialog(formEditor, promotableWidgetClassName,
+      promoteToClassName, parentWidget)': Qt has no 'createPromotionDialog'
+      of its own to run.
     """
+    #  QDialog *QDesignerLanguageExtension::createPromotionDialog(
+    #      QDesignerFormEditorInterface *formEditor, const QString
+    #      &promotableWidgetClassName, QString *promoteToClassName, QWidget
+    #      *parentWidget)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLanguageExtension has no
+      'createPromotionDialog' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN26QDesignerLanguageExtension21createPromotionDialogEP28QD'
+        'esignerFormEditorInterfaceRK7QStringPS2_P7QWidget',
+        self._addressOf(formEditor), promotableWidgetClassName,
+        self._addressOf(promoteToClassName), self._addressOf(parentWidget),
+    )
+    from ..QtWidgets import QDialog
+    return QDialog._cuteAt(address)

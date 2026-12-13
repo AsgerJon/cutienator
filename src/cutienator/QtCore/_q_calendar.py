@@ -92,7 +92,6 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   #  statement says 'invented=True', and 'QCalendar.Year.isInvented()' gives
   #  True; see ShortNameMeta. Written by hand on 2026-12-13; see
   #  bin/dev_tooling/by_hand.txt.
-
   class Year(CuteNum, invented=True):
     """
     The enum Qt writes in QCalendar without a name, with the one name Qt

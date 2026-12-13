@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
 
@@ -68,8 +68,8 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCanvasPainterItem is created at the first use, not by
-    'QCanvasPainterItem(...)'.
+  - The C++ QCanvasPainterItem is created by 'QCanvasPainterItem(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -208,14 +208,15 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
-  @abstract
+  @AbstractCute
   def createItemRenderer(self) -> Optional[QCanvasPainterItemRenderer]:
     """
     Qt's 'QCanvasPainterItemRenderer
     *QCanvasPainterItem::createItemRenderer() const', an abstract method: a
     class built on QCanvasPainterItem writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaspainteritem.html#createItemRenderer
@@ -226,7 +227,27 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     Optional[QCanvasPainterItemRenderer]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QCanvasPainterItem, as 'super().createItemRenderer()': Qt has no
+      'createItemRenderer' of its own to run.
     """
+    #  QCanvasPainterItemRenderer *QCanvasPainterItem::createItemRenderer()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QCanvasPainterItem has no 'createItemRenderer' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK18QCanvasPainterItem18createItemRendererEv',
+    )
+    from . import QCanvasPainterItemRenderer
+    return QCanvasPainterItemRenderer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,9 +291,8 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuickItem] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasPainterItem::QCanvasPainterItem(QQuickItem *parent)', which is
-    called at the first use.
+    Calls Qt's 'QCanvasPainterItem::QCanvasPainterItem(QQuickItem *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaspainteritem.html#QCanvasPainterItem

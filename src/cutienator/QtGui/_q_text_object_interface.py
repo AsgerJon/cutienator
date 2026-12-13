@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -176,7 +176,7 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(QTextDocument, int, QTextFormat)
   @overload(NoneType, int, QTextFormat)
-  @abstract
+  @AbstractCute
   def intrinsicSize(
       self,
       doc: Optional[QTextDocument],
@@ -186,9 +186,10 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSizeF QTextObjectInterface::intrinsicSize(QTextDocument *doc, int
     posInDocument, const QTextFormat &format)', an abstract method: a class
-    built on QTextObjectInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    built on QTextObjectInterface writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextobjectinterface.html#intrinsicSize
@@ -212,13 +213,35 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextObjectInterface, as 'super().intrinsicSize(doc, posInDocument,
+      format)': Qt has no 'intrinsicSize' of its own to run.
     """
+    #  QSizeF QTextObjectInterface::intrinsicSize(QTextDocument *doc, int
+    #      posInDocument, const QTextFormat &format)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextObjectInterface has no 'intrinsicSize' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN20QTextObjectInterface13intrinsicSizeEP13QTextDocumentiRK'
+        '11QTextFormat',
+        self._addressOf(doc), posInDocument, self._valueOf(format),
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteOwning(address)
 
   @overload(QPainter, QRectF, QTextDocument, int, QTextFormat)
   @overload(QPainter, QRectF, NoneType, int, QTextFormat)
   @overload(NoneType, QRectF, QTextDocument, int, QTextFormat)
   @overload(NoneType, QRectF, NoneType, int, QTextFormat)
-  @abstract
+  @AbstractCute
   def drawObject(
       self,
       painter: Optional[QPainter],
@@ -231,8 +254,10 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
     Qt's 'void QTextObjectInterface::drawObject(QPainter *painter, const
     QRectF &rect, QTextDocument *doc, int posInDocument, const QTextFormat
     &format)', an abstract method: a class built on QTextObjectInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextobjectinterface.html#drawObject
@@ -258,4 +283,26 @@ class QTextObjectInterface(CuteMixin, metaclass=MetaCute):
     format : QTextFormat
       Passed on as a value: Qt reads the C++ QTextFormat, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QTextObjectInterface, as 'super().drawObject(painter, rect, doc,
+      posInDocument, format)': Qt has no 'drawObject' of its own to run.
     """
+    #  void QTextObjectInterface::drawObject(QPainter *painter, const QRectF
+    #      &rect, QTextDocument *doc, int posInDocument, const QTextFormat
+    #      &format)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextObjectInterface has no 'drawObject' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN20QTextObjectInterface10drawObjectEP8QPainterRK6QRectFP13'
+        'QTextDocumentiRK11QTextFormat',
+        self._addressOf(painter), self._valueOf(rect), self._addressOf(doc),
+        posInDocument, self._valueOf(format),
+    )

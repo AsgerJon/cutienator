@@ -13,10 +13,11 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
@@ -159,7 +160,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  'invented=True', and 'QGraphicsItem.ItemType.isInvented()' gives True;
   #  see ShortNameMeta. Written by hand on 2026-12-13; see
   #  bin/dev_tooling/by_hand.txt.
-
   class ItemType(CuteNum, invented=True):
     """
     The enum Qt writes in QGraphicsItem without a name, with the 2 names Qt
@@ -1415,13 +1415,14 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'QGraphicsItem', 'ritual_ZNK13QGraphicsItem6zValueEv',
     )
 
-  @abstract
+  @AbstractCute
   def boundingRect(self) -> QRectF:
     """
     Qt's 'QRectF QGraphicsItem::boundingRect() const', an abstract method: a
-    class built on QGraphicsItem writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    class built on QGraphicsItem writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#boundingRect
 
@@ -1430,7 +1431,25 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGraphicsItem, as
+      'super().boundingRect()': Qt has no 'boundingRect' of its own to run.
     """
+    #  QRectF QGraphicsItem::boundingRect() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsItem has no 'boundingRect' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self._callAs(
+        'QGraphicsItem', 'ritual_ZNK13QGraphicsItem12boundingRectEv',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   def childrenBoundingRect(self) -> QRectF:
     """
@@ -4856,7 +4875,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QStyleOptionGraphicsItem, NoneType)
   @overload(NoneType, NoneType, QWidget)
   @overload(NoneType, NoneType, NoneType)
-  @abstract
+  @AbstractCute
   def paint(
       self,
       painter: Optional[QPainter],
@@ -4866,9 +4885,10 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QGraphicsItem::paint(QPainter *painter, const
     QStyleOptionGraphicsItem *option, QWidget *widget)', an abstract method:
-    a class built on QGraphicsItem writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    a class built on QGraphicsItem writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#paint
 
@@ -4886,7 +4906,29 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QGraphicsItem, as
+      'super().paint(painter, option, widget)': Qt has no 'paint' of its own
+      to run.
     """
+    #  void QGraphicsItem::paint(QPainter *painter, const
+    #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGraphicsItem has no 'paint' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self._callAs(
+        'QGraphicsItem',
+        'ritual_ZN13QGraphicsItem5paintEP8QPainterPK24QStyleOptionGraphicsI'
+        'temP7QWidget',
+        self._addressOf(painter), self._addressOf(option),
+        self._addressOf(widget),
+    )
 
   @overload()
   @overload(QRectF)

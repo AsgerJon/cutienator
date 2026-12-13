@@ -102,6 +102,12 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGrpcInterceptorChain'
 
+  #  Qt's '~QGrpcInterceptorChain()'. C++ cannot copy the class, and nothing
+  #  of Qt takes one over, so Python owns the C++ QGrpcInterceptorChain
+  #  behind a cute one a program made, and removes it by this ritual when the
+  #  cute object goes.
+  __delete_ritual__ = 'ritual_ZN21QGrpcInterceptorChainD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -468,6 +474,17 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
       return drop
     return 0 if back is None else back
 
+  @staticmethod
+  def addHelper(*__, **_) -> Never:
+    """
+    Qt's 'QGrpcInterceptorChain::addHelper': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QGrpcInterceptorChain.addHelper' has no cute function yet. Qt's "
+        "'QGrpcInterceptorChain::addHelper': a template: a pattern and no "
+        "single function.")
+
   def capabilities(self) -> QtGrpc.InterceptorCapabilities:
     """
     Calls Qt's 'QtGrpc::InterceptorCapabilities
@@ -599,7 +616,8 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     #  As Qt's own lines: each added to a new chain, which then takes the
     #  place of this one, by Qt's public move assignment.
     other = QGrpcInterceptorChain()
-    other.uglySide.setDeleteRitual('ritual_ZN21QGrpcInterceptorChainD1Ev')
+    #  Made at once; Python's own by the '__delete_ritual__' of its class.
+    other._getUglySide()
     for one in interceptors:
       if not other.add(one):
         return False
@@ -611,3 +629,14 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     #  here, so that this chain lets go of it now.
     other.clear()
     return True
+
+  @staticmethod
+  def setHelper(*__, **_) -> Never:
+    """
+    Qt's 'QGrpcInterceptorChain::setHelper': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QGrpcInterceptorChain.setHelper' has no cute function yet. Qt's "
+        "'QGrpcInterceptorChain::setHelper': a template: a pattern and no "
+        "single function.")

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -123,13 +123,14 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def currentValue(self) -> QVariant:
     """
     Qt's 'QVariant QAccessibleValueInterface::currentValue() const', an
     abstract method: a class built on QAccessibleValueInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#currentValue
@@ -139,15 +140,35 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleValueInterface, as 'super().currentValue()': Qt has no
+      'currentValue' of its own to run.
+    """
+    #  QVariant QAccessibleValueInterface::currentValue() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleValueInterface has no 'currentValue'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleValueInterface12currentValueEv',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @AbstractCute
   def maximumValue(self) -> QVariant:
     """
     Qt's 'QVariant QAccessibleValueInterface::maximumValue() const', an
     abstract method: a class built on QAccessibleValueInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#maximumValue
@@ -157,15 +178,35 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleValueInterface, as 'super().maximumValue()': Qt has no
+      'maximumValue' of its own to run.
+    """
+    #  QVariant QAccessibleValueInterface::maximumValue() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleValueInterface has no 'maximumValue'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleValueInterface12maximumValueEv',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @AbstractCute
   def minimumValue(self) -> QVariant:
     """
     Qt's 'QVariant QAccessibleValueInterface::minimumValue() const', an
     abstract method: a class built on QAccessibleValueInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#minimumValue
@@ -175,15 +216,35 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleValueInterface, as 'super().minimumValue()': Qt has no
+      'minimumValue' of its own to run.
+    """
+    #  QVariant QAccessibleValueInterface::minimumValue() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleValueInterface has no 'minimumValue'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleValueInterface12minimumValueEv',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @AbstractCute
   def minimumStepSize(self) -> QVariant:
     """
     Qt's 'QVariant QAccessibleValueInterface::minimumStepSize() const', an
     abstract method: a class built on QAccessibleValueInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#minimumStepSize
@@ -193,20 +254,42 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleValueInterface, as 'super().minimumStepSize()': Qt has no
+      'minimumStepSize' of its own to run.
     """
+    #  QVariant QAccessibleValueInterface::minimumStepSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleValueInterface has no
+      'minimumStepSize' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleValueInterface15minimumStepSizeEv',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  @abstract
+  @AbstractCute
   def setCurrentValue(self, value: QVariant) -> None:
     """
     Qt's 'void QAccessibleValueInterface::setCurrentValue(const QVariant
     &value)', an abstract method: a class built on QAccessibleValueInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessiblevalueinterface.html#setCurrentValue
@@ -217,7 +300,26 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleValueInterface, as 'super().setCurrentValue(value)': Qt has
+      no 'setCurrentValue' of its own to run.
     """
+    #  void QAccessibleValueInterface::setCurrentValue(const QVariant &value)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleValueInterface has no
+      'setCurrentValue' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN25QAccessibleValueInterface15setCurrentValueERK8QVariant',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

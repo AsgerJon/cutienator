@@ -13,16 +13,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -234,15 +234,31 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
         'Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob'),
     )
 
-  @abstract
+  @AbstractCute
   def run(self) -> None:
     """
     Qt's 'void Qt3DCore::QAspectJob::run()', an abstract method: a class
-    built on QAspectJob writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    built on QAspectJob writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#run
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QAspectJob, as
+      'super().run()': Qt has no 'run' of its own to run.
     """
+    #  void Qt3DCore::QAspectJob::run()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DCore::QAspectJob has no 'run' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN8Qt3DCore10QAspectJob3runEv')
 
   @overload(WAIT['Qt3DCore.QAspectEngine'])
   @overload(NoneType)

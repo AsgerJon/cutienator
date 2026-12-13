@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -67,8 +67,9 @@ class QWebEngineUrlRequestInterceptor(QObject):
   What to expect
   --------------
 
-  - The C++ QWebEngineUrlRequestInterceptor is created at the first use, not
-    by 'QWebEngineUrlRequestInterceptor(...)'.
+  - The C++ QWebEngineUrlRequestInterceptor is created by
+    'QWebEngineUrlRequestInterceptor(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -214,9 +215,9 @@ class QWebEngineUrlRequestInterceptor(QObject):
   @overload(NoneType)
   def __init__(self, p: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QWebEngineUrlRequestInterceptor::QWebEngineUrlRequestInterceptor(QObject
-    *p)', which is called at the first use.
+    *p)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineurlrequestinterceptor.html
@@ -258,14 +259,15 @@ class QWebEngineUrlRequestInterceptor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWebEngineUrlRequestInfo)
-  @abstract
+  @AbstractCute
   def interceptRequest(self, info: QWebEngineUrlRequestInfo) -> None:
     """
     Qt's 'void QWebEngineUrlRequestInterceptor::interceptRequest(
     QWebEngineUrlRequestInfo &info)', an abstract method: a class built on
-    QWebEngineUrlRequestInterceptor writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    QWebEngineUrlRequestInterceptor writes it, and Qt calls what it wrote. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineurlrequestinterceptor.html
@@ -276,4 +278,25 @@ class QWebEngineUrlRequestInterceptor(QObject):
     info : QWebEngineUrlRequestInfo
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWebEngineUrlRequestInterceptor, as 'super().interceptRequest(info)':
+      Qt has no 'interceptRequest' of its own to run.
     """
+    #  void QWebEngineUrlRequestInterceptor::interceptRequest(
+    #      QWebEngineUrlRequestInfo &info)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QWebEngineUrlRequestInterceptor has no
+      'interceptRequest' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN31QWebEngineUrlRequestInterceptor16interceptRequestER24QW'
+        'ebEngineUrlRequestInfo',
+        self._addressOf(info),
+    )

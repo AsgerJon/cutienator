@@ -154,11 +154,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     #  Class Variables
-    #  The class of Qt this class stands for is
-    #  'QVersionNumber::const_iterator'. Its '__qt_class__' says so once the
-    #  table of late names of QtCore, '__late_names__', holds
-    #  'QVersionNumber.const_iterator': MetaCute refuses a class whose body
-    #  names a class of Qt the table does not know.
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QVersionNumber::const_iterator'
 
     #  The ritual removing a C++ QVersionNumber::const_iterator a ritual
     #  made for Python. Naming it makes Python own every one behind a cute
@@ -615,11 +612,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     #  Class Variables
-    #  The class of Qt this class stands for is
-    #  'QVersionNumber::const_reverse_iterator'. Its '__qt_class__' says so
-    #  once the table of late names of QtCore, '__late_names__', holds
-    #  'QVersionNumber.const_reverse_iterator': MetaCute refuses a class
-    #  whose body names a class of Qt the table does not know.
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QVersionNumber::const_reverse_iterator'
 
     #  The ritual removing a C++ QVersionNumber::const_reverse_iterator a
     #  ritual made for Python. Naming it makes Python own every one behind a

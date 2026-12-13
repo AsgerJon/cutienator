@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtNetwork import QAbstractSocket
@@ -68,8 +68,8 @@ class QConnectionAbstractServer(QObject):
   What to expect
   --------------
 
-  - The C++ QConnectionAbstractServer is created at the first use, not by
-    'QConnectionAbstractServer(...)'.
+  - The C++ QConnectionAbstractServer is created by
+    'QConnectionAbstractServer(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -218,25 +218,45 @@ class QConnectionAbstractServer(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
+  @AbstractCute
   def hasPendingConnections(self) -> bool:
     """
     Qt's 'bool QConnectionAbstractServer::hasPendingConnections() const', an
     abstract method: a class built on QConnectionAbstractServer writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QConnectionAbstractServer, as 'super().hasPendingConnections()': Qt has
+      no 'hasPendingConnections' of its own to run.
+    """
+    #  bool QConnectionAbstractServer::hasPendingConnections() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QConnectionAbstractServer has no
+      'hasPendingConnections' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK25QConnectionAbstractServer21hasPendingConnectionsEv',
+    )
+
+  @AbstractCute
   def address(self) -> QUrl:
     """
     Qt's 'QUrl QConnectionAbstractServer::address() const', an abstract
     method: a class built on QConnectionAbstractServer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#address
@@ -246,16 +266,36 @@ class QConnectionAbstractServer(QObject):
 
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QConnectionAbstractServer, as 'super().address()': Qt has no 'address'
+      of its own to run.
+    """
+    #  QUrl QConnectionAbstractServer::address() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QConnectionAbstractServer has no 'address' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QConnectionAbstractServer7addressEv',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteOwning(address)
+
+  @AbstractCute
   def serverError(self) -> QAbstractSocket.SocketError:
     """
     Qt's 'QAbstractSocket::SocketError
     QConnectionAbstractServer::serverError() const', an abstract method: a
     class built on QConnectionAbstractServer writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#serverError
@@ -267,7 +307,25 @@ class QConnectionAbstractServer(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QAbstractSocket.SocketError(number)' gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QConnectionAbstractServer, as 'super().serverError()': Qt has no
+      'serverError' of its own to run.
     """
+    #  QAbstractSocket::SocketError QConnectionAbstractServer::serverError()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QConnectionAbstractServer has no 'serverError' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QAbstractSocket.SocketError(self.uglySide.call(
+        'ritual_ZNK25QConnectionAbstractServer11serverErrorEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,9 +348,8 @@ class QConnectionAbstractServer(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QConnectionAbstractServer::QConnectionAbstractServer(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QConnectionAbstractServer::QConnectionAbstractServer(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html
@@ -354,13 +411,14 @@ class QConnectionAbstractServer(QObject):
     return QtROServerIoDevice._cuteAt(address)
 
   @overload(QUrl)
-  @abstract
+  @AbstractCute
   def listen(self, address: QUrl) -> bool:
     """
     Qt's 'bool QConnectionAbstractServer::listen(const QUrl &address)', an
     abstract method: a class built on QConnectionAbstractServer writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#listen
@@ -370,28 +428,63 @@ class QConnectionAbstractServer(QObject):
 
     address : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QConnectionAbstractServer, as 'super().listen(address)': Qt has no
+      'listen' of its own to run.
+    """
+    #  bool QConnectionAbstractServer::listen(const QUrl &address)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QConnectionAbstractServer has no 'listen' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN25QConnectionAbstractServer6listenERK4QUrl',
+        self._valueOf(address),
+    )
+
+  @AbstractCute
   def close(self) -> None:
     """
     Qt's 'void QConnectionAbstractServer::close()', an abstract method: a
     class built on QConnectionAbstractServer writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html#close
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QConnectionAbstractServer, as 'super().close()': Qt has no 'close' of
+      its own to run.
+    """
+    #  void QConnectionAbstractServer::close()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QConnectionAbstractServer has no 'close' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN25QConnectionAbstractServer5closeEv')
+
+  @AbstractCute
   def configureNewConnection(self) -> Optional[QtROServerIoDevice]:
     """
     Qt's 'QtROServerIoDevice
     *QConnectionAbstractServer::configureNewConnection()', an abstract
     method: a class built on QConnectionAbstractServer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconnectionabstractserver.html
@@ -402,7 +495,28 @@ class QConnectionAbstractServer(QObject):
     Optional[QtROServerIoDevice]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QConnectionAbstractServer, as 'super().configureNewConnection()': Qt
+      has no 'configureNewConnection' of its own to run.
     """
+    #  QtROServerIoDevice
+    #      *QConnectionAbstractServer::configureNewConnection()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QConnectionAbstractServer has no
+      'configureNewConnection' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN25QConnectionAbstractServer22configureNewConnectionEv',
+    )
+    from . import QtROServerIoDevice
+    return QtROServerIoDevice._cuteAt(address)
 
   def newConnection(self) -> None:
     """

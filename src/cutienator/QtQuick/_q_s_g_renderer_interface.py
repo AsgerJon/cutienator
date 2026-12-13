@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -256,13 +257,14 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def graphicsApi(self) -> GraphicsApi:
     """
     Qt's 'GraphicsApi QSGRendererInterface::graphicsApi() const', an abstract
     method: a class built on QSGRendererInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#graphicsApi
@@ -274,7 +276,24 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'GraphicsApi(number)'
       gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QSGRendererInterface, as 'super().graphicsApi()': Qt has no
+      'graphicsApi' of its own to run.
     """
+    #  GraphicsApi QSGRendererInterface::graphicsApi() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRendererInterface has no 'graphicsApi' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGRendererInterface.GraphicsApi(self.uglySide.call(
+        'ritual_ZNK20QSGRendererInterface11graphicsApiEv',
+    ))
 
   @overload(QQuickWindow, Resource)
   @overload(NoneType, Resource)
@@ -365,13 +384,14 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
         ritual, self._addressOf(window), self._bytesOf(resource),
     )
 
-  @abstract
+  @AbstractCute
   def shaderType(self) -> ShaderType:
     """
     Qt's 'ShaderType QSGRendererInterface::shaderType() const', an abstract
     method: a class built on QSGRendererInterface writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    what it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#shaderType
@@ -383,16 +403,34 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'ShaderType(number)'
       gives.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QSGRendererInterface, as 'super().shaderType()': Qt has no 'shaderType'
+      of its own to run.
+    """
+    #  ShaderType QSGRendererInterface::shaderType() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRendererInterface has no 'shaderType' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGRendererInterface.ShaderType(self.uglySide.call(
+        'ritual_ZNK20QSGRendererInterface10shaderTypeEv',
+    ))
+
+  @AbstractCute
   def shaderCompilationType(self) -> ShaderCompilationTypes:
     """
     Qt's 'ShaderCompilationTypes
     QSGRendererInterface::shaderCompilationType() const', an abstract method:
     a class built on QSGRendererInterface writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#shaderCompilationType
@@ -402,15 +440,35 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
 
     ShaderCompilationTypes
       The value standing for the combination Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QSGRendererInterface, as 'super().shaderCompilationType()': Qt has no
+      'shaderCompilationType' of its own to run.
+    """
+    #  ShaderCompilationTypes QSGRendererInterface::shaderCompilationType()
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRendererInterface has no
+      'shaderCompilationType' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGRendererInterface.ShaderCompilationTypes(self.uglySide.call(
+        'ritual_ZNK20QSGRendererInterface21shaderCompilationTypeEv',
+    ))
+
+  @AbstractCute
   def shaderSourceType(self) -> ShaderSourceTypes:
     """
     Qt's 'ShaderSourceTypes QSGRendererInterface::shaderSourceType() const',
     an abstract method: a class built on QSGRendererInterface writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgrendererinterface.html#shaderSourceType
@@ -420,7 +478,24 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
 
     ShaderSourceTypes
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QSGRendererInterface, as 'super().shaderSourceType()': Qt has no
+      'shaderSourceType' of its own to run.
     """
+    #  ShaderSourceTypes QSGRendererInterface::shaderSourceType() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSGRendererInterface has no 'shaderSourceType' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return QSGRendererInterface.ShaderSourceTypes(self.uglySide.call(
+        'ritual_ZNK20QSGRendererInterface16shaderSourceTypeEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,9 +13,9 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from . import QHash, QIODeviceBase, QObject
 
@@ -1114,9 +1114,11 @@ class QIODevice(QObject, QIODeviceBase):
 
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  void QIODevice::ungetChar(char c)
+    if len(c) != 1:
+      raise ValueError("'c' takes a 'str' of one letter.")
     self.uglySide.call(
         'ritual_ZN9QIODevice9ungetCharEc', c.encode('latin-1'),
     )
@@ -1133,9 +1135,11 @@ class QIODevice(QObject, QIODeviceBase):
 
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool QIODevice::putChar(char c)
+    if len(c) != 1:
+      raise ValueError("'c' takes a 'str' of one letter.")
     return self.uglySide.call(
         'ritual_ZN9QIODevice7putCharEc', c.encode('latin-1'),
     )
@@ -1243,7 +1247,7 @@ class QIODevice(QObject, QIODeviceBase):
     self.uglySide.call('ritual_ZN9QIODevice19readChannelFinishedEv')
 
   @overload(object, int)
-  @abstract
+  @AbstractCute
   def readData(self, data: object, maxlen: int) -> int:
     """
     Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)', an abstract
@@ -1278,6 +1282,11 @@ class QIODevice(QObject, QIODeviceBase):
       error. A number C++ cannot hold in a 'qint64' is refused with
       'OverflowError', anything else than an 'int' with 'TypeError'.
     """
+    #  Written by hand on 2026-12-13.
+    infoSpec = """cutienator has no call to Qt's 'readData' written
+    yet, for an object Qt made, and '%s' has none of Python's."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
   @overload(object, int)
   def readLineData(self, data: object, maxlen: int) -> int:

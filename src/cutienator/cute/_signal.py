@@ -237,10 +237,12 @@ class Signal(Object):
     """
     Tells whether a function's parameter of the type 'taken' takes what
     a signal hands over as 'given'. As Qt's 'checkConnectArgs': the same
-    type, or one built on it, and bool is not int. Loose, also a whole
-    number for a float, a sized number, an enum or flags of Qt, and a
-    QObject for a class built on it, as a signal whose meta-types alone
-    name its types hands over any QObject as one.
+    type, or one built on it, and bool is not int, either way: a bool
+    handed over is taken by a bool alone, and a parameter that is a bool
+    takes a bool alone, though Python builds 'bool' on 'int'. Loose,
+    also a whole number for a float, a sized number, an enum or flags of
+    Qt, and a QObject for a class built on it, as a signal whose
+    meta-types alone name its types hands over any QObject as one.
     """
     from ..QtCore import QObject
     from ._cute_num import CuteNum
@@ -249,8 +251,11 @@ class Signal(Object):
       return True
     if not (isinstance(given, type) and isinstance(taken, type)):
       return given == taken
-    if given is bool:
-      return taken is bool
+    if given is bool or taken is bool:
+      #  The two are the same type or they do not fit: worktoy takes no
+      #  whole number for a bool, so a form chosen here would raise at
+      #  each emission (the ledger's P69).
+      return False
     if issubclass(given, taken):
       return True
     if not loose:
@@ -326,7 +331,8 @@ class Signal(Object):
     known = '; '.join('(%s)' % ', '.join(
         getattr(t, '__name__', str(t)) for t in form) for form in forms)
     name = getattr(slot, '__name__', repr(slot))
-    note = ' As in Qt, bool is not int.' if bool in types else ''
+    crossing = bool in types or any(bool in form for form in forms)
+    note = ' As in Qt, bool is not int.' if crossing else ''
     info = infoSpec % (name, shown or 'nothing', known, note)
     raise TypeError(' '.join(info.split()))
 

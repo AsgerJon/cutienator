@@ -12,14 +12,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-
 from ..cute import WAIT
+
 from ..occult import Rituals
 from . import QPropertyObserverBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
   from . import QUntypedBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -97,13 +96,20 @@ class QPropertyObserver(QPropertyObserverBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPropertyObserver'
 
-  #  Fallback Variables
-
-  #  Private Variables
   #  The address of the change handler 'QPropertyObserver(changeHandler)'
   #  was given, None for an observer made with none; 'setSource' refuses
   #  an observer without one. Written by hand on 2026-12-12.
   __change_handler__ = None
+
+  #  Qt's '~QPropertyObserver()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QPropertyObserver behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN17QPropertyObserverD1Ev'
+
+  #  Fallback Variables
+
+  #  Private Variables
 
   #  Public Variables
 

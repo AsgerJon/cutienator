@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -102,13 +102,14 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlProperty)
-  @abstract
+  @AbstractCute
   def setTarget(self, prop: QQmlProperty) -> None:
     """
     Qt's 'void QQmlPropertyValueSource::setTarget(const QQmlProperty &a0)',
     an abstract method: a class built on QQmlPropertyValueSource writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlpropertyvaluesource.html#setTarget
@@ -119,7 +120,25 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
     prop : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlPropertyValueSource, as 'super().setTarget(prop)': Qt has no
+      'setTarget' of its own to run.
     """
+    #  void QQmlPropertyValueSource::setTarget(const QQmlProperty &a0)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlPropertyValueSource has no 'setTarget' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty',
+        self._valueOf(prop),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

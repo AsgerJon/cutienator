@@ -59,6 +59,10 @@ class QPropertyNotifier(QPropertyObserver):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPropertyNotifier'
 
+  #  Python never removes a C++ QPropertyNotifier. The ritual of the class it
+  #  is built on removes an object of that class alone, and is not inherited.
+  __delete_ritual__ = None
+
   #  Fallback Variables
 
   #  Private Variables

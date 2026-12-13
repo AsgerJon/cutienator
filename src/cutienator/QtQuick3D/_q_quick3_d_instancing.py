@@ -11,11 +11,11 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QQuick3DObject
 
@@ -85,8 +85,8 @@ class QQuick3DInstancing(QQuick3DObject):
   What to expect
   --------------
 
-  - The C++ QQuick3DInstancing is created at the first use, not by
-    'QQuick3DInstancing(...)'.
+  - The C++ QQuick3DInstancing is created by 'QQuick3DInstancing(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -140,8 +140,10 @@ class QQuick3DInstancing(QQuick3DObject):
     What to expect
     --------------
 
-    - The C++ QQuick3DInstancing::InstanceTableEntry is created at the first
-      use, not by 'QQuick3DInstancing::InstanceTableEntry(...)'.
+    - The C++ QQuick3DInstancing::InstanceTableEntry is created by
+      'QQuick3DInstancing::InstanceTableEntry(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -502,10 +504,10 @@ class QQuick3DInstancing(QQuick3DObject):
     @overload(THIS)
     def __init__(self, other: QQuick3DInstancing.InstanceTableEntry) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QQuick3DInstancing::InstanceTableEntry::InstanceTableEntry(const
-      QQuick3DInstancing::InstanceTableEntry &other)', which is called at the
-      first use.
+      QQuick3DInstancing::InstanceTableEntry &other)' at once, as C++ does:
+      Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquick3dinstancing-instancetableentry.html
@@ -525,6 +527,7 @@ class QQuick3DInstancing(QQuick3DObject):
               'ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1003,9 +1006,8 @@ class QQuick3DInstancing(QQuick3DObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuick3DObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dinstancing.html#QQuick3DInstancing
@@ -1285,13 +1287,15 @@ class QQuick3DInstancing(QQuick3DObject):
         'ritual_ZN18QQuick3DInstancing26shadowBoundsMaximumChangedEv',
     )
 
-  @abstract
+  @AbstractCute
   def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
     """
     Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int
     *instanceCount)', an abstract method: a class built on QQuick3DInstancing
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dinstancing.html#getInstanceBuffer
@@ -1302,7 +1306,29 @@ class QQuick3DInstancing(QQuick3DObject):
     Tuple[QByteArray, int]
       The result Qt takes, then the number Qt takes back for 'instanceCount',
       written nowhere where Qt hands no place for it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuick3DInstancing, as 'super().getInstanceBuffer()': Qt has no
+      'getInstanceBuffer' of its own to run.
     """
+    #  QByteArray QQuick3DInstancing::getInstanceBuffer(int *instanceCount)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuick3DInstancing has no 'getInstanceBuffer' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN18QQuick3DInstancing17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
 
   def markDirty(self) -> None:
     """

@@ -13,13 +13,13 @@ import ctypes
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
-
-from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QList
 #  The class of None, for a signature that takes None in the place of an
@@ -27,7 +27,7 @@ from . import QList
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QRunnable(CuteMixin, metaclass=MetaCute):
@@ -186,15 +186,31 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def run(self) -> None:
     """
     Qt's 'void QRunnable::run()', an abstract method: a class built on
-    QRunnable writes it, and Qt calls what it wrote. worktoy's '@abstract'
-    makes no object of a class that leaves it unwritten.
+    QRunnable writes it, and Qt calls what it wrote. No object is made of a
+    class that leaves it unwritten; see 'AbstractCute'. Called on an eldritch
+    object, one Qt made of a class of its own that writes the method in C++,
+    it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qrunnable.html#run
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QRunnable, as
+      'super().run()': Qt has no 'run' of its own to run.
     """
+    #  void QRunnable::run()
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QRunnable has no 'run' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call('ritual_ZN9QRunnable3runEv')
 
   @staticmethod
   @overload(Callable)

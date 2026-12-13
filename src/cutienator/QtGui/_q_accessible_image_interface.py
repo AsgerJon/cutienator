@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -105,13 +105,14 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def imageDescription(self) -> str:
     """
     Qt's 'QString QAccessibleImageInterface::imageDescription() const', an
     abstract method: a class built on QAccessibleImageInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleimageinterface.html#imageDescription
@@ -121,15 +122,34 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleImageInterface, as 'super().imageDescription()': Qt has no
+      'imageDescription' of its own to run.
+    """
+    #  QString QAccessibleImageInterface::imageDescription() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleImageInterface has no
+      'imageDescription' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK25QAccessibleImageInterface16imageDescriptionEv',
+    )
+
+  @AbstractCute
   def imageSize(self) -> QSize:
     """
     Qt's 'QSize QAccessibleImageInterface::imageSize() const', an abstract
     method: a class built on QAccessibleImageInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleimageinterface.html#imageSize
@@ -139,15 +159,35 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleImageInterface, as 'super().imageSize()': Qt has no
+      'imageSize' of its own to run.
+    """
+    #  QSize QAccessibleImageInterface::imageSize() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleImageInterface has no 'imageSize' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleImageInterface9imageSizeEv',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @AbstractCute
   def imagePosition(self) -> QPoint:
     """
     Qt's 'QPoint QAccessibleImageInterface::imagePosition() const', an
     abstract method: a class built on QAccessibleImageInterface writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
+    and Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleimageinterface.html#imagePosition
@@ -157,7 +197,26 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
 
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAccessibleImageInterface, as 'super().imagePosition()': Qt has no
+      'imagePosition' of its own to run.
     """
+    #  QPoint QAccessibleImageInterface::imagePosition() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAccessibleImageInterface has no 'imagePosition'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleImageInterface13imagePositionEv',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

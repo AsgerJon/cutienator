@@ -40,6 +40,13 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QXmlStreamReader: a plain Python object standing in
   front of one C++ QXmlStreamReader.
 
+  Nothing of Qt takes a QXmlStreamReader over once a program made it, so the
+  C++ QXmlStreamReader behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -66,7 +73,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QXmlStreamReader::~QXmlStreamReader()': the destructor: Python
-    never removes a C++ QXmlStreamReader.
+    removes its C++ QXmlStreamReader by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -76,14 +83,17 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QXmlStreamReader is created at the first use, not by
-    'QXmlStreamReader(...)'.
+  - The C++ QXmlStreamReader is created by 'QXmlStreamReader(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QXmlStreamReader.
+  - Python removes the C++ QXmlStreamReader a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QXmlStreamReader, each a class in here as in
@@ -140,6 +150,12 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXmlStreamReader'
+
+  #  Qt's '~QXmlStreamReader()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QXmlStreamReader behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QXmlStreamReaderD1Ev'
 
   #  Fallback Variables
 
@@ -873,9 +889,8 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, device: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's
-    'QXmlStreamReader::QXmlStreamReader(QIODevice *device)', which is called
-    at the first use.
+    Calls Qt's 'QXmlStreamReader::QXmlStreamReader(QIODevice *device)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlstreamreader.html#QXmlStreamReader
@@ -892,6 +907,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QXmlStreamReaderC1EP9QIODevice',
         self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, data: str) -> None:
@@ -1111,7 +1127,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(str)
-  def raiseError(self, message: str = '') -> None:
+  def raiseError(self, message: Optional[str] = None) -> None:
     """
     Calls Qt's 'void QXmlStreamReader::raiseError(const QString &message)'.
 
@@ -1120,9 +1136,10 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    message : str
+    message : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QXmlStreamReader::raiseError(const QString &message)
     self.uglySide.call(

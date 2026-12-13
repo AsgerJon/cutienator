@@ -781,6 +781,11 @@ class RitualGenerator:
     'CuteClassExpert.getOverridable'."""
     return self.getExpert(CuteClassExpert).getOverridable()
 
+  def hasVirtuals(self) -> bool:
+    """Says whether the class has a function Qt calls itself, its own
+    or inherited; see 'CuteClassExpert.hasVirtuals'."""
+    return self.getExpert(CuteClassExpert).hasVirtuals()
+
   def getDeclaredVirtuals(self) -> Records:
     """Gives every function Qt calls itself that the class is the first
     to declare; see 'CuteClassExpert.getDeclaredVirtuals'."""

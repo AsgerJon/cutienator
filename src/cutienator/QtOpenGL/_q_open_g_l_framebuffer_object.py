@@ -42,6 +42,13 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QOpenGLFramebufferObject: a plain Python object
   standing in front of one C++ QOpenGLFramebufferObject.
 
+  Nothing of Qt takes a QOpenGLFramebufferObject over once a program made it,
+  so the C++ QOpenGLFramebufferObject behind a cute one a program made is
+  Python's own: it is removed, by the ritual named in '__delete_ritual__',
+  when the cute object goes, and its destructor runs then, as it does in C++
+  at the end of a block. One handed to Qt by its address is Python's no more,
+  and is never removed by Python.
+
   What exists
   -----------
 
@@ -57,7 +64,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QOpenGLFramebufferObject::~QOpenGLFramebufferObject()': the
-    destructor: Python never removes a C++ QOpenGLFramebufferObject.
+    destructor: Python removes its C++ QOpenGLFramebufferObject by it, and
+    has no other use for it.
 
   What has no ritual
   ------------------
@@ -67,14 +75,18 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpenGLFramebufferObject is created at the first use, not by
-    'QOpenGLFramebufferObject(...)'.
+  - The C++ QOpenGLFramebufferObject is created by
+    'QOpenGLFramebufferObject(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QOpenGLFramebufferObject.
+  - Python removes the C++ QOpenGLFramebufferObject a program made when its
+    cute object goes, unless Qt was handed its address. One Qt made and
+    handed out is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QOpenGLFramebufferObject, each a class in
@@ -433,6 +445,12 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLFramebufferObject'
 
+  #  Qt's '~QOpenGLFramebufferObject()'. C++ cannot copy the class, and
+  #  nothing of Qt takes one over, so Python owns the C++
+  #  QOpenGLFramebufferObject behind a cute one a program made, and removes
+  #  it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN24QOpenGLFramebufferObjectD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -720,9 +738,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   @overload(QSize, int)
   def __init__(self, size: QSize, target: int = 3553) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLFramebufferObject::QOpenGLFramebufferObject(const QSize &size,
-    GLenum target)', which is called at the first use.
+    Calls Qt's 'QOpenGLFramebufferObject::QOpenGLFramebufferObject(const
+    QSize &size, GLenum target)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglframebufferobject.html
@@ -742,6 +760,7 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         'QtOpenGL', 'ritual_ZN24QOpenGLFramebufferObjectC1ERK5QSizej',
         self._valueOf(size), target,
     ))
+    self._getUglySide()
 
   @overload(int, int)
   @overload(int, int, int)
@@ -784,10 +803,10 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
       internalFormat: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLFramebufferObject::QOpenGLFramebufferObject(const QSize &size,
-    Attachment attachment, GLenum target, GLenum internalFormat)', which is
-    called at the first use.
+    Calls Qt's 'QOpenGLFramebufferObject::QOpenGLFramebufferObject(const
+    QSize &size, Attachment attachment, GLenum target, GLenum
+    internalFormat)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglframebufferobject.html
@@ -814,6 +833,7 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QOpenGLFramebufferObjectC1ERK5QSizeNS_10AttachmentEjj',
         self._valueOf(size), attachment.value, target, internalFormat,
     ))
+    self._getUglySide()
 
   @overload(int, int, Attachment)
   @overload(int, int, Attachment, int)
@@ -869,10 +889,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
       format: QOpenGLFramebufferObjectFormat,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLFramebufferObject::QOpenGLFramebufferObject(const QSize &size,
-    const QOpenGLFramebufferObjectFormat &format)', which is called at the
-    first use.
+    Calls Qt's 'QOpenGLFramebufferObject::QOpenGLFramebufferObject(const
+    QSize &size, const QOpenGLFramebufferObjectFormat &format)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglframebufferobject.html
@@ -895,6 +914,7 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         'erObjectFormat',
         self._valueOf(size), self._valueOf(format),
     ))
+    self._getUglySide()
 
   @overload(int, int, QOpenGLFramebufferObjectFormat)
   def __init__(
@@ -904,10 +924,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
       format: QOpenGLFramebufferObjectFormat,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLFramebufferObject::QOpenGLFramebufferObject(int width, int
-    height, const QOpenGLFramebufferObjectFormat &format)', which is called
-    at the first use.
+    Calls Qt's 'QOpenGLFramebufferObject::QOpenGLFramebufferObject(int width,
+    int height, const QOpenGLFramebufferObjectFormat &format)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglframebufferobject.html
@@ -933,6 +952,7 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         'ctFormat',
         width, height, self._valueOf(format),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

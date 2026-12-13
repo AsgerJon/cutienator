@@ -19,7 +19,7 @@ from ._class_text import ClassText
 from ._function_plan import FunctionPlan
 from .class_tables import (
     APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, LIST_ROLES,
-    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES, UNARY_OPERATORS)
+    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES, UNARY_OPERATORS, WATCHED_NAME)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
@@ -1640,18 +1640,79 @@ class ClassGenerator:
     return False
 
   def _canBeOwned(self, className: str) -> bool:
-    """Says whether Python can own a C++ object of a class: whether
-    C++ can copy it, and a ritual removes it."""
+    """
+    Says whether Python can own a C++ object of a class: whether a
+    ritual removes it, and it is Python's to remove. It is where C++
+    can copy the class, as Python then holds a copy nothing else knows
+    of; and where the class is left to Python, see 'isLeftToPython'.
+    """
     tree = self.getDependencyTree()
     try:
       classKey = self._keyOf(className)
     except LookupError:
       return False
-    if classKey not in tree.getCopyableNames():
+    if classKey not in tree.getCopyableNames() and (
+        not self.isLeftToPython(className)):
       return False
     for plan in self.getRitualGenerator(className).getWritten():
       if plan['kind'] == 'destructor':
         return True
+    return False
+
+  def isLeftToPython(self, className: Optional[str] = None) -> bool:
+    """
+    Says whether a class C++ cannot copy is left to Python to remove
+    (his word of 2026-12-13, the ledger's P65): the class being written
+    when none is named. It is where nothing of Qt takes an object of it
+    over once a program made it: the class is not built on QObject,
+    which Qt removes, and has no function Qt calls itself, as an item
+    of a scene has, which Qt holds and removes. 'QPainter',
+    'QSignalBlocker', 'QTemporaryDir': what the destructor of such a
+    class undoes is the point of the class.
+
+    An object of it handed to Qt by its address is Python's no more, as
+    for any class; see 'CuteMixin._addressOf'.
+    """
+    className = className or self.getClassName()
+    tree = self.getDependencyTree()
+    try:
+      classKey = self._keyOf(className)
+    except LookupError:
+      return False
+    if classKey in tree.getCopyableNames():
+      return False
+    if className == WATCHED_NAME:
+      return False
+    ancestors = tree.getAncestors(classKey[1], classKey[0])
+    if WATCHED_NAME in [name for _, name in ancestors]:
+      return False
+    return not self.getRitualGenerator(className).hasVirtuals()
+
+  def isBuiltOnLeftToPython(self) -> bool:
+    """
+    Says whether the class, which Python does not remove itself, would
+    inherit the '__delete_ritual__' of a class left to Python: whether
+    the nearest class it is built on that Python removes is one, see
+    'isLeftToPython'. Such a ritual removes an object as the class
+    naming it alone, by a destructor C++ does not look up in the
+    object, and says nothing of a class built on it: Qt's 'QTextCodec',
+    built on 'QStringConverterBase', is Qt's to remove. The cute class
+    then names None, and inherits nothing. A ritual inherited from a
+    class C++ can copy, as that of 'QEvent', stays as it was.
+    """
+    tree, className = self.getDependencyTree(), self.getClassName()
+    ancestors = tree.getAncestors(className, self.getPartName())
+    cute = frozenset(self.getCuteNames())
+    #  The nearest first, of those that have a cute class.
+    built = [name for partName, name in reversed(ancestors)
+             if (partName, name) in cute]
+    if not any(self.isLeftToPython(name) for name in built):
+      return False
+    if self.getDeleteRitual() is not None:
+      return False
+    for name in built:
+      if self._canBeOwned(name):
+        return self.isLeftToPython(name)
     return False
 
   def isApplication(self) -> bool:

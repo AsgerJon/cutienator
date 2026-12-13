@@ -156,6 +156,12 @@ class CuteClassExpert(RitualExpert):
     self.__overridable_functions__ = (*found,)
     return self.__overridable_functions__
 
+  def hasVirtuals(self) -> bool:
+    """Says whether the class has a function Qt calls itself, its own
+    or one of a class it is built on: a function C++ looks up in the
+    object, which a class built on this one can write anew."""
+    return True if self._findVirtuals() else False
+
   def getDeclaredVirtuals(self) -> Records:
     """
     Gives every function Qt calls itself that the class is the first
@@ -237,8 +243,12 @@ class CuteClassExpert(RitualExpert):
       elif kind == 'FinalAttr':
         #  Qt forbids building a class on this one.
         return False
-      elif kind == 'CXXDestructorDecl' and access == 'private':
-        #  Only Qt may remove one, so no class can be built on it.
+      elif kind == 'CXXDestructorDecl' and access == 'private' and (
+          not child.get('isImplicit')):
+        #  Only Qt may remove one, so no class can be built on it. The
+        #  destructor the compiler writes itself, where Qt declares
+        #  none, is public whatever section its record comes after:
+        #  'QStringListModel' ends with 'private:' and declares none.
         return False
     return True if self.getOverridable() else False
 

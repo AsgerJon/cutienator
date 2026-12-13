@@ -26,6 +26,13 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QFormDataBuilder: a plain Python object standing in
   front of one C++ QFormDataBuilder.
 
+  Nothing of Qt takes a QFormDataBuilder over once a program made it, so the
+  C++ QFormDataBuilder behind a cute one a program made is Python's own: it
+  is removed, by the ritual named in '__delete_ritual__', when the cute
+  object goes, and its destructor runs then, as it does in C++ at the end of
+  a block. One handed to Qt by its address is Python's no more, and is never
+  removed by Python.
+
   What exists
   -----------
 
@@ -41,7 +48,7 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   - Qt's 'QFormDataBuilder &QFormDataBuilder::operator=(QFormDataBuilder
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QFormDataBuilder::~QFormDataBuilder()': the destructor: Python
-    never removes a C++ QFormDataBuilder.
+    removes its C++ QFormDataBuilder by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -58,7 +65,9 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QFormDataBuilder.
+  - Python removes the C++ QFormDataBuilder a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QFormDataBuilder, each a class in here as in
@@ -91,6 +100,12 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFormDataBuilder'
+
+  #  Qt's '~QFormDataBuilder()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QFormDataBuilder behind a cute
+  #  one a program made, and removes it by this ritual when the cute object
+  #  goes.
+  __delete_ritual__ = 'ritual_ZN16QFormDataBuilderD1Ev'
 
   #  Fallback Variables
 

@@ -36,6 +36,13 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QRestReply: a plain Python object standing in front
   of one C++ QRestReply.
 
+  Nothing of Qt takes a QRestReply over once a program made it, so the C++
+  QRestReply behind a cute one a program made is Python's own: it is removed,
+  by the ritual named in '__delete_ritual__', when the cute object goes, and
+  its destructor runs then, as it does in C++ at the end of a block. One
+  handed to Qt by its address is Python's no more, and is never removed by
+  Python.
+
   What exists
   -----------
 
@@ -48,8 +55,8 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRestReply::~QRestReply()': the destructor: Python never removes a
-    C++ QRestReply.
+  - Qt's 'QRestReply::~QRestReply()': the destructor: Python removes its C++
+    QRestReply by it, and has no other use for it.
   - Qt's 'QRestReply::QRestReply(QRestReply &&other)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QRestReply &QRestReply::operator=(QRestReply &&other)': assignment:
@@ -65,13 +72,16 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRestReply is created at the first use, not by 'QRestReply(...)'.
+  - The C++ QRestReply is created by 'QRestReply(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QRestReply.
+  - Python removes the C++ QRestReply a program made when its cute object
+    goes, unless Qt was handed its address. One Qt made and handed out is
+    Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,6 +95,11 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRestReply'
+
+  #  Qt's '~QRestReply()'. C++ cannot copy the class, and nothing of Qt takes
+  #  one over, so Python owns the C++ QRestReply behind a cute one a program
+  #  made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN10QRestReplyD1Ev'
 
   #  Fallback Variables
 
@@ -208,8 +223,8 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, reply: Optional[QNetworkReply]) -> None:
     """
-    Notes what was given, for Qt's 'QRestReply::QRestReply(QNetworkReply
-    *reply)', which is called at the first use.
+    Calls Qt's 'QRestReply::QRestReply(QNetworkReply *reply)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrestreply.html#QRestReply
 
@@ -225,6 +240,7 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN10QRestReplyC1EP13QNetworkReply',
         self._addressOf(reply),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

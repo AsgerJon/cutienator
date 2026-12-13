@@ -588,6 +588,11 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLTexture'
 
+  #  Qt's '~QOpenGLTexture()'. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QOpenGLTexture behind a cute one
+  #  a program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN14QOpenGLTextureD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -2782,9 +2787,9 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
       genMipMaps: MipMapGeneration = MipMapGeneration.GenerateMipMaps,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOpenGLTexture::QOpenGLTexture(const
-    QImage &image, MipMapGeneration genMipMaps)', which is called at the
-    first use.
+    Calls Qt's 'QOpenGLTexture::QOpenGLTexture(const QImage &image,
+    MipMapGeneration genMipMaps)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#QOpenGLTexture
 
@@ -2806,6 +2811,7 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QOpenGLTextureC1ERK6QImageNS_16MipMapGenerationE',
         self._valueOf(image), genMipMaps.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

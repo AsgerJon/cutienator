@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QWaylandCompositorExtension, QWaylandObject
@@ -67,8 +67,8 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   What to expect
   --------------
 
-  - The C++ QWaylandShellSurface is created at the first use, not by
-    'QWaylandShellSurface(...)'.
+  - The C++ QWaylandShellSurface is created by 'QWaylandShellSurface(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -272,9 +272,8 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   @overload(NoneType)
   def __init__(self, waylandObject: Optional[QWaylandObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandShellSurface::QWaylandShellSurface(QWaylandObject
-    *waylandObject)', which is called at the first use.
+    Calls Qt's 'QWaylandShellSurface::QWaylandShellSurface(QWaylandObject
+    *waylandObject)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandshellsurface.html#QWaylandShellSurface
@@ -316,7 +315,7 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
 
   @overload(QWaylandQuickShellSurfaceItem)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def createIntegration(
       self,
       item: Optional[QWaylandQuickShellSurfaceItem],
@@ -325,8 +324,9 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     Qt's 'QWaylandQuickShellIntegration
     *QWaylandShellSurface::createIntegration(QWaylandQuickShellSurfaceItem
     *item)', an abstract method: a class built on QWaylandShellSurface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandshellsurface.html#createIntegration
@@ -344,7 +344,30 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     Optional[QWaylandQuickShellIntegration]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QWaylandShellSurface, as 'super().createIntegration(item)': Qt has no
+      'createIntegration' of its own to run.
     """
+    #  QWaylandQuickShellIntegration
+    #      *QWaylandShellSurface::createIntegration(
+    #      QWaylandQuickShellSurfaceItem *item)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QWaylandShellSurface has no 'createIntegration'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN20QWaylandShellSurface17createIntegrationEP29QWaylandQuic'
+        'kShellSurfaceItem',
+        self._addressOf(item),
+    )
+    from . import QWaylandQuickShellIntegration
+    return QWaylandQuickShellIntegration._cuteAt(address)
 
   def windowTypeChanged(self) -> None:
     """

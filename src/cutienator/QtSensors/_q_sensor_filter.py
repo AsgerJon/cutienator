@@ -9,11 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -218,13 +218,14 @@ class QSensorFilter(CuteMixin, metaclass=MetaCute):
 
   @overload(QSensorReading)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def filter(self, reading: Optional[QSensorReading]) -> bool:
     """
     Qt's 'bool QSensorFilter::filter(QSensorReading *reading)', an abstract
     method: a class built on QSensorFilter writes it, and Qt calls what it
-    wrote. worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensorfilter.html#filter
 
@@ -234,7 +235,24 @@ class QSensorFilter(CuteMixin, metaclass=MetaCute):
     reading : Optional[QSensorReading]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QSensorFilter, as
+      'super().filter(reading)': Qt has no 'filter' of its own to run.
     """
+    #  bool QSensorFilter::filter(QSensorReading *reading)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QSensorFilter has no 'filter' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN13QSensorFilter6filterEP14QSensorReading',
+        self._addressOf(reading),
+    )
 
 
 #  Qt's 'QList<QSensorFilter *>': the list of QSensorFilter, which

@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash
 
@@ -112,13 +112,15 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
 
   @overload(QWidget)
   @overload(NoneType)
-  @abstract
+  @AbstractCute
   def createWidget(self, parent: Optional[QWidget]) -> Optional[QWidget]:
     """
     Qt's 'QWidget *QItemEditorCreatorBase::createWidget(QWidget *parent)
     const', an abstract method: a class built on QItemEditorCreatorBase
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemeditorcreatorbase.html#createWidget
@@ -136,15 +138,36 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
-    """
 
-  @abstract
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QItemEditorCreatorBase, as 'super().createWidget(parent)': Qt has no
+      'createWidget' of its own to run.
+    """
+    #  QWidget *QItemEditorCreatorBase::createWidget(QWidget *parent) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QItemEditorCreatorBase has no 'createWidget' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK22QItemEditorCreatorBase12createWidgetEP7QWidget',
+        self._addressOf(parent),
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @AbstractCute
   def valuePropertyName(self) -> QByteArray:
     """
     Qt's 'QByteArray QItemEditorCreatorBase::valuePropertyName() const', an
     abstract method: a class built on QItemEditorCreatorBase writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemeditorcreatorbase.html#valuePropertyName
@@ -154,7 +177,26 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QItemEditorCreatorBase, as 'super().valuePropertyName()': Qt has no
+      'valuePropertyName' of its own to run.
     """
+    #  QByteArray QItemEditorCreatorBase::valuePropertyName() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QItemEditorCreatorBase has no 'valuePropertyName'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK22QItemEditorCreatorBase17valuePropertyNameEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

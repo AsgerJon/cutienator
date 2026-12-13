@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
@@ -89,8 +89,8 @@ class QAbstractItemModel(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstractItemModel is created at the first use, not by
-    'QAbstractItemModel(...)'.
+  - The C++ QAbstractItemModel is created by 'QAbstractItemModel(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -656,13 +656,15 @@ class QAbstractItemModel(QObject):
     )
 
   @overload(int, int, QModelIndex)
-  @abstract
+  @AbstractCute
   def index(self, row: int, column: int, parent: QModelIndex) -> QModelIndex:
     """
     Qt's 'QModelIndex QAbstractItemModel::index(int row, int column, const
     QModelIndex &parent) const', an abstract method: a class built on
-    QAbstractItemModel writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QAbstractItemModel writes it, and Qt calls what it wrote. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#index
 
@@ -684,16 +686,38 @@ class QAbstractItemModel(QObject):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemModel, as 'super().index(row, column, parent)': Qt has no
+      'index' of its own to run.
     """
+    #  QModelIndex QAbstractItemModel::index(int row, int column, const
+    #      QModelIndex &parent) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemModel has no 'index' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel5indexEiiRK11QModelIndex',
+        row, column, self._valueOf(parent),
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def parent(self, child: QModelIndex) -> QModelIndex:
     """
     Qt's 'QModelIndex QAbstractItemModel::parent(const QModelIndex &child)
     const', an abstract method: a class built on QAbstractItemModel writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#parent
 
@@ -709,7 +733,27 @@ class QAbstractItemModel(QObject):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemModel, as 'super().parent(child)': Qt has no 'parent' of
+      its own to run.
     """
+    #  QModelIndex QAbstractItemModel::parent(const QModelIndex &child) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemModel has no 'parent' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel6parentERK11QModelIndex',
+        self._valueOf(child),
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteOwning(address)
 
   @overload(int, int, QModelIndex)
   def sibling(self, row: int, column: int, idx: QModelIndex) -> QModelIndex:
@@ -748,13 +792,14 @@ class QAbstractItemModel(QObject):
     return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def rowCount(self, parent: QModelIndex) -> int:
     """
     Qt's 'int QAbstractItemModel::rowCount(const QModelIndex &parent) const',
     an abstract method: a class built on QAbstractItemModel writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#rowCount
 
@@ -764,16 +809,35 @@ class QAbstractItemModel(QObject):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemModel, as 'super().rowCount(parent)': Qt has no 'rowCount'
+      of its own to run.
     """
+    #  int QAbstractItemModel::rowCount(const QModelIndex &parent) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemModel has no 'rowCount' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel8rowCountERK11QModelIndex',
+        self._valueOf(parent),
+    )
 
   @overload(QModelIndex)
-  @abstract
+  @AbstractCute
   def columnCount(self, parent: QModelIndex) -> int:
     """
     Qt's 'int QAbstractItemModel::columnCount(const QModelIndex &parent)
     const', an abstract method: a class built on QAbstractItemModel writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
+    it, and Qt calls what it wrote. No object is made of a class that leaves
+    it unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt
+    made of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#columnCount
@@ -784,7 +848,25 @@ class QAbstractItemModel(QObject):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemModel, as 'super().columnCount(parent)': Qt has no
+      'columnCount' of its own to run.
     """
+    #  int QAbstractItemModel::columnCount(const QModelIndex &parent) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemModel has no 'columnCount' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel11columnCountERK11QModelIndex',
+        self._valueOf(parent),
+    )
 
   @overload()
   @overload(QModelIndex)
@@ -815,13 +897,15 @@ class QAbstractItemModel(QObject):
     return self.uglySide.call(ritual, self._valueOf(parent))
 
   @overload(QModelIndex, int)
-  @abstract
+  @AbstractCute
   def data(self, index: QModelIndex, role: int) -> QVariant:
     """
     Qt's 'QVariant QAbstractItemModel::data(const QModelIndex &index, int
     role) const', an abstract method: a class built on QAbstractItemModel
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    writes it, and Qt calls what it wrote. No object is made of a class that
+    leaves it unwritten; see 'AbstractCute'. Called on an eldritch object,
+    one Qt made of a class of its own that writes the method in C++, it calls
+    Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#data
 
@@ -840,7 +924,28 @@ class QAbstractItemModel(QObject):
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractItemModel, as 'super().data(index, role)': Qt has no 'data' of
+      its own to run.
     """
+    #  QVariant QAbstractItemModel::data(const QModelIndex &index, int role)
+    #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractItemModel has no 'data' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel4dataERK11QModelIndexi',
+        self._valueOf(index), role,
+    )
+    from . import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(int, Qt.Orientation)
   @overload(int, Qt.Orientation, int)
@@ -1536,9 +1641,8 @@ class QAbstractItemModel(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractItemModel::QAbstractItemModel(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QAbstractItemModel::QAbstractItemModel(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#QAbstractItemModel

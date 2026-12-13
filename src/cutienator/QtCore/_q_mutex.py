@@ -109,6 +109,11 @@ class QMutex(QBasicMutex):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMutex'
 
+  #  Qt's '~QMutex()'. C++ cannot copy the class, and nothing of Qt takes one
+  #  over, so Python owns the C++ QMutex behind a cute one a program made,
+  #  and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_ZN6QMutexD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables

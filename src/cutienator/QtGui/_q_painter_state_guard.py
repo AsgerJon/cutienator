@@ -36,6 +36,13 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QPainterStateGuard: a plain Python object standing in
   front of one C++ QPainterStateGuard.
 
+  Nothing of Qt takes a QPainterStateGuard over once a program made it, so
+  the C++ QPainterStateGuard behind a cute one a program made is Python's
+  own: it is removed, by the ritual named in '__delete_ritual__', when the
+  cute object goes, and its destructor runs then, as it does in C++ at the
+  end of a block. One handed to Qt by its address is Python's no more, and is
+  never removed by Python.
+
   What exists
   -----------
 
@@ -52,7 +59,7 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     &QPainterStateGuard::operator=(QPainterStateGuard &&other)': assignment:
     Python binds a name and has no operator for it.
   - Qt's 'QPainterStateGuard::~QPainterStateGuard()': the destructor: Python
-    never removes a C++ QPainterStateGuard.
+    removes its C++ QPainterStateGuard by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -62,14 +69,16 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPainterStateGuard is created at the first use, not by
-    'QPainterStateGuard(...)'.
+  - The C++ QPainterStateGuard is created by 'QPainterStateGuard(...)' at
+    once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QPainterStateGuard.
+  - Python removes the C++ QPainterStateGuard a program made when its cute
+    object goes, unless Qt was handed its address. One Qt made and handed out
+    is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QPainterStateGuard, each a class in here as
@@ -96,6 +105,12 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPainterStateGuard'
+
+  #  Qt's '~QPainterStateGuard()'. C++ cannot copy the class, and nothing of
+  #  Qt takes one over, so Python owns the C++ QPainterStateGuard behind a
+  #  cute one a program made, and removes it by this ritual when the cute
+  #  object goes.
+  __delete_ritual__ = 'ritual_ZN18QPainterStateGuardD1Ev'
 
   #  Fallback Variables
 
@@ -135,9 +150,9 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
       state: InitialState = InitialState.Save,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPainterStateGuard::QPainterStateGuard(QPainter *painter, InitialState
-    state)', which is called at the first use.
+    Calls Qt's 'QPainterStateGuard::QPainterStateGuard(QPainter *painter,
+    InitialState state)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpainterstateguard.html#QPainterStateGuard
@@ -160,6 +175,7 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QPainterStateGuardC1EP8QPainterNS_12InitialStateE',
         self._addressOf(painter), state.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

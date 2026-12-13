@@ -11,11 +11,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QVideoFrame
 
@@ -85,8 +85,10 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QAbstractVideoBuffer::MapData is created at the first use, not
-      by 'QAbstractVideoBuffer::MapData(...)'.
+    - The C++ QAbstractVideoBuffer::MapData is created by
+      'QAbstractVideoBuffer::MapData(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -203,10 +205,9 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QAbstractVideoBuffer.MapData) -> None:
       """
-      Notes what was given, for Qt's
-      'QAbstractVideoBuffer::MapData::MapData(const
-      QAbstractVideoBuffer::MapData &other)', which is called at the first
-      use.
+      Calls Qt's 'QAbstractVideoBuffer::MapData::MapData(const
+      QAbstractVideoBuffer::MapData &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qabstractvideobuffer-mapdata.html#MapData
@@ -226,6 +227,7 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
               'ritual_ZN20QAbstractVideoBuffer7MapDataC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,13 +302,14 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
+  @AbstractCute
   def format(self) -> QVideoFrameFormat:
     """
     Qt's 'QVideoFrameFormat QAbstractVideoBuffer::format() const', an
     abstract method: a class built on QAbstractVideoBuffer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractvideobuffer.html#format
 
@@ -316,7 +319,24 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     QVideoFrameFormat
       A new cute QVideoFrameFormat around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractVideoBuffer, as 'super().format()': Qt has no 'format' of its
+      own to run.
     """
+    #  QVideoFrameFormat QAbstractVideoBuffer::format() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractVideoBuffer has no 'format' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call('ritual_ZNK20QAbstractVideoBuffer6formatEv')
+    from . import QVideoFrameFormat
+    return QVideoFrameFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,13 +390,14 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVideoFrame.MapMode)
-  @abstract
+  @AbstractCute
   def map(self, mode: QVideoFrame.MapMode) -> MapData:
     """
     Qt's 'MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode mode)', an
     abstract method: a class built on QAbstractVideoBuffer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    calls what it wrote. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own that writes the method in C++, it calls Qt.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractvideobuffer.html#map
 
@@ -392,7 +413,26 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     MapData
       A new cute QAbstractVideoBuffer::MapData around the copy Qt gave back.
       Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractVideoBuffer, as 'super().map(mode)': Qt has no 'map' of its
+      own to run.
     """
+    #  MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode mode)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractVideoBuffer has no 'map' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZN20QAbstractVideoBuffer3mapEN11QVideoFrame7MapModeE',
+        mode.value,
+    )
+    return QAbstractVideoBuffer.MapData._cuteOwning(address)
 
   def unmap(self) -> None:
     """
