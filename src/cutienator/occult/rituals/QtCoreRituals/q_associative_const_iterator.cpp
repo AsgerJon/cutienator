@@ -5,7 +5,10 @@
 //  longer writes for it. Kept as it is when the generator runs again.
 //  Edited by hand on 2026-12-06: ritual_cute_associative_const_iterator_of
 //  and ritual_cute_associative_const_iterator_of_meta, for
-//  QAssociativeConstIterator.__init__.
+//  QAssociativeConstIterator.__init__. Edited by hand on 2026-12-12:
+//  ritual_cute_associative_const_iterator_step and
+//  ritual_cute_associative_const_iterator_equals, for
+//  QAssociativeConstIterator.__iter__.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
 #include <QtCore/qassociativeiterable.h>
@@ -95,6 +98,31 @@ QAssociativeConstIterator *ritual_cute_associative_const_iterator_of_meta(
     const QtMetaContainerPrivate::AssociativeConstIterator *it) {
   QConstIterator<QMetaAssociation> copy(*it);
   return new QAssociativeConstIterator(std::move(copy));
+}
+
+//  Added by hand on 2026-12-12, for QAssociativeConstIterator.__iter__:
+//  Qt's public 'QConstIterator<QMetaAssociation>
+//  &QConstIterator<QMetaAssociation>::operator++()', which the class has
+//  of the class template it is built on: the iterator steps to the next
+//  entry of its container.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_associative_const_iterator_step(
+    QAssociativeConstIterator *self) {
+  ++(*self);
+}
+
+//  Added by hand on 2026-12-12, for QAssociativeConstIterator.__iter__:
+//  Qt's public 'bool QConstIterator<QMetaAssociation>::operator==(const
+//  QConstIterator &o) const', which the class has of the class template
+//  it is built on: whether the two stand at the same entry, as the
+//  QMetaAssociation of the container compares them.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_associative_const_iterator_equals(
+    const QAssociativeConstIterator *self,
+    const QAssociativeConstIterator *other) {
+  const QConstIterator<QMetaAssociation> &here = *self;
+  const QConstIterator<QMetaAssociation> &there = *other;
+  return here == there;
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

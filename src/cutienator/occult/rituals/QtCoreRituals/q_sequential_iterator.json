@@ -21,6 +21,14 @@
     "ritual_cute_sequential_iterator_from_meta_iterator": [
       "address", "address"
     ],
+    "ritual_cute_sequential_iterator_value": ["address", "address"],
+    "ritual_cute_sequential_iterator_step": ["nothing", "address"],
+    "ritual_cute_sequential_iterator_equals_iterator": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_sequential_iterator_equals_meta_iterator": [
+      "bool", "address", "address"
+    ],
     "ritual_meta_type_QSequentialIterator": ["address"]
   }
 }

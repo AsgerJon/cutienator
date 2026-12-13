@@ -5,7 +5,8 @@ QSurface3DSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qsurface3dseries.h, Qt 6.12.0. Changes made here are lost,
-#  save 'setShading', written by hand on 2026-12-07 and kept by hand; see
+#  save 'setShading', written by hand on 2026-12-07, and 'shadingChanged',
+#  written by hand on 2026-12-12, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ from ..QtCore import QList, QObject
 from . import QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QColor, QImage
@@ -53,7 +54,7 @@ class QSurface3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QSurface3DSeries that has a ritual and that Python
-  can call so far, 45 names in all: 'metaObject', 'tr', 'setDataProxy',
+  can call so far, 46 names in all: 'metaObject', 'tr', 'setDataProxy',
   'dataProxy', 'setSelectedPoint', 'selectedPoint',
   'invalidSelectionPosition', 'shading', 'setDrawMode', 'drawMode',
   'isFlatShadingSupported', 'setTexture', 'texture', 'setTextureFile',
@@ -64,8 +65,8 @@ class QSurface3DSeries(QAbstract3DSeries):
   'selectedPointChanged', 'flatShadingSupportedChanged', 'drawModeChanged',
   'textureChanged', 'textureFileChanged', 'wireframeColorChanged',
   'dataArrayChanged', 'rowsSanitizedChanged', 'axisXChanged', 'axisYChanged',
-  'axisZChanged', 'setShading'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'axisZChanged', 'setShading', 'shadingChanged'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +79,6 @@ class QSurface3DSeries(QAbstract3DSeries):
     inner workings.
   - Qt's 'QSurface3DSeries::~QSurface3DSeries()': the destructor: Python
     never removes a C++ QSurface3DSeries.
-  - Qt's 'void QSurface3DSeries::shadingChanged(const Shading shading)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,12 +99,12 @@ class QSurface3DSeries(QAbstract3DSeries):
   - Qt tells when it has removed the C++ QSurface3DSeries. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSurface3DSeries that has no cute function yet,
-    'shadingChanged', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   - 'setShading' is written by hand: it takes a member of
     QSurface3DSeries.Shading, as 'series.setShading(
     QSurface3DSeries.Shading.Smooth)'.
+  - 'shadingChanged', the function emitting the signal, is written by hand,
+    as 'setShading': it hands Qt the number of the member by its address, as
+    the ritual RitualGenerator writes takes it.
   """
 
   #  The enums Qt writes inside QSurface3DSeries, each a class in here as in
@@ -1167,16 +1166,35 @@ class QSurface3DSeries(QAbstract3DSeries):
         ctypes.addressof(number),
     )
 
-  @staticmethod
-  def shadingChanged(*__, **_) -> Never:
+  @overload(Shading)
+  def shadingChanged(self, shading: Shading) -> None:
     """
-    Qt's 'void QSurface3DSeries::shadingChanged(const Shading shading)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QSurface3DSeries::shadingChanged(const Shading
+    shading)', the signal. Written by hand on 2026-12-12, as 'setShading':
+    Qt takes the member by value; the 'const' before it made
+    RitualGenerator write a ritual that takes it by its address, 'const
+    QSurface3DSeries::Shading *'. That ritual is called here with the
+    address of a C 'int' holding the number of the member: Shading is an
+    'enum class' Qt gives no type of its own, so C++ keeps it as an 'int',
+    on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurface3dseries.html#shadingChanged
+
+    Parameters
+    ----------
+
+    shading : Shading
+      A member of QSurface3DSeries.Shading, passed on as its number.
     """
-    raise NotImplementedError(
-        "'QSurface3DSeries.shadingChanged' has no cute function yet. Qt's "
-        "'void QSurface3DSeries::shadingChanged(const Shading shading)': "
-        "takes a type Python has no way to hand over yet.")
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(shading.value)
+    #  void QSurface3DSeries::shadingChanged(const Shading shading)
+    self.uglySide.call(
+        'ritual_ZN16QSurface3DSeries14shadingChangedENS_7ShadingE',
+        ctypes.addressof(number),
+    )
 
 
 #  Qt's 'QList<QSurface3DSeries *>': the list of QSurface3DSeries, which

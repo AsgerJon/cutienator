@@ -6,8 +6,8 @@ QUrl binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qurl.h,
 #  Qt 6.12.0. Changes made here are lost, save '_formattingOf', 'url',
 #  'toString', 'toDisplayString', 'adjusted', 'toEncoded', 'matches',
-#  'toStringList', written by hand on 2026-12-01 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'toStringList', written by hand on 2026-12-01, and 'data_ptr', written
+#  by hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QHash, QList, QMultiMap, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QByteArrayView, QUrlQuery
 else:
@@ -88,8 +88,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   - Qt's 'QStringList QUrl::toStringList(const QList<QUrl> &uris,
     FormattingOptions options)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
-    cute class yet.
+  - Qt's 'DataPtr &QUrl::data_ptr()': gives a reference to 'QUrlPrivate *',
+    a class Qt declares inside 'qurl.cpp' alone: 'data_ptr' is written by
+    hand and gives where the QUrlPrivate is, as a number.
 
   What to expect
   --------------
@@ -103,7 +104,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   - A function giving a QUrl back gives a copy the ritual made for Python, in
     a new cute QUrl.
   - Each name of Qt's QUrl that has no cute function yet, 'adjusted',
-    'data_ptr', 'matches', 'toDisplayString', 'toEncoded', 'toString',
+    'matches', 'toDisplayString', 'toEncoded', 'toString',
     'toStringList', 'url', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -1686,16 +1687,37 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     )
     return QUrl._cuteOwning(address)
 
-  @staticmethod
-  def data_ptr(*__, **_) -> Never:
+  def data_ptr(self) -> Optional[int]:
     """
-    Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
-    cute class yet.
+    Calls Qt's 'DataPtr &QUrl::data_ptr()', where 'DataPtr' is
+    'QUrlPrivate *', the QUrl's pointer to its data, and gives where that
+    data is, as a number; None where the QUrl has none, as 'QUrl()'.
+    Written by hand on 2026-12-12, on the ritual RitualGenerator writes,
+    'ritual_ZN4QUrl8data_ptrEv', which gives where the pointer is: the
+    pointer is read there.
+
+    Qt declares QUrlPrivate inside 'qurl.cpp' alone, so C++ outside Qt
+    can do with it what Python can: hold the address and compare it.
+    Two QUrl give the same while they share their data, as a copy does
+    until one of them is changed:
+
+      url = QUrl('https://qt.io')
+      copy = QUrl(url)
+      url.data_ptr() == copy.data_ptr()  # True
+
+    C++ may also write through the reference Qt gives, and put another
+    QUrlPrivate in the place of the QUrl's own; Python has no way to,
+    and nothing outside Qt has a QUrlPrivate to put there.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address of the QUrlPrivate of this QUrl, None for none.
     """
-    raise NotImplementedError(
-        "'QUrl.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QUrl::data_ptr()': gives 'QUrlPrivate *', which has no cute class "
-        "yet.")
+    #  DataPtr &QUrl::data_ptr()
+    place = self.uglySide.call('ritual_ZN4QUrl8data_ptrEv')
+    return ctypes.c_void_p.from_address(place).value
 
   def matches(self, url: QUrl, options: Any) -> bool:
     """

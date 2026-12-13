@@ -4,7 +4,9 @@ QStringConverterBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringconverter_base.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstringconverter_base.h, Qt 6.12.0. Changes made here are lost,
+#  save 'State.__init__' (both forms), 'State.__doc__', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -87,21 +89,18 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QStringConverterBase::State that has a ritual and
-    that Python can call so far, 2 names in all: 'clear', 'reset'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back. The data members of Qt's QStringConverterBase::State that
-    Python can read are attributes, 4 in all: 'internalState',
-    'remainingChars', 'invalidChars', 'clearFn'; see the section 'NAMESPACE'.
+    that Python can call so far, 2 names in all: 'clear', 'reset'. It can be
+    made from Python, in 2 ways, written by hand; see '__init__'. The data
+    members of Qt's QStringConverterBase::State that Python can read are
+    attributes, 4 in all: 'internalState', 'remainingChars', 'invalidChars',
+    'clearFn'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QStringConverterBase::State::State(Flags f)': names the enum
-      'QStringConverterBase::Flag', whose class cannot be named here.
     - Qt's 'QStringConverterBase::State::~State()': the destructor: Python
-      never removes a C++ QStringConverterBase::State.
-    - Qt's 'QStringConverterBase::State::State(State &&other)': takes a type
-      Python has no way to hand over yet.
+      removes by it a C++ QStringConverterBase::State 'State(...)' made, and
+      no other.
     - Qt's 'State &QStringConverterBase::State::operator=(State &&other)':
       assignment: Python binds a name and has no operator for it.
     - Qt's 'reads the data member Flags QStringConverterBase::State::flags':
@@ -119,17 +118,18 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QStringConverterBase::State is created at the first use, not by
-      'QStringConverterBase::State(...)'.
+    - The C++ QStringConverterBase::State is made at once, by
+      'QStringConverterBase.State(...)', and is Python's own: removed by
+      Qt's destructor when the cute object goes. Written by hand.
     - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
+      never reaches C++; flags of another enum than
+      'QStringConverterBase.Flag', or another object than a State, with
+      'TypeException'.
     - None is taken wherever Qt takes an object by its address, or text as C
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
-    - Python never removes the C++ QStringConverterBase::State.
-    - Each name of Qt's QStringConverterBase::State that has no cute function
-      yet, '__init__', holds a function that raises 'NotImplementedError',
-      and its docstring says why.
+    - Python never removes a C++ QStringConverterBase::State it did not
+      make.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,20 +274,105 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload()
+    @overload(CuteFlags)
+    def __init__(self, f: Optional[CuteFlags] = None) -> None:
       """
-      - Qt's 'QStringConverterBase::State::State(Flags f)': names the enum
-        'QStringConverterBase::Flag', whose class cannot be named here.
-      - Qt's 'QStringConverterBase::State::State(State &&other)': takes a
-        type Python has no way to hand over yet.
+      Makes a QStringConverterBase::State by Qt's 'constexpr
+      QStringConverterBase::State::State(Flags f) noexcept':
+      'QStringConverterBase.State(QStringConverterBase.Flag.Stateless)'.
+      Written by hand on 2026-12-12, on the ritual
+      'ritual_ZN20QStringConverterBase5StateC1E6QFlagsINS_4FlagEE'.
+
+      The signature names 'CuteFlags', and the body asks for
+      'QStringConverterBase.Flag': the class State is written inside
+      QStringConverterBase, whose body is not done while this one runs, so
+      the enum cannot be named in the signature.
+
+      The C++ QStringConverterBase::State is made at once and is Python's
+      own, removed by Qt's destructor, which clears what a converter left
+      in it, when the cute object goes.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qstringconverterbase-state.html
+
+      Parameters
+      ----------
+
+      f : Optional[CuteFlags]
+        A member of 'QStringConverterBase.Flag', or a combination of them,
+        passed on as its number. May be left out, as in Qt: it is then
+        'QStringConverterBase.Flag.Default'.
+
+      Raises
+      ------
+
+      TypeException
+        'f' is flags of another enum than 'QStringConverterBase.Flag'.
       """
-      raise NotImplementedError(
-          "'QStringConverterBase.State.__init__' has no cute function yet. "
-          "Qt's 'QStringConverterBase::State::State(Flags f)': names the "
-          "enum 'QStringConverterBase::Flag', whose class cannot be named "
-          "here. Qt's 'QStringConverterBase::State::State(State &&other)': "
-          "takes a type Python has no way to hand over yet.")
+      #  QStringConverterBase::State::State(Flags f)
+      flags = QStringConverterBase.Flag.Default if f is None else f
+      if not isinstance(flags, QStringConverterBase.Flag):
+        raise TypeException('f', f, QStringConverterBase.Flag)
+      self._noteCreation(
+          QStringConverterBase.State, lambda: Rituals.callFrom(
+              'QtCore',
+              'ritual_ZN20QStringConverterBase5StateC1E6QFlagsINS_4FlagEE',
+              flags.value,
+          ))
+      #  Made at once and made Python's own here: the class names no
+      #  '__delete_ritual__', as Qt forbids copying a State.
+      self.uglySide.setDeleteRitual(
+          'ritual_ZN20QStringConverterBase5StateD1Ev')
+
+    @overload(CuteMixin)
+    def __init__(self, other: CuteMixin) -> None:
+      """
+      Makes a QStringConverterBase::State by Qt's
+      'QStringConverterBase::State::State(State &&other) noexcept':
+      'QStringConverterBase.State(other)'. Written by hand on 2026-12-12,
+      on the ritual 'ritual_ZN20QStringConverterBase5StateC1EOS0_'.
+
+      Qt forbids copying a State, so Python cannot hand Qt a copy and keep
+      its own, as it does for other values moved in: 'other' is moved in,
+      as in C++. The new State takes over what 'other' holds, its flags,
+      'remainingChars', 'invalidChars', the data a converter left in it
+      and the function that clears that data; Qt's move constructor
+      leaves 'internalState' at 0. 'other' keeps its flags and its numbers
+      and no longer clears the data, which the new State does. Use 'other'
+      no further for converting, as in C++: the data it still points at
+      belongs to the new State.
+
+      The C++ QStringConverterBase::State is made at once and is Python's
+      own, removed by Qt's destructor when the cute object goes.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qstringconverterbase-state.html
+
+      Parameters
+      ----------
+
+      other : CuteMixin
+        The QStringConverterBase.State to move in.
+
+      Raises
+      ------
+
+      TypeException
+        'other' is no QStringConverterBase.State.
+      """
+      #  QStringConverterBase::State::State(State &&other)
+      if not isinstance(other, QStringConverterBase.State):
+        raise TypeException('other', other, QStringConverterBase.State)
+      self._noteCreation(
+          QStringConverterBase.State, lambda: Rituals.callFrom(
+              'QtCore', 'ritual_ZN20QStringConverterBase5StateC1EOS0_',
+              self._valueOf(other),
+          ))
+      #  Made at once, so the move takes 'other' as it stands now, and
+      #  made Python's own here, as in the other form.
+      self.uglySide.setDeleteRitual(
+          'ritual_ZN20QStringConverterBase5StateD1Ev')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

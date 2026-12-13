@@ -43,7 +43,7 @@ def _app() -> Any:
 def _functorClasses() -> Any:
   """Gives three classes of functor of a program: F, G built on F with an
   'id' of its own, and H built on F with none."""
-  from cutienator.Qt3DCore import Qt3DCore
+  from cutienator import Qt3DCore
 
   class F(Qt3DCore.QAbstractFunctor):
     """A functor whose class has a number of its own."""
@@ -68,7 +68,7 @@ def _functorClasses() -> Any:
 def _mapperClasses() -> Any:
   """Gives a class of mapper of a program, which notes each call Qt makes
   on it in 'calls', and one built on it whose 'create' raises."""
-  from cutienator.Qt3DCore import Qt3DCore
+  from cutienator import Qt3DCore
 
   class Mapper(Qt3DCore.QBackendNodeMapper):
     """Notes the calls, and makes no backend node."""
@@ -215,7 +215,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     self.assertIs(f.functor_cast(h, F), h)
     self.assertIsNone(f.functor_cast(g, F))
     self.assertIsNone(f.functor_cast(f, G))
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     #  QAbstractFunctor writes no 'id': no functor is of it alone.
     self.assertIsNone(f.functor_cast(f, Qt3DCore.QAbstractFunctor))
 
@@ -238,7 +238,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     """The components of a class or built on it, in Qt's order; a class
     of a program by 'isinstance'."""
     from cutienator.QtCore import QObject
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     entity = self._orSkip(lambda: Qt3DCore.QEntity())
 
     class MyTransform(Qt3DCore.QTransform):
@@ -263,8 +263,8 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     """Components C++ made, which Python has as QComponent, are given as
     objects of the class asked for."""
     try:
-      from cutienator.Qt3DExtras import Qt3DExtras
-      from cutienator.Qt3DRender import Qt3DRender
+      from cutienator import Qt3DExtras
+      from cutienator import Qt3DRender
     except ImportError as missing:
       self.skipTest('Qt3DExtras: %s' % missing)
     sky = self._orSkip(lambda: Qt3DExtras.QSkyboxEntity())
@@ -273,7 +273,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     self.assertIsInstance(found[0], Qt3DRender.QMaterial)
     self.assertEqual(found[0].metaObject().className(),
                      'Qt3DRender::QMaterial')
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     self.assertEqual(sky.componentsOfType(Qt3DCore.QTransform), [])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,7 +283,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
   @staticmethod
   def _heldMappers() -> Dict[int, int]:
     """The mappers QAbstractAspect holds, each with its count."""
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     held = vars(Qt3DCore.QAbstractAspect).get(
         '__backend_node_mappers__', dict())
     return dict((key, entry[1]) for key, entry in held.items())
@@ -292,7 +292,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     """Python holds the mapper for as long as Qt holds it, and lets go
     when Qt does: registered anew, unregistered."""
     from cutienator.QtCore import QMetaObject
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     Mapper, _ = _mapperClasses()
     aspect = self._orSkip(lambda: Qt3DCore.QAbstractAspect())
     first = Mapper()
@@ -324,7 +324,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     """A class Qt has no meta-object of, a mapper whose class writes
     no abstract method, and what is no mapper."""
     from worktoy.waitaminute.meta import MissingImplementation
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     Mapper, _ = _mapperClasses()
     aspect = self._orSkip(lambda: Qt3DCore.QAbstractAspect())
     before = self._heldMappers()
@@ -343,7 +343,7 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
     """An aspect engine asks the mapper for the backend node of each
     node of the class; what the mapper raises is raised where Python
     was."""
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     Mapper, Raising = _mapperClasses()
     aspect = self._orSkip(lambda: Qt3DCore.QAbstractAspect())
     self._orSkip(lambda: aspect.registerBackendType(

@@ -15,7 +15,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 from . import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Optional
+  from typing import Any, Dict, List, Optional
 
 
 class Ugly:
@@ -34,6 +34,7 @@ class Ugly:
     ugly.standOn(other)           # only for one that reads another
     ugly.watch()                  # only for a QObject
     ugly.setOurs()                # only for an object of a Cute++ class
+    ugly.setEmptied(reason)       # only for an object C++ moved from
 
   Terms
   -----
@@ -116,6 +117,17 @@ class Ugly:
     of Qt, in which each such function asks Python first. 'isOurs' says
     whether the C++ object is of such a class. One that C++ made itself
     never is.
+  - C++ empties an object it moves from, as the move constructor of
+    QHttpServerResponder does with the responder it is given: what the
+    object held is taken, and every function of it would read through
+    nothing and end the program. The cute side calls 'setEmptied' on the
+    Ugly of such an object. 'isEmptied' then says so, and 'getAddress',
+    'call' and 'disown' raise 'RuntimeError', naming the object and the
+    reason, before anything reaches C++: the object is then no use, not
+    to a ritual of its own, nor handed to another. Its removal is left
+    as it was: C++ removes an object moved from as any, so the delete
+    ritual of one Python owns still runs when the Ugly goes. 'letGo'
+    does nothing for it, as 'deleteLater' is a function of the object.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,13 +148,40 @@ class Ugly:
     The entry 'pop' takes is the first, True, only for the last one
     letting go, and 'pop' is one step no other thread of Python cuts
     into, so of two letting go at once only one removes.
+
+    Raises
+    ------
+
+    BaseException
+      What a delete ritual raised, as NotImplementedError for a ritual
+      not built here; see 'Rituals.callFrom'. It is raised once every
+      hold the object had on what it stood on is let go of all the
+      same, so that those are removed. One raised by a later removal
+      is raised in its place, with the first as its context.
     """
-    waiting = [removal]
+    Ugly._releaseAll([removal])
+
+  @staticmethod
+  def _releaseAll(waiting: List[Dict[str, Any]]) -> None:
+    """
+    Lets go of one hold on the removal of each C++ object in 'waiting',
+    and of what each of them stood on in turn; see '_release'. Should a
+    delete ritual raise, the rest is let go of first, and the error is
+    raised then.
+    """
     while waiting:
       removal = waiting.pop()
       if not removal['holds'].pop():
         continue
-      removal['remove']()
+      try:
+        removal['remove']()
+      except BaseException:
+        #  What the object stood on is let go of all the same: raised
+        #  here, the error would leave those never removed. An error of
+        #  that has this one as its context, so neither is lost.
+        waiting.extend(removal['under'])
+        Ugly._releaseAll(waiting)
+        raise
       waiting.extend(removal['under'])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +233,9 @@ class Ugly:
   #  The cute side, held strongly while Qt holds the C++ object; see
   #  'keepCuteSide'.
   __kept_side__ = None  # type: Any
+  #  Why the C++ object holds nothing any more, as C++ leaves one it
+  #  moved from; see 'setEmptied'. None for one that holds what it did.
+  __emptied_reason__ = None  # type: Optional[str]
 
   #  Public Variables
 
@@ -216,7 +258,8 @@ class Ugly:
       'setAddress' has not been called on this Ugly.
 
     RuntimeError
-      Qt has removed the C++ object, which is known after 'watch'. The
+      Qt has removed the C++ object, which is known after 'watch'. Or
+      the C++ object holds nothing any more, after 'setEmptied'. The
       address is of no use any more, so none is given.
     """
     if self.__cpp_address__ is None:
@@ -227,6 +270,7 @@ class Ugly:
       QObject together with its parent, and after 'deleteLater'."""
       info = infoSpec % hex(self.__cpp_address__)
       raise RuntimeError(' '.join(info.split()))
+    self._refuseEmptied()
     return self.__cpp_address__
 
   def getPartName(self) -> Optional[str]:
@@ -298,6 +342,11 @@ class Ugly:
     """Says whether the cute side is kept alive while Qt holds the C++
     object; see 'keepCuteSide'."""
     return False if self.__kept_side__ is None else True
+
+  def isEmptied(self) -> bool:
+    """Says whether the C++ object holds nothing any more, as C++
+    leaves one it moved from; see 'setEmptied'."""
+    return False if self.__emptied_reason__ is None else True
 
   def hasParent(self) -> bool:
     """Asks Qt whether the C++ QObject has a parent, which removes it
@@ -459,7 +508,8 @@ class Ugly:
 
     RuntimeError
       A delete ritual has been set on this Ugly already, also when
-      'disown' was called since.
+      'disown' was called since. Or the C++ object holds nothing any
+      more, after 'setEmptied': the delete ritual is set before.
     """
     if not isinstance(ritualName, str):
       raise TypeException('ritualName', ritualName, str)
@@ -497,6 +547,54 @@ class Ugly:
     """
     self.__is_ours__ = True
 
+  def setEmptied(self, reason: str) -> None:
+    """
+    Tells this Ugly that its C++ object holds nothing any more, as C++
+    leaves an object it moved from: Qt's move constructor of
+    QHttpServerResponder takes what the responder given held and leaves
+    it reading through nothing in every function. The cute side calls
+    this on the Ugly of the object moved from, once the ritual that
+    moved from it has run.
+
+    From here on 'getAddress', 'call' and 'disown' raise RuntimeError,
+    naming the object and 'reason', before anything reaches C++. The
+    removal of the C++ object is left as it was: the delete ritual of
+    one Python owns still runs when this Ugly goes. It cannot be taken
+    back, and it is set once.
+
+    Parameters
+    ----------
+
+    reason : str
+      Why the object holds nothing, said in the error, as "it was moved
+      from by 'QHttpServerResponder(other)', and the one made then
+      gives the answer".
+
+    Raises
+    ------
+
+    TypeException
+      'reason' is not text.
+
+    MissingVariable
+      'setAddress' has not been called on this Ugly: with no C++ object
+      there is nothing to empty.
+
+    RuntimeError
+      The C++ object was emptied before, naming both reasons.
+    """
+    if not isinstance(reason, str):
+      raise TypeException('reason', reason, str)
+    if self.__cpp_address__ is None:
+      raise MissingVariable(self, '__cpp_address__', int)
+    if self.__emptied_reason__ is not None:
+      infoSpec = """The C++ object at %s was emptied once already (%s),
+      and is emptied once: '%s' was given after that."""
+      info = infoSpec % (
+          hex(self.__cpp_address__), self.__emptied_reason__, reason)
+      raise RuntimeError(' '.join(info.split()))
+    self.__emptied_reason__ = reason
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,6 +620,32 @@ class Ugly:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseEmptied(self) -> None:
+    """
+    Raises for a C++ object that holds nothing any more, naming it, the
+    class of its cute side where that is still there, and the reason
+    'setEmptied' was given; does nothing for any other.
+
+    Raises
+    ------
+
+    RuntimeError
+      'setEmptied' was called on this Ugly.
+    """
+    if self.__emptied_reason__ is None:
+      return
+    cuteSide = None
+    if self.__cute_side__ is not None:
+      cuteSide = self.__cute_side__()
+    named = 'C++ object at %s' % hex(self.__cpp_address__)
+    if cuteSide is not None:
+      named = '%s of a %s' % (named, type(cuteSide).__name__)
+    infoSpec = """The %s holds nothing any more: %s. Every function of
+    it would read through nothing, so it is neither called nor handed to
+    C++ any more; only its removal is left."""
+    info = infoSpec % (named, self.__emptied_reason__)
+    raise RuntimeError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,7 +722,8 @@ class Ugly:
       'setAddress' has not been called on this Ugly.
 
     RuntimeError
-      This Ugly has its C++ object watched already.
+      This Ugly has its C++ object watched already. Or the C++ object
+      holds nothing any more, after 'setEmptied'.
     """
     address = self.getAddress()
     if self.__watcher_address__ is not None:
@@ -668,7 +793,15 @@ class Ugly:
 
     What the object stands on is from here on never removed by Python
     either: Qt may keep the object, which reads it; see 'standOn'.
+
+    Raises
+    ------
+
+    RuntimeError
+      The C++ object holds nothing any more, after 'setEmptied'. Nothing
+      is changed: Python goes on removing it where it owns it.
     """
+    self._refuseEmptied()
     if self.__delete_watch__ is not None:
       self.__delete_watch__.detach()
     self.__delete_ritual__ = None
@@ -771,9 +904,14 @@ class Ugly:
     Qt did not hold when it was last asked: Python alone held it, so
     Qt's 'deleteLater' removes the C++ object, as PySide does. Nothing
     is removed while Python ends, when Qt has removed the object
-    already, or when it has a parent after all, which removes it.
+    already, or when it has a parent after all, which removes it. Nor
+    when the object holds nothing any more, after 'setEmptied': Qt's
+    'deleteLater' and 'parent' are functions of the object, which would
+    read through nothing.
     """
-    if sys.is_finalizing() or self.isGone() or self.hasParent():
+    if sys.is_finalizing() or self.isEmptied():
+      return
+    if self.isGone() or self.hasParent():
       return
     Rituals.callFrom('QtCore', self.__remove_ritual__, self.getAddress())
 
@@ -792,7 +930,7 @@ class Ugly:
       What the ritual takes after the address of the object, which is
       put first for you. Another object is passed as its address, from
       'getAddress', or as 'None' for no object. Text is passed as a
-      'str'.
+      'str', or as 'None' for Qt's null QString, 'QString()'.
 
     Returns
     -------
@@ -806,18 +944,41 @@ class Ugly:
     ------
 
     MissingVariable
-      'setAddress' has not been called on this Ugly.
+      'setPartName' or 'setAddress' has not been called on this Ugly: a
+      ritual is run only as a part sees it; see 'Rituals.callFrom'.
 
     RuntimeError
-      Qt has removed the C++ object, which is known after 'watch'.
+      Qt has removed the C++ object, which is known after 'watch'. Or
+      the C++ object holds nothing any more, after 'setEmptied': raised
+      naming it and the reason, before any ritual runs.
 
-    MissingVariable
-      'setPartName' has not been called on this Ugly: a ritual is run
-      only as a part sees it; see 'Rituals.callFrom'.
+    NotImplementedError
+      No sigil file lists a ritual of that name, so cutienator ships
+      none. Or the ritual cannot run on this machine: its part is not
+      installed, its target file was not built, the Qt here has no
+      function for it, or 'Rituals.summon' left it out; see
+      'Rituals.callFrom'.
 
     LookupError
-      'Rituals' lists no ritual of that name, or several parts list it
-      and the part of this Ugly sees none of them.
+      Several parts list the ritual, and the part of this Ugly sees none
+      of them.
+
+    TypeException
+      Something that is neither a 'str' nor None stands where the ritual
+      takes text.
+
+    OverflowError
+      A whole number does not fit the place the ritual takes it in; see
+      'Rituals.callFrom'.
+
+    OSError
+      The system refused to open the target file; see
+      'Rituals.getOpened'.
+
+    BaseException
+      Whatever a Python function raised that Qt called while the ritual
+      ran, as a 'paintEvent' a class of a program wrote; see
+      'Rituals.keepException'.
     """
     if self.__part_name__ is None:
       raise MissingVariable(self, '__part_name__', str)

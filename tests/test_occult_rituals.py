@@ -14,15 +14,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
+import weakref
 from typing import TYPE_CHECKING
 from unittest import mock
 
 from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
-from cutienator.occult import Linux, MacOS, Rituals, Summon, System
+from cutienator.occult import (
+  Linux, MacOS, Rituals, Summon, System, Windows)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Optional, Sequence
@@ -31,11 +34,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 _KEPT = dict(
   __ritual_sigils__=None, __ritual_parts__=None, __parts_first__=None,
   __ritual_files__=None,
-  __qt_dependencies__=None, __kept_exception__=None, __kept_given__=None,
+  __qt_dependencies__=None, __kept_exception__=None,
+  __kept_at_exit__=False, __qml_plugins__=None,
 )
 _FRESH = (
   '__opened_targets__', '__missing_rituals__', '__left_out_rituals__',
-  '__seen_parts__',
+  '__seen_parts__', '__kept_given__', '__given_threads__',
+  '__bytes_keepers__', '__number_checks__',
 )
 #  The four rituals text crosses by, and the one that stops the loop.
 _TEXT = (
@@ -43,6 +48,15 @@ _TEXT = (
   'ritual_ZNK7QString9constDataEv', 'ritual_ZN7QStringD1Ev',
 )
 _STOP = 'ritual_ZN16QCoreApplication4exitEi'
+#  The rituals 'keepException' stops a loop by: the application's 'exit',
+#  the thread running, its loop level, the application, the thread of an
+#  object, and 'QThread::exit'.
+_LOOP = (
+  _STOP, 'ritual_ZN7QThread13currentThreadEv',
+  'ritual_ZNK7QThread9loopLevelEv', 'ritual_ZN16QCoreApplication8instanceEv',
+  'ritual_ZNK7QObject6threadEv', 'ritual_ZN7QThread4exitEi',
+)
+_THREAD_STOP = 'ritual_ZN7QThread4exitEi'
 #  A small library of rituals, compiled by the tests that open one. On
 #  Windows a library offers only what is marked to be exported.
 _LIBRARY = """
@@ -81,8 +95,8 @@ class TestOccultRituals(BaseTest):
     real package is not touched. '_ritual' writes a ritual file and its
     sigil file; '_qt' gives the made-up Qt a part.
   - A test that opens a target file compiles '_LIBRARY' with 'clang++'
-    ('_compile'); Qt's own files are empty there, so opening them is
-    replaced.
+    ('_compile', which '_opened' calls), so it is marked '_compiles';
+    Qt's own files are empty there, so opening them is replaced.
   - The real package, its target files and Qt are tested by
     'TestOccultRitualsReal'.
   """
@@ -101,7 +115,8 @@ class TestOccultRituals(BaseTest):
     self.lib = os.path.join(self.root, 'qt', 'lib')
     self.include = os.path.join(self.root, 'qt', 'include')
     self.modules = os.path.join(self.root, 'qt', 'modules')
-    for folder in (self.lib, self.include, self.modules):
+    self.qml = os.path.join(self.root, 'qt', 'qml')
+    for folder in (self.lib, self.include, self.modules, self.qml):
       os.makedirs(folder)
     patches = [
       mock.patch.object(Rituals, 'getRitualFolder',
@@ -109,6 +124,7 @@ class TestOccultRituals(BaseTest):
       mock.patch.object(Summon, '__qt_shared_object_folder__', self.lib),
       mock.patch.object(Summon, '__qt_header_folder__', self.include),
       mock.patch.object(Summon, '__qt_module_folder__', self.modules),
+      mock.patch.object(Rituals, '__qt_qml_folder__', self.qml),
       mock.patch.object(System, '__system_here__', Linux()),
       *(mock.patch.object(Rituals, name, value)
         for name, value in _KEPT.items()),
@@ -410,6 +426,119 @@ class TestOccultRituals(BaseTest):
         mock.call(os.path.join(self.lib, 'libQt6Alpha.so.6')),
         mock.call(os.path.join(self.lib, 'libQt6Gamma.so.6'))])
 
+  def _plugin(self, module: str, target: str, plugin: str,
+              optional: bool = True) -> str:
+    """Gives the made-up Qt a QML module in the folder 'module' of its
+    QML folder, whose 'qmldir' names 'target' after 'linktarget' and
+    the plugin 'plugin', with the plugin's file; gives its path."""
+    folder = os.path.join(self.qml, *module.split('/'))
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, 'qmldir'), 'w') as file:
+      file.write('module %s\n' % module.replace('/', '.'))
+      if target:
+        file.write('linktarget Qt6::%s\n' % target)
+      file.write('%splugin %s\n' % ('optional ' if optional else '',
+                                     plugin))
+      file.write('classname %sPlugin\n' % target)
+    path = os.path.join(folder, 'lib%s.so' % plugin)
+    open(path, 'w').close()
+    return path
+
+  def test_a_part_qt_builds_as_a_qml_plugin_alone(self) -> None:
+    """A part Qt builds as a QML plugin alone, as QtWaylandCompositorQtShell,
+    is installed where its plugin is in Qt's QML folder, as its
+    'qmldir' names the part and the plugin; it is no shared object to
+    join by its path, and its target file is joined to the plugin by
+    its file name and folder, with the parts it needs as ever."""
+    plugin = self._plugin(
+        'QtWayland/Compositor/CuteShell', 'CuteShell', 'cuteshellplugin')
+    #  A module naming a part that has a shared object: that is joined.
+    self._plugin('QtCore/Qml', 'Core', 'coreplugin', optional=False)
+    self._ritual('QtCuteShell', 'q_cute_shell', dict(ritual_a=['nothing']))
+    self._ritual('QtCore', 'q_one', dict(ritual_one=['nothing']))
+    self._qt('QtCore')
+    self.assertEqual(Rituals.getInstalledParts(), ('QtCore', 'QtCuteShell'))
+    self.assertEqual(Rituals._findQmlPlugin('QtCuteShell'), plugin)
+    self.assertIsNone(Rituals._findQmlPlugin('QtCore'))
+    self.assertIsNone(Rituals._findQtFile('QtCuteShell'))
+    self.assertEqual(Rituals.getJoinedParts('QtCuteShell'), ('QtCore',))
+    self.assertEqual(Rituals.getPartSharedObjects('QtCuteShell'), (
+        os.path.join(self.lib, 'libQt6Core.so.6'),))
+    folder = os.path.dirname(plugin)
+    words = ('-L%s' % folder, '-l:libcuteshellplugin.so',
+             '-Wl,-rpath,%s' % folder)
+    self.assertEqual(Rituals.getPartPluginWords('QtCuteShell'), words)
+    self.assertEqual(Rituals.getPartPluginWords('QtCore'), ())
+    with mock.patch.object(Linux, 'readOutsideLibraries',
+                           return_value=('/l/libwayland-server.so.0',)):
+      build = Rituals.createPartSummon('QtCuteShell')
+    self.assertEqual(build.getStaticDependencies(), words)
+    self.assertEqual(build.getQtSharedObjects(), (
+        os.path.join(self.lib, 'libQt6Core.so.6'),))
+    self.assertEqual(
+        build.getOutsideLibraries(), ('/l/libwayland-server.so.0',))
+    self.assertEqual(Rituals.getBuiltParts(), ('QtCore', 'QtCuteShell'))
+
+  def test_the_qml_plugins_are_read_once(self) -> None:
+    """Every 'qmldir' of Qt's QML folder is read at the first call and
+    what is found kept; a 'qmldir' with no 'linktarget', or whose plugin
+    file is not there, gives no part."""
+    self._plugin('QtCute/Shell', 'CuteShell', 'cuteshellplugin')
+    os.remove(self._plugin('QtCute/Gone', 'CuteGone', 'cutegoneplugin'))
+    self._plugin('QtCute/Nameless', '', 'cutenamelessplugin')
+    with mock.patch.object(
+        Linux, 'getQmlPluginFileName',
+        wraps=Linux().getQmlPluginFileName) as named:
+      self.assertIsNotNone(Rituals._findQmlPlugin('QtCuteShell'))
+      self.assertIsNone(Rituals._findQmlPlugin('QtCuteGone'))
+      self.assertIsNone(Rituals._findQmlPlugin('QtCuteNameless'))
+    self.assertEqual(named.call_count, 2)
+    self.assertEqual(sorted(Rituals.__qml_plugins__), ['QtCuteShell'])
+
+  def test_no_qml_plugin_parts_but_on_linux(self) -> None:
+    """On macOS and Windows no part counts as a QML plugin alone: no Qt
+    there has QtWayland, and 'System' says nothing of QML plugins."""
+    self._plugin('QtCute/Shell', 'CuteShell', 'cuteshellplugin')
+    for system in (MacOS(), Windows()):
+      with self.subTest(system=system), mock.patch.object(
+          System, '__system_here__', system):
+        self.assertIsNone(Rituals._findQmlPlugin('QtCuteShell'))
+    self.assertIsNone(Rituals.__qml_plugins__)
+
+  def test_the_qml_folder_of_qt(self) -> None:
+    """'qmake6' says where Qt keeps its QML modules; where it is not
+    there, the folder 'qml' beside Qt's shared objects is taken."""
+    with mock.patch.object(Rituals, '__qt_qml_folder__', None), \
+        mock.patch.object(Summon, '_run', return_value='/q/qml\n') as run:
+      self.assertEqual(Rituals.getQtQmlFolder(), '/q/qml')
+      self.assertEqual(Rituals.getQtQmlFolder(), '/q/qml')
+    run.assert_called_once_with('qmake6', '-query', 'QT_INSTALL_QML')
+    with mock.patch.object(Rituals, '__qt_qml_folder__', None), \
+        mock.patch.object(Summon, '_run', side_effect=FileNotFoundError):
+      self.assertEqual(Rituals.getQtQmlFolder(), os.path.join(
+          os.path.dirname(self.lib), 'qml'))
+
+  def test_the_plugin_is_opened_first(self) -> None:
+    """The QML plugin of a part Qt builds as one alone is opened before
+    its target file, as the Qt shared objects are: the target file names
+    it by its file name alone."""
+    plugin = self._plugin(
+        'QtWayland/Compositor/CuteShell', 'CuteShell', 'cuteshellplugin')
+    self._ritual('QtCuteShell', 'q_cute_shell', dict(ritual_a=['nothing']))
+    open(Rituals.getTargetFile('QtCuteShell'), 'w').close()
+
+    class Opened(Exception):
+      """Raised in the place of opening, with what was to be opened."""
+
+    def refuse(*files: str) -> None:
+      """Says what was to be opened, and opens nothing."""
+      raise Opened(files)
+
+    with mock.patch.object(Linux, 'prepareOpening', side_effect=refuse):
+      with self.assertRaises(Opened) as caught:
+        Rituals.getOpened('QtCuteShell')
+    self.assertEqual(caught.exception.args[0], (plugin,))
+
   def test_the_parts_a_build_looks_in(self) -> None:
     """Itself, the parts it sees first, the parts it needs, then every
     part of Qt's header folder."""
@@ -557,6 +686,7 @@ class TestOccultRituals(BaseTest):
     self._compile('QtCute')
     self._openable()
 
+  @_compiles
   def test_opening_a_target_file(self) -> None:
     """Each ritual offered is readied by its sigil; one not offered is
     missing; the Qt files of the part are opened first, once."""
@@ -595,7 +725,7 @@ class TestOccultRituals(BaseTest):
   def _refused(self, needed: bytes) -> str:
     """A part QtCute whose target file the system refuses: bytes that
     are no shared object, holding a name a target file needs, as one
-    built against a version of Qt needs a private function of it."""
+    built against a version of Qt needs Qt's version tag of it."""
     self._ritual('QtCute', 'q_a', dict(ritual_a=['nothing']))
     self._qt('QtCute')
     self._openable()
@@ -604,41 +734,73 @@ class TestOccultRituals(BaseTest):
       file.write(b'no shared object, needing ' + needed)
     return target
 
-  def test_a_target_file_built_against_another_qt(self) -> None:
-    """A target file built against another version of Qt than this
+  def test_a_target_file_built_against_a_later_qt(self) -> None:
+    """A target file built against a later version of Qt than this
     machine runs is refused with both versions named, and how to build
-    it again; the system's words are kept as the cause."""
-    target = self._refused(b'_ZN14QObjectPrivateC2E16QtPrivate_6_12_0')
-    with mock.patch.object(Rituals, '_findRunningQtVersion',
-                           return_value='6.12.1'):
-      with self.assertRaises(OSError) as caught:
-        Rituals.getOpened('QtCute')
-    said = str(caught.exception)
-    for words in (target, 'against Qt 6.12.0', 'runs Qt 6.12.1',
-                  'check_summon.py REPORT_FILE QtCute'):
-      self.assertIn(words, said)
-    self.assertIsInstance(caught.exception.__cause__, OSError)
+    it again; the system's words are kept as the cause. The version is
+    read from Qt's version tag, as Linux, macOS and Windows name it."""
+    for needed in (b'qt_version_tag\x00Qt_6.12\x00',
+                   b'_qt_version_tag_6_12', b'__imp_qt_version_tag_6_12'):
+      with self.subTest(needed=needed):
+        target = self._refused(needed)
+        with mock.patch.object(Rituals, '_findRunningQtVersion',
+                               return_value='6.11.2'):
+          with self.assertRaises(OSError) as caught:
+            Rituals.getOpened('QtCute')
+        said = str(caught.exception)
+        for words in (target, 'against Qt 6.12,', 'runs Qt 6.11.2',
+                      'check_summon.py REPORT_FILE QtCute'):
+          self.assertIn(words, said)
+        self.assertIsInstance(caught.exception.__cause__, OSError)
 
-  def test_a_target_file_built_against_this_qt(self) -> None:
-    """A target file built against the very Qt this machine runs, and
-    refused all the same, is refused in the system's own words."""
-    self._refused(b'_ZN14QObjectPrivateC2E16QtPrivate_6_12_1')
-    with mock.patch.object(Rituals, '_findRunningQtVersion',
-                           return_value='6.12.1'):
-      with self.assertRaises(OSError) as caught:
-        Rituals.getOpened('QtCute')
-    self.assertNotIn('was built against', str(caught.exception))
-    self.assertIsNone(caught.exception.__cause__)
+  def test_a_target_file_built_against_this_qt_or_an_earlier(self) -> None:
+    """A target file built against the very Qt this machine runs, or an
+    earlier one, which a later Qt opens, and refused all the same, is
+    refused in the system's own words."""
+    for running in ('6.12.1', '6.12.0', '6.13.0', '7.0.0'):
+      with self.subTest(running=running):
+        self._refused(b'qt_version_tag\x00Qt_6.12\x00')
+        with mock.patch.object(Rituals, '_findRunningQtVersion',
+                               return_value=running):
+          with self.assertRaises(OSError) as caught:
+            Rituals.getOpened('QtCute')
+        self.assertNotIn('was built against', str(caught.exception))
+        self.assertIsNone(caught.exception.__cause__)
 
   def test_a_target_file_that_names_no_version(self) -> None:
-    """A target file needing no private function named by a version of
-    Qt says nothing of a version, and the Qt here is not asked."""
-    self._refused(b'_ZN7QObjectC2EPS_')
-    with mock.patch.object(Rituals, '_findRunningQtVersion') as asked:
-      with self.assertRaises(OSError) as caught:
-        Rituals.getOpened('QtCute')
-    asked.assert_not_called()
-    self.assertNotIn('was built against', str(caught.exception))
+    """A target file needing no version tag of Qt says nothing of a
+    version, and the Qt here is not asked. The private names of a
+    version, which no target file built on Qt's public API needs, and
+    the names of Qt's other versions of names are no tag."""
+    for needed in (b'_ZN7QObjectC2EPS_', b'QtPrivate_6_12_0',
+                   b'Qt_6 Qt_6_PRIVATE_API'):
+      with self.subTest(needed=needed):
+        self._refused(needed)
+        with mock.patch.object(Rituals, '_findRunningQtVersion') as asked:
+          with self.assertRaises(OSError) as caught:
+            Rituals.getOpened('QtCute')
+        asked.assert_not_called()
+        self.assertNotIn('was built against', str(caught.exception))
+
+  def test_the_version_a_target_file_was_built_against(self) -> None:
+    """Qt's version tag gives the first two numbers of the version, on
+    every system; and those of a Qt running are compared by number."""
+    target = os.path.join(self.root, 'tagged')
+    for written, version in ((b'..Qt_6.12..', '6.12'),
+                             (b'..qt_version_tag_6_9..', '6.9'),
+                             (b'..Qt_6_PRIVATE_API..', None),
+                             (b'..QtPrivate_6_12_0..', None)):
+      with self.subTest(written=written):
+        with open(target, 'wb') as file:
+          file.write(written)
+        self.assertEqual(Rituals._findBuiltQtVersion(target), version)
+    for running, built, older in (('6.11.2', '6.12', True),
+                                  ('5.15.2', '6.0', True),
+                                  ('6.12.0', '6.12', False),
+                                  ('6.13.1', '6.12', False),
+                                  ('six', '6.12', False)):
+      with self.subTest(running=running, built=built):
+        self.assertIs(Rituals._isOlderQt(running, built), older)
 
   def test_the_version_of_the_qt_here(self) -> None:
     """The Qt here says its version by 'qVersion' of its QtCore; there is
@@ -657,6 +819,34 @@ class TestOccultRituals(BaseTest):
     self.assertEqual(qtCore.qVersion.argtypes, [])
     with mock.patch.object(ctypes, 'CDLL', return_value=mock.Mock(spec=[])):
       self.assertIsNone(Rituals._findRunningQtVersion())
+
+  def test_the_version_of_the_qt_here_on_windows(self) -> None:
+    """On Windows the file the linker is handed is no DLL: the DLL of
+    QtCore, beside Qt's programs, is asked."""
+    programs = os.path.join(self.root, 'qt', 'bin')
+    open(os.path.join(self.lib, 'Qt6Core.lib'), 'w').close()
+    qtCore = mock.Mock()
+    qtCore.qVersion.return_value = b'6.12.1'
+    with mock.patch.object(System, '__system_here__', Windows()), \
+        mock.patch.object(Summon, '__qt_program_folder__', programs), \
+        mock.patch.object(ctypes, 'CDLL', return_value=qtCore) as opening:
+      self.assertEqual(Rituals._findRunningQtVersion(), '6.12.1')
+    opening.assert_called_once_with(os.path.join(programs, 'Qt6Core.dll'))
+
+  def test_the_version_of_the_qt_here_when_qmake_fails(self) -> None:
+    """On Windows, when 'qmake6', asked where Qt's programs lie, is
+    missing or fails, there is no QtCore to ask, and the refusal of a
+    target file is raised as the system said it."""
+    open(os.path.join(self.lib, 'Qt6Core.lib'), 'w').close()
+    for failure in (RuntimeError('qmake6 said no'),
+                    FileNotFoundError('qmake6')):
+      with self.subTest(failure=failure):
+        with mock.patch.object(System, '__system_here__', Windows()), \
+            mock.patch.object(Summon, 'getQtProgramFolder',
+                              side_effect=failure), \
+            mock.patch.object(ctypes, 'CDLL') as opening:
+          self.assertIsNone(Rituals._findRunningQtVersion())
+        opening.assert_not_called()
 
   def test_opening_that_leaves_nothing_does_not_loop(self) -> None:
     """When opening leaves nothing open, asking raises, not loops."""
@@ -692,6 +882,7 @@ class TestOccultRituals(BaseTest):
   #  CALLING  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_compiles
   def test_calling_a_ritual(self) -> None:
     """A ritual runs from its part."""
     self._opened()
@@ -700,6 +891,7 @@ class TestOccultRituals(BaseTest):
     self.assertEqual(
         Rituals.callFrom('QtCute', 'ritual_cutie_half', 5.0), 2.5)
 
+  @_compiles
   def test_text_as_c_has_it(self) -> None:
     """Text as C has it goes in as 'bytes', and comes back as the address
     of its first character, which reads the bytes, zero bytes and all;
@@ -714,6 +906,7 @@ class TestOccultRituals(BaseTest):
     self.assertEqual(ctypes.string_at(address, 3), given)
     self.assertIsNone(Rituals.callFrom('QtCute', 'ritual_cutie_same', None))
 
+  @_compiles
   def test_a_ritual_compiled_out_here(self) -> None:
     """A ritual the target file does not offer, with no reason left
     out, stands under Qt's own '#if' and raises when called."""
@@ -722,6 +915,7 @@ class TestOccultRituals(BaseTest):
       Rituals.callFrom('QtCute', 'ritual_cutie_gone')
     self.assertIn("Qt's own '#if' lines", str(caught.exception))
 
+  @_compiles
   def test_a_ritual_of_a_stale_target_file(self) -> None:
     """A ritual the target file does not offer, whose ritual file
     changed after the target file was built, asks for a summon."""
@@ -736,6 +930,7 @@ class TestOccultRituals(BaseTest):
     self.assertIn('built before its ritual file', said)
     self.assertIn('Rituals.summon()', said)
 
+  @_compiles
   def test_a_ritual_left_out_here(self) -> None:
     """A ritual 'summon' left out raises with the function and why."""
     self._opened()
@@ -775,6 +970,110 @@ class TestOccultRituals(BaseTest):
       Rituals.callFrom('QtCute', 'ritual_a')
     self.assertIn('Qt has no QtCuteCore here', str(caught.exception))
 
+  def _numbered(self) -> Any:
+    """A part QtCute with a ritual taking whole numbers of each kind,
+    as if its target file were open, and gives the stand-in ritual."""
+    self._ritual('QtCute', 'q_n', dict(ritual_n=[
+        'int', 'int', 'unsigned short', 'long long', 'unsigned long long',
+        'address', 'double', 'bool']))
+    self._qt('QtCute')
+    opened = mock.Mock()
+    opened.ritual_n.return_value = 3
+    Rituals.__opened_targets__['QtCute'] = opened
+    Rituals.__missing_rituals__['QtCute'] = frozenset()
+    return opened.ritual_n
+
+  def test_whole_numbers_that_fit(self) -> None:
+    """A whole number is handed on where the bits C++ keeps it in hold
+    it: with a sign or without for a word with a sign, as 'int' also
+    stands for the bits of an enum whose numbers have no sign; from 0 on
+    for a word without. Addresses, numbers of C with a point and truth
+    values are left to 'ctypes'."""
+    ritual = self._numbered()
+    for args in ((-2 ** 31, 0, -2 ** 63, 0, 2 ** 70, 2.0 ** 70, 2 ** 70),
+                 (2 ** 32 - 1, 2 ** 16 - 1, 2 ** 64 - 1, 2 ** 64 - 1, None,
+                  -1.5, -1),
+                 (True, False, 5, 7, 0, 0, 0)):
+      with self.subTest(args=args):
+        self.assertEqual(Rituals.callFrom('QtCute', 'ritual_n', *args), 3)
+        ritual.assert_called_with(*args)
+
+  def test_whole_numbers_that_do_not_fit(self) -> None:
+    """A whole number the bits of its place cannot hold is refused before
+    the ritual runs, naming the ritual, the place and the bounds, where
+    'ctypes' would cut it down without a word."""
+    ritual = self._numbered()
+    for args, place in (((2 ** 32 + 7, 0, 0, 0), 1),
+                        ((-2 ** 31 - 1, 0, 0, 0), 1),
+                        ((0, 2 ** 16, 0, 0), 2),
+                        ((0, -1, 0, 0), 2),
+                        ((0, 0, 2 ** 64, 0), 3),
+                        ((0, 0, 0, -1), 4)):
+      with self.subTest(args=args):
+        with self.assertRaises(OverflowError) as caught:
+          Rituals.callFrom('QtCute', 'ritual_n', *args)
+        said = str(caught.exception)
+        self.assertIn("'ritual_n'", said)
+        self.assertIn('argument %d' % place, said)
+        self.assertIn('handed %d' % args[place - 1], said)
+    ritual.assert_not_called()
+
+  def test_the_bounds_of_whole_numbers(self) -> None:
+    """Each word of a whole number has the bounds of its bits on this
+    system, read with a sign or without for a word with a sign."""
+    bounds = Rituals._getWholeBounds()
+    self.assertEqual(set(bounds), set(Rituals.__whole_words__))
+    self.assertEqual(bounds['int'], (-2 ** 31, 2 ** 32 - 1))
+    self.assertEqual(bounds['unsigned int'], (0, 2 ** 32 - 1))
+    self.assertEqual(bounds['signed char'], (-128, 255))
+    self.assertEqual(bounds['unsigned char'], (0, 255))
+    size = 8 * ctypes.sizeof(ctypes.c_size_t)
+    self.assertEqual(bounds['size_t'], (0, 2 ** size - 1))
+    size = 8 * ctypes.sizeof(ctypes.c_long)
+    self.assertEqual(bounds['long'], (-2 ** (size - 1), 2 ** size - 1))
+    self.assertIs(Rituals._getWholeBounds(), bounds)
+
+  def test_the_places_of_whole_numbers_worked_out_once(self) -> None:
+    """The places a ritual takes whole numbers in, with their bounds, are
+    worked out from its sigil at its first call and kept under its part
+    and its name; each later call looks them up alone."""
+    self._numbered()
+    bounds = Rituals._getWholeBounds()
+    working = mock.patch.object(
+        Rituals, '_createNumberChecks',
+        wraps=Rituals._createNumberChecks).start()
+    self.addCleanup(mock.patch.stopall)
+    for _ in range(3):
+      Rituals.callFrom('QtCute', 'ritual_n', 1, 2, 3, 4)
+    working.assert_called_once()
+    words = ('int', 'unsigned short', 'long long', 'unsigned long long')
+    self.assertEqual(
+        Rituals.__number_checks__[('QtCute', 'ritual_n')],
+        tuple((index, word, *bounds[word])
+              for index, word in enumerate(words)))
+    with self.assertRaises(OverflowError):
+      Rituals.callFrom('QtCute', 'ritual_n', 1, 2, 3, -4)
+    working.assert_called_once()
+
+  def test_a_ritual_taking_no_whole_number_checks_none(self) -> None:
+    """A ritual whose sigil takes no whole number keeps no place to
+    check, and no number check runs at its calls."""
+    self._ritual('QtCute', 'q_p', dict(ritual_p=[
+        'int', 'address', 'double', 'bool']))
+    self._qt('QtCute')
+    opened = mock.Mock()
+    opened.ritual_p.return_value = 5
+    Rituals.__opened_targets__['QtCute'] = opened
+    Rituals.__missing_rituals__['QtCute'] = frozenset()
+    checking = mock.patch.object(Rituals, '_checkNumbers').start()
+    self.addCleanup(mock.patch.stopall)
+    for _ in range(2):
+      self.assertEqual(
+          Rituals.callFrom('QtCute', 'ritual_p', 2 ** 70, 1.5, True), 5)
+    checking.assert_not_called()
+    self.assertEqual(Rituals.__number_checks__[('QtCute', 'ritual_p')], ())
+
+  @_compiles
   def test_a_ritual_raises_what_was_kept(self) -> None:
     """An exception kept while a ritual ran is raised once it is back."""
     self._opened()
@@ -784,6 +1083,49 @@ class TestOccultRituals(BaseTest):
       Rituals.callFrom('QtCute', 'ritual_cutie_plus', 1)
     self.assertIs(caught.exception, problem)
     self.assertIs(Rituals.hasKeptException(), False)
+
+  def test_a_ritual_a_finalizer_calls_leaves_what_was_kept(self) -> None:
+    """A ritual a 'weakref.finalize' calls, as the delete ritual of a cute
+    object that goes, leaves the exception kept: Python would only print
+    it there, and drop it. The next ritual called raises it, once."""
+    self._ritual('QtCute', 'q_f', dict(
+        ritual_drop=['nothing', 'address'], ritual_p=['int', 'int']))
+    self._qt('QtCute')
+    opened = mock.Mock()
+    opened.ritual_drop.return_value = None
+    opened.ritual_p.return_value = 5
+    Rituals.__opened_targets__['QtCute'] = opened
+    Rituals.__missing_rituals__['QtCute'] = frozenset()
+    problem = KeyError('kept')
+    Rituals.__kept_exception__ = problem
+
+    class Going:
+      """A cute object that goes, its finalizer calling a ritual."""
+
+    going = Going()
+    finalizer = weakref.finalize(
+        going, Rituals.callFrom, 'QtCute', 'ritual_drop', 7)
+    del going
+    self.assertIs(finalizer.alive, False)
+    opened.ritual_drop.assert_called_once_with(7)
+    self.assertIs(Rituals.hasKeptException(), True)
+    with self.assertRaises(KeyError) as caught:
+      Rituals.callFrom('QtCute', 'ritual_p', 1)
+    self.assertIs(caught.exception, problem)
+    self.assertIs(Rituals.hasKeptException(), False)
+    self.assertEqual(Rituals.callFrom('QtCute', 'ritual_p', 1), 5)
+
+  def test_sigils_read_again_drop_the_number_checks(self) -> None:
+    """The number checks are worked out from the sigils: when the sigil
+    files are read again, those worked out before are dropped, and each
+    is worked out again at its next call."""
+    self._numbered()
+    Rituals.callFrom('QtCute', 'ritual_n', 1, 2, 3, 4)
+    self.assertIn(('QtCute', 'ritual_n'), Rituals.__number_checks__)
+    Rituals._createSigils()
+    self.assertEqual(Rituals.__number_checks__, {})
+    Rituals.callFrom('QtCute', 'ritual_n', 1, 2, 3, 4)
+    self.assertIn(('QtCute', 'ritual_n'), Rituals.__number_checks__)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WHICH PART RUNS A RITUAL   # # # # # # # # # # # # # # # # # # # # # # #
@@ -880,6 +1222,44 @@ class TestOccultRituals(BaseTest):
     with self.assertRaises(TypeException):
       Rituals.keepBytesIn(('not', 'a', 'list'))
 
+  def test_bytes_kept_for_each_thread(self) -> None:
+    """Each thread has a keeper of its own: bytes handed in another
+    thread never go into this thread's, a thread finds none set but its
+    own, and none is left behind once each is put back."""
+    handed = []
+    mine, theirs = [], []
+    seen = dict()
+    inside, goOn = threading.Event(), threading.Event()
+
+    def other() -> None:
+      seen['before'] = Rituals.getBytesKeeper()
+      self.assertIsNone(Rituals.keepBytesIn(theirs))
+      Rituals.callFrom('QtCore', 'ritual_x', b'theirs')
+      inside.set()
+      goOn.wait(10)
+      seen['after'] = Rituals.keepBytesIn(None)
+
+    with mock.patch.object(
+        Rituals, '_findPart', lambda name, part: part), \
+        mock.patch.object(
+            Rituals, '_runIn',
+            lambda part, name, args: handed.append(args) or 7):
+      self.assertIsNone(Rituals.keepBytesIn(mine))
+      thread = threading.Thread(target=other)
+      thread.start()
+      self.assertTrue(inside.wait(10))
+      Rituals.callFrom('QtCore', 'ritual_x', b'mine')
+      self.assertIs(Rituals.getBytesKeeper(), mine)
+      self.assertIs(Rituals.keepBytesIn(None), mine)
+      goOn.set()
+      thread.join(10)
+    self.assertIsNone(seen['before'])
+    self.assertIs(seen['after'], theirs)
+    self.assertEqual(mine, [b'mine'])
+    self.assertEqual(theirs, [b'theirs'])
+    self.assertIsNone(Rituals.getBytesKeeper())
+    self.assertEqual(Rituals.__bytes_keepers__, {})
+
   def test_no_file_runs_a_ritual_by_its_name_alone(self) -> None:
     """No file of the package runs a ritual without its part: each
     names it, as 'Rituals.callFrom('QtCore', ...)', or runs it through
@@ -946,6 +1326,66 @@ class TestOccultRituals(BaseTest):
     """A text made of what is no 'str' is refused before anything runs."""
     with self.assertRaises(TypeException):
       Rituals._makeText(b'bytes')
+    with self.assertRaises(TypeException):
+      Rituals._makeText(None)
+
+  def test_none_where_a_ritual_takes_text(self) -> None:
+    """None where the sigil says text is made the null text of Qt,
+    'QString()', passed, and dropped after, beside a 'str' made a
+    text as before."""
+    made, read, drop = self._textual()
+    null = mock.patch.object(
+        Rituals, '_makeNullText', return_value=3000).start()
+    ritual = mock.Mock(return_value=True)
+    back = Rituals._callWithText(
+        ritual, ('bool', 'address', 'text', 'text', 'text'),
+        (5, 'app_de', None, ''))
+    self.assertIs(back, True)
+    ritual.assert_called_once_with(5, 1006, 3000, 1000)
+    null.assert_called_once_with()
+    self.assertEqual(made.call_args_list, [mock.call('app_de'),
+                                           mock.call('')])
+    self.assertEqual(drop.call_args_list,
+                     [mock.call(1006), mock.call(3000), mock.call(1000)])
+
+  def test_what_is_neither_text_nor_none_is_refused(self) -> None:
+    """Something neither a 'str' nor None where the sigil says text is
+    refused with TypeException naming both; the ritual does not run, and
+    each text made before it is dropped."""
+    made, read, drop = self._textual()
+    ritual = mock.Mock()
+    for wrong in (b'bytes', 5, ['a']):
+      with self.subTest(wrong=wrong):
+        drop.reset_mock()
+        with self.assertRaises(TypeException) as caught:
+          Rituals._callWithText(
+              ritual, ('nothing', 'text', 'text'), ('cute', wrong))
+        said = str(caught.exception)
+        self.assertIn("'str'", said)
+        self.assertIn("'NoneType'", said)
+        drop.assert_called_once_with(1004)
+    ritual.assert_not_called()
+
+  def test_the_null_text_of_qt(self) -> None:
+    """The null text is made by the ritual making a QString, handed no
+    letters, as Qt's 'QString(nullptr, 0)' makes 'QString()'."""
+    opened = mock.Mock()
+    make = getattr(opened, Rituals.__text_make_ritual__)
+    make.return_value = 4000
+    with mock.patch.object(Rituals, 'getOpened', return_value=opened) as \
+        getting:
+      self.assertEqual(Rituals._makeNullText(), 4000)
+    getting.assert_called_once_with('QtCore')
+    make.assert_called_once_with(None, 0)
+
+  def test_text_given_or_held_is_never_none(self) -> None:
+    """What a Python function called by Qt gives back for text, and text
+    held for Qt to change, is a 'str': None is refused there, as Qt's
+    function wants a text of its own."""
+    for making in (Rituals.giveText, Rituals.holdText):
+      with self.subTest(making=making.__name__):
+        with self.assertRaises(TypeException):
+          making(None)
 
   def test_the_texts_a_program_was_started_with(self) -> None:
     """The texts are kept as Qt takes them, a count and a list ending in
@@ -970,7 +1410,7 @@ class TestOccultRituals(BaseTest):
   def test_a_python_function_c_can_call(self) -> None:
     """A Python function made into one of C takes the object, what the
     sigil says, and where to say it handled the call."""
-    self._ritual('QtCore', 'q_app', {_STOP: ['nothing', 'int']})
+    self._ritual('QtCore', 'q_app', {name: ['nothing'] for name in _LOOP})
     call = Rituals.createCall(
         'int', ('int', 'double'), lambda this, x, y, handled: x + int(y))
     self.assertIsInstance(call, ctypes._CFuncPtr)
@@ -978,33 +1418,55 @@ class TestOccultRituals(BaseTest):
 
   def test_a_python_function_of_text_or_unknown_words(self) -> None:
     """Text, and words that are none of a sigil's, are refused."""
-    self._ritual('QtCore', 'q_app', {_STOP: ['nothing', 'int']})
+    self._ritual('QtCore', 'q_app', {name: ['nothing'] for name in _LOOP})
     for gives, takes in (('text', ()), ('int', ('text',)),
                          ('pointer', ()), ('int', ('vector',))):
       with self.subTest(gives=gives, takes=takes):
         with self.assertRaises(ValueError):
           Rituals.createCall(gives, takes, print)
 
-  def test_a_python_function_needs_the_ritual_of_the_loop(self) -> None:
-    """Without the ritual that stops Qt's loop, a Python function cannot
-    be handed to Qt."""
-    self._ritual('QtCore', 'q_other', dict(ritual_other=['nothing']))
-    with self.assertRaises(LookupError) as caught:
-      Rituals.createCall('int', (), print)
-    self.assertIn("'%s'" % _STOP, str(caught.exception))
+  def test_a_python_function_needs_the_rituals_of_the_loop(self) -> None:
+    """Without each ritual that stops Qt's loop, a Python function cannot
+    be handed to Qt: the one missing is named."""
+    for missing in _LOOP:
+      with self.subTest(missing=missing):
+        Rituals.__ritual_sigils__ = None
+        Rituals.__ritual_parts__ = None
+        self._ritual('QtCore', 'q_other', {
+            name: ['nothing'] for name in (*_LOOP, 'ritual_other')
+            if name != missing})
+        with self.assertRaises(LookupError) as caught:
+          Rituals.createCall('int', (), print)
+        self.assertIn("'%s'" % missing, str(caught.exception))
 
-  def test_an_exception_raised_while_qt_called_python(self) -> None:
-    """The first exception is kept and Qt's loop is told to stop; a
-    later one is not kept; raising it gives it back once."""
+  def _qtOfLoops(self, level: int, application: Optional[int],
+                 applicationThread: int = 1234) -> Any:
+    """A target file of QtCore answering as a Qt whose thread running
+    is 1234 at a loop level, with an application at an address, or none,
+    of a thread."""
     opened = mock.Mock()
     getattr(opened, Rituals.__thread_ritual__).return_value = 1234
-    getattr(opened, Rituals.__loop_level_ritual__).return_value = 1
+    getattr(opened, Rituals.__loop_level_ritual__).return_value = level
+    getattr(opened, Rituals.__application_ritual__).return_value = (
+        application)
+    getattr(opened, Rituals.__object_thread_ritual__).return_value = (
+        applicationThread)
+    return opened
+
+  def test_an_exception_raised_while_qt_called_python(self) -> None:
+    """The first exception is kept and Qt's loop is told to stop, by the
+    application's 'exit' in the application's thread; a later one is not
+    kept; raising it gives it back once."""
+    opened = self._qtOfLoops(1, 5678)
     first, later = ValueError('first'), ValueError('later')
     with mock.patch.object(Rituals, 'getOpened', return_value=opened):
       self.assertIs(Rituals.hasKeptException(), False)
       Rituals.keepException(first)
       Rituals.keepException(later)
     getattr(opened, _STOP).assert_called_once_with(1)
+    belongs = getattr(opened, Rituals.__object_thread_ritual__)
+    belongs.assert_called_once_with(5678)
+    getattr(opened, _THREAD_STOP).assert_not_called()
     self.assertIs(Rituals.hasKeptException(), True)
     with self.assertRaises(ValueError) as caught:
       Rituals._raiseKept()
@@ -1012,24 +1474,275 @@ class TestOccultRituals(BaseTest):
     self.assertIs(Rituals.hasKeptException(), False)
     Rituals._raiseKept()
 
+  def test_an_exception_raised_in_another_thread_of_qt(self) -> None:
+    """In a thread that is not the application's, the loop running is
+    stopped by 'QThread::exit' of that thread: the application's 'exit'
+    is for its own thread alone, and would stop its loop instead, and
+    leave its mark there. So it is without an application, too."""
+    for application in (5678, None):
+      with self.subTest(application=application):
+        opened = self._qtOfLoops(1, application, applicationThread=4321)
+        with mock.patch.object(Rituals, 'getOpened', return_value=opened):
+          Rituals.keepException(KeyError('in a worker'))
+        getattr(opened, _THREAD_STOP).assert_called_once_with(1234, 1)
+        getattr(opened, _STOP).assert_not_called()
+        with self.assertRaises(KeyError):
+          Rituals._raiseKept()
+
   def test_an_exception_with_no_loop_running(self) -> None:
     """With no loop of Qt running, as when Python itself called into
     Qt, the exception is kept and Qt is not told to stop: that would
     end every loop started later at once."""
-    opened = mock.Mock()
-    getattr(opened, Rituals.__thread_ritual__).return_value = 1234
-    getattr(opened, Rituals.__loop_level_ritual__).return_value = 0
+    opened = self._qtOfLoops(0, 5678)
     with mock.patch.object(Rituals, 'getOpened', return_value=opened):
       Rituals.keepException(ValueError('alone'))
     getattr(opened, _STOP).assert_not_called()
+    getattr(opened, _THREAD_STOP).assert_not_called()
+    getattr(opened, Rituals.__application_ritual__).assert_not_called()
     with self.assertRaises(ValueError):
       Rituals._raiseKept()
 
+  def test_two_threads_raising_at_once(self) -> None:
+    """Two threads keeping an exception at once: the one that found none
+    kept keeps its own and alone tells Qt's loop to stop; the other is
+    let go, also while the first is still telling Qt."""
+    first, second = ValueError('first'), ValueError('second')
+    inside, goOn = threading.Event(), threading.Event()
+    stopped = []
+
+    def stopping() -> None:
+      stopped.append(threading.get_ident())
+      inside.set()
+      goOn.wait(10)
+
+    with mock.patch.object(Rituals, '_stopLoop', side_effect=stopping):
+      thread = threading.Thread(target=Rituals.keepException, args=(first,))
+      thread.start()
+      self.assertTrue(inside.wait(10))
+      Rituals.keepException(second)
+      goOn.set()
+      thread.join(10)
+    self.assertEqual(stopped, [thread.ident])
+    with self.assertRaises(ValueError) as caught:
+      Rituals._raiseKept()
+    self.assertIs(caught.exception, first)
+
   def test_what_a_python_function_gave(self) -> None:
-    """What a function called by Qt gave is kept."""
-    given = object()
+    """What a function called by Qt gave is kept until the next one
+    called in the same thread gives something: what one gives in another
+    thread meanwhile keeps it, as C++ may not have copied it yet."""
+    given, later = object(), object()
     Rituals.keepGiven(given)
-    self.assertIs(Rituals.__kept_given__, given)
+    here = threading.get_ident()
+    self.assertIs(Rituals.__kept_given__[here], given)
+    elsewhere = object()
+    thread = threading.Thread(target=Rituals.keepGiven, args=(elsewhere,))
+    thread.start()
+    thread.join(10)
+    self.assertIs(Rituals.__kept_given__[here], given)
+    self.assertIs(Rituals.__kept_given__[thread.ident], elsewhere)
+    Rituals.keepGiven(later)
+    self.assertIs(Rituals.__kept_given__[here], later)
+
+  def test_what_an_ended_thread_gave_is_let_go_of(self) -> None:
+    """What a thread Python started gave is let go of once that thread
+    has ended, at the next value a thread gives that holds none yet, or
+    that a thread of the same number gives after it ended. What a thread
+    still running gave stays. A value let go of whose finalizer has a
+    Python function give a value again, as a delete ritual may have Qt
+    call one, does not stop the thread."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    mine, first, second = Given(), Given(), Given()
+    gone = []
+
+    def letGo() -> None:
+      """Says it, and gives a value again, in the thread letting go."""
+      gone.append('first')
+      Rituals.keepGiven(object())
+
+    weakref.finalize(first, letGo)
+    Rituals.keepGiven(mine)
+    here = threading.get_ident()
+    self.assertIs(
+        Rituals.__given_threads__[here], threading.current_thread())
+    thread = threading.Thread(target=Rituals.keepGiven, args=(first,))
+    thread.start()
+    thread.join(10)
+    self.assertIs(Rituals.__kept_given__[thread.ident], first)
+    del first
+    self.assertEqual(gone, [])
+    later = threading.Thread(target=Rituals.keepGiven, args=(second,))
+    later.start()
+    later.join(10)
+    self.assertIs(later.is_alive(), False)
+    self.assertEqual(gone, ['first'])
+    self.assertIs(Rituals.__kept_given__[later.ident], second)
+    self.assertIs(Rituals.__kept_given__[here], mine)
+
+  def test_a_thread_of_a_number_still_kept(self) -> None:
+    """A thread Python started is noted, and what it gave let go of once
+    it has ended, also where a thread Python did not start had its number
+    before and what that one gave is still kept under it."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    given = Given()
+    gone = []
+    noted = []
+    weakref.finalize(given, gone.append, 'given')
+
+    def function() -> None:
+      """Gives a value where an earlier one of the number is kept."""
+      here = threading.get_ident()
+      Rituals.__kept_given__[here] = object()
+      Rituals.keepGiven(given)
+      noted.append(Rituals.__given_threads__.get(here, None))
+
+    thread = threading.Thread(target=function)
+    thread.start()
+    thread.join(10)
+    self.assertEqual(noted, [thread])
+    del given
+    self.assertEqual(gone, [])
+    Rituals.keepGiven(object())
+    self.assertEqual(gone, ['given'])
+    self.assertNotIn(thread.ident, Rituals.__given_threads__)
+    self.assertNotIn(thread.ident, Rituals.__kept_given__)
+
+  def test_no_value_is_let_go_of_while_another_thread_waits(self) -> None:
+    """A finalizer may wait for another thread that gives a value: no
+    value is let go of while 'keepGiven' keeps other threads out, neither
+    the one whose place is taken, nor that of an ended thread, nor one
+    the ended thread itself holds."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    waited = []
+
+    def waitFor(name: str) -> None:
+      """Waits for another thread to give a value, and says whether that
+      thread came through."""
+      other = threading.Thread(target=Rituals.keepGiven, args=(object(),))
+      other.start()
+      other.join(2)
+      waited.append((name, other.is_alive()))
+
+    replaced, ended, held = Given(), Given(), Given()
+    weakref.finalize(replaced, waitFor, 'replaced')
+    weakref.finalize(ended, waitFor, 'ended')
+    weakref.finalize(held, waitFor, 'held')
+    thread = threading.Thread(target=Rituals.keepGiven, args=(ended,))
+    thread.held = held
+    thread.start()
+    thread.join(10)
+    del thread, ended, held
+    self.assertEqual(waited, [])
+    Rituals.keepGiven(replaced)
+    self.assertEqual(
+        sorted(waited), [('ended', False), ('held', False)])
+    del replaced
+    Rituals.keepGiven(object())
+    self.assertEqual(waited[2:], [('replaced', False)])
+
+  def test_a_value_given_while_another_is_let_go_of(self) -> None:
+    """Where letting go of the value before has a Python function give
+    one in the same thread, as a delete ritual may have Qt call one, the
+    value just given is the one that stays kept."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    before, given, between = Given(), Given(), Given()
+    gone = []
+    weakref.finalize(before, Rituals.keepGiven, between)
+    weakref.finalize(between, gone.append, 'between')
+    Rituals.keepGiven(before)
+    del before, between
+    Rituals.keepGiven(given)
+    self.assertIs(
+        Rituals.__kept_given__[threading.get_ident()], given)
+    self.assertEqual(gone, ['between'])
+
+  def test_a_thread_python_did_not_start_is_not_noted(self) -> None:
+    """Of a thread Python did not start, Python cannot tell when it ends:
+    what it gave is never let go of for that, even where Python made an
+    object for the thread there, as 'threading.current_thread' does."""
+    idents = []
+
+    def function() -> None:
+      threading.current_thread()
+      idents.append(threading.get_ident())
+      Rituals.keepGiven(object())
+
+    self._runOnForeignThread(function)
+    self.assertNotIn(idents[0], Rituals.__given_threads__)
+    self.assertIn(idents[0], Rituals.__kept_given__)
+
+  @staticmethod
+  def _runOnForeignThread(function: Any) -> None:
+    """Runs a Python function on a thread Python did not start, as one of
+    Qt's own, through a function of C 'ctypes' builds around it, and
+    waits for the thread to end."""
+    if sys.platform == 'win32':
+      kernel32 = ctypes.WinDLL('kernel32')
+      shape = ctypes.WINFUNCTYPE(ctypes.c_ulong, ctypes.c_void_p)
+      start = shape(lambda arg: function() or 0)
+      kernel32.CreateThread.restype = ctypes.c_void_p
+      kernel32.CreateThread.argtypes = (
+          ctypes.c_void_p, ctypes.c_size_t, shape, ctypes.c_void_p,
+          ctypes.c_ulong, ctypes.c_void_p)
+      handle = kernel32.CreateThread(None, 0, start, None, 0, None)
+      if not handle:
+        raise OSError('CreateThread made no thread')
+      kernel32.WaitForSingleObject.argtypes = (
+          ctypes.c_void_p, ctypes.c_ulong)
+      kernel32.WaitForSingleObject(handle, 0xFFFFFFFF)
+      kernel32.CloseHandle.argtypes = (ctypes.c_void_p,)
+      kernel32.CloseHandle(handle)
+      return
+    libc = ctypes.CDLL(None)
+    shape = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p)
+    start = shape(lambda arg: function())
+    thread = ctypes.c_void_p()
+    libc.pthread_create.argtypes = (
+        ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p, shape,
+        ctypes.c_void_p)
+    libc.pthread_create.restype = ctypes.c_int
+    if libc.pthread_create(ctypes.byref(thread), None, start, None):
+      raise OSError('pthread_create made no thread')
+    libc.pthread_join.argtypes = (ctypes.c_void_p, ctypes.c_void_p)
+    libc.pthread_join(thread, None)
+
+  def test_what_a_python_function_gave_on_a_thread_of_qt(self) -> None:
+    """On a thread Python did not start, as one of Qt's own, what a
+    function called by C gave stays kept after the function returned to
+    C, where C++ copies it, and after the thread ended. A
+    'threading.local' would not do: Python lets go of what one holds
+    for such a thread as each call from C returns, before C++ copied
+    it."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    events = []
+    idents = []
+
+    def function() -> None:
+      given = Given()
+      weakref.finalize(given, events.append, 'let go')
+      idents.append(threading.get_ident())
+      Rituals.keepGiven(given)
+      events.append('returns to C')
+
+    self._runOnForeignThread(function)
+    self.assertEqual(events, ['returns to C'])
+    self.assertNotEqual(idents, [threading.get_ident()])
+    self.assertIsInstance(Rituals.__kept_given__[idents[0]], Given)
 
   def test_text_handed_to_and_from_python(self) -> None:
     """'takeText' and 'giveText' read and make a text of Qt."""
@@ -1038,6 +1751,20 @@ class TestOccultRituals(BaseTest):
       self.assertEqual(Rituals.takeText(9), 'cute')
       self.assertEqual(Rituals.giveText('cute'), 7)
     make.assert_called_once_with('cute')
+
+  def test_text_written_into_a_text_of_qt(self) -> None:
+    """'writeText' writes a 'str' into a text of Qt by the ritual of
+    'QString::assign', and refuses what is no 'str' before anything
+    runs."""
+    with mock.patch.object(Rituals, 'callFrom') as calling:
+      Rituals.writeText(9, 'cute')
+      calling.assert_called_once_with(
+          'QtCore', Rituals.__text_assign_ritual__, 9, 'cute')
+      for wrong in (b'cute', 5, None):
+        with self.subTest(wrong=wrong):
+          with self.assertRaises(TypeException):
+            Rituals.writeText(9, wrong)
+      self.assertEqual(calling.call_count, 1)
 
   def test_text_held_for_a_call(self) -> None:
     """'holdText' makes a text of Qt; 'releaseText' reads it as Qt left
@@ -1119,6 +1846,20 @@ class TestOccultRituals(BaseTest):
       with self.subTest(part=part):
         self.assertEqual(Summon.readNotBuilt(Summon.getLeftOutFileOf(
             Rituals.getTargetFile(part))), said)
+
+  def test_summoning_where_an_old_target_file_stays(self) -> None:
+    """When the old target file of a part that failed cannot be removed,
+    as one open in another program on Windows, 'summon' raises the
+    OSError, as it says."""
+    self._ritual('QtBroken', 'q_a', {})
+    self._qt('QtBroken')
+    with mock.patch.object(Rituals, '_summonPart',
+                           side_effect=RuntimeError('not built')), \
+        mock.patch.object(Summon, 'writeNotBuilt',
+                          side_effect=PermissionError('in use')):
+      with self.assertRaises(OSError) as caught:
+        Rituals.summon()
+    self.assertIn('in use', str(caught.exception))
 
   def test_summoning_with_one_job(self) -> None:
     """A machine not saying how many processors it has summons one part

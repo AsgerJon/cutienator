@@ -4,7 +4,9 @@ QCalendar binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcalendar.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcalendar.h, Qt 6.12.0. Changes made here are lost, save 'Year',
+#  written by hand on 2026-12-13 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -75,6 +77,32 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   - A function giving a QCalendar back gives a copy the ritual made for
     Python, in a new cute QCalendar.
   """
+
+  #  The enum Qt writes inside QCalendar without a name of its own, with
+  #  'Unspecified = -2147483648'. The name 'Year' is cutienator's, not Qt's.
+  #  C++ has no name for this enum: its name is a name of QCalendar alone,
+  #  'QCalendar::Unspecified'. PySide6 has no class for it either: where it
+  #  has such a name at all, as 'QGraphicsItem.UserType', it is a plain
+  #  number. Here a name of an enum is never a plain number, so the enum has
+  #  a class as every other, and a class needs a name (decided 2026-12-13).
+  #  'Year' says what the number stands for: Qt takes 'Unspecified' where it
+  #  takes the number of a year, for a date of no year. As for every enum,
+  #  'QCalendar.Unspecified' is 'QCalendar.Year.Unspecified', the very same
+  #  member; Qt's documentation and C++ write only the first. The class
+  #  statement says 'invented=True', and 'QCalendar.Year.isInvented()' gives
+  #  True; see ShortNameMeta. Written by hand on 2026-12-13; see
+  #  bin/dev_tooling/by_hand.txt.
+
+  class Year(CuteNum, invented=True):
+    """
+    The enum Qt writes in QCalendar without a name, with the one name Qt
+    gives in it. The name 'Year' is cutienator's own, not Qt's, and no
+    documentation of Qt has it; the comment over this class says why. As for
+    every enum, 'QCalendar.Unspecified' is 'QCalendar.Year.Unspecified', the
+    very same member.
+    """
+
+    Unspecified = Kee[int](-2147483648)
 
   #  The enums Qt writes inside QCalendar, each a class in here as in C++,
   #  and the names Qt has for the combinations of its flags enums.

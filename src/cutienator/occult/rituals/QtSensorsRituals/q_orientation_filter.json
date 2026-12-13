@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtSensors/qorientationsensor.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost, save the constructor and the take ritual, added by",
+    "hand on 2026-12-12."
   ],
   "sigils": {
     "ritual_ZN18QOrientationFilter6filterEP19QOrientationReading": [
@@ -10,6 +11,10 @@
     ],
     "ritual_ZN18QOrientationFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN18QOrientationFilterC1Ev": ["address"],
+    "ritual_take_QOrientationFilter": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QOrientationFilter": ["address"]
   }

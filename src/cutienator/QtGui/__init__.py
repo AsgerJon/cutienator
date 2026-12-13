@@ -2,7 +2,7 @@
 The 'cutienator.QtGui' package provides the cute classes of the part of
 Qt named QtGui, under the name PySide6 has for it.
 
-  from cutienator.QtGui import BMP_FILEHDR, BMP_INFOHDR
+  from cutienator.QtGui import QMatrix3x3, QAbstractUndoItem
 
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
@@ -237,9 +237,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_matrix3x3 import QMatrix3x3
   from ._q_abstract_undo_item import QAbstractUndoItem
-  from ._q_accessible_hyperlink_interface import QAccessibleHyperlinkInterface
+  from ._q_accessible_hyperlink_interface import (
+      QAccessibleHyperlinkInterface)
   from ._q_accessible_image_interface import QAccessibleImageInterface
-  from ._q_accessible_table_cell_interface import QAccessibleTableCellInterface
+  from ._q_accessible_table_cell_interface import (
+      QAccessibleTableCellInterface)
   from ._q_brush_data import QBrushData
   from ._q_paint_engine_state import QPaintEngineState
   from ._q_rgba64 import QRgba64
@@ -254,7 +256,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_brush_data_pointer_deleter import QBrushDataPointerDeleter
   from ._q_accessible_viewport_interface import QAccessibleViewportInterface
   from ._q_accessible_action_interface import QAccessibleActionInterface
-  from ._q_accessible_editable_text_interface import QAccessibleEditableTextInterface
+  from ._q_accessible_editable_text_interface import (
+      QAccessibleEditableTextInterface)
   from ._q_color import QColor
   from ._q_generic_plugin_factory import QGenericPluginFactory
   from ._q_page_ranges import QPageRanges
@@ -410,12 +413,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_text_object_interface import QTextObjectInterface
   from ._q_text_table_cell import QTextTableCell
   from ._q_accessible_announcement_event import QAccessibleAnnouncementEvent
-  from ._q_accessible_attributes_interface import QAccessibleAttributesInterface
+  from ._q_accessible_attributes_interface import (
+      QAccessibleAttributesInterface)
   from ._q_accessible_bridge import QAccessibleBridge
   from ._q_accessible_object import QAccessibleObject
-  from ._q_accessible_selection_interface import QAccessibleSelectionInterface
+  from ._q_accessible_selection_interface import (
+      QAccessibleSelectionInterface)
   from ._q_accessible_state_change_event import QAccessibleStateChangeEvent
-  from ._q_accessible_table_model_change_event import QAccessibleTableModelChangeEvent
+  from ._q_accessible_table_model_change_event import (
+      QAccessibleTableModelChangeEvent)
   from ._q_accessible_text_cursor_event import QAccessibleTextCursorEvent
   from ._q_accessible_text_interface import QAccessibleTextInterface
   from ._q_accessible_value_change_event import QAccessibleValueChangeEvent
@@ -425,7 +431,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_child_window_event import QChildWindowEvent
   from ._q_offscreen_surface import QOffscreenSurface
   from ._q_open_g_l_context import QOpenGLContext
-  from ._q_screen_orientation_change_event import QScreenOrientationChangeEvent
+  from ._q_screen_orientation_change_event import (
+      QScreenOrientationChangeEvent)
   from ._q_standard_item import QStandardItem
   from ._q_standard_item_model import QStandardItemModel
   from ._q_text_block_group import QTextBlockGroup
@@ -434,13 +441,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_accessible_table_interface import QAccessibleTableInterface
   from ._q_accessible_text_insert_event import QAccessibleTextInsertEvent
   from ._q_accessible_text_remove_event import QAccessibleTextRemoveEvent
-  from ._q_accessible_text_selection_event import QAccessibleTextSelectionEvent
+  from ._q_accessible_text_selection_event import (
+      QAccessibleTextSelectionEvent)
   from ._q_accessible_text_update_event import QAccessibleTextUpdateEvent
   from ._q_action_event import QActionEvent
   from ._q_open_g_l_functions_private import QOpenGLFunctionsPrivate
   from ._q_paint_device_window import QPaintDeviceWindow
   from ._q_text_list import QTextList
-  from ._q_open_g_l_extra_functions_private import QOpenGLExtraFunctionsPrivate
+  from ._q_open_g_l_extra_functions_private import (
+      QOpenGLExtraFunctionsPrivate)
   from ._q_open_g_l_functions import QOpenGLFunctions
   from ._q_raster_window import QRasterWindow
   from ._q_open_g_l_extra_functions import QOpenGLExtraFunctions
@@ -450,8 +459,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QNativeInterface
   from . import QTest
 else:
-  #  Where each class is: the file that is brought in the first
-  #  time the class is asked for.
+  #  The namespace of Qt this package stands for, as Qt writes it; '' for a
+  #  part of Qt that has no namespace of its own name.
+  __qt_space__ = ''
+  #  Where each class is: the file that is brought in the first time the
+  #  class is asked for.
   __class_files__ = {
       'QMatrix3x3': '_q_matrix3x3',
       'QAbstractUndoItem': '_q_abstract_undo_item',
@@ -472,7 +484,8 @@ else:
       'QBrushDataPointerDeleter': '_q_brush_data_pointer_deleter',
       'QAccessibleViewportInterface': '_q_accessible_viewport_interface',
       'QAccessibleActionInterface': '_q_accessible_action_interface',
-      'QAccessibleEditableTextInterface': '_q_accessible_editable_text_interface',
+      'QAccessibleEditableTextInterface':
+          '_q_accessible_editable_text_interface',
       'QColor': '_q_color',
       'QGenericPluginFactory': '_q_generic_plugin_factory',
       'QPageRanges': '_q_page_ranges',
@@ -633,7 +646,8 @@ else:
       'QAccessibleObject': '_q_accessible_object',
       'QAccessibleSelectionInterface': '_q_accessible_selection_interface',
       'QAccessibleStateChangeEvent': '_q_accessible_state_change_event',
-      'QAccessibleTableModelChangeEvent': '_q_accessible_table_model_change_event',
+      'QAccessibleTableModelChangeEvent':
+          '_q_accessible_table_model_change_event',
       'QAccessibleTextCursorEvent': '_q_accessible_text_cursor_event',
       'QAccessibleTextInterface': '_q_accessible_text_interface',
       'QAccessibleValueChangeEvent': '_q_accessible_value_change_event',
@@ -666,11 +680,24 @@ else:
       'QSessionManager': '_q_session_manager',
       'QWindowList': '_q_window',
   }
-  #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QNativeInterface', 'QTest',)
-  #  The name each class of the part goes by where it is not the
-  #  name of its class statement, by its file and its qualified
-  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  #  Where each enumerating class is, the same way, and each name Qt has for
+  #  the combinations of one.
+  __enumerating_files__ = {}
+  #  The enumerating class of each member that C++ has as a name of this
+  #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
+  #  'Qt::AlignmentFlag'.
+  __member_classes__ = {}
+  #  The namespaces right inside this package, each a package of its own.
+  __space_packages__ = (
+      'QNativeInterface',
+      'QTest',
+  )
+  #  The same namespace in the other parts of Qt that write in it: a name
+  #  this package does not hold is asked of theirs.
+  __also_in__ = ()
+  #  The name each class of the package goes by where it is not the name of
+  #  its class statement, by its file and its qualified name, as a 'WAIT'
+  #  names it; see 'MetaCute.getLateName'.
   __late_names__ = {
       ('_q_abstract_text_document_layout',
        'QAbstractTextDocumentLayout.PaintContext'):
@@ -693,36 +720,6 @@ else:
       ('_q_input_method_event',
        'QInputMethodEvent.Attribute'):
           'QInputMethodEvent.Attribute',
-      ('_q_native_interface__q_e_g_l_context',
-       'QEGLContext'):
-          'QNativeInterface.QEGLContext',
-      ('_q_native_interface__q_e_g_l_context',
-       'QEGLContext.TypeInfo'):
-          'QNativeInterface.QEGLContext.TypeInfo',
-      ('_q_native_interface__q_g_l_x_context',
-       'QGLXContext'):
-          'QNativeInterface.QGLXContext',
-      ('_q_native_interface__q_g_l_x_context',
-       'QGLXContext.TypeInfo'):
-          'QNativeInterface.QGLXContext.TypeInfo',
-      ('_q_native_interface__q_wayland_application',
-       'QWaylandApplication'):
-          'QNativeInterface.QWaylandApplication',
-      ('_q_native_interface__q_wayland_application',
-       'QWaylandApplication.TypeInfo'):
-          'QNativeInterface.QWaylandApplication.TypeInfo',
-      ('_q_native_interface__q_wayland_screen',
-       'QWaylandScreen'):
-          'QNativeInterface.QWaylandScreen',
-      ('_q_native_interface__q_wayland_screen',
-       'QWaylandScreen.TypeInfo'):
-          'QNativeInterface.QWaylandScreen.TypeInfo',
-      ('_q_native_interface__q_x11_application',
-       'QX11Application'):
-          'QNativeInterface.QX11Application',
-      ('_q_native_interface__q_x11_application',
-       'QX11Application.TypeInfo'):
-          'QNativeInterface.QX11Application.TypeInfo',
       ('_q_open_g_l_extra_functions_private',
        'QOpenGLExtraFunctionsPrivate.Functions'):
           'QOpenGLExtraFunctionsPrivate.Functions',
@@ -735,9 +732,6 @@ else:
       ('_q_pixmap_cache', 'QPixmapCache.Key'): 'QPixmapCache.Key',
       ('_q_quaternion', 'QQuaternion.Axes'): 'QQuaternion.Axes',
       ('_q_quaternion', 'QQuaternion.Axis'): 'QQuaternion.Axis',
-      ('_q_test__q_touch_event_sequence',
-       'QTouchEventSequence'):
-          'QTest.QTouchEventSequence',
       ('_q_text_block', 'QTextBlock.iterator'): 'QTextBlock.iterator',
       ('_q_text_frame', 'QTextFrame.iterator'): 'QTextFrame.iterator',
       ('_q_text_layout',
@@ -749,33 +743,46 @@ else:
 
   def __getattr__(name: str) -> Any:
     """
-    Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtGui import QWindowList'. Python calls
-    this for a name the package does not hold yet. The file of the
-    class is brought in, which brings in the files that class needs
-    and no others, and the class is kept here for the next time.
+    Brings in a name of this package the first time it is asked for, as by
+    'from cutienator.QtGui import QMatrix3x3'. Python calls this for a name
+    the package does not hold yet. A class is brought in with its file, which
+    brings in the files that class needs and no others. A namespace is a
+    package of its own. A member of an enumerating class is taken from that
+    class: C++ has it as a name of the package itself. What this gives is
+    kept here for the next time.
 
     Raises
     ------
 
     AttributeError
-      The part has no class of that name.
+      The package has nothing of that name.
     """
     if name in __space_packages__:
       value = importlib.import_module('.%s' % name, __name__)
-      globals()[name] = value
-      return value
-    try:
+    elif name in __class_files__:
       fileName = __class_files__[name]
-    except KeyError:
-      infoSpec = """module '%s' has no attribute '%s'"""
-      raise AttributeError(infoSpec % (__name__, name)) from None
-    module = importlib.import_module('.%s' % fileName, __name__)
-    value = getattr(module, name)
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __enumerating_files__:
+      fileName = __enumerating_files__[name]
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __member_classes__:
+      value = getattr(__getattr__(__member_classes__[name]), name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name)) from None
     globals()[name] = value
     return value
 
 
   def __dir__() -> List[str]:
-    """Names every class of the part, brought in or not."""
+    """Names everything of the package, brought in or not."""
     return [*__all__]

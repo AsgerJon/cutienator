@@ -5,8 +5,9 @@ QUrlQuery binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qurlquery.h, Qt 6.12.0. Changes made here are lost, save
-#  'queryItems', 'setQueryItems', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'queryItems', 'setQueryItems', written by hand on 2026-12-06, and
+#  'data_ptr', its docstring and message, written by hand on 2026-12-12,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -63,8 +64,10 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QUrlQuery::~QUrlQuery()': the destructor: Python removes its C++
     QUrlQuery by it, and has no other use for it.
-  - Qt's 'DataPtr &QUrlQuery::data_ptr()': gives
-    'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class yet.
+  - Qt's 'DataPtr &QUrlQuery::data_ptr()': gives Qt's own d pointer,
+    'QSharedDataPointer<QUrlQueryPrivate>', the inside of the QUrlQuery:
+    QUrlQueryPrivate is Qt's private class, defined in qurlquery.cpp
+    alone, so no ritual on Qt's public API can read anything through it.
 
   What to expect
   --------------
@@ -82,9 +85,9 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     hand the pairs over as one QStringList: each pair is a tuple of two
     str, as 'q.setQueryItems([("a", "1"), ("b", "2")])', given in a list
     of Python and taken from any iterable.
-  - Each name of Qt's QUrlQuery that has no cute function yet, 'data_ptr',
+  - Each name of Qt's QUrlQuery that has no cute function, 'data_ptr',
     holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    says why and what would cover it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -672,13 +675,28 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   def data_ptr(*__, **_) -> Never:
     """
     Qt's 'DataPtr &QUrlQuery::data_ptr()': gives
-    'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class yet.
+    'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class.
+
+    Edited by hand on 2026-12-12: why, and that nothing on Qt's public API
+    covers it. It gives a reference to Qt's own d pointer, the inside of
+    the QUrlQuery. QUrlQueryPrivate is Qt's private class: qurlquery.h
+    only declares 'class QUrlQueryPrivate;', and qurlquery.cpp alone says
+    what it holds, so no ritual on Qt's public API can read or change
+    anything through the pointer, and a cute class of it would have no
+    function. Everything the d pointer holds, Python reads and writes
+    through the QUrlQuery's own functions ('query', 'queryItems',
+    'setQueryItems', 'addQueryItem', ...). No header file of Qt, private
+    or not, says what QUrlQueryPrivate holds, so no ritual can read
+    through the pointer; this stays a stub, with no road.
     """
     raise NotImplementedError(
-        "'QUrlQuery.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QUrlQuery::data_ptr()': gives "
-        "'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class "
-        "yet.")
+        "'QUrlQuery.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QUrlQuery::data_ptr()' gives Qt's own d pointer, "
+        "'QSharedDataPointer<QUrlQueryPrivate>', the inside of the "
+        "QUrlQuery: QUrlQueryPrivate is Qt's private class, defined in "
+        "qurlquery.cpp alone, so nothing on Qt's public API reads through "
+        "it. Read and write what it holds through the QUrlQuery's own "
+        "functions, as 'queryItems' and 'setQueryItems'.")
 
   @overload()
   @overload(QUrl.ComponentFormattingOptions)

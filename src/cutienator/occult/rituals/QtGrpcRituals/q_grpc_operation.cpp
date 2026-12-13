@@ -2,6 +2,11 @@
 //  QtGrpc/qgrpcoperation.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_grpc_operation_new, written by hand on 2026-12-06 and kept
 //  by hand; see bin/dev_tooling/by_hand.txt.
+//  Changed by hand on 2026-12-12 and kept by hand, see
+//  bin/dev_tooling/by_hand.txt: ritual_ZNKR14QGrpcOperation8metadataEv,
+//  ritual_ZNKR14QGrpcOperation21serverInitialMetadataEv,
+//  ritual_ZNKR14QGrpcOperation22serverTrailingMetadataEv, each giving a copy
+//  of the map.
 #include <QtGrpc/qgrpcoperation.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlatin1stringview.h>
@@ -277,27 +282,38 @@ bool ritual_ZNK14QGrpcOperation4readEP16QProtobufMessage(
 
 #if QT_DEPRECATED_SINCE(6, 13)
 //  const QHash<QByteArray, QByteArray> &QGrpcOperation::metadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QHash<QByteArray, QByteArray> *ritual_ZNKR14QGrpcOperation8metadataEv(
     const QGrpcOperation *self) {
-  return &(self->metadata());
+  return new QHash<QByteArray, QByteArray>(self->metadata());
 }
 #endif  // QT_DEPRECATED_SINCE(6, 13)
 
 //  const QMultiHash<QByteArray, QByteArray>
 //      &QGrpcOperation::serverInitialMetadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QMultiHash<QByteArray, QByteArray> *ritual_ZNKR14QGrpcOperation21serverInitialMetadataEv(
     const QGrpcOperation *self) {
-  return &(self->serverInitialMetadata());
+  return new QMultiHash<QByteArray, QByteArray>(
+      self->serverInitialMetadata());
 }
 
 //  const QMultiHash<QByteArray, QByteArray>
 //      &QGrpcOperation::serverTrailingMetadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QMultiHash<QByteArray, QByteArray> *ritual_ZNKR14QGrpcOperation22serverTrailingMetadataEv(
     const QGrpcOperation *self) {
-  return &(self->serverTrailingMetadata());
+  return new QMultiHash<QByteArray, QByteArray>(
+      self->serverTrailingMetadata());
 }
 
 //  QLatin1StringView QGrpcOperation::method() const

@@ -1,10 +1,11 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qsgtexture_platform.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtQuick/qsgtexture_platform.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
+    "ritual_ZN16QNativeInterface16QSGVulkanTextureC1Ev": ["address"],
     "ritual_ZN16QNativeInterface16QSGVulkanTextureD1Ev": [
       "nothing", "address"
     ],
@@ -22,6 +23,9 @@
     ],
     "ritual_drop_QNativeInterface_QSGVulkanTexture__VkImageLayout": [
       "nothing", "address"
+    ],
+    "ritual_take_QNativeInterface_QSGVulkanTexture": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QNativeInterface_QSGVulkanTexture": ["address"]
   }

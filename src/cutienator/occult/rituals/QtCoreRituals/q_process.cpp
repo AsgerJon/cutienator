@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_process_set_child_process_modifier, written by hand on
-//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-06 (its functor a struct of its own, CuteChildProcessModifier,
+//  since 2026-12-12), and ritual_cute_process_child_process_modifier_is_set,
+//  _key and _call, written by hand on 2026-12-12, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 //  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
 //  no longer overrides setupChildProcess, Qt's private trap that forbids
 //  the old way (QProcess::setChildProcessModifier is the new one); its key
@@ -848,6 +851,23 @@ void ritual_ZN8QProcess23setChildProcessModifierERKSt8functionIFvvEE(
 #endif  // defined(Q_OS_UNIX) || defined(Q_QDOC)
 
 #if defined(Q_OS_UNIX)
+//  The functor ritual_cute_process_set_child_process_modifier hands Qt,
+//  written by hand on 2026-12-06 as a lambda and made a struct of its own
+//  on 2026-12-12, so that ritual_cute_process_child_process_modifier_key
+//  tells one of these from any other std::function Qt holds, by the
+//  std::function's 'target'. What it does is unchanged; see below.
+struct CuteChildProcessModifier {
+  QProcess *self;
+  bool (*call)(void *, char *, size_t);
+  std::shared_ptr<void> held;
+
+  void operator()() const {
+    char what[256] = {};
+    if (call(held.get(), what, sizeof(what) - 1))
+      self->failChildProcessModifier(what, 0);
+  }
+};
+
 //  void QProcess::setChildProcessModifier(const std::function<void ()>
 //      &modifier), written by hand on 2026-12-06, for
 //  QProcess.setChildProcessModifier: Qt's function with a functor of C++
@@ -875,11 +895,42 @@ void ritual_cute_process_set_child_process_modifier(
     return;
   }
   std::shared_ptr<void> held(key, drop);
-  self->setChildProcessModifier([self, call, held]() {
-    char what[256] = {};
-    if (call(held.get(), what, sizeof(what) - 1))
-      self->failChildProcessModifier(what, 0);
-  });
+  self->setChildProcessModifier(CuteChildProcessModifier{self, call, held});
+}
+
+//  explicit operator bool() const of 'std::function<void ()>', written by
+//  hand on 2026-12-12, for QProcess.childProcessModifier: whether the copy
+//  ritual_ZNK8QProcess20childProcessModifierEv gave of the modifier Qt
+//  holds is a function at all, or the empty std::function, Qt's 'none'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_process_child_process_modifier_is_set(
+    const std::function<void ()> *modifier) {
+  return static_cast<bool>(*modifier);
+}
+
+//  'target<CuteChildProcessModifier>()' of 'std::function<void ()>',
+//  written by hand on 2026-12-12, for QProcess.childProcessModifier: the
+//  key under which Python holds the function of Python a modifier set by
+//  ritual_cute_process_set_child_process_modifier calls, or null where the
+//  copy ritual_ZNK8QProcess20childProcessModifierEv gave holds another
+//  function of C++ or none.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_process_child_process_modifier_key(
+    const std::function<void ()> *modifier) {
+  const CuteChildProcessModifier *ours =
+      modifier->target<CuteChildProcessModifier>();
+  return ours ? ours->held.get() : nullptr;
+}
+
+//  void operator()() const of 'std::function<void ()>', written by hand on
+//  2026-12-12, for QProcess.childProcessModifier: runs, here, a modifier
+//  of C++ the copy ritual_ZNK8QProcess20childProcessModifierEv gave holds,
+//  as C++ calling what childProcessModifier() gives does. Never one of
+//  CuteChildProcessModifier: Python is given its function of Python.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_process_child_process_modifier_call(
+    const std::function<void ()> *modifier) {
+  (*modifier)();
 }
 #endif  // defined(Q_OS_UNIX)
 

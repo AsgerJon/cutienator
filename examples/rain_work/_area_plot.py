@@ -197,6 +197,15 @@ class AreaPlot(Plot):
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getLegendMark(self) -> str:
+    """An area is a filled box in the legend."""
+    return 'area'
+
+  def getLegendNote(self, values: Dict[str, float]) -> str:
+    """The legend writes the value of the integral."""
+    value, error = self.integrate(values)
+    return '\u00a7 = %s' % self.formatValue(value, error)
+
   def describe(self, values: Dict[str, float]) -> str:
     """Gives the value of the integral."""
     value, error = self.integrate(values)

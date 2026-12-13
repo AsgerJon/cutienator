@@ -4,6 +4,12 @@
 //  ritual_cute_operation_context_set_server_initial_metadata and
 //  ritual_cute_operation_context_set_server_trailing_metadata, written by
 //  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Changed by hand on 2026-12-12 and kept by hand, see
+//  bin/dev_tooling/by_hand.txt:
+//  ritual_ZNKR21QGrpcOperationContext14serverMetadataEv,
+//  ritual_ZNKR21QGrpcOperationContext21serverInitialMetadataEv,
+//  ritual_ZNKR21QGrpcOperationContext22serverTrailingMetadataEv, each giving
+//  a copy of the map.
 #include <QtGrpc/qgrpcoperationcontext.h>
 #include <QtCore/qstring.h>
 #include <QtGrpc/qtgrpcnamespace.h>
@@ -91,10 +97,13 @@ QGrpcCallOptions *ritual_ZNKR21QGrpcOperationContext11callOptionsEv(
 #if QT_DEPRECATED_SINCE(6, 13)
 //  const QHash<QByteArray, QByteArray>
 //      &QGrpcOperationContext::serverMetadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QHash<QByteArray, QByteArray> *ritual_ZNKR21QGrpcOperationContext14serverMetadataEv(
     const QGrpcOperationContext *self) {
-  return &(self->serverMetadata());
+  return new QHash<QByteArray, QByteArray>(self->serverMetadata());
 }
 #endif  // QT_DEPRECATED_SINCE(6, 13)
 
@@ -122,10 +131,14 @@ void ritual_ZN21QGrpcOperationContext17setServerMetadataEO5QHashI10QByteArrayS1_
 
 //  const QMultiHash<QByteArray, QByteArray>
 //      &QGrpcOperationContext::serverInitialMetadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QMultiHash<QByteArray, QByteArray> *ritual_ZNKR21QGrpcOperationContext21serverInitialMetadataEv(
     const QGrpcOperationContext *self) {
-  return &(self->serverInitialMetadata());
+  return new QMultiHash<QByteArray, QByteArray>(
+      self->serverInitialMetadata());
 }
 
 //  void
@@ -140,10 +153,14 @@ void ritual_ZN21QGrpcOperationContext24setServerInitialMetadataEO10QMultiHashI10
 
 //  const QMultiHash<QByteArray, QByteArray>
 //      &QGrpcOperationContext::serverTrailingMetadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QMultiHash<QByteArray, QByteArray> *ritual_ZNKR21QGrpcOperationContext22serverTrailingMetadataEv(
     const QGrpcOperationContext *self) {
-  return &(self->serverTrailingMetadata());
+  return new QMultiHash<QByteArray, QByteArray>(
+      self->serverTrailingMetadata());
 }
 
 //  void

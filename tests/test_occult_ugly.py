@@ -18,7 +18,7 @@ from worktoy.work_test import BaseTest
 from cutienator.occult import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Dict
 
 #  Addresses no real object has, one for each test that needs one.
 _FAKE = 0x7ead0000
@@ -390,6 +390,95 @@ class TestOccultUgly(BaseTest):
     with self.assertRaises(RuntimeError):
       over.standOn(self._owned('ritual_drop_under'))
 
+  def test_a_delete_ritual_that_raises(self) -> None:
+    """A delete ritual that raises, as one not built here, still lets go
+    of what the object stood on, which is removed, and its error is
+    raised then; a second error is raised in its place, with the first
+    as its context."""
+    callFrom = self._calls()
+    failing = dict()  # type: Dict[str, BaseException]
+
+    def run(partName: str, name: str, *args: Any) -> None:
+      """Raises for the rituals in 'failing'."""
+      if name in failing:
+        raise failing[name]
+
+    callFrom.side_effect = run
+    failing['ritual_drop_over'] = NotImplementedError('not built here')
+    under = self._owned('ritual_drop_under')
+    over = self._owned('ritual_drop_over')
+    over.standOn(under)
+    del under
+    gc.collect()
+    self.assertEqual(self._removed(callFrom), [])
+    with self.assertRaises(NotImplementedError):
+      over.__delete_watch__()
+    self.assertEqual(self._removed(callFrom),
+                     ['ritual_drop_over', 'ritual_drop_under'])
+    callFrom.reset_mock()
+    failing['ritual_drop_over'] = ValueError('first')
+    failing['ritual_drop_under'] = NotImplementedError('second')
+    under = self._owned('ritual_drop_under')
+    over = self._owned('ritual_drop_over')
+    beside = self._owned('ritual_drop_beside')
+    over.standOn(under)
+    over.standOn(beside)
+    del under, beside
+    gc.collect()
+    with self.assertRaises(NotImplementedError) as caught:
+      over.__delete_watch__()
+    self.assertIsInstance(caught.exception.__context__, ValueError)
+    self.assertEqual(sorted(self._removed(callFrom)), [
+        'ritual_drop_beside', 'ritual_drop_over', 'ritual_drop_under'])
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  EMPTIED  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_an_object_emptied(self) -> None:
+    """An object C++ moved from runs no ritual and is handed nowhere,
+    each refusal naming it and the reason; Python's removal of it still
+    runs when its 'Ugly' goes, and 'deleteLater' never does."""
+    callFrom = self._calls()
+    ugly = self._owned('ritual_drop_moved')
+    address = ugly.getAddress()
+    cuteSide = _CuteSide()
+    ugly.setCuteSide(cuteSide)
+    self.assertIs(ugly.isEmptied(), False)
+    ugly.setEmptied("it was moved from by 'QMoved(other)'")
+    self.assertIs(ugly.isEmptied(), True)
+    for refused in (lambda: ugly.call('ritual_size', 3), ugly.getAddress,
+                    ugly.disown, ugly.watch):
+      with self.subTest(refused=refused):
+        with self.assertRaises(RuntimeError) as caught:
+          refused()
+        said = str(caught.exception)
+        self.assertIn(hex(address), said)
+        self.assertIn('_CuteSide', said)
+        self.assertIn("moved from by 'QMoved(other)'", said)
+    ugly.letGo()
+    callFrom.assert_not_called()
+    self.assertIs(ugly.isOwned(), True)
+    #  The last refusal and its traceback hold the 'Ugly' too.
+    del ugly, refused, caught
+    gc.collect()
+    callFrom.assert_called_once_with('QtCore', 'ritual_drop_moved', address)
+
+  def test_an_object_emptied_refused(self) -> None:
+    """A reason that is no text, an 'Ugly' of no address, and a second
+    emptying, naming both reasons, are refused."""
+    self._calls()
+    with self.assertRaises(TypeException):
+      self._ugly().setEmptied(None)
+    with self.assertRaises(MissingVariable):
+      Ugly().setEmptied('moved from')
+    ugly = self._ugly()
+    ugly.setEmptied('moved from once')
+    with self.assertRaises(RuntimeError) as caught:
+      ugly.setEmptied('moved from twice')
+    self.assertIn('moved from once', str(caught.exception))
+    self.assertIn('moved from twice', str(caught.exception))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WATCHING   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,6 +591,7 @@ class TestOccultUgly(BaseTest):
     address = ugly.getAddress()
 
     def removed() -> bool:
+      """Says whether 'deleteLater' was asked for."""
       return any(one.args[1] == Ugly.__remove_ritual__
                  for one in call.call_args_list)
 
@@ -543,6 +633,28 @@ class TestOccultUgly(BaseTest):
     ugly.setPartName('QtGraphs')
     self.assertEqual(ugly.call('ritual_size', 4), 'from callFrom')
     callFrom.assert_called_once_with('QtGraphs', 'ritual_size', address, 4)
+
+  def test_calling_a_ritual_no_sigil_file_lists(self) -> None:
+    """A ritual no sigil file lists raises NotImplementedError naming
+    it, as 'call' says, before anything runs on the made-up address."""
+    ugly = self._ugly()
+    ugly.setPartName('QtCore')
+    with self.assertRaises(NotImplementedError) as caught:
+      ugly.call('ritual_cutie_listed_nowhere', 3)
+    self.assertIn("'ritual_cutie_listed_nowhere'", str(caught.exception))
+
+  def test_calling_a_ritual_with_a_number_too_wide(self) -> None:
+    """A whole number wider than the place the ritual takes it in raises
+    OverflowError, as 'call' says, before anything runs: here an 'int'
+    of QObject's 'startTimer' handed 2 ** 32 + 7, of which 'ctypes'
+    would hand Qt 7."""
+    ugly = self._ugly()
+    ugly.setPartName('QtCore')
+    name = 'ritual_ZN7QObject10startTimerEiN2Qt9TimerTypeE'
+    self.assertEqual(Rituals.getSigils('QtCore')[name][2], 'int')
+    with self.assertRaises(OverflowError) as caught:
+      ugly.call(name, 2 ** 32 + 7, 1)
+    self.assertIn('handed %d' % (2 ** 32 + 7), str(caught.exception))
 
   def test_a_real_qobject_watched_and_removed(self) -> None:
     """A QObject made by its ritual, watched, then removed by its

@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtSensors/qpressuresensor.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost, save the constructor and the take ritual, added by",
+    "hand on 2026-12-12."
   ],
   "sigils": {
     "ritual_ZN15QPressureFilter6filterEP16QPressureReading": [
@@ -11,6 +12,8 @@
     "ritual_ZN15QPressureFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
+    "ritual_ZN15QPressureFilterC1Ev": ["address"],
+    "ritual_take_QPressureFilter": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QPressureFilter": ["address"]
   }
 }

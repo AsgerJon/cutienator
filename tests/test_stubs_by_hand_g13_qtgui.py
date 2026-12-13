@@ -1,20 +1,20 @@
 """
 TestStubsByHandG13QtGui tests the stubs of QtGui written by hand on
-2026-12-06 (group g13): 'QRegion.rects', 'QOpenGLFunctionsPrivate.init',
-'QPointerEvent.passiveGrabbers',
+2026-12-06 (group g13): 'QRegion.rects', 'QPointerEvent.passiveGrabbers'
+and 'QQuaternion.eulerAngles'; and that the 'data_ptr' of QBrush, QPen,
+QPicture and QPixmap, Qt's pointers to their own data, stay stubs. They
+run against the real target files. Where a check stands on a ritual the
+target files here do not have yet (one written by hand on 2026-12-06),
+it is skipped, saying so: the four horsemen build them. The tests of
 'QNativeInterface.Private.QWaylandWindow._surfaceRole',
-'QRhiScissor.scissor', 'QRhiViewport.viewport',
-'QShaderDescription.computeShaderLocalSize' and
-'QQuaternion.eulerAngles'. They run against the real target files.
-Where a check stands on a ritual the target files here do not have yet
-(one written by hand on 2026-12-06), it is skipped, saying so: the four
-horsemen build them.
+'QRhiScissor.scissor', 'QRhiViewport.viewport' and
+'QShaderDescription.computeShaderLocalSize' stood on Qt's private API,
+out since 2026-12-08: they are in archive/tests/removed_20261212.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-import ctypes
 import sys
 import unittest
 from typing import TYPE_CHECKING
@@ -55,44 +55,6 @@ class TestStubsByHandG13QtGui(BaseTest):
     except NotImplementedError as missing:
       self.skipTest('needs the target files of the next four horsemen '
                     'run: %s' % str(missing)[:120])
-
-  def test_scissor(self) -> None:
-    """The four numbers of a scissor, as a list of Python's own."""
-    from cutienator.QtGui import QRhiScissor
-    scissor = QRhiScissor(1, 2, 3, 4)
-    found = scissor.scissor()
-    self.assertIsInstance(found, list)
-    self.assertEqual(found, [1, 2, 3, 4])
-    found[0] = 99
-    self.assertEqual(scissor.scissor(), [1, 2, 3, 4])
-    self.assertEqual(QRhiScissor().scissor(), [0, 0, 0, 0])
-    edge = QRhiScissor(-2 ** 31, 2 ** 31 - 1, 0, -1)
-    self.assertEqual(edge.scissor(), [-2 ** 31, 2 ** 31 - 1, 0, -1])
-    scissor.setScissor(5, 6, 7, 8)
-    x, y, w, h = scissor.scissor()
-    self.assertEqual((x, y, w, h), (5, 6, 7, 8))
-
-  def test_viewport(self) -> None:
-    """The four numbers of a viewport, each as C's 'float' holds it."""
-    from cutienator.QtGui import QRhiViewport
-    viewport = QRhiViewport(0.5, 2.0, 3.0, 4.0)
-    found = viewport.viewport()
-    self.assertIsInstance(found, list)
-    self.assertEqual(found, [0.5, 2.0, 3.0, 4.0])
-    tenth = QRhiViewport(0.1, -1.0, 1e30, 0.0).viewport()
-    self.assertEqual(tenth[0], ctypes.c_float(0.1).value)
-    self.assertEqual(tenth[1:], [-1.0, ctypes.c_float(1e30).value, 0.0])
-    self.assertEqual(QRhiViewport().viewport(), [0.0, 0.0, 0.0, 0.0])
-    viewport.setViewport(1.0, 2.0, 3.0, 4.0)
-    self.assertEqual(viewport.viewport(), [1.0, 2.0, 3.0, 4.0])
-
-  def test_compute_shader_local_size(self) -> None:
-    """The three numbers of the local size, all 0 for a description of
-    no compute shader."""
-    from cutienator.QtGui import QShaderDescription
-    found = QShaderDescription().computeShaderLocalSize()
-    self.assertIsInstance(found, list)
-    self.assertEqual(found, [0, 0, 0])
 
   def test_rects(self) -> None:
     """The rectangles of a region, each a copy of Python's own."""
@@ -150,16 +112,6 @@ class TestStubsByHandG13QtGui(BaseTest):
     self.assertIsNone(after[1])
     with self.assertRaises(TypeError):
       event.passiveGrabbers(None)
-
-  def test_surface_role(self) -> None:
-    """A cute function of its own, on a ritual of the sigil files: a
-    window of Wayland is not to be had where the tests run."""
-    from cutienator.occult import Rituals
-    from cutienator.QtGui import QNativeInterface
-    window = QNativeInterface.Private.QWaylandWindow
-    self.assertNotIsInstance(window.__dict__['_surfaceRole'], staticmethod)
-    self.assertIn('ritual_cute_surface_role_held',
-                  Rituals.getSigils('QtGui'))
 
   def test_d_pointers_stay(self) -> None:
     """Qt's pointers to its own inner data stay stubs."""

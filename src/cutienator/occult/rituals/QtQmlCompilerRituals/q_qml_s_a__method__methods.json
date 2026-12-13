@@ -1,7 +1,9 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost."
+    "QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost,",
+    "save the three rituals of its iterator, added by hand on",
+    "2026-12-12."
   ],
   "sigils": {
     "ritual_ZN6QQmlSA6Method7MethodsC1Ev": ["address"],
@@ -14,6 +16,11 @@
     "ritual_meta_type_QQmlSA_Method_Methods": ["address"],
     "ritual_drop_QQmlSA_Method_Methods__QMultiHash_QString_QQmlSA_Method_const_iterator": [
       "nothing", "address"
+    ],
+    "ritual_cute_qml_sa_methods_iterator_value": ["address", "address"],
+    "ritual_cute_qml_sa_methods_iterator_step": ["nothing", "address"],
+    "ritual_cute_qml_sa_methods_iterator_equal": [
+      "bool", "address", "address"
     ]
   }
 }

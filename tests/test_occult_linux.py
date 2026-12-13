@@ -192,17 +192,25 @@ class TestOccultLinux(BaseTest):
 
   def test_installer_folders_when_no_qt_opens(self) -> None:
     """When the loader finds no QtCore, the installer's folders alone,
-    each with its 'lib', as they are; nothing is read."""
-    found = ('/home/me/Qt/6.12.0/gcc_64', '/opt/Qt/6.11.0/gcc_64')
-    with mock.patch.object(
-        Linux, '_findInstallerFolders', return_value=found) as finder, \
-        mock.patch.object(ctypes, 'CDLL', side_effect=OSError('no')), \
-        mock.patch('builtins.open') as opened:
-      folders = Linux().getUsualQtFolders()
+    each with its 'lib', and one with no 'lib' left out; nothing is
+    read."""
+    with tempfile.TemporaryDirectory() as root:
+      newest = os.path.join(root, 'home', 'Qt', '6.12.0', 'gcc_64')
+      older = os.path.join(root, 'opt', 'Qt', '6.11.0', 'gcc_64')
+      for folder in (newest, older):
+        os.makedirs(os.path.join(folder, 'lib'))
+      bare = os.path.join(root, 'opt', 'Qt', '6.10.0', 'gcc_64')
+      os.makedirs(bare)
+      with mock.patch.object(
+          Linux, '_findInstallerFolders',
+          return_value=(newest, older, bare)) as finder, \
+          mock.patch.object(ctypes, 'CDLL', side_effect=OSError('no')), \
+          mock.patch('builtins.open') as opened:
+        folders = Linux().getUsualQtFolders()
     finder.assert_called_once_with('gcc_64', '~/Qt', '/opt/Qt')
     opened.assert_not_called()
     self.assertEqual(folders, (
-        '/home/me/Qt/6.12.0/gcc_64/lib', '/opt/Qt/6.11.0/gcc_64/lib'))
+        os.path.join(newest, 'lib'), os.path.join(older, 'lib')))
 
   def test_the_folder_of_the_qt_the_loader_finds(self) -> None:
     """When the loader finds QtCore, its folder, as '/proc/self/maps'
@@ -240,6 +248,29 @@ class TestOccultLinux(BaseTest):
           mock.patch('builtins.open', self._maps(*lines)):
         folders = Linux().getUsualQtFolders()
     self.assertEqual(folders, (os.path.join(installer, 'lib'),))
+
+  def test_no_search_when_the_installer_holds_qtcore(self) -> None:
+    """When a folder of Qt's installer holds QtCore, the system's own
+    search is not made: it would open the system's QtCore in this
+    Python, and the installer's Qt, the one taken, would be given that
+    QtCore when opened. The installer's folders alone come back, and one
+    with no 'lib' is left out."""
+    with tempfile.TemporaryDirectory() as root:
+      empty = os.path.join(root, 'Qt', '6.12.0', 'gcc_64')
+      holding = os.path.join(root, 'Qt', '6.11.0', 'gcc_64')
+      for folder in (empty, holding):
+        os.makedirs(os.path.join(folder, 'lib'))
+      open(os.path.join(holding, 'lib', 'libQt6Core.so.6'), 'w').close()
+      bare = os.path.join(root, 'Qt', '6.10.0', 'gcc_64')
+      os.makedirs(bare)
+      with mock.patch.object(
+          Linux, '_findInstallerFolders',
+          return_value=(empty, holding, bare)), \
+          mock.patch.object(ctypes, 'CDLL') as opened:
+        folders = Linux().getUsualQtFolders()
+    opened.assert_not_called()
+    self.assertEqual(folders, (
+        os.path.join(empty, 'lib'), os.path.join(holding, 'lib')))
 
   def test_no_usual_qt_at_all(self) -> None:
     """No installer folder and no Qt the loader finds: nothing."""

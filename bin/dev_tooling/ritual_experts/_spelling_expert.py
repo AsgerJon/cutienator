@@ -89,10 +89,12 @@ class SpellingExpert(RitualExpert):
   def getSpellingNames(self, **kwargs) -> FrozenSet[str]:
     """
     Gives the names 'spellOutside' writes in full: those of
-    'getKnownNames', and the classes a class declares private or
-    protected, as 'QMetaMethod::Data', which no Python class stands
-    for but a ritual may name, as it is compiled with
-    '-fno-access-control'. Kept after the first call.
+    'getKnownNames', and the classes the tree leaves out, which no
+    Python class stands for but a ritual may name; see
+    'DependencyTree.getLeftOut'. These are 'QPrivateSignal' where a
+    class does not declare it public, a class defined away from an
+    owner that does not declare it, and a class defined twice in one
+    part. Kept after the first call.
     """
     if self.__spelling_names__ is None:
       if kwargs.get('_recursion', False):

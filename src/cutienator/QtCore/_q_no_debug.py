@@ -4,7 +4,8 @@ QNoDebug binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdebug.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'maybeQuote', written by hand
+#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -329,10 +330,13 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN8QNoDebug7noquoteEv')
     return QNoDebug._cuteAt(address)
 
+  @overload()
   @overload(str)
-  def maybeQuote(self, a0: str) -> Optional[QNoDebug]:
+  def maybeQuote(self, a0: str = '"') -> Optional[QNoDebug]:
     """
-    Calls Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)'.
+    Calls Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)'. Written by
+    hand on 2026-12-12: Qt's default of 'a0', the letter '"' (qdebug.h:356),
+    which ClassGenerator left out.
 
     Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#maybeQuote
 
@@ -341,7 +345,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
 
     a0 : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then '"'.
 
     Returns
     -------
@@ -351,6 +356,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QNoDebug &QNoDebug::maybeQuote(const char a0)
+    if len(a0) != 1:
+      raise ValueError("'a0' takes a 'str' of one letter.")
     address = self.uglySide.call(
         'ritual_ZN8QNoDebug10maybeQuoteEc', a0.encode('latin-1'),
     )

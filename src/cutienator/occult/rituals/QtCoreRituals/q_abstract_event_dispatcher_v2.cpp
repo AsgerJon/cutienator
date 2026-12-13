@@ -4,6 +4,13 @@
 //  unregisterTimer, registeredTimers and remainingTime of the old
 //  integer-based API, which QAbstractEventDispatcherV2 overrides
 //  privately, are called through Qt's public QAbstractEventDispatcher.
+//  Edited by hand on 2026-12-12 (gap items of 2026-12-12, group core2):
+//  the Cute++ class takes over Qt's two abstract methods it lacked,
+//  registerTimer(Qt::TimerId, Duration, ...) and remainingTime(Qt::TimerId)
+//  const, the span of time handed as its count of nanoseconds, and takes
+//  the keys of the old, integer-based functions QAbstractEventDispatcherV2
+//  declares 'final'; ritual_ZN26QAbstractEventDispatcherV2C1EP7QObject
+//  makes one, for QAbstractEventDispatcherV2.__init__.
 #include <QtCore/qglobal.h>
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #include <QtCore/qabstracteventdispatcher.h>
@@ -57,10 +64,19 @@ typedef void (*CuteQAbstractEventDispatcherV2Call16)(const void *, const QMetaMe
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQAbstractEventDispatcherV2Call17)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Added by hand on 2026-12-12: the two abstract methods of
+//  QAbstractEventDispatcherV2 taking and giving a span of time, handed to
+//  Python as its count of nanoseconds.
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+typedef void (*CuteQAbstractEventDispatcherV2Call18)(const void *, int, long long, int, QObject *, int *);
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+typedef long long (*CuteQAbstractEventDispatcherV2Call19)(const void *, int, int *);
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 class CuteQAbstractEventDispatcherV2 : public QAbstractEventDispatcherV2 {
 public:
   using QAbstractEventDispatcherV2::QAbstractEventDispatcherV2;
-  void *taken[18] = {};
+  void *taken[20] = {};
 
   bool take(const char *key, void *call) {
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
@@ -157,8 +173,77 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
+    //  Added by hand on 2026-12-12: the two abstract methods below, under
+    //  the keys of the functions of QAbstractEventDispatcher they stand
+    //  for, as unregisterTimer and timersForObject above.
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher13registerTimerEN2Qt7TimerIdENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject")) {
+      taken[18] = call;
+      return true;
+    }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    if (!std::strcmp(key, "_ZNK24QAbstractEventDispatcher13remainingTimeEN2Qt7TimerIdE")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    //  Added by hand on 2026-12-12: the old, integer-based registerTimer,
+    //  unregisterTimer and remainingTime, which QAbstractEventDispatcherV2
+    //  writes itself and declares 'final', so no class built on it takes
+    //  them over: Qt runs its own, which calls the new function of the name
+    //  taken above. A class of Python writing one of these names anew, for
+    //  the new function, hands this key over as well, the name being one;
+    //  it is taken, and nothing is kept for it. registeredTimers, final as
+    //  well, has no new function of its name, and stays refused.
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher13registerTimerEixN2Qt9TimerTypeEP7QObject")
+        || !std::strcmp(key, "_ZN24QAbstractEventDispatcher15unregisterTimerEi")
+        || !std::strcmp(key, "_ZN24QAbstractEventDispatcher13remainingTimeEi")) {
+      return true;
+    }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
     return false;
   }
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+  //  void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId timerId,
+  //      Duration interval, Qt::TimerType timerType, QObject *object)
+  //  Added by hand on 2026-12-12: an abstract method of Qt, which the class
+  //  of Python built on QAbstractEventDispatcherV2 writes; the span of time
+  //  is handed over as its count of nanoseconds.
+  void registerTimer(
+      Qt::TimerId timerId,
+      QAbstractEventDispatcher::Duration interval,
+      Qt::TimerType timerType,
+      QObject *object) override {
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherV2Call18 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherV2Call18>(taken[18]);
+      cuteCall(this, static_cast<int>(timerId), static_cast<long long>(interval.count()), static_cast<int>(timerType), object, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+  //  Duration QAbstractEventDispatcherV2::remainingTime(Qt::TimerId timerId)
+  //      const
+  //  Added by hand on 2026-12-12: an abstract method of Qt, which the class
+  //  of Python built on QAbstractEventDispatcherV2 writes, giving the count
+  //  of nanoseconds. With no answer from Python it gives what Qt's own
+  //  dispatchers give for a timer they do not know, Duration::min().
+  QAbstractEventDispatcher::Duration remainingTime(
+      Qt::TimerId timerId) const override {
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherV2Call19 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherV2Call19>(taken[19]);
+      long long cuteGiven = cuteCall(this, static_cast<int>(timerId), &cuteHandled);
+      if (cuteHandled) return QAbstractEventDispatcher::Duration(cuteGiven);
+    }
+    return QAbstractEventDispatcher::Duration::min();
+  }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
   //  bool QAbstractEventDispatcherV2::unregisterTimer(Qt::TimerId timerId)
@@ -471,7 +556,14 @@ QString *ritual_ZN26QAbstractEventDispatcherV22trEPKcS1_i(
   return new QString(QAbstractEventDispatcherV2::tr(s, c, n));
 }
 
-
+//  QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject *parent)
+//  Added by hand on 2026-12-12, for QAbstractEventDispatcherV2.__init__:
+//  the Cute++ class fills in every abstract method Qt leaves open now.
+extern "C" Q_DECL_EXPORT
+QAbstractEventDispatcherV2 *ritual_ZN26QAbstractEventDispatcherV2C1EP7QObject(
+    QObject *parent) {
+  return new CuteQAbstractEventDispatcherV2(parent);
+}
 
 //  QAbstractEventDispatcherV2::~QAbstractEventDispatcherV2()
 extern "C" Q_DECL_EXPORT

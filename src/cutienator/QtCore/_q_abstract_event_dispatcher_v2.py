@@ -4,19 +4,24 @@ QAbstractEventDispatcherV2 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', '__virtual_functions__', 'registerTimer',
+#  'unregisterTimer', 'timersForObject', 'remainingTime', '_requireWritten',
+#  '_refuseOwnCall', '__abstract_anew__', written by hand on 2026-12-12 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute.meta import MissingImplementation
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import Qt, QAbstractEventDispatcher, QEventLoop, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDeadlineTimer, QMetaObject
 else:
@@ -45,8 +50,10 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   Every function of Qt's QAbstractEventDispatcherV2 that has a ritual and
   that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'registerTimer', 'unregisterTimer', 'timersForObject', 'remainingTime',
-  'processEventsWithDeadline', 'registeredTimers'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'processEventsWithDeadline', 'registeredTimers'. It can be made from
+  Python, in 1 way, by a class of a program built on it that writes every
+  abstract method Qt leaves open; see '__init__', written by hand on
+  2026-12-12.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +68,21 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   What has no ritual
   ------------------
 
-  6 of the 20 functions Qt declares: 5 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
 
-  - The C++ QAbstractEventDispatcherV2 is created at the first use, not by
-    'QAbstractEventDispatcherV2(...)'.
+  - The C++ QAbstractEventDispatcherV2 a class of a program built on it
+    makes is made at once, by '__init__', of the Cute++ class
+    CuteQAbstractEventDispatcherV2, which hands Qt's calls of the functions
+    the class writes anew to Python.
+  - Qt's four new abstract methods, 'registerTimer' and 'unregisterTimer'
+    of a Qt.TimerId, 'timersForObject' and 'remainingTime' of a
+    Qt.TimerId, call Qt's own on a dispatcher Qt made, as the one
+    'QAbstractEventDispatcher.instance()' gives, and are written by a
+    class of a program built on this one; '__init__' refuses a class that
+    leaves one unwritten. Written by hand on 2026-12-12.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -79,9 +92,6 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   - Qt tells when it has removed the C++ QAbstractEventDispatcherV2. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractEventDispatcherV2 that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,7 +158,10 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   #  The functions Qt calls itself that QAbstractEventDispatcherV2 is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
-  #  by, what it gives, and what it takes.
+  #  by, what it gives, and what it takes. Written by hand on 2026-12-12:
+  #  Qt's four new abstract methods, under the keys the Cute++ class takes
+  #  them by, those of the functions of QAbstractEventDispatcher they stand
+  #  for; a span of time as its count of nanoseconds.
   __virtual_functions__ = {
       'processEventsWithDeadline': (
           ('_ZN26QAbstractEventDispatcherV225processEventsWithDeadlineE6QFl'
@@ -159,7 +172,49 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
                ('address', 'value', 'QtCore:QDeadlineTimer'),
            )),
       ),
+      'registerTimer': (
+          ('_ZN24QAbstractEventDispatcher13registerTimerEN2Qt7TimerIdENSt6c'
+           'hrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7Q'
+           'Object',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtCore:Qt.TimerId'),
+               ('long long', 'number', ''),
+               ('int', 'enum', 'QtCore:Qt.TimerType'),
+               ('address', 'address', 'QtCore:QObject'),
+           )),
+      ),
+      'unregisterTimer': (
+          ('_ZN24QAbstractEventDispatcher15unregisterTimerEN2Qt7TimerIdE',
+           ('bool', 'number', ''),
+           (
+               ('int', 'enum', 'QtCore:Qt.TimerId'),
+           )),
+      ),
+      'timersForObject': (
+          ('_ZNK24QAbstractEventDispatcher15timersForObjectEP7QObject',
+           ('address', 'list',
+            'QList|QtCore:QAbstractEventDispatcher.TimerInfoV2'),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+           )),
+      ),
+      'remainingTime': (
+          ('_ZNK24QAbstractEventDispatcher13remainingTimeEN2Qt7TimerIdE',
+           ('long long', 'number', ''),
+           (
+               ('int', 'enum', 'QtCore:Qt.TimerId'),
+           )),
+      ),
   }
+  #  Qt's four new abstract methods, each by its name, as worktoy names an
+  #  abstract method it holds a class to, for '_requireWritten'.
+  __abstract_anew__ = (
+      ('registerTimer', 'registerTimer(TimerId, int, TimerType, QObject)'),
+      ('unregisterTimer', 'unregisterTimer(TimerId)'),
+      ('timersForObject', 'timersForObject(QObject)'),
+      ('remainingTime', 'remainingTime(TimerId)'),
+  )
 
   #  Fallback Variables
 
@@ -205,6 +260,13 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     Calls Qt's 'QList<TimerInfoV2>
     QAbstractEventDispatcherV2::timersForObject(QObject *object) const'.
 
+    In Qt it is an abstract method of QAbstractEventDispatcherV2: a class
+    built on it writes it, and Qt calls what it wrote, in the shape of this
+    function. It is no worktoy '@abstract', which would do nothing on a
+    dispatcher Qt made, as the one 'QAbstractEventDispatcher.instance()'
+    gives, where this calls Qt's own; '__init__' refuses a class of a
+    program that leaves it unwritten. Written by hand on 2026-12-12.
+
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#timersForObject
 
@@ -220,7 +282,17 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
 
     QList[QAbstractEventDispatcher.TimerInfoV2]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcherV2, as 'super().timersForObject(object)': Qt
+      has no 'timersForObject' of its own to run.
     """
+    if self.uglySide.isOurs():
+      self._refuseOwnCall('timersForObject')
     #  QList<TimerInfoV2> QAbstractEventDispatcherV2::timersForObject(QObject
     #      *object) const
     address = self.uglySide.call(
@@ -234,6 +306,13 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     """
     Calls Qt's 'Duration
     QAbstractEventDispatcherV2::remainingTime(Qt::TimerId timerId) const'.
+
+    In Qt it is an abstract method of QAbstractEventDispatcherV2: a class
+    built on it writes it, and Qt calls what it wrote, in the shape of this
+    function. It is no worktoy '@abstract', which would do nothing on a
+    dispatcher Qt made, as the one 'QAbstractEventDispatcher.instance()'
+    gives, where this calls Qt's own; '__init__' refuses a class of a
+    program that leaves it unwritten. Written by hand on 2026-12-12.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#remainingTime
@@ -250,7 +329,17 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     int
       The span of time Qt gave back, as the number of its steps, each step as
       long as Qt's 'QAbstractEventDispatcher::Duration' says.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcherV2, as 'super().remainingTime(timerId)': Qt has
+      no 'remainingTime' of its own to run.
     """
+    if self.uglySide.isOurs():
+      self._refuseOwnCall('remainingTime')
     #  Duration QAbstractEventDispatcherV2::remainingTime(Qt::TimerId
     #      timerId) const
     return self.uglySide.call(
@@ -328,23 +417,100 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
-    class does not fill in every function it leaves open.
+    Makes the C++ object at once, by Qt's
+    'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject
+    *parent)': a CuteQAbstractEventDispatcherV2, the Cute++ class of
+    'q_abstract_event_dispatcher_v2.cpp', which hands Qt's calls of each
+    function the class of the program writes anew to Python. Written by
+    hand on 2026-12-12, on the ritual written by hand
+    'ritual_ZN26QAbstractEventDispatcherV2C1EP7QObject'.
+
+    Qt declares the class abstract, and so it is here: an object is made
+    only of a class of a program built on it that writes every abstract
+    method Qt leaves open. worktoy's '@abstract' holds that class to those
+    of QAbstractEventDispatcher: 'processEvents', 'registerSocketNotifier',
+    'unregisterSocketNotifier', 'unregisterTimers', 'wakeUp' and
+    'interrupt'. This holds it to Qt's four new ones: 'registerTimer' and
+    'unregisterTimer' of a Qt.TimerId, 'timersForObject', and
+    'remainingTime' of a Qt.TimerId; see '_requireWritten'. A span of time
+    is handed over and given back as its count of nanoseconds. The old
+    'registerTimer', 'unregisterTimer', 'registeredTimers' and
+    'remainingTime' of a timer as an 'int' Qt writes itself, calling the
+    new ones, and declares 'final': Qt never calls one a class of a program
+    writes anew, and a class writing 'registeredTimers' anew is refused.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    MissingImplementation
+      The class of the object leaves one of Qt's four new abstract methods
+      unwritten. Raised before the C++ object is made.
     """
-    raise NotImplementedError(
-        "'QAbstractEventDispatcherV2.__init__' has no cute function yet. "
-        "Qt's "
-        "'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open.")
+    self._requireWritten()
+    #  QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject
+    #      *parent)
+    self._noteCreation(QAbstractEventDispatcherV2, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QAbstractEventDispatcherV2C1EP7QObject',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _requireWritten(self) -> None:
+    """
+    Refuses to make an object of a class of a program that leaves one of
+    Qt's four new abstract methods of QAbstractEventDispatcherV2 unwritten,
+    as worktoy refuses one leaving an '@abstract' method unwritten, and
+    naming each as worktoy does. They are no worktoy '@abstract': that
+    would leave each doing nothing on a dispatcher Qt made, where the
+    function of this class calls Qt's own. Written by hand on 2026-12-12.
+
+    Raises
+    ------
+
+    MissingImplementation
+      A name of '__abstract_anew__' that no class of the program writes.
+    """
+    written = self._findWritten()[0]
+    missing = [label for name, label in self.__abstract_anew__ if not any(
+        self._wroteItself(one, name) for one in written)]
+    if missing:
+      raise MissingImplementation(type(self), *missing)
+
+  def _refuseOwnCall(self, name: str) -> None:
+    """
+    Raises for one of Qt's four new abstract methods called on an object of
+    a class of a program, whose C++ object is of the Cute++ class: Qt has
+    no function of its own to run, and calling C++ would call the function
+    the program wrote, or this one again. Written by hand on 2026-12-12.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Always.
+    """
+    infoSpec = """Qt's QAbstractEventDispatcherV2 has no '%s' of its own:
+    it is an abstract method, which '%s' writes itself, taking what Qt's
+    own takes."""
+    info = infoSpec % (name, type(self).__name__)
+    raise NotImplementedError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,6 +541,13 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     Calls Qt's 'void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId
     timerId, Duration interval, Qt::TimerType timerType, QObject *object)'.
 
+    In Qt it is an abstract method of QAbstractEventDispatcherV2: a class
+    built on it writes it, and Qt calls what it wrote, in the shape of this
+    function. It is no worktoy '@abstract', which would do nothing on a
+    dispatcher Qt made, as the one 'QAbstractEventDispatcher.instance()'
+    gives, where this calls Qt's own; '__init__' refuses a class of a
+    program that leaves it unwritten. Written by hand on 2026-12-12.
+
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#registerTimer
 
@@ -394,7 +567,17 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcherV2, as 'super().registerTimer(timerId, ...)':
+      Qt has no 'registerTimer' of its own to run.
     """
+    if self.uglySide.isOurs():
+      self._refuseOwnCall('registerTimer')
     #  void QAbstractEventDispatcherV2::registerTimer(Qt::TimerId timerId,
     #      Duration interval, Qt::TimerType timerType, QObject *object)
     self.uglySide.call(
@@ -450,6 +633,13 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     Calls Qt's 'bool QAbstractEventDispatcherV2::unregisterTimer(Qt::TimerId
     timerId)'.
 
+    In Qt it is an abstract method of QAbstractEventDispatcherV2: a class
+    built on it writes it, and Qt calls what it wrote, in the shape of this
+    function. It is no worktoy '@abstract', which would do nothing on a
+    dispatcher Qt made, as the one 'QAbstractEventDispatcher.instance()'
+    gives, where this calls Qt's own; '__init__' refuses a class of a
+    program that leaves it unwritten. Written by hand on 2026-12-12.
+
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#unregisterTimer
 
@@ -458,7 +648,17 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
 
     timerId : Qt.TimerId
       Passed on as its number.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractEventDispatcherV2, as 'super().unregisterTimer(timerId)': Qt
+      has no 'unregisterTimer' of its own to run.
     """
+    if self.uglySide.isOurs():
+      self._refuseOwnCall('unregisterTimer')
     #  bool QAbstractEventDispatcherV2::unregisterTimer(Qt::TimerId timerId)
     return self.uglySide.call(
         'ritual_ZN26QAbstractEventDispatcherV215unregisterTimerEN2Qt7TimerI'

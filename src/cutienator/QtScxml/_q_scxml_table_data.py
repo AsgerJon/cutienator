@@ -4,7 +4,12 @@ QScxmlTableData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmltabledata.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmltabledata.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', '__virtual_functions__', '__init__', 'instructions',
+#  'dataNames', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held 'instructions' and 'dataNames', now
+#  among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,10 +17,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QScxmlInvokableServiceFactory
 
@@ -29,10 +35,11 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QScxmlTableData that has a ritual and that Python
-  can call so far, 8 names in all: 'string', 'evaluatorInfo',
-  'assignmentInfo', 'foreachInfo', 'initialSetup', 'name',
-  'stateMachineTable', 'serviceFactory'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 10 names in all: 'string', 'instructions',
+  'evaluatorInfo', 'assignmentInfo', 'foreachInfo', 'dataNames',
+  'initialSetup', 'name', 'stateMachineTable', 'serviceFactory'. It can be
+  made from Python, in 1 way, as an object of a class of a program that
+  writes every abstract method; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,9 +50,10 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet; 1 the class is abstract, so C++ cannot make one, and the Cute++
-  class does not fill in every function it leaves open.
+  None of the 12 functions Qt declares, since 2026-12-12: 'instructions'
+  and 'dataNames' are written by hand on the rituals written by hand on
+  2026-11-25, and the constructor C++ writes itself has a ritual written
+  by hand, as the Cute++ class fills in every function Qt leaves open.
 
   What to expect
   --------------
@@ -58,9 +66,12 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QScxmlTableData.
-  - Each name of Qt's QScxmlTableData that has no cute function yet,
-    '__init__', 'dataNames', 'instructions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'instructions' and 'dataNames' (by hand, 2026-12-12) give memory as
+    Qt gives it, its address, a whole number: the 'qint32' instructions,
+    whose end Qt alone knows, and the 'qint32' string ids of the data
+    names with their count, '(address, count)'. A class of a program writes
+    them in the same shape, and keeps the memory it gives the address of
+    for as long as Qt may read it, as the object itself.
   - A class of a program built on QScxmlTableData writes a function of
     '__virtual_functions__' in the shape of the cute function of its name.
     Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
@@ -87,21 +98,6 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QScxmlTableData'
 
   #  The functions Qt calls itself that QScxmlTableData is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'instructions': (
-          'QScxmlExecutableContent::InstructionId '
-          '*QScxmlTableData::instructions() const',
-      ),
-      'dataNames': (
-          'QScxmlExecutableContent::StringId '
-          '*QScxmlTableData::dataNames(int *) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QScxmlTableData is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -112,6 +108,13 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
            (
                ('int', 'number', ''),
            )),
+      ),
+      #  Written by hand on 2026-12-12, as 'dataNames' below: the memory
+      #  crosses as its address, as for 'stateMachineTable'.
+      'instructions': (
+          ('_ZNK15QScxmlTableData12instructionsEv',
+           ('address', 'memory', ''),
+           ()),
       ),
       'evaluatorInfo': (
           ('_ZNK15QScxmlTableData13evaluatorInfoEi',
@@ -135,6 +138,13 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
             'QtScxml:QScxmlExecutableContent.ForeachInfo'),
            (
                ('int', 'number', ''),
+           )),
+      ),
+      'dataNames': (
+          ('_ZNK15QScxmlTableData9dataNamesEPi',
+           ('address', 'memory', ''),
+           (
+               ('address', 'number given back', 'int'),
            )),
       ),
       'initialSetup': (
@@ -375,18 +385,42 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QScxmlTableData::QScxmlTableData()': the class is abstract, so C++
-    cannot make one, and the Cute++ class does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QScxmlTableData::QScxmlTableData()',
+    the constructor C++ writes itself, which is called at the first use.
+    Written by hand on 2026-12-12, on the ritual
+    'ritual_ZN15QScxmlTableDataC1Ev' written by hand: the C++ object is of
+    the Cute++ class, which fills in every function Qt leaves open,
+    'instructions' and 'dataNames' among them.
+
+    The class is abstract: only a class of a program built on it, which
+    writes every abstract method, is made. It writes 'instructions' and
+    'dataNames' as well, which are no worktoy '@abstract' (see their
+    docstrings), and a class leaving one of them unwritten is refused
+    here, as worktoy refuses one leaving an abstract method unwritten.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html
+
+    Raises
+    ------
+
+    MissingImplementation
+      The class of the program leaves 'instructions' or 'dataNames'
+      unwritten. Qt reads through the addresses they give, and C++ would
+      end the program reading through none.
     """
-    raise NotImplementedError(
-        "'QScxmlTableData.__init__' has no cute function yet. Qt's "
-        "'QScxmlTableData::QScxmlTableData()': the class is abstract, so "
-        "C++ cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    from worktoy.waitaminute.meta import MissingImplementation
+    written, _ = self._findWritten()
+    missing = [name for name in ('instructions', 'dataNames') if not any(
+        self._wroteItself(one, name) for one in written)]
+    if missing:
+      raise MissingImplementation(type(self), *missing)
+    #  QScxmlTableData::QScxmlTableData()
+    self._noteCreation(QScxmlTableData, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN15QScxmlTableDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,29 +442,102 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def dataNames(*__, **_) -> Never:
+  def dataNames(self) -> Tuple[Optional[int], int]:
     """
-    Qt's 'QScxmlExecutableContent::StringId *QScxmlTableData::dataNames(int
-    *count) const': takes or gives a type that cannot be passed yet:
-    QScxmlExecutableContent::StringId *.
-    """
-    raise NotImplementedError(
-        "'QScxmlTableData.dataNames' has no cute function yet. Qt's "
-        "'QScxmlExecutableContent::StringId *QScxmlTableData::dataNames(int "
-        "*count) const': takes or gives a type that cannot be passed yet: "
-        "QScxmlExecutableContent::StringId *.")
+    Calls Qt's 'QScxmlExecutableContent::StringId
+    *QScxmlTableData::dataNames(int *count) const'. Written by hand on
+    2026-12-12, on the ritual written by hand on 2026-11-25: Qt gives the
+    address of its string ids of the data names, each a 'qint32', and
+    writes their count into a number of C's 'int' handed to it. Python
+    reads them so:
 
-  @staticmethod
-  def instructions(*__, **_) -> Never:
+      address, count = tableData.dataNames()
+      ids = (ctypes.c_int32 * count).from_address(address)[:]
+
+    Each id is one 'string' gives the text of. The memory is the table
+    data's, for as long as it lives.
+
+    In Qt it is an abstract method: a class of a program built on
+    QScxmlTableData writes it, and Qt calls what it wrote, in this shape,
+    'dataNames(self)' giving back '(address, count)', the address of
+    memory the class keeps for as long as the object lives. It is no
+    worktoy '@abstract', which would run nothing for the table data of a
+    state machine Qt made; '__init__' refuses a class that leaves it
+    unwritten all the same, with 'MissingImplementation'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmltabledata.html#dataNames
+
+    Returns
+    -------
+
+    Tuple[Optional[int], int]
+      The address Qt gave back, a whole number, None for no address, and
+      the count Qt wrote.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlTableData, as 'super().dataNames()': Qt has no 'dataNames' of
+      its own to run.
     """
-    Qt's 'QScxmlExecutableContent::InstructionId
-    *QScxmlTableData::instructions() const': takes or gives a type that
-    cannot be passed yet: QScxmlExecutableContent::InstructionId *.
+    import ctypes
+    #  QScxmlExecutableContent::StringId *QScxmlTableData::dataNames(int
+    #      *count) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'dataNames' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    #  Qt writes the count here, while 'count' is here.
+    count = ctypes.c_int(0)
+    address = self.uglySide.call(
+        'ritual_ZNK15QScxmlTableData9dataNamesEPi', ctypes.addressof(count))
+    return address, count.value
+
+  def instructions(self) -> Optional[int]:
     """
-    raise NotImplementedError(
-        "'QScxmlTableData.instructions' has no cute function yet. Qt's "
-        "'QScxmlExecutableContent::InstructionId "
-        "*QScxmlTableData::instructions() const': takes or gives a type "
-        "that cannot be passed yet: QScxmlExecutableContent::InstructionId "
-        "*.")
+    Calls Qt's 'QScxmlExecutableContent::InstructionId
+    *QScxmlTableData::instructions() const'. Written by hand on 2026-12-12,
+    on the ritual written by hand on 2026-11-25: Qt gives the address of
+    the instructions of the executable content of the state machine, each
+    a 'qint32', as a whole number. How many there are Qt does not say:
+    each id an instruction names is a place in them, as Qt reads them.
+
+    The memory is the table data's, for as long as it lives.
+
+    In Qt it is an abstract method: a class of a program built on
+    QScxmlTableData writes it, and Qt calls what it wrote, in this shape,
+    'instructions(self)' giving back the address of memory the class keeps
+    for as long as the object lives, or None. It is no worktoy '@abstract',
+    which would run nothing for the table data of a state machine Qt made;
+    '__init__' refuses a class that leaves it unwritten all the same, with
+    'MissingImplementation': Qt reads its executable content through the
+    address, and C++ would end the program reading through none.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmltabledata.html#instructions
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a whole number; None for no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QScxmlTableData, as 'super().instructions()': Qt has no
+      'instructions' of its own to run.
+    """
+    #  QScxmlExecutableContent::InstructionId
+    #      *QScxmlTableData::instructions() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QScxmlTableData has no 'instructions' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call('ritual_ZNK15QScxmlTableData12instructionsEv')

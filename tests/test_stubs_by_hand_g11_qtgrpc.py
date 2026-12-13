@@ -76,7 +76,8 @@ class TestStubsByHandG11QtGrpc(BaseTest):
 
   def _operation(self, channel: Any) -> Any:
     """Gives a new QGrpcOperation on the channel, None too."""
-    from cutienator.QtGrpc import QGrpcCallOptions, QGrpcOperation, QtGrpc
+    from cutienator import QtGrpc
+    from cutienator.QtGrpc import QGrpcCallOptions, QGrpcOperation
     return self._orSkip(lambda: QGrpcOperation(
         QtGrpc.RpcDescriptor(), QGrpcCallOptions(), channel))
 
@@ -116,7 +117,7 @@ class TestStubsByHandG11QtGrpc(BaseTest):
   def test_operation_without_channel(self) -> None:
     """None is an empty weak pointer: Qt finishes the operation as
     invalid, and its context has no serializer."""
-    from cutienator.QtGrpc import QtGrpc
+    from cutienator import QtGrpc
     operation = self._operation(None)
     statuses = []
     operation.finished.connect(statuses.append)
@@ -133,7 +134,8 @@ class TestStubsByHandG11QtGrpc(BaseTest):
     from worktoy.waitaminute.dispatch import DispatchException
     from cutienator.QtCore import QUrl
     from cutienator.QtGrpc import QGrpcCallOptions, QGrpcHttp2Channel
-    from cutienator.QtGrpc import QGrpcOperation, QtGrpc
+    from cutienator import QtGrpc
+    from cutienator.QtGrpc import QGrpcOperation
     with self.assertRaises(DispatchException):
       QGrpcOperation(QtGrpc.RpcDescriptor(), QGrpcCallOptions(), 5)
     made = QGrpcHttp2Channel(QUrl('http://127.0.0.1:1'))

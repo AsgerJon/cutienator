@@ -8,8 +8,10 @@ QVariant binding of the Qt C++
 #  'fromValue', 'value', '_findConverted', '_findObject', '__cast_as__',
 #  'emplace', 'fromStdVariant', written by hand on 2026-12-06, and
 #  '_findInPlace', '_refuseUnsuitable', written by hand on 2026-12-08 (they
-#  were typedData and verifySuitableForEmplace), and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  were typedData and verifySuitableForEmplace), and 'data_ptr',
+#  'Private.get', 'Private.__doc__', and the docstring of the stub
+#  'Private.hasAlwaysBeenAbleToUseInternalSpace', written by hand on
+#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -279,8 +281,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QVariant::Private that has a ritual and that
-    Python can call so far, 2 names in all: 'storage', 'type'. It can be made
-    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Python can call so far, 3 names in all: 'storage', 'type', and 'get',
+    written by hand on no ritual of its own. It can be made from Python, in
+    2 ways; see '__init__'. The data members of Qt's
     QVariant::Private that Python can read are attributes, 3 in all:
     'is_shared', 'is_null', 'packedType'; see the section 'NAMESPACE'.
 
@@ -307,39 +310,14 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QVariant::Private back gives a copy the ritual made
       for Python, in a new cute QVariant::Private.
+    - Qt's function template 'get', which takes its type at the call, is
+      written by hand, on 'storage', 'type' and Qt's QVariant: the type is
+      an argument, as 'get<QColor>()' is 'get(QColor)'.
     - Each name of Qt's QVariant::Private that has no cute function yet,
-      'get', 'hasAlwaysBeenAbleToUseInternalSpace', holds a function that
-      raises 'NotImplementedError', and its docstring says why.
+      'hasAlwaysBeenAbleToUseInternalSpace', holds a function that raises
+      'NotImplementedError', and its docstring says why and what would
+      give it one.
     """
-
-    @staticmethod
-    @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-    @overload(NoneType)
-    def canUseInternalSpace(
-        type: Optional[QtPrivate.QMetaTypeInterface],
-    ) -> bool:
-      """
-      Calls Qt's 'bool QVariant::Private::canUseInternalSpace(const
-      QtPrivate::QMetaTypeInterface *type)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qvariant-private.html#canUseInternalSpace
-
-      Parameters
-      ----------
-
-      type : Optional[QtPrivate.QMetaTypeInterface]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-      """
-      #  bool QVariant::Private::canUseInternalSpace(const
-      #      QtPrivate::QMetaTypeInterface *type)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QVariant7Private19canUseInternalSpaceEPKN9QtPrivate18Q'
-          'MetaTypeInterfaceE',
-          CuteMixin._addressOf(type),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,28 +395,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       """
       #  const void *QVariant::Private::storage() const
       return self.uglySide.call('ritual_ZNK8QVariant7Private7storageEv')
-
-    def typeInterface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
-      """
-      Calls Qt's 'const QtPrivate::QMetaTypeInterface
-      *QVariant::Private::typeInterface() const'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qvariant-private.html#typeInterface
-
-      Returns
-      -------
-
-      Optional[QtPrivate.QMetaTypeInterface]
-        The cute object standing for what Qt gave back. None when Qt gave
-        back no object.
-      """
-      #  const QtPrivate::QMetaTypeInterface
-      #      *QVariant::Private::typeInterface() const
-      address = self.uglySide.call(
-          'ritual_ZNK8QVariant7Private13typeInterfaceEv',
-      )
-      return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
     def type(self) -> QMetaType:
       """
@@ -572,28 +528,107 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def get(*__, **_) -> Never:
+    def get(self, cls: type) -> Any:
       """
-      Qt's 'QVariant::Private::get': a template: a pattern and no single
-      function.
+      Gives the value the QVariant::Private holds, as Qt's function
+      template 'template <typename T> const T &QVariant::Private::get()
+      const' does: 'get<QColor>()' is 'get(QColor)'. Written by hand on
+      2026-12-12: a function template is no single function
+      RitualGenerator can write a ritual for.
+
+      Qt's 'get' reads the memory of the value, 'storage()', as a 'T' and
+      checks nothing: asked for another type than the one held, C++ reads
+      that memory as what it is not. Python refuses that: the type asked
+      for must be the type held, 'type()', as 'QMetaType.fromType(cls)'
+      names it. The value is then copied by Qt, by the QMetaType of the
+      type held ('QVariant.fromMetaType(type(), storage())'), and given as
+      'QVariant.value(cls)' gives it. Qt gives a reference to the value
+      inside; Python gives a copy, as for every reference to a value Qt
+      gives that cannot be changed.
+
+      Qt's own words: Qt keeps the template out of its documentation.
+
+      Parameters
+      ----------
+
+      cls : type
+        The class asked for, as 'QMetaType.fromType' takes it: a cute class
+        of a value, as QColor or 'QList[int]'; an enum of Qt; or bool, int
+        (C++'s 'int'), float ('double'), str ('QString'), bytes
+        ('QByteArray'), list ('QVariantList') or dict ('QVariantMap').
+
+      Returns
+      -------
+
+      Any
+        A copy of the value, as 'QVariant.value(cls)' gives it: a new cute
+        object Python owns, or what Python has as its own.
+
+      Raises
+      ------
+
+      TypeException
+        'cls' is no class.
+
+      TypeError
+        The QVariant::Private holds nothing, or a value of another type
+        than 'cls', or 'cls' is no class 'QMetaType.fromType' takes.
       """
-      raise NotImplementedError(
-          "'QVariant.Private.get' has no cute function yet. Qt's "
-          "'QVariant::Private::get': a template: a pattern and no single "
-          "function.")
+      #  template <typename T> const T &QVariant::Private::get() const
+      if not isinstance(cls, type):
+        raise TypeException('cls', cls, type)
+      from . import QMetaType
+      wanted = QMetaType.fromType(cls)
+      held = self.type()
+      if not held.id():
+        infoSpec = """The QVariant::Private holds nothing, so there is no
+        '%s' to give."""
+        raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+      if not held == wanted:
+        infoSpec = """The QVariant::Private holds a value of the type
+        '%s', and 'get' reads only the type held: '%s' is '%s' to Qt."""
+        info = infoSpec % (held.name(), cls.__name__, wanted.name())
+        raise TypeError(' '.join(info.split()))
+      box = QVariant.fromMetaType(held, self.storage())
+      return box.value(cls)
 
     @staticmethod
     def hasAlwaysBeenAbleToUseInternalSpace(*__, **_) -> Never:
       """
-      Qt's 'QVariant::Private::hasAlwaysBeenAbleToUseInternalSpace': a
-      template: a pattern and no single function.
+      Qt's 'template <typename T> static constexpr bool
+      QVariant::Private::hasAlwaysBeenAbleToUseInternalSpace()': a
+      template: a pattern and no single function. The compiler answers it
+      for one type at a time, from what only the compiler knows of the
+      type: 'QTypeInfo<T>::isRelocatable', its size and alignment,
+      'std::is_scalar_v<T>', whether it is a QFlags or a container of Qt
+      ('QtPrivate::IsQFlags', 'QtPrivate::qIsQtRelocatableContainer'), and
+      'QMetaTypeId2<T>::IsBuiltIn' with the number of the type. Qt's
+      QMetaType holds no flag for a QFlags or a container, so no form
+      reading a QMetaType at run time gives Qt's answer for every type,
+      and Python has no single function to call. Edited by hand on
+      2026-12-12: the docstring says why and what would cover it.
+
+      What would cover it: a ritual for each type Python names,
+      'hasAlwaysBeenAbleToUseInternalSpace(QColor)', returning
+      'QVariant::Private::hasAlwaysBeenAbleToUseInternalSpace<QColor>()',
+      in the ritual file of the class of the type, as the rituals
+      'ritual_meta_type_<Class>' of RitualGenerator's MetaTypeExpert give
+      'QMetaType::fromType<T>()'; MetaTypeExpert would write one more for
+      each class it writes one for, over 100 rituals.
       """
       raise NotImplementedError(
           "'QVariant.Private.hasAlwaysBeenAbleToUseInternalSpace' has no "
-          "cute function yet. Qt's "
-          "'QVariant::Private::hasAlwaysBeenAbleToUseInternalSpace': a "
-          "template: a pattern and no single function.")
+          "cute function yet. Qt's 'template <typename T> static constexpr "
+          "bool QVariant::Private::hasAlwaysBeenAbleToUseInternalSpace()': "
+          "a template: a pattern and no single function. The compiler "
+          "answers it for one type at a time, from what only it knows of "
+          "the type (QTypeInfo<T>::isRelocatable, its size and alignment, "
+          "whether it is a scalar, a QFlags or a container of Qt, and "
+          "QMetaTypeId2<T>::IsBuiltIn), and no QMetaType holds all of it. "
+          "What would cover it: a ritual for each type, "
+          "'hasAlwaysBeenAbleToUseInternalSpace(QColor)', returning the "
+          "template for that type, written by RitualGenerator's "
+          "MetaTypeExpert beside each 'ritual_meta_type_<Class>'.")
 
   class PrivateShared(CuteMixin, metaclass=MetaCute):
     """
@@ -3111,22 +3146,28 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     ptr = self._memoryOf(ptr, None, True)
     return self.uglySide.call('ritual_ZN8QVariant4viewEiPv', type, ptr[0])
 
-  def data_ptr(self) -> Optional[Private]:
+  def data_ptr(self) -> Private:
     """
-    Calls Qt's 'DataPtr &QVariant::data_ptr()'.
+    Calls Qt's 'DataPtr &QVariant::data_ptr()': the QVariant::Private
+    inside this QVariant, where its value lives. Written by hand on
+    2026-12-12: the Private is the first member of the QVariant and sits
+    at its address, where '_cuteAt' finds this cute QVariant and gives it
+    back; the Private is read in place instead, as '_cuteInside' gives a
+    member, so a change made through it is a change of this QVariant, and
+    it holds this QVariant as long as it lives.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#data_ptr
 
     Returns
     -------
 
-    Optional[Private]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
+    Private
+      The cute object standing for the Private inside this QVariant,
+      which the QVariant keeps owning.
     """
     #  DataPtr &QVariant::data_ptr()
     address = self.uglySide.call('ritual_ZN8QVariant8data_ptrEv')
-    return QVariant.Private._cuteAt(address)
+    return QVariant.Private._cuteInside(address, self)
 
   def emplace(self, *args: Any) -> Any:
     """
@@ -3332,8 +3373,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     Gives a new QVariant holding a copy of a value, as Qt's template
     'QVariant QVariant::fromValue(const T &value)' does for the type of
     the value: Qt copies it in by the QMetaType of its type, so the box
-    holds what C++ would put in it. Written by hand: a template is no
-    single function the generator can call.
+    holds what C++ would put in it. Written by hand: a function template
+    is no single function RitualGenerator can write a ritual for.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#fromValue
 
@@ -3443,8 +3484,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     const': with no class, as it is, of the type the box says it holds;
     with a class, converted to it by Qt, by whatever the class or anyone
     taught Qt for that pair of types, as C++ does. Written by hand: a
-    template is no single function the generator can call; 'value<QColor>'
-    is 'value(QColor)'.
+    function template is no single function RitualGenerator can write a
+    ritual for; 'value<QColor>' is 'value(QColor)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#value
 

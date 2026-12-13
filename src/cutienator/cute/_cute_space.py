@@ -18,10 +18,11 @@ from . import DoorNumber, CuteFlags, CuteJoin, CuteNum
 from . import CuteLoadHook
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Dict, List, Optional, Tuple
+  from typing import Any, Callable, Dict, List, Optional, Sequence
+  from typing import Tuple
 
-#  The doors a call is passing through right now, for each thread apart;
-#  see 'CuteSpace._createDoor'.
+#  The tries the doors have under way, for each thread apart, the one
+#  begun last at the end; see 'CuteSpace._tryOnce'.
 _PASSING = threading.local()
 
 
@@ -83,6 +84,12 @@ class CuteSpace(ABCSpace):
 
   Last, a call no signature takes as it is, with members swapped or
   not, is tried as C++ would convert it unasked; see 'findImplicit'.
+  There a member is swapped for its number at a position of its own,
+  only where the signature takes a number and not the member, so a call
+  that gives one member to its own enum and another where a number is
+  taken, as 'headerData(0, Horizontal, DisplayRole)', is placed. Where
+  that conversion is the very call tried already, it is not tried
+  again: a function that refused the call would run twice.
 
   What to expect
   --------------
@@ -95,8 +102,13 @@ class CuteSpace(ABCSpace):
     declares a fallback of its own with '@overload.fallback'.
   - A call the door cannot place either is refused with
     'DispatchException', naming the call as it was written, members and
-    all. A try that comes back to the same door for the same object is
-    refused too, so a door never loops.
+    all. A try that no signature takes comes back to the door with the
+    very objects it was tried with, and is taken as not taken there, so
+    a door never loops; see '_tryOnce'.
+  - A call of the name made while a try runs, by the function it went
+    to or by Qt calling back, passes the door as any other call does,
+    on the same object too. A refusal raised inside the function a try
+    went to is no refusal of the try, and comes out as it is.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,6 +283,10 @@ class CuteSpace(ABCSpace):
 
     def door(*args: Any, **kwargs: Any) -> Any:
       owner = space.getCuteClass()
+      if doorKind is staticmethod:
+        receiver, given = owner, args
+      else:
+        receiver, given = args[0], args[1:]
       #  A signature that waits for a late class takes no call, and
       #  converts nothing, until the late class is made: it is made now,
       #  which has the dispatcher compiled again.
@@ -280,10 +296,6 @@ class CuteSpace(ABCSpace):
       #  through the function built there.
       dispatcher = getattr(dispatcher, 'getEmitFunction', lambda: (
           dispatcher))() or dispatcher
-      if doorKind is staticmethod:
-        receiver, given = owner, args
-      else:
-        receiver, given = args[0], args[1:]
       #  The dispatcher gives the function that takes the calls this door
       #  stands for: read through an object for the door that is an
       #  ordinary method, and through the class for the others. At a
@@ -293,42 +305,186 @@ class CuteSpace(ABCSpace):
       else:
         bound = dispatcher.__get__(None, owner)
       function = getattr(bound, '__func__', bound)
-      swapped, wasSwapped = [], False
+      #  A try of this door that no signature took comes back here with
+      #  the very objects it was tried with: it was not taken.
+      bounce = CuteSpace._findBounce(
+          door, function, receiver, given, kwargs)
+      if bounce is not None:
+        raise bounce
+      swapped = []
       for arg in given:
         if isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
-          arg, wasSwapped = DoorNumber(arg.value), True
+          arg = DoorNumber(arg.value)
         swapped.append(arg)
       #  The call is tried once more on the function as it is now, with
       #  each member swapped. With nothing swapped it is still tried:
       #  the function that sent it here may have been read off its
-      #  object before a class it waited for was made. A try that ends
-      #  at this very door again, for the same object, is refused.
-      try:
-        passing = _PASSING.doors
-      except AttributeError:
-        passing = _PASSING.doors = set()
-      mark = (door, id(receiver))
-      if mark in passing:
-        raise DispatchException(dispatcher, given, kwargs)
-      passing.add(mark)
-      try:
-        try:
-          return function(receiver, *swapped, **kwargs)
-        except DispatchException as dispatchException:
-          if dispatchException.dispatch is not dispatcher:
-            if dispatchException.dispatch is not getattr(
-                dispatcher, '__class_dispatcher__', None):
-              raise
-        #  Last, what C++ would convert unasked: see 'findImplicit'.
-        converted = CuteSpace.findImplicit(dispatcher, given)
-        if converted is not None:
-          return function(receiver, *converted, **kwargs)
-      finally:
-        passing.discard(mark)
+      #  object before a class it waited for was made.
+      taken, result = CuteSpace._tryOnce(
+          door, dispatcher, function, receiver, (*swapped,), kwargs)
+      if taken:
+        return result
+      #  Last, what C++ would convert unasked, each member swapped only
+      #  where a number is taken: see 'findImplicit'. Where that is the
+      #  very call just tried, it is not tried again: a function that
+      #  refuses the call it got, as a refusal of its own name for the
+      #  very objects it was given, would run twice.
+      converted = CuteSpace.findImplicit(dispatcher, given)
+      if converted is not None and not CuteSpace._isEqualCall(
+          converted, swapped):
+        taken, result = CuteSpace._tryOnce(
+            door, dispatcher, function, receiver, (*converted,), kwargs)
+        if taken:
+          return result
       #  The refusal names the call as it was written, members and all.
       raise DispatchException(dispatcher, given, kwargs)
 
     return door
+
+  @staticmethod
+  def _getTries() -> List[Tuple[Any, ...]]:
+    """
+    Gives the tries the doors have under way in this thread, the one
+    begun last at the end, making the list at the first asking. Each is
+    the door, the function tried, the object, the arguments and the
+    keywords it was tried with, and the refusal it raises when it comes
+    back; see '_tryOnce'.
+    """
+    try:
+      return _PASSING.tries
+    except AttributeError:
+      _PASSING.tries = []
+      return _PASSING.tries
+
+  @staticmethod
+  def _tryOnce(door: Callable, dispatcher: Any, function: Callable,
+               receiver: Any, tried: Tuple, kwargs: Dict[str, Any],
+               ) -> Tuple[bool, Any]:
+    """
+    Tries a call once more, from its door, on the function of the
+    dispatcher as it is now, and tells whether a signature took it, with
+    what it gave.
+
+    A call no signature takes goes to the door again, its fallback, with
+    the very objects it was tried with: '_findBounce' knows it there by
+    the try this puts on record while it runs, and raises the refusal
+    of the try, which this takes as 'not taken'. So does a refusal by
+    the dispatcher itself of exactly the call tried, as one with no
+    fallback for the way it was read raises. Anything else the try
+    raises comes out as it is: a refusal raised inside the function a
+    signature took, as by a call of the name inside it or inside a
+    function of Python that Qt calls back, is no refusal of the try.
+
+    Parameters
+    ----------
+
+    door : Callable
+      The door trying the call.
+
+    dispatcher : Any
+      The dispatcher of the name.
+
+    function : Callable
+      The function the dispatcher gives for the calls of the door.
+
+    receiver : Any
+      What the function is handed first: the object, or the class.
+
+    tried : Tuple
+      The arguments to try.
+
+    kwargs : Dict[str, Any]
+      The keywords of the call.
+
+    Returns
+    -------
+
+    Tuple[bool, Any]
+      True and what the function gave, or False and None when no
+      signature took the call.
+    """
+    refusal = DispatchException(dispatcher, tried, kwargs)
+    tries = CuteSpace._getTries()
+    tries.append((door, function, receiver, tried, kwargs, refusal))
+    try:
+      return True, function(receiver, *tried, **kwargs)
+    except DispatchException as dispatchException:
+      held = dispatchException.dispatch
+      if held is not dispatcher and held is not getattr(
+          dispatcher, '__class_dispatcher__', None):
+        raise
+      if not CuteSpace._isSameCall(
+          dispatchException.posArgs, dispatchException.keyArgs,
+          tried, kwargs):
+        raise
+    finally:
+      tries.pop()
+    return False, None
+
+  @staticmethod
+  def _findBounce(door: Callable, function: Callable, receiver: Any,
+                  given: Tuple, kwargs: Dict[str, Any],
+                  ) -> Optional[DispatchException]:
+    """
+    Gives the refusal of the try begun last in this thread when a call
+    reaching a door is that try come back, else None: the same door,
+    the function the dispatcher gives now the one tried, the same
+    object, the very same arguments and keywords. Nothing reaches a
+    door between a try and its coming back but what the dispatcher runs
+    to fit the arguments, which ends before, so it is the try begun
+    last.
+
+    A call of the name made inside the function a try went to is no
+    such thing. Given the very same objects, the function tried would
+    take it as it took the try, and it would not reach the door; given
+    other objects, or reaching it after the dispatcher was compiled
+    again, it is not the try, and passes the door as any call does.
+    """
+    tries = CuteSpace._getTries()
+    if not tries:
+      return None
+    triedDoor, triedFunction, triedReceiver, tried, keywords, refusal = (
+        tries[-1])
+    if triedDoor is not door or triedFunction is not function:
+      return None
+    if triedReceiver is not receiver:
+      return None
+    if not CuteSpace._isSameCall(given, kwargs, tried, keywords):
+      return None
+    return refusal
+
+  @staticmethod
+  def _isSameCall(args: Tuple, kwargs: Dict[str, Any], otherArgs: Tuple,
+                  otherKwargs: Dict[str, Any]) -> bool:
+    """Tells whether two calls hand over the very same objects, by
+    position and by keyword."""
+    if len(args) != len(otherArgs) or len(kwargs) != len(otherKwargs):
+      return False
+    for arg, other in zip(args, otherArgs):
+      if arg is not other:
+        return False
+    for key, value in kwargs.items():
+      if key not in otherKwargs or otherKwargs[key] is not value:
+        return False
+    return True
+
+  @staticmethod
+  def _isEqualCall(args: Sequence, otherArgs: Sequence) -> bool:
+    """
+    Tells whether two lists of arguments are the same call: as many,
+    and each the very object of the other, or of the same type and
+    equal to it, as the 'DoorNumber' of one member twice. The door
+    tries what 'findImplicit' gives only where it is not the call it
+    tried already.
+    """
+    if len(args) != len(otherArgs):
+      return False
+    for arg, other in zip(args, otherArgs):
+      if arg is other:
+        continue
+      if type(arg) is not type(other) or not arg == other:
+        return False
+    return True
 
   @staticmethod
   def makeLateClasses(owner: type, methodName: str) -> bool:
@@ -361,20 +517,56 @@ class CuteSpace(ABCSpace):
     return made
 
   @staticmethod
+  def findInPart(partName: str, dotted: str) -> Any:
+    """
+    Gives what the package of a part of Qt holds at a name Qt writes
+    with '::', given with dots, as 'QFont.Tag' of QtGui or
+    'Qt.FocusPolicy' of QtCore, read one name after the other as Python
+    reads it. The package is brought in if it is not yet.
+
+    A namespace of Qt that has the name of its part is the package of
+    that part itself, and no name inside it: 'QtConcurrent.Median' of
+    QtConcurrent is the 'Median' of the package 'cutienator.QtConcurrent',
+    and 'Qt3DCore.QEntity' of Qt3DCore the 'QEntity' of
+    'cutienator.Qt3DCore'. So the first name is left out where it is
+    the name of the part.
+
+    Parameters
+    ----------
+
+    partName : str
+      The part of Qt, as 'QtCore'.
+
+    dotted : str
+      The name Qt has, with dots for '::'.
+
+    Raises
+    ------
+
+    AttributeError
+      The package holds nothing at the name.
+    """
+    found = importlib.import_module('..%s' % partName, __package__)
+    words = dotted.split('.')
+    if words[0] == partName:
+      words = words[1:]
+    for word in words:
+      found = getattr(found, word)
+    return found
+
+  @staticmethod
   def _bringLateClass(lateName: str) -> bool:
     """
     Asks the parts of Qt, in their order, for the class a late name
     names, which makes it, and tells whether one had it. A name with a
     part before a colon, as 'QtCharts:QBarSeries', is asked of that
     part alone; a dotted one, as 'Qt3DCore.QEntity', is read one name
-    after the other, as Python reads it.
+    after the other; see 'findInPart'.
     """
     partName, _, dotted = lateName.rpartition(':')
     for partName in (partName,) if partName else Rituals.getComponents():
-      found = importlib.import_module('..%s' % partName, __package__)
       try:
-        for word in dotted.split('.'):
-          found = getattr(found, word)
+        CuteSpace.findInPart(partName, dotted)
       except AttributeError:
         continue
       return True
@@ -391,7 +583,10 @@ class CuteSpace(ABCSpace):
     argument is made one by calling the class with it. C++ makes one
     such object for an argument at most, and so does this. The first
     signature, in the order the dispatcher has them, that every
-    argument then fits is the one taken.
+    argument then fits is the one taken. A member of an enum, a value of
+    flags or a join of them is swapped for its number, 'DoorNumber', at
+    each position whose type takes the number and not the member, and
+    kept as it is at the others; see '_fitImplicit'.
 
     Parameters
     ----------
@@ -425,7 +620,15 @@ class CuteSpace(ABCSpace):
     whether it was made anew, or None when it does not fit: itself when
     it is of the type or the type takes it as it is, as a number Qt gave
     a name where an enum is taken; else an object of the type made of
-    it, when the type names it in '__implicit_from__'.
+    it, when the type names it in '__implicit_from__'; else, for a
+    member of an enum, a value of flags or a join of them, its number,
+    'DoorNumber', when the type takes that number, as 'int' does.
+
+    So a member is swapped for its number only where the signature
+    takes a number and not the member: in 'headerData(0, Horizontal,
+    DisplayRole)' the role is swapped and 'Horizontal' is handed in as
+    it is, to the parameter of its own enum, which refuses a number
+    that came off a member.
     """
     if isinstance(arg, wanted):
       return arg, False
@@ -439,6 +642,15 @@ class CuteSpace(ABCSpace):
     sources = wanted.__dict__.get('__implicit_from__', ())
     if CuteSpace._isImplicitSource(arg, sources):
       return wanted(arg), True
+    if not isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
+      return None
+    number = DoorNumber(arg.value)
+    if isinstance(number, wanted) or wanted is float:
+      return number, True
+    if cast is not None:
+      value = cast(number)
+      if value is not NotImplemented:
+        return value, True
     return None
 
   @staticmethod
@@ -457,7 +669,7 @@ class CuteSpace(ABCSpace):
       if cls.__dict__.get('__qt_class__', None) in sources:
         return True
     if isinstance(arg, (CuteNum, CuteFlags)):
-      return type(arg).__qualname__ in sources
+      return type(arg).getQtName() in sources
     return type(arg) is int and 'float' in sources
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

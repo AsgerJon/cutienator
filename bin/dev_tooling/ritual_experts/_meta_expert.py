@@ -43,7 +43,7 @@ class MetaExpert(ReachExpert):
   writes them: the lines under 'signals:' and 'Q_SIGNALS:' are
   signals, as 'HeaderReader.getSignalLines' has them, and those under
   'slots:' and 'Q_SLOTS:', or marked 'Q_SLOT' or 'Q_INVOKABLE' on the
-  line or the line before, are slots and invokable functions.
+  line, or alone on the line before, are slots and invokable functions.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -61,6 +61,11 @@ class MetaExpert(ReachExpert):
       r'|(?:public\s+|protected\s+|private\s+)?(?:Q_SIGNALS|signals)\s*:'
       r'|\};)')
   __invokable_marks__ = re.compile(r'\b(?:Q_INVOKABLE|Q_SLOT)\b')
+  #  A line holding the mark alone, as Qt may write it over the function
+  #  it marks, with the revision the function came in beside it.
+  __lone_mark__ = re.compile(
+      r'\s*(?:Q_REVISION\([^)]*\)\s*)?(?:Q_INVOKABLE|Q_SLOT)'
+      r'(?:\s*Q_REVISION\([^)]*\))?\s*')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,8 +92,10 @@ class MetaExpert(ReachExpert):
         inside = False
       elif inside or cls.__invokable_marks__.search(line):
         found.add(number)
-      elif number > 1 and cls.__invokable_marks__.search(lines[number - 2]):
-        #  The mark alone on the line before the function.
+      elif number > 1 and cls.__lone_mark__.fullmatch(lines[number - 2]):
+        #  The mark alone on the line before the function; a line after a
+        #  whole declaration marked, as 'Q_INVOKABLE void reset();', is
+        #  not marked by it.
         found.add(number)
     cls.__invokable_lines__[headerPath] = frozenset(found)
     return cls.__invokable_lines__[headerPath]

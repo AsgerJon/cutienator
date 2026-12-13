@@ -6,6 +6,9 @@ QWindow binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qwindow.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
 #  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
+#  function nativeEvent alone, which '__virtual_functions__' holds as well
+#  and the Cute++ class takes.
 from __future__ import annotations
 
 import ctypes
@@ -279,16 +282,6 @@ class QWindow(QObject, QSurface):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindow'
-
-  #  The functions Qt calls itself that QWindow is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'nativeEvent': (
-          'bool QWindow::nativeEvent(const QByteArray &, void *, qintptr *)',
-      ),
-  }
 
   #  The functions Qt calls itself that QWindow is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls

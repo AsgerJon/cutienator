@@ -4,7 +4,10 @@ QDesignerWidgetBoxInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractwidgetbox.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractwidgetbox.h, Qt 6.12.0. Changes made here are lost,
+#  save 'Category.__doc__', 'Category.widget', 'Category.addWidget',
+#  'Category.removeWidget', 'Category._checkPlace', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..QtCore import Qt, QList
 from ..QtWidgets import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
   from . import QDesignerDnDItemInterface
@@ -102,21 +105,14 @@ class QDesignerWidgetBoxInterface(QWidget):
     -----------
 
     Every function of Qt's QDesignerWidgetBoxInterface::Category that has a
-    ritual and that Python can call so far, 7 names in all: 'name',
-    'setName', 'widgetCount', 'removeWidget', 'type', 'setType', 'isNull'. It
-    can be made from Python, in 2 ways; see '__init__'.
+    ritual and that Python can call so far, 9 names in all: 'name',
+    'setName', 'widgetCount', 'widget', 'removeWidget', 'addWidget', 'type',
+    'setType', 'isNull'. It can be made from Python, in 2 ways; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'Widget QDesignerWidgetBoxInterface::Category::widget(int idx)
-      const': gives 'QDesignerWidgetBoxInterface::Widget', which stands
-      beside this class inside 'QDesignerWidgetBoxInterface' and cannot be
-      named from here.
-    - Qt's 'void QDesignerWidgetBoxInterface::Category::addWidget(const
-      Widget &awidget)': names 'QDesignerWidgetBoxInterface::Widget', which
-      stands beside this class inside 'QDesignerWidgetBoxInterface' and
-      cannot be named from here.
     - Qt's 'QDesignerWidgetBoxInterface::Category::~Category()': the
       destructor: Python removes its C++
       QDesignerWidgetBoxInterface::Category by it, and has no other use for
@@ -135,9 +131,14 @@ class QDesignerWidgetBoxInterface(QWidget):
     - A function giving a QDesignerWidgetBoxInterface::Category back gives a
       copy the ritual made for Python, in a new cute
       QDesignerWidgetBoxInterface::Category.
-    - Each name of Qt's QDesignerWidgetBoxInterface::Category that has no
-      cute function yet, 'addWidget', 'widget', holds a function that raises
-      'NotImplementedError', and its docstring says why.
+    - 'widget', 'addWidget' and 'removeWidget' are written by hand on
+      2026-12-12. 'widget' and 'addWidget' name
+      'QDesignerWidgetBoxInterface.Widget', the class beside this one, which
+      ClassGenerator cannot name from here: 'addWidget' names it by
+      'WAIT', and worktoy puts the class in its place once it is made,
+      further down this file. 'widget' and 'removeWidget' refuse a place
+      the category does not have with 'IndexError' before C++: Qt reads
+      and removes at it unchecked, which ends the program.
     """
 
     #  The enums Qt writes inside QDesignerWidgetBoxInterface::Category, each
@@ -413,6 +414,7 @@ class QDesignerWidgetBoxInterface(QWidget):
       """
       Calls Qt's 'void
       QDesignerWidgetBoxInterface::Category::removeWidget(int idx)'.
+      Written by hand on 2026-12-12: the place is checked first.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdesignerwidgetboxinterface-category.html
@@ -421,45 +423,110 @@ class QDesignerWidgetBoxInterface(QWidget):
       ----------
 
       idx : int
-        Passed on as it is.
+        Passed on as it is: a place the category has, from 0 to one less
+        than 'widgetCount()'.
+
+      Raises
+      ------
+
+      IndexError
+        The category has no widget at 'idx', a negative place among them.
+        Qt removes at it unchecked, which ends the program, so it never
+        reaches C++.
       """
       #  void QDesignerWidgetBoxInterface::Category::removeWidget(int idx)
+      self._checkPlace('removeWidget', idx)
       self.uglySide.call(
           'ritual_ZN27QDesignerWidgetBoxInterface8Category12removeWidgetEi',
           idx,
       )
 
-    @staticmethod
-    def addWidget(*__, **_) -> Never:
+    @overload(WAIT['QDesignerWidgetBoxInterface.Widget'])
+    def addWidget(self, awidget: QDesignerWidgetBoxInterface.Widget) -> None:
       """
-      Qt's 'void QDesignerWidgetBoxInterface::Category::addWidget(const
-      Widget &awidget)': names 'QDesignerWidgetBoxInterface::Widget', which
-      stands beside this class inside 'QDesignerWidgetBoxInterface' and
-      cannot be named from here.
-      """
-      raise NotImplementedError(
-          "'QDesignerWidgetBoxInterface.Category.addWidget' has no cute "
-          "function yet. Qt's 'void "
-          "QDesignerWidgetBoxInterface::Category::addWidget(const Widget "
-          "&awidget)': names 'QDesignerWidgetBoxInterface::Widget', which "
-          "stands beside this class inside 'QDesignerWidgetBoxInterface' "
-          "and cannot be named from here.")
+      Calls Qt's 'void QDesignerWidgetBoxInterface::Category::addWidget(const
+      Widget &awidget)': the category holds a copy of the widget after its
+      last one. Written by hand on 2026-12-12, on the ritual
+      RitualGenerator writes.
 
-    @staticmethod
-    def widget(*__, **_) -> Never:
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesignerwidgetboxinterface-category.html
+
+      Parameters
+      ----------
+
+      awidget : QDesignerWidgetBoxInterface.Widget
+        Passed on as a value: Qt copies the C++
+        QDesignerWidgetBoxInterface::Widget, which stays Python's own.
       """
-      Qt's 'Widget QDesignerWidgetBoxInterface::Category::widget(int idx)
-      const': gives 'QDesignerWidgetBoxInterface::Widget', which stands
-      beside this class inside 'QDesignerWidgetBoxInterface' and cannot be
-      named from here.
+      #  void QDesignerWidgetBoxInterface::Category::addWidget(const Widget
+      #      &awidget)
+      self.uglySide.call(
+          'ritual_ZN27QDesignerWidgetBoxInterface8Category9addWidgetERKNS_6'
+          'WidgetE',
+          self._valueOf(awidget),
+      )
+
+    @overload(int)
+    def widget(self, idx: int) -> QDesignerWidgetBoxInterface.Widget:
       """
-      raise NotImplementedError(
-          "'QDesignerWidgetBoxInterface.Category.widget' has no cute "
-          "function yet. Qt's 'Widget "
-          "QDesignerWidgetBoxInterface::Category::widget(int idx) const': "
-          "gives 'QDesignerWidgetBoxInterface::Widget', which stands beside "
-          "this class inside 'QDesignerWidgetBoxInterface' and cannot be "
-          "named from here.")
+      Calls Qt's 'Widget QDesignerWidgetBoxInterface::Category::widget(int
+      idx) const'. Written by hand on 2026-12-12, on the ritual
+      RitualGenerator writes.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesignerwidgetboxinterface-category.html
+
+      Parameters
+      ----------
+
+      idx : int
+        Passed on as it is: a place the category has, from 0 to one less
+        than 'widgetCount()'.
+
+      Returns
+      -------
+
+      QDesignerWidgetBoxInterface.Widget
+        A new cute QDesignerWidgetBoxInterface.Widget around the copy Qt
+        gave back. Python owns it.
+
+      Raises
+      ------
+
+      IndexError
+        The category has no widget at 'idx', a negative place among them.
+        Qt reads at it unchecked, which ends the program, so it never
+        reaches C++.
+      """
+      #  Widget QDesignerWidgetBoxInterface::Category::widget(int idx) const
+      self._checkPlace('widget', idx)
+      address = self.uglySide.call(
+          'ritual_ZNK27QDesignerWidgetBoxInterface8Category6widgetEi', idx,
+      )
+      return QDesignerWidgetBoxInterface.Widget._cuteOwning(address)
+
+    def _checkPlace(self, name: str, idx: int) -> None:
+      """
+      Refuses a place the category has no widget at, for 'widget' and
+      'removeWidget', written by hand on 2026-12-12: Qt's own read
+      'm_widget_list.at(idx)' and 'm_widget_list.removeAt(idx)' unchecked,
+      and a place out of the list ends the program.
+
+      Raises
+      ------
+
+      IndexError
+        'idx' is negative, or not less than 'widgetCount()'.
+      """
+      count = self.widgetCount()
+      if 0 <= idx < count:
+        return
+      infoSpec = """'%s' takes the place of a widget the category
+      holds, counted from 0, and the category holds %d widgets, none at
+      %d."""
+      info = infoSpec % (name, count, idx)
+      raise IndexError(' '.join(info.split()))
 
   class Widget(CuteMixin, metaclass=MetaCute):
     """

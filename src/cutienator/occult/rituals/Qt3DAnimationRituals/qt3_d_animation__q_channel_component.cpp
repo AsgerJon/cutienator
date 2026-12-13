@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DAnimation/qchannelcomponent.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DAnimation/qchannelcomponent.h, Qt 6.12.0. Changes made here are lost,
+//  save 'ritual_cute_channel_component_key_frame_at', for
+//  QChannelComponent.__getitem__, and
+//  'ritual_cute_channel_component_reverse_iterator_at', '_minus', '_equal',
+//  '_step' and '_plus', for QChannelComponent.const_reverse_iterator,
+//  written by hand on 2026-12-12 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qchannelcomponent.h>
 #include <QtCore/qstring.h>
 #include <Qt3DAnimation/qkeyframe.h>
@@ -193,4 +199,80 @@ void ritual_drop_Qt3DAnimation_QChannelComponent__Qt3DAnimation_QChannelComponen
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_Qt3DAnimation_QChannelComponent() {
   return new QMetaType(QMetaType::fromType<Qt3DAnimation::QChannelComponent>());
+}
+
+//  Added by hand on 2026-12-12, for QChannelComponent.__getitem__ and so for
+//  its '__iter__' and '__reversed__': the key frame at a place, as C++ reads
+//  it through Qt's public 'const_iterator
+//  Qt3DAnimation::QChannelComponent::begin() const', a 'const QKeyFrame *'
+//  to the first of the 'keyFrameCount()' of them, which Qt keeps one after
+//  another in a QList: 'begin()[index]', copied for Python, which owns the
+//  copy. Python checks the place is one from 0 up to below the count before
+//  it calls this, as C++ would read past the list for any other.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QKeyFrame *ritual_cute_channel_component_key_frame_at(
+    const Qt3DAnimation::QChannelComponent *self,
+    int index) {
+  return new Qt3DAnimation::QKeyFrame(self->begin()[index]);
+}
+
+//  Added by hand on 2026-12-12, for the cute class
+//  QChannelComponent.const_reverse_iterator, Python's side of Qt's
+//  'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which rbegin,
+//  rend, crbegin and crend give: C++'s
+//  'std::reverse_iterator<const QKeyFrame *>', which stands at a key frame
+//  and goes from the last to the first. Each ritual is one operator C++
+//  writes on such an iterator, on one the rituals of rbegin and the like
+//  made with 'new', which the 'ritual_drop_' ritual of the iterator above
+//  removes. Nothing is checked here, as in C++: Python reads no further than
+//  'crend()'.
+
+//  reference reverse_iterator::operator[](difference_type n) const: a copy
+//  of the key frame 'n' steps on from where the iterator stands, which
+//  Python owns; with 0, C++'s '*it'.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QKeyFrame *ritual_cute_channel_component_reverse_iterator_at(
+    const Qt3DAnimation::QChannelComponent::const_reverse_iterator *self,
+    qsizetype n) {
+  return new Qt3DAnimation::QKeyFrame((*self)[n]);
+}
+
+//  difference_type operator-(const reverse_iterator &x, const
+//      reverse_iterator &y): how many steps 'y' takes to stand where 'x'
+//  stands.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_channel_component_reverse_iterator_minus(
+    const Qt3DAnimation::QChannelComponent::const_reverse_iterator *x,
+    const Qt3DAnimation::QChannelComponent::const_reverse_iterator *y) {
+  return *x - *y;
+}
+
+//  bool operator==(const reverse_iterator &x, const reverse_iterator &y)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_channel_component_reverse_iterator_equal(
+    const Qt3DAnimation::QChannelComponent::const_reverse_iterator *x,
+    const Qt3DAnimation::QChannelComponent::const_reverse_iterator *y) {
+  return *x == *y;
+}
+
+//  reverse_iterator &reverse_iterator::operator+=(difference_type n): 'n'
+//  steps on, back with 'n' below 0, as 'operator-=(-n)'; '++' is 1, '--'
+//  is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_channel_component_reverse_iterator_step(
+    Qt3DAnimation::QChannelComponent::const_reverse_iterator *self,
+    qsizetype n) {
+  *self += n;
+}
+
+//  reverse_iterator reverse_iterator::operator+(difference_type n) const:
+//  a new iterator 'n' steps on, back with 'n' below 0, as 'operator-(-n)',
+//  which the 'ritual_drop_' ritual above removes.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelComponent::const_reverse_iterator *
+ritual_cute_channel_component_reverse_iterator_plus(
+    const Qt3DAnimation::QChannelComponent::const_reverse_iterator *self,
+    qsizetype n) {
+  return new Qt3DAnimation::QChannelComponent::const_reverse_iterator(
+      *self + n);
 }

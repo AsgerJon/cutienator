@@ -65,13 +65,13 @@ class TestStubsByHandG28QtTaskTree(BaseTest):
 
   def _sync(self, seen: list, word: str) -> Any:
     """Gives a QSyncTask noting 'word' in 'seen' when it runs."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     return QtTaskTree.QSyncTask(lambda: seen.append(word))
 
   def _thenItem(self, seen: list) -> Any:
     """Gives the cute ThenItem of 'If(sync) >> Then{}'."""
     from cutienator.cute import CuteMixin
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     ifItem = QtTaskTree.If(self._sync(seen, 'if'))
     ifAddress = self._orSkip(lambda: CuteMixin._valueOf(ifItem))
     address = self._call(
@@ -82,7 +82,7 @@ class TestStubsByHandG28QtTaskTree(BaseTest):
 
   def test_one_branch(self) -> None:
     """'If >> Then' holds one branch: a condition and a body."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     thenItem = self._thenItem(seen)
     found = self._orSkip(thenItem.conditions)
@@ -110,7 +110,7 @@ class TestStubsByHandG28QtTaskTree(BaseTest):
   def test_two_branches(self) -> None:
     """'If >> Then >> ElseIf >> Then' holds two branches, in order."""
     from cutienator.cute import CuteMixin
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     first = self._thenItem(seen)
     self._orSkip(first.conditions)

@@ -1,0 +1,4327 @@
+{
+ "comesBack": [
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "backgroundBrush"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "clipPath"
+  ],
+  [
+   "QtGui",
+   "QTextItem",
+   "text"
+  ],
+  [
+   "QtNetwork",
+   "QFormDataBuilder",
+   "buildMultiPart"
+  ]
+ ],
+ "ends": [
+  [
+   "Qt3DCore",
+   "QAspectEngine",
+   "processFrame",
+   "ends: signal 11"
+  ],
+  [
+   "QtCanvasPainter",
+   "QCanvasPainter",
+   "reset",
+   "ends: signal 11"
+  ],
+  [
+   "QtCanvasPainter",
+   "QCanvasPainter",
+   "resetClipping",
+   "ends: signal 11"
+  ],
+  [
+   "QtCanvasPainter",
+   "QCanvasRhiPaintDriver",
+   "renderPaint",
+   "ends: signal 11"
+  ],
+  [
+   "QtCanvasPainter",
+   "QCanvasRhiPaintDriver",
+   "resetForNewFrame",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QAnyStringView",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QAnyStringView",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QByteArray",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QByteArray",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QByteArrayView",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QByteArrayView",
+   "first",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QByteArrayView",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QByteArrayView",
+   "last",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborArray",
+   "pop_back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborArray",
+   "pop_front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborArray",
+   "removeFirst",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborArray",
+   "removeLast",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborArray",
+   "takeFirst",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborArray",
+   "takeLast",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborMap.ConstIterator",
+   "key",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborMap.Iterator",
+   "key",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborStreamReader",
+   "enterContainer",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "concrete",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isBool",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isByteArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isContainer",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isDateTime",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isDouble",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isFalse",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isInteger",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isInvalid",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isMap",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isNull",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isRegularExpression",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isSimpleType",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isString",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isTag",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isTrue",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isUndefined",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isUrl",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "isUuid",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "tag",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "taggedValue",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toBool",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toByteArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toCbor",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toDateTime",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toDiagnosticNotation",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toDouble",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toInteger",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toJsonValue",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toMap",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toRegularExpression",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toSimpleType",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toString",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toStringView",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toUrl",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toUuid",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "toVariant",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCborValueConstRef",
+   "type",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QCommandLineParser",
+   "showHelp",
+   "ends: code 0 before the call was over"
+  ],
+  [
+   "QtCore",
+   "QCommandLineParser",
+   "showVersion",
+   "ends: code 0 before the call was over"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "absoluteFilePath",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "absolutePath",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "baseName",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "bundleName",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "canonicalFilePath",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "completeBaseName",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "completeSuffix",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "exists",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "fileInfo",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "fileName",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "filePath",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isDir",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isExecutable",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isFile",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isHidden",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isReadable",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isSymLink",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "isWritable",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "size",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QDirListing.DirEntry",
+   "suffix",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QException",
+   "raise_",
+   "ends: signal 6"
+  ],
+  [
+   "QtCore",
+   "QJsonObject.const_iterator",
+   "key",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QJsonObject.const_iterator",
+   "keyView",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QJsonObject.iterator",
+   "key",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QJsonObject.iterator",
+   "keyView",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QLatin1String",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QLatin1String",
+   "first",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QLatin1String",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QLatin1String",
+   "last",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMessageLogger",
+   "fatal",
+   "ends: signal 6"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod",
+   "nameView",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod.Data",
+   "argc",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod.Data",
+   "flags",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod.Data",
+   "metaTypeOffset",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod.Data",
+   "name",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod.Data",
+   "parameters",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaMethod.Data",
+   "tag",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "classInfoCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "className",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "constructorCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "enumeratorCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "metaType",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "methodCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "propertyCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QMetaObject",
+   "userProperty",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QString",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QString",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QStringView",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QStringView",
+   "first",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QStringView",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QStringView",
+   "last",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore",
+   "QThread",
+   "start",
+   "ends: signal 6"
+  ],
+  [
+   "QtCore5Compat",
+   "QStringRef",
+   "back",
+   "ends: signal 11"
+  ],
+  [
+   "QtCore5Compat",
+   "QStringRef",
+   "front",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "axes",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "barSeriesMargin",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "barSpacing",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "barThickness",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "columnAxis",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "floorLevel",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "isBarSpacingRelative",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "isMultiSeriesUniform",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "primarySeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "rowAxis",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "selectedSeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "seriesList",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DBars",
+   "valueAxis",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DScatter",
+   "axes",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DScatter",
+   "axisX",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DScatter",
+   "axisY",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DScatter",
+   "axisZ",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DScatter",
+   "selectedSeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DScatter",
+   "seriesList",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "axes",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "axisX",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "axisY",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "axisZ",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "flipHorizontalGrid",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "selectedSeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "Q3DSurface",
+   "seriesList",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "QCustom3DLabel",
+   "*",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "QLogValue3DAxisFormatter",
+   "recalculate",
+   "ends: signal 11"
+  ],
+  [
+   "QtDataVisualization",
+   "QValue3DAxisFormatter",
+   "recalculate",
+   "ends: signal 11"
+  ],
+  [
+   "QtDesigner",
+   "QDesignerFormEditorInterface",
+   "pluginInstances",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QBarDataProxy",
+   "resetArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QGraphsTheme",
+   "handleBaseColorUpdate",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QGraphsTheme",
+   "handleBaseGradientUpdate",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QHeightMapSurfaceDataProxy",
+   "handlePendingResolve",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QLogValue3DAxisFormatter",
+   "recalculate",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QPieModelMapper",
+   "onSliceLabelChanged",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QPieModelMapper",
+   "onSliceValueChanged",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QScatterDataProxy",
+   "resetArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QSurfaceDataProxy",
+   "resetArray",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphs",
+   "QValue3DAxisFormatter",
+   "recalculate",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "axes",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "barSeriesMargin",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "barSpacing",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "barThickness",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "columnAxis",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "floorLevel",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "isBarSpacingRelative",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "isMultiSeriesUniform",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "primarySeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "rowAxis",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "selectedSeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "seriesList",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DBarsWidgetItem",
+   "valueAxis",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DScatterWidgetItem",
+   "axes",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DScatterWidgetItem",
+   "axisX",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DScatterWidgetItem",
+   "axisY",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DScatterWidgetItem",
+   "axisZ",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DScatterWidgetItem",
+   "selectedSeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DScatterWidgetItem",
+   "seriesList",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "axes",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "axisX",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "axisY",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "axisZ",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "flipHorizontalGrid",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "selectedSeries",
+   "ends: signal 11"
+  ],
+  [
+   "QtGraphsWidgets",
+   "Q3DSurfaceWidgetItem",
+   "seriesList",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QEventPoint",
+   "lastNormalizedPos",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QEventPoint",
+   "normalizedPos",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QEventPoint",
+   "normalizedPosition",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QEventPoint",
+   "startNormalizedPos",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLExtraFunctions",
+   "glBlendBarrier",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLExtraFunctions",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLExtraFunctions",
+   "glGetGraphicsResetStatus",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLExtraFunctions",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLExtraFunctions",
+   "glPopDebugGroup",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLExtraFunctions",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLFunctions",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLFunctions",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLFunctions",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLFunctions",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLFunctions",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QOpenGLFunctions",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "brush",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "brushNeedsResolving",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "clipRegion",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "font",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "pen",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QPaintEngineState",
+   "penNeedsResolving",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextBlock",
+   "textDirection",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextBlock.iterator",
+   "fragment",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextCharFormat",
+   "fontFamily",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextCursor",
+   "document",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "ascent",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "descent",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "format",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "formatIndex",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "height",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "rect",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "textDirection",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "textPosition",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextInlineObject",
+   "width",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextItem",
+   "font",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLayout",
+   "createLine",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLayout",
+   "endLayout",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "ascent",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "cursorToX",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "descent",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "glyphRuns",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "height",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "horizontalAdvance",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "leading",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "leadingIncluded",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "naturalTextRect",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "naturalTextWidth",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "position",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "rect",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "textLength",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "textStart",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "width",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "x",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextLine",
+   "y",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "begin",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "column",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "columnSpan",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "end",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "firstCursorPosition",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "firstPosition",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "format",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "lastCursorPosition",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "lastPosition",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "row",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "rowSpan",
+   "ends: signal 11"
+  ],
+  [
+   "QtGui",
+   "QTextTableCell",
+   "tableCellFormatIndex",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "body",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "headers",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "localAddress",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "localPort",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "method",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "query",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "remoteAddress",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "remotePort",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "sslConfiguration",
+   "ends: signal 11"
+  ],
+  [
+   "QtHttpServer",
+   "QHttpServerRequest",
+   "url",
+   "ends: signal 11"
+  ],
+  [
+   "QtMultimedia",
+   "QCamera",
+   "exposureTime",
+   "ends: signal 11"
+  ],
+  [
+   "QtNetwork",
+   "QNetworkProxy",
+   "headers",
+   "ends: signal 11"
+  ],
+  [
+   "QtNetwork",
+   "QNetworkProxy",
+   "rawHeaderList",
+   "ends: signal 11"
+  ],
+  [
+   "QtNetwork",
+   "QSslSocket",
+   "startServerEncryption",
+   "ends: signal 11"
+  ],
+  [
+   "QtNetwork",
+   "QTcpServer",
+   "pauseAccepting",
+   "ends: signal 11"
+  ],
+  [
+   "QtNetwork",
+   "QTcpServer",
+   "resumeAccepting",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFramebufferObject",
+   "hasOpenGLFramebufferObjects",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_0",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_1",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_2",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_3",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_4",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_1_5",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_0",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_2_1",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_0",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_1",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_2_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_3_3_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_0_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_1_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_2_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_3_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPopDebugGroup",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glPopDebugGroup",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_4_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glEnd",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glEndList",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glGetGraphicsResetStatus",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glGetPolygonStipple",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glInitNames",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glLoadIdentity",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPopAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPopClientAttrib",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPopDebugGroup",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPopMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPopName",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glPushMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "glTextureBarrier",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Compatibility",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glCreateProgram",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glEndConditionalRender",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glEndTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glFinish",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glFlush",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glGetError",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glGetGraphicsResetStatus",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glPauseTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glPopDebugGroup",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glReleaseShaderCompiler",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glResumeTransformFeedback",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "glTextureBarrier",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLFunctions_4_5_Core",
+   "initializeOpenGLFunctions",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLShaderProgram",
+   "maxGeometryOutputVertices",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLShaderProgram",
+   "patchVertexCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLShaderProgram",
+   "release",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimeMonitor",
+   "isResultAvailable",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimeMonitor",
+   "recordSample",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "*",
+   "ends: signal 6"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "begin",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "create",
+   "ends: signal 6"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "destroy",
+   "ends: signal 6"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "end",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "isCreated",
+   "ends: signal 6"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "isResultAvailable",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "metaObject",
+   "ends: signal 6"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "objectId",
+   "ends: signal 6"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "recordTimestamp",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "waitForResult",
+   "ends: signal 11"
+  ],
+  [
+   "QtOpenGL",
+   "QOpenGLTimerQuery",
+   "waitForTimestamp",
+   "ends: signal 11"
+  ],
+  [
+   "QtProtobuf",
+   "QProtobufRepeatedIterator",
+   "addNext",
+   "ends: signal 11"
+  ],
+  [
+   "QtProtobuf",
+   "QProtobufRepeatedIterator",
+   "next",
+   "ends: signal 11"
+  ],
+  [
+   "QtProtobuf",
+   "QProtobufRepeatedIterator",
+   "push",
+   "ends: signal 11"
+  ],
+  [
+   "QtQml",
+   "QQmlEngine",
+   "urlInterceptor",
+   "ends: signal 11"
+  ],
+  [
+   "QtQml",
+   "QQmlIncubationController",
+   "engine",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "accessSemantics",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "baseType",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "baseTypeName",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "filePath",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "idSourceLocation",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "internalId",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "isComposite",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "isFileRootComponent",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "ownMethods",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "ownPropertyBindings",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "parentScope",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "scopeType",
+   "ends: signal 11"
+  ],
+  [
+   "QtQmlCompiler",
+   "Element",
+   "sourceLocation",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "combinedMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "determinant",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "devicePixelRatio",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "deviceRect",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "modelViewMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "opacity",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "projectionMatrix",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "projectionMatrixCount",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "uniformData",
+   "ends: signal 11"
+  ],
+  [
+   "QtQuick",
+   "QSGMaterialShader.RenderState",
+   "viewportRect",
+   "ends: signal 11"
+  ],
+  [
+   "QtSql",
+   "QSqlQueryModel",
+   "endInsertColumns",
+   "ends: signal 11"
+  ],
+  [
+   "QtSql",
+   "QSqlQueryModel",
+   "endInsertRows",
+   "ends: signal 11"
+  ],
+  [
+   "QtSql",
+   "QSqlQueryModel",
+   "endRemoveColumns",
+   "ends: signal 11"
+  ],
+  [
+   "QtSql",
+   "QSqlQueryModel",
+   "endRemoveRows",
+   "ends: signal 11"
+  ],
+  [
+   "QtSvg",
+   "QSvgRenderer",
+   "animationDuration",
+   "ends: signal 11"
+  ],
+  [
+   "QtSvg",
+   "QSvgRenderer",
+   "currentFrame",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandBufferRef",
+   "lockNativeBuffer",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandCompositor",
+   "processWaylandEvents",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandOutput",
+   "initialize",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandQuickItem",
+   "lower",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandQuickItem",
+   "raise_",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandQuickOutput",
+   "initialize",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandQuickOutput",
+   "update",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandSurface",
+   "destroy",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandSurface",
+   "resource",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandSurface",
+   "sendFrameCallbacks",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandSurface",
+   "updateSelection",
+   "ends: signal 11"
+  ],
+  [
+   "QtWaylandCompositor",
+   "QWaylandWlShellSurface",
+   "ping",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineDesktopMediaRequest",
+   "cancel",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineDesktopMediaRequest",
+   "screensModel",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineDesktopMediaRequest",
+   "windowsModel",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineFullScreenRequest",
+   "accept",
+   "ends: signal 6"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineFullScreenRequest",
+   "reject",
+   "ends: signal 6"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineRegisterProtocolHandlerRequest",
+   "accept",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineRegisterProtocolHandlerRequest",
+   "origin",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineRegisterProtocolHandlerRequest",
+   "reject",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineCore",
+   "QWebEngineRegisterProtocolHandlerRequest",
+   "scheme",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebEngineWidgets",
+   "QWebEngineView",
+   "createStandardContextMenu",
+   "ends: signal 11"
+  ],
+  [
+   "QtWebView",
+   "QWebView",
+   "*",
+   "ends: signal 6"
+  ],
+  [
+   "QtXml",
+   "QDomAttr",
+   "ownerElement",
+   "ends: signal 11"
+  ]
+ ],
+ "hangs": [
+  [
+   "QtCore",
+   "QFutureInterfaceBase",
+   "waitForFinished",
+   "hangs"
+  ],
+  [
+   "QtCore",
+   "QSemaphore",
+   "acquire",
+   "hangs"
+  ]
+ ],
+ "qt": "6.12.0",
+ "refused": [],
+ "system": "Linux"
+}

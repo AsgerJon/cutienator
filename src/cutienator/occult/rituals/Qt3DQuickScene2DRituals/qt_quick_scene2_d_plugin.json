@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by hand on 2026-12-12 from",
+    "Qt3DQuickScene2D/qtquickscene2dplugin.h and",
+    "qtquickscene2dplugin.cpp, Qt 6.12.0, from Qt's source, in the",
+    "place of the stand-in ClassGenerator wrote, and kept by hand; see",
+    "bin/dev_tooling/by_hand.txt. Kept as it is when RitualGenerator runs",
+    "again."
+  ],
+  "parts first": [
+    "Qt3DQuickScene2D", "Qt3DCore", "Qt3DQuick", "Qt3DRender", "QtCore",
+    "QtGui", "QtQml", "QtConcurrent", "QtNetwork", "QtQuick", "QtOpenGL",
+    "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZNK20QtQuickScene2DPlugin10metaObjectEv": [
+      "address", "address"
+    ],
+    "ritual_ZN20QtQuickScene2DPlugin11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN20QtQuickScene2DPlugin11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN20QtQuickScene2DPlugin2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN20QtQuickScene2DPluginC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_ZN20QtQuickScene2DPlugin13registerTypesEPKc": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_take_QtQuickScene2DPlugin": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QtQuickScene2DPlugin": ["address"],
+    "ritual_own_ZN20QtQuickScene2DPlugin13registerTypesEPKc": [
+      "nothing", "address", "chars"
+    ]
+  }
+}

@@ -7,7 +7,8 @@ QLocale binding of the Qt C++
 #  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost, save
 #  '_takeTerritory', 'territory', 'codeToTerritory', written by hand on
 #  2026-12-01, and '_createDayOfWeekList', 'weekdays', written by hand on
-#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-07, and 'toString', written by hand on 2026-12-12, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2170,12 +2171,19 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK7QLocale8toStringExiDi', number, fieldWidth, fillChar,
     )
 
+  @overload(float)
   @overload(float, str)
   @overload(float, str, int)
-  def toString(self, f: float, format: str, precision: int = 6) -> str:
+  def toString(
+      self,
+      f: float,
+      format: str = 'g',
+      precision: int = 6,
+  ) -> str:
     """
     Calls Qt's 'QString QLocale::toString(double f, char format, int
-    precision) const'.
+    precision) const'. Written by hand on 2026-12-12: Qt's default of
+    'format', the letter 'g', which ClassGenerator left out.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toString
 
@@ -2187,7 +2195,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then 'g'.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -2199,6 +2208,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLocale::toString(double f, char format, int precision) const
+    if len(format) != 1:
+      raise ValueError("'format' takes a 'str' of one letter.")
     return self.uglySide.call(
         'ritual_ZNK7QLocale8toStringEdci',
         f, format.encode('latin-1'), precision,

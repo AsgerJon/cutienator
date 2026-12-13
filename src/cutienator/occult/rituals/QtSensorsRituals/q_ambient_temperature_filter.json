@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtSensors/qambienttemperaturesensor.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost, save the constructor and the take ritual,",
+    "added by hand on 2026-12-12."
   ],
   "sigils": {
     "ritual_ZN25QAmbientTemperatureFilter6filterEP26QAmbientTemperatureReading": [
@@ -10,6 +11,10 @@
     ],
     "ritual_ZN25QAmbientTemperatureFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN25QAmbientTemperatureFilterC1Ev": ["address"],
+    "ritual_take_QAmbientTemperatureFilter": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QAmbientTemperatureFilter": ["address"]
   }

@@ -163,9 +163,25 @@ class QBindable(QUntypedBindable):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def value(self) -> Any:
-    """Gives the value of the property, as Qt's 'T QBindable::value()
-    const' does; see the class."""
+    """
+    Gives the value of the property, as Qt's 'T QBindable::value()
+    const' does; see the class.
+
+    Raises
+    ------
+
+    RuntimeError
+      The QBindable was made of nothing, 'QBindable()', and stands for
+      no property: Qt gives a value of the type made of nothing there,
+      and Python knows no type of a property that is not there.
+    """
     property = self.__bound_property__
+    if property is None:
+      infoSpec = """This QBindable stands for no property, so it has no
+      value: make it of an object and the name of a property, as
+      'QBindable(obj, "objectName")'; 'isValid()' says whether it stands
+      for one."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     return self._pythonOf(property, property.read(self.__bound_object__))
 
   def setValue(self, value: Any) -> None:

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save the
+//  Cute++ class CuteQObjectData and ritual_ZN11QObjectDataC1Ev, added by
+//  hand on 2026-12-12 for QObjectData.__init__, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_QOBJECT)
 #include <QtCore/qobject.h>
@@ -260,6 +263,26 @@ void ritual_set_11QObjectData14bindingStorage(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QObjectData() {
   return new QMetaType(QMetaType::fromType<QObjectData>());
+}
+
+//  Added by hand on 2026-12-12, for QObjectData.__init__: the Cute++ class
+//  of QObjectData, a QObjectData Python can make. Qt's QObjectData is
+//  abstract by its destructor alone, 'virtual ~QObjectData() = 0;', which
+//  Qt defines all the same, in qobject.cpp; this class declares one of its
+//  own, which runs Qt's. It has no other function to fill in.
+class CuteQObjectData : public QObjectData {
+public:
+  ~CuteQObjectData() override = default;
+};
+
+//  QObjectData::QObjectData(), written by hand on 2026-12-12: a
+//  CuteQObjectData, made with '()'. Qt's constructor is '= default' and
+//  gives the pointers and the bits no value; made so, every one of them
+//  starts as 0 (nullptr, false), and 'children', 'postedEvents' and
+//  'bindingStorage' are made by their own constructors.
+extern "C" Q_DECL_EXPORT
+QObjectData *ritual_ZN11QObjectDataC1Ev() {
+  return new CuteQObjectData();
 }
 
 #endif  // !defined(QT_NO_QOBJECT)

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import threading
+from concurrent import futures
 from typing import TYPE_CHECKING
 
 from ._main_thread import MainThread
@@ -34,6 +35,14 @@ class NativeTasks:
   - The awaiting runs in one thread of asyncio's beside Qt's loop, made
     at the first use and kept as long as the program runs.
   - 'wait' with a 'timeout' in seconds raises TimeoutError past it.
+  - An awaitable that ends cancelled gives concurrent.futures'
+    CancelledError: 'wait' raises it, 'later' passes it to 'failed'.
+  - 'later' needs a QCoreApplication when it is called. One removed
+    before the awaiting ends, with none made in its place, leaves
+    nothing to run 'callback': the RuntimeError of 'MainThread.call' is
+    then only logged, by concurrent.futures in the thread of asyncio.
+    Where a new application was made meanwhile, its loop runs
+    'callback'.
   - Any awaitable is taken: a coroutine, or an object with
     '__await__', as PyWinRT's operations have.
   """
@@ -75,14 +84,35 @@ class NativeTasks:
   @classmethod
   def later(cls, awaitable: Awaitable, callback: Callable,
             failed: Optional[Callable] = None) -> None:
-    """Awaits beside Qt's loop, then calls 'callback' with the result,
-    or 'failed' with what was raised, in the thread of Qt's loop; see
-    the class."""
+    """
+    Awaits beside Qt's loop, then calls 'callback' with the result, or
+    'failed' with what was raised, in the thread of Qt's loop; see the
+    class.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QCoreApplication, whose loop runs 'callback' and
+      'failed'. Asked here, in the thread of the caller: raised in the
+      thread of asyncio, the error would only be logged.
+    """
+    from ..QtCore import QCoreApplication
+    if QCoreApplication.instance() is None:
+      infoSpec = """'NativeTasks.later' needs a QCoreApplication, whose
+      loop runs 'callback' and 'failed'."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     future = asyncio.run_coroutine_threadsafe(
         cls._awaitIt(awaitable), cls._getLoop())
 
     def done(finished: Any) -> None:
-      error = finished.exception()
+      #  'exception' of a cancelled future raises, here in the thread of
+      #  asyncio, where only a line of the log shows it: the error is
+      #  made instead, the one 'wait' raises.
+      if finished.cancelled():
+        error = futures.CancelledError('The awaitable was cancelled.')
+      else:
+        error = finished.exception()
       if error is None:
         MainThread.call(callback, finished.result())
       elif failed is not None:
@@ -101,20 +131,25 @@ class NativeTasks:
   def wait(cls, awaitable: Awaitable,
            timeout: Optional[float] = None) -> Any:
     """
-    Awaits beside Qt's loop and gives the result, waiting for it.
+    Awaits beside Qt's loop and gives the result, waiting for it. What
+    the awaitable raises is raised as it is, a TimeoutError of its own
+    too.
 
     Raises
     ------
 
     TimeoutError
       'timeout' seconds went by first.
+
+    concurrent.futures.CancelledError
+      The awaitable was cancelled.
     """
     future = asyncio.run_coroutine_threadsafe(
         cls._awaitIt(awaitable), cls._getLoop())
-    try:
-      return future.result(timeout)
-    except Exception as exception:
-      if type(exception).__name__ == 'TimeoutError':
-        future.cancel()
-        raise TimeoutError('Not done within %s seconds.' % timeout)
-      raise
+    #  Waited for apart from 'result', which raises the same error when
+    #  it times out as when the awaitable raised a TimeoutError itself.
+    finished, _ = futures.wait((future,), timeout)
+    if not finished:
+      future.cancel()
+      raise TimeoutError('Not done within %s seconds.' % timeout)
+    return future.result()

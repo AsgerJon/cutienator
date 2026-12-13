@@ -10,6 +10,7 @@ from __future__ import annotations
 import ctypes
 import gc
 import sys
+import threading
 import types
 import weakref
 from typing import TYPE_CHECKING
@@ -24,7 +25,7 @@ from cutienator.cute import CuteMixin, CuteSpace
 from cutienator.occult import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Tuple
+  from typing import Any, Callable, Dict, List, Optional, Tuple
 
 #  Addresses no real object has, one for each object that needs one.
 _FAKE = 0x7eae0000
@@ -104,6 +105,12 @@ class _Widget(_Base, _Device):
   __virtual_left_out__ = {'setText': ['void setText(const QString &)']}
 
 
+class _Plain(_Widget):
+  """A made-up class of Qt built on '_Widget' that has no Cute++ class:
+  no take ritual of its own."""
+  __qt_class__ = 'Plain'
+
+
 class _Value(CuteMixin):
   """A made-up class of Qt whose C++ objects are values."""
   __qt_class__ = 'Value'
@@ -133,11 +140,54 @@ class _Painter(_Widget):
     self.painted = event
 
 
+class _Listed(CuteMixin):
+  """
+  Stands in for a specialization of a list of whole numbers, which runs
+  no ritual: the elements of each made-up C++ list are in '__lists__',
+  under its address. A test puts a fresh dict there.
+  """
+  __qt_class__ = 'Listed'
+  __lists__ = None  # type: Optional[Dict[int, List[int]]]
+  __next_list__ = 0x7eaf0000
+
+  def _held(self) -> List[int]:
+    """The elements of the C++ list, by its address."""
+    lists = _Listed.__lists__
+    return lists.setdefault(self.uglySide.getAddress(), [])
+
+  def size(self) -> int:
+    """How many elements the C++ list holds."""
+    return len(self._held())
+
+  def append(self, element: Any) -> None:
+    """Adds a whole number to the end of the C++ list."""
+    if isinstance(element, bool) or not isinstance(element, int):
+      raise TypeError('a whole number, not %r' % (element,))
+    self._held().append(element)
+
+  def __iter__(self) -> Any:
+    """The elements, the first first."""
+    return iter([*self._held()])
+
+  @classmethod
+  def __cast_as__(cls, value: Any) -> Any:
+    """A new made-up list of the whole numbers of a list or tuple of
+    Python; NotImplemented for anything else."""
+    if not isinstance(value, (list, tuple)):
+      return NotImplemented
+    if any(isinstance(one, bool) or not isinstance(one, int)
+           for one in value):
+      return NotImplemented
+    address = cls.__next_list__ + 64 * len(cls.__lists__)
+    cls.__lists__[address] = [*value]
+    return cls._cuteAnew(address)
+
+
 #  The made-up classes of Qt lie in the made-up part 'QtFake', as a cute
 #  class lies in the package of its part: an object runs its rituals as
 #  its part sees them, and one of no part runs none. worktoy keeps a body
 #  from binding '__module__', so it is put on each class once it is made.
-for _made in (_Root, _Base, _DeviceRoot, _Device, _Widget, _Value,
+for _made in (_Root, _Base, _DeviceRoot, _Device, _Widget, _Plain, _Value,
               _Watched, _RealWatched):
   type.__setattr__(_made, '__module__', 'cutienator.QtFake._made')
 
@@ -229,6 +279,58 @@ class TestCuteCuteMixin(BaseTest):
     self.assertEqual(cute.uglySide.getAddress(), address)
     return cute
 
+  @staticmethod
+  def _onThreadOfC(function: Callable[[], None]) -> None:
+    """
+    Runs a function on a thread Python did not start, as Qt starts its
+    own, and waits for it to end: by 'pthread_create' on Linux and
+    macOS, by 'CreateThread' on Windows. 'ctypes' gives each call of
+    Python from such a thread a state of Python of its own, and lets
+    go of it as the call returns. What the function raises is raised
+    here.
+    """
+    raised = []  # type: List[BaseException]
+
+    def start(_: Optional[int]) -> int:
+      try:
+        function()
+      except BaseException as exception:
+        raised.append(exception)
+      return 0
+
+    if sys.platform == 'win32':  # pragma: no cover, Windows alone
+      kernel = ctypes.WinDLL('kernel32')
+      shape = ctypes.WINFUNCTYPE(ctypes.c_ulong, ctypes.c_void_p)
+      call = shape(start)
+      create = kernel.CreateThread
+      create.restype = ctypes.c_void_p
+      create.argtypes = [ctypes.c_void_p, ctypes.c_size_t, shape,
+                         ctypes.c_void_p, ctypes.c_ulong, ctypes.c_void_p]
+      handle = create(None, 0, call, None, 0, None)
+      if not handle:
+        raise ctypes.WinError()
+      kernel.WaitForSingleObject.argtypes = [ctypes.c_void_p,
+                                             ctypes.c_ulong]
+      kernel.WaitForSingleObject(handle, 0xFFFFFFFF)
+      kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+      kernel.CloseHandle(handle)
+    else:
+      system = ctypes.CDLL(None)
+      shape = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p)
+      call = shape(start)
+      thread = ctypes.c_void_p()
+      create = system.pthread_create
+      create.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p,
+                         shape, ctypes.c_void_p]
+      failed = create(ctypes.byref(thread), None, call, None)
+      if failed:
+        raise OSError(failed, 'pthread_create failed')
+      join = system.pthread_join
+      join.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+      join(thread, None)
+    if raised:
+      raise raised[0]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WHAT A RITUAL IS HANDED  # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,6 +359,38 @@ class TestCuteCuteMixin(BaseTest):
     widget = self._made(_Widget)
     at = widget.uglySide.getAddress()
     self.assertEqual(CuteMixin._valueOf(widget, 'Device'), at + 8)
+
+  def test_an_object_qt_borrows(self) -> None:
+    """None for None; else the address, and Python goes on owning the
+    C++ object. Borrowed for the call alone, nothing holds it; a holder
+    holds each it was lent until its '_endLending', which lets go of
+    them. A holder that is no cute object is refused."""
+    self.assertIsNone(CuteMixin._lentAddressOf(None))
+    painter = self._made(_Base)
+    self.assertIsNone(CuteMixin._lentAddressOf(None, None, painter))
+    self.assertIsNone(painter.__lent_objects__)
+    target = self._made(_Value)
+    address = target.uglySide.getAddress()
+    self.assertEqual(CuteMixin._lentAddressOf(target), address)
+    self.assertIs(target.uglySide.isOwned(), True)
+    widget = self._made(_Widget)
+    at = widget.uglySide.getAddress()
+    self.assertEqual(
+        CuteMixin._lentAddressOf(widget, 'Device', painter), at + 8)
+    self.assertEqual(
+        CuteMixin._lentAddressOf(target, None, painter), address)
+    self.assertEqual(painter.__lent_objects__, (widget, target))
+    self.assertIs(target.uglySide.isOwned(), True)
+    held = weakref.ref(target)
+    del target
+    gc.collect()
+    self.assertIsNotNone(held())
+    painter._endLending()
+    self.assertIsNone(painter.__lent_objects__)
+    gc.collect()
+    self.assertIsNone(held())
+    with self.assertRaises(TypeException):
+      CuteMixin._lentAddressOf(widget, None, 'painter')
 
   def test_text_and_the_start_texts(self) -> None:
     """Text as bytes, None for None; the start texts as 'Rituals' keeps
@@ -376,7 +510,7 @@ class TestCuteCuteMixin(BaseTest):
     address = self._address()
 
     def creation() -> int:
-      Rituals.__dict__['__bytes_keeper__'].append(text)
+      Rituals.getBytesKeeper().append(text)
       return address
 
     cute = _Base()
@@ -384,7 +518,7 @@ class TestCuteCuteMixin(BaseTest):
     self.assertEqual(cute.uglySide.getAddress(), address)
     self.assertEqual(cute.__kept_bytes__, (text,))
     self.assertIs(cute.__kept_bytes__[0], text)
-    self.assertIsNone(Rituals.__dict__['__bytes_keeper__'])
+    self.assertIsNone(Rituals.getBytesKeeper())
     plain = self._made(_Base)
     self.assertIsNone(plain.__kept_bytes__)
 
@@ -395,7 +529,74 @@ class TestCuteCuteMixin(BaseTest):
     broken._noteCreation(_Base, failing)
     with self.assertRaises(RuntimeError):
       _ = broken.uglySide
-    self.assertIsNone(Rituals.__dict__['__bytes_keeper__'])
+    self.assertIsNone(Rituals.getBytesKeeper())
+
+  def test_bytes_kept_before_the_creation_stay(self) -> None:
+    """Bytes a function of the class kept on the object before its C++
+    object was made, as 'QByteArray.setRawData' may, stay beside those
+    of the creation."""
+    early, text = b'early', b'delta'
+    address = self._address()
+
+    def creation() -> int:
+      Rituals.getBytesKeeper().append(text)
+      return address
+
+    cute = _Base()
+    cute.__kept_bytes__ = (early,)
+    cute._noteCreation(_Base, creation)
+    self.assertEqual(cute.uglySide.getAddress(), address)
+    self.assertEqual(cute.__kept_bytes__, (early, text))
+
+  def test_memory_of_the_creation_kept(self) -> None:
+    """What '_memoryOf' made or wrapped for the creation, held by the
+    call, lives as long as the cute object: Qt may read it for as long,
+    as a QImage made on memory does."""
+    address = self._address()
+    pixels = CuteMixin._memoryOf([1, 2, 3], ctypes.c_int)
+    other = (1, 2)
+
+    def creation() -> int:
+      return (pixels, other) and address
+
+    self.assertEqual(CuteMixin._madeMemoryOf(creation), (pixels[1],))
+    cute = _Base()
+    cute._noteCreation(_Base, creation)
+    self.assertEqual(cute.uglySide.getAddress(), address)
+    self.assertEqual(cute.__kept_bytes__, (pixels[1],))
+    self.assertEqual(CuteMixin._madeMemoryOf(len), ())
+
+  def test_a_device_borrowed_by_the_creation(self) -> None:
+    """A cute object handed as a class Qt only borrows to the ritual
+    making a C++ object stays Python's own, and the new object holds it
+    for as long as it lives; handed anywhere else, it is disowned. No
+    list is left for the thread after the creation, also when it
+    raised."""
+    device = self._made(_Value)
+    address = self._address()
+    here = threading.get_ident()
+    keepers = CuteMixin.__dict__['__borrow_keepers__']
+    with mock.patch.object(CuteMixin, '__borrowed_classes__', ('Value',)):
+      cute = _Base()
+      cute._noteCreation(_Base, lambda: CuteMixin._addressOf(
+          device, 'Value') and address)
+      self.assertEqual(cute.uglySide.getAddress(), address)
+      self.assertEqual(cute.__borrowed_objects__, (device,))
+      self.assertIs(device.uglySide.isOwned(), True)
+      self.assertNotIn(here, keepers)
+
+      def failing() -> int:
+        CuteMixin._addressOf(device, 'Value')
+        raise RuntimeError('refused')
+
+      broken = _Base()
+      broken._noteCreation(_Base, failing)
+      with self.assertRaises(RuntimeError):
+        _ = broken.uglySide
+      self.assertNotIn(here, keepers)
+      self.assertIs(device.uglySide.isOwned(), True)
+      CuteMixin._addressOf(device, 'Value')
+    self.assertIs(device.uglySide.isOwned(), False)
 
   def test_a_shared_pointer_given_is_held(self) -> None:
     """A shared pointer Qt gives is the cute object it points at, which
@@ -443,6 +644,29 @@ class TestCuteCuteMixin(BaseTest):
     with self.assertRaises(TypeError):
       CuteMixin._sharedOf(
           foreign, 'QtFake', 'X')
+
+  def test_a_shared_pointer_held_under_another_tag(self) -> None:
+    """A copy of the same pointer held under the tag of another class,
+    as one Qt gave through a function of that class, is handed as it
+    is, and no copy is made; a copy of another pointer to the same
+    class is not, and an object Qt gave is then refused (finding 67 of
+    the review of 2026-12-12, 'QGrpcSerializationFormat' handed the
+    serializer of a 'QGrpcHttp2Channel')."""
+    address = self._address()
+    self.calls.answers['ritual_get_Channel__ssp_Serializer'] = (
+        lambda held: address)
+    cute = _Value._cuteShared(31, 'QtFake', 'Channel__ssp_Serializer')
+    self.assertIs(cute.uglySide.isOwned(), False)
+    self.assertEqual(CuteMixin._sharedOf(
+        cute, 'QtFake', 'Format__ssp_Serializer'), 31)
+    self.assertNotIn('ritual_share_Format__ssp_Serializer',
+                     self.calls.names())
+    self.assertEqual(cute.__smart_holds__,
+                     {'Channel__ssp_Serializer': 31})
+    with self.assertRaises(TypeError):
+      CuteMixin._sharedOf(cute, 'QtFake', 'Format__qsp_Serializer')
+    with self.assertRaises(TypeError):
+      CuteMixin._sharedOf(cute, 'QtFake', 'Format__ssp_Other')
 
   def test_a_unique_pointer_given_is_owned(self) -> None:
     """The object Qt gives out of a unique pointer is Python's: a value
@@ -508,6 +732,119 @@ class TestCuteCuteMixin(BaseTest):
     self.calls.answers[application] = self._address()
     CuteMixin._finishDeletes()
     self.assertEqual(self.calls.seen[-1], (posted, None, 52))
+
+  def test_the_removals_go_on_while_they_let_go(self) -> None:
+    """A round of removals that lets go of a QObject Python alone held,
+    whose removal is posted then, is followed by another, until one
+    lets go of none; what a round raised is raised after them."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    self.calls.answers[application] = self._address()
+    self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    held = [self._made(_Watched), self._made(_Watched)]
+    addresses = [cute.uglySide.getAddress() for cute in held]
+
+    def removeOne() -> None:
+      if held:
+        held.pop()
+
+    self.calls.answers[posted] = lambda *_: removeOne()
+    CuteMixin._finishDeletes()
+    names = self.calls.names()
+    self.assertEqual(names.count(posted), 3)
+    for address in addresses:
+      self.assertIn((Ugly.__remove_ritual__, address), self.calls.seen)
+    #  The removal of each comes after the round that let go of it.
+    self.assertLess(
+        self.calls.seen.index((Ugly.__remove_ritual__, addresses[1])),
+        self.calls.seen.index((posted, None, 52), names.index(posted) + 1))
+    held.append(self._made(_Watched))
+    rounds = []
+
+    def raiseOnce() -> None:
+      rounds.append(len(held))
+      removeOne()
+      if len(rounds) == 1:
+        raise ValueError('a function connected to destroyed')
+
+    self.calls.answers[posted] = lambda *_: raiseOnce()
+    with self.assertRaises(ValueError):
+      CuteMixin._finishDeletes()
+    self.assertEqual(rounds, [1, 0])
+
+  def test_removals_without_end_are_refused(self) -> None:
+    """Rounds that each let go of a QObject, '__finish_rounds__' of
+    them, raise RuntimeError, with what a round raised as its cause."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    self.calls.answers[application] = self._address()
+    letting = mock.Mock()
+    rounds = []
+
+    def letGoAgain() -> None:
+      rounds.append(None)
+      CuteMixin._letGoOf(letting)
+      if len(rounds) == 2:
+        raise ValueError('raised in a round')
+
+    self.calls.answers[posted] = lambda *_: letGoAgain()
+    with mock.patch.object(CuteMixin, '__finish_rounds__', 3):
+      with self.assertRaises(RuntimeError) as caught:
+        CuteMixin._finishDeletes()
+    self.assertEqual(len(rounds), 3)
+    self.assertEqual(letting.letGo.call_count, 3)
+    self.assertIn('run 3 times', str(caught.exception))
+    self.assertIsInstance(caught.exception.__cause__, ValueError)
+
+  def test_rounds_grow_with_the_objects_alive(self) -> None:
+    """The rounds of removals go on past '__finish_rounds__' while each
+    lets go of one of the QObjects alive as they began, so a long chain
+    of them ends (the verifier of the repair round, review of
+    2026-12-12)."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    self.calls.answers[application] = self._address()
+    self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    held = [self._made(_Watched) for _ in range(3)]
+
+    def removeOne() -> None:
+      if held:
+        held.pop()
+
+    self.calls.answers[posted] = lambda *_: removeOne()
+    with mock.patch.object(CuteMixin, '__finish_rounds__', 1):
+      CuteMixin._finishDeletes()
+    self.assertEqual(self.calls.names().count(posted), 4)
+    self.assertEqual(held, [])
+
+  def test_a_removal_asked_for_while_the_rounds_run(self) -> None:
+    """A removal asked for while a round runs, as by 'deleteLater' in a
+    function connected to 'destroyed', counts as one posted: another
+    round runs it. Without it the rounds end after the first. Letting
+    go of a QObject counts the same way (the 'later_in_slot' gap of the
+    review of 2026-12-12)."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    self.calls.answers[application] = self._address()
+    for asked, wanted in ((False, 1), (True, 2)):
+      with self.subTest(asked=asked):
+        rounds = []
+
+        def askOnce() -> None:
+          rounds.append(None)
+          if asked and len(rounds) == 1:
+            CuteMixin._notePostedRemoval()
+
+        self.calls.answers[posted] = lambda *_: askOnce()
+        CuteMixin._finishDeletes()
+        self.assertEqual(len(rounds), wanted)
+    with mock.patch.object(CuteMixin, '__let_go_count__', 5):
+      CuteMixin._notePostedRemoval()
+      self.assertEqual(CuteMixin.__let_go_count__, 6)
+      letting = mock.Mock()
+      CuteMixin._letGoOf(letting)
+      self.assertEqual(CuteMixin.__let_go_count__, 7)
+      letting.letGo.assert_called_once_with()
 
   def test_made_with_the_constructor_of_another_class(self) -> None:
     """An object of a class of Qt made by the constructor of the class
@@ -616,6 +953,33 @@ class TestCuteCuteMixin(BaseTest):
     self.assertIn("'Writer' writes 'setText' anew", said)
     self.assertIn('void setText(const QString &)', said)
 
+  def test_a_function_of_a_class_with_no_cpp_class(self) -> None:
+    """A class of the program writing a function Qt calls itself, built
+    on a class of Qt with no Cute++ class of its own, is refused before
+    the C++ object is made, though a class of Qt under it has one; one
+    writing no such function is made."""
+
+    class Writer(_Plain):
+      def paintEvent(self, event: object) -> None:
+        """Written anew."""
+
+    class Quiet(_Plain):
+      def other(self) -> None:
+        """No function Qt calls."""
+
+    cute = Writer()
+    cute._noteCreation(_Plain, self._address)
+    for _ in range(2):
+      with self.assertRaises(NotImplementedError) as caught:
+        cute.uglySide
+      said = str(caught.exception)
+      self.assertIn("'Writer' writes 'paintEvent' anew", said)
+      self.assertIn("no Cute++ class for Qt's _Plain", said)
+    self.assertEqual(self.calls.seen, [])
+    quiet = self._made(Quiet)
+    self.assertIs(quiet.uglySide.isOurs(), False)
+    self.assertNotIn(_TAKE, self.calls.names())
+
   def test_the_function_of_c_is_kept_on_the_class(self) -> None:
     """Made at the first asking, kept by its key, on each class of its
     own."""
@@ -702,6 +1066,38 @@ class TestCuteCuteMixin(BaseTest):
         self.assertIsInstance(error.__cause__, cause)
     self.assertIs(Ugly.at(at), ugly)
 
+  def test_qt_calls_an_object_made_anew(self) -> None:
+    """An object made anew around the C++ object of a class of the
+    program, of a class of Qt, as 'children()' makes one once the
+    program let go of its own, keeps the RuntimeError saying Python let
+    go, and leaves the call to Qt: its function of Qt would call C++,
+    and C++ the function again, without end."""
+    called, raised = self._called(('int', 'number', ''), ())
+    at = self._address()
+    anew = _Widget._cuteAnew(at)
+    wasTaken = [0]
+    self.assertEqual(called(at, wasTaken), 0)
+    self.assertEqual(wasTaken, [0])
+    error, = raised
+    self.assertIs(type(error), RuntimeError)
+    self.assertIn("Qt called 'sizeHint' of a '_Painter'", str(error))
+    self.assertIsNone(error.__cause__)
+    self.assertIs(Ugly.at(at).getCuteSide(), anew)
+
+  def test_what_finding_the_object_raises_is_kept(self) -> None:
+    """What finding the object raises, other than that Python let go of
+    it, is kept as it is, as a RecursionError, which is a RuntimeError
+    too."""
+    called, raised = self._called(('int', 'number', ''), ())
+    for error in (RecursionError('deep'), KeyError('odd')):
+      with self.subTest(error=type(error).__name__):
+        raised.clear()
+        wasTaken = [0]
+        with mock.patch.object(Ugly, 'at', side_effect=error):
+          self.assertEqual(called(self._address(), wasTaken), 0)
+        self.assertEqual(wasTaken, [0])
+        self.assertEqual(raised, [error])
+
   def test_what_the_function_raises_is_kept(self) -> None:
     """What the function raises, or what it gives that Qt's would not,
     is kept, and the call is left to Qt."""
@@ -748,6 +1144,92 @@ class TestCuteCuteMixin(BaseTest):
     self.assertIsInstance(anew, _Base)
     self.assertEqual(anew.uglySide.getAddress(), at)
 
+  def test_a_pair_handed_over(self) -> None:
+    """A pair of numbers is read where C++ lays it out, as a tuple of
+    the two, with the padding C puts between numbers of two sizes; None
+    for no address. The shape of each pair of types is made once; a
+    pair of other than two types, or of a type with no type of C, is
+    refused."""
+
+    class Cell(ctypes.Structure):
+      """'std::pair<int, int>' as C++ lays it out."""
+      _fields_ = [('row', ctypes.c_int), ('column', ctypes.c_int)]
+
+    class Mixed(ctypes.Structure):
+      """'std::pair<signed char, double>' as C++ lays it out."""
+      _fields_ = [('small', ctypes.c_byte), ('large', ctypes.c_double)]
+
+    handed = CuteMixin._cuteOfHanded
+    cell, mixed = Cell(3, -4), Mixed(-7, 2.5)
+    with mock.patch.object(CuteMixin, '__pair_shapes__', dict()):
+      self.assertEqual(
+          handed('pair', 'int|int', ctypes.addressof(cell)), (3, -4))
+      self.assertIsNone(handed('pair', 'int|int', None))
+      self.assertEqual(handed(
+          'pair', 'signed char|double', ctypes.addressof(mixed)),
+          (-7, 2.5))
+      shape = CuteMixin._findPairShape('int|int')
+      self.assertIs(CuteMixin._findPairShape('int|int'), shape)
+      self.assertEqual(ctypes.sizeof(shape), 8)
+      self.assertEqual(
+          sorted(CuteMixin.__pair_shapes__),
+          ['int|int', 'signed char|double'])
+      for where in ('int', 'int|int|int'):
+        with self.subTest(where=where):
+          with self.assertRaises(ValueError):
+            CuteMixin._findPairShape(where)
+      with self.assertRaises(KeyError):
+        CuteMixin._findPairShape('int|QWidget')
+
+  def test_a_pair_handed_to_a_function_written_anew(self) -> None:
+    """Qt's 'insertWidget(QWidget *, const QPair<int, int> &)' shape: the
+    object and the pair, as a tuple, are handed to the function a class
+    of a program wrote."""
+    called, raised = self._called(
+        ('nothing', 'nothing', ''),
+        (('address', 'address', 'QtFake:Base'),
+         ('address', 'pair', 'int|int')))
+
+    class Placing(_Painter):
+      def sizeHint(self, widget: Any, cell: Tuple[int, int]) -> None:
+        """Notes what it was handed."""
+        self.placed = (widget, cell)
+
+    placing = self._made(Placing)
+    widget = self._made(_Base)
+    cell = (ctypes.c_int * 2)(2, 5)
+    wasTaken = [0]
+    self.assertIsNone(called(
+        placing.uglySide.getAddress(), widget.uglySide.getAddress(),
+        ctypes.addressof(cell), wasTaken))
+    self.assertEqual(raised, [])
+    self.assertEqual(wasTaken, [1])
+    self.assertEqual(placing.placed, (widget, (2, 5)))
+
+  def test_members_and_lists_by_reference_handed_over(self) -> None:
+    """A member of an enum by reference is read in the type of C C++
+    keeps it in; a list by reference is the cute list standing for
+    Qt's own; an object Qt takes back is handed to no argument."""
+    number = ctypes.c_ubyte(3)
+    member = CuteMixin._cuteOfHanded(
+        'enum reference', 'unsigned char|QtFake:Mode',
+        ctypes.addressof(number))
+    self.assertIsInstance(member, _Mode)
+    self.assertEqual(member.value, 3)
+    at = self._address()
+    with mock.patch.object(_Listed, '__lists__', {at: [1, 2]}), \
+        mock.patch.object(
+            CuteMixin, '_findListSpecialization', return_value=_Listed):
+      view = CuteMixin._cuteOfHanded(
+          'list reference', 'QList|number:int', at)
+      self.assertIsInstance(view, _Listed)
+      self.assertEqual([*view], [1, 2])
+    takes = (('int', 'number', ''),
+             ('address', 'address given back', 'QtFake:Value'),
+             ('qreal *', 'number given back', 'double'))
+    self.assertEqual(CuteMixin._turnHanded('f', takes, (5, 64, 72), []),
+                     [5])
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WHAT IS HANDED BACK  # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,6 +1251,199 @@ class TestCuteCuteMixin(BaseTest):
           back('sizeHint', (word, 'number', ''), given)
         self.assertIn("'sizeHint' has to give '%s'" % wanted,
                       str(caught.exception))
+
+  def test_numbers_given_back_by_reference(self) -> None:
+    """A number Qt takes back through its address is written there: a
+    whole number for a 'double' too, as for a function giving one; text
+    for a number, a bool for a whole number, and a number for a 'bool'
+    are refused."""
+    places = [ctypes.c_double(7.5) for _ in range(4)]
+    handed = (*(ctypes.addressof(place) for place in places),)
+    takes = (('qreal *', 'number given back', 'double'),) * 4
+    nothing = ('void', 'nothing', '')
+    self.assertIsNone(CuteMixin._writeReferences(
+        'getContentsMargins', nothing, takes, handed, (0, 1, 2.5, -3)))
+    self.assertEqual([place.value for place in places], [0, 1, 2.5, -3])
+    whole = ctypes.c_int(0)
+    flag = ctypes.c_bool(False)
+    for where, place, given in (('double', places[0], 'x'),
+                                ('int', whole, True),
+                                ('bool', flag, 1)):
+      with self.subTest(where=where):
+        with self.assertRaises(TypeError):
+          CuteMixin._writeReferences(
+              'f', nothing, (('', 'number given back', where),),
+              (ctypes.addressof(place),), given)
+
+  def test_numbers_too_large_name_their_type_of_cpp(self) -> None:
+    """A whole number too large for its place names the type as C++
+    has it, not as 'ctypes' does, which names 'long long' 'c_long'
+    where the two are as long: by the word of the table or the sigil,
+    else by its bits (fix_rest review of 2026-12-12, values 5)."""
+    nothing = ('void', 'nothing', '')
+    place = ctypes.c_longlong(0)
+    with self.assertRaises(OverflowError) as caught:
+      CuteMixin._writeReferences(
+          'f', nothing, (('', 'number given back', 'long long'),),
+          (ctypes.addressof(place),), 1 << 70)
+    self.assertIn("bits of its 'long long'", str(caught.exception))
+    with self.assertRaises(OverflowError) as caught:
+      CuteMixin._handBack('f', ('long long', 'number', ''), 1 << 70)
+    self.assertIn("bits of its 'long long'", str(caught.exception))
+    for kind, named in ((ctypes.c_longlong, 'qint64'),
+                        (ctypes.c_ulonglong, 'quint64'),
+                        (ctypes.c_byte, 'qint8'),
+                        (ctypes.c_void_p, 'void *')):
+      with self.subTest(named=named):
+        with self.assertRaises(OverflowError) as caught:
+          CuteMixin._checkWhole(kind, 1 << 70, 'x')
+        self.assertIn("bits of its '%s'" % named, str(caught.exception))
+
+  def test_members_given_back_by_reference(self) -> None:
+    """A member Qt handed by reference is written back as its number,
+    in the type of C of its place; a number for a member, or a member
+    too large for its place, is refused."""
+    nothing = ('void', 'nothing', '')
+    number = ctypes.c_int(3)
+    takes = (('address', 'enum reference', 'int|QtFake:Mode'),)
+    handed = (ctypes.addressof(number),)
+    self.assertIsNone(CuteMixin._writeReferences(
+        'f', nothing, takes, handed, _Mode(-5)))
+    self.assertEqual(number.value, -5)
+    with self.assertRaises(TypeException):
+      CuteMixin._writeReferences('f', nothing, takes, handed, 7)
+    self.assertEqual(number.value, -5)
+    small = ctypes.c_ubyte(1)
+    with self.assertRaises(OverflowError) as caught:
+      CuteMixin._writeReferences(
+          'f', nothing,
+          (('address', 'enum reference', 'unsigned char|QtFake:Mode'),),
+          (ctypes.addressof(small),), _Mode(300))
+    self.assertIn("bits of its 'unsigned char'", str(caught.exception))
+    self.assertEqual(small.value, 1)
+
+  def test_a_list_given_back_by_reference(self) -> None:
+    """A list Qt handed by reference, filled in place and given back,
+    leaves nothing to write; another list, or a list of Python, is
+    added to Qt's while Qt's holds nothing; refused where Qt's holds
+    elements, or for elements the list does not hold, with Qt's list
+    left as it was."""
+    gives = ('int', 'number', '')
+    takes = (('address', 'list reference', 'QList|number:int'),)
+    first, second, third, fourth = (self._address() for _ in range(4))
+    lists = {first: [], second: [], third: [9], fourth: []}
+    with mock.patch.object(_Listed, '__lists__', lists), \
+        mock.patch.object(
+            CuteMixin, '_findListSpecialization', return_value=_Listed):
+      view, = CuteMixin._turnHanded('f', takes, (first,), [])
+      view.append(1)
+      view.append(2)
+      self.assertEqual(CuteMixin._writeReferences(
+          'f', gives, takes, (first,), (7, view)), 7)
+      self.assertEqual(lists[first], [1, 2])
+      self.assertEqual(CuteMixin._writeReferences(
+          'f', gives, takes, (second,), (8, [3, 4])), 8)
+      self.assertEqual(lists[second], [3, 4])
+      made = _Listed.__cast_as__([5, 6])
+      self.assertEqual(CuteMixin._writeReferences(
+          'f', gives, takes, (fourth,), (8, made)), 8)
+      self.assertEqual(lists[fourth], [5, 6])
+      with self.assertRaises(ValueError) as caught:
+        CuteMixin._writeReferences('f', gives, takes, (third,), (0, [5]))
+      self.assertIn('holds 1 elements', str(caught.exception))
+      self.assertEqual(lists[third], [9])
+      for given in (['x'], 5, None, {1}):
+        with self.subTest(given=given):
+          with self.assertRaises(TypeException):
+            CuteMixin._writeReferences(
+                'f', gives, takes, (first,), (0, given))
+      self.assertEqual(lists[first], [1, 2])
+
+  def test_an_object_given_back_through_its_address(self) -> None:
+    """An object Qt takes back through its address, as the
+    'QXmlInputSource *&ret' of 'resolveEntity', is written there, its
+    C++ object Python's no more, and is kept as a value given back is;
+    None writes no address; an object of another class is refused,
+    nothing written."""
+    gives = ('bool', 'number', '')
+    takes = (('address', 'text', ''),
+             ('address', 'address given back', 'QtFake:Value'))
+    place = ctypes.c_void_p(1234)
+    handed = (None, ctypes.addressof(place))
+    value = self._made(_Value)
+    kept = []
+    with mock.patch.object(Rituals, 'keepGiven', kept.append):
+      self.assertIs(CuteMixin._writeReferences(
+          'resolveEntity', gives, takes, handed, (True, value)), True)
+      self.assertEqual(place.value, value.uglySide.getAddress())
+      self.assertIs(value.uglySide.isOwned(), False)
+      self.assertEqual(kept, [value])
+      with self.assertRaises(TypeException):
+        CuteMixin._writeReferences(
+            'resolveEntity', gives, takes, handed,
+            (False, self._made(_Base)))
+      self.assertEqual(place.value, value.uglySide.getAddress())
+      self.assertIs(CuteMixin._writeReferences(
+          'resolveEntity', gives, takes, handed, (False, None)), False)
+      self.assertIsNone(place.value)
+      with self.assertRaises(TypeError) as caught:
+        CuteMixin._writeReferences(
+            'resolveEntity', gives, takes, handed, True)
+      self.assertIn('the object Qt takes back for its argument 2',
+                    str(caught.exception))
+      self.assertIsNone(CuteMixin._writeReferences(
+          'resolveEntity', gives, takes, (None, None), (None, value)))
+    self.assertEqual(kept, [value])
+
+  def test_nothing_is_written_when_one_is_refused(self) -> None:
+    """Every thing given back is checked before any is written: a
+    refused number after a list leaves Qt's list as it was."""
+    gives = ('void', 'nothing', '')
+    takes = (('address', 'list reference', 'QList|number:int'),
+             ('address', 'number reference', 'int'))
+    at, number = self._address(), ctypes.c_int(0)
+    with mock.patch.object(_Listed, '__lists__', {at: []}), \
+        mock.patch.object(
+            CuteMixin, '_findListSpecialization', return_value=_Listed):
+      with self.assertRaises(TypeError):
+        CuteMixin._writeReferences(
+            'f', gives, takes, (at, ctypes.addressof(number)),
+            ([1], 'no number'))
+      self.assertEqual(_Listed.__lists__[at], [])
+      CuteMixin._writeReferences(
+          'f', gives, takes, (at, ctypes.addressof(number)), ([1], 4))
+      self.assertEqual(_Listed.__lists__[at], [1])
+    self.assertEqual(number.value, 4)
+
+  def test_a_value_given_back_on_a_thread_of_c(self) -> None:
+    """A value given back on a thread Python did not start, as one of
+    Qt's own, is still kept, and its C++ object not removed, once the
+    call has returned to C, where C++ copies it. Python lets go of all
+    a 'threading.local' holds for such a thread as each call returns,
+    so it is kept under the number of the thread; one given back in
+    the thread of Python meanwhile does not let go of it."""
+    value = self._made(_Value)
+    address = value.uglySide.getAddress()
+    gone = weakref.ref(value)
+    handed = [value]
+    del value
+    gives = ('x', 'value', 'QtFake:Value')
+    threads, back = [], []  # type: List[int], List[Any]
+
+    def giveBack() -> None:
+      threads.append(threading.get_ident())
+      back.append(CuteMixin._handBack('f', gives, handed.pop()))
+
+    with mock.patch.object(Rituals, '__kept_given__', dict()):
+      self._onThreadOfC(giveBack)
+      gc.collect()
+      self.assertEqual(back, [address])
+      self.assertIsNotNone(gone())
+      self.assertNotIn((_DELETE, address), self.calls.seen)
+      self.assertIs(Rituals.__kept_given__[threads[0]], gone())
+      CuteMixin._handBack('f', gives, self._made(_Value))
+      gc.collect()
+      self.assertIsNotNone(gone())
 
   def test_text_and_members_handed_back(self) -> None:
     """Text as a text of Qt, a member or flags as their number."""
@@ -803,6 +1478,39 @@ class TestCuteCuteMixin(BaseTest):
       back('f', ('x', 'value', 'QtFake:Base'), None)
     with self.assertRaises(TypeError):
       back('f', ('x', 'address', 'QtFake:Device'), base)
+
+  def test_a_shared_pointer_handed_back(self) -> None:
+    """Where Qt's function gives a shared pointer, an object Python owns
+    alone gets a first copy, whose address is handed back, the object
+    kept as a value given back is; a copy it holds is handed as it is;
+    None for None. An object of another class, one Qt holds, or a third
+    place naming no part and tag, is refused."""
+    back = CuteMixin._handBack
+    self.calls.answers['ritual_share_Texture__qsp_Value'] = (
+        lambda address: 41)
+    gives = ('address', 'shared', 'QtFake:Value|QtFake:Texture__qsp_Value')
+    value = self._made(_Value)
+    kept = []
+    with mock.patch.object(Rituals, 'keepGiven', kept.append):
+      self.assertEqual(back('dataGenerator', gives, value), 41)
+      self.assertIs(value.uglySide.isOwned(), False)
+      self.assertEqual(kept, [value])
+      self.assertEqual(back('dataGenerator', gives, value), 41)
+      self.assertEqual(
+          self.calls.names().count('ritual_share_Texture__qsp_Value'), 1)
+      self.assertIsNone(back('dataGenerator', gives, None))
+      with self.assertRaises(TypeError) as caught:
+        back('dataGenerator', gives, self._made(_Base))
+      self.assertIn("'dataGenerator' has to give '_Value'",
+                    str(caught.exception))
+      with self.assertRaises(TypeError):
+        back('dataGenerator', gives, _Value._cuteAt(self._address()))
+      for where in ('QtFake:Value', 'QtFake:Value|Texture__qsp_Value',
+                    'QtFake:Value|QtFake:'):
+        with self.subTest(where=where):
+          with self.assertRaises(ValueError):
+            back('dataGenerator', ('address', 'shared', where), value)
+    self.assertEqual(kept, [value, value])
 
   def test_values_handed_back_by_their_cast(self) -> None:
     """A value of another class where Qt's function gives a value is
@@ -924,6 +1632,32 @@ class TestCuteCuteMixin(BaseTest):
           self._metaChain(*names)
           self.assertIs(_Watched._findRealClass(self._address()), found)
 
+  def test_the_real_class_past_names_with_no_class_file(self) -> None:
+    """A name a part lists whose class file it does not have holds no
+    cute class, and the class it is built on is asked; any other file
+    missing is raised as it is."""
+    fake = sys.modules['cutienator.QtFake']
+
+    def lacking(name: str) -> Any:
+      if name == 'Listed':
+        raise ModuleNotFoundError('gone', name='cutienator.QtFake._listed')
+      if name == 'Broken':
+        raise ModuleNotFoundError('gone', name='cutienator.QtFake._other')
+      raise AttributeError(name)
+
+    fake.__getattr__ = lacking
+    fake.__class_files__ = {'Listed': '_listed', 'Broken': '_broken'}
+    self.assertIsNone(CuteMixin._findBound('QtFake', 'Listed'))
+    self.assertIsNone(CuteMixin._findBound('QtFake', 'NoSuch'))
+    self.assertIs(CuteMixin._findBound('QtFake', 'Base'), _Base)
+    with mock.patch.object(Rituals, 'getComponents',
+                           return_value=('QtFake',)):
+      self._metaChain('Listed', 'RealWatched')
+      self.assertIs(_Watched._findRealClass(self._address()), _RealWatched)
+      self._metaChain('Broken', 'RealWatched')
+      with self.assertRaises(ModuleNotFoundError):
+        _Watched._findRealClass(self._address())
+
   def test_a_new_object_around_an_address(self) -> None:
     """A new object of the class, its '__init__' not run, standing for
     the address; a QObject is of its real class and watched."""
@@ -1006,6 +1740,37 @@ class TestCuteCuteMixin(BaseTest):
       value._standOn(value.uglySide)
     with self.assertRaises(RuntimeError):
       self._made(_Base)._standOn(value)
+
+  def test_copies_refused(self) -> None:
+    """'copy.copy' and 'copy.deepcopy' of a cute object are refused,
+    as Python's copy would stand for the same C++ object; a class
+    writing its own is copied by it."""
+    import copy
+
+    class Copied(_Value):
+      def __copy__(self) -> str:
+        """Its own copy."""
+        return 'copied'
+
+      def __deepcopy__(self, memo: Dict[int, Any]) -> str:
+        """Its own deep copy."""
+        return 'deep'
+
+    advices = {_Base: 'Hand the object itself on.',
+               _Value: 'make a new one of what it holds.',
+               _Watched: 'Hand the object itself on.'}
+    for cls, advice in advices.items():
+      cute = cls()
+      for copier in (copy.copy, copy.deepcopy):
+        with self.subTest(cls=cls.__name__, copier=copier.__name__):
+          with self.assertRaises(TypeError) as caught:
+            copier(cute)
+          said = str(caught.exception)
+          self.assertIn("A '%s' has no copy of its own for '%s.%s'" % (
+              cls.__name__, copier.__module__, copier.__name__), said)
+          self.assertTrue(said.endswith(advice), said)
+    self.assertEqual(copy.copy(Copied()), 'copied')
+    self.assertEqual(copy.deepcopy(Copied()), 'deep')
 
   def test_a_new_object_owning_a_copy(self) -> None:
     """A value class owns the copy, removed by its delete ritual;

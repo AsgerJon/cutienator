@@ -7,8 +7,8 @@ QTimeLine binding of the Qt C++
 #  QtCore/qtimeline.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableCurrentTime', 'bindableDirection', 'bindableDuration',
 #  'bindableEasingCurve', 'bindableLoopCount', 'bindableUpdateInterval',
-#  written by hand on 2026-12-04 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'valueChanged', 'frameChanged', 'stateChanged', 'finished', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from . import QObject
 
@@ -658,68 +658,50 @@ class QTimeLine(QObject):
   @overload(float)
   def valueChanged(self, x: float) -> None:
     """
-    Calls Qt's 'void QTimeLine::valueChanged(qreal x, QPrivateSignal a1)'.
+    Qt's 'void QTimeLine::valueChanged(qreal x, QPrivateSignal a1)': an
+    eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimeline.html#valueChanged
-
-    Parameters
-    ----------
-
-    x : float
-      Passed on as it is.
     """
-    #  void QTimeLine::valueChanged(qreal x, QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN9QTimeLine12valueChangedEdNS_14QPrivateSignalE', x,
-    )
+    Signal.emitThroughMeta(self, 'valueChanged', x)
 
   @overload(int)
   def frameChanged(self, a0: int) -> None:
     """
-    Calls Qt's 'void QTimeLine::frameChanged(int a0, QPrivateSignal a1)'.
+    Qt's 'void QTimeLine::frameChanged(int a0, QPrivateSignal a1)': an
+    eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimeline.html#frameChanged
-
-    Parameters
-    ----------
-
-    a0 : int
-      Passed on as it is.
     """
-    #  void QTimeLine::frameChanged(int a0, QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN9QTimeLine12frameChangedEiNS_14QPrivateSignalE', a0,
-    )
+    Signal.emitThroughMeta(self, 'frameChanged', a0)
 
   @overload(State)
   def stateChanged(self, newState: State) -> None:
     """
-    Calls Qt's 'void QTimeLine::stateChanged(QTimeLine::State newState,
-    QPrivateSignal a1)'.
+    Qt's 'void QTimeLine::stateChanged(QTimeLine::State newState,
+    QPrivateSignal a1)': an eldritch signal. C++ lets the class alone emit
+    it, so no ritual does; emitting it from Python goes through Qt's
+    meta-object, see 'Signal.emitThroughMeta'. A program connects to it as to
+    any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimeline.html#stateChanged
-
-    Parameters
-    ----------
-
-    newState : State
-      Passed on as its number.
     """
-    #  void QTimeLine::stateChanged(QTimeLine::State newState, QPrivateSignal
-    #      a1)
-    self.uglySide.call(
-        'ritual_ZN9QTimeLine12stateChangedENS_5StateENS_14QPrivateSignalE',
-        newState.value,
-    )
+    Signal.emitThroughMeta(self, 'stateChanged', newState)
 
   def finished(self) -> None:
     """
-    Calls Qt's 'void QTimeLine::finished(QPrivateSignal a0)'.
+    Qt's 'void QTimeLine::finished(QPrivateSignal a0)': an eldritch signal.
+    C++ lets the class alone emit it, so no ritual does; emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimeline.html#finished
     """
-    #  void QTimeLine::finished(QPrivateSignal a0)
-    self.uglySide.call('ritual_ZN9QTimeLine8finishedENS_14QPrivateSignalE')
+    Signal.emitThroughMeta(self, 'finished')
 
   @overload(QTimerEvent)
   @overload(NoneType)

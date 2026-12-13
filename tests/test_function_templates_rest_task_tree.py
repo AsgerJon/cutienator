@@ -97,8 +97,8 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
 
   def _keptCount(self) -> int:
     """Gives how many functions of Python are kept for QtTaskTree."""
-    from cutienator.QtTaskTree import _qt_task_tree__executable_item
-    state = vars(_qt_task_tree__executable_item).get('__kept_for_qt__')
+    from cutienator.QtTaskTree import _executable_item
+    state = vars(_executable_item).get('__kept_for_qt__')
     return 0 if state is None else len(state[0])
 
   def _group(self, item: Any) -> Any:
@@ -108,19 +108,19 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
 
   def _quick(self, seen: List[Any]) -> Any:
     """Gives a recipe that notes 'ran' in 'seen' and is done at once."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     return self._group(QtTaskTree.QSyncTask(lambda: seen.append('ran')))
 
   def _slow(self, go: Any) -> Any:
     """Gives a recipe that is done when 'go' emits 'fired'."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     task = QtTaskTree.QSyncTask(lambda: True)
     return self._orSkip(lambda: task.withAccept(lambda: go.fired))
 
   def _start(self, recipe: Any) -> Tuple[Any, List[Any]]:
     """Starts a recipe in a task tree, and gives the tree with the list
     that gets what the tree is done with."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     tree = QtTaskTree.QTaskTree(recipe)
     results = []
     tree.done.connect(lambda result: results.append(result))
@@ -152,7 +152,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     nothing, a SetupResult given as it is and nothing as Continue; what
     C++ refuses refused."""
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group, SetupResult = QtTaskTree.Group, QtTaskTree.SetupResult
     calls = []
     wrapped = Group.wrapGroupSetup(lambda: calls.append('called'))
@@ -180,7 +180,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     Qt turns them; a DoneResult in the place of a function; what C++
     refuses refused."""
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group = QtTaskTree.Group
     DoneResult, DoneWith = QtTaskTree.DoneResult, QtTaskTree.DoneWith
     ok, bad = DoneResult.Success, DoneResult.Error
@@ -217,7 +217,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     """The handler a QSyncTask keeps is the handler itself, once it can
     be called with nothing."""
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     QSyncTask = QtTaskTree.QSyncTask
 
     def handler() -> bool:
@@ -242,7 +242,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     from worktoy.dispatch import overload
     from worktoy.mcls import BaseObject
     from worktoy.waitaminute import TypeException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     count = QtTaskTree.ExecutableItem._countTaken
 
     class Taker(BaseObject):
@@ -282,7 +282,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     called with nothing is refused at once, and one giving anything but
     a signal read through its object when Qt calls."""
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Item = QtTaskTree.ExecutableItem
     emitter = self.Emitter()
     self.assertTrue(callable(Item.connectWrapper(lambda: emitter.fired)))
@@ -302,7 +302,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     None; what can be called in none of Qt's ways, what cannot be called
     and a hint that cannot be read refused."""
     from worktoy.waitaminute import TypeException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Runner = QtTaskTree.QSingleTaskTreeRunner
     wrapSetup = Runner._wrapTreeSetupHandler
     wrapDone = Runner._wrapTreeDoneHandler
@@ -338,7 +338,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     its own module; a cute function none of whose forms fits refused."""
     from worktoy.dispatch import overload
     from worktoy.mcls import BaseObject
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Runner, DoneWith = QtTaskTree.QSingleTaskTreeRunner, QtTaskTree.DoneWith
     seen = []
 
@@ -382,7 +382,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     after a cancel."""
     from worktoy.waitaminute import TypeException
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group, Flag = QtTaskTree.Group, QtTaskTree.CallDoneFlag
     recipe = Group.__new__(Group)
     plans = (
@@ -426,7 +426,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
   def test_nothing_kept_without_a_ritual(self) -> None:
     """Where a machine has no such ritual, the call says so and no
     function is kept for a Qt that took none."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     before = self._keptCount()
     with self.assertRaises(NotImplementedError):
       QtTaskTree.ExecutableItem._keepForQt(
@@ -440,7 +440,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
   def test_sync_task(self) -> None:
     """Qt calls the handler as the task runs, once for each run, and the
     task is done with what it gives: a DoneResult, a bool, nothing."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     QSyncTask = QtTaskTree.QSyncTask
     DoneResult, DoneWith = QtTaskTree.DoneResult, QtTaskTree.DoneWith
     calls = []
@@ -467,9 +467,10 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
 
   def test_sync_task_raises_and_lets_go(self) -> None:
     """What the handler raises, and TypeError where it gives what Qt
-    does not take, is raised where Python was, and the task is done with
-    an error; the handler is held as long as a copy of the task lives."""
-    from cutienator.QtTaskTree import QtTaskTree
+    does not take, is raised where Python was, and a function connected
+    to 'done' is not called while the exception is kept; the handler is
+    held as long as a copy of the task lives."""
+    from cutienator import QtTaskTree
     QSyncTask, DoneWith = QtTaskTree.QSyncTask, QtTaskTree.DoneWith
 
     def fail() -> None:
@@ -481,7 +482,11 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     tree.done.connect(lambda result: results.append(result))
     with self.assertRaises(ValueError):
       tree.start()
-    self.assertEqual(results, [DoneWith.Error])
+    #  Qt emits 'done' with the error while the exception is still kept,
+    #  and asks no Python function then (rule 2 of
+    #  'Rituals.keepException', since 2026-12-12): the function connected
+    #  is not called, and the exception raised above is what tells of it.
+    self.assertEqual(results, [])
     for giving in (5, 'Success', QtTaskTree.SetupResult.Continue):
       wrong = QtTaskTree.QTaskTree(self._group(QSyncTask(lambda: giving)))
       with self.assertRaises(TypeError):
@@ -519,7 +524,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     queued, so an emission before the start is not seen and one after it
     is taken with the next events."""
     from cutienator.QtCore import QTimer
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     DoneWith = QtTaskTree.DoneWith
     go, calls = self.Emitter(), []
 
@@ -566,7 +571,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     the group is done with an error; with the item done first, the group
     is done as the item is and that recipe is skipped. The recipe is any
     iterable of items, and may be left out."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     DoneWith, QSyncTask = QtTaskTree.DoneWith, QtTaskTree.QSyncTask
     go, stop, seen = self.Emitter(), self.Emitter(), []
     after = QSyncTask(lambda: seen.append('after'))
@@ -594,7 +599,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     gives no signal read through its object, is raised where Python was;
     Qt refusing to connect raises too; the getter is held as long as a
     copy of the group lives."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     QSyncTask = QtTaskTree.QSyncTask
     go = self.Emitter()
 
@@ -645,7 +650,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     """Qt calls the setup handler as the group starts and the done
     handler as it is done, with what the group is done with: what the
     setup handler gives decides whether the group runs."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group, QSyncTask = QtTaskTree.Group, QtTaskTree.QSyncTask
     DoneWith, SetupResult = QtTaskTree.DoneWith, QtTaskTree.SetupResult
     seen = []
@@ -681,7 +686,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     """The done handler is called for the results 'callDone' names, and
     for every one where it is left out; a DoneResult is taken in the
     place of a function."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group, QSyncTask = QtTaskTree.Group, QtTaskTree.QSyncTask
     Flag, DoneWith = QtTaskTree.CallDoneFlag, QtTaskTree.DoneWith
     plans = (
@@ -712,7 +717,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     """What a group handler raises, and TypeError where it gives what Qt
     does not take, is raised where Python was; Qt is told the group
     failed, and no further handler is called until it is raised."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group, QSyncTask = QtTaskTree.Group, QtTaskTree.QSyncTask
     seen = []
 
@@ -738,7 +743,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
   def test_group_item_is_owned_and_lets_go(self) -> None:
     """The item the two give is Python's own, and the handler is held as
     long as a copy of the item lives: the item, a recipe holding it."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group = QtTaskTree.Group
 
     def handler() -> None:
@@ -776,7 +781,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
   def _runners(self) -> List[Tuple[Any, Callable]]:
     """Gives a new runner of each of the three classes, with its
     function that starts a recipe."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     single = QtTaskTree.QSingleTaskTreeRunner()
     parallel = QtTaskTree.QParallelTaskTreeRunner()
     sequential = QtTaskTree.QSequentialTaskTreeRunner()
@@ -791,7 +796,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     callable Python cannot read is handed everything, and a cute
     function of overloads what its widest form takes."""
     from cutienator.QtCore import QObject
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     DoneWith, QTaskTree = QtTaskTree.DoneWith, QtTaskTree.QTaskTree
     ran = []
     quick = self._quick(ran)
@@ -851,7 +856,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
   def test_runners_and_call_done(self) -> None:
     """The done handler is called for the results 'callDone' names, and
     for every one where it is left out."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Flag, DoneWith = QtTaskTree.CallDoneFlag, QtTaskTree.DoneWith
     good = self._group(QtTaskTree.QSyncTask(lambda: True))
     bad = self._group(QtTaskTree.QSyncTask(lambda: False))
@@ -887,7 +892,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
   def test_runners_run_as_their_class_says(self) -> None:
     """A single runner resets what ran before, a parallel one runs both
     at once, a sequential one runs the second when the first is done."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     DoneWith = QtTaskTree.DoneWith
     (single, start), (parallel, both), (sequential, enqueue) = (
         self._orSkip(self._runners))
@@ -934,7 +939,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     """What a handler raises, and TypeError where it gives anything, is
     raised where Python was, and no further handler is called until it
     is raised."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
 
     def fail(*args: Any) -> None:
       raise ValueError('raised by a handler of a runner')
@@ -965,7 +970,7 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     """The setup handler is held until the task tree has started, the
     done handler until Qt removes the task tree, done or reset; in the
     queue of a sequential runner both are held."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     for runner, run in self._orSkip(self._runners):
       go = self.Emitter()
       slow = self._slow(go)

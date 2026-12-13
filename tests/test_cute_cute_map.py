@@ -361,9 +361,7 @@ class TestCuteCuteMap(BaseTest):
     order, 'in', '[key]', its values and its items."""
     first, other = self._made(self.Item), self._made(self.Item)
     roles = self._items()({1: first, 2: other})
-    self.assertEqual(roles.__kept_pairs__, [(1, first), (2, other)])
     self.assertEqual(len(roles), 2)
-    self.assertIsNone(roles.__kept_pairs__)
     self.assertEqual([*roles], [1, 2])
     self.assertEqual(roles.keys(), [1, 2])
     self.assertIn(1, roles)
@@ -375,6 +373,97 @@ class TestCuteCuteMap(BaseTest):
                      [at, other.uglySide.getAddress()])
     self.assertEqual([k for k, _ in roles.items()], [1, 2])
     self.assertTrue(str(roles).startswith('FakeMap[int, Item]({1: '))
+
+  def test_a_map_of_pairs_is_made_on_its_line(self) -> None:
+    """A map of a dict or of pairs is made, and each pair put in, on the
+    line that makes it, so it holds each as it was handed (Qt copies
+    it); a map of nothing is made at its first use."""
+    kind = self._items()
+    first, other = self._made(self.Item), self._made(self.Item)
+    ofDict = kind({1: first})
+    self.assertEqual(self.seen, ['map_make', 'map_put'])
+    del self.seen[:]
+    ofPairs = kind([(1, first), (2, other)])
+    self.assertEqual(self.seen, ['map_make', 'map_put', 'map_put'])
+    del self.seen[:]
+    empty, alsoEmpty = kind({}), kind([])
+    self.assertEqual(self.seen, [])
+    self.assertEqual([len(ofDict), len(ofPairs)], [1, 2])
+    self.assertEqual([len(empty), len(alsoEmpty)], [0, 0])
+    self.assertEqual(self.seen.count('map_make'), 2)
+    self.assertIsNone(ofDict.__kept_pairs__)
+
+  def test_a_gap_fails_where_the_map_is_used(self) -> None:
+    """A gap met in making a map of pairs, as a part of Qt this machine
+    does not have, fails where the map is used, each time, not on the
+    line that makes it; the pairs are kept until then."""
+    kind = self._items()
+    item = self._made(self.Item)
+    gap = NotImplementedError('a part this machine does not have')
+    with mock.patch.object(self, '_call', side_effect=gap):
+      roles = kind({1: item})
+      self.assertEqual(roles.__kept_pairs__, [(1, item)])
+      for _ in range(2):
+        with self.assertRaises(NotImplementedError):
+          len(roles)
+    self.assertEqual(len(roles), 1)
+    self.assertIsNone(roles.__kept_pairs__)
+
+  def test_a_number_its_type_cannot_hold(self) -> None:
+    """A whole number its type of C++ cannot hold is refused where it is
+    handed over, never cut down; it is in no map, and a dict of it is
+    no map."""
+    kind = self.root.createSpecialization(int, int, 'number', **_RITUALS)
+    for given in ({2 ** 32 + 1: 5}, {7: 2 ** 40 + 3}, {-2 ** 31 - 1: 9}):
+      with self.subTest(given=given):
+        with self.assertRaises(OverflowError) as caught:
+          kind(given)
+        self.assertIn("'FakeMap[int, int]' was handed for a",
+                      str(caught.exception))
+    numbers = kind({2 ** 31 - 1: -2 ** 31})
+    self.assertEqual(numbers.items(), [(2 ** 31 - 1, -2 ** 31)])
+    with self.assertRaises(OverflowError):
+      numbers.insert(2 ** 31, 1)
+    with self.assertRaises(OverflowError):
+      numbers.value(2 ** 32 + 7)
+    self.assertNotIn(2 ** 32 + 2 ** 31 - 1, numbers)
+    with self.assertRaises(KeyError):
+      numbers[2 ** 32 + 2 ** 31 - 1]
+    self.assertIs(kind.__cast_as__({2 ** 40: 1}), NotImplemented)
+    small = self.root.createSpecialization(
+        'quint16', 'qint8', 'number', **_RITUALS)
+    self.assertEqual(len(small({65535: -128})), 1)
+    for given in ({-1: 0}, {65536: 0}, {0: 128}):
+      with self.subTest(given=given):
+        with self.assertRaises(OverflowError):
+          small(given)
+    reals = self.root.createSpecialization(
+        int, float, 'number', **_RITUALS)
+    self.assertEqual(reals({1: 2 ** 80}).values(), [float(2 ** 80)])
+
+  def test_a_key_looked_up_stays_pythons(self) -> None:
+    """A key crossing by its address that is only looked up, by 'in',
+    '[key]', 'contains' or 'value', stays Python's; 'insert' hands it to
+    Qt."""
+    class Held(CuteMixin, metaclass=self.Meta):
+      __qt_class__ = 'Held'
+      __delete_ritual__ = 'held_drop'
+
+    type.__setattr__(Held, '__module__', 'cutienator.QtFake._made')
+    kind = self.root.createSpecialization(
+        Held, 'bool', 'number', keyCrossing='address', **_RITUALS)
+    looked, put = self._made(Held), self._made(Held)
+    self.assertTrue(looked.uglySide.isOwned())
+    marks = kind()
+    self.assertNotIn(looked, marks)
+    self.assertFalse(marks.contains(looked))
+    with self.assertRaises(KeyError):
+      marks[looked]
+    marks.value(looked)
+    self.assertTrue(looked.uglySide.isOwned())
+    marks.insert(put, True)
+    self.assertIn(put, marks)
+    self.assertFalse(put.uglySide.isOwned())
 
   def test_putting_a_value_in(self) -> None:
     """'insert' puts a value at a key, in the place of the one there."""

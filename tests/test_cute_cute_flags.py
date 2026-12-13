@@ -8,12 +8,16 @@ from __future__ import annotations
 
 import copy
 import pickle
+from typing import TYPE_CHECKING
 
 from worktoy.keenum import Kee
 from worktoy.waitaminute.dispatch import DispatchException
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteFlags, CuteJoin, CuteNum, DoorNumber
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class _Align(CuteFlags):
@@ -119,6 +123,29 @@ class TestCuteCuteFlags(BaseTest):
     self.assertIs(_Align(0x21), both)
     self.assertIsNone(both.name)
     self.assertIs(_Align(0x2), _Align.AlignRight)
+
+  def test_one_value_when_two_threads_make_it(self) -> None:
+    """Where a second thread asks for a new number between the first
+    thread's look in the record and its storing there, both are given
+    the value stored first: one number is still one object."""
+
+    class _Race(CuteFlags):
+      """Flags whose record of values is swapped below."""
+      Only = 0x1
+
+    class Missed(dict):
+      """A record in which each look misses, as the look of a thread
+      does that runs before another stores the value."""
+
+      def __getitem__(self, number: int) -> Any:
+        raise KeyError(number)
+
+    type.__setattr__(_Race, '__known_flags__',
+                     Missed(_Race.__known_flags__))
+    first = _Race(0x40)
+    self.assertIs(_Race(0x40), first)
+    self.assertEqual(_Race(0x40), first)
+    self.assertIs(_Race(0x1), _Race.Only)
 
   def test_a_bool_is_no_number_of_flags(self) -> None:
     """A 'bool' is refused."""

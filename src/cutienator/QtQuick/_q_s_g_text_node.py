@@ -4,7 +4,12 @@ QSGTextNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgtextnode.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgtextnode.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', '__virtual_functions__', '__init__', 'doAddTextLayout',
+#  'doAddTextDocument', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held 'doAddTextLayout' and
+#  'doAddTextDocument', now among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,10 +18,11 @@ from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from . import QSGTexture, QSGTransformNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF
   from ..QtGui import QColor, QTextDocument, QTextLayout
@@ -53,8 +59,8 @@ class QSGTextNode(QSGTransformNode):
   'selectionTextColor', 'setRenderType', 'renderType',
   'setRenderTypeQuality', 'renderTypeQuality', 'setFiltering', 'filtering',
   'clear', 'setViewport', 'viewport', 'addTextLayout', 'addTextDocument'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way, as an object of a class of a program
+  that writes every abstract method; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +71,7 @@ class QSGTextNode(QSGTransformNode):
   What has no ritual
   ------------------
 
-  3 of the 27 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 27 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -80,9 +84,12 @@ class QSGTextNode(QSGTransformNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGTextNode.
-  - Each name of Qt's QSGTextNode that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - A class of a program built on QSGTextNode writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name,
+    and Qt calls what it wrote. 'doAddTextLayout' and 'doAddTextDocument'
+    are among them (by hand, 2026-12-12): Qt keeps the two private and
+    calls them from 'addTextLayout' and 'addTextDocument', which forward
+    every argument, Qt's defaults filled in.
   """
 
   #  The enums Qt writes inside QSGTextNode, each a class in here as in C++,
@@ -124,21 +131,6 @@ class QSGTextNode(QSGTransformNode):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGTextNode'
-
-  #  The functions Qt calls itself that QSGTextNode is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'doAddTextLayout': (
-          'void QSGTextNode::doAddTextLayout(QPointF, QTextLayout *, int, '
-          'int, int, int)',
-      ),
-      'doAddTextDocument': (
-          'void QSGTextNode::doAddTextDocument(QPointF, QTextDocument *, '
-          'int, int)',
-      ),
-  }
 
   #  The functions Qt calls itself that QSGTextNode is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -269,6 +261,31 @@ class QSGTextNode(QSGTransformNode):
           ('_ZNK11QSGTextNode8viewportEv',
            ('address', 'value', 'QtCore:QRectF'),
            ()),
+      ),
+      #  Written by hand on 2026-12-12: Qt keeps these two private, and
+      #  the Cute++ class takes them over all the same, as C++ lets a class
+      #  built on QSGTextNode write them anew.
+      'doAddTextLayout': (
+          ('_ZN11QSGTextNode15doAddTextLayoutE7QPointFP11QTextLayoutiiii',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QPointF'),
+               ('address', 'address', 'QtGui:QTextLayout'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+           )),
+      ),
+      'doAddTextDocument': (
+          ('_ZN11QSGTextNode17doAddTextDocumentE7QPointFP13QTextDocumentii',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QPointF'),
+               ('address', 'address', 'QtGui:QTextDocument'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+           )),
       ),
   }
 
@@ -637,18 +654,24 @@ class QSGTextNode(QSGTransformNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSGTextNode::QSGTextNode()': the class is abstract, so C++ cannot
-    make one, and the Cute++ class does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's 'QSGTextNode::QSGTextNode()', the
+    constructor C++ writes itself, which is called at the first use.
+    Written by hand on 2026-12-12: the C++ object is of the Cute++ class,
+    which fills in every function Qt leaves open, 'doAddTextLayout' and
+    'doAddTextDocument' among them.
+
+    The class is abstract: only a class of a program built on it, which
+    writes every abstract method, is made.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html
     """
-    raise NotImplementedError(
-        "'QSGTextNode.__init__' has no cute function yet. Qt's "
-        "'QSGTextNode::QSGTextNode()': the class is abstract, so C++ cannot "
-        "make one, and the Cute++ class does not fill in every function it "
-        "leaves open.")
+    #  QSGTextNode::QSGTextNode()
+    self._noteCreation(QSGTextNode, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGTextNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,3 +821,95 @@ class QSGTextNode(QSGTransformNode):
         self._valueOf(position), self._addressOf(document), selectionStart,
         selectionCount,
     )
+
+  @overload(QPointF, QTextLayout, int, int, int, int)
+  @overload(QPointF, NoneType, int, int, int, int)
+  @abstract
+  def doAddTextLayout(
+      self,
+      position: QPointF,
+      layout: Optional[QTextLayout],
+      selectionStart: int,
+      selectionCount: int,
+      lineStart: int,
+      lineCount: int,
+  ) -> None:
+    """
+    Qt's 'void QSGTextNode::doAddTextLayout(QPointF position, QTextLayout
+    *layout, int selectionStart, int selectionCount, int lineStart, int
+    lineCount)', an abstract method Qt keeps private: a class built on
+    QSGTextNode writes it, and Qt calls what it wrote from
+    'addTextLayout', which hands it every argument, Qt's defaults filled
+    in. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten. Written by hand on 2026-12-12.
+
+    Qt keeps no function of its own here, and none to be called from
+    outside the class: 'addTextLayout' is the one to call.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html
+
+    Parameters
+    ----------
+
+    position : QPointF
+      Where the text goes, a cute QPointF standing on Qt's own for the call
+      alone; a copy of it is kept, never the QPointF itself.
+
+    layout : Optional[QTextLayout]
+      The cute QTextLayout standing for the layout Qt hands; None where Qt
+      hands none.
+
+    selectionStart : int
+      Where the selection starts, -1 for none.
+
+    selectionCount : int
+      How long the selection is, -1 for none.
+
+    lineStart : int
+      The first line of the layout to add.
+
+    lineCount : int
+      How many lines to add, -1 for all from 'lineStart' on.
+    """
+
+  @overload(QPointF, QTextDocument, int, int)
+  @overload(QPointF, NoneType, int, int)
+  @abstract
+  def doAddTextDocument(
+      self,
+      position: QPointF,
+      document: Optional[QTextDocument],
+      selectionStart: int,
+      selectionCount: int,
+  ) -> None:
+    """
+    Qt's 'void QSGTextNode::doAddTextDocument(QPointF position,
+    QTextDocument *document, int selectionStart, int selectionCount)', an
+    abstract method Qt keeps private: a class built on QSGTextNode writes
+    it, and Qt calls what it wrote from 'addTextDocument', which hands it
+    every argument, Qt's defaults filled in. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten. Written by hand on
+    2026-12-12.
+
+    Qt keeps no function of its own here, and none to be called from
+    outside the class: 'addTextDocument' is the one to call.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html
+
+    Parameters
+    ----------
+
+    position : QPointF
+      Where the text goes, a cute QPointF standing on Qt's own for the call
+      alone; a copy of it is kept, never the QPointF itself.
+
+    document : Optional[QTextDocument]
+      The cute QTextDocument standing for the document Qt hands; None
+      where Qt hands none.
+
+    selectionStart : int
+      Where the selection starts, -1 for none.
+
+    selectionCount : int
+      How long the selection is, -1 for none.
+    """

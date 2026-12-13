@@ -4,14 +4,17 @@ QGraphicsSimpleTextItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
+#  'ItemType', written by hand on 2026-12-13 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import WAIT
+from ..cute import WAIT, CuteNum
 from ..occult import Rituals
 from . import QAbstractGraphicsShapeItem, QGraphicsItem
 
@@ -78,6 +81,34 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
     is as in C++.
   - Python never removes the C++ QGraphicsSimpleTextItem.
   """
+
+  #  The enum Qt writes inside QGraphicsSimpleTextItem without a name of its
+  #  own, with 'Type = 9'. The name 'ItemType' is cutienator's, not Qt's. C++
+  #  has no name for this enum: its name is a name of QGraphicsSimpleTextItem
+  #  alone, 'QGraphicsSimpleTextItem::Type'. PySide6 has no class for it
+  #  either: where it has such a name at all, as 'QGraphicsItem.UserType', it
+  #  is a plain number. Here a name of an enum is never a plain number, so
+  #  the enum has a class as every other, and a class needs a name (decided
+  #  2026-12-13). 'ItemType' is what Qt itself calls the same names in
+  #  QListWidgetItem, QTreeWidgetItem and QTableWidgetItem, 'enum ItemType {
+  #  Type = 0, UserType = 1000 };'. As for every enum,
+  #  'QGraphicsSimpleTextItem.Type' is
+  #  'QGraphicsSimpleTextItem.ItemType.Type', the very same member; Qt's
+  #  documentation and C++ write only the first. The class statement says
+  #  'invented=True', and 'QGraphicsSimpleTextItem.ItemType.isInvented()'
+  #  gives True; see ShortNameMeta. Written by hand on 2026-12-13; see
+  #  bin/dev_tooling/by_hand.txt.
+
+  class ItemType(CuteNum, invented=True):
+    """
+    The enum Qt writes in QGraphicsSimpleTextItem without a name, with the
+    one name Qt gives in it. The name 'ItemType' is cutienator's own, not
+    Qt's, and no documentation of Qt has it; the comment over this class says
+    why. As for every enum, 'QGraphicsSimpleTextItem.Type' is
+    'QGraphicsSimpleTextItem.ItemType.Type', the very same member.
+    """
+
+    Type = Kee[int](9)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

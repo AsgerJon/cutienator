@@ -4,7 +4,9 @@ QHumidityFilter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSensors/qhumiditysensor.h, Qt 6.12.0. Changes made here are lost.
+#  QtSensors/qhumiditysensor.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '__take_ritual__' and the class docstring, written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,10 +14,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSensorFilter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QHumidityReading, QSensorReading
 else:
@@ -42,15 +45,8 @@ class QHumidityFilter(QSensorFilter):
   -----------
 
   Every function of Qt's QHumidityFilter that has a ritual and that Python
-  can call so far, 1 name in all: 'filter'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
+  can call so far, 1 name in all: 'filter'. It can be made from Python; see
+  '__init__'.
 
   What to expect
   --------------
@@ -63,9 +59,13 @@ class QHumidityFilter(QSensorFilter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHumidityFilter.
-  - Each name of Qt's QHumidityFilter that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QHumidityFilter writes 'filter', worktoy's
+    abstract method, taking a QHumidityReading, and Qt calls what it wrote
+    for each reading of a sensor the filter is added to with 'addFilter': it
+    gives back whether the reading goes on to the next filter and to the
+    program. It may write 'setSensor' as well, which Qt calls as the filter
+    is added to a sensor and taken from it. Keep the object for as long as a
+    sensor has it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -79,6 +79,11 @@ class QHumidityFilter(QSensorFilter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHumidityFilter'
+
+  #  A C++ QHumidityFilter Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'. Written by hand on 2026-12-12.
+  __take_ritual__ = 'ritual_take_QHumidityFilter'
 
   #  The functions Qt calls itself that QHumidityFilter is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -122,18 +127,22 @@ class QHumidityFilter(QSensorFilter):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QHumidityFilter::QHumidityFilter()': the class is abstract, so C++
-    cannot make one, and the Cute++ class does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QHumidityFilter::QHumidityFilter()',
+    which is called at the first use. Written by hand on 2026-12-12.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhumidityfilter.html
+
+    QHumidityFilter has an abstract method, 'filter', so worktoy refuses
+    'QHumidityFilter()' itself with 'MissingImplementation': only an object
+    of a class built on it that writes 'filter' is made, and the C++ object,
+    of a Cute++ class, calls that 'filter'.
     """
-    raise NotImplementedError(
-        "'QHumidityFilter.__init__' has no cute function yet. Qt's "
-        "'QHumidityFilter::QHumidityFilter()': the class is abstract, so "
-        "C++ cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QHumidityFilter::QHumidityFilter()
+    self._noteCreation(QHumidityFilter, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN15QHumidityFilterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

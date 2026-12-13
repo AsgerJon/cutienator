@@ -7,7 +7,8 @@ QAbstractOAuth binding of the Qt C++
 #  QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are lost,
 #  save '_createModifyParametersCall', '_modifyParametersState',
 #  'modifyParametersFunction', 'setModifyParametersFunction', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06, and 'requestFailed', written by hand on 2026-12-12,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QMap, QMultiMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Dict, Never, Optional, Tuple
+  from typing import Any, Callable, Dict, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkAccessManager, QNetworkReply
@@ -55,7 +56,7 @@ class QAbstractOAuth(QObject):
   -----------
 
   Every function of Qt's QAbstractOAuth that has a ritual and that Python can
-  call so far, 39 names in all: 'metaObject', 'tr', 'clientIdentifier',
+  call so far, 40 names in all: 'metaObject', 'tr', 'clientIdentifier',
   'setClientIdentifier', 'token', 'setToken', 'networkAccessManager',
   'setNetworkAccessManager', 'status', 'authorizationUrl',
   'setAuthorizationUrl', 'extraTokens', 'replyHandler', 'setReplyHandler',
@@ -65,8 +66,8 @@ class QAbstractOAuth(QObject):
   'statusChanged', 'authorizationUrlChanged', 'extraTokensChanged',
   'contentTypeChanged', 'authorizeWithBrowser', 'granted', 'finished',
   'replyDataReceived', 'setStatus', 'callback', 'resourceOwnerAuthorization',
-  'generateRandomString'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'generateRandomString', 'requestFailed'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +78,6 @@ class QAbstractOAuth(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractOAuth::~QAbstractOAuth()': the destructor: Python never
     removes a C++ QAbstractOAuth.
-  - Qt's 'void QAbstractOAuth::requestFailed(const Error error)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -99,9 +98,6 @@ class QAbstractOAuth(QObject):
   - Qt tells when it has removed the C++ QAbstractOAuth. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractOAuth that has no cute function yet,
-    'requestFailed', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   - Qt's functions of its ModifyParametersFunction, a std::function,
     'modifyParametersFunction', 'setModifyParametersFunction', are written
     by hand, on rituals written by hand: any callable of Python taking the
@@ -109,6 +105,9 @@ class QAbstractOAuth(QObject):
     'oauth.setModifyParametersFunction(modify)', and given back itself;
     Python holds it as long as Qt keeps it, and what it raises is raised
     where Python was.
+  - 'requestFailed', the function emitting the signal, is written by hand: it
+    hands Qt the number of the member by its address, as the ritual
+    RitualGenerator writes takes it.
   """
 
   #  The enums Qt writes inside QAbstractOAuth, each a class in here as in
@@ -1317,16 +1316,34 @@ class QAbstractOAuth(QObject):
       raise RuntimeError(' '.join((infoSpec % key).split()))
     return function
 
-  @staticmethod
-  def requestFailed(*__, **_) -> Never:
+  @overload(Error)
+  def requestFailed(self, error: Error) -> None:
     """
-    Qt's 'void QAbstractOAuth::requestFailed(const Error error)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QAbstractOAuth::requestFailed(const Error error)', the
+    signal. Written by hand on 2026-12-12: Qt takes the member by value;
+    the 'const' before it made RitualGenerator write a ritual that takes it
+    by its address, 'const QAbstractOAuth::Error *'. That ritual is called
+    here with the address of a C 'int' holding the number of the member:
+    Error is an 'enum class' Qt gives no type of its own, so C++ keeps it
+    as an 'int', on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth.html#requestFailed
+
+    Parameters
+    ----------
+
+    error : Error
+      A member of QAbstractOAuth.Error, passed on as its number.
     """
-    raise NotImplementedError(
-        "'QAbstractOAuth.requestFailed' has no cute function yet. Qt's "
-        "'void QAbstractOAuth::requestFailed(const Error error)': takes a "
-        "type Python has no way to hand over yet.")
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(error.value)
+    #  void QAbstractOAuth::requestFailed(const Error error)
+    self.uglySide.call(
+        'ritual_ZN14QAbstractOAuth13requestFailedENS_5ErrorE',
+        ctypes.addressof(number),
+    )
 
   @overload(NoneType)
   @overload(object)

@@ -6,8 +6,8 @@ QStateMachine binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachine/qstatemachine.h, Qt 6.12.0. Changes made here are lost,
 #  save 'bindableAnimated', 'bindableErrorString',
-#  'bindableGlobalRestorePolicy', written by hand on 2026-12-04 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'bindableGlobalRestorePolicy', 'started', 'stopped', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +18,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QEvent, QList, QObject, QSet
 from . import QAbstractState, QState
@@ -207,58 +207,6 @@ class QStateMachine(QState):
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN13QStateMachine11SignalEventD1Ev'
 
-    #  The data members of Qt's QStateMachine::SignalEvent, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    m_sender = Field()
-
-    m_signalIndex = Field()
-
-    m_arguments = Field()
-
-    @m_sender.GET
-    def _getM_sender(self) -> Optional[QObject]:
-      """
-      Reads Qt's data member 'QObject *
-      QStateMachine::SignalEvent::m_sender'.
-      """
-      #  reads the data member QObject * QStateMachine::SignalEvent::m_sender
-      address = self.uglySide.call(
-          'ritual_get_13QStateMachine11SignalEvent8m_sender',
-      )
-      from ..QtCore import QObject
-      return QObject._cuteAt(address)
-
-    @m_signalIndex.GET
-    def _getM_signalIndex(self) -> int:
-      """
-      Reads Qt's data member 'int QStateMachine::SignalEvent::m_signalIndex'.
-      """
-      #  reads the data member int QStateMachine::SignalEvent::m_signalIndex
-      return self.uglySide.call(
-          'ritual_get_13QStateMachine11SignalEvent13m_signalIndex',
-      )
-
-    @m_arguments.GET
-    def _getM_arguments(self) -> QList[QVariant]:
-      """
-      Reads Qt's data member 'QList<QVariant>
-      QStateMachine::SignalEvent::m_arguments' in place: what it gives stands
-      for the member itself, and a change made through it changes this
-      QStateMachine::SignalEvent. It keeps this object alive while it is
-      held.
-      """
-      #  reads the data member QList<QVariant>
-      #      QStateMachine::SignalEvent::m_arguments
-      address = self.uglySide.call(
-          'ritual_get_13QStateMachine11SignalEvent11m_arguments',
-      )
-      from ..QtCore import QVariant
-      return QList[QVariant]._cuteInside(address, self)
-
     #  Fallback Variables
 
     #  Private Variables
@@ -324,56 +272,6 @@ class QStateMachine(QState):
       )
       from ..QtCore import QVariant
       return QList[QVariant]._cuteOwning(address)
-
-    @m_sender.SET
-    def _setM_sender(self, value: QObject) -> None:
-      """
-      Writes Qt's data member 'QObject *
-      QStateMachine::SignalEvent::m_sender'. Anything but what the member
-      holds is refused with 'TypeException'.
-      """
-      from ..QtCore import QObject
-      if not isinstance(value, (QObject, NoneType)):
-        raise TypeException('m_sender', value, QObject, NoneType)
-      #  writes the data member QObject *
-      #      QStateMachine::SignalEvent::m_sender
-      self.uglySide.call(
-          'ritual_set_13QStateMachine11SignalEvent8m_sender',
-          self._addressOf(value, 'QObject'),
-      )
-
-    @m_signalIndex.SET
-    def _setM_signalIndex(self, value: int) -> None:
-      """
-      Writes Qt's data member 'int
-      QStateMachine::SignalEvent::m_signalIndex'. Anything but what the
-      member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('m_signalIndex', value, int)
-      #  writes the data member int QStateMachine::SignalEvent::m_signalIndex
-      self.uglySide.call(
-          'ritual_set_13QStateMachine11SignalEvent13m_signalIndex', value,
-      )
-
-    @m_arguments.SET
-    def _setM_arguments(self, value: QList[QVariant]) -> None:
-      """
-      Writes Qt's data member 'QList<QVariant>
-      QStateMachine::SignalEvent::m_arguments'. Anything but what the member
-      holds is refused with 'TypeException'.
-      """
-      from ..QtCore import QVariant
-      if isinstance(value, (list, tuple)):
-        value = QList[QVariant](value)
-      if not isinstance(value, QList[QVariant]):
-        raise TypeException('m_arguments', value, QList[QVariant])
-      #  writes the data member QList<QVariant>
-      #      QStateMachine::SignalEvent::m_arguments
-      self.uglySide.call(
-          'ritual_set_13QStateMachine11SignalEvent11m_arguments',
-          self._valueOf(value),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,41 +455,6 @@ class QStateMachine(QState):
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN13QStateMachine12WrappedEventD1Ev'
 
-    #  The data members of Qt's QStateMachine::WrappedEvent, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    m_object = Field()
-
-    m_event = Field()
-
-    @m_object.GET
-    def _getM_object(self) -> Optional[QObject]:
-      """
-      Reads Qt's data member 'QObject *
-      QStateMachine::WrappedEvent::m_object'.
-      """
-      #  reads the data member QObject *
-      #      QStateMachine::WrappedEvent::m_object
-      address = self.uglySide.call(
-          'ritual_get_13QStateMachine12WrappedEvent8m_object',
-      )
-      from ..QtCore import QObject
-      return QObject._cuteAt(address)
-
-    @m_event.GET
-    def _getM_event(self) -> Optional[QEvent]:
-      """
-      Reads Qt's data member 'QEvent * QStateMachine::WrappedEvent::m_event'.
-      """
-      #  reads the data member QEvent * QStateMachine::WrappedEvent::m_event
-      address = self.uglySide.call(
-          'ritual_get_13QStateMachine12WrappedEvent7m_event',
-      )
-      return QEvent._cuteAt(address)
-
     #  Fallback Variables
 
     #  Private Variables
@@ -644,38 +507,6 @@ class QStateMachine(QState):
           'ritual_ZNK13QStateMachine12WrappedEvent5eventEv',
       )
       return QEvent._cuteAt(address)
-
-    @m_object.SET
-    def _setM_object(self, value: QObject) -> None:
-      """
-      Writes Qt's data member 'QObject *
-      QStateMachine::WrappedEvent::m_object'. Anything but what the member
-      holds is refused with 'TypeException'.
-      """
-      from ..QtCore import QObject
-      if not isinstance(value, (QObject, NoneType)):
-        raise TypeException('m_object', value, QObject, NoneType)
-      #  writes the data member QObject *
-      #      QStateMachine::WrappedEvent::m_object
-      self.uglySide.call(
-          'ritual_set_13QStateMachine12WrappedEvent8m_object',
-          self._addressOf(value, 'QObject'),
-      )
-
-    @m_event.SET
-    def _setM_event(self, value: QEvent) -> None:
-      """
-      Writes Qt's data member 'QEvent *
-      QStateMachine::WrappedEvent::m_event'. Anything but what the member
-      holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, (QEvent, NoneType)):
-        raise TypeException('m_event', value, QEvent, NoneType)
-      #  writes the data member QEvent * QStateMachine::WrappedEvent::m_event
-      self.uglySide.call(
-          'ritual_set_13QStateMachine12WrappedEvent7m_event',
-          self._addressOf(value),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1415,25 +1246,25 @@ class QStateMachine(QState):
 
   def started(self) -> None:
     """
-    Calls Qt's 'void QStateMachine::started(QPrivateSignal a0)'.
+    Qt's 'void QStateMachine::started(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#started
     """
-    #  void QStateMachine::started(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN13QStateMachine7startedENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'started')
 
   def stopped(self) -> None:
     """
-    Calls Qt's 'void QStateMachine::stopped(QPrivateSignal a0)'.
+    Qt's 'void QStateMachine::stopped(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#stopped
     """
-    #  void QStateMachine::stopped(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN13QStateMachine7stoppedENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'stopped')
 
   @overload(bool)
   def runningChanged(self, running: bool) -> None:

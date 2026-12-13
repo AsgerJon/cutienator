@@ -5,7 +5,9 @@ Q3DGraphsWidgetItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphsWidgets/q3dgraphswidgetitem.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setGridLineType', 'setSelectionMode', 'setShadowQuality',
+#  written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..QtCore import Qt, QList, QObject
 from ..QtGraphs import QtGraphs3D
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QLocale, QMetaObject, QPoint, QSize
   from ..QtGui import QColor, QEventPoint, QVector2D, QVector3D, QWheelEvent
@@ -61,7 +63,7 @@ class Q3DGraphsWidgetItem(QObject):
   -----------
 
   Every function of Qt's Q3DGraphsWidgetItem that has a ritual and that
-  Python can call so far, 164 names in all: 'metaObject', 'tr', 'addTheme',
+  Python can call so far, 167 names in all: 'metaObject', 'tr', 'addTheme',
   'releaseTheme', 'activeTheme', 'themes', 'transparencyTechnique',
   'shadowQuality', 'selectionMode', 'scene', 'measureFps', 'currentFps',
   'isOrthoProjection', 'selectedElement', 'aspectRatio', 'optimizationHint',
@@ -113,7 +115,8 @@ class Q3DGraphsWidgetItem(QObject):
   'rotationEnabledChanged', 'panEnabledChanged', 'dragModeChanged',
   'selectionEnabledChanged', 'ambientLightStrengthChanged',
   'lightStrengthChanged', 'shadowStrengthChanged', 'lightColorChanged',
-  'gridLineTypeChanged'. None can be made from Python: one comes out of a
+  'gridLineTypeChanged', 'setGridLineType', 'setSelectionMode',
+  'setShadowQuality'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -125,15 +128,6 @@ class Q3DGraphsWidgetItem(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DGraphsWidgetItem::~Q3DGraphsWidgetItem()': the destructor:
     Python never removes a C++ Q3DGraphsWidgetItem.
-  - Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const
-    QtGraphs3D::ShadowQuality &shadowQuality)': names
-    'QtGraphs3D::ShadowQuality', which has no cute class yet.
-  - Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const
-    QtGraphs3D::SelectionFlags &selectionMode)': names
-    'QtGraphs3D::SelectionFlags', which has no cute class yet.
-  - Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': names
-    'QtGraphs3D::GridLineType', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -154,9 +148,9 @@ class Q3DGraphsWidgetItem(QObject):
   - Qt tells when it has removed the C++ Q3DGraphsWidgetItem. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Q3DGraphsWidgetItem that has no cute function yet,
-    'setGridLineType', 'setSelectionMode', 'setShadowQuality', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - 'setGridLineType', 'setSelectionMode' and 'setShadowQuality' are written
+    by hand: each hands Qt the number of the member, or of the flags, by its
+    address, as the ritual RitualGenerator writes takes it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3324,41 +3318,102 @@ class Q3DGraphsWidgetItem(QObject):
         'ritual_ZN19Q3DGraphsWidgetItem19gridLineTypeChangedEv',
     )
 
-  @staticmethod
-  def setGridLineType(*__, **_) -> Never:
+  @overload(QtGraphs3D.GridLineType)
+  def setGridLineType(self, gridLineType: QtGraphs3D.GridLineType) -> None:
     """
-    Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': names
-    'QtGraphs3D::GridLineType', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Q3DGraphsWidgetItem.setGridLineType' has no cute function yet. "
-        "Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const "
-        "QtGraphs3D::GridLineType &gridLineType)': names "
-        "'QtGraphs3D::GridLineType', which has no cute class yet.")
+    Calls Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const
+    QtGraphs3D::GridLineType &gridLineType)'. Written by hand on 2026-12-12:
+    Qt takes the member by reference, and the ritual RitualGenerator writes
+    takes it by its address. It is called here with the address of a C 'int'
+    holding the number of the member: Qt declares GridLineType an 'enum
+    class' of no type of its own, which C++ keeps as an 'int' on every
+    system.
 
-  @staticmethod
-  def setSelectionMode(*__, **_) -> Never:
-    """
-    Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const
-    QtGraphs3D::SelectionFlags &selectionMode)': names
-    'QtGraphs3D::SelectionFlags', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Q3DGraphsWidgetItem.setSelectionMode' has no cute function yet. "
-        "Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const "
-        "QtGraphs3D::SelectionFlags &selectionMode)': names "
-        "'QtGraphs3D::SelectionFlags', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#setGridLineType
 
-  @staticmethod
-  def setShadowQuality(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    gridLineType : QtGraphs3D.GridLineType
+      A member of QtGraphs3D.GridLineType, passed on as its number.
     """
-    Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const
-    QtGraphs3D::ShadowQuality &shadowQuality)': names
-    'QtGraphs3D::ShadowQuality', which has no cute class yet.
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(gridLineType.value)
+    #  void Q3DGraphsWidgetItem::setGridLineType(const
+    #      QtGraphs3D::GridLineType &gridLineType)
+    self.uglySide.call(
+        'ritual_ZN19Q3DGraphsWidgetItem15setGridLineTypeERKN10QtGraphs3D12'
+        'GridLineTypeE',
+        ctypes.addressof(number),
+    )
+
+  @overload(QtGraphs3D.SelectionFlags)
+  def setSelectionMode(
+      self,
+      selectionMode: QtGraphs3D.SelectionFlags,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'Q3DGraphsWidgetItem.setShadowQuality' has no cute function yet. "
-        "Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const "
-        "QtGraphs3D::ShadowQuality &shadowQuality)': names "
-        "'QtGraphs3D::ShadowQuality', which has no cute class yet.")
+    Calls Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const
+    QtGraphs3D::SelectionFlags &selectionMode)'. Written by hand on
+    2026-12-12: Qt takes the flags by reference, and the ritual
+    RitualGenerator writes takes them by their address. It is called here
+    with the address of a C 'int' holding their number: a QFlags of
+    QtGraphs3D::SelectionFlag, an 'enum class' of no type of its own, holds
+    it as an 'int' on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#setSelectionMode
+
+    Parameters
+    ----------
+
+    selectionMode : QtGraphs3D.SelectionFlags
+      Passed on as its number: a member of QtGraphs3D.SelectionFlag, or a
+      join of members.
+    """
+    import ctypes
+    #  The flags as C++ keeps them, held here until the ritual has run.
+    number = ctypes.c_int(selectionMode.value)
+    #  void Q3DGraphsWidgetItem::setSelectionMode(const
+    #      QtGraphs3D::SelectionFlags &selectionMode)
+    self.uglySide.call(
+        'ritual_ZN19Q3DGraphsWidgetItem16setSelectionModeERK6QFlagsIN10QtGra'
+        'phs3D13SelectionFlagEE',
+        ctypes.addressof(number),
+    )
+
+  @overload(QtGraphs3D.ShadowQuality)
+  def setShadowQuality(
+      self,
+      shadowQuality: QtGraphs3D.ShadowQuality,
+  ) -> None:
+    """
+    Calls Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const
+    QtGraphs3D::ShadowQuality &shadowQuality)'. Written by hand on
+    2026-12-12: Qt takes the member by reference, and the ritual
+    RitualGenerator writes takes it by its address. It is called here with
+    the address of a C 'int' holding the number of the member: Qt declares
+    ShadowQuality an 'enum class' of no type of its own, which C++ keeps as
+    an 'int' on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#setShadowQuality
+
+    Parameters
+    ----------
+
+    shadowQuality : QtGraphs3D.ShadowQuality
+      A member of QtGraphs3D.ShadowQuality, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(shadowQuality.value)
+    #  void Q3DGraphsWidgetItem::setShadowQuality(const
+    #      QtGraphs3D::ShadowQuality &shadowQuality)
+    self.uglySide.call(
+        'ritual_ZN19Q3DGraphsWidgetItem16setShadowQualityERKN10QtGraphs3D13'
+        'ShadowQualityE',
+        ctypes.addressof(number),
+    )

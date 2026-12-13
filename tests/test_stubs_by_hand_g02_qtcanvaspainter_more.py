@@ -2,12 +2,14 @@
 TestStubsByHandG02QtCanvasPainterMore tests the functions written by hand
 on 2026-12-06 in place of their stubs: the numbers given by reference
 into the object ('rx', 'ry' of QPoint and QPointF, 'rwidth', 'rheight'
-of QSize and QSizeF, 'd_ref' of QtPrivate::QPropertyBindingData), the
-pair and the bool of 'QXYSeries.bestFitLineEquation', and
-'QCanvasOffscreenCanvas.detach'. They run against the real target files.
-Where a check stands on a ritual the target files here do not have yet
-(one written by hand on 2026-12-06), or on a part of Qt not installed
-here, it is skipped, saying so: the four horsemen build them.
+of QSize and QSizeF), the pair and the bool of
+'QXYSeries.bestFitLineEquation', and 'QCanvasOffscreenCanvas.detach'.
+They run against the real target files. Where a check stands on a ritual
+the target files here do not have yet (one written by hand on
+2026-12-06), or on a part of Qt not installed here, it is skipped,
+saying so: the four horsemen build them. The test of 'd_ref' of
+QtPrivate::QPropertyBindingData stood on Qt's private API, out since
+2026-12-08: it is in archive/tests/removed_20261212.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -133,23 +135,6 @@ class TestStubsByHandG02QtCanvasPainterMore(BaseTest):
     held = QSizeF(4.0, 8.0).rwidth()
     gc.collect()
     self.assertEqual(held.value, 4.0)
-
-  def test_property_binding_data_d_ref(self) -> None:
-    """d_ref gives the number of the binding data in place."""
-    from cutienator.QtCore import QtPrivate
-    data = QtPrivate.QPropertyBindingData()
-    number = data.d_ref()
-    self.assertIsInstance(number, ctypes.c_size_t)
-    self.assertEqual(number.value, 0)
-    self.assertEqual(data.d(), 0)
-    #  A number with neither of Qt's two low bits set: no binding, no
-    #  proxy; nothing of Qt reads it as an address before it is put back.
-    number.value = 8
-    self.assertEqual(data.d_ptr, 8)
-    self.assertEqual(data.d(), 8)
-    data.d_ptr = 0
-    self.assertEqual(number.value, 0)
-    self.assertFalse(data.hasBinding())
 
   def test_best_fit_line_equation(self) -> None:
     """bestFitLineEquation gives the pair as a tuple and the bool Qt

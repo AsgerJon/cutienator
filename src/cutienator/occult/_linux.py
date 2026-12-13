@@ -361,21 +361,30 @@ class Linux(System):
     """
     Gives where a usual install of Qt keeps its shared objects on
     Linux: under '~/Qt' and '/opt/Qt', as Qt's own installer puts it,
-    the newest version first, as '~/Qt/6.12.0/gcc_64/lib'; then the
-    folder of 'libQt6Core.so.6' as the system's own search finds it,
-    which is where a distribution installs it, as '/usr/lib'.
+    the newest version first, as '~/Qt/6.12.0/gcc_64/lib'; then, when
+    none of those holds 'libQt6Core.so.6', the folder of it as the
+    system's own search finds it, which is where a distribution installs
+    it, as '/usr/lib'.
+
+    The search opens that QtCore in this Python, and Linux then gives
+    it to every file opened later that needs a QtCore, as the QtGui of
+    another Qt. So it is made only when no folder of Qt's installer
+    holds QtCore, and the folder found is the one taken: the first
+    holding QtCore, as 'Summon.getQtSharedObjectFolder' takes it.
     """
+    coreName = self.getQtFileName('QtCore')
     found = [
         os.path.join(folder, 'lib') for folder in self._findInstallerFolders(
             'gcc_64', '~/Qt', '/opt/Qt')]
+    if any(os.path.exists(os.path.join(f, coreName)) for f in found):
+      return (*(f for f in found if os.path.isdir(f)),)
     try:
-      ctypes.CDLL(self.getQtFileName('QtCore'))
+      ctypes.CDLL(coreName)
     except OSError:
-      return (*found,)
+      return (*(f for f in found if os.path.isdir(f)),)
     #  The system's search opened it: its path is in the map of what
     #  this process has open, as the file the name leads to, as
     #  'libQt6Core.so.6.12.0' for 'libQt6Core.so.6'.
-    coreName = self.getQtFileName('QtCore')
     with open('/proc/self/maps') as file:
       for line in file:
         path = line.split()[-1] if line.strip() else ''
@@ -387,3 +396,46 @@ class Linux(System):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getQmlPluginFileName(self, pluginName: str) -> str:
+    """Gives the file of a QML plugin of Qt, by the name its 'qmldir'
+    gives after 'plugin', as 'libwaylandcompositorqtshellplugin.so' for
+    'waylandcompositorqtshellplugin'. It lies in the plugin's folder in
+    Qt's QML folder, beside its 'qmldir'."""
+    return 'lib%s.so' % pluginName
+
+  def getQmlPluginLinkWords(self, pluginFile: str) -> Paths:
+    """
+    Gives what the line joining a built file is told for a part of Qt
+    that Qt builds as a QML plugin alone, as QtWaylandCompositorQtShell:
+    the plugin, which offers the functions of the classes the part
+    exports, as 'libwaylandcompositorqtshellplugin.so'.
+
+    A plugin gives itself no name the loader knows it by: its dynamic
+    section has no 'SONAME'. Handed by its full path, as a Qt shared
+    object is, the built file would name it by that full path, which
+    is not there on another machine. So it is named by its file name,
+    which the built file then names, and found by its folder.
+
+    Parameters
+    ----------
+
+    pluginFile : str
+      The full path of the plugin.
+
+    Returns
+    -------
+
+    Paths
+      '-L' with the folder of the plugin, where the linker finds it;
+      '-l:' with its file name, so the linker takes that very file and
+      the built file names it by that name alone;
+      '-Wl,-rpath,' with the folder of the plugin, where the built file
+      finds it when opened. 'Rituals' opens the plugin first, as it
+      opens the Qt shared objects; see 'prepareOpening'.
+    """
+    folder = os.path.dirname(os.path.abspath(pluginFile))
+    return (
+        '-L%s' % folder, '-l:%s' % os.path.basename(pluginFile),
+        '-Wl,-rpath,%s' % folder,
+    )

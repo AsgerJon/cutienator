@@ -6,9 +6,11 @@ QObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save
 #  '_matchesChild', '_checkFind', 'findChild', 'findChildren',
-#  'moveToThread', written by hand on 2026-12-01 and kept by hand (the last
-#  on 2026-12-03), and 'bindableObjectName', written by hand on 2026-12-04
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'moveToThread', 'objectNameChanged', written by hand on 2026-12-01 and
+#  kept by hand (the last on 2026-12-03), and 'bindableObjectName', written
+#  by hand on 2026-12-04 and kept by hand, and 'setParent', 'deleteLater',
+#  written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -17,7 +19,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QHash, QList, QMetaObject, QMap, QSet
 
@@ -1052,6 +1054,15 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'void QObject::setParent(QObject *parent)'.
 
+    Written by hand on 2026-12-12: with a parent that is not None, Qt holds
+    the object, so its cute side is kept alive until Qt removes the object
+    ('Ugly.keepCuteSide'), as for an object made with a parent: Qt then
+    calls what a class of the program wrote anew on the cute object the
+    program made, and 'Ugly.at' finds it, after the program let go of it.
+    'setParent(None)' does not undo that: Ugly has no call that lets go of
+    a cute side kept, so it lives on until Qt removes the object, and the
+    program then removes it by 'deleteLater'.
+
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#setParent
 
     Parameters
@@ -1065,6 +1076,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN7QObject9setParentEPS_', self._addressOf(parent),
     )
+    if parent is not None:
+      self.uglySide.keepCuteSide()
 
   @overload(str, QVariant)
   @overload(NoneType, QVariant)
@@ -1451,33 +1464,31 @@ class QObject(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def objectNameChanged(self, objectName: str) -> None:
     """
-    Calls Qt's 'void QObject::objectNameChanged(const QString &objectName,
-    QPrivateSignal a1)'.
+    Qt's 'void QObject::objectNameChanged(const QString &objectName,
+    QPrivateSignal a1)': an eldritch signal. C++ lets the class alone emit
+    it, so no ritual does; emitting it from Python goes through Qt's
+    meta-object, see 'Signal.emitThroughMeta'. A program connects to it as to
+    any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#objectNameChanged
-
-    Parameters
-    ----------
-
-    objectName : str
-      Passed on as it is: a QString is made of it for the call.
     """
-    #  void QObject::objectNameChanged(const QString &objectName,
-    #      QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN7QObject17objectNameChangedERK7QStringNS_14QPrivateSignal'
-        'E',
-        objectName,
-    )
+    Signal.emitThroughMeta(self, 'objectNameChanged', objectName)
 
   def deleteLater(self) -> None:
     """
     Calls Qt's 'void QObject::deleteLater()'.
 
+    Written by hand on 2026-12-12: the removal asked for is counted
+    ('CuteMixin._notePostedRemoval'), so that as Python ends
+    'CuteMixin._finishDeletes' runs one more round of Qt's removals for
+    one asked for during a round, as by a function connected to
+    'destroyed', which Qt runs in no round that began before it.
+
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
     """
     #  void QObject::deleteLater()
     self.uglySide.call('ritual_ZN7QObject11deleteLaterEv')
+    CuteMixin._notePostedRemoval()
 
   @overload(QTimerEvent)
   @overload(NoneType)

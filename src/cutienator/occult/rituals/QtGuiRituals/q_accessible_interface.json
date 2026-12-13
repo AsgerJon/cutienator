@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qaccessible.h, Qt 6.12.0. Edited by hand on 2026-12-06:",
-    "see the ritual file."
+    "QtGui/qaccessible.h, Qt 6.12.0. Edited by hand on 2026-12-06 and",
+    "2026-12-12: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN20QAccessibleInterfaceC1Ev": ["address"],
@@ -158,6 +158,11 @@
     "ritual_cute_accessible_relation_at": [
       "address", "address", "long long", "address"
     ],
+    "ritual_cute_accessible_relations_make": ["address"],
+    "ritual_cute_accessible_relations_add": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_cute_accessible_relations_own": ["address", "address", "int"],
     "ritual_meta_type_QAccessibleInterface": ["address"],
     "ritual_list_meta_type_QAccessibleInterface_ptr": ["address"],
     "ritual_list_meta_sequence_QAccessibleInterface_ptr": ["address"],

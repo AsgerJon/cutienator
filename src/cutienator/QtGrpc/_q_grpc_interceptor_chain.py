@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from . import QtGrpc
+from .. import QtGrpc
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)

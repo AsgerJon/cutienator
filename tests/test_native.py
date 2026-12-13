@@ -6,17 +6,21 @@ loop, awaiting beside it, plain values, and the system's own windows.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ast
 import asyncio
+import os
+import subprocess
 import sys
 import threading
 import time
+from concurrent import futures
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List
+  from typing import Any, Callable, List
 
 
 def _makeApp() -> Any:
@@ -35,6 +39,47 @@ def _pumpUntil(done: Any, seconds: float = 5.0) -> None:
   while not done() and time.time() - began < seconds:
     QCoreApplication.processEvents()
     time.sleep(0.005)
+
+
+def _applicationLife() -> None:
+  """
+  Run by 'test_application_life' in a process of its own, as it removes
+  the QCoreApplication the tests of a process share: calls with no
+  application, with one, with it removed, and with another one made.
+  Prints what it saw, as a list Python reads, and how many calls are
+  left waiting, on a line of its own after 'LIFE ', which the test
+  finds among whatever else the process prints.
+  """
+  from cutienator.QtCore import QCoreApplication, QEvent
+  from cutienator.native import MainThread, NativeTasks
+  seen = []  # type: List[Any]
+
+  async def answer() -> int:
+    return 1
+
+  def tried(call: Callable) -> None:
+    try:
+      call()
+    except RuntimeError:
+      seen.append('refused')
+
+  tried(lambda: MainThread.call(seen.append, 'no application'))
+  waiting = answer()
+  tried(lambda: NativeTasks.later(waiting, seen.append))
+  waiting.close()
+  first = QCoreApplication(sys.argv[:1])
+  MainThread.call(seen.append, 'first')
+  _pumpUntil(lambda: 'first' in seen)
+  first.deleteLater()
+  QCoreApplication.sendPostedEvents(
+      None, QEvent.Type.DeferredDelete.value)
+  tried(lambda: MainThread.call(seen.append, 'removed'))
+  second = QCoreApplication(sys.argv[:1])
+  MainThread.call(seen.append, 'second')
+  NativeTasks.later(answer(), seen.append)
+  _pumpUntil(lambda: 'second' in seen and 1 in seen)
+  print('LIFE ' + repr((seen, len(MainThread.__waiting_calls__),
+                        second is QCoreApplication.instance())))
 
 
 class TestNative(BaseTest):
@@ -98,12 +143,74 @@ class TestNative(BaseTest):
     with self.assertRaises(TimeoutError):
       NativeTasks.wait(asyncio.sleep(1), timeout=0.05)
 
+  def test_tasks_own_errors(self) -> None:
+    """A TimeoutError the awaitable raises itself is raised as it is,
+    and one ending cancelled reaches 'failed', or is raised in the
+    thread of Qt's loop."""
+    from cutienator.native import NativeTasks
+    _makeApp()
+
+    async def timedOut() -> None:
+      raise TimeoutError('the operation itself timed out')
+
+    async def cancelled() -> None:
+      raise asyncio.CancelledError()
+
+    for timeout in (None, 5.0):
+      with self.assertRaises(TimeoutError) as caught:
+        NativeTasks.wait(timedOut(), timeout)
+      self.assertEqual(str(caught.exception),
+                       'the operation itself timed out')
+    with self.assertRaises(futures.CancelledError):
+      NativeTasks.wait(cancelled())
+    got, failed = [], []  # type: List[Any], List[Any]
+    NativeTasks.later(cancelled(), got.append, failed.append)
+    _pumpUntil(lambda: failed)
+    self.assertEqual(got, [])
+    self.assertIsInstance(failed[0], futures.CancelledError)
+    NativeTasks.later(cancelled(), got.append)
+    with self.assertRaises(futures.CancelledError):
+      _pumpUntil(lambda: False)
+    self.assertEqual(got, [])
+
+  def test_application_life(self) -> None:
+    """With no QCoreApplication 'MainThread.call' and 'later' raise
+    RuntimeError, and the calls go to a new one made after the first is
+    removed; in a process of its own."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    import cutienator
+    found = os.path.dirname(os.path.dirname(os.path.abspath(
+        cutienator.__file__)))
+    paths = [found] + [
+        os.path.abspath(each)
+        for each in os.environ.get('PYTHONPATH', '').split(os.pathsep)
+        if each]
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(paths))
+    env.setdefault('QT_QPA_PLATFORM', 'offscreen')
+    code = ('import sys; sys.path.insert(0, %r); '
+            'import test_native; test_native._applicationLife()' % here)
+    done = subprocess.run(
+        [sys.executable, '-B', '-c', code], cwd=here, env=env,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        universal_newlines=True, timeout=300)
+    self.assertEqual(done.returncode, 0, done.stdout[-4000:])
+    #  The answer is found by its mark, never as the last line: a warning
+    #  printed as the process ends, as on macOS or Windows, comes after.
+    found = [line for line in done.stdout.splitlines()
+             if line.startswith('LIFE ')]
+    self.assertTrue(found, done.stdout[-4000:])
+    seen, waiting, current = ast.literal_eval(found[-1][len('LIFE '):])
+    self.assertEqual(
+        seen, ['refused', 'refused', 'first', 'refused', 'second', 1])
+    self.assertEqual(waiting, 0)
+    self.assertTrue(current)
+
   def test_values(self) -> None:
     """Values of cutienator as the plain ones of Python."""
     from cutienator.cute import quint32
     from cutienator.native import NativeValue
-    from cutienator.QtCore import (QByteArray, QList, QMap, QStringList,
-                                   QUrl, QVariant)
+    from cutienator.QtCore import (QByteArray, QHash, QList, QMap,
+                                   QMultiMap, QStringList, QUrl, QVariant)
     plain = NativeValue.toNative
     self.assertEqual(plain(QStringList(['a', 'b'])), ['a', 'b'])
     self.assertEqual(plain(QByteArray(b'xy')), b'xy')
@@ -119,6 +226,19 @@ class TestNative(BaseTest):
                      {'a': [b'1', None]})
     with self.assertRaises(TypeException):
       plain(object())
+    self.assertIsNone(plain(QVariant()))
+    self.assertEqual(plain([QVariant(), QVariant('x')]), [None, 'x'])
+    self.assertEqual(plain(QHash[str, QVariant]({'a': QVariant(1)})),
+                     {'a': 1})
+    #  A QVariant of a QVariantHash, as of a QVariantMap, a dict.
+    hashed = QVariant(QHash[str, QVariant](
+        {'a': QVariant(1), 'b': QVariant(QStringList(['x']))}))
+    self.assertEqual(hashed.typeId(), 28)
+    self.assertEqual(plain(hashed), {'a': 1, 'b': ['x']})
+    with self.assertRaises(TypeException):
+      plain(QVariant(QUrl('https://example.org')))
+    with self.assertRaises(TypeException):
+      plain(QMultiMap[str, QVariant]({'a': QVariant(1)}))
 
   def test_window_refused(self) -> None:
     """Only a QWidget or QWindow has a window of the system."""

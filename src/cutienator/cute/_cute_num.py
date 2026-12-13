@@ -51,6 +51,11 @@ class CuteNum(Cute.keeNum, strictCase=False):
     parameter of Qt's 'int' takes, its number taken only on the way to
     C++. A bare number is refused.
 
+  - An enum Qt writes in a class without a name of its own has a
+    class here under a name cutienator invented, which its class
+    statement says with 'invented=True', as 'QGraphicsItem.ItemType';
+    'QGraphicsItem.UserType' is its member. See 'ShortNameMeta'.
+
   Everything else is worktoy's 'KeeNum': members are made once and
   never changed, the enum is gone through in the order written, and an
   enum based on another holds its members.

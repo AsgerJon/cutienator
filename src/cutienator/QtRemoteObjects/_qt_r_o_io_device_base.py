@@ -5,7 +5,8 @@ QtROIoDeviceBase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'read' and the class docstring, written by hand on 2026-12-12
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,9 +18,10 @@ from ..occult import Rituals
 from ..QtCore import QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject
+  from .. import QtRemoteObjects
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,11 +45,11 @@ class QtROIoDeviceBase(QObject):
   -----------
 
   Every function of Qt's QtROIoDeviceBase that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'write', 'isOpen',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'write', 'isOpen',
   'close', 'bytesAvailable', 'connection', 'initializeDataStream',
   'isClosing', 'addSource', 'removeSource', 'remoteObjects', 'readyRead',
-  'disconnected', 'deviceType', 'doClose'. It can be made from Python, in 1
-  way; see '__init__'.
+  'disconnected', 'deviceType', 'doClose', 'read'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +60,6 @@ class QtROIoDeviceBase(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QtROIoDeviceBase::~QtROIoDeviceBase()': the destructor: Python
     never removes a C++ QtROIoDeviceBase.
-  - Qt's 'bool
-    QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0,
-    QString &a1)': names 'QtRemoteObjects::QRemoteObjectPacketTypeEnum',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -82,9 +80,9 @@ class QtROIoDeviceBase(QObject):
   - Qt tells when it has removed the C++ QtROIoDeviceBase. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QtROIoDeviceBase that has no cute function yet, 'read',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'read', whose two arguments Qt writes into, is written by hand: it takes
+    none, and gives them back after the answer, '(done, packetType, name) =
+    device.read()'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,17 +510,45 @@ class QtROIoDeviceBase(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#doClose
     """
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+  def read(
+      self) -> Tuple[bool, QtRemoteObjects.QRemoteObjectPacketTypeEnum, str]:
     """
-    Qt's 'bool
+    Calls Qt's 'bool
     QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0,
-    QString &a1)': names 'QtRemoteObjects::QRemoteObjectPacketTypeEnum',
-    which has no cute class yet.
+    QString &a1)': reads the head of the next packet from the data stream on
+    'connection()' (see 'initializeDataStream'), once the whole packet has
+    come. Written by hand on 2026-12-12: Qt writes the type of the packet
+    and the name of the object it is for into its two arguments, so they
+    are no arguments in Python and come back after the answer, as a tuple:
+    '(done, packetType, name) = device.read()'. On the ritual
+    RitualGenerator writes, handed the address of a C 'int', which holds
+    the enum on every system (its members are 0 to 11), and of a QString
+    Python made; both start as C++ callers start them, 'Invalid' and empty.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#read
+
+    Returns
+    -------
+
+    Tuple[bool, QtRemoteObjects.QRemoteObjectPacketTypeEnum, str]
+      Whether a whole packet of a type Qt knows was read; its type,
+      'Invalid' where no packet was read or Qt knew no such type; and the
+      name of the object it is for, '' where none was read or the packet,
+      an 'ObjectList', names none.
     """
-    raise NotImplementedError(
-        "'QtROIoDeviceBase.read' has no cute function yet. Qt's 'bool "
-        "QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum"
-        " &a0, QString &a1)': names "
-        "'QtRemoteObjects::QRemoteObjectPacketTypeEnum', which has no cute "
-        "class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from ..QtCore import QString
+    from .. import QtRemoteObjects
+    packetEnum = QtRemoteObjects.QRemoteObjectPacketTypeEnum
+    packetType = ctypes.c_int(packetEnum.Invalid.value)
+    name = QString()
+    #  bool QtROIoDeviceBase::read(
+    #      QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0, QString &a1)
+    done = self.uglySide.call(
+        'ritual_ZN16QtROIoDeviceBase4readERN15QtRemoteObjects27QRemoteObjec'
+        'tPacketTypeEnumER7QString',
+        ctypes.addressof(packetType), self._valueOf(name),
+    )
+    return done, packetEnum(packetType.value), str(name)

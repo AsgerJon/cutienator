@@ -6,8 +6,8 @@ QChronoTimer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qchronotimer.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableActive', 'bindableInterval', 'bindableSingleShot',
-#  'bindableTimerType', written by hand on 2026-12-04, and 'callOnTimeout',
-#  written by hand on 2026-12-06 and kept by hand; see
+#  'bindableTimerType', 'timeout', written by hand on 2026-12-04, and
+#  'callOnTimeout', written by hand on 2026-12-06 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,12 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteJoin, CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import List, Never, Optional, Union
 
   from . import QBindable, QMetaObject, QTimerEvent
 else:
@@ -437,14 +437,14 @@ class QChronoTimer(QObject):
 
   def timeout(self) -> None:
     """
-    Calls Qt's 'void QChronoTimer::timeout(QPrivateSignal a0)'.
+    Qt's 'void QChronoTimer::timeout(QPrivateSignal a0)': an eldritch signal.
+    C++ lets the class alone emit it, so no ritual does; emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#timeout
     """
-    #  void QChronoTimer::timeout(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN12QChronoTimer7timeoutENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'timeout')
 
   @overload(QTimerEvent)
   @overload(NoneType)
@@ -532,11 +532,13 @@ class QChronoTimer(QObject):
 
   @overload(QObject, Callable)
   @overload(QObject, Callable, Qt.ConnectionType)
+  @overload(QObject, Callable, CuteJoin)
   def callOnTimeout(
       self,
       context: QObject,
       slot: Callable,
-      connectionType: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
+      connectionType: Union[Qt.ConnectionType, CuteJoin] = (
+          Qt.ConnectionType.AutoConnection),
   ) -> QMetaObject.Connection:
     """
     Connects a function to 'timeout' in the context of an object, as Qt's
@@ -552,6 +554,15 @@ class QChronoTimer(QObject):
     writes '&Receiver::slot', is called on the context:
     'callOnTimeout(receiver, Receiver.slot)' is
     'callOnTimeout(receiver, receiver.slot)'.
+
+    Written by hand again on 2026-12-12, as 'Signal.connect' connects since
+    that day: a join of types of connection is taken, as
+    'Qt.ConnectionType.QueuedConnection |
+    Qt.ConnectionType.UniqueConnection', and checked before anything is
+    connected; a form refused after another was connected leaves none
+    connected; and the connection given is that of the first form
+    connected now, where it was that of the first form, which
+    'UniqueConnection' leaves empty when that form was connected already.
 
     Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#callOnTimeout
 
@@ -569,21 +580,32 @@ class QChronoTimer(QObject):
       a weak reference. What it raises is raised where Python was, by
       'Rituals.keepException'.
 
-    connectionType : Qt.ConnectionType
-      How Qt calls the function. May be left out, as in Qt: it is then
+    connectionType : Union[Qt.ConnectionType, CuteJoin]
+      How Qt calls the function, or a join of those, as 'QueuedConnection |
+      UniqueConnection'. May be left out, as in Qt: it is then
       Qt.ConnectionType.AutoConnection.
 
     Returns
     -------
 
     QMetaObject.Connection
-      The connection Qt made.
+      The connection Qt made, of the first form connected now; an empty
+      one, false, when 'UniqueConnection' found the function connected to
+      every form already, as Qt gives.
 
     Raises
     ------
 
+    TypeException
+      'connectionType' is a join of members of another enum, or by '&' or
+      '^'; see 'Signal._readConnectionType'. Nothing is connected then.
+
+    ValueError
+      'connectionType' joins two ways of calling. Nothing is connected
+      then.
+
     RuntimeError
-      Qt refused the connection.
+      Qt refused the connection. Nothing is connected then.
     """
     name = getattr(slot, '__name__', None)
     if isinstance(name, str) and getattr(type(context), name, None) is slot:
@@ -591,8 +613,22 @@ class QChronoTimer(QObject):
       #  read through the context, a method of it.
       slot = getattr(context, name)
     signal = self.timeout
+    #  Refused before anything is connected, as 'Signal.connect' does.
+    signal._readConnectionType(connectionType)
     methods = signal._chooseMethods(signal._findMethods(self), slot, self)
-    made = [
-        signal._connectMethod(self, method, slot, context, connectionType)
-        for method in methods]
+    made = []  # type: List[QMetaObject.Connection]
+    try:
+      for method in methods:
+        made.append(signal._connectMethod(
+            self, method, slot, context, connectionType))
+    except BaseException:
+      #  A form refused after another was connected: none stays.
+      for connection in made:
+        QObject.disconnect(connection)
+      raise
+    #  With 'UniqueConnection', a form connected already gives an empty
+    #  connection: the one of a form connected now is given.
+    for connection in made:
+      if connection:
+        return connection
     return made[0]

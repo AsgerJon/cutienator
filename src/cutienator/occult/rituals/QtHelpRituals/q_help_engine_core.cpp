@@ -7,7 +7,25 @@
 //  ritual_cute_future_result_at_help_content,
 //  ritual_get_QHelpEngineCore__ssp_QHelpContentItem,
 //  ritual_drop_QHelpEngineCore__ssp_QHelpContentItem, written by hand on
-//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-07, and cuteFutureTakeResult,
+//  ritual_cute_future_take_result_help_index,
+//  ritual_cute_future_take_result_help_content, cuteFutureBegin,
+//  cuteFutureStep, cuteFutureRead, ritual_cute_future_copy_help_index,
+//  ritual_cute_future_begin_help_index, ritual_cute_future_end_help_index,
+//  ritual_cute_future_iterator_step_help_index,
+//  ritual_cute_future_iterator_equal_help_index,
+//  ritual_cute_future_iterator_read_help_index,
+//  ritual_cute_future_iterator_copy_help_index,
+//  ritual_cute_future_iterator_drop_help_index,
+//  ritual_cute_future_copy_help_content,
+//  ritual_cute_future_begin_help_content,
+//  ritual_cute_future_end_help_content,
+//  ritual_cute_future_iterator_step_help_content,
+//  ritual_cute_future_iterator_equal_help_content,
+//  ritual_cute_future_iterator_read_help_content,
+//  ritual_cute_future_iterator_copy_help_content,
+//  ritual_cute_future_iterator_drop_help_content, written by hand on
+//  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtHelp/qhelpenginecore.h>
 #include <QtCore/qstring.h>
@@ -780,6 +798,71 @@ T *cuteFutureResultAt(const QFuture<T> *future, int index) {
   }
 }
 
+//  Written by hand on 2026-12-12: the first result of a future, moved
+//  out of it for Python by Qt's 'QFuture<T>::takeResult', after Qt waited
+//  for the work to end, as Qt's waits; the future then holds no results
+//  and is no longer valid. None where Qt's would assert: the future is
+//  not valid, as its result was taken already, or it has no result at 0,
+//  as where the work was canceled or holds an exception, which Qt's
+//  'isResultReadyAt' tells as no result; nor where Qt threw again the
+//  exception the future holds, which may not leave a ritual. Python tells
+//  these apart by the state of the future.
+template <typename T>
+T *cuteFutureTakeResult(QFuture<T> *future) {
+  try {
+    QFutureInterfaceBase state = QFutureInterfaceBase::get(*future);
+    state.waitForResult(-1);
+    if (!future->isValid() || !future->isResultReadyAt(0))
+      return nullptr;
+    return new T(future->takeResult());
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+//  Written by hand on 2026-12-12: an iterator at the first result of a
+//  future, as Qt's 'QFuture<T>::begin() const' gives it, after Qt waited
+//  for that result or for the end of the work; at the end where there is
+//  none. None where Qt threw again the exception the future holds, which
+//  may not leave a ritual. The iterator holds the address of the QFuture,
+//  which Python keeps for as long as the iterator lives.
+template <typename T>
+typename QFuture<T>::const_iterator *cuteFutureBegin(
+    const QFuture<T> *future) {
+  try {
+    return new typename QFuture<T>::const_iterator(future->begin());
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+//  Written by hand on 2026-12-12: steps an iterator of a future on to the
+//  next result by Qt's 'operator++()', which waits for it, or for the end
+//  of the work. False, and the iterator where it stood, where Qt threw
+//  again the exception the future holds, which may not leave a ritual.
+template <typename Iterator>
+bool cuteFutureStep(Iterator *iterator) {
+  try {
+    ++(*iterator);
+    return true;
+  } catch (...) {
+    return false;
+  }
+}
+
+//  Written by hand on 2026-12-12: a copy, made for Python, of the result
+//  an iterator of 'future' stands at, as Qt's 'operator*()' reads it. None
+//  where there is none to read, where Qt's would read past the results:
+//  the iterator stands at the end, or the results were taken out of the
+//  future ('takeResult'), which is then not valid.
+template <typename T>
+T *cuteFutureRead(const typename QFuture<T>::const_iterator *iterator,
+                  const QFuture<T> *future) {
+  if (!future->isValid() || *iterator == future->end())
+    return nullptr;
+  return new T(*(*iterator));
+}
+
 }  // namespace
 
 //  Written by hand on 2026-12-07: the state of a QFuture<QStringList>, as
@@ -850,6 +933,176 @@ QHelpContentItem *ritual_get_QHelpEngineCore__ssp_QHelpContentItem(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QHelpEngineCore__ssp_QHelpContentItem(
     std::shared_ptr<QHelpContentItem> *self) {
+  delete self;
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.takeResult' of a
+//  QFuture<QStringList>: Qt's 'QStringList
+//  QFuture<QStringList>::takeResult()'; see 'cuteFutureTakeResult'.
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_cute_future_take_result_help_index(
+    QFuture<QStringList> *self) {
+  return cuteFutureTakeResult(self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.takeResult' of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>: Qt's
+//  'std::shared_ptr<QHelpContentItem>
+//  QFuture<std::shared_ptr<QHelpContentItem>>::takeResult()', the shared
+//  pointer moved out of the future, which Python holds; see
+//  'cuteFutureTakeResult'.
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QHelpContentItem> *ritual_cute_future_take_result_help_content(
+    QFuture<std::shared_ptr<QHelpContentItem>> *self) {
+  return cuteFutureTakeResult(self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.__copy__' of a
+//  QFuture<QStringList>: Qt's copy constructor, whose copy shares the state
+//  of the work.
+extern "C" Q_DECL_EXPORT
+QFuture<QStringList> *ritual_cute_future_copy_help_index(
+    const QFuture<QStringList> *self) {
+  return new QFuture<QStringList>(*self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.begin' and
+//  'QFuture.constBegin' of a QFuture<QStringList>: Qt's 'const_iterator
+//  QFuture<QStringList>::begin() const'; see 'cuteFutureBegin'.
+extern "C" Q_DECL_EXPORT
+QFuture<QStringList>::const_iterator *ritual_cute_future_begin_help_index(
+    const QFuture<QStringList> *self) {
+  return cuteFutureBegin(self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.end' and 'QFuture.constEnd'
+//  of a QFuture<QStringList>: Qt's 'const_iterator
+//  QFuture<QStringList>::end() const', which waits for nothing and throws
+//  nothing.
+extern "C" Q_DECL_EXPORT
+QFuture<QStringList>::const_iterator *ritual_cute_future_end_help_index(
+    const QFuture<QStringList> *self) {
+  return new QFuture<QStringList>::const_iterator(self->end());
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<QStringList>: Qt's 'const_iterator
+//  &const_iterator::operator++()'; see 'cuteFutureStep'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_future_iterator_step_help_index(
+    QFuture<QStringList>::const_iterator *self) {
+  return cuteFutureStep(self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<QStringList>: Qt's 'operator==' of two iterators, whether both
+//  stand at the same place among the results.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_future_iterator_equal_help_index(
+    const QFuture<QStringList>::const_iterator *self,
+    const QFuture<QStringList>::const_iterator *other) {
+  return *self == *other;
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<QStringList>: a copy, made for Python, of what Qt's 'const T
+//  &const_iterator::operator*() const' reads; see 'cuteFutureRead'.
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_cute_future_iterator_read_help_index(
+    const QFuture<QStringList>::const_iterator *self,
+    const QFuture<QStringList> *future) {
+  return cuteFutureRead<QStringList>(self, future);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<QStringList>: Qt's copy constructor of the iterator.
+extern "C" Q_DECL_EXPORT
+QFuture<QStringList>::const_iterator *ritual_cute_future_iterator_copy_help_index(
+    const QFuture<QStringList>::const_iterator *self) {
+  return new QFuture<QStringList>::const_iterator(*self);
+}
+
+//  Written by hand on 2026-12-12: removes an iterator of a
+//  QFuture<QStringList> a ritual above made.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_future_iterator_drop_help_index(
+    QFuture<QStringList>::const_iterator *self) {
+  delete self;
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.__copy__' of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>: Qt's copy constructor, whose
+//  copy shares the state of the work.
+extern "C" Q_DECL_EXPORT
+QFuture<std::shared_ptr<QHelpContentItem>> *ritual_cute_future_copy_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>> *self) {
+  return new QFuture<std::shared_ptr<QHelpContentItem>>(*self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.begin' and
+//  'QFuture.constBegin' of a QFuture<std::shared_ptr<QHelpContentItem>>:
+//  Qt's 'const_iterator QFuture<std::shared_ptr<QHelpContentItem>>::begin()
+//  const'; see 'cuteFutureBegin'.
+extern "C" Q_DECL_EXPORT
+QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *ritual_cute_future_begin_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>> *self) {
+  return cuteFutureBegin(self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.end' and 'QFuture.constEnd'
+//  of a QFuture<std::shared_ptr<QHelpContentItem>>: Qt's 'const_iterator
+//  QFuture<std::shared_ptr<QHelpContentItem>>::end() const', which waits for
+//  nothing and throws nothing.
+extern "C" Q_DECL_EXPORT
+QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *ritual_cute_future_end_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>> *self) {
+  return new QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator(self->end());
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>: Qt's 'const_iterator
+//  &const_iterator::operator++()'; see 'cuteFutureStep'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_future_iterator_step_help_content(
+    QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *self) {
+  return cuteFutureStep(self);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>: Qt's 'operator==' of two
+//  iterators, whether both stand at the same place among the results.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_future_iterator_equal_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *self,
+    const QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *other) {
+  return *self == *other;
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>: a copy, made for Python, of
+//  what Qt's 'const T &const_iterator::operator*() const' reads; see
+//  'cuteFutureRead'.
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QHelpContentItem> *ritual_cute_future_iterator_read_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *self,
+    const QFuture<std::shared_ptr<QHelpContentItem>> *future) {
+  return cuteFutureRead<std::shared_ptr<QHelpContentItem>>(self, future);
+}
+
+//  Written by hand on 2026-12-12, for 'QFuture.const_iterator' of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>: Qt's copy constructor of the
+//  iterator.
+extern "C" Q_DECL_EXPORT
+QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *ritual_cute_future_iterator_copy_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *self) {
+  return new QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator(*self);
+}
+
+//  Written by hand on 2026-12-12: removes an iterator of a
+//  QFuture<std::shared_ptr<QHelpContentItem>> a ritual above made.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_future_iterator_drop_help_content(
+    QFuture<std::shared_ptr<QHelpContentItem>>::const_iterator *self) {
   delete self;
 }
 #endif  // QT_CONFIG(future)

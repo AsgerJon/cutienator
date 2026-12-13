@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDesigner/layoutdecoration.h, Qt 6.12.0. Changes made here are lost,
-//  save 'ritual_cute_layout_insert_widget', written by hand on 2026-12-06
-//  and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  save 'ritual_cute_layout_insert_widget', written by hand on 2026-12-06,
+//  and currentCell of CuteQDesignerLayoutDecorationExtension with its
+//  typedef and its place in take, and
+//  'ritual_ZN34QDesignerLayoutDecorationExtensionC1Ev', written by hand on
+//  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/layoutdecoration.h>
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qrect.h>
@@ -27,10 +30,15 @@ typedef void (*CuteQDesignerLayoutDecorationExtensionCall10)(const void *, int *
 typedef int (*CuteQDesignerLayoutDecorationExtensionCall11)(const void *, const QPoint *, int *);
 typedef int (*CuteQDesignerLayoutDecorationExtensionCall12)(const void *, int, int, int *);
 typedef void (*CuteQDesignerLayoutDecorationExtensionCall13)(const void *, const QPoint *, int, int *);
+//  Written by hand on 2026-12-12: currentCell hands Python the places of
+//  the row and the column, which the Python function gives back as the
+//  tuple '(row, column)'; see 'CuteMixin._writeReferences'.
+typedef void (*CuteQDesignerLayoutDecorationExtensionCall14)(
+    const void *, int *, int *, int *);
 class CuteQDesignerLayoutDecorationExtension : public QDesignerLayoutDecorationExtension {
 public:
   using QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExtension;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension7widgetsEP7QLayout")) {
@@ -87,6 +95,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension15adjustIndicatorERK6QPointi")) {
       taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension11currentCellEv")) {
+      taken[14] = call;
       return true;
     }
     return false;
@@ -160,6 +172,22 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return int();
+  }
+
+  //  QPair<int, int> QDesignerLayoutDecorationExtension::currentCell()
+  //      const
+  //  Written by hand on 2026-12-12. Qt has no function of its own here:
+  //  without an answer from Python, the cell is (0, 0).
+  QPair<int, int> currentCell() const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      int cuteRow = 0;
+      int cuteColumn = 0;
+      CuteQDesignerLayoutDecorationExtensionCall14 cuteCall = reinterpret_cast<CuteQDesignerLayoutDecorationExtensionCall14>(taken[14]);
+      cuteCall(this, &cuteRow, &cuteColumn, &cuteHandled);
+      if (cuteHandled) return QPair<int, int>(cuteRow, cuteColumn);
+    }
+    return QPair<int, int>();
   }
 
   //  void QDesignerLayoutDecorationExtension::insertWidget(QWidget
@@ -412,6 +440,15 @@ void ritual_cute_layout_insert_widget(
     int row,
     int column) {
   self->insertWidget(widget, QPair<int, int>(row, column));
+}
+
+//  Added by hand on 2026-12-12: the Cute++ class fills in every function
+//  QDesignerLayoutDecorationExtension leaves open, currentCell among them,
+//  so Python makes one of it.
+//  QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExtension()
+extern "C" Q_DECL_EXPORT
+QDesignerLayoutDecorationExtension *ritual_ZN34QDesignerLayoutDecorationExtensionC1Ev() {
+  return new CuteQDesignerLayoutDecorationExtension();
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

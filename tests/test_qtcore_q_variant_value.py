@@ -66,6 +66,10 @@ class TestQtCoreQVariantValue(BaseTest):
     self.assertEqual(QVariant.fromValue('a').typeName(), 'QString')
     self.assertEqual(QVariant.fromValue(True).typeName(), 'bool')
     self.assertEqual(QVariant.fromValue(2 ** 40).value(), 2 ** 40)
+    for large in (2 ** 63, -2 ** 63 - 1, 2 ** 64 + 5):
+      with self.subTest(large=large):
+        with self.assertRaises(OverflowError):
+          QVariant.fromValue(large)
 
   def test_nothing_and_refusals(self) -> None:
     """An empty box gives None, and no value of a class; what Qt cannot

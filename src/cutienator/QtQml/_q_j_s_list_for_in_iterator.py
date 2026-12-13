@@ -4,7 +4,9 @@ QJSListForInIterator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtQml/qjslist.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'init', whose docstring and
+#  message were written by hand on 2026-12-12, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -201,10 +203,24 @@ class QJSListForInIterator(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def init(*__, **_) -> Never:
     """
-    Qt's 'QJSListForInIterator::init': a template: a pattern and no single
-    function.
+    Qt's 'void QJSListForInIterator::init<List, Value>(const
+    QJSList<List, Value> &list)': a function for each specialization of
+    QJSList, the class template of qjslist.h whose heading says 'This file is
+    not part of the Qt API': it serves the C++ that qmlcachegen writes from
+    QML, and cutienator has no cute class of it, so there is no QJSList to
+    hand over.
+
+    The road: his ruling first, as qjslist.h is no part of Qt's API by Qt's
+    own word, which 'Qt's public API alone' keeps out. Given it: cute
+    specializations of QJSList, as of 'QJSList<QList<QString>, QString>' and
+    of 'QJSList<QQmlListProperty<QObject>, QObject *>', each on rituals
+    written by hand in this part, and in this class's ritual file an instance
+    of this template for each of them; then this function, taking such a
+    list. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QJSListForInIterator.init' has no cute function yet. Qt's "
-        "'QJSListForInIterator::init': a template: a pattern and no single "
-        "function.")
+        "template 'QJSListForInIterator::init<List, Value>(const "
+        "QJSList<List, Value> &list)' takes a QJSList, of qjslist.h, which "
+        "Qt says is no part of its API, and which has no cute class; see "
+        "the docstring.")

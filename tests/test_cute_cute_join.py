@@ -81,6 +81,20 @@ class TestCuteCuteJoin(BaseTest):
     joined = _Align.Left | _Align.Top | _Text.Wrap
     self.assertEqual(repr(joined), '<CuteJoin>.Left|Top|Wrap')
 
+  def test_its_text_names_every_bit(self) -> None:
+    """A part made by '&' or '^', joined on by '|', is named by its
+    number, so the text names every bit; one of no bits adds
+    nothing."""
+    crossed = _Align.Left ^ _Text.Wrap
+    joined = crossed | _Text.Tabs
+    self.assertEqual(joined.value, 0x1401)
+    self.assertEqual(repr(joined), '<CuteJoin>.0x1001|Tabs')
+    self.assertEqual(repr(_Text.Tabs | crossed), '<CuteJoin>.Tabs|0x1001')
+    self.assertEqual(joined.getNames(), ('0x1001', 'Tabs'))
+    nothing = _Align.Left & _Text.Wrap
+    self.assertEqual(repr(nothing | _Text.Tabs), '<CuteJoin>.Tabs')
+    self.assertEqual(repr(nothing | nothing), '<CuteJoin>.0x0')
+
   def test_a_join_is_made_by_three_signs(self) -> None:
     """'join' takes '|', '&' or '^' and nothing else."""
     with self.assertRaises(ValueError):

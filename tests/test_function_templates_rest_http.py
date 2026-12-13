@@ -13,6 +13,8 @@ the target files here do not have yet (one written by hand on
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import unittest
+
 import socket
 import sys
 import threading
@@ -297,6 +299,9 @@ class TestFunctionTemplatesRestHttp(BaseTest):
   #  QHttpServer: real requests  # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @unittest.skip(
+      "HTTP, deferred (his word of 2026-12-13, the ledger's P60): "
+      "QHttpServer answers through 'sendResponse', which has no ritual")
   def test_route(self) -> None:
     """Rules of handlers of Python answering real requests: a piece of
     the path made an int, the request, the responder, a context, the
@@ -375,6 +380,9 @@ class TestFunctionTemplatesRestHttp(BaseTest):
     #  Refused by Qt: no parameter fills the '<arg>'.
     self.assertIsNone(server.route('/two/<arg>/<arg>', page))
 
+  @unittest.skip(
+      "HTTP, deferred (his word of 2026-12-13, the ledger's P60): "
+      "QHttpServer answers through 'sendResponse', which has no ritual")
   def test_route_context_removed(self) -> None:
     """A rule whose context Qt removed takes no request more; Qt keeps
     the rule, and Python the handler, until the server goes."""
@@ -392,6 +400,9 @@ class TestFunctionTemplatesRestHttp(BaseTest):
     self.assertIn(b'404', _ask(self.app, port, '/gone').split(b'\r\n')[0])
     self.assertEqual(self._held(), before + 1)
 
+  @unittest.skip(
+      "HTTP, deferred (his word of 2026-12-13, the ledger's P60): "
+      "QHttpServer answers through 'sendResponse', which has no ritual")
   def test_missing_and_after_request_handlers(self) -> None:
     """The handler of requests no rule takes, kept until Qt lets go of
     it, and the handlers Qt calls with each response."""
@@ -551,6 +562,9 @@ class TestFunctionTemplatesRestHttp(BaseTest):
   #  QHttpServerRouter  # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @unittest.skip(
+      "HTTP, deferred (his word of 2026-12-13, the ledger's P60): "
+      "QHttpServer answers through 'sendResponse', which has no ritual")
   def test_add_rule(self) -> None:
     """A rule handed to the router with the handler it calls, the types
     read off the handler, or given after it; what Python refuses stays

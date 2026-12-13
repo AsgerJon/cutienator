@@ -6,8 +6,9 @@ QDomNodeList binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
 #  6.12.0. Changes made here are lost, save '__iter__', '__reversed__',
 #  'begin', 'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend',
-#  'end', 'rbegin', 'rend', written by hand on 2026-12-05 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'end', 'rbegin', 'rend', written by hand on 2026-12-05 (the docstrings and
+#  messages of 'crbegin', 'crend', 'rbegin' and 'rend' written anew by hand
+#  on 2026-12-12) and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -449,28 +450,64 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QDomNodeList::crbegin() const': gives an
-    iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QDomNodeList::crbegin() const': gives
+    'QDomNodeList::const_reverse_iterator', which is
+    'std::reverse_iterator<QDomNodeList::It>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QDomNodeList.const_reverse_iterator', written inside QDomNodeList,
+    reading the QDomNode it stands at and stepping on, on rituals written by
+    hand for 'operator*', 'operator++' and 'operator==' of
+    std::reverse_iterator, in this class's ritual file (QDomNodeList::It
+    steps one place at a time, so there is no 'operator[]'); and its line in
+    the table '__late_names__' of QtXml/__init__.py, which PackageGenerator
+    writes, without which the class cannot be made. The ritual of this
+    function, 'ritual_ZNK12QDomNodeList7crbeginEv', and the one removing what
+    it gives,
+    'ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator', are
+    built already. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QDomNodeList.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QDomNodeList::crbegin() const': gives an "
-        "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with reversed(x).")
+        "'const_reverse_iterator QDomNodeList::crbegin() const' gives "
+        "'std::reverse_iterator<QDomNodeList::It>', which has no cute "
+        "class: Python goes through it backwards with reversed(x). A cute "
+        "class 'QDomNodeList.const_reverse_iterator' would cover it, with "
+        "its line in '__late_names__' of QtXml/__init__.py; see the "
+        "docstring.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QDomNodeList::crend() const': gives an
-    iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QDomNodeList::crend() const': gives
+    'QDomNodeList::const_reverse_iterator', which is
+    'std::reverse_iterator<QDomNodeList::It>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QDomNodeList.const_reverse_iterator', written inside QDomNodeList,
+    reading the QDomNode it stands at and stepping on, on rituals written by
+    hand for 'operator*', 'operator++' and 'operator==' of
+    std::reverse_iterator, in this class's ritual file (QDomNodeList::It
+    steps one place at a time, so there is no 'operator[]'); and its line in
+    the table '__late_names__' of QtXml/__init__.py, which PackageGenerator
+    writes, without which the class cannot be made. The ritual of this
+    function, 'ritual_ZNK12QDomNodeList5crendEv', and the one removing what
+    it gives,
+    'ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator', are
+    built already. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QDomNodeList.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QDomNodeList::crend() const': gives an "
-        "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with reversed(x).")
+        "'const_reverse_iterator QDomNodeList::crend() const' gives "
+        "'std::reverse_iterator<QDomNodeList::It>', which has no cute "
+        "class: Python goes through it backwards with reversed(x). A cute "
+        "class 'QDomNodeList.const_reverse_iterator' would cover it, with "
+        "its line in '__late_names__' of QtXml/__init__.py; see the "
+        "docstring.")
 
   def end(self) -> QDomNodeList.It:
     """
@@ -492,25 +529,60 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QDomNodeList::rbegin() const': gives an
-    iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QDomNodeList::rbegin() const': gives
+    'QDomNodeList::const_reverse_iterator', which is
+    'std::reverse_iterator<QDomNodeList::It>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QDomNodeList.const_reverse_iterator', written inside QDomNodeList,
+    reading the QDomNode it stands at and stepping on, on rituals written by
+    hand for 'operator*', 'operator++' and 'operator==' of
+    std::reverse_iterator, in this class's ritual file (QDomNodeList::It
+    steps one place at a time, so there is no 'operator[]'); and its line in
+    the table '__late_names__' of QtXml/__init__.py, which PackageGenerator
+    writes, without which the class cannot be made. The ritual of this
+    function, 'ritual_ZNK12QDomNodeList6rbeginEv', and the one removing what
+    it gives,
+    'ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator', are
+    built already. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QDomNodeList.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QDomNodeList::rbegin() const': gives an "
-        "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with reversed(x).")
+        "'const_reverse_iterator QDomNodeList::rbegin() const' gives "
+        "'std::reverse_iterator<QDomNodeList::It>', which has no cute "
+        "class: Python goes through it backwards with reversed(x). A cute "
+        "class 'QDomNodeList.const_reverse_iterator' would cover it, with "
+        "its line in '__late_names__' of QtXml/__init__.py; see the "
+        "docstring.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QDomNodeList::rend() const': gives an
-    iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QDomNodeList::rend() const': gives
+    'QDomNodeList::const_reverse_iterator', which is
+    'std::reverse_iterator<QDomNodeList::It>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QDomNodeList.const_reverse_iterator', written inside QDomNodeList,
+    reading the QDomNode it stands at and stepping on, on rituals written by
+    hand for 'operator*', 'operator++' and 'operator==' of
+    std::reverse_iterator, in this class's ritual file (QDomNodeList::It
+    steps one place at a time, so there is no 'operator[]'); and its line in
+    the table '__late_names__' of QtXml/__init__.py, which PackageGenerator
+    writes, without which the class cannot be made. The ritual of this
+    function, 'ritual_ZNK12QDomNodeList4rendEv', and the one removing what it
+    gives, 'ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator',
+    are built already. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QDomNodeList.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QDomNodeList::rend() const': gives an "
-        "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with reversed(x).")
+        "'const_reverse_iterator QDomNodeList::rend() const' gives "
+        "'std::reverse_iterator<QDomNodeList::It>', which has no cute "
+        "class: Python goes through it backwards with reversed(x). A cute "
+        "class 'QDomNodeList.const_reverse_iterator' would cover it, with "
+        "its line in '__late_names__' of QtXml/__init__.py; see the "
+        "docstring.")

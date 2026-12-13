@@ -4,7 +4,9 @@ QScxmlEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlevent.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlevent.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', 'setEventType', written by hand on 2026-12-12 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,8 +19,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,11 +40,12 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QScxmlEvent that has a ritual and that Python can
-  call so far, 20 names in all: 'name', 'setName', 'eventType', 'scxmlType',
-  'sendId', 'setSendId', 'origin', 'setOrigin', 'originType',
-  'setOriginType', 'invokeId', 'setInvokeId', 'delay', 'setDelay', 'clear',
-  'data', 'setData', 'isErrorEvent', 'errorMessage', 'setErrorMessage'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  call so far, 21 names in all: 'name', 'setName', 'eventType',
+  'setEventType', 'scxmlType', 'sendId', 'setSendId', 'origin',
+  'setOrigin', 'originType', 'setOriginType', 'invokeId', 'setInvokeId',
+  'delay', 'setDelay', 'clear', 'data', 'setData', 'isErrorEvent',
+  'errorMessage', 'setErrorMessage'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +54,6 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     C++ QScxmlEvent by it, and has no other use for it.
   - Qt's 'QScxmlEvent &QScxmlEvent::operator=(const QScxmlEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QScxmlEvent::setEventType(const EventType &type)': names
-    'QScxmlEvent::EventType', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -73,9 +72,9 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QScxmlEvent back gives a copy the ritual made for
     Python, in a new cute QScxmlEvent.
-  - Each name of Qt's QScxmlEvent that has no cute function yet,
-    'setEventType', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'setEventType' is written by hand (2026-12-12): Qt takes the enum by
+    reference, so its ritual is handed the address of a number of C's
+    'int' holding the member's number, made for the call.
   """
 
   #  The enums Qt writes inside QScxmlEvent, each a class in here as in C++,
@@ -502,13 +501,28 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     #  void QScxmlEvent::clear()
     self.uglySide.call('ritual_ZN11QScxmlEvent5clearEv')
 
-  @staticmethod
-  def setEventType(*__, **_) -> Never:
+  @overload(EventType)
+  def setEventType(self, type: EventType) -> None:
     """
-    Qt's 'void QScxmlEvent::setEventType(const EventType &type)': names
-    'QScxmlEvent::EventType', which has no cute class yet.
+    Calls Qt's 'void QScxmlEvent::setEventType(const EventType &type)'.
+    Written by hand on 2026-12-12, on its ritual, which takes the enum by
+    its address, as Qt takes it by reference: the member's number is held
+    in a number of C's 'int' for the call, the type C++ keeps an enum of
+    these three names in on every system.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlevent.html#eventType-prop
+
+    Parameters
+    ----------
+
+    type : EventType
+      The member of 'QScxmlEvent.EventType' the event is of from now on.
     """
-    raise NotImplementedError(
-        "'QScxmlEvent.setEventType' has no cute function yet. Qt's 'void "
-        "QScxmlEvent::setEventType(const EventType &type)': names "
-        "'QScxmlEvent::EventType', which has no cute class yet.")
+    import ctypes
+    #  void QScxmlEvent::setEventType(const EventType &type)
+    #  The ritual reads the EventType while 'held' is here.
+    held = ctypes.c_int(type.value)
+    self.uglySide.call(
+        'ritual_ZN11QScxmlEvent12setEventTypeERKNS_9EventTypeE',
+        ctypes.addressof(held),
+    )

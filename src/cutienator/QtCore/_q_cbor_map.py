@@ -8,8 +8,14 @@ QCborMap binding of the Qt C++
 #  '__iter__', 'asKeyValueRange', 'begin', 'cbegin', 'cend',
 #  'constBegin', 'constEnd', 'constFind', 'constKeyValueBegin',
 #  'constKeyValueEnd', 'end', 'erase', 'find', 'insert',
-#  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 (the
+#  key-value ones again on 2026-12-12, and what each iterator holds),
+#  'key_value_iterator', 'const_key_value_iterator', 'Iterator.keyRef',
+#  'Iterator.value', 'Iterator.__add__', 'Iterator.__sub__',
+#  'Iterator.__init__', 'ConstIterator.keyRef', 'ConstIterator.value',
+#  'ConstIterator.__add__', 'ConstIterator.__sub__',
+#  'ConstIterator.__init__', written by hand on 2026-12-12, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -27,7 +33,7 @@ NoneType = type(None)
 from . import QHash, QList, QMap, QMultiHash, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterable, Never, Optional
+  from typing import Iterable, Iterator, List, Never, Optional, Tuple
 
   from . import QCborValue, QCborValueConstRef, QCborValueRef, QJsonObject
   from . import QLatin1String, QVariant
@@ -55,14 +61,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborMap that has a ritual and that Python can call
-  so far, 38 names in all: 'swap', 'toCborValue', 'size', 'isEmpty', 'clear',
+  so far, 43 names in all: 'swap', 'toCborValue', 'size', 'isEmpty', 'clear',
   'keys', 'value', '__getitem__', 'take', 'remove', 'contains', 'compare',
   'begin', 'constBegin', 'cbegin', 'end', 'constEnd', 'cend', 'erase',
   'extract', 'empty', 'find', 'constFind', 'insert', 'fromVariantMap',
   'fromVariantHash', 'fromJsonObject', 'toVariantMap', 'toVariantHash',
   'toJsonObject', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  'comparesEqual_helper', 'compareThreeWay_helper'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'comparesEqual_helper', 'compareThreeWay_helper', 'keyValueBegin',
+  'keyValueEnd', 'constKeyValueBegin', 'constKeyValueEnd',
+  'asKeyValueRange'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,38 +100,18 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     'iterator QCborMap::begin()' takes.
   - Qt's 'const_iterator QCborMap::end() const': takes in Python what
     'iterator QCborMap::end()' takes.
-  - Qt's 'key_value_iterator QCborMap::keyValueBegin()': gives an iterator of
-    C++, 'QCborMap::key_value_iterator', which has no cute class: Python goes
-    through the keys with a for loop over x and reads each value with
-    x.value(key).
-  - Qt's 'key_value_iterator QCborMap::keyValueEnd()': gives an iterator of
-    C++, 'QCborMap::key_value_iterator', which has no cute class: Python goes
-    through the keys with a for loop over x and reads each value with
-    x.value(key).
-  - Qt's 'const_key_value_iterator QCborMap::keyValueBegin() const': gives an
-    iterator of C++, 'QCborMap::const_key_value_iterator', which has no cute
-    class: Python goes through the keys with a for loop over x and reads each
-    value with x.value(key).
-  - Qt's 'const_key_value_iterator QCborMap::constKeyValueBegin() const':
-    gives an iterator of C++, 'QCborMap::const_key_value_iterator', which has
-    no cute class: Python goes through the keys with a for loop over x and
-    reads each value with x.value(key).
-  - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': gives an
-    iterator of C++, 'QCborMap::const_key_value_iterator', which has no cute
-    class: Python goes through the keys with a for loop over x and reads each
-    value with x.value(key).
-  - Qt's 'const_key_value_iterator QCborMap::constKeyValueEnd() const': gives
-    an iterator of C++, 'QCborMap::const_key_value_iterator', which has no
-    cute class: Python goes through the keys with a for loop over x and reads
-    each value with x.value(key).
-  - Qt's 'QtPrivate::QKeyValueRange<QCborMap &> QCborMap::asKeyValueRange()':
-    gives a range of C++ over the pairs of key and value, which has no cute
-    class: Python goes through the keys with a for loop over x and reads each
-    value with x.value(key).
+  - Qt's 'const_key_value_iterator QCborMap::keyValueBegin() const': takes
+    in Python what 'key_value_iterator QCborMap::keyValueBegin()' takes.
+  - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': takes in
+    Python what 'key_value_iterator QCborMap::keyValueEnd()' takes.
   - Qt's 'QtPrivate::QKeyValueRange<const QCborMap &>
-    QCborMap::asKeyValueRange() const': gives a range of C++ over the pairs
-    of key and value, which has no cute class: Python goes through the keys
-    with a for loop over x and reads each value with x.value(key).
+    QCborMap::asKeyValueRange() const': takes in Python what
+    'QtPrivate::QKeyValueRange<QCborMap &> QCborMap::asKeyValueRange()'
+    takes.
+  - Qt's 'QtPrivate::QKeyValueRange<QCborMap &> QCborMap::asKeyValueRange()'
+    gives a range of Qt's private namespace, which no ritual on Qt's
+    public API reads: 'asKeyValueRange' is written by hand, walking what
+    the range walks, 'keyValueBegin()' to 'keyValueEnd()'.
   - Qt's 'const_iterator QCborMap::find(qint64 key) const': takes in Python
     what 'iterator QCborMap::find(qint64 key)' takes.
   - Qt's 'const_iterator QCborMap::find(QLatin1StringView key) const': takes
@@ -189,10 +177,13 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCborMap back gives a copy the ritual made for
     Python, in a new cute QCborMap.
-  - Each name of Qt's QCborMap that has no cute function yet,
-    'asKeyValueRange', 'constKeyValueBegin', 'constKeyValueEnd',
-    'keyValueBegin', 'keyValueEnd', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'keyValueBegin', 'keyValueEnd', 'constKeyValueBegin' and
+    'constKeyValueEnd' are written by hand: each gives a cute
+    'QCborMap.key_value_iterator' or 'QCborMap.const_key_value_iterator',
+    Qt's QKeyValueIterator on the map's own iterators, with 'base()',
+    '==', '!=' and 'for key, value in it', on rituals written by hand. It
+    holds the map. 'asKeyValueRange' walks the pairs as Qt's range does:
+    'for key, value in map.asKeyValueRange()'.
   """
 
   #  The classes Qt writes inside QCborMap, each a class in here as in C++.
@@ -258,81 +249,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       ritual made for Python, in a new cute QCborMap::ConstIterator.
     """
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QCborMap.ConstIterator,
-        rhs: QCborMap.ConstIterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QCborMap::ConstIterator::comparesEqual_helper(const
-      ConstIterator &lhs, const ConstIterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcbormap-constiterator.html#comparesEqual_helper
-
-      Parameters
-      ----------
-
-      lhs : QCborMap.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborMap::ConstIterator, which
-        stays Python's own.
-
-      rhs : QCborMap.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborMap::ConstIterator, which
-        stays Python's own.
-      """
-      #  bool QCborMap::ConstIterator::comparesEqual_helper(const
-      #      ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap13ConstIterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QCborMap.ConstIterator,
-        rhs: QCborMap.ConstIterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QCborMap::ConstIterator::compareThreeWay_helper(const ConstIterator
-      &lhs, const ConstIterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcbormap-constiterator.html
-
-      Parameters
-      ----------
-
-      lhs : QCborMap.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborMap::ConstIterator, which
-        stays Python's own.
-
-      rhs : QCborMap.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborMap::ConstIterator, which
-        stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QCborMap::ConstIterator::compareThreeWay_helper(const
-      #      ConstIterator &lhs, const ConstIterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap13ConstIterator22compareThreeWay_helperERKS0_S'
-          '2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,30 +271,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Python owns every C++ QCborMap::ConstIterator behind a cute one, and
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN8QCborMap13ConstIteratorD1Ev'
-
-    #  The data members of Qt's QCborMap::ConstIterator, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    item = Field()
-
-    @item.GET
-    def _getItem(self) -> QCborValueConstRef:
-      """
-      Reads Qt's data member 'QCborValueConstRef
-      QCborMap::ConstIterator::item' in place: what it gives stands for the
-      member itself, and a change made through it changes this
-      QCborMap::ConstIterator. It keeps this object alive while it is held.
-      """
-      #  reads the data member QCborValueConstRef
-      #      QCborMap::ConstIterator::item
-      address = self.uglySide.call(
-          'ritual_get_8QCborMap13ConstIterator4item',
-      )
-      from . import QCborValueConstRef
-      return QCborValueConstRef._cuteInside(address, self)
 
     #  Fallback Variables
 
@@ -424,14 +316,17 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborValueConstRef
         A new cute QCborValueConstRef around the copy Qt gave back. Python
-        owns it.
+        owns it, and it holds the QCborMap this iterator holds, which it
+        stands in.
       """
       #  QCborValueConstRef QCborMap::ConstIterator::keyRef() const
       address = self.uglySide.call(
           'ritual_ZNK8QCborMap13ConstIterator6keyRefEv',
       )
       from . import QCborValueConstRef
-      return QCborValueConstRef._cuteOwning(address)
+      ref = QCborValueConstRef._cuteOwning(address)
+      ref._standOn(*(self.__stands_on__ or ()))
+      return ref
 
     def value(self) -> QCborValueConstRef:
       """
@@ -445,14 +340,17 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborValueConstRef
         A new cute QCborValueConstRef around the copy Qt gave back. Python
-        owns it.
+        owns it, and it holds the QCborMap this iterator holds, which it
+        stands in.
       """
       #  QCborValueConstRef QCborMap::ConstIterator::value() const
       address = self.uglySide.call(
           'ritual_ZNK8QCborMap13ConstIterator5valueEv',
       )
       from . import QCborValueConstRef
-      return QCborValueConstRef._cuteOwning(address)
+      ref = QCborValueConstRef._cuteOwning(address)
+      ref._standOn(*(self.__stands_on__ or ()))
+      return ref
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,13 +452,15 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborMap.ConstIterator
         A new cute QCborMap::ConstIterator around the copy Qt gave back.
-        Python owns it.
+        Python owns it, and it holds the QCborMap this one holds.
       """
       #  ConstIterator QCborMap::ConstIterator::operator+(qsizetype j) const
       address = self.uglySide.call(
           'ritual_ZNK8QCborMap13ConstIteratorplEx', j,
       )
-      return QCborMap.ConstIterator._cuteOwning(address)
+      iterator = QCborMap.ConstIterator._cuteOwning(address)
+      iterator._standOn(*(self.__stands_on__ or ()))
+      return iterator
 
     @overload.fallback
     def __add__(self, *args: object) -> object:
@@ -591,13 +491,15 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborMap.ConstIterator
         A new cute QCborMap::ConstIterator around the copy Qt gave back.
-        Python owns it.
+        Python owns it, and it holds the QCborMap this one holds.
       """
       #  ConstIterator QCborMap::ConstIterator::operator-(qsizetype j) const
       address = self.uglySide.call(
           'ritual_ZNK8QCborMap13ConstIteratormiEx', j,
       )
-      return QCborMap.ConstIterator._cuteOwning(address)
+      iterator = QCborMap.ConstIterator._cuteOwning(address)
+      iterator._standOn(*(self.__stands_on__ or ()))
+      return iterator
 
     @overload(THIS)
     def __sub__(self, j: QCborMap.ConstIterator) -> int:
@@ -856,6 +758,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN8QCborMap13ConstIteratorC1ERKS0_',
           self._valueOf(a0),
       ))
+      #  The copy stands in the QCborMap the one copied stands in.
+      self._standOn(*(a0.__stands_on__ or ()))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -974,79 +878,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       made for Python, in a new cute QCborMap::Iterator.
     """
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QCborMap.Iterator,
-        rhs: QCborMap.Iterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QCborMap::Iterator::comparesEqual_helper(const
-      Iterator &lhs, const Iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcbormap-iterator.html#comparesEqual_helper
-
-      Parameters
-      ----------
-
-      lhs : QCborMap.Iterator
-        Passed on as a value: Qt reads the C++ QCborMap::Iterator, which
-        stays Python's own.
-
-      rhs : QCborMap.Iterator
-        Passed on as a value: Qt reads the C++ QCborMap::Iterator, which
-        stays Python's own.
-      """
-      #  bool QCborMap::Iterator::comparesEqual_helper(const Iterator &lhs,
-      #      const Iterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap8Iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QCborMap.Iterator,
-        rhs: QCborMap.Iterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QCborMap::Iterator::compareThreeWay_helper(const Iterator &lhs, const
-      Iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcbormap-iterator.html#compareThreeWay_helper
-
-      Parameters
-      ----------
-
-      lhs : QCborMap.Iterator
-        Passed on as a value: Qt reads the C++ QCborMap::Iterator, which
-        stays Python's own.
-
-      rhs : QCborMap.Iterator
-        Passed on as a value: Qt reads the C++ QCborMap::Iterator, which
-        stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering QCborMap::Iterator::compareThreeWay_helper(const
-      #      Iterator &lhs, const Iterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap8Iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1063,26 +894,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Python owns every C++ QCborMap::Iterator behind a cute one, and
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN8QCborMap8IteratorD1Ev'
-
-    #  The data members of Qt's QCborMap::Iterator, each read and written by
-    #  rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    item = Field()
-
-    @item.GET
-    def _getItem(self) -> QCborValueRef:
-      """
-      Reads Qt's data member 'QCborValueRef QCborMap::Iterator::item' in
-      place: what it gives stands for the member itself, and a change made
-      through it changes this QCborMap::Iterator. It keeps this object alive
-      while it is held.
-      """
-      #  reads the data member QCborValueRef QCborMap::Iterator::item
-      address = self.uglySide.call('ritual_get_8QCborMap8Iterator4item')
-      from . import QCborValueRef
-      return QCborValueRef._cuteInside(address, self)
 
     #  Fallback Variables
 
@@ -1124,12 +935,15 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborValueConstRef
         A new cute QCborValueConstRef around the copy Qt gave back. Python
-        owns it.
+        owns it, and it holds the QCborMap this iterator holds, which it
+        stands in.
       """
       #  QCborValueConstRef QCborMap::Iterator::keyRef() const
       address = self.uglySide.call('ritual_ZNK8QCborMap8Iterator6keyRefEv')
       from . import QCborValueConstRef
-      return QCborValueConstRef._cuteOwning(address)
+      ref = QCborValueConstRef._cuteOwning(address)
+      ref._standOn(*(self.__stands_on__ or ()))
+      return ref
 
     def value(self) -> QCborValueRef:
       """
@@ -1142,26 +956,15 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborValueRef
         A new cute QCborValueRef around the copy Qt gave back. Python owns
-        it.
+        it, and it holds the QCborMap this iterator holds, which it stands
+        in.
       """
       #  QCborValueRef QCborMap::Iterator::value() const
       address = self.uglySide.call('ritual_ZNK8QCborMap8Iterator5valueEv')
       from . import QCborValueRef
-      return QCborValueRef._cuteOwning(address)
-
-    @item.SET
-    def _setItem(self, value: QCborValueRef) -> None:
-      """
-      Writes Qt's data member 'QCborValueRef QCborMap::Iterator::item'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      from . import QCborValueRef
-      if not isinstance(value, QCborValueRef):
-        raise TypeException('item', value, QCborValueRef)
-      #  writes the data member QCborValueRef QCborMap::Iterator::item
-      self.uglySide.call(
-          'ritual_set_8QCborMap8Iterator4item', self._valueOf(value),
-      )
+      ref = QCborValueRef._cuteOwning(address)
+      ref._standOn(*(self.__stands_on__ or ()))
+      return ref
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1259,11 +1062,13 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborMap.Iterator
         A new cute QCborMap::Iterator around the copy Qt gave back. Python
-        owns it.
+        owns it, and it holds the QCborMap this one holds.
       """
       #  Iterator QCborMap::Iterator::operator+(qsizetype j) const
       address = self.uglySide.call('ritual_ZNK8QCborMap8IteratorplEx', j)
-      return QCborMap.Iterator._cuteOwning(address)
+      iterator = QCborMap.Iterator._cuteOwning(address)
+      iterator._standOn(*(self.__stands_on__ or ()))
+      return iterator
 
     @overload.fallback
     def __add__(self, *args: object) -> object:
@@ -1292,11 +1097,13 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
       QCborMap.Iterator
         A new cute QCborMap::Iterator around the copy Qt gave back. Python
-        owns it.
+        owns it, and it holds the QCborMap this one holds.
       """
       #  Iterator QCborMap::Iterator::operator-(qsizetype j) const
       address = self.uglySide.call('ritual_ZNK8QCborMap8IteratormiEx', j)
-      return QCborMap.Iterator._cuteOwning(address)
+      iterator = QCborMap.Iterator._cuteOwning(address)
+      iterator._standOn(*(self.__stands_on__ or ()))
+      return iterator
 
     @overload(THIS)
     def __sub__(self, j: QCborMap.Iterator) -> int:
@@ -1540,6 +1347,501 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCborMap.Iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN8QCborMap8IteratorC1ERKS0_', self._valueOf(a0),
       ))
+      #  The copy stands in the QCborMap the one copied stands in.
+      self._standOn(*(a0.__stands_on__ or ()))
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class key_value_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QCborMap::key_value_iterator, a specialization of
+    Qt's public class template QKeyValueIterator on QCborMap::Iterator: a
+    plain Python object standing in front of one, which stands at a pair of
+    key and value of a QCborMap. 'keyValueBegin' and 'keyValueEnd' give it.
+    Written by hand on 2026-12-12, on rituals written by hand; no class run
+    writes it.
+
+    A C++ QCborMap::key_value_iterator behind a cute one is Python's own,
+    made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes. It holds the QCborMap
+    that gave it, which so lives at least as long.
+
+    What exists
+    -----------
+
+    - 'base()', Qt's 'Iterator QKeyValueIterator::base() const': a copy of
+      the QCborMap.Iterator it walks by.
+    - 'it == other' and 'it != other', as C++ compares them.
+    - 'for key, value in it': each pair from the one it stands at to the
+      last, as C++'s '*it' gives it, '(key, value)': the key a
+      QCborValueConstRef, the value a QCborValueRef, which writes into the
+      map. The iterator itself stays where it stands.
+
+    What has no ritual, and why
+    ---------------------------
+
+    - Qt's '*it' and 'it->', the pair where it stands, and '++it', 'it++',
+      '--it' and 'it--', its steps: Python has no operator for them, and no
+      ritual is written for them. Python reads and steps the iterator only
+      by walking it: 'for key, value in it' reads each pair as Qt's '*it'
+      does, by a copy of 'base()', and steps that copy as QCborMap.Iterator
+      steps, by '+='; the iterator itself never moves.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QCborMap gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - As in C++, the iterator stands in the QCborMap: a change of the map
+      that moves its pairs leaves it standing where they were. Walk it before
+      changing the map.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for is
+    #  'QCborMap::key_value_iterator'. Its '__qt_class__' says so once the
+    #  table of late names of QtCore, '__late_names__', holds
+    #  'QCborMap.key_value_iterator': MetaCute refuses a class whose body
+    #  names a class of Qt the table does not know.
+
+    #  The ritual removing a C++ QCborMap::key_value_iterator a ritual made
+    #  for Python. Naming it makes Python own every one behind a cute one.
+    __delete_ritual__ = (
+        'ritual_drop_QCborMap__QCborMap_key_value_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def base(self) -> QCborMap.Iterator:
+      """
+      Calls Qt's 'Iterator QKeyValueIterator::base() const' of
+      QCborMap::key_value_iterator, by a ritual written by hand: the
+      QCborMap::Iterator it walks by.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qkeyvalueiterator.html#base
+
+      Returns
+      -------
+
+      QCborMap.Iterator
+        A new cute QCborMap::Iterator around the copy Qt gave back. Python
+        owns it, and it holds the QCborMap this one holds.
+      """
+      #  Iterator QKeyValueIterator::base() const
+      address = self.uglySide.call(
+          'ritual_cute_cbor_map_key_value_iterator_base',
+      )
+      walker = QCborMap.Iterator._cuteOwning(address)
+      walker._standOn(*(self.__stands_on__ or ()))
+      return walker
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __eq__(self, other: QCborMap.key_value_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator==(QKeyValueIterator lhs, QKeyValueIterator
+      rhs)' of QCborMap::key_value_iterator, by a ritual written by hand:
+      whether both stand at the same pair.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qkeyvalueiterator.html
+
+      Parameters
+      ----------
+
+      other : QCborMap.key_value_iterator
+        Passed on as a value: Qt reads it, and it stays Python's own.
+      """
+      #  bool operator==(QKeyValueIterator lhs, QKeyValueIterator rhs)
+      return self.uglySide.call(
+          'ritual_cute_cbor_map_key_value_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QCborMap.key_value_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator!=(QKeyValueIterator lhs, QKeyValueIterator
+      rhs)' of QCborMap::key_value_iterator, which Qt writes as 'lhs.i !=
+      rhs.i' and C++ as '!(lhs == rhs)': on the ritual of '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QCborMap.key_value_iterator
+        Passed on as a value: Qt reads it, and it stays Python's own.
+      """
+      #  bool operator!=(QKeyValueIterator lhs, QKeyValueIterator rhs)
+      return not self.uglySide.call(
+          'ritual_cute_cbor_map_key_value_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(
+        self,
+    ) -> Iterator[Tuple[QCborValueConstRef, QCborValueRef]]:
+      """
+      Gives each pair of key and value from the one this iterator stands at
+      to the last of the QCborMap, as Qt's '*it' gives it, as C++'s 'for (;
+      it != map.keyValueEnd(); ++it)' reads them: 'for key, value in
+      map.keyValueBegin()'. Written by hand: a copy of 'base()', the
+      QCborMap.Iterator this iterator walks by, walks to the QCborMap's
+      'end()', which 'keyValueEnd()' wraps, and gives each pair as Qt's
+      QKeyValueIterator makes it of that: 'keyRef()' and 'value()'. The
+      iterator itself stays where it stands. As in C++, the map must not
+      change while the walk goes on.
+
+      Returns
+      -------
+
+      Iterator[Tuple[QCborValueConstRef, QCborValueRef]]
+        Each pair, '(key, value)', each standing in the map, which it
+        holds: the map lives as long as one of them does.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QCborMap: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QCborMap):
+          break
+      else:
+        infoSpec = """This %s holds no QCborMap, so where it ends is
+        not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'key_value_iterator').split()))
+      walker = self.base()
+      #  iterator QCborMap::end(), which keyValueEnd() wraps
+      end = owner.end()
+
+      def walk() -> Iterator[Tuple[QCborValueConstRef, QCborValueRef]]:
+        """Reads each pair, from where the iterator stands."""
+        moving = walker
+        while moving != end:
+          yield moving.keyRef(), moving.value()
+          moving += 1
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class const_key_value_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QCborMap::const_key_value_iterator, a
+    specialization of Qt's public class template QKeyValueIterator on
+    QCborMap::ConstIterator: a plain Python object standing in front of one,
+    which stands at a pair of key and value of a QCborMap.
+    'constKeyValueBegin' and 'constKeyValueEnd' give it. Written by hand on
+    2026-12-12, on rituals written by hand; no class run writes it.
+
+    A C++ QCborMap::const_key_value_iterator behind a cute one is Python's
+    own, made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes. It holds the QCborMap
+    that gave it, which so lives at least as long.
+
+    What exists
+    -----------
+
+    - 'base()', Qt's 'Iterator QKeyValueIterator::base() const': a copy of
+      the QCborMap.ConstIterator it walks by.
+    - 'it == other' and 'it != other', as C++ compares them.
+    - 'for key, value in it': each pair from the one it stands at to the
+      last, as C++'s '*it' gives it, '(key, value)': the key a
+      QCborValueConstRef, the value a QCborValueConstRef. The iterator itself
+      stays where it stands.
+
+    What has no ritual, and why
+    ---------------------------
+
+    - Qt's '*it' and 'it->', the pair where it stands, and '++it', 'it++',
+      '--it' and 'it--', its steps: Python has no operator for them, and no
+      ritual is written for them. Python reads and steps the iterator only
+      by walking it: 'for key, value in it' reads each pair as Qt's '*it'
+      does, by a copy of 'base()', and steps that copy as
+      QCborMap.ConstIterator steps, by '+='; the iterator itself never
+      moves.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QCborMap gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - As in C++, the iterator stands in the QCborMap: a change of the map
+      that moves its pairs leaves it standing where they were. Walk it before
+      changing the map.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for is
+    #  'QCborMap::const_key_value_iterator'. Its '__qt_class__' says so once
+    #  the table of late names of QtCore, '__late_names__', holds
+    #  'QCborMap.const_key_value_iterator': MetaCute refuses a class whose
+    #  body names a class of Qt the table does not know.
+
+    #  The ritual removing a C++ QCborMap::const_key_value_iterator a ritual
+    #  made for Python. Naming it makes Python own every one behind a cute
+    #  one.
+    __delete_ritual__ = (
+        'ritual_drop_QCborMap__QCborMap_const_key_value_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def base(self) -> QCborMap.ConstIterator:
+      """
+      Calls Qt's 'Iterator QKeyValueIterator::base() const' of
+      QCborMap::const_key_value_iterator, by a ritual written by hand: the
+      QCborMap::ConstIterator it walks by.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qkeyvalueiterator.html#base
+
+      Returns
+      -------
+
+      QCborMap.ConstIterator
+        A new cute QCborMap::ConstIterator around the copy Qt gave back.
+        Python owns it, and it holds the QCborMap this one holds.
+      """
+      #  Iterator QKeyValueIterator::base() const
+      address = self.uglySide.call(
+          'ritual_cute_cbor_map_const_key_value_iterator_base',
+      )
+      walker = QCborMap.ConstIterator._cuteOwning(address)
+      walker._standOn(*(self.__stands_on__ or ()))
+      return walker
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __eq__(self, other: QCborMap.const_key_value_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator==(QKeyValueIterator lhs, QKeyValueIterator
+      rhs)' of QCborMap::const_key_value_iterator, by a ritual written by
+      hand: whether both stand at the same pair.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qkeyvalueiterator.html
+
+      Parameters
+      ----------
+
+      other : QCborMap.const_key_value_iterator
+        Passed on as a value: Qt reads it, and it stays Python's own.
+      """
+      #  bool operator==(QKeyValueIterator lhs, QKeyValueIterator rhs)
+      return self.uglySide.call(
+          'ritual_cute_cbor_map_const_key_value_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QCborMap.const_key_value_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator!=(QKeyValueIterator lhs, QKeyValueIterator
+      rhs)' of QCborMap::const_key_value_iterator, which Qt writes as 'lhs.i
+      != rhs.i' and C++ as '!(lhs == rhs)': on the ritual of '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QCborMap.const_key_value_iterator
+        Passed on as a value: Qt reads it, and it stays Python's own.
+      """
+      #  bool operator!=(QKeyValueIterator lhs, QKeyValueIterator rhs)
+      return not self.uglySide.call(
+          'ritual_cute_cbor_map_const_key_value_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(
+        self,
+    ) -> Iterator[Tuple[QCborValueConstRef, QCborValueConstRef]]:
+      """
+      Gives each pair of key and value from the one this iterator stands at
+      to the last of the QCborMap, as Qt's '*it' gives it, as C++'s 'for (;
+      it != map.constKeyValueEnd(); ++it)' reads them: 'for key, value in
+      map.constKeyValueBegin()'. Written by hand: a copy of 'base()', the
+      QCborMap.ConstIterator this iterator walks by, walks to the QCborMap's
+      'constEnd()', which 'constKeyValueEnd()' wraps, and gives each pair as
+      Qt's QKeyValueIterator makes it of that: 'keyRef()' and 'value()'. The
+      iterator itself stays where it stands. As in C++, the map must not
+      change while the walk goes on.
+
+      Returns
+      -------
+
+      Iterator[Tuple[QCborValueConstRef, QCborValueConstRef]]
+        Each pair, '(key, value)', each standing in the map, which it
+        holds: the map lives as long as one of them does.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QCborMap: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QCborMap):
+          break
+      else:
+        infoSpec = """This %s holds no QCborMap, so where it ends is
+        not known: no function of one gave it."""
+        raise TypeError(
+            ' '.join((infoSpec % 'const_key_value_iterator').split()))
+      walker = self.base()
+      #  const_iterator QCborMap::constEnd() const, which constKeyValueEnd()
+      #  wraps
+      end = owner.constEnd()
+
+      def walk() -> Iterator[
+          Tuple[QCborValueConstRef, QCborValueConstRef]]:
+        """Reads each pair, from where the iterator stands."""
+        moving = walker
+        while moving != end:
+          yield moving.keyRef(), moving.value()
+          moving += 1
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1932,11 +2234,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::constBegin() const
     address = self.uglySide.call('ritual_ZNK8QCborMap10constBeginEv')
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def cbegin(self) -> ConstIterator:
     """
@@ -1949,11 +2254,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::cbegin() const
     address = self.uglySide.call('ritual_ZNK8QCborMap6cbeginEv')
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def constEnd(self) -> ConstIterator:
     """
@@ -1966,11 +2274,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::constEnd() const
     address = self.uglySide.call('ritual_ZNK8QCborMap8constEndEv')
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def cend(self) -> ConstIterator:
     """
@@ -1983,11 +2294,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::cend() const
     address = self.uglySide.call('ritual_ZNK8QCborMap4cendEv')
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def empty(self) -> bool:
     """
@@ -2016,11 +2330,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::constFind(qint64 key) const
     address = self.uglySide.call('ritual_ZNK8QCborMap9constFindEx', key)
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QLatin1String)
   def constFind(self, key: QLatin1String) -> ConstIterator:
@@ -2042,13 +2359,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::constFind(QLatin1StringView key) const
     address = self.uglySide.call(
         'ritual_ZNK8QCborMap9constFindE13QLatin1String', self._valueOf(key),
     )
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(str)
   def constFind(self, key: str) -> ConstIterator:
@@ -2069,13 +2389,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::constFind(const QString &key) const
     address = self.uglySide.call(
         'ritual_ZNK8QCborMap9constFindERK7QString', key,
     )
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QCborValue)
   def constFind(self, key: QCborValue) -> ConstIterator:
@@ -2097,13 +2420,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     ConstIterator
       A new cute QCborMap::ConstIterator around the copy Qt gave back. Python
-      owns it.
+      owns it, and it holds this QCborMap.
     """
     #  const_iterator QCborMap::constFind(const QCborValue &key) const
     address = self.uglySide.call(
         'ritual_ZNK8QCborMap9constFindERK10QCborValue', self._valueOf(key),
     )
-    return QCborMap.ConstIterator._cuteOwning(address)
+    iterator = QCborMap.ConstIterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def toVariantMap(self) -> QMap[str, QVariant]:
     """
@@ -2181,10 +2507,11 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
   def __iter__(self) -> Iterable[QCborValue]:
     """
-    Gives the keys, in the order Qt keeps them, as 'keys' gives them. Qt
+    Gives the keys, in the order Qt keeps them, as 'keys' gives them, as
+    a Python mapping gives its keys; 'value(key)' reads each value. Qt
     goes through the pairs of key and value by 'keyValueBegin()' and
-    'keyValueEnd()', whose iterators have no cute class: this stands in for
-    them, and 'value(key)' reads each value.
+    'keyValueEnd()', and so does 'for key, value in
+    map.asKeyValueRange()'.
     """
     yield from self.keys()
 
@@ -2979,11 +3306,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::begin()
     address = self.uglySide.call('ritual_ZN8QCborMap5beginEv')
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def end(self) -> Iterator:
     """
@@ -2996,11 +3326,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::end()
     address = self.uglySide.call('ritual_ZN8QCborMap3endEv')
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(Iterator)
   def erase(self, it: Iterator) -> Iterator:
@@ -3021,13 +3354,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::erase(iterator it)
     address = self.uglySide.call(
         'ritual_ZN8QCborMap5eraseENS_8IteratorE', self._valueOf(it),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(ConstIterator)
   def erase(self, it: ConstIterator) -> Iterator:
@@ -3048,13 +3384,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::erase(const_iterator it)
     address = self.uglySide.call(
         'ritual_ZN8QCborMap5eraseENS_13ConstIteratorE', self._valueOf(it),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(Iterator)
   def extract(self, it: Iterator) -> QCborValue:
@@ -3128,11 +3467,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::find(qint64 key)
     address = self.uglySide.call('ritual_ZN8QCborMap4findEx', key)
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QLatin1String)
   def find(self, key: QLatin1String) -> Iterator:
@@ -3153,13 +3495,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::find(QLatin1StringView key)
     address = self.uglySide.call(
         'ritual_ZN8QCborMap4findE13QLatin1String', self._valueOf(key),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(str)
   def find(self, key: str) -> Iterator:
@@ -3179,11 +3524,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::find(const QString &key)
     address = self.uglySide.call('ritual_ZN8QCborMap4findERK7QString', key)
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QCborValue)
   def find(self, key: QCborValue) -> Iterator:
@@ -3204,13 +3552,16 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::find(const QCborValue &key)
     address = self.uglySide.call(
         'ritual_ZN8QCborMap4findERK10QCborValue', self._valueOf(key),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(int, QCborValue)
   def insert(self, key: int, value_: QCborValue) -> Iterator:
@@ -3235,14 +3586,17 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::insert(qint64 key, const QCborValue &value_)
     address = self.uglySide.call(
         'ritual_ZN8QCborMap6insertExRK10QCborValue',
         key, self._valueOf(value_),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QLatin1String, QCborValue)
   def insert(self, key: QLatin1String, value_: QCborValue) -> Iterator:
@@ -3268,7 +3622,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::insert(QLatin1StringView key, const QCborValue
     #      &value_)
@@ -3276,7 +3630,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QCborMap6insertE13QLatin1StringRK10QCborValue',
         self._valueOf(key), self._valueOf(value_),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(str, QCborValue)
   def insert(self, key: str, value_: QCborValue) -> Iterator:
@@ -3301,7 +3658,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::insert(const QString &key, const QCborValue
     #      &value_)
@@ -3309,7 +3666,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QCborMap6insertERK7QStringRK10QCborValue',
         key, self._valueOf(value_),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QCborValue, QCborValue)
   def insert(self, key: QCborValue, value_: QCborValue) -> Iterator:
@@ -3335,7 +3695,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
-      it.
+      it, and it holds this QCborMap.
     """
     #  iterator QCborMap::insert(const QCborValue &key, const QCborValue
     #      &value_)
@@ -3343,104 +3703,146 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QCborMap6insertERK10QCborValueS2_',
         self._valueOf(key), self._valueOf(value_),
     )
-    return QCborMap.Iterator._cuteOwning(address)
+    iterator = QCborMap.Iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  @staticmethod
-  def asKeyValueRange(*__, **_) -> Never:
+  def asKeyValueRange(
+      self,
+  ) -> List[Tuple[QCborValueConstRef, QCborValueRef]]:
     """
-    - Qt's 'QtPrivate::QKeyValueRange<QCborMap &>
-      QCborMap::asKeyValueRange()': gives a range of C++ over the pairs of
-      key and value, which has no cute class: Python goes through the keys
-      with a for loop over x and reads each value with x.value(key).
-    - Qt's 'QtPrivate::QKeyValueRange<const QCborMap &>
-      QCborMap::asKeyValueRange() const': gives a range of C++ over the pairs
-      of key and value, which has no cute class: Python goes through the keys
-      with a for loop over x and reads each value with x.value(key).
-    """
-    raise NotImplementedError(
-        "'QCborMap.asKeyValueRange' has no cute function yet. Qt's "
-        "'QtPrivate::QKeyValueRange<QCborMap &> "
-        "QCborMap::asKeyValueRange()': gives a range of C++ over the pairs "
-        "of key and value, which has no cute class: Python goes through the "
-        "keys with a for loop over x and reads each value with "
-        "x.value(key). Qt's 'QtPrivate::QKeyValueRange<const QCborMap &> "
-        "QCborMap::asKeyValueRange() const': gives a range of C++ over the "
-        "pairs of key and value, which has no cute class: Python goes "
-        "through the keys with a for loop over x and reads each value with "
-        "x.value(key).")
+    Gives the pairs of key and value of the QCborMap, as Qt's
+    'QtPrivate::QKeyValueRange<QCborMap &> QCborMap::asKeyValueRange()'
+    gives them to C++'s 'for (auto [key, value] : map.asKeyValueRange())':
+    'for key, value in map.asKeyValueRange()'. Written by hand: what Qt
+    gives, a QtPrivate::QKeyValueRange, is of Qt's private namespace, and
+    no ritual on Qt's public API reads it; its 'begin()' and 'end()' are
+    'keyValueBegin()' and 'keyValueEnd()' of the map, so Python walks
+    those, as the range does: the pairs come as 'for key, value in
+    map.keyValueBegin()' gives them, the key a QCborValueConstRef and the
+    value a QCborValueRef, which writes into the map. Qt's
+    'QtPrivate::QKeyValueRange<const QCborMap &>
+    QCborMap::asKeyValueRange() const', its form for a map that does not
+    change, takes in Python what this one takes: 'constKeyValueBegin'
+    walks those pairs. The walk is made at the call, into a list of
+    Python, which can be gone through again, as
+    'QMediaMetaData.asKeyValueRange' gives one; each pair still stands in
+    the map, as in C++, so the map must not change while the list is used.
+    Each pair holds the map, so it lives as long as the list does, as in
+    'for key, value in made().asKeyValueRange()'.
 
-  @staticmethod
-  def constKeyValueBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_key_value_iterator QCborMap::constKeyValueBegin() const':
-    gives an iterator of C++, 'QCborMap::const_key_value_iterator', which has
-    no cute class: Python goes through the keys with a for loop over x and
-    reads each value with x.value(key).
-    """
-    raise NotImplementedError(
-        "'QCborMap.constKeyValueBegin' has no cute function yet. Qt's "
-        "'const_key_value_iterator QCborMap::constKeyValueBegin() const': "
-        "gives an iterator of C++, 'QCborMap::const_key_value_iterator', "
-        "which has no cute class: Python goes through the keys with a for "
-        "loop over x and reads each value with x.value(key).")
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#asKeyValueRange
 
-  @staticmethod
-  def constKeyValueEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_key_value_iterator QCborMap::constKeyValueEnd() const': gives
-    an iterator of C++, 'QCborMap::const_key_value_iterator', which has no
-    cute class: Python goes through the keys with a for loop over x and reads
-    each value with x.value(key).
-    """
-    raise NotImplementedError(
-        "'QCborMap.constKeyValueEnd' has no cute function yet. Qt's "
-        "'const_key_value_iterator QCborMap::constKeyValueEnd() const': "
-        "gives an iterator of C++, 'QCborMap::const_key_value_iterator', "
-        "which has no cute class: Python goes through the keys with a for "
-        "loop over x and reads each value with x.value(key).")
+    Returns
+    -------
 
-  @staticmethod
-  def keyValueBegin(*__, **_) -> Never:
+    List[Tuple[QCborValueConstRef, QCborValueRef]]
+      Each pair, '(key, value)', each standing in the map, in the order
+      Qt keeps them.
     """
-    - Qt's 'key_value_iterator QCborMap::keyValueBegin()': gives an iterator
-      of C++, 'QCborMap::key_value_iterator', which has no cute class: Python
-      goes through the keys with a for loop over x and reads each value with
-      x.value(key).
-    - Qt's 'const_key_value_iterator QCborMap::keyValueBegin() const': gives
-      an iterator of C++, 'QCborMap::const_key_value_iterator', which has no
-      cute class: Python goes through the keys with a for loop over x and
-      reads each value with x.value(key).
-    """
-    raise NotImplementedError(
-        "'QCborMap.keyValueBegin' has no cute function yet. Qt's "
-        "'key_value_iterator QCborMap::keyValueBegin()': gives an iterator "
-        "of C++, 'QCborMap::key_value_iterator', which has no cute class: "
-        "Python goes through the keys with a for loop over x and reads each "
-        "value with x.value(key). Qt's 'const_key_value_iterator "
-        "QCborMap::keyValueBegin() const': gives an iterator of C++, "
-        "'QCborMap::const_key_value_iterator', which has no cute class: "
-        "Python goes through the keys with a for loop over x and reads each "
-        "value with x.value(key).")
+    #  QtPrivate::QKeyValueRange<QCborMap &> QCborMap::asKeyValueRange(),
+    #      walked from its begin(), keyValueBegin(), to its end(),
+    #      keyValueEnd()
+    return list(self.keyValueBegin())
 
-  @staticmethod
-  def keyValueEnd(*__, **_) -> Never:
+  def constKeyValueBegin(self) -> const_key_value_iterator:
     """
-    - Qt's 'key_value_iterator QCborMap::keyValueEnd()': gives an iterator of
-      C++, 'QCborMap::key_value_iterator', which has no cute class: Python
-      goes through the keys with a for loop over x and reads each value with
-      x.value(key).
-    - Qt's 'const_key_value_iterator QCborMap::keyValueEnd() const': gives an
-      iterator of C++, 'QCborMap::const_key_value_iterator', which has no
-      cute class: Python goes through the keys with a for loop over x and
-      reads each value with x.value(key).
+    Calls Qt's 'const_key_value_iterator QCborMap::constKeyValueBegin()
+    const': an iterator standing at the first pair of key and value, which
+    'for key, value in x.constKeyValueBegin()' walks. Written by hand: the
+    iterator, a specialization of Qt's QKeyValueIterator, is the cute
+    QCborMap.const_key_value_iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#constKeyValueBegin
+
+    Returns
+    -------
+
+    const_key_value_iterator
+      A new cute QCborMap::const_key_value_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QCborMap.
     """
-    raise NotImplementedError(
-        "'QCborMap.keyValueEnd' has no cute function yet. Qt's "
-        "'key_value_iterator QCborMap::keyValueEnd()': gives an iterator of "
-        "C++, 'QCborMap::key_value_iterator', which has no cute class: "
-        "Python goes through the keys with a for loop over x and reads each "
-        "value with x.value(key). Qt's 'const_key_value_iterator "
-        "QCborMap::keyValueEnd() const': gives an iterator of C++, "
-        "'QCborMap::const_key_value_iterator', which has no cute class: "
-        "Python goes through the keys with a for loop over x and reads each "
-        "value with x.value(key).")
+    #  const_key_value_iterator QCborMap::constKeyValueBegin() const
+    address = self.uglySide.call('ritual_ZNK8QCborMap18constKeyValueBeginEv')
+    iterator = QCborMap.const_key_value_iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def constKeyValueEnd(self) -> const_key_value_iterator:
+    """
+    Calls Qt's 'const_key_value_iterator QCborMap::constKeyValueEnd() const':
+    an iterator standing past the last pair, where one going through the
+    pairs ends: nothing to walk, and what 'it == x.constKeyValueEnd()'
+    compares with. Written by hand: the iterator, a specialization of Qt's
+    QKeyValueIterator, is the cute QCborMap.const_key_value_iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#constKeyValueEnd
+
+    Returns
+    -------
+
+    const_key_value_iterator
+      A new cute QCborMap::const_key_value_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QCborMap.
+    """
+    #  const_key_value_iterator QCborMap::constKeyValueEnd() const
+    address = self.uglySide.call('ritual_ZNK8QCborMap16constKeyValueEndEv')
+    iterator = QCborMap.const_key_value_iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def keyValueBegin(self) -> key_value_iterator:
+    """
+    Calls Qt's 'key_value_iterator QCborMap::keyValueBegin()': an iterator
+    standing at the first pair of key and value, which 'for key, value in
+    x.keyValueBegin()' walks. Written by hand: the iterator, a specialization
+    of Qt's QKeyValueIterator, is the cute QCborMap.key_value_iterator. Qt's
+    'const_key_value_iterator QCborMap::keyValueBegin() const', its form for
+    a map that does not change, takes in Python what this one takes:
+    'constKeyValueBegin' gives that iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#keyValueBegin
+
+    Returns
+    -------
+
+    key_value_iterator
+      A new cute QCborMap::key_value_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QCborMap.
+    """
+    #  key_value_iterator QCborMap::keyValueBegin()
+    address = self.uglySide.call('ritual_ZN8QCborMap13keyValueBeginEv')
+    iterator = QCborMap.key_value_iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def keyValueEnd(self) -> key_value_iterator:
+    """
+    Calls Qt's 'key_value_iterator QCborMap::keyValueEnd()': an iterator
+    standing past the last pair, where one going through the pairs ends:
+    nothing to walk, and what 'it == x.keyValueEnd()' compares with. Written
+    by hand: the iterator, a specialization of Qt's QKeyValueIterator, is the
+    cute QCborMap.key_value_iterator. Qt's 'const_key_value_iterator
+    QCborMap::keyValueEnd() const', its form for a map that does not change,
+    takes in Python what this one takes: 'constKeyValueEnd' gives that
+    iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#keyValueEnd
+
+    Returns
+    -------
+
+    key_value_iterator
+      A new cute QCborMap::key_value_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QCborMap.
+    """
+    #  key_value_iterator QCborMap::keyValueEnd()
+    address = self.uglySide.call('ritual_ZN8QCborMap11keyValueEndEv')
+    iterator = QCborMap.key_value_iterator._cuteOwning(address)
+    #  The iterator reads this QCborMap as long as it lives.
+    iterator._standOn(self)
+    return iterator

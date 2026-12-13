@@ -4,7 +4,10 @@ QTextBlock binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
+#  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__',
+#  '__iter__', '__reversed__', '__contains__', '__doc__', written by hand
+#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +21,7 @@ from ..QtCore import Qt, QList
 from . import QTextLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, List, Optional
 
   from . import QTextBlockFormat, QTextBlockUserData, QTextCharFormat
   from . import QTextDocument, QTextFragment, QTextList
@@ -46,14 +49,15 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextBlock that has a ritual and that Python can
-  call so far, 35 names in all: 'isValid', '__eq__', '__ne__', '__lt__',
+  call so far, 38 names in all: 'isValid', '__eq__', '__ne__', '__lt__',
   'position', 'length', 'contains', 'layout', 'clearLayout', 'blockFormat',
   'blockFormatIndex', 'charFormat', 'charFormatIndex', 'textDirection',
   'text', 'textFormats', 'document', 'textList', 'userData', 'setUserData',
   'userState', 'setUserState', 'revision', 'setRevision', 'isVisible',
   'setVisible', 'blockNumber', 'firstLineNumber', 'setLineCount',
-  'lineCount', 'begin', 'end', 'next', 'previous', 'fragmentIndex'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'lineCount', 'begin', 'end', 'next', 'previous', 'fragmentIndex',
+  '__iter__', '__reversed__', '__contains__'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +83,12 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextBlock back gives a copy the ritual made for
     Python, in a new cute QTextBlock.
+  - 'for fragment in block' and 'reversed(block)' go through the fragments
+    of the block, from the first and from the last, by Qt's own iterator
+    and its operators '++' and '--': '__iter__' and '__reversed__', written
+    by hand; see 'iterator.__next__'.
+  - 'position in block' is Qt's 'contains', written by hand as
+    '__contains__': whether the block holds the place in the document.
   """
 
   #  The classes Qt writes inside QTextBlock, each a class in here as in C++.
@@ -96,20 +106,19 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QTextBlock::iterator that has a ritual and that
-    Python can call so far, 4 names in all: 'fragment', 'atEnd', '__eq__',
-    '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+    Python can call so far, 6 names in all: 'fragment', 'atEnd', '__eq__',
+    '__ne__', '__iter__', '__next__'. It can be made from Python, in 2 ways;
+    see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'iterator &QTextBlock::iterator::operator++()': an operator Python
-      has no name for.
-    - Qt's 'iterator QTextBlock::iterator::operator++(int a0)': an operator
-      Python has no name for.
-    - Qt's 'iterator &QTextBlock::iterator::operator--()': an operator Python
-      has no name for.
-    - Qt's 'iterator QTextBlock::iterator::operator--(int a0)': an operator
-      Python has no name for.
+    - Qt's 'iterator QTextBlock::iterator::operator++(int a0)': the step of
+      'operator++()', which '__next__' takes, giving a copy of the iterator
+      from before it, which Python has no use for.
+    - Qt's 'iterator QTextBlock::iterator::operator--(int a0)': the step of
+      'operator--()', which 'QTextBlock.__reversed__' takes, giving a copy
+      of the iterator from before it, which Python has no use for.
     - Qt's 'QTextBlock::iterator::~iterator()': the destructor: Python
       removes its C++ QTextBlock::iterator by it, and has no other use for
       it.
@@ -131,6 +140,11 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QTextBlock::iterator back gives a copy the ritual
       made for Python, in a new cute QTextBlock::iterator.
+    - The iterator is an iterator of Python, written by hand: 'next(it)'
+      gives the fragment it stands at and steps it on by Qt's
+      'operator++()', and raises 'StopIteration' at the end of the block;
+      'QTextBlock.__reversed__' steps back by Qt's 'operator--()'. Python
+      has no operator of its own for either step.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +229,50 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     def __deepcopy__(self, memo: dict) -> iterator:
       """As '__copy__': C++ copies a QTextBlock::iterator whole."""
       return QTextBlock.iterator(self)
+
+    def __iter__(self) -> QTextBlock.iterator:
+      """
+      Gives the iterator itself, as every iterator of Python does, so that
+      'for fragment in block.begin(): ...' goes through the fragments from
+      where it stands. Written by hand.
+      """
+      return self
+
+    def __next__(self) -> QTextFragment:
+      """
+      Gives the fragment the iterator stands at, and steps it on to the
+      next by Qt's 'iterator &QTextBlock::iterator::operator++()', as C++
+      reads 'it.fragment()' and then writes '++it'. At the end of the
+      block, where 'atEnd()' is true, it raises 'StopIteration' and does
+      not step: Qt's operator steps past the end to no fragment at all.
+      Written by hand, on the ritual RitualGenerator writes of Qt's
+      operator. Qt's 'operator++(int)' is the same step, giving a copy of
+      the iterator from before it, which Python has no use for: what
+      'next(it)' gives is the fragment of that place.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextblock-iterator.html#operator++
+
+      Returns
+      -------
+
+      QTextFragment
+        A new cute QTextFragment around the copy Qt gave back. Python owns
+        it.
+
+      Raises
+      ------
+
+      StopIteration
+        The iterator stands at the end of its block.
+      """
+      if self.atEnd():
+        raise StopIteration
+      fragment = self.fragment()
+      #  iterator &QTextBlock::iterator::operator++(), which gives the
+      #  address of this very iterator back.
+      self.uglySide.call('ritual_ZN10QTextBlock8iteratorppEv')
+      return fragment
 
     @overload(THIS)
     def __eq__(self, o: QTextBlock.iterator) -> bool:
@@ -819,6 +877,53 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QTextBlock:
     """As '__copy__': C++ copies a QTextBlock whole."""
     return QTextBlock(self)
+
+  def __iter__(self) -> QTextBlock.iterator:
+    """
+    Gives an iterator standing at the first fragment of the block, as Qt's
+    'begin()' gives it: 'for fragment in block: ...' goes through the
+    fragments in their order, as C++ goes from 'begin()' while '!atEnd()',
+    reading 'fragment()' and writing '++it'; see 'iterator.__next__'. No
+    fragment for a block that is not valid. Written by hand.
+    """
+    return self.begin()
+
+  def __reversed__(self) -> Iterator[QTextFragment]:
+    """
+    Gives the fragments of the block from the last to the first, as C++
+    goes from 'end()' back to 'begin()' by Qt's 'iterator
+    &QTextBlock::iterator::operator--()', reading 'fragment()' after each
+    step. The whole way back is gone at the call, each fragment a new cute
+    QTextFragment around a copy Python owns, so a change of the document
+    after it changes none of them. Qt's 'operator--(int)' is the same step,
+    giving a copy of the iterator from before it, which Python has no use
+    for. No fragment for a block that is not valid. Written by hand, on the
+    ritual RitualGenerator writes of Qt's operator.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextblock-iterator.html#operator--
+    """
+    first, at = self.begin(), self.end()
+    fragments = []  # type: List[QTextFragment]
+    while at != first:
+      #  iterator &QTextBlock::iterator::operator--(), which gives the
+      #  address of the very iterator back.
+      at.uglySide.call('ritual_ZN10QTextBlock8iteratormmEv')
+      fragments.append(at.fragment())
+    return iter(fragments)
+
+  def __contains__(self, position: int) -> bool:
+    """
+    Tells what Qt's 'contains' tells, as 'position in block': whether the
+    place 'position' in the document lies in the block. Not whether a
+    fragment is one of those 'iter(block)' gives: anything but an 'int'
+    is refused with 'DispatchException', as 'contains' refuses it.
+    Written by hand, so that 'in' never answers otherwise than
+    'contains'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextblock.html#contains
+    """
+    return self.contains(position)
 
   @overload(THIS)
   def __eq__(self, o: QTextBlock) -> bool:

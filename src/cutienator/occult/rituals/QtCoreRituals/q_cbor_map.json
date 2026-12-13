@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qcbormap.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qcbormap.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN8QCborMapC1Ev": ["address"],
@@ -217,6 +218,16 @@
     ],
     "ritual_drop_QCborMap__QCborMap_const_key_value_iterator": [
       "nothing", "address"
+    ],
+    "ritual_cute_cbor_map_key_value_iterator_base": ["address", "address"],
+    "ritual_cute_cbor_map_key_value_iterator_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_cbor_map_const_key_value_iterator_base": [
+      "address", "address"
+    ],
+    "ritual_cute_cbor_map_const_key_value_iterator_equal": [
+      "bool", "address", "address"
     ],
     "ritual_drop_QCborMap__QtPrivate_QKeyValueRange_QCborMap": [
       "nothing", "address"

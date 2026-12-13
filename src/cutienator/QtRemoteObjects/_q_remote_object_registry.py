@@ -5,8 +5,10 @@ QRemoteObjectRegistry binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectregistry.h, Qt 6.12.0. Changes made here are
-#  lost, save 'bindableSourceLocations', written by hand on 2026-12-04 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save 'bindableSourceLocations', written by hand on 2026-12-04, and
+#  'addSource', 'removeSource', 'remoteObjectAdded', 'remoteObjectRemoved'
+#  and the class docstring, written by hand on 2026-12-12, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QHash, QObject
 from . import QRemoteObjectReplica
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional, Tuple
 
   from ..QtCore import QBindable, QMetaObject
   from . import QRemoteObjectNode, QRemoteObjectSourceLocationInfo
@@ -47,10 +49,12 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   -----------
 
   Every function of Qt's QRemoteObjectRegistry that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr',
+  Python can call so far, 11 names in all: 'metaObject', 'tr',
   'registerMetatypes', 'sourceLocations', 'pushToRegistryIfNeeded',
-  'initialize', 'bindableSourceLocations'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'initialize', 'bindableSourceLocations', 'addSource', 'removeSource',
+  'remoteObjectAdded', 'remoteObjectRemoved'. None can be made from Python:
+  Qt declares its constructors private, and a node makes the one it has,
+  which 'QRemoteObjectNode.registry()' gives, once its registry URL is set.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,18 +65,6 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectRegistry::~QRemoteObjectRegistry()': the destructor:
     Python never removes a C++ QRemoteObjectRegistry.
-  - Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
-  - Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
-  - Qt's 'void QRemoteObjectRegistry::addSource(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
-  - Qt's 'void QRemoteObjectRegistry::removeSource(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -93,10 +85,11 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   - Qt tells when it has removed the C++ QRemoteObjectRegistry. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QRemoteObjectRegistry that has no cute function yet,
-    'addSource', 'bindableSourceLocations', 'remoteObjectAdded',
-    'remoteObjectRemoved', 'removeSource', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's QRemoteObjectSourceLocation, a pair, is a tuple (name, info) in
+    Python: 'registry.addSource(("Thing", info))', written by hand. A
+    function connected to the signal 'remoteObjectAdded' or
+    'remoteObjectRemoved' gets the tuple (name, info); see
+    'Signal._makeLocationReader'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,18 +283,42 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     #  void QRemoteObjectRegistry::initialize()
     self.uglySide.call('ritual_ZN21QRemoteObjectRegistry10initializeEv')
 
-  @staticmethod
-  def addSource(*__, **_) -> Never:
+  def addSource(self, location: Tuple[str, Any]) -> None:
     """
-    Qt's 'void QRemoteObjectRegistry::addSource(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
+    Calls Qt's 'void QRemoteObjectRegistry::addSource(const
+    QRemoteObjectSourceLocation &entry)': tells the registry of a source the
+    node of this registry hosts, as the node does itself when it enables
+    remoting of a source. Qt keeps it, and sends it to the registry's host
+    once the registry is valid; a name the node hosts already, or the
+    registry knows already, is ignored, with a warning of Qt. Written by hand
+    on 2026-12-12: Qt's QRemoteObjectSourceLocation, a QPair<QString,
+    QRemoteObjectSourceLocationInfo>, is a tuple (name, info) in Python, made
+    into the pair Qt takes for the call alone; see
+    'QRemoteObjectNode._madeSourceLocation'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectregistry.html#addSource
+
+    Parameters
+    ----------
+
+    location : Tuple[str, QRemoteObjectSourceLocationInfo]
+      The name of the source and where it is, Qt's pair as a tuple. Any other
+      value is refused before C++.
     """
-    raise NotImplementedError(
-        "'QRemoteObjectRegistry.addSource' has no cute function yet. Qt's "
-        "'void QRemoteObjectRegistry::addSource(const "
-        "QRemoteObjectSourceLocation &entry)': names "
-        "'QRemoteObjectSourceLocation', which has no cute class yet.")
+    from . import QRemoteObjectNode
+    address = QRemoteObjectNode._madeSourceLocation(location)
+    try:
+      #  void QRemoteObjectRegistry::addSource(const
+      #      QRemoteObjectSourceLocation &entry)
+      self.uglySide.call(
+          'ritual_ZN21QRemoteObjectRegistry9addSourceERKSt4pairI7QString31Q'
+          'RemoteObjectSourceLocationInfoE',
+          address,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtRemoteObjects', 'ritual_cute_ro_source_location_drop', address)
 
   def bindableSourceLocations(self) -> QBindable:
     """
@@ -313,41 +330,107 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     from ..QtCore import QBindable
     return QBindable(self, 'sourceLocations')
 
-  @staticmethod
-  def remoteObjectAdded(*__, **_) -> Never:
+  def remoteObjectAdded(self, location: Tuple[str, Any]) -> None:
     """
-    Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectRegistry.remoteObjectAdded' has no cute function "
-        "yet. Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const "
-        "QRemoteObjectSourceLocation &entry)': names "
-        "'QRemoteObjectSourceLocation', which has no cute class yet.")
+    Calls Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const
+    QRemoteObjectSourceLocation &entry)', the function emitting the signal of
+    that name, as 'registry.remoteObjectAdded.emit(location)' calls it.
+    Written by hand on 2026-12-12: Qt's QRemoteObjectSourceLocation, a
+    QPair<QString, QRemoteObjectSourceLocationInfo>, is a tuple (name, info)
+    in Python, made into the pair Qt takes for the call alone; see
+    'QRemoteObjectNode._madeSourceLocation'. A function connected to the
+    signal gets the tuple (name, info); see 'Signal._makeLocationReader'.
 
-  @staticmethod
-  def remoteObjectRemoved(*__, **_) -> Never:
-    """
-    Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectRegistry.remoteObjectRemoved' has no cute function "
-        "yet. Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const "
-        "QRemoteObjectSourceLocation &entry)': names "
-        "'QRemoteObjectSourceLocation', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectregistry.html#remoteObjectAdded
 
-  @staticmethod
-  def removeSource(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    location : Tuple[str, QRemoteObjectSourceLocationInfo]
+      The name of the source and where it is, Qt's pair as a tuple. Any other
+      value is refused before C++.
     """
-    Qt's 'void QRemoteObjectRegistry::removeSource(const
-    QRemoteObjectSourceLocation &entry)': names
-    'QRemoteObjectSourceLocation', which has no cute class yet.
+    from . import QRemoteObjectNode
+    address = QRemoteObjectNode._madeSourceLocation(location)
+    try:
+      #  void QRemoteObjectRegistry::remoteObjectAdded(const
+      #      QRemoteObjectSourceLocation &entry)
+      self.uglySide.call(
+          'ritual_ZN21QRemoteObjectRegistry17remoteObjectAddedERKSt4pairI7Q'
+          'String31QRemoteObjectSourceLocationInfoE',
+          address,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtRemoteObjects', 'ritual_cute_ro_source_location_drop', address)
+
+  def remoteObjectRemoved(self, location: Tuple[str, Any]) -> None:
     """
-    raise NotImplementedError(
-        "'QRemoteObjectRegistry.removeSource' has no cute function yet. "
-        "Qt's 'void QRemoteObjectRegistry::removeSource(const "
-        "QRemoteObjectSourceLocation &entry)': names "
-        "'QRemoteObjectSourceLocation', which has no cute class yet.")
+    Calls Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const
+    QRemoteObjectSourceLocation &entry)', the function emitting the signal of
+    that name, as 'registry.remoteObjectRemoved.emit(location)' calls it.
+    Written by hand on 2026-12-12: Qt's QRemoteObjectSourceLocation, a
+    QPair<QString, QRemoteObjectSourceLocationInfo>, is a tuple (name, info)
+    in Python, made into the pair Qt takes for the call alone; see
+    'QRemoteObjectNode._madeSourceLocation'. A function connected to the
+    signal gets the tuple (name, info); see 'Signal._makeLocationReader'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectregistry.html#remoteObjectRemoved
+
+    Parameters
+    ----------
+
+    location : Tuple[str, QRemoteObjectSourceLocationInfo]
+      The name of the source and where it was, Qt's pair as a tuple. Any
+      other value is refused before C++.
+    """
+    from . import QRemoteObjectNode
+    address = QRemoteObjectNode._madeSourceLocation(location)
+    try:
+      #  void QRemoteObjectRegistry::remoteObjectRemoved(const
+      #      QRemoteObjectSourceLocation &entry)
+      self.uglySide.call(
+          'ritual_ZN21QRemoteObjectRegistry19remoteObjectRemovedERKSt4pairI'
+          '7QString31QRemoteObjectSourceLocationInfoE',
+          address,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtRemoteObjects', 'ritual_cute_ro_source_location_drop', address)
+
+  def removeSource(self, location: Tuple[str, Any]) -> None:
+    """
+    Calls Qt's 'void QRemoteObjectRegistry::removeSource(const
+    QRemoteObjectSourceLocation &entry)': tells the registry the node of this
+    registry hosts a source no more, as the node does itself when it disables
+    remoting of a source; a name it does not host is ignored. Written by hand
+    on 2026-12-12: Qt's QRemoteObjectSourceLocation, a QPair<QString,
+    QRemoteObjectSourceLocationInfo>, is a tuple (name, info) in Python, made
+    into the pair Qt takes for the call alone; see
+    'QRemoteObjectNode._madeSourceLocation'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectregistry.html#removeSource
+
+    Parameters
+    ----------
+
+    location : Tuple[str, QRemoteObjectSourceLocationInfo]
+      The name of the source and where it was, Qt's pair as a tuple. Any
+      other value is refused before C++.
+    """
+    from . import QRemoteObjectNode
+    address = QRemoteObjectNode._madeSourceLocation(location)
+    try:
+      #  void QRemoteObjectRegistry::removeSource(const
+      #      QRemoteObjectSourceLocation &entry)
+      self.uglySide.call(
+          'ritual_ZN21QRemoteObjectRegistry12removeSourceERKSt4pairI7QStrin'
+          'g31QRemoteObjectSourceLocationInfoE',
+          address,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtRemoteObjects', 'ritual_cute_ro_source_location_drop', address)

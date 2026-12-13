@@ -5,7 +5,9 @@ QQnxNativeIo binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qconnection_qnx_qiodevices.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save the docstrings of the stubs 'flush', 'isValid',
+#  'waitForConnected' and 'waitForDisconnected', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -588,81 +590,87 @@ class QQnxNativeIo(QIODevice):
   @staticmethod
   def flush(*__, **_) -> Never:
     """
-    Qt's 'bool QQnxNativeIo::flush()': cannot be called and cannot be called
-    through the meta-object and cannot be copied: no header file has its
-    code, Qt's source does not mark it or its class for use from outside Qt
-    or writes it 'inline' or nowhere, and it is no signal, slot or invokable
-    function giving back nothing, of a class built on QObject, and Qt's
-    source has no code for it that could be told from the rest.
+    Qt's 'bool QQnxNativeIo::flush()': Qt 6.12.0 declares it in
+    qconnection_qnx_qiodevices.h and defines it nowhere.
+    qconnection_qnx_qiodevices.cpp, the one file of Qt's source with the code
+    of QQnxNativeIo, has none of it, so no build of Qt has the function
+    (QQnxNativeIo is built on QNX alone), and a ritual calling it would not
+    link. The road: a ritual as the other rituals of the class, inside the
+    '#if defined(Q_OS_QNX)' of its ritual file, once a Qt defines it.
     """
     raise NotImplementedError(
         "'QQnxNativeIo.flush' has no cute function yet. Qt's 'bool "
-        "QQnxNativeIo::flush()': cannot be called and cannot be called "
-        "through the meta-object and cannot be copied: no header file has "
-        "its code, Qt's source does not mark it or its class for use from "
-        "outside Qt or writes it 'inline' or nowhere, and it is no signal, "
-        "slot or invokable function giving back nothing, of a class built "
-        "on QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
+        "QQnxNativeIo::flush()': Qt 6.12.0 declares it in "
+        "qconnection_qnx_qiodevices.h and defines it nowhere. "
+        "qconnection_qnx_qiodevices.cpp, the one file of Qt's source with "
+        "the code of QQnxNativeIo, has none of it, so no build of Qt has "
+        "the function (QQnxNativeIo is built on QNX alone), and a ritual "
+        "calling it would not link. The road: a ritual as the other rituals "
+        "of the class, inside the '#if defined(Q_OS_QNX)' of its ritual "
+        "file, once a Qt defines it.")
 
   @staticmethod
   def isValid(*__, **_) -> Never:
     """
-    Qt's 'bool QQnxNativeIo::isValid() const': cannot be called and cannot be
-    called through the meta-object and cannot be copied: no header file has
-    its code, Qt's source does not mark it or its class for use from outside
-    Qt or writes it 'inline' or nowhere, and it is no signal, slot or
-    invokable function giving back nothing, of a class built on QObject, and
-    Qt's source has no code for it that could be told from the rest.
+    Qt's 'bool QQnxNativeIo::isValid() const': Qt 6.12.0 declares it in
+    qconnection_qnx_qiodevices.h and defines it nowhere.
+    qconnection_qnx_qiodevices.cpp, the one file of Qt's source with the code
+    of QQnxNativeIo, has none of it, so no build of Qt has the function
+    (QQnxNativeIo is built on QNX alone), and a ritual calling it would not
+    link. The road: a ritual as the other rituals of the class, inside the
+    '#if defined(Q_OS_QNX)' of its ritual file, once a Qt defines it.
     """
     raise NotImplementedError(
         "'QQnxNativeIo.isValid' has no cute function yet. Qt's 'bool "
-        "QQnxNativeIo::isValid() const': cannot be called and cannot be "
-        "called through the meta-object and cannot be copied: no header "
-        "file has its code, Qt's source does not mark it or its class for "
-        "use from outside Qt or writes it 'inline' or nowhere, and it is no "
-        "signal, slot or invokable function giving back nothing, of a class "
-        "built on QObject, and Qt's source has no code for it that could be "
-        "told from the rest.")
+        "QQnxNativeIo::isValid() const': Qt 6.12.0 declares it in "
+        "qconnection_qnx_qiodevices.h and defines it nowhere. "
+        "qconnection_qnx_qiodevices.cpp, the one file of Qt's source with "
+        "the code of QQnxNativeIo, has none of it, so no build of Qt has "
+        "the function (QQnxNativeIo is built on QNX alone), and a ritual "
+        "calling it would not link. The road: a ritual as the other rituals "
+        "of the class, inside the '#if defined(Q_OS_QNX)' of its ritual "
+        "file, once a Qt defines it.")
 
   @staticmethod
   def waitForConnected(*__, **_) -> Never:
     """
-    Qt's 'bool QQnxNativeIo::waitForConnected(int msecs)': cannot be called
-    and cannot be called through the meta-object and cannot be copied: no
-    header file has its code, Qt's source does not mark it or its class for
-    use from outside Qt or writes it 'inline' or nowhere, and it is no
-    signal, slot or invokable function giving back nothing, of a class built
-    on QObject, and Qt's source has no code for it that could be told from
-    the rest.
+    Qt's 'bool QQnxNativeIo::waitForConnected(int msecs)': Qt 6.12.0 declares
+    it in qconnection_qnx_qiodevices.h and defines it nowhere.
+    qconnection_qnx_qiodevices.cpp, the one file of Qt's source with the code
+    of QQnxNativeIo, has none of it, so no build of Qt has the function
+    (QQnxNativeIo is built on QNX alone), and a ritual calling it would not
+    link. The road: a ritual as the other rituals of the class, inside the
+    '#if defined(Q_OS_QNX)' of its ritual file, once a Qt defines it.
     """
     raise NotImplementedError(
         "'QQnxNativeIo.waitForConnected' has no cute function yet. Qt's "
-        "'bool QQnxNativeIo::waitForConnected(int msecs)': cannot be called "
-        "and cannot be called through the meta-object and cannot be copied: "
-        "no header file has its code, Qt's source does not mark it or its "
-        "class for use from outside Qt or writes it 'inline' or nowhere, "
-        "and it is no signal, slot or invokable function giving back "
-        "nothing, of a class built on QObject, and Qt's source has no code "
-        "for it that could be told from the rest.")
+        "'bool QQnxNativeIo::waitForConnected(int msecs)': Qt 6.12.0 "
+        "declares it in qconnection_qnx_qiodevices.h and defines it "
+        "nowhere. qconnection_qnx_qiodevices.cpp, the one file of Qt's "
+        "source with the code of QQnxNativeIo, has none of it, so no build "
+        "of Qt has the function (QQnxNativeIo is built on QNX alone), and a "
+        "ritual calling it would not link. The road: a ritual as the other "
+        "rituals of the class, inside the '#if defined(Q_OS_QNX)' of its "
+        "ritual file, once a Qt defines it.")
 
   @staticmethod
   def waitForDisconnected(*__, **_) -> Never:
     """
-    Qt's 'bool QQnxNativeIo::waitForDisconnected(int msecs)': cannot be
-    called and cannot be called through the meta-object and cannot be copied:
-    no header file has its code, Qt's source does not mark it or its class
-    for use from outside Qt or writes it 'inline' or nowhere, and it is no
-    signal, slot or invokable function giving back nothing, of a class built
-    on QObject, and Qt's source has no code for it that could be told from
-    the rest.
+    Qt's 'bool QQnxNativeIo::waitForDisconnected(int msecs)': Qt 6.12.0
+    declares it in qconnection_qnx_qiodevices.h and defines it nowhere.
+    qconnection_qnx_qiodevices.cpp, the one file of Qt's source with the code
+    of QQnxNativeIo, has none of it, so no build of Qt has the function
+    (QQnxNativeIo is built on QNX alone), and a ritual calling it would not
+    link. The road: a ritual as the other rituals of the class, inside the
+    '#if defined(Q_OS_QNX)' of its ritual file, once a Qt defines it.
     """
     raise NotImplementedError(
         "'QQnxNativeIo.waitForDisconnected' has no cute function yet. Qt's "
-        "'bool QQnxNativeIo::waitForDisconnected(int msecs)': cannot be "
-        "called and cannot be called through the meta-object and cannot be "
-        "copied: no header file has its code, Qt's source does not mark it "
-        "or its class for use from outside Qt or writes it 'inline' or "
-        "nowhere, and it is no signal, slot or invokable function giving "
-        "back nothing, of a class built on QObject, and Qt's source has no "
-        "code for it that could be told from the rest.")
+        "'bool QQnxNativeIo::waitForDisconnected(int msecs)': Qt 6.12.0 "
+        "declares it in qconnection_qnx_qiodevices.h and defines it "
+        "nowhere. qconnection_qnx_qiodevices.cpp, the one file of Qt's "
+        "source with the code of QQnxNativeIo, has none of it, so no build "
+        "of Qt has the function (QQnxNativeIo is built on QNX alone), and a "
+        "ritual calling it would not link. The road: a ritual as the other "
+        "rituals of the class, inside the '#if defined(Q_OS_QNX)' of its "
+        "ritual file, once a Qt defines it.")

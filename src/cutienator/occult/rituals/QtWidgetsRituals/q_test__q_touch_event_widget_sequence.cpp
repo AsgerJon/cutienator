@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qtestsupport_widgets.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qtestsupport_widgets.h, Qt 6.12.0. Changes made here are lost,
+//  save 'CuteQTest_QTouchEventWidgetSequence' and
+//  'ritual_cute_touch_widget_sequence_stationary_own', written by hand on
+//  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  The Cute++ class takes Python's 'stationary' too (taken[1]), handing
+//  Qt back a reference to the sequence the Python function gave.
 #include <QtWidgets/QtWidgets>
 #include <QtWidgets/qtestsupport_widgets.h>
 #include <QtCore/qpoint.h>
@@ -9,18 +14,42 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQTest_QTouchEventWidgetSequenceCall0)(const void *, bool, int *);
+typedef const QTest::QTouchEventWidgetSequence * (*CuteQTest_QTouchEventWidgetSequenceCall1)(const void *, int, int *);
 class CuteQTest_QTouchEventWidgetSequence : public QTest::QTouchEventWidgetSequence {
 public:
   using QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence;
   CuteQTest_QTouchEventWidgetSequence(const QTest::QTouchEventWidgetSequence & other) : QTest::QTouchEventWidgetSequence(other) {}
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN5QTest19QTouchEventSequence6commitEb")) {
       taken[0] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN5QTest19QTouchEventSequence10stationaryEi")) {
+      taken[1] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  QTouchEventWidgetSequence
+  //      &QTest::QTouchEventWidgetSequence::stationary(int touchId)
+  //  Written by hand on 2026-12-12, as CuteQTest_QTouchEventSequence of
+  //  QtGui takes it: Qt takes back a reference, to the sequence itself in
+  //  Qt's own and in every one built on it, of this class (Qt's override
+  //  gives a QTouchEventWidgetSequence &). The Python function gives a
+  //  cute QTest::QTouchEventWidgetSequence, which the class file's own
+  //  '__virtual_functions__' holds it to, and Python keeps it for the
+  //  call; Qt is handed a reference to that very object, no copy.
+  QTest::QTouchEventWidgetSequence &stationary(int touchId) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQTest_QTouchEventWidgetSequenceCall1 cuteCall = reinterpret_cast<CuteQTest_QTouchEventWidgetSequenceCall1>(taken[1]);
+      const QTest::QTouchEventWidgetSequence * cuteGiven = cuteCall(this, touchId, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *const_cast<QTest::QTouchEventWidgetSequence *>(cuteGiven);
+    }
+    return QTest::QTouchEventWidgetSequence::stationary(touchId);
   }
 
   //  bool QTest::QTouchEventWidgetSequence::commit(bool processEvents)
@@ -110,6 +139,22 @@ bool ritual_own_ZN5QTest25QTouchEventWidgetSequence6commitEb(
     QTest::QTouchEventWidgetSequence *self,
     bool processEvents) {
   return self->QTest::QTouchEventWidgetSequence::commit(processEvents);
+}
+
+//  QTouchEventWidgetSequence
+//      &QTest::QTouchEventWidgetSequence::stationary(int touchId)
+//  Written by hand on 2026-12-12: Qt's own 'stationary', past the Cute++
+//  class, for the cute function of a sequence Python made, whose Cute++
+//  class may hand the call on to Python; as
+//  'ritual_own_ZN5QTest25QTouchEventWidgetSequence6commitEb'. Named as a
+//  hand's, not 'ritual_own_...': RitualGenerator writes no Cute++ function
+//  for 'stationary', which gives a reference, and RetakeExpert takes out
+//  each 'ritual_own_...' it does not write.
+extern "C" Q_DECL_EXPORT
+QTest::QTouchEventWidgetSequence *ritual_cute_touch_widget_sequence_stationary_own(
+    QTest::QTouchEventWidgetSequence *self,
+    int touchId) {
+  return &(self->QTest::QTouchEventWidgetSequence::stationary(touchId));
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

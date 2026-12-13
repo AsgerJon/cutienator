@@ -1,50 +1,60 @@
-"""NamespaceGenerator writes the cute file of a namespace of Qt."""
+"""NamespaceGenerator writes the files of the enumerating classes of a
+namespace of Qt."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
 import os
-import textwrap
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import DependencyTree, HeaderReader, EnumGenerator
+from . import CuteName, DependencyTree, EnumGenerator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Dict, List, Optional, Tuple
 
   Names = Tuple[str, ...]
+  Pairs = Tuple[Tuple[str, str], ...]
 
 
 class NamespaceGenerator:
   """
-  Writes the Python file of a namespace of Qt that holds enums, as
-  'Qt': a class with one name for each enum Qt writes in the namespace.
+  Writes the Python files of the enumerating classes of a namespace of
+  Qt, as 'Qt': one file for each enum Qt writes directly in the
+  namespace, in the package of that namespace (his rule of 2026-12-13:
+  a namespace is a package, and each enumerating class has a file of
+  its own in it).
 
     generator = NamespaceGenerator()
     generator.setDependencyTree(tree)
     generator.setPartName('QtCore')
     generator.setNamespaceName('Qt')
     generator.setWorkFolder('src/cutienator')
-    generator.write()                 # src/cutienator/QtCore/_qt.py
+    generator.getEntries()   # (('AlignmentFlag', '_alignment_flag'),
+                             #  ('Alignment', '_alignment_flag'), ...)
+    generator.getMembers()   # (('AlignLeft', 'AlignmentFlag'), ...)
+    generator.write()        # src/cutienator/QtCore/Qt/_alignment_flag.py
+                             # and one more for each other
 
   What to expect
   --------------
 
-  - A namespace holds no objects, so the class is never made into one.
-    It is the owner of its enums: 'Qt.AlignmentFlag' is the class that
-    'EnumGenerator' writes for 'Qt::AlignmentFlag'.
-  - The file pulls each enum in from the file 'EnumGenerator' writes
-    for it, so those files have to be written as well; 'getEnumNames'
-    lists them.
-  - Where Qt names a type for the combinations of a flags enum, as
-    'Qt::Alignment', that name holds the same class.
-  - The file holds the enums of the namespace that lie in the part it
-    is told, and goes into the folder of that part. A namespace with
-    enums in two parts, as 'QtPrivate' in QtCore and in QtMultimedia,
-    has a file in each.
-  - Functions that Qt writes in the namespace are not in the file.
+  - It writes no '__init__.py'. 'PackageGenerator' writes the package of
+    the namespace, and lists there what 'getEntries' and 'getMembers'
+    give: each enumerating class, each name Qt has for the combinations
+    of one, as 'Qt::Alignment', and each member C++ has as a name of
+    the namespace itself, as 'Qt::AlignLeft'.
+  - Each file is what 'EnumGenerator' writes for its enum; see
+    'EnumGenerator.getFileText'.
+  - Where the folders lie follows 'CuteName.getSpaceFolders': a
+    namespace that has the name of its part, as 'QtConcurrent', is the
+    package of that part, and its files lie there.
+  - The files are of the enums of the namespace that lie in the part it
+    is told. A namespace with enums in two parts, as 'QtPrivate' in
+    QtCore and in QtMultimedia, has files in each.
+  - An enum 'EnumGenerator' refuses has no file, as everywhere.
+  - Functions that Qt writes in the namespace are not written.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,7 +101,7 @@ class NamespaceGenerator:
 
   def _getEnumParts(self) -> Dict[str, str]:
     """Gives the part of each enum Qt writes directly in the namespace
-    in the part of the file, under its full name."""
+    in the part told, under its full name."""
     tree, namespaceName = self.getDependencyTree(), self.getNamespaceName()
     ownPart = self.getPartName()
     found = dict()  # type: Dict[str, str]
@@ -106,103 +116,73 @@ class NamespaceGenerator:
 
   def getEnumNames(self) -> Names:
     """
-    Gives the full name of each enum the file holds, in alphabetical
+    Gives the full name of each enum that gets a file, in alphabetical
     order: every enum Qt writes directly in the namespace, in the part,
-    that 'EnumGenerator' does not refuse.
-
-    Raises
-    ------
-
-    ValueError
-      Qt writes no such enum in the namespace in the part.
+    that 'EnumGenerator' does not refuse. None where Qt writes no such
+    enum there, or 'EnumGenerator' refuses each.
     """
-    namespaceName = self.getNamespaceName()
     enumNames = []  # type: List[str]
     for enumName in sorted(self._getEnumParts()):
       if self.getEnumGenerator(enumName).findRefusal() is None:
         enumNames.append(enumName)
-    if not enumNames:
-      infoSpec = """Qt writes no enum in a namespace named '%s' in %s."""
-      raise ValueError(infoSpec % (namespaceName, self.getPartName()))
     return (*enumNames,)
 
   def getPartName(self) -> str:
-    """Gives the part of Qt whose enums of the namespace the file holds,
+    """Gives the part of Qt whose enums of the namespace are written,
     as 'QtCore'."""
     if self.__part_name__ is None:
       raise MissingVariable(self, '__part_name__', str)
     return self.__part_name__
 
-  def getFileStem(self) -> str:
-    """Gives the name of the file without its ending, as '_qt'."""
-    return '_%s' % EnumGenerator.getStem(self.getNamespaceName())
+  def getSpaceFolder(self) -> str:
+    """Gives the full path of the folder of the package of the
+    namespace, as '/some/folder/QtCore/Qt'; see
+    'CuteName.getSpaceFolders'. Having the path does not mean the
+    folder is there; 'write' makes it."""
+    folders = CuteName.getSpaceFolders(
+        self.getPartName(), self.getNamespaceName())
+    return os.path.join(self.getWorkFolder(), self.getPartName(), *folders)
 
-  def getNamespaceFile(self) -> str:
+  def getEntries(self) -> Pairs:
     """
-    Gives the full path of the file, as '/some/folder/QtCore/_qt.py'.
-    Having the path does not mean the file is there; 'write' makes it.
+    Gives every name the files bind, each with the stem of its file,
+    for the package of the namespace to list, in the order of
+    'getEnumNames': each enumerating class, as ('AlignmentFlag',
+    '_alignment_flag'), and after it the name Qt has for its
+    combinations where Qt writes that in the namespace too, as
+    ('Alignment', '_alignment_flag').
     """
-    name = '%s.py' % self.getFileStem()
-    return os.path.join(self.getWorkFolder(), self.getPartName(), name)
-
-  def getNamespaceText(self) -> str:
-    """Gives the whole text of the file, without writing it."""
-    namespaceName = self.getNamespaceName()
-    ownName = namespaceName.split('::')[-1]
-    #  Each enum is a class written inside the namespace, as C++ has it:
-    #  'Qt.AlignmentFlag'.
-    joinedNames, bindings, flagsCount = [], [], 0
-    bases = set()
+    entries = []  # type: List[Tuple[str, str]]
     for enumName in self.getEnumNames():
       generator = self.getEnumGenerator(enumName)
-      enumOwnName = generator.getOwnName()
-      joinedNames.append(enumName)
-      bases.add('CuteFlags' if generator.isFlags() else 'CuteNum')
-      if bindings:
-        bindings.append('')
-      bindings.extend(generator.getNestedLines())
-      flagsName = generator.getFlagsName()
-      if flagsName is None:
-        continue
-      flagsOwner, _, flagsOwnName = flagsName.rpartition('::')
-      if flagsOwner == namespaceName:
-        bindings.append('')
-        bindings.append('  %s = %s' % (flagsOwnName, enumOwnName))
-        flagsCount += 1
-    imports = []
-    if 'CuteNum' in bases:
-      imports.extend(('from worktoy.keenum import Kee', ''))
-    imports.append('from ..cute import %s' % ', '.join(sorted(bases)))
-    infoSpec = """Written by dev_tooling.NamespaceGenerator from the
-    records of Qt %s. Changes made here are lost."""
-    heading = ' '.join((infoSpec % HeaderReader.getQtVersion()).split())
-    infoSpec = """The namespace '%s' of Qt, which holds no objects. It
-    holds the %d enums Qt writes in it, each under its name, and the %d
-    names Qt has for the combinations of a flags enum, each holding the
-    class of that enum. It is never made into an object."""
-    about = infoSpec % (namespaceName, len(joinedNames), flagsCount)
-    about = ' '.join(about.split())
-    infoSpec = """%s stands for the namespace '%s' of Qt."""
-    lines = [
-      '"""',
-      *textwrap.wrap(infoSpec % (ownName, namespaceName), 77),
-      '"""',
-      '#  Apache-2.0 license',
-      '#  Copyright (c) 2026 Asger Jon Vistisen',
-      *('#  %s' % line for line in textwrap.wrap(heading, 73)),
-      'from __future__ import annotations',
-      '',
-      *imports,
-      '',
-      '',
-      'class %s:' % ownName,
-      '  """',
-      *('  %s' % line for line in textwrap.wrap(about, 75)),
-      '  """',
-      '',
-      *bindings,
-    ]
-    return '%s\n' % '\n'.join(lines)
+      stem = generator.getFileStem()
+      entries.append((generator.getOwnName(), stem))
+      flagsName = generator.getBesideFlagsName()
+      if flagsName is not None:
+        entries.append((flagsName.rpartition('::')[2], stem))
+    return (*entries,)
+
+  def getMembers(self) -> Pairs:
+    """
+    Gives each member C++ has as a name of the namespace itself, with
+    the name of its enumerating class, as ('AlignLeft',
+    'AlignmentFlag'), in the order of 'getEnumNames' and then as Qt
+    writes them. The members of a scoped enum are not among them: C++
+    keeps them inside the enum.
+    """
+    members = []  # type: List[Tuple[str, str]]
+    for enumName in self.getEnumNames():
+      generator = self.getEnumGenerator(enumName)
+      ownName = generator.getOwnName()
+      members.extend((name, ownName) for name in generator.getHandedNames())
+    return (*members,)
+
+  def getFiles(self) -> Names:
+    """Gives the full path of each file 'write' writes, in the order of
+    'getEnumNames'."""
+    return (*(
+        self.getEnumGenerator(enumName).getEnumFile()
+        for enumName in self.getEnumNames()),)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,16 +232,16 @@ class NamespaceGenerator:
 
   def write(self) -> Names:
     """
-    Writes the file of the namespace, replacing the one written before.
-    Its enums are classes written inside it, so they have no files.
+    Writes the file of each enumerating class of the namespace,
+    replacing those written before, and makes the folder of the package
+    of the namespace when there is none.
 
     Returns
     -------
 
     Names
-      The full path of the file written.
+      The full path of each file written.
     """
-    namespaceFile = self.getNamespaceFile()
-    with open(namespaceFile, 'w') as file:
-      file.write(self.getNamespaceText())
-    return (namespaceFile,)
+    return (*(
+        self.getEnumGenerator(enumName).write()
+        for enumName in self.getEnumNames()),)

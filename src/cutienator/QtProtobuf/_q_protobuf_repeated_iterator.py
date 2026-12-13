@@ -5,8 +5,9 @@ QProtobufRepeatedIterator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtProtobuf/qprotobufrepeatediterator.h, Qt 6.12.0. Changes made here are
-#  lost, save 'fromHash', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  lost, save 'fromHash', written by hand on 2026-12-06, and 'fromList',
+#  whose docstring and message were written by hand on 2026-12-12, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -359,10 +360,25 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def fromList(*__, **_) -> Never:
     """
-    Qt's 'QProtobufRepeatedIterator::fromList': a template: a pattern and no
-    single function.
+    Qt's 'QProtobufRepeatedIterator
+    QProtobufRepeatedIterator::fromList<T>(QList<T> &list)': a function for
+    each type of message T, which Qt's template takes only of a class built
+    on QProtobufMessage with Qt's macro Q_PROTOBUF_OBJECT, as qtprotobufgen
+    writes them from a .proto file (QtProtobuf::is_protobuf_message).
+    QtProtobuf itself declares no such class, and cutienator has none: there
+    is no T to make a function of.
+
+    The road: a part of cutienator for classes of messages, as Qt's
+    QtProtobufWellKnownTypes (google.protobuf.Timestamp, Duration, Any, and
+    the rest), or a program's own, made by qtprotobufgen and built into a
+    target file of its own; and for each class of it, an instance of the
+    template in a ritual written by hand, as
+    'ritual_cute_repeated_iterator_from_hash' is for 'fromHash', picked by
+    the QMetaType of the messages; then this function, as 'fromHash' is,
+    taking a cute QList of such messages. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QProtobufRepeatedIterator.fromList' has no cute function yet. "
-        "Qt's 'QProtobufRepeatedIterator::fromList': a template: a pattern "
-        "and no single function.")
+        "Qt's template 'QProtobufRepeatedIterator::fromList<T>(QList<T> "
+        "&list)' takes a list of a class of messages qtprotobufgen writes, "
+        "of which cutienator has none; see the docstring.")

@@ -1,12 +1,8 @@
 """
-The 'cutienator.QtLabsPlatform' package provides the cute classes of the
-part of Qt named QtLabsPlatform, under the name PySide6 has for it.
-
-  from cutienator.QtLabsPlatform import QQuickLabsPlatformIcon, QQuickLabsPlatformFileNameFilter
-
-A class is brought in the first time it is asked for, with the files it
-needs and no others. So bringing in the package costs nothing, and a
-program pays for the classes it uses.
+cutienator has no cute class of the part of Qt named QtLabsPlatform, and
+no namespace of it, so the package lists nothing. A name asked of it
+raises AttributeError, and 'from cutienator.QtLabsPlatform import' of
+one raises ImportError.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -15,100 +11,77 @@ from __future__ import annotations
 import importlib
 from typing import TYPE_CHECKING
 
-__all__ = (
-    'QQuickLabsPlatformIcon',
-    'QQuickLabsPlatformFileNameFilter',
-    'QQuickLabsPlatformDialog',
-    'QQuickLabsPlatformStandardPaths',
-    'QQuickLabsPlatformColorDialog',
-    'QQuickLabsPlatformFileDialog',
-    'QQuickLabsPlatformFolderDialog',
-    'QQuickLabsPlatformFontDialog',
-    'QQuickLabsPlatformIconLoader',
-    'QQuickLabsPlatformMessageDialog',
-    'QQuickLabsPlatformMenu',
-    'QQuickLabsPlatformMenuBar',
-    'QQuickLabsPlatformMenuItem',
-    'QQuickLabsPlatformMenuItemGroup',
-    'QQuickLabsPlatformSystemTrayIcon',
-    'QQuickLabsPlatformMenuSeparator',
-    'QWidgetPlatformDialog',
-)
+__all__ = ()
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
-
-  from ._q_quick_labs_platform_icon import QQuickLabsPlatformIcon
-  from ._q_quick_labs_platform_file_name_filter import QQuickLabsPlatformFileNameFilter
-  from ._q_quick_labs_platform_dialog import QQuickLabsPlatformDialog
-  from ._q_quick_labs_platform_standard_paths import QQuickLabsPlatformStandardPaths
-  from ._q_quick_labs_platform_color_dialog import QQuickLabsPlatformColorDialog
-  from ._q_quick_labs_platform_file_dialog import QQuickLabsPlatformFileDialog
-  from ._q_quick_labs_platform_folder_dialog import QQuickLabsPlatformFolderDialog
-  from ._q_quick_labs_platform_font_dialog import QQuickLabsPlatformFontDialog
-  from ._q_quick_labs_platform_icon_loader import QQuickLabsPlatformIconLoader
-  from ._q_quick_labs_platform_message_dialog import QQuickLabsPlatformMessageDialog
-  from ._q_quick_labs_platform_menu import QQuickLabsPlatformMenu
-  from ._q_quick_labs_platform_menu_bar import QQuickLabsPlatformMenuBar
-  from ._q_quick_labs_platform_menu_item import QQuickLabsPlatformMenuItem
-  from ._q_quick_labs_platform_menu_item_group import QQuickLabsPlatformMenuItemGroup
-  from ._q_quick_labs_platform_system_tray_icon import QQuickLabsPlatformSystemTrayIcon
-  from ._q_quick_labs_platform_menu_separator import QQuickLabsPlatformMenuSeparator
-  from ._q_widget_platform_dialog import QWidgetPlatformDialog
 else:
-  #  Where each class is: the file that is brought in the first
-  #  time the class is asked for.
-  __class_files__ = {
-      'QQuickLabsPlatformIcon': '_q_quick_labs_platform_icon',
-      'QQuickLabsPlatformFileNameFilter': '_q_quick_labs_platform_file_name_filter',
-      'QQuickLabsPlatformDialog': '_q_quick_labs_platform_dialog',
-      'QQuickLabsPlatformStandardPaths': '_q_quick_labs_platform_standard_paths',
-      'QQuickLabsPlatformColorDialog': '_q_quick_labs_platform_color_dialog',
-      'QQuickLabsPlatformFileDialog': '_q_quick_labs_platform_file_dialog',
-      'QQuickLabsPlatformFolderDialog': '_q_quick_labs_platform_folder_dialog',
-      'QQuickLabsPlatformFontDialog': '_q_quick_labs_platform_font_dialog',
-      'QQuickLabsPlatformIconLoader': '_q_quick_labs_platform_icon_loader',
-      'QQuickLabsPlatformMessageDialog': '_q_quick_labs_platform_message_dialog',
-      'QQuickLabsPlatformMenu': '_q_quick_labs_platform_menu',
-      'QQuickLabsPlatformMenuBar': '_q_quick_labs_platform_menu_bar',
-      'QQuickLabsPlatformMenuItem': '_q_quick_labs_platform_menu_item',
-      'QQuickLabsPlatformMenuItemGroup': '_q_quick_labs_platform_menu_item_group',
-      'QQuickLabsPlatformSystemTrayIcon': '_q_quick_labs_platform_system_tray_icon',
-      'QQuickLabsPlatformMenuSeparator': '_q_quick_labs_platform_menu_separator',
-      'QWidgetPlatformDialog': '_q_widget_platform_dialog',
-  }
-  #  The name each class of the part goes by where it is not the
-  #  name of its class statement, by its file and its qualified
-  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
-  __late_names__ = {
-  }
+  #  The namespace of Qt this package stands for, as Qt writes it; '' for a
+  #  part of Qt that has no namespace of its own name.
+  __qt_space__ = ''
+  #  Where each class is: the file that is brought in the first time the
+  #  class is asked for.
+  __class_files__ = {}
+  #  Where each enumerating class is, the same way, and each name Qt has for
+  #  the combinations of one.
+  __enumerating_files__ = {}
+  #  The enumerating class of each member that C++ has as a name of this
+  #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
+  #  'Qt::AlignmentFlag'.
+  __member_classes__ = {}
+  #  The namespaces right inside this package, each a package of its own.
+  __space_packages__ = ()
+  #  The same namespace in the other parts of Qt that write in it: a name
+  #  this package does not hold is asked of theirs.
+  __also_in__ = ()
+  #  The name each class of the package goes by where it is not the name of
+  #  its class statement, by its file and its qualified name, as a 'WAIT'
+  #  names it; see 'MetaCute.getLateName'.
+  __late_names__ = {}
 
 
   def __getattr__(name: str) -> Any:
     """
-    Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtLabsPlatform import QWidgetPlatformDialog'. Python calls
-    this for a name the package does not hold yet. The file of the
-    class is brought in, which brings in the files that class needs
-    and no others, and the class is kept here for the next time.
+    Brings in a name of this package the first time it is asked for, as by
+    'from cutienator.QtLabsPlatform import QWidget'. Python calls this for a
+    name the package does not hold yet. A class is brought in with its file,
+    which brings in the files that class needs and no others. A namespace is
+    a package of its own. A member of an enumerating class is taken from that
+    class: C++ has it as a name of the package itself. What this gives is
+    kept here for the next time.
 
     Raises
     ------
 
     AttributeError
-      The part has no class of that name.
+      The package has nothing of that name.
     """
-    try:
+    if name in __space_packages__:
+      value = importlib.import_module('.%s' % name, __name__)
+    elif name in __class_files__:
       fileName = __class_files__[name]
-    except KeyError:
-      infoSpec = """module '%s' has no attribute '%s'"""
-      raise AttributeError(infoSpec % (__name__, name)) from None
-    module = importlib.import_module('.%s' % fileName, __name__)
-    value = getattr(module, name)
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __enumerating_files__:
+      fileName = __enumerating_files__[name]
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __member_classes__:
+      value = getattr(__getattr__(__member_classes__[name]), name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name)) from None
     globals()[name] = value
     return value
 
 
   def __dir__() -> List[str]:
-    """Names every class of the part, brought in or not."""
+    """Names everything of the package, brought in or not."""
     return [*__all__]

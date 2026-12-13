@@ -5,15 +5,15 @@ QAbstractProxyModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractproxymodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableSourceModel', written by hand on 2026-12-04 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'bindableSourceModel', 'sourceModelChanged', written by hand on
+#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
@@ -1253,17 +1253,12 @@ class QAbstractProxyModel(QAbstractItemModel):
 
   def sourceModelChanged(self) -> None:
     """
-    Calls Qt's 'void QAbstractProxyModel::sourceModelChanged(QPrivateSignal
-    a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractproxymodel.html#sourceModelChanged
+    Qt's 'void QAbstractProxyModel::sourceModelChanged(QPrivateSignal a0)':
+    an eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
     """
-    #  void QAbstractProxyModel::sourceModelChanged(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN19QAbstractProxyModel18sourceModelChangedENS_14QPrivateSi'
-        'gnalE',
-    )
+    Signal.emitThroughMeta(self, 'sourceModelChanged')
 
   def bindableSourceModel(self) -> QBindable:
     """

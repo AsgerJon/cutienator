@@ -27,11 +27,11 @@ from ._source_reader import SourceReader
 from ._dependency_tree import DependencyTree
 from ._ritual_generator import RitualGenerator
 from ._ritual_tester import RitualTester
+from ._cute_name import CuteName
 from ._enum_generator import EnumGenerator
 from ._namespace_generator import NamespaceGenerator
 from ._top_enum_generator import TopEnumGenerator
 from ._enum_tester import EnumTester
-from ._cute_name import CuteName
 from ._default_value import DefaultValue
 from ._function_plan import FunctionPlan
 from ._class_text import ClassText
@@ -40,6 +40,7 @@ from ._package_generator import PackageGenerator
 from ._class_tester import ClassTester
 
 __all__ = (
+    'Machine',
     'HeaderFile', 'HeaderFolder',
     'HeaderReader', 'SourceReader',
     'DependencyTree',
@@ -51,6 +52,9 @@ __all__ = (
     'EnumTester',
     'CuteName',
     'DefaultValue',
+    'FunctionPlan',
+    'ClassText',
     'ClassGenerator',
+    'PackageGenerator',
     'ClassTester',
 )

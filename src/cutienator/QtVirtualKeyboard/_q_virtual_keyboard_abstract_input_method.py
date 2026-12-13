@@ -5,7 +5,11 @@ QVirtualKeyboardAbstractInputMethod binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtVirtualKeyboard/qvirtualkeyboardabstractinputmethod.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'reselect', '__virtual_functions__'
+#  (with 'reselect'), written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held the function reselect alone, now among
+#  the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +22,7 @@ from ..QtCore import Qt, QList, QMap, QObject
 from . import QVirtualKeyboardInputEngine, QVirtualKeyboardSelectionListModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QVirtualKeyboardInputContext, QVirtualKeyboardTrace
@@ -47,15 +51,15 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardAbstractInputMethod that has a
-  ritual and that Python can call so far, 23 names in all: 'metaObject',
+  ritual and that Python can call so far, 24 names in all: 'metaObject',
   'tr', 'inputContext', 'inputEngine', 'inputModes', 'setInputMode',
   'setTextCase', 'keyEvent', 'selectionLists', 'selectionListItemCount',
   'selectionListData', 'selectionListItemSelected',
   'selectionListRemoveItem', 'patternRecognitionModes', 'traceBegin',
   'traceEnd', 'clickPreeditText', 'selectionListChanged',
   'selectionListActiveItemChanged', 'selectionListsChanged', 'reset',
-  'update', 'clearInputMode'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'update', 'clearInputMode', 'reselect'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +72,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   - Qt's 'QVirtualKeyboardAbstractInputMethod::
     ~QVirtualKeyboardAbstractInputMethod()': the destructor: Python never
     removes a C++ QVirtualKeyboardAbstractInputMethod.
-  - Qt's 'bool QVirtualKeyboardAbstractInputMethod::reselect(int
-    cursorPosition, const QVirtualKeyboardInputEngine::ReselectFlags
-    &reselectFlags)': names 'QVirtualKeyboardInputEngine::ReselectFlags',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,9 +92,12 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   - Qt tells when it has removed the C++ QVirtualKeyboardAbstractInputMethod.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QVirtualKeyboardAbstractInputMethod that has no cute
-    function yet, 'reselect', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'reselect' is written by hand: it hands Qt the number of the flags by its
+    address, as the rituals RitualGenerator writes take it. A class of a
+    program may write 'reselect(cursorPosition, reselectFlags)' anew, and Qt
+    calls what it wrote, handing it
+    QVirtualKeyboardInputEngine.ReselectFlags: the Cute++ class, changed by
+    hand on 2026-12-12, hands Python their number, and not their address.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,21 +170,11 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   __take_ritual__ = 'ritual_take_QVirtualKeyboardAbstractInputMethod'
 
   #  The functions Qt calls itself that QVirtualKeyboardAbstractInputMethod
-  #  is the first to declare and that cannot be handed to Python yet, each as
-  #  Qt declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'reselect': (
-          'bool QVirtualKeyboardAbstractInputMethod::reselect(int, const '
-          'QVirtualKeyboardInputEngine::ReselectFlags &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QVirtualKeyboardAbstractInputMethod
   #  is the first to declare. A class of a program built on it can write one
   #  anew, and Qt then calls that. For each name: the key C++ knows the
-  #  function by, what it gives, and what it takes.
+  #  function by, what it gives, and what it takes. 'reselect' written by
+  #  hand on 2026-12-12: the Cute++ class, changed by hand that day, hands
+  #  Python the flags as their number.
   __virtual_functions__ = {
       'inputModes': (
           ('_ZN35QVirtualKeyboardAbstractInputMethod10inputModesERK7QString',
@@ -294,6 +287,17 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
            (
                ('address', 'address',
                 'QtVirtualKeyboard:QVirtualKeyboardTrace'),
+           )),
+      ),
+      'reselect': (
+          ('_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsIN2'
+           '7QVirtualKeyboardInputEngine12ReselectFlagEE',
+           ('bool', 'number', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'flags',
+                'QtVirtualKeyboard:QVirtualKeyboardInputEngine.'
+                'ReselectFlag'),
            )),
       ),
       'clickPreeditText': (
@@ -1017,18 +1021,48 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
           'deEv')
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def reselect(*__, **_) -> Never:
+  @overload(int, QVirtualKeyboardInputEngine.ReselectFlags)
+  def reselect(
+      self,
+      cursorPosition: int,
+      reselectFlags: QVirtualKeyboardInputEngine.ReselectFlags,
+  ) -> bool:
     """
-    Qt's 'bool QVirtualKeyboardAbstractInputMethod::reselect(int
+    Calls Qt's 'bool QVirtualKeyboardAbstractInputMethod::reselect(int
     cursorPosition, const QVirtualKeyboardInputEngine::ReselectFlags
-    &reselectFlags)': names 'QVirtualKeyboardInputEngine::ReselectFlags',
-    which has no cute class yet.
+    &reselectFlags)'. Written by hand on 2026-12-12: Qt takes the flags by
+    reference, and the rituals RitualGenerator writes take them by their
+    address. Each is called here with the address of a C 'int' holding
+    their number: a QFlags of QVirtualKeyboardInputEngine::ReselectFlag, an
+    'enum class' of no type of its own, holds it as an 'int' on every
+    system. On an input method Python made, it runs Qt's own 'reselect',
+    which a class of a program may write anew; see '__virtual_functions__'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html#reselect
+
+    Parameters
+    ----------
+
+    cursorPosition : int
+      Passed on as it is.
+
+    reselectFlags : QVirtualKeyboardInputEngine.ReselectFlags
+      Passed on as its number: a member of
+      QVirtualKeyboardInputEngine.ReselectFlag, or a join of members.
     """
-    raise NotImplementedError(
-        "'QVirtualKeyboardAbstractInputMethod.reselect' has no cute "
-        "function yet. Qt's 'bool "
-        "QVirtualKeyboardAbstractInputMethod::reselect(int cursorPosition, "
-        "const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)': "
-        "names 'QVirtualKeyboardInputEngine::ReselectFlags', which has no "
-        "cute class yet.")
+    import ctypes
+    #  The flags as C++ keeps them, held here until the ritual has run.
+    number = ctypes.c_int(reselectFlags.value)
+    #  bool QVirtualKeyboardAbstractInputMethod::reselect(int
+    #      cursorPosition, const QVirtualKeyboardInputEngine::ReselectFlags
+    #      &reselectFlags)
+    ritual = (
+        'ritual_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsI'
+        'N27QVirtualKeyboardInputEngine12ReselectFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6Q'
+          'FlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE')
+    return self.uglySide.call(
+        ritual, cursorPosition, ctypes.addressof(number))

@@ -7,8 +7,9 @@ QHttpServer binding of the Qt C++
 #  QtHttpServer/qhttpserver.h, Qt 6.12.0. Changes made here are lost, save
 #  '_createFunctor', '_findSpecials', 'addAfterRequestHandler',
 #  'createRouteHandler', 'responseImpl', 'route', 'routeImpl',
-#  'sendResponse', 'setMissingHandler', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'sendResponse', 'setMissingHandler', written by hand on 2026-12-06
+#  ('_createFunctor' again on 2026-12-12) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -558,7 +559,9 @@ class QHttpServer(QAbstractHttpServer):
               'address', 'QtHttpServer:QHttpServerResponse', address))
         else:
           heap = Rituals.callFrom('QtHttpServer', moveRitual, address)
-          values.append(QHttpServerResponder._cuteAt(heap))
+          #  Anew: a responder the program moved from and kept may have
+          #  stood at this very address, and stands for nothing now.
+          values.append(QHttpServerResponder._cuteAnew(heap))
           moved = (address, heap, weakref.ref(values[-1]))
       function = kept
       if function is None:
@@ -570,9 +573,12 @@ class QHttpServer(QAbstractHttpServer):
         if moved is not None:
           own, heap, alive = moved
           responder = alive()
-          if responder is None:
-            #  Nothing kept the responder: back into Qt's own, which Qt
-            #  removes as it always does, and the empty one goes.
+          if responder is None or responder.uglySide.isEmptied():
+            #  Nothing kept the responder, or 'QHttpServerResponder(it)'
+            #  took its answer over and it is empty: back into Qt's own,
+            #  which Qt removes as it always does, and the empty one goes.
+            #  A cute object kept of one emptied never reaches C++ again;
+            #  see 'Ugly.setEmptied'.
             try:
               Rituals.callFrom('QtHttpServer', backRitual, own, heap)
             finally:

@@ -5,17 +5,24 @@ QDirListing binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qdirlisting.h, Qt 6.12.0. Changes made here are lost, save 'begin',
-#  'cbegin', 'constBegin', written by hand on 2026-12-05 and kept by hand,
-#  and 'const_iterator.__delete_ritual__', the ritual removing a
+#  'cbegin', 'constBegin', written by hand on 2026-12-05 (each iterator
+#  holding the listing since 2026-12-12) and kept by hand, and
+#  'const_iterator.__delete_ritual__', the ritual removing a
 #  const_iterator, with 'const_iterator.__doc__', its docstring, which tells
-#  of it, also by hand; see bin/dev_tooling/by_hand.txt.
+#  of it, also by hand, and '__iter__' and 'const_iterator.__iter__',
+#  written by hand on 2026-12-12, and '__delete_ritual__', 'swap' and
+#  'DirEntry.__init__', written by hand on 2026-12-12 so that Python
+#  removes the C++ QDirListing it made, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  'const_iterator.atEnd', 'DirEntry.dirListPtr' and
+#  'DirEntry._getDirListPtr', Qt's private members, on rituals no ritual
+#  file holds.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -25,7 +32,7 @@ from . import QFileDevice, QStringList
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Iterator, Never, Optional
 
   from . import QDateTime, QFileInfo, QTimeZone
 
@@ -40,8 +47,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDirListing that has a ritual and that Python can
   call so far, 10 names in all: 'swap', 'iteratorPath', 'iteratorFlags',
-  'nameFilters', 'begin', 'cbegin', 'end', 'cend', 'constBegin', 'constEnd'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'nameFilters', 'begin', 'cbegin', 'end', 'cend', 'constBegin', 'constEnd';
+  and '__iter__', written by hand. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +58,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QDirListing &QDirListing::operator=(QDirListing &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QDirListing::~QDirListing()': the destructor: Python never removes
-    a C++ QDirListing.
+  - Qt's 'QDirListing::~QDirListing()': the destructor: Python removes its
+    C++ QDirListing by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -68,7 +76,18 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QDirListing.
+  - A C++ QDirListing Python made is Python's own: it is removed, by the
+    ritual named in '__delete_ritual__', when the cute object goes, and
+    with it the directories it holds open. Every iterator 'begin()' and
+    the like give, and every entry a walk gives, holds the listing, so it
+    goes only after them: an entry read after the walk reads what the
+    listing stands at then, and ends no program. Written by hand on
+    2026-12-12. After 'swap', Python removes neither of the two: each
+    stands in for the other's iterators and entries.
+  - 'for entry in listing' walks the entries as C++'s range-for over a
+    QDirListing does, by the const_iterator 'begin()' gives; see
+    'const_iterator.__iter__'. Written by hand: Qt walks by 'begin()' and
+    'end()', and Python by '__iter__'.
   """
 
   #  The enums Qt writes inside QDirListing, each a class in here as in C++,
@@ -167,25 +186,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  Python owns every C++ QDirListing::DirEntry behind a cute one, and
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN11QDirListing8DirEntryD1Ev'
-
-    #  The data members of Qt's QDirListing::DirEntry, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    dirListPtr = Field()
-
-    @dirListPtr.GET
-    def _getDirListPtr(self) -> Optional[int]:
-      """
-      Reads Qt's data member 'QDirListingPrivate *
-      QDirListing::DirEntry::dirListPtr'.
-      """
-      #  reads the data member QDirListingPrivate *
-      #      QDirListing::DirEntry::dirListPtr
-      return self.uglySide.call(
-          'ritual_get_11QDirListing8DirEntry10dirListPtr',
-      )
 
     #  Fallback Variables
 
@@ -712,13 +712,16 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
       other : QDirListing.DirEntry
         Passed on as a value: Qt reads the C++ QDirListing::DirEntry, which
-        stays Python's own.
+        stays Python's own. The copy holds the listing 'other' holds.
       """
       #  QDirListing::DirEntry::DirEntry(const QDirListing::DirEntry &other)
       self._noteCreation(QDirListing.DirEntry, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QDirListing8DirEntryC1ERKS0_',
           self._valueOf(other),
       ))
+      #  Written by hand on 2026-12-12: the copy reads the listing 'other'
+      #  reads, as long as it lives; see 'CuteMixin._standOn'.
+      self._standOn(*(other.__stands_on__ or ()))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,9 +755,11 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    Every function of Qt's QDirListing::const_iterator that has a ritual and
-    that Python can call so far, 1 name in all: 'atEnd'. It can be made from
-    Python, in 2 ways; see '__init__'.
+    No function of Qt's QDirListing::const_iterator yet, but '__iter__',
+    written by hand on Qt's 'operator->()', 'operator++()' and 'operator=='
+    with a 'sentinel'. Qt's 'atEnd' is its private one, out of Qt's public
+    API, taken out by hand on 2026-12-12; 'operator==' with a 'sentinel'
+    says the same. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -764,12 +769,12 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     - Qt's 'const_iterator
       &QDirListing::const_iterator::operator=(const_iterator &&a0)':
       assignment: Python binds a name and has no operator for it.
-    - Qt's 'pointer QDirListing::const_iterator::operator->() const': an
-      operator Python has no name for.
-    - Qt's 'const_iterator &QDirListing::const_iterator::operator++()': an
-      operator Python has no name for.
-    - Qt's 'void QDirListing::const_iterator::operator++(int a0)': an
-      operator Python has no name for.
+    - Qt's 'pointer QDirListing::const_iterator::operator->() const',
+      'const_iterator &QDirListing::const_iterator::operator++()' and 'void
+      QDirListing::const_iterator::operator++(int a0)': the read and the
+      step of the iterator, which Python has no operator for: '__iter__'
+      reads and steps by them, written by hand. The second step is the
+      first, which Qt's runs, and gives nothing.
     - Qt's 'bool operator==(const const_iterator &lhs, sentinel a1)': an
       operator between other classes, written inside this one.
     - Qt's 'bool operator!=(const const_iterator &lhs, sentinel a1)': an
@@ -789,8 +794,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    3 of the 15 functions Qt declares: 2 forbidden; 1 the compiler refuses
-    its ritual as it would be written here.
+    4 of the 15 functions Qt declares: 1 not a gap, 'atEnd', which Qt
+    declares private (Qt's public API alone, 2026-12-08); 2 forbidden; 1
+    the compiler refuses its ritual as it would be written here.
 
     What to expect
     --------------
@@ -804,6 +810,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QDirListing::const_iterator back gives one the
       ritual made for Python, in a new cute QDirListing::const_iterator.
+    - 'for entry in it' gives each entry from the one the iterator stands
+      at to the last, and steps the iterator on as it goes; see
+      '__iter__'. Written by hand.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -823,18 +832,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  it by this ritual. Written by hand: C++ can only move one, never
     #  copy it, so ClassGenerator took it for no value.
     __delete_ritual__ = 'ritual_ZN11QDirListing14const_iteratorD1Ev'
-
-    def atEnd(self) -> bool:
-      """
-      Calls Qt's 'bool QDirListing::const_iterator::atEnd() const'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qdirlisting-const_iterator.html#atEnd
-      """
-      #  bool QDirListing::const_iterator::atEnd() const
-      return self.uglySide.call(
-          'ritual_ZNK11QDirListing14const_iterator5atEndEv',
-      )
 
     #  Fallback Variables
 
@@ -859,6 +856,57 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __iter__(self) -> Iterator[QDirListing.DirEntry]:
+      """
+      Gives each entry of the listing, from the one this iterator stands
+      at to the last, and steps this iterator on as it goes: Python's way
+      of what C++ writes as 'for (; it != listing.end(); ++it)', as 'for
+      entry in listing.begin()'. Written by hand, on Qt's rituals of the
+      iterator: 'operator==' with a 'sentinel' says when it stands at the
+      end, 'operator->()' gives the entry where it stands, which Qt's copy
+      constructor of DirEntry copies for Python, and 'operator++()' steps
+      it, after the body of the loop ran with that entry, as in C++. A
+      loop left with 'break' leaves the iterator at the entry it broke at.
+
+      As Qt's DirEntry, each entry reads the entry the listing stands at,
+      not one of its own: read it in the body of the loop, as C++ does,
+      for after the next step it reads the next entry. Each entry holds
+      the listing this iterator holds, which so lives at least as long,
+      so reading one later reads what the listing stands at then, and
+      ends no program.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdirlisting-const_iterator.html
+
+      Returns
+      -------
+
+      Iterator[QDirListing.DirEntry]
+        Each entry, a new cute QDirListing::DirEntry around a copy Python
+        owns, holding the listing.
+      """
+      end = QDirListing.sentinel()
+      while not Rituals.callFrom(
+          'QtCore',
+          'ritual_ZeqRKN11QDirListing14const_iteratorENS_8sentinelE',
+          self._valueOf(self), self._valueOf(end),
+      ):
+        #  pointer QDirListing::const_iterator::operator->() const
+        inside = self.uglySide.call(
+            'ritual_ZNK11QDirListing14const_iteratorptEv',
+        )
+        #  QDirListing::DirEntry::DirEntry(const QDirListing::DirEntry
+        #      &other)
+        address = Rituals.callFrom(
+            'QtCore', 'ritual_ZN11QDirListing8DirEntryC1ERKS0_', inside,
+        )
+        entry = QDirListing.DirEntry._cuteOwning(address)
+        #  The entry reads the listing as long as it lives.
+        entry._standOn(*(self.__stands_on__ or ()))
+        yield entry
+        #  const_iterator &QDirListing::const_iterator::operator++()
+        self.uglySide.call('ritual_ZN11QDirListing14const_iteratorppEv')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1122,6 +1170,13 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDirListing'
 
+  #  Qt's '~QDirListing()'. Naming it makes Python own every C++
+  #  QDirListing behind a cute one, which is one Python made, and remove it
+  #  by this ritual, after every iterator and entry standing on it. Written
+  #  by hand on 2026-12-12: C++ can only move one, never copy it, so
+  #  ClassGenerator took it for no value.
+  __delete_ritual__ = 'ritual_ZN11QDirListingD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -1245,6 +1300,26 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __iter__(self) -> Iterator[QDirListing.DirEntry]:
+    """
+    Gives each entry of the listing in turn, as C++'s 'for (const auto
+    &entry : listing)' walks it from 'begin()' to 'end()': 'for entry in
+    QDirListing(path)'. Written by hand: it walks the const_iterator
+    'begin()' gives; see 'const_iterator.__iter__', and read each entry in
+    the body of the loop. As with Qt's 'begin()', each walk starts the
+    listing anew.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#begin
+
+    Returns
+    -------
+
+    Iterator[QDirListing.DirEntry]
+      Each entry, a new cute QDirListing::DirEntry around a copy Python
+      owns.
+    """
+    return iter(self.begin())
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1350,12 +1425,18 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
     other : QDirListing
       Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      change: the change is seen in the object. After the swap Python
+      removes neither listing: the iterators and entries of each read
+      what the other holds now.
     """
     #  void QDirListing::swap(QDirListing &other)
     self.uglySide.call(
         'ritual_ZN11QDirListing4swapERS_', self._addressOf(other),
     )
+    #  Written by hand on 2026-12-12: each listing now holds what the
+    #  other's iterators and entries read, which hold the other, so Python
+    #  removes neither; '_addressOf' let go of 'other' already.
+    self.uglySide.disown()
 
   def begin(self) -> const_iterator:
     """
@@ -1368,11 +1449,15 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
     const_iterator
       A new cute QDirListing::const_iterator around the copy Qt gave back.
-      Python owns it.
+      Python owns it, and it holds this QDirListing.
     """
     #  const_iterator QDirListing::begin() const
     address = self.uglySide.call('ritual_ZNK11QDirListing5beginEv')
-    return QDirListing.const_iterator._cuteOwning(address)
+    iterator = QDirListing.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDirListing as long as it lives, by hand on
+    #  2026-12-12.
+    iterator._standOn(self)
+    return iterator
 
   def cbegin(self) -> const_iterator:
     """
@@ -1385,11 +1470,15 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
     const_iterator
       A new cute QDirListing::const_iterator around the copy Qt gave back.
-      Python owns it.
+      Python owns it, and it holds this QDirListing.
     """
     #  const_iterator QDirListing::cbegin() const
     address = self.uglySide.call('ritual_ZNK11QDirListing6cbeginEv')
-    return QDirListing.const_iterator._cuteOwning(address)
+    iterator = QDirListing.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDirListing as long as it lives, by hand on
+    #  2026-12-12.
+    iterator._standOn(self)
+    return iterator
 
   def constBegin(self) -> const_iterator:
     """
@@ -1402,8 +1491,12 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
     const_iterator
       A new cute QDirListing::const_iterator around the copy Qt gave back.
-      Python owns it.
+      Python owns it, and it holds this QDirListing.
     """
     #  const_iterator QDirListing::constBegin() const
     address = self.uglySide.call('ritual_ZNK11QDirListing10constBeginEv')
-    return QDirListing.const_iterator._cuteOwning(address)
+    iterator = QDirListing.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDirListing as long as it lives, by hand on
+    #  2026-12-12.
+    iterator._standOn(self)
+    return iterator

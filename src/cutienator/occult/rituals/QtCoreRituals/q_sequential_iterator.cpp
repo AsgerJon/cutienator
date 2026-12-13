@@ -1,17 +1,23 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qsequentialiterable.h, Qt 6.12.0. Edited by hand on 2026-11-27:
 //  the ritual of the destructor the compiler writes for the class, which its
-//  cute class calls to remove what Python holds, and which the generator no
-//  longer writes for it. Edited by hand on 2026-12-06:
+//  cute class calls to remove what Python holds, and which RitualGenerator
+//  no longer writes for it. Edited by hand on 2026-12-06:
 //  ritual_cute_sequential_iterator_from_iterator and
 //  ritual_cute_sequential_iterator_from_meta_iterator, for
-//  QSequentialIterator.__init__. Kept as it is when the generator runs
+//  QSequentialIterator.__init__. Edited by hand on 2026-12-12:
+//  ritual_cute_sequential_iterator_value,
+//  ritual_cute_sequential_iterator_step,
+//  ritual_cute_sequential_iterator_equals_iterator and
+//  ritual_cute_sequential_iterator_equals_meta_iterator, for
+//  QSequentialIterator.__iter__. Kept as it is when RitualGenerator runs
 //  again.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
 #include <QtCore/qsequentialiterable.h>
 #include <QtCore/QSequentialIterator>
 #include <QtCore/qmetasequence.h>
+#include <QtCore/qvariant.h>
 
 //  QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence> &&it)
 extern "C" Q_DECL_EXPORT
@@ -79,6 +85,53 @@ QSequentialIterator *ritual_cute_sequential_iterator_from_meta_iterator(
     const QtMetaContainerPrivate::SequentialIterator *it) {
   QIterator<QMetaSequence> copy(*it);
   return new QSequentialIterator(std::move(copy));
+}
+
+//  Added by hand on 2026-12-12, for QSequentialIterator.__iter__: Qt's
+//  'QVariantRef<QSequentialIterator> QSequentialIterator::operator*()
+//  const', taken as a QVariant at once by the 'operator QVariant()' Qt's
+//  header writes for QVariantRef<QSequentialIterator>, as C++ takes it:
+//  the element the iterator stands at. Qt's 'operator->()' reads the same
+//  element: its QVariantPointer gives this QVariantRef by its 'operator*'.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_sequential_iterator_value(
+    const QSequentialIterator *self) {
+  const QVariant value = self->operator*();
+  return new QVariant(value);
+}
+
+//  Added by hand on 2026-12-12, for QSequentialIterator.__iter__: Qt's
+//  'QIterator<QMetaSequence> &QIterator<QMetaSequence>::operator++()',
+//  which the class has of the class template it is built on.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_sequential_iterator_step(QSequentialIterator *self) {
+  ++(*self);
+}
+
+//  Added by hand on 2026-12-12, for QSequentialIterator.__iter__: Qt's
+//  'bool QIterator<QMetaSequence>::operator==(const QIterator &o) const',
+//  which the class has of the class template it is built on, given the
+//  end of a QSequentialIterable, a QSequentialIterator.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_sequential_iterator_equals_iterator(
+    const QSequentialIterator *self,
+    const QSequentialIterator *other) {
+  const QIterator<QMetaSequence> &here = *self;
+  const QIterator<QMetaSequence> &there = *other;
+  return here == there;
+}
+
+//  Added by hand on 2026-12-12, for QSequentialIterator.__iter__: as the
+//  ritual above, given the end of a QtMetaContainerPrivate::Sequence, a
+//  QtMetaContainerPrivate::SequentialIterator, the other class of Qt
+//  built on QIterator<QMetaSequence>, which C++ takes there as well.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_sequential_iterator_equals_meta_iterator(
+    const QSequentialIterator *self,
+    const QtMetaContainerPrivate::SequentialIterator *other) {
+  const QIterator<QMetaSequence> &here = *self;
+  const QIterator<QMetaSequence> &there = *other;
+  return here == there;
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

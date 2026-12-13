@@ -7,7 +7,9 @@ QVersionNumber binding of the Qt C++
 #  QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost, save
 #  'begin', 'end', 'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin',
 #  'crend', 'rbegin', 'rend', '__iter__', '__reversed__', written by hand
-#  on 2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-05 (all ten iterator ones again on 2026-12-12), and
+#  'const_iterator', 'const_reverse_iterator', written by hand on
+#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -42,12 +44,13 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVersionNumber that has a ritual and that Python can
-  call so far, 26 names in all: 'isNull', 'isNormalized', 'majorVersion',
+  call so far, 30 names in all: 'isNull', 'isNormalized', 'majorVersion',
   'minorVersion', 'microVersion', 'normalized', 'segments', 'segmentAt',
   'segmentCount', 'begin', 'end', 'cbegin', 'cend', 'constBegin',
   'constEnd', 'isPrefixOf', 'compare', 'commonPrefix', 'toString',
-  'fromString', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'.
-  It can be made from Python, in 5 ways; see '__init__'.
+  'fromString', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  'rbegin', 'rend', 'crbegin', 'crend'. It can be made from Python, in 5
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,22 +59,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QVersionNumber::QVersionNumber(QSpan<const int> args)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'const_reverse_iterator QVersionNumber::rbegin() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QVersionNumber::rend() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QVersionNumber::crbegin() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QVersionNumber::crend() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
   - Qt's 'QDataStream &operator>>(QDataStream &in, QVersionNumber &version)':
     an operator between other classes, written inside this one.
   - Qt's 'QVersionNumber::~QVersionNumber()': the destructor: Python removes
@@ -94,10 +81,946 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVersionNumber back gives a copy the ritual made for
     Python, in a new cute QVersionNumber.
-  - Each name of Qt's QVersionNumber that has no cute function yet,
-    'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'begin', 'end', 'cbegin', 'cend', 'constBegin' and 'constEnd' are
+    written by hand: each gives a cute 'QVersionNumber.const_iterator', the
+    class Qt writes as 'It' and names 'const_iterator' in its public part,
+    with C++'s operators on rituals written by hand, as below. It holds the
+    QVersionNumber.
+  - Qt's 'rbegin', 'rend', 'crbegin' and 'crend' are written by hand: each
+    gives a cute 'QVersionNumber.const_reverse_iterator', C++'s
+    'std::reverse_iterator<QVersionNumber::const_iterator>', with C++'s
+    operators on rituals written by hand: 'it[n]', 'it + n', 'it - other',
+    'it += 1' as C++'s '++it', the comparisons, and 'for segment in it'.
+    It holds the QVersionNumber.
   """
+
+  #  The classes Qt writes inside QVersionNumber, each a class in here as in
+  #  C++.
+
+  class const_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QVersionNumber::const_iterator: a plain Python
+    object standing in front of one, which stands at a segment of a
+    QVersionNumber and goes from the first segment to the last. 'begin',
+    'cbegin', 'constBegin', 'end', 'cend' and 'constEnd' give it. Qt writes
+    the class as 'It' in a private part of QVersionNumber, and names it in
+    its public part, 'using const_iterator = It;': Python names it by that
+    public name only, as the rituals do. Written by hand on 2026-12-12, on
+    rituals written by hand, each one public operator Qt writes on it; no
+    class run writes it.
+
+    A C++ QVersionNumber::const_iterator behind a cute one is Python's own,
+    made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes. It holds the
+    QVersionNumber that gave it, which so lives at least as long.
+
+    What exists
+    -----------
+
+    - 'it[n]', C++'s 'it[n]': the segment 'n' steps on, towards the last;
+      'it[0]' is C++'s '*it', the segment it stands at. An int, as
+      'QVersionNumber.segmentAt' gives it.
+    - 'it + n', 'n + it' and 'it - n': a new iterator 'n' steps on, or
+      back; 'it += n' and 'it -= n' step this one, so C++'s '++it' is
+      'it += 1' and '--it' is 'it -= 1'.
+    - 'it - other': how many steps 'other' takes to stand where 'it'
+      stands, so 'x.cend() - x.cbegin()' is the size.
+    - 'it == other', 'it != other', 'it < other', 'it > other', 'it <=
+      other' and 'it >= other', as C++ compares them: 'it < other' where
+      'it' stands before 'other' on the way from the first segment to the
+      last.
+    - 'for segment in it': each segment from the one it stands at to the
+      last, as C++'s 'for (; it != x.cend(); ++it)' reads them; the
+      iterator itself stays where it stands.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QVersionNumber gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - As in C++, the iterator reads the QVersionNumber it came from, by
+      the place of a segment: a change of that QVersionNumber leaves it
+      reading what stands there then, and no step past the segments is
+      checked. Walk it before changing the QVersionNumber.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for is
+    #  'QVersionNumber::const_iterator'. Its '__qt_class__' says so once the
+    #  table of late names of QtCore, '__late_names__', holds
+    #  'QVersionNumber.const_iterator': MetaCute refuses a class whose body
+    #  names a class of Qt the table does not know.
+
+    #  The ritual removing a C++ QVersionNumber::const_iterator a ritual
+    #  made for Python. Naming it makes Python own every one behind a cute
+    #  one.
+    __delete_ritual__ = (
+        'ritual_drop_QVersionNumber__QVersionNumber_const_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __getitem__(self, n: int) -> int:
+      """
+      Calls Qt's 'reference QVersionNumber::const_iterator::operator[](
+      difference_type n) const', by a ritual written by hand: the segment
+      'n' steps on from where the iterator stands, towards the last;
+      'it[0]' is the one it stands at, C++'s '*it'. As in C++, no step past
+      the segments of the QVersionNumber is checked.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      int
+        The segment, as 'QVersionNumber.segmentAt' gives it.
+      """
+      #  reference const_iterator::operator[](difference_type n) const
+      return self.uglySide.call(
+          'ritual_cute_version_number_iterator_at', n,
+      )
+
+    @overload(THIS)
+    def __eq__(self, other: QVersionNumber.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator==(const_iterator lhs, const_iterator rhs)'
+      of QVersionNumber::const_iterator, by a ritual written by hand:
+      whether both stand at the same segment.
+
+      Parameters
+      ----------
+
+      other : QVersionNumber.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator==(const_iterator lhs, const_iterator rhs)
+      return self.uglySide.call(
+          'ritual_cute_version_number_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QVersionNumber.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator!=(const_iterator lhs, const_iterator rhs)'
+      of QVersionNumber::const_iterator, which is '!(lhs == rhs)': on the
+      ritual of '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QVersionNumber.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator!=(const_iterator lhs, const_iterator rhs), as
+      #      !(lhs == rhs)
+      return not self.uglySide.call(
+          'ritual_cute_version_number_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __lt__(self, other: QVersionNumber.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator<(const_iterator lhs, const_iterator rhs)'
+      of QVersionNumber::const_iterator: whether this iterator stands
+      before 'other' on the way from the first segment to the last, which is
+      'lhs - rhs < 0': on the ritual of '__sub__'.
+      """
+      return self - other < 0
+
+    @overload.fallback
+    def __lt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __gt__(self, other: QVersionNumber.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator>(const_iterator lhs, const_iterator rhs)'
+      of QVersionNumber::const_iterator: whether this iterator stands
+      after 'other' on the way from the first segment to the last, which is
+      'lhs - rhs > 0': on the ritual of '__sub__'.
+      """
+      return self - other > 0
+
+    @overload.fallback
+    def __gt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __le__(self, other: QVersionNumber.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator<=(const_iterator lhs, const_iterator
+      rhs)' of QVersionNumber::const_iterator, which is 'lhs - rhs <= 0': on
+      the ritual of '__sub__'.
+      """
+      return self - other <= 0
+
+    @overload.fallback
+    def __le__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ge__(self, other: QVersionNumber.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator>=(const_iterator lhs, const_iterator
+      rhs)' of QVersionNumber::const_iterator, which is 'lhs - rhs >= 0': on
+      the ritual of '__sub__'.
+      """
+      return self - other >= 0
+
+    @overload.fallback
+    def __ge__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __add__(self, n: int) -> QVersionNumber.const_iterator:
+      """
+      Calls Qt's 'const_iterator operator+(const_iterator it,
+      difference_type n)' of QVersionNumber::const_iterator, by a ritual
+      written by hand: a new iterator 'n' steps on, towards the last
+      segment, back with 'n' below 0. It holds the QVersionNumber this one
+      holds.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QVersionNumber.const_iterator
+        A new cute QVersionNumber::const_iterator around the one the
+        ritual made. Python owns it.
+      """
+      #  const_iterator operator+(const_iterator it, difference_type n)
+      address = self.uglySide.call(
+          'ritual_cute_version_number_iterator_plus', n,
+      )
+      made = QVersionNumber.const_iterator._cuteOwning(address)
+      made._standOn(*(self.__stands_on__ or ()))
+      return made
+
+    @overload.fallback
+    def __add__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __radd__(self, n: int) -> QVersionNumber.const_iterator:
+      """
+      Calls Qt's 'const_iterator operator+(difference_type n,
+      const_iterator it)', which is 'it + n': as '__add__'.
+      """
+      return self + n
+
+    @overload.fallback
+    def __radd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __sub__(self, other: QVersionNumber.const_iterator) -> int:
+      """
+      Calls Qt's 'difference_type operator-(const_iterator lhs,
+      const_iterator rhs)' of QVersionNumber::const_iterator, by a ritual
+      written by hand: how many steps 'other' takes to stand where this
+      iterator stands, below 0 where this one stands before it.
+
+      Parameters
+      ----------
+
+      other : QVersionNumber.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  difference_type operator-(const_iterator lhs, const_iterator rhs)
+      return self.uglySide.call(
+          'ritual_cute_version_number_iterator_minus',
+          self._valueOf(other),
+      )
+
+    @overload(int)
+    def __sub__(self, n: int) -> QVersionNumber.const_iterator:
+      """
+      Calls Qt's 'const_iterator operator-(const_iterator it,
+      difference_type n)', which is 'it += -n' on a copy: as '__add__'
+      with '-n'.
+      """
+      return self + -n
+
+    @overload.fallback
+    def __sub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __iadd__(self, n: int) -> QVersionNumber.const_iterator:
+      """
+      Calls Qt's 'const_iterator &QVersionNumber::const_iterator::
+      operator+=(difference_type n)', by a ritual written by hand: this
+      iterator steps 'n' on, towards the last segment, back with 'n' below
+      0; C++'s '++it' is 'it += 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+      """
+      #  const_iterator &const_iterator::operator+=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_version_number_iterator_step', n,
+      )
+      return self
+
+    @overload.fallback
+    def __iadd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __isub__(self, n: int) -> QVersionNumber.const_iterator:
+      """
+      Calls Qt's 'const_iterator &QVersionNumber::const_iterator::
+      operator-=(difference_type n)', which is 'it += -n': on the ritual of
+      '__iadd__'; C++'s '--it' is 'it -= 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as its negative.
+      """
+      #  const_iterator &const_iterator::operator-=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_version_number_iterator_step', -n,
+      )
+      return self
+
+    @overload.fallback
+    def __isub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(self) -> Iterator[int]:
+      """
+      Gives each segment from the one this iterator stands at to the last
+      of the QVersionNumber, as C++'s 'for (; it != x.cend(); ++it)' reads
+      them, as 'for segment in x.begin()'. Written by hand: '__sub__' counts
+      the steps to 'cend()' of the QVersionNumber the iterator holds, once,
+      and '__getitem__' reads each; the iterator itself stays where it
+      stands. As in C++, the QVersionNumber must not change while the walk
+      goes on.
+
+      Returns
+      -------
+
+      Iterator[int]
+        Each segment, as '__getitem__' gives it.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QVersionNumber: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QVersionNumber):
+          break
+      else:
+        infoSpec = """This const_iterator holds no %s, so where it
+        ends is not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'QVersionNumber').split()))
+      count = owner.cend() - self
+
+      def walk() -> Iterator[int]:
+        """Reads each, from where the iterator stands."""
+        for n in range(count):
+          yield self[n]
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class const_reverse_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QVersionNumber::const_reverse_iterator, C++'s
+    'std::reverse_iterator<QVersionNumber::const_iterator>': a plain Python
+    object standing in front of one, which stands at a segment of a
+    QVersionNumber and goes from the last segment to the first. 'rbegin',
+    'crbegin', 'rend' and 'crend' give it. Written by hand on 2026-12-12, on
+    rituals written by hand, each one operator C++ writes on such an
+    iterator; no class run writes it.
+
+    A C++ QVersionNumber::const_reverse_iterator behind a cute one is
+    Python's own, made for it by a ritual: it is removed, by the ritual named
+    in '__delete_ritual__', when the cute object goes. It holds the
+    QVersionNumber that gave it, which so lives at least as long.
+
+    What exists
+    -----------
+
+    - 'it[n]', C++'s 'it[n]': the segment 'n' steps on, towards the first;
+      'it[0]' is C++'s '*it', the segment it stands at. An int, as
+      'QVersionNumber.segmentAt' gives it.
+    - 'it + n', 'n + it' and 'it - n': a new iterator 'n' steps on, or
+      back; 'it += n' and 'it -= n' step this one, so C++'s '++it' is
+      'it += 1' and '--it' is 'it -= 1'.
+    - 'it - other': how many steps 'other' takes to stand where 'it'
+      stands, so 'x.crend() - x.crbegin()' is the size.
+    - 'it == other', 'it != other', 'it < other', 'it > other', 'it <=
+      other' and 'it >= other', as C++ compares them: 'it < other' where
+      'it' stands before 'other' on the way from the last segment to the
+      first.
+    - 'for segment in it': each segment from the one it stands at to the
+      first, as C++'s 'for (; it != x.crend(); ++it)' reads them; the
+      iterator itself stays where it stands.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QVersionNumber gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - As in C++, the iterator reads the QVersionNumber it came from, by
+      the place of a segment: a change of that QVersionNumber leaves it
+      reading what stands there then, and no step past the segments is
+      checked. Walk it before changing the QVersionNumber.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for is
+    #  'QVersionNumber::const_reverse_iterator'. Its '__qt_class__' says so
+    #  once the table of late names of QtCore, '__late_names__', holds
+    #  'QVersionNumber.const_reverse_iterator': MetaCute refuses a class
+    #  whose body names a class of Qt the table does not know.
+
+    #  The ritual removing a C++ QVersionNumber::const_reverse_iterator a
+    #  ritual made for Python. Naming it makes Python own every one behind a
+    #  cute one.
+    __delete_ritual__ = (
+        'ritual_drop_QVersionNumber__QVersionNumber_const_reverse_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __getitem__(self, n: int) -> int:
+      """
+      Calls C++'s 'reference reverse_iterator::operator[](difference_type n)
+      const' of 'QVersionNumber::const_reverse_iterator', by a ritual written
+      by hand: the segment 'n' steps on from where the iterator stands,
+      towards the first; 'it[0]' is the one it stands at, C++'s '*it'. As in
+      C++, no step past the segments of the QVersionNumber is checked.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      int
+        The segment, as 'QVersionNumber.segmentAt' gives it.
+      """
+      #  reference reverse_iterator::operator[](difference_type n) const
+      return self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_at', n,
+      )
+
+    @overload(THIS)
+    def __eq__(self, other: QVersionNumber.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator==(const reverse_iterator &x, const
+      reverse_iterator &y)', by a ritual written by hand: whether both
+      stand at the same segment.
+
+      Parameters
+      ----------
+
+      other : QVersionNumber.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator==(const reverse_iterator &x, const reverse_iterator
+      #      &y)
+      return self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QVersionNumber.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator!=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s '!(x == y)': on the ritual of
+      '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QVersionNumber.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator!=(const reverse_iterator &x, const reverse_iterator
+      #      &y), as !(x == y)
+      return not self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __lt__(self, other: QVersionNumber.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator<(const reverse_iterator &x, const
+      reverse_iterator &y)': whether this iterator stands before 'other'
+      on the way from the last segment to the first, which is C++'s 'x - y <
+      0': on the ritual of '__sub__'.
+      """
+      return self - other < 0
+
+    @overload.fallback
+    def __lt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __gt__(self, other: QVersionNumber.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator>(const reverse_iterator &x, const
+      reverse_iterator &y)': whether this iterator stands after 'other'
+      on the way from the last segment to the first, which is C++'s 'x - y >
+      0': on the ritual of '__sub__'.
+      """
+      return self - other > 0
+
+    @overload.fallback
+    def __gt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __le__(self, other: QVersionNumber.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator<=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s 'x - y <= 0': on the ritual of
+      '__sub__'.
+      """
+      return self - other <= 0
+
+    @overload.fallback
+    def __le__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ge__(self, other: QVersionNumber.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator>=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s 'x - y >= 0': on the ritual of
+      '__sub__'.
+      """
+      return self - other >= 0
+
+    @overload.fallback
+    def __ge__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __add__(self, n: int) -> QVersionNumber.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator reverse_iterator::operator+(
+      difference_type n) const', by a ritual written by hand: a new
+      iterator 'n' steps on, towards the first segment, back with 'n' below
+      0. It holds the QVersionNumber this one holds.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QVersionNumber.const_reverse_iterator
+        A new cute QVersionNumber::const_reverse_iterator around the one the
+        ritual made. Python owns it.
+      """
+      #  reverse_iterator reverse_iterator::operator+(difference_type n)
+      #      const
+      address = self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_plus', n,
+      )
+      made = QVersionNumber.const_reverse_iterator._cuteOwning(address)
+      made._standOn(*(self.__stands_on__ or ()))
+      return made
+
+    @overload.fallback
+    def __add__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __radd__(self, n: int) -> QVersionNumber.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator operator+(difference_type n, const
+      reverse_iterator &x)', which is C++'s 'x + n': as '__add__'.
+      """
+      return self + n
+
+    @overload.fallback
+    def __radd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __sub__(self, other: QVersionNumber.const_reverse_iterator) -> int:
+      """
+      Calls C++'s 'difference_type operator-(const reverse_iterator &x,
+      const reverse_iterator &y)', by a ritual written by hand: how many
+      steps 'other' takes to stand where this iterator stands, below 0
+      where this one stands before it.
+
+      Parameters
+      ----------
+
+      other : QVersionNumber.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  difference_type operator-(const reverse_iterator &x, const
+      #      reverse_iterator &y)
+      return self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_minus',
+          self._valueOf(other),
+      )
+
+    @overload(int)
+    def __sub__(self, n: int) -> QVersionNumber.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator reverse_iterator::operator-(
+      difference_type n) const', which is C++'s 'x + -n': as '__add__'.
+      """
+      return self + -n
+
+    @overload.fallback
+    def __sub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __iadd__(self, n: int) -> QVersionNumber.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator &reverse_iterator::operator+=(
+      difference_type n)', by a ritual written by hand: this iterator
+      steps 'n' on, towards the first segment, back with 'n' below 0; C++'s
+      '++it' is 'it += 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+      """
+      #  reverse_iterator &reverse_iterator::operator+=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_step', n,
+      )
+      return self
+
+    @overload.fallback
+    def __iadd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __isub__(self, n: int) -> QVersionNumber.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator &reverse_iterator::operator-=(
+      difference_type n)', which is C++'s 'x += -n': on the ritual of
+      '__iadd__'; C++'s '--it' is 'it -= 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as its negative.
+      """
+      #  reverse_iterator &reverse_iterator::operator-=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_version_number_reverse_iterator_step', -n,
+      )
+      return self
+
+    @overload.fallback
+    def __isub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(self) -> Iterator[int]:
+      """
+      Gives each segment from the one this iterator stands at to the first of
+      the QVersionNumber, as C++'s 'for (; it != x.crend(); ++it)' reads
+      them, as 'for segment in x.rbegin()'. Written by hand: '__sub__' counts
+      the steps to 'crend()' of the QVersionNumber the iterator holds, once,
+      and '__getitem__' reads each; the iterator itself stays where it
+      stands. As in C++, the QVersionNumber must not change while the walk
+      goes on.
+
+      Returns
+      -------
+
+      Iterator[int]
+        Each segment, as '__getitem__' gives it.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QVersionNumber: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QVersionNumber):
+          break
+      else:
+        infoSpec = """This const_reverse_iterator holds no %s, so
+        where it ends is not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'QVersionNumber').split()))
+      count = owner.crend() - self
+
+      def walk() -> Iterator[int]:
+        """Reads each, from where the iterator stands."""
+        for n in range(count):
+          yield self[n]
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,7 +1320,7 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     Gives each segment in turn, as 'segmentAt' gives it, from the last down
     to the first. Qt goes through them backwards by 'rbegin()' and 'rend()',
-    whose iterators have no cute class: this stands in for them.
+    and so does 'for segment in x.rbegin()'; this is Python's word for it.
     """
     for index in range(self.segmentCount() - 1, -1, -1):
       yield self.segmentAt(index)
@@ -705,167 +1628,237 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def begin(self) -> It:
+  def begin(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QVersionNumber::begin() const'.
+    Calls Qt's 'const_iterator QVersionNumber::begin() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QVersionNumber.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#begin
 
     Returns
     -------
 
-    It
-      A new cute QVersionNumber::It around the copy Qt gave back. Python
-      owns it.
+    const_iterator
+      A new cute QVersionNumber::const_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QVersionNumber.
     """
     #  const_iterator QVersionNumber::begin() const
     address = self.uglySide.call('ritual_ZNK14QVersionNumber5beginEv')
-    return QVersionNumber.It._cuteOwning(address)
+    iterator = QVersionNumber.const_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def cbegin(self) -> It:
+  def cbegin(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QVersionNumber::cbegin() const'.
+    Calls Qt's 'const_iterator QVersionNumber::cbegin() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QVersionNumber.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#cbegin
 
     Returns
     -------
 
-    It
-      A new cute QVersionNumber::It around the copy Qt gave back. Python
-      owns it.
+    const_iterator
+      A new cute QVersionNumber::const_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QVersionNumber.
     """
     #  const_iterator QVersionNumber::cbegin() const
     address = self.uglySide.call('ritual_ZNK14QVersionNumber6cbeginEv')
-    return QVersionNumber.It._cuteOwning(address)
+    iterator = QVersionNumber.const_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def cend(self) -> It:
+  def cend(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QVersionNumber::cend() const'.
+    Calls Qt's 'const_iterator QVersionNumber::cend() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QVersionNumber.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#cend
 
     Returns
     -------
 
-    It
-      A new cute QVersionNumber::It around the copy Qt gave back. Python
-      owns it.
+    const_iterator
+      A new cute QVersionNumber::const_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QVersionNumber.
     """
     #  const_iterator QVersionNumber::cend() const
     address = self.uglySide.call('ritual_ZNK14QVersionNumber4cendEv')
-    return QVersionNumber.It._cuteOwning(address)
+    iterator = QVersionNumber.const_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def constBegin(self) -> It:
+  def constBegin(self) -> const_iterator:
     """
     Calls Qt's 'const_iterator QVersionNumber::constBegin() const'.
+    Written by hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QVersionNumber.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#constBegin
 
     Returns
     -------
 
-    It
-      A new cute QVersionNumber::It around the copy Qt gave back. Python
-      owns it.
+    const_iterator
+      A new cute QVersionNumber::const_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QVersionNumber.
     """
     #  const_iterator QVersionNumber::constBegin() const
     address = self.uglySide.call('ritual_ZNK14QVersionNumber10constBeginEv')
-    return QVersionNumber.It._cuteOwning(address)
+    iterator = QVersionNumber.const_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def constEnd(self) -> It:
+  def constEnd(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QVersionNumber::constEnd() const'.
+    Calls Qt's 'const_iterator QVersionNumber::constEnd() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QVersionNumber.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#constEnd
 
     Returns
     -------
 
-    It
-      A new cute QVersionNumber::It around the copy Qt gave back. Python
-      owns it.
+    const_iterator
+      A new cute QVersionNumber::const_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QVersionNumber.
     """
     #  const_iterator QVersionNumber::constEnd() const
     address = self.uglySide.call('ritual_ZNK14QVersionNumber8constEndEv')
-    return QVersionNumber.It._cuteOwning(address)
+    iterator = QVersionNumber.const_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  @staticmethod
-  def crbegin(*__, **_) -> Never:
+  def crbegin(self) -> const_reverse_iterator:
     """
-    Qt's 'const_reverse_iterator QVersionNumber::crbegin() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.crbegin' has no cute function. Qt's "
-        "'const_reverse_iterator QVersionNumber::crbegin() const': "
-        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
-        "'std::reverse_iterator', which has no cute class: Python "
-        "goes through it backwards with reversed(x).")
+    Calls Qt's 'const_reverse_iterator QVersionNumber::crbegin() const':
+    an iterator standing at the last segment, going towards the first,
+    which 'for segment in x.crbegin()' walks. Written by hand: the
+    iterator, C++'s
+    'std::reverse_iterator<QVersionNumber::const_iterator>', is the cute
+    QVersionNumber.const_reverse_iterator.
 
-  @staticmethod
-  def crend(*__, **_) -> Never:
-    """
-    Qt's 'const_reverse_iterator QVersionNumber::crend() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.crend' has no cute function. Qt's "
-        "'const_reverse_iterator QVersionNumber::crend() const': "
-        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
-        "'std::reverse_iterator', which has no cute class: Python "
-        "goes through it backwards with reversed(x).")
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#crbegin
 
-  def end(self) -> It:
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QVersionNumber::const_reverse_iterator around the copy Qt
+      gave back. Python owns it, and it holds this QVersionNumber.
     """
-    Calls Qt's 'const_iterator QVersionNumber::end() const'.
+    #  const_reverse_iterator QVersionNumber::crbegin() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber7crbeginEv')
+    iterator = QVersionNumber.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def crend(self) -> const_reverse_iterator:
+    """
+    Calls Qt's 'const_reverse_iterator QVersionNumber::crend() const': an
+    iterator standing past the first segment, where an iterator going
+    from the last segment to the first ends: nothing to walk, and what
+    'it == x.crend()' compares with. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<QVersionNumber::const_iterator>', is the cute
+    QVersionNumber.const_reverse_iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#crend
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QVersionNumber::const_reverse_iterator around the copy Qt
+      gave back. Python owns it, and it holds this QVersionNumber.
+    """
+    #  const_reverse_iterator QVersionNumber::crend() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber5crendEv')
+    iterator = QVersionNumber.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def end(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::end() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QVersionNumber.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#end
 
     Returns
     -------
 
-    It
-      A new cute QVersionNumber::It around the copy Qt gave back. Python
-      owns it.
+    const_iterator
+      A new cute QVersionNumber::const_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QVersionNumber.
     """
     #  const_iterator QVersionNumber::end() const
     address = self.uglySide.call('ritual_ZNK14QVersionNumber3endEv')
-    return QVersionNumber.It._cuteOwning(address)
+    iterator = QVersionNumber.const_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  @staticmethod
-  def rbegin(*__, **_) -> Never:
+  def rbegin(self) -> const_reverse_iterator:
     """
-    Qt's 'const_reverse_iterator QVersionNumber::rbegin() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.rbegin' has no cute function. Qt's "
-        "'const_reverse_iterator QVersionNumber::rbegin() const': "
-        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
-        "'std::reverse_iterator', which has no cute class: Python "
-        "goes through it backwards with reversed(x).")
+    Calls Qt's 'const_reverse_iterator QVersionNumber::rbegin() const':
+    an iterator standing at the last segment, going towards the first,
+    which 'for segment in x.rbegin()' walks. Written by hand: the
+    iterator, C++'s
+    'std::reverse_iterator<QVersionNumber::const_iterator>', is the cute
+    QVersionNumber.const_reverse_iterator.
 
-  @staticmethod
-  def rend(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#rbegin
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QVersionNumber::const_reverse_iterator around the copy Qt
+      gave back. Python owns it, and it holds this QVersionNumber.
     """
-    Qt's 'const_reverse_iterator QVersionNumber::rend() const': gives
-    'QVersionNumber::const_reverse_iterator', a C++
-    'std::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
+    #  const_reverse_iterator QVersionNumber::rbegin() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber6rbeginEv')
+    iterator = QVersionNumber.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def rend(self) -> const_reverse_iterator:
     """
-    raise NotImplementedError(
-        "'QVersionNumber.rend' has no cute function. Qt's "
-        "'const_reverse_iterator QVersionNumber::rend() const': "
-        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
-        "'std::reverse_iterator', which has no cute class: Python "
-        "goes through it backwards with reversed(x).")
+    Calls Qt's 'const_reverse_iterator QVersionNumber::rend() const': an
+    iterator standing past the first segment, where an iterator going
+    from the last segment to the first ends: nothing to walk, and what
+    'it == x.rend()' compares with. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<QVersionNumber::const_iterator>', is the cute
+    QVersionNumber.const_reverse_iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#rend
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QVersionNumber::const_reverse_iterator around the copy Qt
+      gave back. Python owns it, and it holds this QVersionNumber.
+    """
+    #  const_reverse_iterator QVersionNumber::rend() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber4rendEv')
+    iterator = QVersionNumber.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QVersionNumber as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
 
 #  Qt's 'QList<QVersionNumber>': the list of QVersionNumber, which

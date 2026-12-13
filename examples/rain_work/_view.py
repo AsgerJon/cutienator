@@ -23,6 +23,13 @@ class View:
   growing downwards; points of the plane are 'x' and 'y', with 'y'
   growing upwards. 'toScreenX' and its kin turn numbers and numpy
   arrays alike.
+
+  A view drawn into a picture finer than the canvas, as a frame of
+  'Emma' at a resolution of its own, has a density: how many pixels of
+  the picture one pixel of the canvas is across. The view still counts
+  in pixels of the canvas, the painter scaled by the density, so text
+  and lines keep their size; a plot computing a picture computes it a
+  pixel of the picture apart, see 'Plot.choosePixel'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -44,8 +51,10 @@ class View:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  #  How many pixels one unit is at least and at most.
-  UNIT_RANGE = (1.0e-6, 1.0e9)
+  #  How many pixels one unit is at least and at most; at the most, a
+  #  pixel is still many times the step between numbers of numpy near
+  #  the middle of a fractal.
+  UNIT_RANGE = (1.0e-6, 1.0e13)
   #  The fewest pixels between two lines of the grid.
   GRID_GAP = 80.0
 
@@ -57,6 +66,7 @@ class View:
   __view_unit__ = 60.0
   __view_width__ = 1
   __view_height__ = 1
+  __pixel_density__ = 1.0
 
   #  Public Variables
 
@@ -82,6 +92,11 @@ class View:
     """Gives the height of the canvas, in pixels."""
     return self.__view_height__
 
+  def getDensity(self) -> float:
+    """Gives how many pixels of the picture drawn one pixel of the
+    canvas is across: 1 on the canvas itself."""
+    return self.__pixel_density__
+
   def getLeft(self) -> float:
     """Gives the 'x' at the left edge."""
     return self.toMathX(0.0)
@@ -102,7 +117,8 @@ class View:
     """Gives what tells two views apart, for what is kept of a plot
     drawn in one."""
     return (self.__center_x__, self.__center_y__, self.__view_unit__,
-            self.__view_width__, self.__view_height__)
+            self.__view_width__, self.__view_height__,
+            self.__pixel_density__)
 
   def getGridStep(self) -> float:
     """Gives the step between two lines of the grid, round, and so that
@@ -133,32 +149,35 @@ class View:
 
   def __repr__(self) -> str:
     """Gives the view as code would make it."""
-    return 'View(%r, %r, %r, %r, %r)' % self.getKey()
+    return 'View(%r, %r, %r, %r, %r, %r)' % self.getKey()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __init__(self, centerX: float, centerY: float, unit: float,
-               width: int, height: int) -> None:
+               width: int, height: int, density: float = 1.0) -> None:
     """
-    A view of a middle, a unit in pixels, and a canvas size.
+    A view of a middle, a unit in pixels, a canvas size, and the
+    density of the picture drawn, 1 for the canvas itself.
 
     Raises
     ------
 
     ValueError
-      The unit is not a positive finite number, or the middle is not
-      finite.
+      The unit or the density is not a positive finite number, or the
+      middle is not finite.
     """
     for name, value in (('centerX', centerX), ('centerY', centerY),
-                        ('unit', unit)):
+                        ('unit', unit), ('density', density)):
       if not math.isfinite(value):
         infoSpec = """The %s of a view must be finite, not %r."""
         raise ValueError(infoSpec % (name, value))
-    if unit <= 0.0:
-      infoSpec = """The unit of a view must be positive, not %r."""
-      raise ValueError(infoSpec % unit)
+    for name, value in (('unit', unit), ('density', density)):
+      if value <= 0.0:
+        infoSpec = """The %s of a view must be positive, not %r."""
+        raise ValueError(infoSpec % (name, value))
+    self.__pixel_density__ = float(density)
     low, high = self.UNIT_RANGE
     self.__center_x__ = float(centerX)
     self.__center_y__ = float(centerY)
@@ -216,7 +235,8 @@ class View:
     unit = self.__view_unit__
     return View(self.__center_x__ - across / unit,
                 self.__center_y__ + down / unit, unit,
-                self.__view_width__, self.__view_height__)
+                self.__view_width__, self.__view_height__,
+                self.__pixel_density__)
 
   def zoomed(self, factor: float, across: float, down: float) -> View:
     """Gives the view zoomed by a factor, the point of the plane under
@@ -227,12 +247,13 @@ class View:
     half = (self.__view_width__ / 2.0, self.__view_height__ / 2.0)
     return View(x - (across - half[0]) / unit,
                 y + (down - half[1]) / unit, unit,
-                self.__view_width__, self.__view_height__)
+                self.__view_width__, self.__view_height__,
+                self.__pixel_density__)
 
   def resized(self, width: int, height: int) -> View:
     """Gives the view on a canvas of another size, the same middle."""
     return View(self.__center_x__, self.__center_y__, self.__view_unit__,
-                width, height)
+                width, height, self.__pixel_density__)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

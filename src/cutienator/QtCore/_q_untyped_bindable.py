@@ -6,7 +6,8 @@ QUntypedBindable binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost, save
 #  'addNotifier', 'onValueChanged', 'subscribe', written by hand on
-#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and 'observe', written by hand on 2026-12-12, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -353,7 +354,9 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   def observe(self, observer: Optional[QPropertyObserver]) -> None:
     """
     Calls Qt's 'void QUntypedBindable::observe(QPropertyObserver *observer)
-    const'.
+    const'. Written by hand on 2026-12-12: no observer, and one made with
+    no change handler, are refused before C++, as either would end the
+    program.
 
     Qt's own words: https://doc.qt.io/qt-6/quntypedbindable.html#observe
 
@@ -361,9 +364,32 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     ----------
 
     observer : Optional[QPropertyObserver]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused: Qt takes
+      a 'QPropertyObserver *', and calls through it.
+
+    Raises
+    ------
+
+    ValueError
+      'observer' is None, or was made with no change handler, as
+      'QPropertyObserver()', 'QPropertyObserver(None)' or
+      'QPropertyObserver(0)'. Qt would call through no object, or read the
+      observer as one of its own bindings watching, or call the handler at
+      address 0, as the property changes; nothing reaches C++.
     """
+    if observer is None:
+      infoSpec = """No observer was given: Qt would call through no object,
+      and so end the program. Make one as
+      'QPropertyObserver(changeHandler)', or use
+      'QBindable.onValueChanged'."""
+      raise ValueError(' '.join(infoSpec.split()))
+    if not observer.__change_handler__:
+      infoSpec = """The observer was made with no change handler: Qt
+      would read it as one of its own bindings, or call the handler at
+      address 0, as the property changes, and so end the program. Make
+      it as 'QPropertyObserver(changeHandler)', or use
+      'QBindable.onValueChanged'."""
+      raise ValueError(' '.join(infoSpec.split()))
     #  void QUntypedBindable::observe(QPropertyObserver *observer) const
     self.uglySide.call(
         'ritual_ZNK16QUntypedBindable7observeEP17QPropertyObserver',

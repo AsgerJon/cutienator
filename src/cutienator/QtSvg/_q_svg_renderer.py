@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
-from . import QtSvg
+from .. import QtSvg
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional

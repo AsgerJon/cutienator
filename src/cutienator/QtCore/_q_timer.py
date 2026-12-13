@@ -3,12 +3,12 @@ QTimer binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by dev_tooling.ClassGenerator from the records of QtCore/qtimer.h,
-#  Qt 6.12.0. Changes made here are lost, save 'callOnTimeout', 'singleShot',
-#  written by hand on 2026-12-03 (and 2026-12-08) and kept by hand, and
-#  'bindableActive', 'bindableInterval', 'bindableSingleShot',
-#  'bindableTimerType', written by hand on 2026-12-04 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  Written by dev_tooling.ClassGenerator from the records of
+#  QtCore/qtimer.h, Qt 6.12.0. Changes made here are lost, save
+#  'callOnTimeout', 'singleShot', 'timeout', written by hand on 2026-12-03
+#  (and 2026-12-08) and kept by hand, and 'bindableActive',
+#  'bindableInterval', 'bindableSingleShot', 'bindableTimerType', written by
+#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QObject
 
@@ -592,12 +592,14 @@ class QTimer(QObject):
 
   def timeout(self) -> None:
     """
-    Calls Qt's 'void QTimer::timeout(QPrivateSignal a0)'.
+    Qt's 'void QTimer::timeout(QPrivateSignal a0)': an eldritch signal. C++
+    lets the class alone emit it, so no ritual does; emitting it from Python
+    goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimer.html#timeout
     """
-    #  void QTimer::timeout(QPrivateSignal a0)
-    self.uglySide.call('ritual_ZN6QTimer7timeoutENS_14QPrivateSignalE')
+    Signal.emitThroughMeta(self, 'timeout')
 
   @overload(QTimerEvent)
   @overload(NoneType)

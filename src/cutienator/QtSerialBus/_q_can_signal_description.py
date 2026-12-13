@@ -151,48 +151,6 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       QCanSignalDescription::MultiplexValueRange.
     """
 
-    @staticmethod
-    @overload(QDebug, THIS)
-    def debugStreaming(
-        dbg: QDebug,
-        range: QCanSignalDescription.MultiplexValueRange,
-    ) -> QDebug:
-      """
-      Calls Qt's 'QDebug
-      QCanSignalDescription::MultiplexValueRange::debugStreaming(QDebug dbg,
-      const MultiplexValueRange &range)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcansignaldescription-multiplexvaluerange.html
-
-      Parameters
-      ----------
-
-      dbg : QDebug
-        Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-        own.
-
-      range : QCanSignalDescription.MultiplexValueRange
-        Passed on as a value: Qt reads the C++
-        QCanSignalDescription::MultiplexValueRange, which stays Python's own.
-
-      Returns
-      -------
-
-      QDebug
-        A new cute QDebug around the copy Qt gave back. Python owns it.
-      """
-      #  QDebug QCanSignalDescription::MultiplexValueRange::debugStreaming(
-      #      QDebug dbg, const MultiplexValueRange &range)
-      address = Rituals.callFrom(
-          'QtSerialBus',
-          'ritual_ZN21QCanSignalDescription19MultiplexValueRange14debugStre'
-          'amingE6QDebugRKS0_',
-          CuteMixin._valueOf(dbg), CuteMixin._valueOf(range),
-      )
-      from ..QtCore import QDebug
-      return QDebug._cuteOwning(address)
-
     #  The cute classes this class names and is not built on. Each waits
     #  until it is made; see 'WAIT'. A type checker reads the imports at the
     #  top of the file instead.

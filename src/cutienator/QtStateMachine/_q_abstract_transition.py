@@ -5,8 +5,9 @@ QAbstractTransition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachine/qabstracttransition.h, Qt 6.12.0. Changes made here are
-#  lost, save 'bindableTransitionType', written by hand on 2026-12-04 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save 'bindableTransitionType', 'triggered', 'targetStateChanged',
+#  'targetStatesChanged', written by hand on 2026-12-04 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -532,42 +533,32 @@ class QAbstractTransition(QObject):
 
   def triggered(self) -> None:
     """
-    Calls Qt's 'void QAbstractTransition::triggered(QPrivateSignal a0)'.
+    Qt's 'void QAbstractTransition::triggered(QPrivateSignal a0)': an
+    eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstracttransition.html#triggered
     """
-    #  void QAbstractTransition::triggered(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN19QAbstractTransition9triggeredENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'triggered')
 
   def targetStateChanged(self) -> None:
     """
-    Calls Qt's 'void QAbstractTransition::targetStateChanged(QPrivateSignal
-    a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracttransition.html#targetStateChanged
+    Qt's 'void QAbstractTransition::targetStateChanged(QPrivateSignal a0)':
+    an eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
     """
-    #  void QAbstractTransition::targetStateChanged(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN19QAbstractTransition18targetStateChangedENS_14QPrivateSi'
-        'gnalE',
-    )
+    Signal.emitThroughMeta(self, 'targetStateChanged')
 
   def targetStatesChanged(self) -> None:
     """
-    Calls Qt's 'void QAbstractTransition::targetStatesChanged(QPrivateSignal
-    a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracttransition.html#targetStatesChanged
+    Qt's 'void QAbstractTransition::targetStatesChanged(QPrivateSignal a0)':
+    an eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
     """
-    #  void QAbstractTransition::targetStatesChanged(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN19QAbstractTransition19targetStatesChangedENS_14QPrivateS'
-        'ignalE',
-    )
+    Signal.emitThroughMeta(self, 'targetStatesChanged')
 
   @overload(QEvent)
   @overload(NoneType)

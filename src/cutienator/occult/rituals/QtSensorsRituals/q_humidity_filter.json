@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtSensors/qhumiditysensor.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost, save the constructor and the take ritual, added by",
+    "hand on 2026-12-12."
   ],
   "sigils": {
     "ritual_ZN15QHumidityFilter6filterEP16QHumidityReading": [
@@ -11,6 +12,8 @@
     "ritual_ZN15QHumidityFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
+    "ritual_ZN15QHumidityFilterC1Ev": ["address"],
+    "ritual_take_QHumidityFilter": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QHumidityFilter": ["address"]
   }
 }

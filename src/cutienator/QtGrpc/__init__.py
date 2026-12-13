@@ -2,7 +2,7 @@
 The 'cutienator.QtGrpc' package provides the cute classes of the part of
 Qt named QtGrpc, under the name PySide6 has for it.
 
-  from cutienator.QtGrpc import QGrpcInterceptorChain, QGrpcInterceptorChainPrivate
+  from cutienator.QtGrpc import QGrpcInterceptorChain, QGrpcCallOptions
 
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
@@ -39,7 +39,15 @@ __all__ = (
     'QGrpcTrailingMetadataInterceptor',
     'QGrpcWriteMessageInterceptor',
     'QGrpcWritesDoneInterceptor',
-    'QtGrpc',
+    'MultiValue_t',
+    'RpcDescriptor',
+    'CompressionAlgorithm',
+    'CompressionAlgorithms',
+    'InterceptorCapability',
+    'InterceptorCapabilities',
+    'RpcType',
+    'SerializationFormat',
+    'StatusCode',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,16 +70,30 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_grpc_server_stream import QGrpcServerStream
   from ._q_grpc_cancel_interceptor import QGrpcCancelInterceptor
   from ._q_grpc_finished_interceptor import QGrpcFinishedInterceptor
-  from ._q_grpc_initial_metadata_interceptor import QGrpcInitialMetadataInterceptor
-  from ._q_grpc_message_received_interceptor import QGrpcMessageReceivedInterceptor
+  from ._q_grpc_initial_metadata_interceptor import (
+      QGrpcInitialMetadataInterceptor)
+  from ._q_grpc_message_received_interceptor import (
+      QGrpcMessageReceivedInterceptor)
   from ._q_grpc_start_interceptor import QGrpcStartInterceptor
-  from ._q_grpc_trailing_metadata_interceptor import QGrpcTrailingMetadataInterceptor
+  from ._q_grpc_trailing_metadata_interceptor import (
+      QGrpcTrailingMetadataInterceptor)
   from ._q_grpc_write_message_interceptor import QGrpcWriteMessageInterceptor
   from ._q_grpc_writes_done_interceptor import QGrpcWritesDoneInterceptor
-  from . import QtGrpc
+  from ._multi_value_t import MultiValue_t
+  from ._rpc_descriptor import RpcDescriptor
+  from ._compression_algorithm import CompressionAlgorithm
+  from ._compression_algorithm import CompressionAlgorithms
+  from ._interceptor_capability import InterceptorCapability
+  from ._interceptor_capability import InterceptorCapabilities
+  from ._rpc_type import RpcType
+  from ._serialization_format import SerializationFormat
+  from ._status_code import StatusCode
 else:
-  #  Where each class is: the file that is brought in the first
-  #  time the class is asked for.
+  #  The namespace of Qt this package stands for, as Qt writes it; '' for a
+  #  part of Qt that has no namespace of its own name.
+  __qt_space__ = 'QtGrpc'
+  #  Where each class is: the file that is brought in the first time the
+  #  class is asked for.
   __class_files__ = {
       'QGrpcInterceptorChain': '_q_grpc_interceptor_chain',
       'QGrpcCallOptions': '_q_grpc_call_options',
@@ -90,53 +112,89 @@ else:
       'QGrpcServerStream': '_q_grpc_server_stream',
       'QGrpcCancelInterceptor': '_q_grpc_cancel_interceptor',
       'QGrpcFinishedInterceptor': '_q_grpc_finished_interceptor',
-      'QGrpcInitialMetadataInterceptor': '_q_grpc_initial_metadata_interceptor',
-      'QGrpcMessageReceivedInterceptor': '_q_grpc_message_received_interceptor',
+      'QGrpcInitialMetadataInterceptor':
+          '_q_grpc_initial_metadata_interceptor',
+      'QGrpcMessageReceivedInterceptor':
+          '_q_grpc_message_received_interceptor',
       'QGrpcStartInterceptor': '_q_grpc_start_interceptor',
-      'QGrpcTrailingMetadataInterceptor': '_q_grpc_trailing_metadata_interceptor',
+      'QGrpcTrailingMetadataInterceptor':
+          '_q_grpc_trailing_metadata_interceptor',
       'QGrpcWriteMessageInterceptor': '_q_grpc_write_message_interceptor',
       'QGrpcWritesDoneInterceptor': '_q_grpc_writes_done_interceptor',
+      'MultiValue_t': '_multi_value_t',
+      'RpcDescriptor': '_rpc_descriptor',
   }
-  #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QtGrpc',)
-  #  The name each class of the part goes by where it is not the
-  #  name of its class statement, by its file and its qualified
-  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  #  Where each enumerating class is, the same way, and each name Qt has for
+  #  the combinations of one.
+  __enumerating_files__ = {
+      'CompressionAlgorithm': '_compression_algorithm',
+      'CompressionAlgorithms': '_compression_algorithm',
+      'InterceptorCapability': '_interceptor_capability',
+      'InterceptorCapabilities': '_interceptor_capability',
+      'RpcType': '_rpc_type',
+      'SerializationFormat': '_serialization_format',
+      'StatusCode': '_status_code',
+  }
+  #  The enumerating class of each member that C++ has as a name of this
+  #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
+  #  'Qt::AlignmentFlag'.
+  __member_classes__ = {}
+  #  The namespaces right inside this package, each a package of its own.
+  __space_packages__ = ()
+  #  The same namespace in the other parts of Qt that write in it: a name
+  #  this package does not hold is asked of theirs.
+  __also_in__ = ()
+  #  The name each class of the package goes by where it is not the name of
+  #  its class statement, by its file and its qualified name, as a 'WAIT'
+  #  names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_qt_grpc__multi_value_t', 'MultiValue_t'): 'QtGrpc.MultiValue_t',
-      ('_qt_grpc__rpc_descriptor', 'RpcDescriptor'): 'QtGrpc.RpcDescriptor',
+      ('_multi_value_t', 'MultiValue_t'): 'QtGrpc.MultiValue_t',
+      ('_rpc_descriptor', 'RpcDescriptor'): 'QtGrpc.RpcDescriptor',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
-    Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtGrpc import QGrpcWritesDoneInterceptor'. Python calls
-    this for a name the package does not hold yet. The file of the
-    class is brought in, which brings in the files that class needs
-    and no others, and the class is kept here for the next time.
+    Brings in a name of this package the first time it is asked for, as by
+    'from cutienator.QtGrpc import QGrpcInterceptorChain'. Python calls this
+    for a name the package does not hold yet. A class is brought in with its
+    file, which brings in the files that class needs and no others. A
+    namespace is a package of its own. A member of an enumerating class is
+    taken from that class: C++ has it as a name of the package itself. What
+    this gives is kept here for the next time.
 
     Raises
     ------
 
     AttributeError
-      The part has no class of that name.
+      The package has nothing of that name.
     """
     if name in __space_packages__:
       value = importlib.import_module('.%s' % name, __name__)
-      globals()[name] = value
-      return value
-    try:
+    elif name in __class_files__:
       fileName = __class_files__[name]
-    except KeyError:
-      infoSpec = """module '%s' has no attribute '%s'"""
-      raise AttributeError(infoSpec % (__name__, name)) from None
-    module = importlib.import_module('.%s' % fileName, __name__)
-    value = getattr(module, name)
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __enumerating_files__:
+      fileName = __enumerating_files__[name]
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __member_classes__:
+      value = getattr(__getattr__(__member_classes__[name]), name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name)) from None
     globals()[name] = value
     return value
 
 
   def __dir__() -> List[str]:
-    """Names every class of the part, brought in or not."""
+    """Names everything of the package, brought in or not."""
     return [*__all__]

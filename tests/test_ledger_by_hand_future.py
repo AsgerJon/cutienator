@@ -154,11 +154,12 @@ class TestLedgerByHandFuture(BaseTest):
     self.assertEqual(shared.resultCount(), 0)
 
   def test_what_is_not_written(self) -> None:
-    """Qt's functions of QFuture with no cute function say so."""
+    """Qt's functions of QFuture with no cute function say so;
+    'takeResult' is written since 2026-12-12."""
     from cutienator.QtCore import QFuture
     future = QFuture()
-    for name in ('takeResult', 'then', 'onFailed', 'onCanceled', 'unwrap',
-                 'begin', 'constBegin', 'end', 'constEnd'):
+    for name in ('then', 'onFailed', 'onCanceled', 'unwrap', 'begin',
+                 'constBegin', 'end', 'constEnd'):
       with self.assertRaises(NotImplementedError):
         getattr(future, name)()
 
@@ -269,7 +270,7 @@ class TestLedgerByHandFuture(BaseTest):
   def test_store_future(self) -> None:
     """Qt keeps a QFuture<void>, made of a QFuture of any type."""
     from cutienator.QtCore import QFuture
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     function = QtTaskTree.QThreadFunctionBase()
     self.assertIsNone(self._orSkip(lambda: function.storeFuture(QFuture())))
     engine = self._engine('store.qhc')

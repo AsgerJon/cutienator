@@ -4,19 +4,25 @@ QObjectData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save '__init__'
+#  and the refusal in 'dynamicMetaObject', written by hand on 2026-12-12, and
+#  'Limit', written by hand on 2026-12-13, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.desc import Field
+from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, CuteNum
+from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaObject
 
@@ -34,8 +40,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QObjectData that has a ritual and that Python can
-  call so far, 1 name in all: 'dynamicMetaObject'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  call so far, 1 name in all: 'dynamicMetaObject'. It can be made from
+  Python, in 1 way, written by hand; see '__init__'.
   The data members of Qt's QObjectData that Python can read are attributes,
   18 in all: 'q_ptr', 'parent', 'children', 'isWidget', 'blockSig',
   'wasDeleted', 'isDeletingChildren', 'sendChildEvents',
@@ -46,31 +52,58 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QObjectData::~QObjectData()': the destructor: Python never removes
-    a C++ QObjectData.
+  - Qt's 'QObjectData::~QObjectData()': the destructor: Python removes a C++
+    QObjectData it made by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 5 functions Qt declares: 2 forbidden. Qt's 'QObjectData()' of an
+  abstract class has a ritual written by hand, on a Cute++ class.
 
   What to expect
   --------------
 
-  - The C++ QObjectData is created at the first use, not by
-    'QObjectData(...)'.
+  - The C++ QObjectData 'QObjectData()' makes is made at once, of the Cute++
+    class CuteQObjectData, which fills in the one function Qt leaves open,
+    its destructor. Every pointer and bit of it starts as 0.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QObjectData.
-  - Each name of Qt's QObjectData that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Python removes a C++ QObjectData it made when the cute object goes, and
+    never one another class gave, as the one of a QObject.
   """
+
+  #  The enum Qt writes inside QObjectData without a name of its own, with
+  #  'CheckForParentChildLoopsWarnDepth = 4096'. The name 'Limit' is
+  #  cutienator's, not Qt's. C++ has no name for this enum: its name is a
+  #  name of QObjectData alone,
+  #  'QObjectData::CheckForParentChildLoopsWarnDepth'. PySide6 has no class
+  #  for it either: where it has such a name at all, as
+  #  'QGraphicsItem.UserType', it is a plain number. Here a name of an enum
+  #  is never a plain number, so the enum has a class as every other, and a
+  #  class needs a name (decided 2026-12-13). 'Limit' says what the number
+  #  is: how deep Qt follows the parents of an object before it warns of a
+  #  loop. As for every enum, 'QObjectData.CheckForParentChildLoopsWarnDepth'
+  #  is 'QObjectData.Limit.CheckForParentChildLoopsWarnDepth', the very same
+  #  member; Qt's documentation and C++ write only the first. The class
+  #  statement says 'invented=True', and 'QObjectData.Limit.isInvented()'
+  #  gives True; see ShortNameMeta. Written by hand on 2026-12-13; see
+  #  bin/dev_tooling/by_hand.txt.
+
+  class Limit(CuteNum, invented=True):
+    """
+    The enum Qt writes in QObjectData without a name, with the one name Qt
+    gives in it. The name 'Limit' is cutienator's own, not Qt's, and no
+    documentation of Qt has it; the comment over this class says why. As for
+    every enum, 'QObjectData.CheckForParentChildLoopsWarnDepth' is
+    'QObjectData.Limit.CheckForParentChildLoopsWarnDepth', the very same
+    member.
+    """
+
+    CheckForParentChildLoopsWarnDepth = Kee[int](4096)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,6 +120,10 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether Python made the C++ QObjectData, by 'QObjectData()', which
+  #  has no QDynamicMetaObjectData, so that 'dynamicMetaObject' refuses
+  #  where Qt would read through nullptr (by hand, 2026-12-12).
+  __made_by_python__ = False
 
   #  Public Variables
   #  The data members of Qt's QObjectData, each read and written by rituals
@@ -294,7 +331,20 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Optional[QMetaObject]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      Python made this QObjectData, by 'QObjectData()': its 'metaObject',
+      a QDynamicMetaObjectData, is nullptr, and Qt reads through it.
+      Written by hand on 2026-12-12.
     """
+    if self.__made_by_python__:
+      infoSpec = """Qt's 'QObjectData::dynamicMetaObject' reads the
+      QDynamicMetaObjectData of the object, and a QObjectData Python made
+      has none: Qt would read through nullptr."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  const QMetaObject *QObjectData::dynamicMetaObject() const
     address = self.uglySide.call(
         'ritual_ZNK11QObjectData17dynamicMetaObjectEv',
@@ -535,18 +585,38 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QObjectData::QObjectData()': the class is abstract, so C++ cannot
-    make one, and the Cute++ class does not fill in every function it leaves
-    open.
+    Makes a QObjectData, by Qt's 'QObjectData::QObjectData()'. Written by
+    hand on 2026-12-12, on the ritual written by hand
+    'ritual_ZN11QObjectDataC1Ev'.
+
+    Qt's QObjectData is abstract by its destructor alone, which it
+    declares '= 0' and defines all the same; so C++ makes one of a class
+    built on it that declares a destructor of its own, and so does the
+    ritual: the Cute++ class CuteQObjectData, which has nothing else. The
+    C++ object is made at once. Qt's constructor gives the pointers and
+    the bits no value; here every one of them starts as 0: 'q_ptr' and
+    'parent' are None, 'isWidget' and the other bits 0.
+
+    It is Python's own, removed by Qt's destructor when the cute object
+    goes. Qt makes the QObjectData of a QObject itself, of a class of its
+    own inner workings, and never takes one made so.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobjectdata.html
     """
-    raise NotImplementedError(
-        "'QObjectData.__init__' has no cute function yet. Qt's "
-        "'QObjectData::QObjectData()': the class is abstract, so C++ cannot "
-        "make one, and the Cute++ class does not fill in every function it "
-        "leaves open.")
+    #  QObjectData::QObjectData() = default, of the Cute++ class
+    self._noteCreation(QObjectData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QObjectDataC1Ev',
+    ))
+    #  Made at once, and made Python's own here: the class names no
+    #  '__delete_ritual__', since a C++ QObjectData another class hands out
+    #  by its address is not Python's to remove.
+    #  QObjectData::~QObjectData(), virtual: it runs that of the Cute++
+    #  class, then Qt's.
+    self.uglySide.setDeleteRitual('ritual_ZN11QObjectDataD1Ev')
+    self.__made_by_python__ = True
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

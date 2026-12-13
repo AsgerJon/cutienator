@@ -4,7 +4,9 @@ QDesignerDnDItemInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractdnditem.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractdnditem.h, Qt 6.12.0. Changes made here are lost,
+#  save '__doc__', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -57,6 +59,16 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerDnDItemInterface.
+  - A class of a program built on QDesignerDnDItemInterface cannot write
+    'domUi' anew, and is refused when it does, as '__virtual_left_out__'
+    says: it gives a 'DomUI', the XML of a .ui file, a class of Qt's
+    private header 'ui4_p.h', which Qt keeps out of its public API, and
+    cutienator covers that alone, since 2026-12-08. On an object Python
+    made, Qt's 'domUi()' gives no object. The Cute++ class takes a Python
+    function for it, taking the DomUI back as its address. Two roads would
+    cover it, neither taken: the DomUI as its address, a whole number, as
+    a Vulkan handle is one, 'memory' in '__virtual_functions__'; or a cute
+    DomUI on 'ui4_p.h', which Qt's public API alone rules out.
   """
 
   #  The enums Qt writes inside QDesignerDnDItemInterface, each a class in

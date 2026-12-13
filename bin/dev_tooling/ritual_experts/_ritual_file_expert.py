@@ -14,7 +14,7 @@ from .. import HeaderFolder, HeaderReader
 from . import CppText, RitualExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Tuple
+  from typing import Any, Dict, List, Set, Tuple
 
   Record = Dict[str, Any]
 
@@ -27,6 +27,11 @@ class RitualFileExpert(RitualExpert):
   from Qt's source, the Cute++ classes, and each ritual under the Qt
   function it calls; see 'getRitualText' and 'getSigilText'. Nothing is
   written to a file here; 'RitualGenerator.write' does that.
+
+  A header file no Qt installs, as those of QtWaylandCompositorQtShell,
+  a part Qt builds as a QML plugin alone, is not pulled in by its name:
+  Qt's text of it stands in the place of that line; see
+  '_writeUninstalled'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,17 +85,52 @@ class RitualFileExpert(RitualExpert):
   def findRitualAt(cls, lines: List[str], lineNumber: int) -> str:
     """
     Gives the name of the ritual a line of the text of a ritual file
-    belongs to, the first line being 1: the last ritual whose own line,
-    as 'writeRitual' writes it, stands at or before it. '' for a line
-    before every ritual: a line pulling a file in, code taken from Qt's
-    source, or a Cute++ class.
+    belongs to, the first line being 1: the ritual whose whole text
+    holds it, from the first '#if' line over it, as
+    'ConditionExpert.wrapInConditions' writes them, through its comment
+    and its 'extern "C"' line, its own line as 'writeRitual' writes it,
+    and its body, to the last '#endif' line under it. So a line of the
+    '#if' lines over a ritual is that ritual's, not the one above it.
+    A ritual a hand wrote with the type it gives on a line of its own,
+    between its 'extern "C"' line and its name, is found as well.
+    '' for a line of no ritual: a line pulling a file in, code taken
+    from Qt's source, a Cute++ class, or a line between rituals.
     """
-    found = ''
-    for line in lines[:max(lineNumber, 0)]:
+    if not 0 < lineNumber <= len(lines):
+      return ''
+    index = lineNumber - 1
+    for at, line in enumerate(lines):
       match = cls.__ritual_line__.match(line)
-      if match is not None:
-        found = match.group(1)
-    return found
+      if match is None:
+        continue
+      start = at
+      if match.start(1) == 0 and start > 1 and (
+          lines[start - 2].startswith('extern "C"')):
+        #  The type it gives, on the line above its name.
+        start -= 1
+      while start > 0 and cls._isAboveRitual(lines, start - 1):
+        start -= 1
+      end = at
+      while end < len(lines) - 1 and lines[end].rstrip() != '}':
+        end += 1
+      while end < len(lines) - 1 and lines[end + 1].startswith('#endif'):
+        end += 1
+      if start <= index <= end:
+        return match.group(1)
+      if index < start:
+        return ''
+    return ''
+
+  @staticmethod
+  def _isAboveRitual(lines: List[str], index: int) -> bool:
+    """Says whether a line stands right over a ritual as part of it: its
+    comment, its 'extern "C"' line, an '#if' line over it, or a line an
+    '#if' line goes on in after a backslash."""
+    line = lines[index]
+    if line.startswith(('//', 'extern "C"', '#if')):
+      return True
+    return index > 0 and lines[index - 1].rstrip().endswith('\\') and (
+        line.strip() != '')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,8 +143,18 @@ class RitualFileExpert(RitualExpert):
   __not_common_start__ = '#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER'
   __not_common_end__ = '#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER'
   #  The line of a ritual's own name, as 'writeRitual' writes it: at
-  #  the edge, the type it gives, its name and the bracket.
-  __ritual_line__ = re.compile(r'^[A-Za-z_][^/#]*?\b(ritual_\w+)\(')
+  #  the edge, the type it gives, its name and the bracket; or, as a
+  #  hand wrote some, its name and the bracket alone, at the edge.
+  __ritual_line__ = re.compile(
+      r'^(?:[A-Za-z_][^/#]*?\b)?(ritual_\w+)\(')
+  #  A line pulling in a header file of a part by its name, as '#include
+  #  <QtWaylandCompositorQtShell/qwaylandqtshell.h>'; and one pulling in
+  #  a file beside the one it stands in, as '#include "qfoo.h"'.
+  __part_include__ = re.compile(r'^\s*#\s*include\s*<(Qt\w+)/([^>]+)>')
+  __near_include__ = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
+  #  For each part asked of '_isPluginAlone', whether Qt builds it as a
+  #  QML plugin alone, so that no Qt installs its header files.
+  __plugin_alone__ = dict()  # type: Dict[str, bool]
 
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,6 +322,9 @@ class RitualFileExpert(RitualExpert):
       includeLines.extend((
           self.__not_common_start__, *copyExpert.getSourceIncludes(),
           self.__not_common_end__))
+    #  A header file no Qt installs, as those of a part Qt builds as a
+    #  QML plugin alone, stands here as Qt's text of it.
+    includeLines = self._writeUninstalled(includeLines)
     conditions = conditionExpert.getFileConditions()
     #  A switch another part has, asked by an '#if' of the file, as
     #  'QT_CONFIG(http)' of QtNetwork in a file of QtHttpServer, is
@@ -293,10 +346,12 @@ class RitualFileExpert(RitualExpert):
       if privateLine:
         asked.append(privateLine)
       opening = [
-          *switchLines, *asked, *('#if %s' % one for one in conditions)]
+          *self._writeUninstalled([*switchLines, *asked]),
+          *('#if %s' % one for one in conditions)]
       blocks[0] = '\n'.join((blocks[0], *opening, *includeLines))
     else:
-      blocks[0] = '\n'.join((blocks[0], *switchLines, *includeLines))
+      blocks[0] = '\n'.join((
+          blocks[0], *self._writeUninstalled(switchLines), *includeLines))
     if copyExpert.getSourceText():
       blocks.append(copyExpert.getSourceText())
     ownClass = cuteExpert.writeOwnClass(owned)
@@ -425,6 +480,141 @@ class RitualFileExpert(RitualExpert):
       partName = 'QtCore'
     return '#include <%s/private/%s>' % (
         partName, HeaderFolder.getPrivateGlobalHeader(partName))
+
+  @classmethod
+  def _isPluginAlone(cls, partName: str) -> bool:
+    """
+    Says whether Qt builds a part as a QML plugin alone: in Qt's source
+    its module is a 'qt_internal_add_qml_module' whose 'PLUGIN_TARGET'
+    is the module itself, as that of QtWaylandCompositorQtShell
+    ('qtwayland/src/imports/compositor-extensions/qtshell'). Qt builds
+    no library of such a part and installs none of its header files:
+    only the plugin, in its QML folder, which offers the functions of
+    the classes the part exports. False for a part the header folder
+    knows no folder of, as no part of Qt's source.
+
+    Read from the 'CMakeLists.txt' of the part once, and kept.
+    """
+    if partName in cls.__plugin_alone__:
+      return cls.__plugin_alone__[partName]
+    folder = HeaderReader.getHeaderFolder()
+    found = False
+    if partName in folder.getPartNames():
+      listPath = os.path.join(
+          folder.getPartFolder(partName), 'CMakeLists.txt')
+      commands = ()  # type: Any
+      if os.path.isfile(listPath):
+        with open(listPath) as file:
+          commands = HeaderFolder._readCommands(file.read())
+      for word, arguments in commands:
+        words = arguments.split()
+        if word != 'qt_internal_add_qml_module' or not words:
+          continue
+        if 'Qt%s' % words[0] != partName:
+          continue
+        plugin = re.search(r'\bPLUGIN_TARGET\s+(\S+)', arguments)
+        found = plugin is not None and plugin.group(1) == words[0]
+    cls.__plugin_alone__[partName] = found
+    return found
+
+  def _writeUninstalled(self, lines: List[str]) -> List[str]:
+    """
+    Gives the lines pulling in header files of the ritual file, each
+    line naming a header file no Qt installs, as '#include
+    <QtWaylandCompositorQtShell/qwaylandqtshell.h>', given as Qt's text
+    of that file in its place, taken from the header folder made from
+    Qt's source. Those are the header files of a part Qt builds as a
+    QML plugin alone; see '_isPluginAlone'. The text stays with the
+    ritual file, out of the common header 'Summon' makes. A header file
+    the text pulls in that no Qt installs either is given as its text
+    in its place too; each once. Every other line comes back as it is.
+
+    Raises
+    ------
+
+    LookupError
+      A line names a header file Qt keeps apart, as one in a folder
+      'private', of such a part: no ritual file pulls one in, and no Qt
+      installs it.
+
+    FileNotFoundError
+      The header folder has no file of the name a line gives.
+    """
+    written = []  # type: List[str]
+    seen = set()  # type: Set[str]
+    for line in lines:
+      named = self.__part_include__.match(line)
+      if named is None or not self._isPluginAlone(named.group(1)):
+        written.append(line)
+        continue
+      text = self._readUninstalled(named.group(1), named.group(2), seen)
+      if not text:
+        continue
+      written.extend((
+          self.__not_common_start__,
+          "//  Qt's '%s/%s', which no Qt installs: Qt builds %s as a QML"
+          % (named.group(1), named.group(2), named.group(1)),
+          '//  plugin alone. The text of the header folder made from',
+          "//  Qt's source, as Qt's file has it:",
+          *text,
+          "//  The end of Qt's '%s/%s'." % named.groups(),
+          self.__not_common_end__,
+      ))
+    return written
+
+  def _readUninstalled(
+      self, partName: str, name: str, seen: Set[str]) -> List[str]:
+    """
+    Gives the lines of the header file 'name' of a part Qt builds as a
+    QML plugin alone, as the header folder made from Qt's source has
+    it, with each line pulling in another header file of such a part
+    given as that file's lines in its place; nothing for a file given
+    already, whose guard would leave it out. See '_writeUninstalled'.
+    """
+    if name.startswith('private/') or '/private/' in name or (
+        name.endswith('_p.h')):
+      infoSpec = """A ritual file would pull in '%s/%s', a header file
+      Qt keeps apart, of %s, which Qt builds as a QML plugin alone: no
+      Qt installs it, and no ritual file pulls in a header file Qt keeps
+      apart (his ruling of 2026-12-08, Qt's public API alone)."""
+      info = infoSpec % (partName, name, partName)
+      raise LookupError(' '.join(info.split()))
+    path = os.path.join(
+        HeaderReader.getHeaderFolder().getFolder(), partName, name)
+    if not os.path.isfile(path):
+      infoSpec = """A ritual file would pull in '%s/%s', of %s, which Qt
+      builds as a QML plugin alone, and the header folder has no such
+      file: '%s'."""
+      info = infoSpec % (partName, name, partName, path)
+      raise FileNotFoundError(' '.join(info.split()))
+    real = os.path.realpath(path)
+    if real in seen:
+      return []
+    seen.add(real)
+    with open(path) as file:
+      text = file.read()
+    lines = []  # type: List[str]
+    for line in text.rstrip('\n').split('\n'):
+      named = self.__part_include__.match(line)
+      near = self.__near_include__.match(line)
+      if named is not None and self._isPluginAlone(named.group(1)):
+        lines.extend(
+            self._readUninstalled(named.group(1), named.group(2), seen))
+        continue
+      if near is not None:
+        #  A file beside it in Qt's source, of the same part, as Qt's
+        #  build finds it.
+        beside = os.path.join(os.path.dirname(real), near.group(1))
+        if not os.path.isfile(beside):
+          infoSpec = """Qt's '%s/%s' pulls in '%s', which is not beside
+          it in Qt's source: '%s'."""
+          info = infoSpec % (partName, name, near.group(1), beside)
+          raise FileNotFoundError(' '.join(info.split()))
+        lines.extend(self._readUninstalled(
+            partName, os.path.basename(near.group(1)), seen))
+        continue
+      lines.append(line)
+    return lines
 
   def writeRitual(self, plan: Record, body: List[str]) -> str:
     """

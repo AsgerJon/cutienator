@@ -3,7 +3,7 @@ The 'cutienator.QtWaylandCompositor' package provides the cute classes
 of the part of Qt named QtWaylandCompositor, under the name PySide6 has
 for it.
 
-  from cutienator.QtWaylandCompositor import QWaylandBufferRef, QWaylandOutputModePrivate
+  from cutienator.QtWaylandCompositor import QWaylandBufferRef
 
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
@@ -78,7 +78,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_wayland_compositor_extension import QWaylandCompositorExtension
   from ._q_wayland_destroy_listener import QWaylandDestroyListener
   from ._q_wayland_keymap import QWaylandKeymap
-  from ._q_wayland_quick_shell_integration import QWaylandQuickShellIntegration
+  from ._q_wayland_quick_shell_integration import (
+      QWaylandQuickShellIntegration)
   from ._q_wayland_resource import QWaylandResource
   from ._q_wayland_shell import QWaylandShell
   from ._q_wayland_client import QWaylandClient
@@ -89,12 +90,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_wayland_seat import QWaylandSeat
   from ._q_wayland_compositor import QWaylandCompositor
   from ._q_wayland_drag import QWaylandDrag
-  from ._q_wayland_idle_inhibit_manager_v1 import QWaylandIdleInhibitManagerV1
+  from ._q_wayland_idle_inhibit_manager_v1 import (
+      QWaylandIdleInhibitManagerV1)
   from ._q_wayland_input_method_control import QWaylandInputMethodControl
   from ._q_wayland_keyboard import QWaylandKeyboard
   from ._q_wayland_pointer import QWaylandPointer
   from ._q_wayland_qt_text_input_method import QWaylandQtTextInputMethod
-  from ._q_wayland_qt_text_input_method_manager import QWaylandQtTextInputMethodManager
+  from ._q_wayland_qt_text_input_method_manager import (
+      QWaylandQtTextInputMethodManager)
   from ._q_wayland_qt_window_manager import QWaylandQtWindowManager
   from ._q_wayland_quick_compositor import QWaylandQuickCompositor
   from ._q_wayland_quick_output import QWaylandQuickOutput
@@ -110,7 +113,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_wayland_quick_item import QWaylandQuickItem
   from ._q_wayland_quick_xdg_output_v1 import QWaylandQuickXdgOutputV1
   from ._q_wayland_shell_surface import QWaylandShellSurface
-  from ._q_wayland_quick_shell_surface_item import QWaylandQuickShellSurfaceItem
+  from ._q_wayland_quick_shell_surface_item import (
+      QWaylandQuickShellSurfaceItem)
   from ._q_wayland_ivi_application import QWaylandIviApplication
   from ._q_wayland_ivi_surface import QWaylandIviSurface
   from ._q_wayland_wl_shell import QWaylandWlShell
@@ -119,10 +123,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_wayland_xdg_popup import QWaylandXdgPopup
   from ._q_wayland_xdg_toplevel import QWaylandXdgToplevel
   from ._q_wayland_xdg_shell import QWaylandXdgShell
-  from ._q_wayland_xdg_decoration_manager_v1 import QWaylandXdgDecorationManagerV1
+  from ._q_wayland_xdg_decoration_manager_v1 import (
+      QWaylandXdgDecorationManagerV1)
 else:
-  #  Where each class is: the file that is brought in the first
-  #  time the class is asked for.
+  #  The namespace of Qt this package stands for, as Qt writes it; '' for a
+  #  part of Qt that has no namespace of its own name.
+  __qt_space__ = ''
+  #  Where each class is: the file that is brought in the first time the
+  #  class is asked for.
   __class_files__ = {
       'QWaylandBufferRef': '_q_wayland_buffer_ref',
       'QWaylandOutputMode': '_q_wayland_output_mode',
@@ -147,7 +155,8 @@ else:
       'QWaylandKeyboard': '_q_wayland_keyboard',
       'QWaylandPointer': '_q_wayland_pointer',
       'QWaylandQtTextInputMethod': '_q_wayland_qt_text_input_method',
-      'QWaylandQtTextInputMethodManager': '_q_wayland_qt_text_input_method_manager',
+      'QWaylandQtTextInputMethodManager':
+          '_q_wayland_qt_text_input_method_manager',
       'QWaylandQtWindowManager': '_q_wayland_qt_window_manager',
       'QWaylandQuickCompositor': '_q_wayland_quick_compositor',
       'QWaylandQuickOutput': '_q_wayland_quick_output',
@@ -172,40 +181,69 @@ else:
       'QWaylandXdgPopup': '_q_wayland_xdg_popup',
       'QWaylandXdgToplevel': '_q_wayland_xdg_toplevel',
       'QWaylandXdgShell': '_q_wayland_xdg_shell',
-      'QWaylandXdgDecorationManagerV1': '_q_wayland_xdg_decoration_manager_v1',
+      'QWaylandXdgDecorationManagerV1':
+          '_q_wayland_xdg_decoration_manager_v1',
   }
-  #  The name each class of the part goes by where it is not the
-  #  name of its class statement, by its file and its qualified
-  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
-  __late_names__ = {
-  }
+  #  Where each enumerating class is, the same way, and each name Qt has for
+  #  the combinations of one.
+  __enumerating_files__ = {}
+  #  The enumerating class of each member that C++ has as a name of this
+  #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
+  #  'Qt::AlignmentFlag'.
+  __member_classes__ = {}
+  #  The namespaces right inside this package, each a package of its own.
+  __space_packages__ = ()
+  #  The same namespace in the other parts of Qt that write in it: a name
+  #  this package does not hold is asked of theirs.
+  __also_in__ = ()
+  #  The name each class of the package goes by where it is not the name of
+  #  its class statement, by its file and its qualified name, as a 'WAIT'
+  #  names it; see 'MetaCute.getLateName'.
+  __late_names__ = {}
 
 
   def __getattr__(name: str) -> Any:
     """
-    Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtWaylandCompositor import QWaylandXdgDecorationManagerV1'. Python calls
-    this for a name the package does not hold yet. The file of the
-    class is brought in, which brings in the files that class needs
-    and no others, and the class is kept here for the next time.
+    Brings in a name of this package the first time it is asked for, as by
+    'from cutienator.QtWaylandCompositor import QWaylandBufferRef'. Python
+    calls this for a name the package does not hold yet. A class is brought
+    in with its file, which brings in the files that class needs and no
+    others. A namespace is a package of its own. A member of an enumerating
+    class is taken from that class: C++ has it as a name of the package
+    itself. What this gives is kept here for the next time.
 
     Raises
     ------
 
     AttributeError
-      The part has no class of that name.
+      The package has nothing of that name.
     """
-    try:
+    if name in __space_packages__:
+      value = importlib.import_module('.%s' % name, __name__)
+    elif name in __class_files__:
       fileName = __class_files__[name]
-    except KeyError:
-      infoSpec = """module '%s' has no attribute '%s'"""
-      raise AttributeError(infoSpec % (__name__, name)) from None
-    module = importlib.import_module('.%s' % fileName, __name__)
-    value = getattr(module, name)
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __enumerating_files__:
+      fileName = __enumerating_files__[name]
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __member_classes__:
+      value = getattr(__getattr__(__member_classes__[name]), name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name)) from None
     globals()[name] = value
     return value
 
 
   def __dir__() -> List[str]:
-    """Names every class of the part, brought in or not."""
+    """Names everything of the package, brought in or not."""
     return [*__all__]

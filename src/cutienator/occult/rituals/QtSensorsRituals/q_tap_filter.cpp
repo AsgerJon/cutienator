@@ -1,7 +1,67 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtSensors/qtapsensor.h, Qt 6.12.0. Changes made here are lost.
+//  QtSensors/qtapsensor.h, Qt 6.12.0. Changes made here are lost, save
+//  CuteQTapFilter, ritual_ZN10QTapFilterC1Ev and ritual_take_QTapFilter,
+//  written by hand on 2026-12-12 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtSensors/qtapsensor.h>
 #include <QtCore/qmetatype.h>
+#include <cstring>
+
+//  A QTapFilter that Python can take functions over in. Every QTapFilter
+//  Python makes is one. Each function below asks the Python function handed
+//  over for it, and runs Qt's own without one. Written by hand on
+//  2026-12-12, as RitualGenerator wrote no Cute++ class for QTapFilter; see
+//  bin/dev_tooling/by_hand.txt. Qt's own 'filter(QSensorReading *)',
+//  private, hands each reading on to 'filter(QTapReading *)', which takes
+//  the Python function; so 'take' says yes to the key of QSensorFilter's
+//  'filter' as well, and keeps nothing for it.
+typedef bool (*CuteQTapFilterCall0)(const void *, QTapReading *, int *);
+typedef void (*CuteQTapFilterCall1)(const void *, QSensor *, int *);
+class CuteQTapFilter : public QTapFilter {
+public:
+  using QTapFilter::QTapFilter;
+  void *taken[2] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN10QTapFilter6filterEP11QTapReading")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN13QSensorFilter9setSensorEP7QSensor")) {
+      taken[1] = call;
+      return true;
+    }
+    //  Qt's own private override hands the reading on to the
+    //  function above.
+    if (!std::strcmp(key, "_ZN13QSensorFilter6filterEP14QSensorReading"))
+      return true;
+    return false;
+  }
+
+  //  bool QTapFilter::filter(QTapReading *reading)
+  bool filter(QTapReading *reading) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQTapFilterCall0 cuteCall =
+          reinterpret_cast<CuteQTapFilterCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, reading, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
+  //  void QSensorFilter::setSensor(QSensor *sensor)
+  void setSensor(QSensor *sensor) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQTapFilterCall1 cuteCall =
+          reinterpret_cast<CuteQTapFilterCall1>(taken[1]);
+      cuteCall(this, sensor, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QSensorFilter::setSensor(sensor);
+  }
+};
 
 //  bool QTapFilter::filter(QTapReading *reading)
 extern "C" Q_DECL_EXPORT
@@ -17,6 +77,24 @@ bool ritual_ZN10QTapFilter6filterEP14QSensorReading(
     QTapFilter *self,
     QSensorReading *reading) {
   return static_cast<QSensorFilter *>(self)->filter(reading);
+}
+
+//  QTapFilter::QTapFilter(), the constructor the compiler writes itself;
+//  written by hand on 2026-12-12: every QTapFilter Python makes is a
+//  CuteQTapFilter
+extern "C" Q_DECL_EXPORT
+QTapFilter *ritual_ZN10QTapFilterC1Ev() {
+  return new CuteQTapFilter();
+}
+
+//  a Python function taken by a CuteQTapFilter, for the function named by
+//  the key; written by hand on 2026-12-12
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QTapFilter(
+    QTapFilter *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQTapFilter *>(self)->take(key, call);
 }
 
 //  the QMetaType of QTapFilter, as QMetaType::fromType gives it

@@ -6,7 +6,8 @@ QLatin1String binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qlatin1stringview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05, and '_findTokenNeedle', 'arg', 'tokenize', written
+#  hand on 2026-12-05 (the docstrings of the last four again on
+#  2026-12-12), and '_findTokenNeedle', 'arg', 'tokenize', written
 #  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2945,58 +2946,118 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::crbegin() const': gives an
-    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QLatin1String::crbegin() const': gives
+    'QLatin1String::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QLatin1String.const_reverse_iterator', written inside QLatin1String as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK13QLatin1String7crbeginEv', and the one removing what it
+    gives, 'ritual_drop_QLatin1String__QLatin1String_const_reverse_iterator',
+    are built already.
     """
     raise NotImplementedError(
         "'QLatin1String.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::crbegin() const': gives an "
-        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QLatin1String::crbegin() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QLatin1String.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::crend() const': gives an
-    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QLatin1String::crend() const': gives
+    'QLatin1String::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QLatin1String.const_reverse_iterator', written inside QLatin1String as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK13QLatin1String5crendEv', and the one removing what it gives,
+    'ritual_drop_QLatin1String__QLatin1String_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QLatin1String.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::crend() const': gives an "
-        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QLatin1String::crend() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QLatin1String.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::rbegin() const': gives an
-    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QLatin1String::rbegin() const': gives
+    'QLatin1String::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QLatin1String.const_reverse_iterator', written inside QLatin1String as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK13QLatin1String6rbeginEv', and the one removing what it gives,
+    'ritual_drop_QLatin1String__QLatin1String_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QLatin1String.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::rbegin() const': gives an "
-        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QLatin1String::rbegin() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QLatin1String.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QLatin1String::rend() const': gives an
-    iterator of C++, 'QLatin1String::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QLatin1String::rend() const': gives
+    'QLatin1String::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QLatin1String.const_reverse_iterator', written inside QLatin1String as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK13QLatin1String4rendEv', and the one removing what it gives,
+    'ritual_drop_QLatin1String__QLatin1String_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QLatin1String.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QLatin1String::rend() const': gives an "
-        "iterator of C++, 'QLatin1String::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QLatin1String::rend() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QLatin1String.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @overload(object)
   @overload(object, Qt.SplitBehavior)

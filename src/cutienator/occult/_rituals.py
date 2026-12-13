@@ -4,24 +4,30 @@ rituals."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import atexit
 import ctypes
 import glob
 import json
 import os
 import re
 import sys
+import threading
+import weakref
 from concurrent.futures import ThreadPoolExecutor
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
 
-from . import Summon, System
+from . import Linux, Summon, System
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
 
   Paths = Tuple[str, ...]
   Sigil = Tuple[str, ...]
+  #  Each place of a ritual taking a whole number: its index among the
+  #  arguments, its word, and the lowest and highest number it takes.
+  NumberChecks = Tuple[Tuple[int, str, int, int], ...]
 
 
 class Rituals:
@@ -85,6 +91,8 @@ class Rituals:
     part is joined to.
   - 'getTargetFile': 'libcutienator_QtCore.so' beside that folder for
     'QtCore', and the same for each part.
+  - 'getQtQmlFolder': where Qt keeps its QML modules, where the plugin
+    of a part Qt builds as a QML plugin alone is found.
   - 'getQtSharedObjects': the Qt shared objects the rituals call into.
 
   The words of a sigil
@@ -96,7 +104,10 @@ class Rituals:
   - 'text': Qt's QString. It crosses as a plain 'str', both ways. For
     the call a C++ QString is made from the 'str', and removed again
     when the ritual has run. A QString coming back is read into a 'str'
-    and removed.
+    and removed. It also goes in as 'None', for the null QString of
+    Qt's own 'QString()': what a cute function hands on for text left
+    out where Qt's default is a null QString, which Qt tells apart from
+    the empty text '', as 'QTranslator::load' does.
   - 'chars': text as C has it. It goes in as 'bytes', or 'None'. It
     comes back as the address of its first character, an 'int', or
     'None' for no address, since C's text may hold zero bytes and only
@@ -109,12 +120,14 @@ class Rituals:
   --------------
 
   - Nothing is compiled unless 'summon' is called. 'callFrom' refuses to
-    run when the target file of the part is missing.
+    run when the target file of the part is missing, with
+    'NotImplementedError' saying why it was not built.
   - The target file of a part is opened at the first ritual of that
     part that is called, once.
-  - A ritual that no sigil file lists raises 'LookupError' naming it,
-    and so does one that several parts list and the part it is seen
-    from sees none of.
+  - A ritual that no sigil file lists raises 'NotImplementedError'
+    naming it: cutienator ships none of that name. One that several
+    parts list and the part it is seen from sees none of raises
+    'LookupError'.
   - A ritual a sigil file lists and the target file of its part does
     not offer is one the Qt of this machine has no function for: its
     ritual file has it between Qt's own '#if' lines, and they do not
@@ -123,9 +136,13 @@ class Rituals:
     'getMissing'. So does a ritual 'summon' left out because the
     compiler or the linker refused it on this machine, with what they
     said; see 'getLeftOut'.
-  - Anything but a 'str' in the place of text is refused here, with
-    'TypeException'. No other wrong argument is caught here. C++ takes
-    what it is given, and a wrong address ends the whole program.
+  - Anything but a 'str' or 'None' in the place of text is refused
+    here, with 'TypeException'. A whole number in the place of a number
+    C++ keeps in fewer bits than it needs, as 2 ** 32 + 7 for an 'int',
+    is refused with 'OverflowError', where 'ctypes' would cut it down
+    without a word; see '_checkNumbers'. No other wrong argument is
+    caught here. C++ takes what it is given, and a wrong address ends
+    the whole program.
   - Qt calls some functions itself while a ritual runs, as 'paintEvent'
     while 'app.exec()' runs, and such a function may be one a class of
     a program wrote in Python. An exception raised in it cannot travel
@@ -173,6 +190,21 @@ class Rituals:
       'float': ctypes.c_float,
       'double': ctypes.c_double,
   }  # type: Dict[str, Any]
+  #  The words of a sigil for whole numbers, which 'ctypes' cuts down to
+  #  the bits C++ keeps them in without a word. See '_checkNumbers'.
+  __whole_words__ = (
+      'signed char', 'unsigned char', 'short', 'unsigned short', 'int',
+      'unsigned int', 'long', 'unsigned long', 'long long',
+      'unsigned long long', 'size_t',
+  )
+  #  For each of them, the lowest and the highest number it takes, or
+  #  None until first asked for. See '_getWholeBounds'.
+  __whole_bounds__ = None  # type: Optional[Dict[str, Tuple[int, int]]]
+  #  For each ritual run, under its part and its name: the places its
+  #  sigil takes a whole number in, with their bounds, worked out at its
+  #  first call and kept, so that a call looks them up and no more. See
+  #  '_createNumberChecks'.
+  __number_checks__ = dict()  # type: Dict[Tuple[str, str], NumberChecks]
 
   #  The four rituals of Qt's QString that a 'str' crosses by: the one
   #  making a QString from letters, the two reading one, and the one
@@ -198,25 +230,59 @@ class Rituals:
   __cute_parts__ = None  # type: Optional[Paths]
 
   #  The ritual of Qt's 'QCoreApplication::exit(int)', which tells the
-  #  loop of events to stop. See 'keepException'.
+  #  loop of events of the application's thread to stop. See
+  #  'keepException'.
   __loop_stop_ritual__ = 'ritual_ZN16QCoreApplication4exitEi'
   #  Qt's 'QThread::currentThread()' and 'QThread::loopLevel()', asking
   #  whether a loop runs before it is told to stop.
   __thread_ritual__ = 'ritual_ZN7QThread13currentThreadEv'
   __loop_level_ritual__ = 'ritual_ZNK7QThread9loopLevelEv'
+  #  Qt's 'QCoreApplication::instance()' and 'QObject::thread()', asking
+  #  whether this thread is the application's, whose loop 'exit' stops;
+  #  and 'QThread::exit(int)', which stops the loop of any other thread.
+  __application_ritual__ = 'ritual_ZN16QCoreApplication8instanceEv'
+  __object_thread_ritual__ = 'ritual_ZNK7QObject6threadEv'
+  __thread_stop_ritual__ = 'ritual_ZN7QThread4exitEi'
 
   #  The exception a Python function raised while Qt was calling it,
   #  until it is raised where Python was. Kept on 'Rituals' itself and
-  #  read off it by name, since a program has one. See 'keepException'.
+  #  read off it by name, since a program has one, whichever thread Qt
+  #  called the function in. See 'keepException'.
   __kept_exception__ = None  # type: Optional[BaseException]
+  #  Held while the exception kept is looked at and kept or let go, so
+  #  that two threads never both find none kept and keep one each.
+  __kept_lock__ = threading.RLock()
+  #  Whether the exception kept is raised as Python ends, when Python
+  #  never came back from a ritual to raise it; see 'keepException'.
+  __kept_at_exit__ = False
+  #  The code a 'weakref.finalize' runs as it calls back. A ritual a
+  #  finalizer calls, as a delete ritual, does not raise the exception
+  #  kept: Python would only print it there, and drop it. See
+  #  '_raiseKept'.
+  __finalizer_code__ = weakref.finalize.__call__.__code__
 
-  #  What a Python function called by Qt gave back last. See 'keepGiven'.
-  __kept_given__ = None  # type: Any
+  #  What a Python function called by Qt gave back last in each thread,
+  #  under the number 'threading.get_ident' gives that thread. See
+  #  'keepGiven'.
+  __kept_given__ = dict()  # type: Dict[int, Any]
+  #  Of those threads, each one Python started, under its number: when
+  #  it has ended, what it gave is let go of. See '_dropEndedGiven'.
+  __given_threads__ = dict()  # type: Dict[int, threading.Thread]
+  #  Held while a value is kept, and those of ended threads let go of,
+  #  so that a thread letting go of what an ended thread gave never lets
+  #  go of what a new thread of the same number gave meanwhile. It is not
+  #  held while a value is let go of, as the value's finalizer may wait
+  #  for another thread that gives one. One the thread holding it may
+  #  take again: Python may collect garbage at any line, and run there a
+  #  finalizer that calls a ritual, and Qt a Python function giving a
+  #  value.
+  __given_lock__ = threading.RLock()
 
-  #  Where the bytes go that rituals are handed while a cute object
-  #  makes its C++ object, so that they live as long as that object; or
-  #  None while no cute object is making one. See 'keepBytesIn'.
-  __bytes_keeper__ = None  # type: Optional[List[Any]]
+  #  For each thread in which a cute object makes its C++ object, under
+  #  the number 'threading.get_ident' gives it: where the bytes go that
+  #  rituals are handed meanwhile, so that they live as long as that
+  #  object. A thread making none has no entry. See 'keepBytesIn'.
+  __bytes_keepers__ = dict()  # type: Dict[int, List[Any]]
 
   #  The sigils of the sigil files of each part, under the name of each
   #  ritual, or None until they are read; the parts whose sigil files
@@ -230,6 +296,11 @@ class Rituals:
   #  The parts each part of Qt needs, as Qt's own files name them; see
   #  'getQtDependencies'.
   __qt_dependencies__ = None  # type: Optional[Dict[str, Paths]]
+  #  The folder where Qt keeps its QML modules, or None until first asked
+  #  for; and, of each part Qt builds as a QML plugin alone, the plugin
+  #  found there, or None until first asked for. See '_findQmlPlugin'.
+  __qt_qml_folder__ = None  # type: Optional[str]
+  __qml_plugins__ = None  # type: Optional[Dict[str, str]]
 
   #  The key of the sigil files that names the parts a part sees first.
   __parts_first_key__ = 'parts first'
@@ -448,8 +519,10 @@ class Rituals:
     the same order: its shared object, or its static library for a
     part Qt builds as one, as ActiveQt's 'QtAxContainer', is in the
     folder where Qt keeps them, or, for a part of header files alone
-    as QtUiPlugin, its folder of header files is in Qt's header folder.
-    The ritual files of the others are not built here.
+    as QtUiPlugin, its folder of header files is in Qt's header folder;
+    or, for a part Qt builds as a QML plugin alone, as
+    QtWaylandCompositorQtShell, its plugin is in Qt's QML folder; see
+    '_findQmlPlugin'. The ritual files of the others are not built here.
     """
     try:
       headers = Summon.getQtHeaderFolder()
@@ -461,6 +534,8 @@ class Rituals:
     for part in cls.getRitualParts():
       if cls._findQtFile(part) is not None:
         found.append(part)
+      elif cls._findQmlPlugin(part) is not None:
+        found.append(part)
       elif headers is not None and os.path.isdir(
           os.path.join(headers, part)):
         found.append(part)
@@ -470,7 +545,8 @@ class Rituals:
   def _findQtFile(cls, part: str) -> Optional[str]:
     """Gives the path of the file of a part of Qt the linker is
     handed: its shared object, else its static library, or None when
-    this machine has neither."""
+    this machine has neither. A part Qt builds as a QML plugin alone has
+    neither: its plugin is joined otherwise; see '_findQmlPlugin'."""
     folder = Summon.getQtSharedObjectFolder()
     system = System.getHere()
     for name in (system.getQtFileName(part),
@@ -480,20 +556,106 @@ class Rituals:
         return path
     return None
 
+  @classmethod
+  def getQtQmlFolder(cls) -> str:
+    """
+    Gives the folder where Qt keeps its QML modules, as
+    '/usr/lib/qt6/qml', each in a folder of its own with its 'qmldir'.
+
+    Found for you, the first time it is asked for: 'qmake6' says it, as
+    'QT_INSTALL_QML'. Where 'qmake6' is not there, as on a machine with
+    Qt and without its development files, it is the folder 'qml' beside
+    the folder of Qt's shared objects, where Qt's own installer puts it,
+    as '~/Qt/6.12.0/gcc_64/qml'; that folder need not be there.
+
+    Raises
+    ------
+
+    FileNotFoundError
+      No Qt is found here; see 'Summon.getQtSharedObjectFolder'.
+
+    RuntimeError
+      'qmake6' ran and reported a failure; its message is included.
+    """
+    if cls.__qt_qml_folder__ is None:
+      try:
+        answer = Summon._run('qmake6', '-query', 'QT_INSTALL_QML').strip()
+      except FileNotFoundError:
+        answer = os.path.join(os.path.dirname(
+            Summon.getQtSharedObjectFolder()), 'qml')
+      cls.__qt_qml_folder__ = answer
+    return cls.__qt_qml_folder__
+
+  @classmethod
+  def _findQmlPlugin(cls, part: str) -> Optional[str]:
+    """
+    Gives the path of the QML plugin of a part Qt builds as a QML plugin
+    alone, or None for any other part, as one with a shared object or a
+    static library here (see '_findQtFile'), and where this machine has
+    none.
+    For QtWaylandCompositorQtShell it is, in Qt's QML folder,
+    'QtWayland/Compositor/QtShell/libwaylandcompositorqtshellplugin.so'.
+
+    Qt builds such a part as the plugin of its QML module and nothing
+    else: no shared object, no header files. The plugin offers the
+    functions of the classes the part exports, and the target file of
+    the part is joined to it; see 'getPartPluginWords'. Its 'qmldir'
+    names the part after 'linktarget', as 'Qt6::WaylandCompositorQtShell',
+    and the plugin after 'plugin' (or 'optional plugin'), as
+    'waylandcompositorqtshellplugin'; 'Linux.getQmlPluginFileName' gives
+    its file.
+
+    Linux alone: no Qt of macOS or Windows has QtWayland, the one such
+    part with cute classes, and there 'System' says nothing of QML
+    plugins.
+
+    Every 'qmldir' of 'getQtQmlFolder' is read at the first call, and
+    what is found kept.
+    """
+    system = System.getHere()
+    if not isinstance(system, Linux) or cls._findQtFile(part) is not None:
+      return None
+    if cls.__qml_plugins__ is None:
+      found = dict()  # type: Dict[str, str]
+      top = cls.getQtQmlFolder()
+      for here, folders, names in os.walk(top):
+        folders.sort()
+        if 'qmldir' not in names:
+          continue
+        target, plugin = None, None  # type: Optional[str], Optional[str]
+        with open(os.path.join(here, 'qmldir'), errors='replace') as file:
+          for line in file:
+            words = line.split()
+            if words[:1] == ['linktarget'] and len(words) == 2:
+              target = words[1].split('::')[-1]
+            elif words[:1] == ['optional']:
+              words = words[1:]
+            if words[:1] == ['plugin'] and len(words) >= 2:
+              plugin = words[1]
+        if target is None or plugin is None:
+          continue
+        path = os.path.join(here, system.getQmlPluginFileName(plugin))
+        if os.path.isfile(path):
+          found.setdefault('Qt%s' % target, path)
+      cls.__qml_plugins__ = found
+    return cls.__qml_plugins__.get(part, None)
+
   @staticmethod
   def _findBuiltQtVersion(target: str) -> Optional[str]:
     """
-    Gives the version of Qt a target file was built against, as
-    '6.12.0', or None when the file does not say.
+    Gives the version of Qt a target file was built against, as '6.12',
+    or None when the file does not say.
 
-    Qt names a few of its private functions by its exact version, as
-    'QObjectPrivate::QObjectPrivate(QtPrivate_6_12_0)', so that a file
-    built against one version of Qt is refused by every other. A target
-    file calling one carries that name among the names it needs, on
-    every system, and it is read from there.
+    Every file built with the headers of Qt needs a name QtCore offers
+    for each version from its own on, so that no older QtCore opens it:
+    on Linux 'qt_version_tag' as of the version 'Qt_6.12', on macOS and
+    Windows 'qt_version_tag_6_12'. Qt's 'qversiontagging.h' says so. The
+    target file carries that name among the names it needs, and it is
+    read from there. A Qt built as static libraries leaves it out.
     """
     with open(target, 'rb') as file:
-      found = re.search(rb'QtPrivate_(\d+)_(\d+)_(\d+)', file.read())
+      found = re.search(
+          rb'(?:Qt_|qt_version_tag_)(\d+)[._](\d+)(?!\d)', file.read())
     if found is None:
       return None
     return '.'.join(word.decode() for word in found.groups())
@@ -502,17 +664,37 @@ class Rituals:
   def _findRunningQtVersion(cls) -> Optional[str]:
     """Gives the version of the Qt of this machine, as '6.12.1', as
     'qVersion' of its QtCore says it, or None when there is no QtCore
-    here that can be opened and asked."""
+    here that can be opened and asked. On Windows the file the linker
+    is handed, 'Qt6Core.lib', is no DLL: the DLL of the same name lies
+    with Qt's programs, and that one is asked; None also when 'qmake6',
+    asked where they lie, is missing or fails. It is asked only to
+    explain why a target file was refused, and None has the refusal
+    raised as the system said it."""
     path = cls._findQtFile('QtCore')
     if path is None:
       return None
     try:
+      if path.lower().endswith('.lib'):
+        name = os.path.splitext(os.path.basename(path))[0]
+        path = os.path.join(Summon.getQtProgramFolder(), name + '.dll')
       asked = ctypes.CDLL(path).qVersion
-    except (OSError, AttributeError):
+    except (OSError, AttributeError, RuntimeError):
       return None
     asked.restype = ctypes.c_char_p
     asked.argtypes = []
     return asked().decode()
+
+  @staticmethod
+  def _isOlderQt(running: str, built: str) -> bool:
+    """Says whether the Qt running, as '6.11.2', is earlier than the
+    one a target file was built against, as '6.12', by their first two
+    numbers, which are all a target file names. False when either says
+    no such numbers."""
+    numbers = [re.match(r'(\d+)\.(\d+)', text) for text in (running, built)]
+    if None in numbers:
+      return False
+    run, made = ((int(n.group(1)), int(n.group(2))) for n in numbers)
+    return run < made
 
   @classmethod
   def getQtSharedObjects(cls) -> Paths:
@@ -597,6 +779,10 @@ class Rituals:
     which here only the ritual files of 'QtAxServer' write. Joined to
     the target file of any other part, it refused the join.
 
+    A part Qt builds as a QML plugin alone, as QtWaylandCompositorQtShell,
+    has no file of these: its plugin is joined by the words of
+    'getPartPluginWords', for the part itself and the parts it needs.
+
     Raises
     ------
 
@@ -624,6 +810,26 @@ class Rituals:
     return cls._findSharedObjects(cls.getJoinedParts(partName))
 
   @classmethod
+  def getPartPluginWords(cls, partName: str) -> Paths:
+    """
+    Gives what the target file of a part is joined to for each part Qt
+    builds as a QML plugin alone among the part itself and the parts it
+    needs, those of 'getPartsFirst' and 'getQtDependencies': the words
+    'Linux.getQmlPluginLinkWords' gives for its plugin, each word once,
+    in that order. Empty where there is none; see '_findQmlPlugin'.
+    """
+    words = []  # type: List[str]
+    for part in (partName, *cls.getPartsFirst(partName),
+                 *cls.getQtDependencies(partName)):
+      plugin = cls._findQmlPlugin(part)
+      if plugin is None:
+        continue
+      for word in System.getHere().getQmlPluginLinkWords(plugin):
+        if word not in words:
+          words.append(word)
+    return (*words,)
+
+  @classmethod
   def getPartStaticDependencies(cls, partName: str) -> Paths:
     """
     Gives what the target file of a part is joined to beside its files
@@ -648,14 +854,16 @@ class Rituals:
     Gives the libraries outside Qt the target file of a part is joined
     to last: for the part itself and each part of 'getQtDependencies',
     whose code its ritual files may carry copies of, what the Qt shared
-    object of that part calls into, as 'System.readOutsideLibraries'
-    finds it, each library once, in that order. A part Qt builds as a
-    static library, or one this machine lacks, gives none.
+    object of that part calls into, or its QML plugin for a part Qt
+    builds as one alone (see '_findQmlPlugin'), as
+    'System.readOutsideLibraries' finds it, each library once, in that
+    order. A part Qt builds as a static library, or one this machine
+    lacks, gives none.
     """
     system = System.getHere()
     paths = []  # type: List[str]
     for part in (partName, *cls.getQtDependencies(partName)):
-      qtFile = cls._findQtFile(part)
+      qtFile = cls._findQtFile(part) or cls._findQmlPlugin(part)
       if qtFile is None or qtFile.endswith(
           system.getQtStaticFileName(part)):
         continue
@@ -852,6 +1060,9 @@ class Rituals:
     cls.__parts_first__ = partsFirst
     cls.__ritual_parts__ = {
         name: (*parts,) for name, parts in named.items()}
+    #  The number checks were worked out from the sigils read before;
+    #  each is worked out again from these at its next call.
+    cls.__number_checks__ = dict()
     cls.__ritual_sigils__ = sigils
     cls.__ritual_files__ = writtenBy
 
@@ -1016,25 +1227,27 @@ class Rituals:
     #  object of the part and of each part it sees first. Each of them
     #  finds what it needs itself.
     seen = (*cls.getPartsFirst(partName), partName)
-    qtFiles = cls._findSharedObjects(seen)
+    qtFiles = (*cls._findSharedObjects(seen),
+               *(cls._findQmlPlugin(part) for part in seen
+                 if cls._findQmlPlugin(part) is not None))
     System.getHere().prepareOpening(*dict.fromkeys(qtFiles))
     try:
       opened = ctypes.CDLL(target)
     except OSError as refusal:
-      #  Qt names a few private functions by its exact version, so a
-      #  target file built against another version is refused. Then it
-      #  is said so, as the system's words do not say it, and on
-      #  Windows do not even name the function.
+      #  A target file built against a later Qt than this machine runs
+      #  needs a name its QtCore lacks, so it is refused. Then it is said
+      #  so, as the system's words do not say it, and on Windows do not
+      #  even name what is missing.
       built = cls._findBuiltQtVersion(target)
       running = None if built is None else cls._findRunningQtVersion()
-      if running is None or running == built:
+      if running is None or not cls._isOlderQt(running, built):
         raise
       infoSpec = """The target file '%s' was built against Qt %s, and
-      this machine runs Qt %s. Qt names some of its private functions
-      by its exact version, so a target file built against one version
-      opens with no other. Build it again here, by 'Rituals.summon()',
-      or by 'python bin/check_summon.py REPORT_FILE %s'. Opening it,
-      the system said: %s"""
+      this machine runs Qt %s. A target file opens with the Qt it was
+      built against and with later ones, never with an earlier one.
+      Build it again here, by 'Rituals.summon()', or by 'python
+      bin/check_summon.py REPORT_FILE %s'. Opening it, the system said:
+      %s"""
       info = infoSpec % (target, built, running, partName, refusal)
       raise OSError(' '.join(info.split())) from refusal
     words = cls.__sigil_words__
@@ -1073,6 +1286,16 @@ class Rituals:
     )
 
   @classmethod
+  def _getLoopRituals(cls) -> Tuple[str, ...]:
+    """Gives the names of the rituals of QtCore 'keepException' stops a
+    loop of events of Qt by; see '_stopLoop'."""
+    return (
+        cls.__loop_stop_ritual__, cls.__thread_ritual__,
+        cls.__loop_level_ritual__, cls.__application_ritual__,
+        cls.__object_thread_ritual__, cls.__thread_stop_ritual__,
+    )
+
+  @classmethod
   def getOpened(cls, partName: str, **kwargs) -> ctypes.CDLL:
     """
     Gives the opened target file of one part of Qt.
@@ -1095,8 +1318,9 @@ class Rituals:
 
     OSError
       The system refused to open the target file. When it was built
-      against another version of Qt than this machine runs, as after an
-      update of Qt, it says so, and how to build it again.
+      against a later version of Qt than this machine runs, as on
+      another machine, it says so, and how to build it again; see
+      '_findBuiltQtVersion'.
 
     LookupError
       The ritual folder has no folder of that part, or the part is not
@@ -1163,6 +1387,52 @@ class Rituals:
     asked by Qt.
     """
     return False if Rituals.__kept_exception__ is None else True
+
+  @classmethod
+  def getBytesKeeper(cls) -> Optional[List[Any]]:
+    """Gives the list the bytes 'callFrom' hands a ritual go into in
+    this thread, as 'keepBytesIn' set it, or None when it set none."""
+    return Rituals.__bytes_keepers__.get(threading.get_ident(), None)
+
+  @classmethod
+  def _getWholeBounds(cls) -> Dict[str, Tuple[int, int]]:
+    """
+    Gives, for each word of a sigil for a whole number, the lowest and
+    the highest number 'callFrom' hands a ritual in its place: those
+    the bits C++ keeps it in hold, read with a sign or without. For a
+    word with a sign both count, as 'int' also stands for the 32 bits
+    of an enum or of flags whose numbers have no sign, as
+    'Qt.InputMethodQuery.ImQueryAll', 0xffffffff: C++ reads the same
+    bits. A word without a sign takes no number below 0. Made at the
+    first call and kept.
+    """
+    if cls.__whole_bounds__ is None:
+      bounds = dict()  # type: Dict[str, Tuple[int, int]]
+      for word in cls.__whole_words__:
+        kind = cls.__sigil_words__[word]
+        bits = 8 * ctypes.sizeof(kind)
+        low = -(1 << (bits - 1)) if kind(-1).value < 0 else 0
+        bounds[word] = (low, (1 << bits) - 1)
+      cls.__whole_bounds__ = bounds
+    return cls.__whole_bounds__
+
+  @classmethod
+  def _createNumberChecks(
+      cls, partName: str, ritualName: str, sigil: Sigil) -> NumberChecks:
+    """
+    Works out, from its sigil, each place a ritual of a part takes a
+    whole number in, in the order of its arguments: the index of the
+    argument, the word of its sigil, and the lowest and the highest
+    number of '_getWholeBounds'. Keeps them under the part and the name
+    of the ritual, where '_runIn' looks them up at each later call, and
+    gives them.
+    """
+    bounds = cls._getWholeBounds()
+    checks = tuple(
+        (index, word, *bounds[word])
+        for index, word in enumerate(sigil[1:]) if word in bounds)
+    cls.__number_checks__[partName, ritualName] = checks
+    return checks
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1248,6 +1518,22 @@ class Rituals:
     return make(letters, len(letters) // 2)
 
   @classmethod
+  def _makeNullText(cls) -> int:
+    """
+    Makes a null C++ QString, as Qt's own 'QString()', and gives its
+    address. Whoever calls this removes it with '_dropText'.
+
+    Qt tells it apart from the empty text '_makeText' makes of '': a
+    function of Qt given it where it takes text does what it does with
+    that text left out, as 'QTranslator::load' then looks for '.qm'
+    files, and given the empty text for files with no ending. Qt's
+    'QString(const QChar *, qsizetype)' makes it, handed no letters.
+    """
+    make = getattr(
+        cls.getOpened(cls.__text_part__), cls.__text_make_ritual__)
+    return make(None, 0)
+
+  @classmethod
   def _readText(cls, address: int) -> str:
     """Gives the letters of the C++ QString at an address as a 'str'."""
     opened = cls.getOpened(cls.__text_part__)
@@ -1269,10 +1555,11 @@ class Rituals:
     Runs a ritual that takes or gives text.
 
     A QString is made from each 'str' standing where the sigil says
-    'text'. The ritual then runs. A QString it gives back is read into
-    a 'str'. Every QString made for the call, the one given back
-    included, is removed before this returns, also when something
-    raises on the way.
+    'text', and a null QString, as Qt's own 'QString()', for each None
+    there; see '_makeNullText'. The ritual then runs. A QString it gives
+    back is read into a 'str'. Every QString made for the call, the one
+    given back included, is removed before this returns, also when
+    something raises on the way.
 
     Parameters
     ----------
@@ -1284,7 +1571,14 @@ class Rituals:
       Its sigil.
 
     args : Tuple
-      What goes into it, a 'str' in each place of text.
+      What goes into it, a 'str' or None in each place of text.
+
+    Raises
+    ------
+
+    TypeException
+      Something that is neither a 'str' nor None stands in a place of
+      text. The ritual does not run then.
     """
     gives, takes = sigil[0], sigil[1:]
     made = []  # type: List[int]
@@ -1292,7 +1586,12 @@ class Rituals:
       passed = []
       for index, arg in enumerate(args):
         if index < len(takes) and takes[index] == 'text':
-          arg = cls._makeText(arg)
+          if arg is None:
+            arg = cls._makeNullText()
+          elif isinstance(arg, str):
+            arg = cls._makeText(arg)
+          else:
+            raise TypeException('text', arg, str, type(None))
           made.append(arg)
         passed.append(arg)
       back = ritual(*passed)
@@ -1348,9 +1647,10 @@ class Rituals:
       which no Python function called by Qt takes or gives yet.
 
     LookupError
-      No sigil file lists the ritual 'keepException' stops Qt's loop of
-      events by. Without it an exception raised in the function could
-      not be raised where Python was.
+      No sigil file of QtCore lists one of the rituals 'keepException'
+      stops Qt's loop of events by; see '_getLoopRituals'. Without them
+      an exception raised in the function could not be raised where
+      Python was.
     """
     words = cls.__sigil_words__
     for word in (gives, *takes):
@@ -1360,13 +1660,14 @@ class Rituals:
         known = ', '.join(word for word in words if word != 'text')
         raise ValueError(' '.join((infoSpec % (word, known)).split()))
     textPart = cls.__text_part__
-    if textPart not in cls.getPartsOf(cls.__loop_stop_ritual__):
-      infoSpec = """No sigil file in '%s' lists the ritual '%s', by which
-      Qt's loop of events is stopped when a Python function called by Qt
-      raises. The ritual file of Qt's QCoreApplication is missing."""
-      info = infoSpec % (
-          cls.getPartFolder(textPart), cls.__loop_stop_ritual__)
-      raise LookupError(' '.join(info.split()))
+    for name in cls._getLoopRituals():
+      if textPart not in cls.getPartsOf(name):
+        infoSpec = """No sigil file in '%s' lists the ritual '%s', which
+        'Rituals.keepException' needs to stop Qt's loop of events when a
+        Python function called by Qt raises. The ritual file of Qt's
+        QCoreApplication, QThread or QObject is missing."""
+        info = infoSpec % (cls.getPartFolder(textPart), name)
+        raise LookupError(' '.join(info.split()))
     shape = ctypes.CFUNCTYPE(
         words[gives], ctypes.c_void_p, *(words[take] for take in takes),
         ctypes.POINTER(ctypes.c_int),
@@ -1432,12 +1733,11 @@ class Rituals:
     Raises
     ------
 
-    TypeError
+    TypeException
       'text' is not a 'str'.
     """
     if not isinstance(text, str):
-      raise TypeError('A text of Qt is written from a str, not %r.' % (
-          text,))
+      raise TypeException('text', text, str)
     cls.callFrom('QtCore', cls.__text_assign_ritual__, address, text)
 
   @classmethod
@@ -1488,68 +1788,170 @@ class Rituals:
     exception cannot travel up through C++. So it is neither dropped
     nor only printed:
 
-    1. It is kept here.
+    1. It is kept here, one for the whole program, whichever thread Qt
+       called the function in, so that what a function raises in a
+       thread of Qt's own, as one of 'QThread.create', is raised where
+       Python next comes back from Qt, as from 'wait'.
     2. While it is kept, no further Python function is asked by Qt: Qt
        runs its own in the place of each.
-    3. Qt's loop of events is told to stop, by 'QCoreApplication::exit'
-       with the number 1, when one runs in this thread. Without one it is
-       not: 'exit' then leaves a mark in Qt that ends every loop started
+    3. The loop of events of Qt that runs in this thread is told to
+       stop, with the number 1. In the application's thread that is
+       'QCoreApplication::exit', which Qt allows there alone; in any
+       other thread it is 'QThread::exit' of that thread, and Qt starts
+       no further loop in that thread until 'QThread::exec' runs again.
+       With no loop running in this thread nothing is told to stop:
+       'exit' would then leave a mark in Qt that ends every loop started
        later at once, and the exception is raised as the call returns
-       anyway.
+       anyway. See '_stopLoop'.
     4. 'callFrom' raises it as soon as the ritual Python was in returns, as
-       'app.exec()' or 'widget.grab()', and keeps it no more.
+       'app.exec()' or 'widget.grab()', and keeps it no more. A ritual
+       a finalizer calls, as the delete ritual of a QSize that goes,
+       leaves it kept: Python would print it there and drop it. The
+       next ritual the program calls raises it.
+    5. Should Python end with it still kept, it is raised then, as
+       Python ends, so that it is never lost unseen.
 
     Parameters
     ----------
 
     exception : BaseException
       What the Python function raised. When one is kept already, that
-      one stays and this one is let go: the first is the one raised.
+      one stays and this one is let go: the first is the one raised,
+      also when two threads raise at once.
     """
-    if Rituals.__kept_exception__ is not None:
-      return
-    #  Asked before the exception is kept, as the stop is, straight from
-    #  the target file of QtCore.
-    runs = cls._loopRuns()
-    Rituals.__kept_exception__ = exception
-    if not runs:
-      return
-    stop = cls.__loop_stop_ritual__
-    getattr(cls.getOpened(cls.__text_part__), stop)(1)
+    with cls.__kept_lock__:
+      if Rituals.__kept_exception__ is not None:
+        return
+      Rituals.__kept_exception__ = exception
+    if not Rituals.__kept_at_exit__:
+      Rituals.__kept_at_exit__ = True
+      atexit.register(cls._raiseKeptAtExit)
+    cls._stopLoop()
 
   @classmethod
-  def _loopRuns(cls) -> bool:
-    """Says whether a loop of events of Qt runs in this thread: the
-    'exec' of an application, of a QEventLoop or of a dialog. Calls
-    from Python to 'processEvents' are none."""
+  def _stopLoop(cls) -> None:
+    """
+    Tells the loop of events of Qt that runs in this thread to stop,
+    with the number 1: the 'exec' of an application, of a QEventLoop or
+    of a dialog. Calls from Python to 'processEvents' are none. Nothing
+    is told to stop when no loop runs in this thread.
+
+    'QCoreApplication::exit' stops the loops of the application's
+    thread, from that thread alone, as Qt's own words say: called from
+    another, it would change what that thread reads meanwhile, and stop
+    its loop in the place of this one. So the loop of any other thread
+    is stopped by 'QThread::exit' of that thread, which Qt allows from
+    any thread.
+
+    The rituals are called straight from the target file of QtCore, not
+    by 'callFrom', which would raise the exception kept here.
+    """
     opened = cls.getOpened(cls.__text_part__)
     current = getattr(opened, cls.__thread_ritual__)
     current.restype = ctypes.c_void_p
+    current.argtypes = ()
     level = getattr(opened, cls.__loop_level_ritual__)
     level.restype = ctypes.c_int
     level.argtypes = (ctypes.c_void_p,)
     thread = current()
-    return bool(thread) and level(thread) > 0
+    if not thread or level(thread) <= 0:
+      return
+    application = getattr(opened, cls.__application_ritual__)
+    application.restype = ctypes.c_void_p
+    application.argtypes = ()
+    belongs = getattr(opened, cls.__object_thread_ritual__)
+    belongs.restype = ctypes.c_void_p
+    belongs.argtypes = (ctypes.c_void_p,)
+    app = application()
+    if app and belongs(app) == thread:
+      stop = getattr(opened, cls.__loop_stop_ritual__)
+      stop.restype = None
+      stop.argtypes = (ctypes.c_int,)
+      stop(1)
+      return
+    stop = getattr(opened, cls.__thread_stop_ritual__)
+    stop.restype = None
+    stop.argtypes = (ctypes.c_void_p, ctypes.c_int)
+    stop(thread, 1)
+
+  @classmethod
+  def _takeKept(cls) -> Optional[BaseException]:
+    """Gives the exception 'keepException' kept, or None, and keeps it
+    no more; one thread alone gets it."""
+    with cls.__kept_lock__:
+      exception = Rituals.__kept_exception__
+      Rituals.__kept_exception__ = None
+    return exception
 
   @classmethod
   def _raiseKept(cls) -> None:
     """Raises the exception 'keepException' kept, when there is one,
-    and keeps it no more."""
-    exception = Rituals.__kept_exception__
+    and keeps it no more; unless a finalizer runs, see '_inFinalizer',
+    where it stays kept for the next ritual the program calls."""
+    if Rituals.__kept_exception__ is None or cls._inFinalizer():
+      return
+    exception = cls._takeKept()
     if exception is not None:
-      Rituals.__kept_exception__ = None
       raise exception
+
+  @classmethod
+  def _inFinalizer(cls) -> bool:
+    """Says whether a 'weakref.finalize' is calling back in this thread,
+    as the delete ritual of a QSize that goes is called. What is raised
+    there Python only prints, and drops."""
+    code = cls.__finalizer_code__
+    frame = sys._getframe(1)
+    while frame is not None:
+      if frame.f_code is code:
+        return True
+      frame = frame.f_back
+    return False
+
+  @classmethod
+  def _raiseKeptAtExit(cls) -> None:
+    """Raises, as Python ends, the exception 'keepException' kept, when
+    Python never came back from a ritual to raise it."""
+    exception = cls._takeKept()
+    if exception is None:
+      return
+    infoSpec = """A Python function Qt called raised %s, and Python ended
+    before a ritual it called returned to raise it."""
+    info = infoSpec % type(exception).__name__
+    raise RuntimeError(' '.join(info.split())) from exception
 
   @classmethod
   def keepGiven(cls, given: Any) -> None:
     """
     Keeps what a Python function called by Qt gave back, until the next
-    one gives something.
+    one called in the same thread gives something.
 
     Such a function may give a value back, as a 'QSize' from
     'sizeHint'. C++ is handed the address of the C++ object behind it
     and copies it right as the function returns. The cute object would
     be gone by then, and its C++ object with it, were it not kept here.
+
+    It is kept for its thread alone, under the number
+    'threading.get_ident' gives the thread. 'ctypes' lets go of
+    Python's lock as the function returns, before C++ has copied what
+    it gave, so a value kept for every thread could be let go of by
+    what a function called in another thread gives meanwhile. Not in a
+    'threading.local' either: on a thread Python did not start, as one
+    of Qt's own, Python lets go of all a 'threading.local' holds for it
+    as each such call returns, again before C++ has copied it.
+
+    It is let go of once its thread has ended, where Python can tell
+    that: for a thread Python started, at the first value a thread of
+    another number gives, or one of the same number after it ended. Of
+    a thread Python did not start, Python cannot tell when it ends, so
+    what it gave last stays until a thread of the same number gives
+    something. See '_dropEndedGiven'.
+
+    Letting go of a value may run its finalizer, which may wait for
+    another thread in which a Python function gives one, so no value is
+    let go of while '__given_lock__' is held. The finalizer may also
+    have Qt call a Python function in this very thread, whose value
+    takes the place of 'given', so 'given' is kept again until it is the
+    one that stays.
 
     Parameters
     ----------
@@ -1557,7 +1959,65 @@ class Rituals:
     given : Any
       The cute object the function gave back.
     """
-    Rituals.__kept_given__ = given
+    ident = threading.get_ident()
+    dropped = []  # type: List[Any]
+    while True:
+      with Rituals.__given_lock__:
+        known = Rituals.__given_threads__.get(ident, None)
+        if known is None or not known.is_alive():
+          dropped.extend(cls._dropEndedGiven(ident))
+        dropped.append(Rituals.__kept_given__.get(ident, None))
+        Rituals.__kept_given__[ident] = given
+      dropped.clear()
+      if Rituals.__kept_given__.get(ident, None) is given:
+        return
+
+  @classmethod
+  def _dropEndedGiven(cls, ident: int) -> List[Any]:
+    """
+    Keeps no longer what each thread Python started gave, once that
+    thread has ended; then notes the thread of the number 'ident', when
+    Python started it, so that what it gives is let go of once it ends.
+
+    A thread Python started has ended when its 'is_alive' says so: its
+    'run' returned, and with it every ritual it called, so C++ copied
+    what it gave long ago. Of a thread Python did not start, as one of
+    Qt's own, Python holds an object only for as long as each call from
+    C runs, if at all: there is no telling when it ends, and it is
+    never noted. Its number may go to a thread Python starts later, so
+    'keepGiven' calls this at every value a thread not noted gives.
+
+    'keepGiven' calls it holding '__given_lock__', and lets go of what
+    it gives back once it holds the lock no longer.
+
+    Parameters
+    ----------
+
+    ident : int
+      The number 'threading.get_ident' gives the thread calling.
+
+    Returns
+    -------
+
+    List[Any]
+      The threads that ended, which may hold values of their own, and
+      what each of them gave.
+    """
+    dropped = []  # type: List[Any]
+    threads = Rituals.__given_threads__
+    for number, thread in [*threads.items()]:
+      if not thread.is_alive():
+        dropped.append(threads.pop(number, None))
+        dropped.append(Rituals.__kept_given__.pop(number, None))
+    for thread in threading.enumerate():
+      if thread.ident != ident:
+        continue
+      #  The object Python makes for a thread it did not start, when
+      #  'threading.current_thread' is asked for one there, tells
+      #  nothing of when that thread ends.
+      if not isinstance(thread, threading._DummyThread):
+        threads[ident] = thread
+    return dropped
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1618,6 +2078,11 @@ class Rituals:
     FileNotFoundError
       There is no ritual file of a part of Qt this machine has, or
       'qmake6' is not installed.
+
+    OSError
+      The old target file of a part that failed could not be removed,
+      as one open in another program on Windows; see
+      'Summon.writeNotBuilt'.
     """
     if cls.__opened_targets__:
       infoSpec = """The shared objects of %s are already open in this
@@ -1657,8 +2122,9 @@ class Rituals:
     Gives the 'Summon' of the target file of one part, told what
     'summon' tells it, without running it: the ritual files of the part,
     its target file, the Qt shared objects of 'getPartSharedObjects',
-    what 'getPartStaticDependencies' and 'getPartOutsideLibraries' give,
-    and the parts of 'getPartComponents'.
+    what 'getPartStaticDependencies' and 'getPartPluginWords' give, as
+    its static dependencies, what 'getPartOutsideLibraries' gives, and
+    the parts of 'getPartComponents'.
 
     Raises
     ------
@@ -1670,7 +2136,8 @@ class Rituals:
     build.setRitualFiles(*cls.getPartCompiledFiles(partName))
     build.setTargetFile(cls.getTargetFile(partName))
     build.setQtSharedObjects(*cls.getPartSharedObjects(partName))
-    build.setStaticDependencies(*cls.getPartStaticDependencies(partName))
+    build.setStaticDependencies(*cls.getPartStaticDependencies(partName),
+                                *cls.getPartPluginWords(partName))
     build.setOutsideLibraries(*cls.getPartOutsideLibraries(partName))
     build.setComponents(*cls.getPartComponents(partName))
     return build
@@ -1785,6 +2252,11 @@ class Rituals:
       info = infoSpec % (ritualName, cls.getTargetFile(partName))
       raise NotImplementedError(' '.join(info.split()))
     sigil = cls.__ritual_sigils__[partName][ritualName]
+    checks = cls.__number_checks__.get((partName, ritualName), None)
+    if checks is None:
+      checks = cls._createNumberChecks(partName, ritualName, sigil)
+    if checks:
+      cls._checkNumbers(ritualName, checks, args)
     ritual = getattr(opened, ritualName)
     try:
       if 'text' in sigil:
@@ -1792,8 +2264,39 @@ class Rituals:
       return ritual(*args)
     finally:
       #  Qt may have called a Python function meanwhile, and that one
-      #  may have raised. Python is back here now, so here it is raised.
+      #  may have raised. Python is back here now, so here it is raised,
+      #  unless a finalizer called this ritual.
       cls._raiseKept()
+
+  @classmethod
+  def _checkNumbers(
+      cls, ritualName: str, checks: NumberChecks, args: Tuple) -> None:
+    """
+    Refuses a whole number handed to a ritual in a place its sigil gives
+    a number C++ keeps in fewer bits than the number needs, as 2 ** 32
+    + 7 for an 'int': 'ctypes' would cut it down without a word, and Qt
+    would be handed 7. The places and their bounds are those
+    '_createNumberChecks' worked out for the ritual. What is no 'int'
+    is left to 'ctypes', which refuses what it cannot hand C++.
+
+    Raises
+    ------
+
+    OverflowError
+      A number does not fit the place it is handed in.
+    """
+    count = len(args)
+    for index, word, low, high in checks:
+      if index >= count:
+        return
+      arg = args[index]
+      if not isinstance(arg, int) or low <= arg <= high:
+        continue
+      infoSpec = """The ritual '%s' takes '%s' as its argument %d, which
+      holds no number below %d nor above %d, and was handed %d. 'ctypes'
+      would cut it down to what fits, without a word."""
+      info = infoSpec % (ritualName, word, index + 1, low, high, arg)
+      raise OverflowError(' '.join(info.split()))
 
   @classmethod
   def callFrom(cls, partName: str, name: str, *args: Any) -> Any:
@@ -1821,7 +2324,8 @@ class Rituals:
     *args : Any
       What goes into the ritual, in the order the ritual file declares.
       For a ritual on an object, the address of the object comes first.
-      An address is an 'int', or 'None' for nowhere. Text is a 'str'.
+      An address is an 'int', or 'None' for nowhere. Text is a 'str', or
+      'None' for Qt's null QString, 'QString()'.
 
     Returns
     -------
@@ -1834,8 +2338,8 @@ class Rituals:
     ------
 
     TypeException
-      'partName' is not a 'str'. Or something that is no 'str' stands
-      where the ritual takes text.
+      'partName' is not a 'str'. Or something that is neither a 'str'
+      nor None stands where the ritual takes text.
 
     LookupError
       Several parts list the ritual and none of them is installed here.
@@ -1844,32 +2348,48 @@ class Rituals:
 
     NotImplementedError
       No sigil file lists a ritual of that name, so cutienator ships
-      none. Or the Qt of this machine has no function for the ritual,
-      or 'summon' left it out, as the compiler or the linker refused it
-      here; see 'getMissing' and 'getLeftOut'.
+      none. Or the part of the ritual is not installed here, or its
+      target file was not built here, saying why. Or the Qt of this
+      machine has no function for the ritual, or 'summon' left it out,
+      as the compiler or the linker refused it here; see 'getMissing'
+      and 'getLeftOut'.
+
+    OverflowError
+      A whole number does not fit the place the ritual takes it in; see
+      '_checkNumbers'.
 
     FileNotFoundError
-      The target file of the part is missing.
+      A ritual file has no sigil file beside it; see 'getSigils'.
+
+    OSError
+      The system refused to open the target file; see 'getOpened'.
 
     BaseException
       Whatever a Python function raised that Qt called while the ritual
-      ran, as a 'paintEvent' a class of a program wrote. See
+      ran, as a 'paintEvent' a class of a program wrote. Not when a
+      finalizer calls the ritual: it stays kept for the next one. See
       'keepException'.
     """
     if not isinstance(partName, str):
       raise TypeException('partName', partName, str)
-    keeper = Rituals.__bytes_keeper__
-    if keeper is not None:
-      keeper.extend(
-          arg for arg in args if isinstance(arg, (bytes, bytearray)))
+    keepers = Rituals.__bytes_keepers__
+    if keepers:
+      keeper = keepers.get(threading.get_ident(), None)
+      if keeper is not None:
+        keeper.extend(
+            arg for arg in args if isinstance(arg, (bytes, bytearray)))
     return cls._runIn(cls._findPart(name, partName), name, args)
 
   @classmethod
   def keepBytesIn(cls, keeper: Optional[List[Any]]) -> Optional[List[Any]]:
     """
-    Has every 'bytes' or 'bytearray' that 'callFrom' hands a ritual go
-    into 'keeper' as well, until it is called again, and gives the list
-    that was there before, so that the caller can put it back.
+    Has every 'bytes' or 'bytearray' that 'callFrom' hands a ritual in
+    this thread go into 'keeper' as well, until it is called again in
+    this thread, and gives the list that was there before in this
+    thread, so that the caller can put it back. Each thread has a
+    keeper of its own, so that what a cute object makes in one thread
+    never goes into an object made in another at the same time, nor
+    into one made earlier. See 'getBytesKeeper'.
 
     Text as C has it, 'const char *', crosses as bytes Python makes for
     the call. Qt's QLatin1String, QLoggingCategory, QMessageLogger and
@@ -1878,7 +2398,10 @@ class Rituals:
     Python frees bytes made for one call when the call returns, and
     such an object would then read freed memory. A cute object keeps
     the bytes its constructor ritual was handed, for as long as it
-    lives; see 'CuteMixin._createUglySide'.
+    lives; see 'CuteMixin._createUglySide'. Memory 'CuteMixin._memoryOf'
+    made or wrapped for the constructor, which reaches 'callFrom' as an
+    address alone, as the pixels of 'QImage(data, ...)', is kept there
+    as well; see 'CuteMixin._madeMemoryOf'.
 
     Parameters
     ----------
@@ -1890,10 +2413,21 @@ class Rituals:
     -------
 
     Optional[List[Any]]
-      The list the bytes went into before, or None.
+      The list the bytes went into before in this thread, or None.
+
+    Raises
+    ------
+
+    TypeException
+      'keeper' is neither a list nor None.
     """
     if keeper is not None and not isinstance(keeper, list):
       raise TypeException('keeper', keeper, list)
-    before = Rituals.__bytes_keeper__
-    Rituals.__bytes_keeper__ = keeper
+    keepers = Rituals.__bytes_keepers__
+    ident = threading.get_ident()
+    before = keepers.get(ident, None)
+    if keeper is None:
+      keepers.pop(ident, None)
+    else:
+      keepers[ident] = keeper
     return before

@@ -4,7 +4,9 @@ QQmlFile binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlfile.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlfile.h, Qt 6.12.0. Changes made here are lost, save 'data',
+#  written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -331,21 +333,27 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  qint64 QQmlFile::size() const
     return self.uglySide.call('ritual_ZNK8QQmlFile4sizeEv')
 
-  def data(self) -> Optional[str]:
+  def data(self) -> Optional[bytes]:
     """
-    Calls Qt's 'const char *QQmlFile::data() const'.
+    Calls Qt's 'const char *QQmlFile::data() const'. Written by hand on
+    2026-12-12: Qt gives where the bytes of the file begin, which are no
+    text and may hold a zero anywhere, and no length; 'size()' of them are
+    read, as Qt holds them, where the text up to the first zero byte was
+    read and decoded.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlfile.html#data
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    Optional[bytes]
+      A copy of the bytes of the file. None when Qt gave back no address.
     """
     #  const char *QQmlFile::data() const
     chars = self.uglySide.call('ritual_ZNK8QQmlFile4dataEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return None
+    return ctypes.string_at(chars, self.size())
 
   def dataByteArray(self) -> QByteArray:
     """

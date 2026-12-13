@@ -1,7 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_connection_is_connected, written by hand on 2026-12-07 and
-//  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
+//  2026-12-12: ritual_ZNK11QMetaObject10ConnectioncvMS0_PvEv, Qt's
+//  'operator RestrictedBool()', which gives a pointer to a member, no
+//  address; its sigil went the same day, and nothing called it.
+//  ritual_cute_connection_is_connected gives what it stands for, a bool.
 #include <QtCore/qobjectdefs.h>
 
 
@@ -32,16 +36,6 @@ QMetaObject::Connection *ritual_ZN11QMetaObject10ConnectionaSERKS0_(
     const QMetaObject::Connection *other) {
   return &(self->operator=(*other));
 }
-
-#if !(defined(Q_QDOC))
-//  RestrictedBool QMetaObject::Connection::operator void
-//      *QMetaObject::Connection::*() const
-extern "C" Q_DECL_EXPORT
-QMetaObject::Connection::RestrictedBool ritual_ZNK11QMetaObject10ConnectioncvMS0_PvEv(
-    const QMetaObject::Connection *self) {
-  return self->operator QMetaObject::Connection::RestrictedBool();
-}
-#endif  // !(defined(Q_QDOC))
 
 //  QMetaObject::Connection::Connection(Connection &&other)
 extern "C" Q_DECL_EXPORT
@@ -117,8 +111,9 @@ void ritual_list_drop_QMetaObject__Connection(
 //  Qt's 'operator RestrictedBool()' gives a pointer to the member d_ptr
 //  for true and a null one for false; a pointer to a member is no address
 //  but an offset, 0 for d_ptr and -1 for none on Linux and macOS, so the
-//  ritual of the operator above hands Python 0 for true. Here C++ turns
-//  that pointer into a bool, as it does wherever a bool is taken.
+//  ritual RitualGenerator wrote for the operator handed Python 0 for true
+//  (taken out by hand on 2026-12-12). Here C++ turns that pointer into a
+//  bool, as it does wherever a bool is taken.
 extern "C" Q_DECL_EXPORT
 bool ritual_cute_connection_is_connected(
     const QMetaObject::Connection *self) {

@@ -1,24 +1,26 @@
 """
 TestFunctionTemplatesRestGuiQml tests templates of Qt written by hand on
-2026-12-06 in QtGui and QtQuick: 'nativeInterface' of QWindow, QScreen,
+2026-12-06 in QtGui and QtQuick: 'nativeInterface' of QScreen,
 QOpenGLContext, QOffscreenSurface and QSGTexture, whose type is an
 argument, as 'nativeInterface<QNativeInterface::QWaylandScreen>()' is
-'nativeInterface(QNativeInterface.QWaylandScreen)'; and
-QPlatformIntegration's 'call', whose function comes after the arguments
-for it. They run against the real target files, on the platform the
-tests run on: a window, a screen and a context have a native interface
-only of the platform that made them, and none on 'offscreen', where None
-comes back; a texture has its own on every platform. What Python refuses
-before C++ is checked everywhere. Where a check stands on a ritual the
-target file of the machine does not have, as one written by hand on
-2026-12-06 before the four horsemen built it, or one of another system,
-it is skipped, saying so. What stays a stub is checked to say so.
+'nativeInterface(QNativeInterface.QWaylandScreen)'. They run against the
+real target files, on the platform the tests run on: a screen and a
+context have a native interface only of the platform that made them, and
+none on 'offscreen', where None comes back; a texture has its own on
+every platform. What Python refuses before C++ is checked everywhere.
+Where a check stands on a ritual the target file of the machine does not
+have, as one written by hand on 2026-12-06 before the four horsemen
+built it, or one of another system, it is skipped, saying so. What stays
+a stub is checked to say so, and 'toGenericMatrix(3, 3)', which no
+longer is one, to give a QMatrix3x3. The tests of QWindow, of the
+native interfaces of a screen in QNativeInterface::Private, and of
+QPlatformIntegration's 'call' stood on Qt's private API, out since
+2026-12-08: they are in archive/tests/removed_20261212.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-import ctypes
 import sys
 from typing import TYPE_CHECKING
 
@@ -39,17 +41,17 @@ def _app() -> Any:
 
 
 class TestFunctionTemplatesRestGuiQml(BaseTest):
-  """The native interfaces, and the functions of them Qt calls on the
-  platform integration."""
+  """The native interfaces of QScreen, QOpenGLContext, QOffscreenSurface
+  and QSGTexture."""
 
   @classmethod
   def setUpClass(cls) -> None:
-    """The application, which a window and a screen want."""
+    """The application, which a screen and a context want."""
     cls.app = _app()
 
   def setUp(self) -> None:
-    """A window wants an application of QtGui: one made before these
-    tests by tests of QtCore alone is none."""
+    """A screen and a context want an application of QtGui: one made
+    before these tests by tests of QtCore alone is none."""
     from cutienator.QtGui import QGuiApplication
     if not isinstance(self.app, QGuiApplication):
       self.skipTest('needs a QGuiApplication, and a QCoreApplication was '
@@ -102,60 +104,20 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
 
     return Texture()
 
-  def test_window(self) -> None:
-    """A window has no native interface before 'create', then that of
-    its platform alone, and none again after 'destroy'."""
-    from cutienator.QtGui import QNativeInterface, QWindow
-    private = QNativeInterface.Private
-    classes = dict(xcb=private.QXcbWindow, wayland=private.QWaylandWindow)
-    window = QWindow()
-    for cls in classes.values():
-      found = self._orElsewhere(lambda: window.nativeInterface(cls))
-      self.assertIn(found, (None, NotImplemented))
-      if sys.platform.startswith('linux'):
-        self.assertIsNone(found)
-    window.create()
-    for platform, cls in classes.items():
-      found = self._orElsewhere(lambda: window.nativeInterface(cls))
-      if platform == self.app.platformName():
-        self.assertIsInstance(found, cls)
-        self.assertIs(window.nativeInterface(cls), found)
-      else:
-        self.assertIn(found, (None, NotImplemented))
-    window.destroy()
-    for cls in classes.values():
-      found = self._orElsewhere(lambda: window.nativeInterface(cls))
-      self.assertIn(found, (None, NotImplemented))
-
   def test_screen(self) -> None:
-    """A screen has the native interface of its platform alone. The one
-    of X11 is declared in a header apart, and stands on a ritual of
-    2026-12-06."""
+    """A screen has the native interface of its platform alone: that of
+    Wayland under Wayland, and None elsewhere."""
     from cutienator.QtGui import QNativeInterface
     screen = self.app.primaryScreen()
-    platform = self.app.platformName()
     wayland = QNativeInterface.QWaylandScreen
     found = self._orElsewhere(lambda: screen.nativeInterface(wayland))
-    if platform == 'wayland':
+    if self.app.platformName() == 'wayland':
       self.assertIsInstance(found, wayland)
       self.assertIs(screen.nativeInterface(wayland), found)
     else:
       self.assertIn(found, (None, NotImplemented))
     if sys.platform.startswith('linux'):
       self.assertIsNot(found, NotImplemented)
-    #  No system cutienator is built on has Renesas' VSP2 screens.
-    with self.assertRaises(NotImplementedError):
-      screen.nativeInterface(QNativeInterface.Private.QVsp2Screen)
-    xcb = QNativeInterface.Private.QXcbScreen
-    if not sys.platform.startswith('linux'):
-      with self.assertRaises(NotImplementedError):
-        screen.nativeInterface(xcb)
-      return
-    found = self._orSkip(lambda: screen.nativeInterface(xcb))
-    if platform == 'xcb':
-      self.assertIsInstance(found, xcb)
-    else:
-      self.assertIsNone(found)
 
   def test_context(self) -> None:
     """A context has no native interface before 'create', and then that
@@ -225,15 +187,14 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
         texture.nativeInterface(QNativeInterface.QSGMetalTexture)
 
   def _holders(self) -> Tuple[Tuple[Any, type], ...]:
-    """Gives an object of each class with a 'nativeInterface', each with
-    a cute class of a native interface Qt declares for it, or for
-    another class where cutienator has none."""
+    """Gives an object of each class with a 'nativeInterface' of Qt's
+    public API, each with a cute class of a native interface Qt declares
+    for it, or for another class where cutienator has none."""
     from cutienator.QtGui import QNativeInterface as Gui
-    from cutienator.QtGui import QOffscreenSurface, QOpenGLContext, QWindow
+    from cutienator.QtGui import QOffscreenSurface, QOpenGLContext
     from cutienator.QtQuick import QNativeInterface as Quick
     texture = self._orElsewhere(self._createTexture)
     holders = (
-        (QWindow(), Gui.Private.QXcbWindow),
         (self.app.primaryScreen(), Gui.QWaylandScreen),
         (QOpenGLContext(), Gui.QEGLContext),
         (QOffscreenSurface(), Gui.QX11Application),
@@ -247,7 +208,7 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
     takes: no class, another class, a native interface of another class,
     and a class of a program built on a right one."""
     holders = self._holders()
-    self.assertGreaterEqual(len(holders), 4)
+    self.assertGreaterEqual(len(holders), 3)
     for place, (holder, right) in enumerate(holders):
       other = holders[place - 1][1]
 
@@ -264,92 +225,21 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
       with self.assertRaises(TypeError):
         holder.nativeInterface(right, right)
 
-  def test_integration_call_refusals(self) -> None:
-    """What the C++ compiler refuses of 'call', Python refuses before
-    C++ with TypeError: no function, a function of no cute class, and
-    arguments the function does not take. A function of a cute class
-    cutienator has no ritual of 'call' for says so."""
-    from cutienator.QtGui import QGuiApplicationPrivate, QNativeInterface
-    from cutienator.QtGui import QScreen
-    integration = QGuiApplicationPrivate.platformIntegration()
-    self.assertIsNotNone(integration)
-    egl = QNativeInterface.Private.QEGLIntegration.createOpenGLContext
-    glx = QNativeInterface.Private.QGLXIntegration.createOpenGLContext
-    wrongs = (
-        (),
-        (None, None, None),
-        (None, None, None, 'createOpenGLContext'),
-        (None, None, None, len),
-        (None, None, None, lambda *args: None),
-        (None, None, None, QNativeInterface.Private.QEGLIntegration),
-        (None, None, None, egl.__get__(integration)),
-        (egl,),
-        (None, None, egl),
-        (None, None, None, None, egl),
-        (None, None, 5, egl),
-        (None, None, integration, egl),
-        ('context', None, None, egl),
-        (None, [1, 2], None, egl),
-        (2.5, None, None, glx),
-        (True, None, None, glx),
-        ('context', None, None, glx),
-        (None, (1, 2), None, glx),
-        (egl, None, None, None),
-    )
-    for wrong in wrongs:
-      with self.assertRaises(TypeError):
-        integration.call(*wrong)
-    #  A whole number that is no address of the machine.
-    most = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p))
-    wrongs = (
-        (-1, None, None, glx),
-        (most, None, None, glx),
-        (None, -1, None, glx),
-        (most * 64, None, None, egl),
-        (None, -4096, None, egl),
-    )
-    for wrong in wrongs:
-      with self.assertRaises(OverflowError):
-        integration.call(*wrong)
-    with self.assertRaises(NotImplementedError) as caught:
-      integration.call(QScreen.name)
-    self.assertIn('QScreen::name', str(caught.exception))
-    self.assertIn('QEGLIntegration', str(caught.exception))
-
-  def test_integration_call(self) -> None:
-    """Qt's template asks whether the integration is of the interface:
-    the one of 'offscreen' is of neither, so nothing is called and
-    nothing comes back, whatever is handed over."""
-    from cutienator.QtGui import QGuiApplicationPrivate, QNativeInterface
-    from cutienator.QtGui import QOpenGLContext
-    if self.app.platformName() != 'offscreen':
-      self.skipTest('the integration of this platform may be of the '
-                    'interface, and would then make a context')
-    integration = QGuiApplicationPrivate.platformIntegration()
-    egl = QNativeInterface.Private.QEGLIntegration.createOpenGLContext
-    glx = QNativeInterface.Private.QGLXIntegration.createOpenGLContext
-    share = QOpenGLContext()
-    for function in (egl, glx):
-      found = self._orSkip(
-          lambda: integration.call(None, None, None, function))
-      self.assertIsNone(found)
-      self.assertIsNone(integration.call(0, None, None, function))
-      self.assertIsNone(integration.call(4096, None, share, function))
-      most = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p)) - 1
-      self.assertIsNone(integration.call(most, most, None, function))
-      self.assertIsNone(
-          integration.call(None, bytearray(8), share, function))
-    self.assertIsNone(
-        integration.call(bytearray(8), bytearray(8), None, egl))
-
   def test_what_stays_a_stub(self) -> None:
     """Where cutienator has no form of the type Qt gives or takes, the
-    function still says so: QGenericMatrix, which 'toGenericMatrix'
-    gives, and QJSList, which the iterators of QtQml take."""
-    from cutienator.QtGui import QMatrix4x4
+    function still says so: a QGenericMatrix of other sizes than 3 by 3,
+    which 'toGenericMatrix' gives, and QJSList, which the iterators of
+    QtQml take. 'toGenericMatrix(3, 3)' gives a QMatrix3x3, which has a
+    cute class since 2026-12-07."""
+    from cutienator.QtGui import QMatrix3x3, QMatrix4x4
     from cutienator.QtQml import QJSListForInIterator, QJSListForOfIterator
-    with self.assertRaises(NotImplementedError):
-      QMatrix4x4().toGenericMatrix(3, 3)
+    corner = QMatrix4x4().toGenericMatrix(3, 3)
+    self.assertIsInstance(corner, QMatrix3x3)
+    self.assertTrue(corner.isIdentity())
+    for columns, rows in ((2, 3), (2, 2), (4, 4)):
+      with self.assertRaises(NotImplementedError) as caught:
+        QMatrix4x4().toGenericMatrix(columns, rows)
+      self.assertIn('has no cute class yet', str(caught.exception))
     with self.assertRaises(NotImplementedError):
       QJSListForInIterator().init([1, 2, 3])
     with self.assertRaises(NotImplementedError):

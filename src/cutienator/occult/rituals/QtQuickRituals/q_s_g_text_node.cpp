@@ -1,5 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgtextnode.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgtextnode.h, Qt 6.12.0. Changes made here are lost, save
+//  doAddTextLayout and doAddTextDocument of CuteQSGTextNode, with their
+//  typedefs CuteQSGTextNodeCall21 and CuteQSGTextNodeCall22 and their places
+//  in take, and 'ritual_ZN11QSGTextNodeC1Ev', kept by hand on 2026-12-12;
+//  see bin/dev_tooling/by_hand.txt. Qt keeps the two functions private, and
+//  QSGTextNode.__init__ and the two functions a class of Python writes stand
+//  on them: without them the Cute++ class leaves two functions open and no
+//  QSGTextNode can be made.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgtextnode.h>
 #include <QtGui/qcolor.h>

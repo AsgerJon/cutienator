@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qmetaassociation.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qmetaassociation.h, Qt 6.12.0. Changes made here are lost,",
+    "save the rituals added by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN22QtMetaContainerPrivate24AssociativeConstIteratorC1EO14QConstIteratorI16QMetaAssociationE": [
@@ -30,6 +31,12 @@
     ],
     "ritual_drop_QtMetaContainerPrivate_AssociativeConstIterator__QtMetaContainerPrivate_AssociativeConstIterator_pointer": [
       "nothing", "address"
+    ],
+    "ritual_cute_meta_associative_const_iterator_step": [
+      "nothing", "address"
+    ],
+    "ritual_cute_meta_associative_const_iterator_equals": [
+      "bool", "address", "address"
     ]
   }
 }

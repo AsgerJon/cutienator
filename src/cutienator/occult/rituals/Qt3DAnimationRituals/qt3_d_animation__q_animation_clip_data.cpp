@@ -1,6 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/qanimationclipdata.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'ritual_cute_animation_clip_data_channel_at', for
+//  QAnimationClipData.__getitem__, and
+//  'ritual_cute_animation_clip_data_reverse_iterator_at', '_minus',
+//  '_equal', '_step' and '_plus', for
+//  QAnimationClipData.const_reverse_iterator, written by hand on 2026-12-12
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qanimationclipdata.h>
 #include <QtCore/qstring.h>
 #include <Qt3DAnimation/qchannel.h>
@@ -195,4 +200,80 @@ void ritual_drop_Qt3DAnimation_QAnimationClipData__Qt3DAnimation_QAnimationClipD
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_Qt3DAnimation_QAnimationClipData() {
   return new QMetaType(QMetaType::fromType<Qt3DAnimation::QAnimationClipData>());
+}
+
+//  Added by hand on 2026-12-12, for QAnimationClipData.__getitem__ and so
+//  for its '__iter__' and '__reversed__': the channel at a place, as C++
+//  reads it through Qt's public 'const_iterator
+//  Qt3DAnimation::QAnimationClipData::begin() const', a 'const QChannel *'
+//  to the first of the 'channelCount()' of them, which Qt keeps one after
+//  another in a QList: 'begin()[index]', copied for Python, which owns the
+//  copy. Python checks the place is one from 0 up to below the count before
+//  it calls this, as C++ would read past the list for any other.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannel *ritual_cute_animation_clip_data_channel_at(
+    const Qt3DAnimation::QAnimationClipData *self,
+    int index) {
+  return new Qt3DAnimation::QChannel(self->begin()[index]);
+}
+
+//  Added by hand on 2026-12-12, for the cute class
+//  QAnimationClipData.const_reverse_iterator, Python's side of Qt's
+//  'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which
+//  rbegin, rend, crbegin and crend give: C++'s
+//  'std::reverse_iterator<const QChannel *>', which stands at a channel and
+//  goes from the last to the first. Each ritual is one operator C++ writes
+//  on such an iterator, on one the rituals of rbegin and the like made with
+//  'new', which the 'ritual_drop_' ritual of the iterator above removes.
+//  Nothing is checked here, as in C++: Python reads no further than
+//  'crend()'.
+
+//  reference reverse_iterator::operator[](difference_type n) const: a copy
+//  of the channel 'n' steps on from where the iterator stands, which Python
+//  owns; with 0, C++'s '*it'.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannel *ritual_cute_animation_clip_data_reverse_iterator_at(
+    const Qt3DAnimation::QAnimationClipData::const_reverse_iterator *self,
+    qsizetype n) {
+  return new Qt3DAnimation::QChannel((*self)[n]);
+}
+
+//  difference_type operator-(const reverse_iterator &x, const
+//      reverse_iterator &y): how many steps 'y' takes to stand where 'x'
+//  stands.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_animation_clip_data_reverse_iterator_minus(
+    const Qt3DAnimation::QAnimationClipData::const_reverse_iterator *x,
+    const Qt3DAnimation::QAnimationClipData::const_reverse_iterator *y) {
+  return *x - *y;
+}
+
+//  bool operator==(const reverse_iterator &x, const reverse_iterator &y)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_animation_clip_data_reverse_iterator_equal(
+    const Qt3DAnimation::QAnimationClipData::const_reverse_iterator *x,
+    const Qt3DAnimation::QAnimationClipData::const_reverse_iterator *y) {
+  return *x == *y;
+}
+
+//  reverse_iterator &reverse_iterator::operator+=(difference_type n): 'n'
+//  steps on, back with 'n' below 0, as 'operator-=(-n)'; '++' is 1, '--'
+//  is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_animation_clip_data_reverse_iterator_step(
+    Qt3DAnimation::QAnimationClipData::const_reverse_iterator *self,
+    qsizetype n) {
+  *self += n;
+}
+
+//  reverse_iterator reverse_iterator::operator+(difference_type n) const:
+//  a new iterator 'n' steps on, back with 'n' below 0, as 'operator-(-n)',
+//  which the 'ritual_drop_' ritual above removes.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationClipData::const_reverse_iterator *
+ritual_cute_animation_clip_data_reverse_iterator_plus(
+    const Qt3DAnimation::QAnimationClipData::const_reverse_iterator *self,
+    qsizetype n) {
+  return new Qt3DAnimation::QAnimationClipData::const_reverse_iterator(
+      *self + n);
 }

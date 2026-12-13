@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import ast
+import json
 import os
 import subprocess
 import sys
@@ -55,7 +56,25 @@ class ClassTester:
   2. The file is Python as Python 3.7 reads it, and no line of it is
      longer than 77 letters.
   3. Every ritual the file calls is one the ritual file of the class
-     has, and is handed as many things as its sigil says it takes.
+     has, and is handed as many things as its sigil says it takes: on
+     the object, and through 'Rituals.callFrom' from the part of the
+     class, as every constructor, static method and friend operator
+     calls one. Hand work may call a ritual of another ritual file, of
+     the class's part or of another, as the copy of a value of another
+     class: through 'Rituals.callFrom' as the part named sees it, or on
+     the object as the class's part sees it. It is found as
+     'Rituals.callFrom' finds it, in the sigil files of the package
+     'ClassGenerator.setKeptFolder' names: in those of the part it is
+     seen from, else in those of the one other part that lists it; and
+     it is handed as many things as that sigil says. Where no part
+     lists it, or several do and the part it is seen from is none of
+     them, it is a fault: which of them runs it follows the order of
+     the parts as the Qt of a machine sees them, which the files here
+     do not tell. One of the class's own rituals seen from another
+     part, or from a part named by no text, is a fault. A call that
+     hands things over by an argument with a star, as '*given', is
+     checked in all of this but the count: how many things the star
+     stands for, the file does not tell.
   4. Every ritual of the class is accounted for: the file calls it, or
      the generator lists it as left out with a reason. None is both.
   5. No two functions of one name are given the same signature.
@@ -242,26 +261,88 @@ class ClassTester:
       return None
 
   @staticmethod
-  def _findCalls(tree: ast.AST) -> List[Tuple[str, int, bool]]:
+  def _readCall(node: ast.AST) -> Optional[Tuple[List[ast.expr], bool,
+                                                  Optional[str]]]:
     """
-    Gives every call of a ritual the file makes: the name of the
-    ritual, how many things it is handed, and whether it is called on
-    the ugly side of an object, which hands the address of the object
-    over as well.
+    Reads one call as a call of a ritual, in the three ways a class file
+    writes one:
+
+      self.uglySide.call('ritual_...', ...)       # on the object
+      self._callAs('QPaintDevice', 'ritual_...', ...)
+      Rituals.callFrom('QtCore', 'ritual_...', ...)
+
+    'self._callAs' is handed the class of Qt before the ritual, and the
+    address of the object as 'self.uglySide.call' is. 'Rituals.callFrom'
+    is handed the part the ritual is seen from before it, and no object:
+    ClassText writes it for every constructor, static method and friend
+    operator, with the part of the class.
+
+    Returns
+    -------
+
+    Optional[Tuple[List[ast.expr], bool, Optional[str]]]
+      None for any other call. Else what the call is handed from the
+      ritual on; whether the address of an object is handed over as
+      well; and the part named: '' for a call on the object, whose Ugly
+      knows the part of the class, the text of the part for
+      'Rituals.callFrom', or None where that part is no text.
     """
-    found = []  # type: List[Tuple[str, int, bool]]
+    if not isinstance(node, ast.Call) or not node.args:
+      return None
+    function = node.func
+    if not isinstance(function, ast.Attribute):
+      return None
+    if function.attr == 'callFrom':
+      first = node.args[0]
+      part = None  # type: Optional[str]
+      if isinstance(first, ast.Constant) and isinstance(first.value, str):
+        part = first.value
+      return node.args[1:], False, part
+    if function.attr == '_callAs':
+      return node.args[1:], True, ''
+    if function.attr == 'call':
+      holder = function.value
+      onObject = isinstance(holder, ast.Attribute) and (
+          holder.attr == 'uglySide')
+      return node.args, onObject, ''
+    return None
+
+  @staticmethod
+  def _countHanded(args: List[ast.expr]) -> Optional[int]:
+    """
+    Gives how many things the arguments of a call hand over, or None
+    where one of them has a star, as '*given': how many things that one
+    stands for is known only when the call is made.
+
+    Raises
+    ------
+
+    TypeException
+      'args' is not a 'list'.
+    """
+    if not isinstance(args, list):
+      raise TypeException('args', args, list)
+    if any(isinstance(arg, ast.Starred) for arg in args):
+      return None
+    return len(args)
+
+  @classmethod
+  def _findCalls(
+      cls,
+      tree: ast.AST,
+  ) -> List[Tuple[str, Optional[int], bool, Optional[str]]]:
+    """
+    Gives every call of a ritual the file makes, as '_readCall' reads
+    it: the name of the ritual, how many things it is handed, or None
+    where that is not known, as '_countHanded' says, whether the address
+    of an object is handed over as well, and the part it names.
+    """
+    found = []  # type: List[Tuple[str, Optional[int], bool, Optional[str]]]
     for node in ast.walk(tree):
-      if not isinstance(node, ast.Call) or not node.args:
+      read = cls._readCall(node)
+      if read is None:
         continue
-      function = node.func
-      if not isinstance(function, ast.Attribute):
-        continue
-      if function.attr not in ('call', '_callAs'):
-        continue
-      #  'self._callAs' is handed the class of Qt before the ritual, and
-      #  the address of the object as 'self.uglySide.call' is.
-      asPart = function.attr == '_callAs'
-      taken = node.args[1:] if asPart else node.args
+      taken, onObject, part = read
       if not taken:
         continue
       first = taken[0]
@@ -269,15 +350,8 @@ class ClassTester:
         continue
       if not isinstance(first.value, str):
         continue
-      handed = 0
-      for arg in taken[1:]:
-        #  The texts a program was started with are handed over as two
-        #  things, by one argument with a star.
-        handed += 2 if isinstance(arg, ast.Starred) else 1
-      holder = function.value
-      onObject = asPart or isinstance(holder, ast.Attribute) and (
-          holder.attr == 'uglySide')
-      found.append((first.value, handed, onObject))
+      handed = cls._countHanded(taken[1:])
+      found.append((first.value, handed, onObject, part))
     #  A function may pick between two rituals first, binding the name
     #  'ritual' to one of them, and then call by that name. Such a call
     #  counts as a call of each ritual the function binds the name to.
@@ -294,25 +368,203 @@ class ClassTester:
         if isinstance(value, ast.Constant) and isinstance(value.value, str):
           picked.append(value.value)
       for node in ast.walk(definition):
-        if not isinstance(node, ast.Call) or not node.args:
+        read = cls._readCall(node)
+        if read is None:
           continue
-        function = node.func
-        if not isinstance(function, ast.Attribute):
-          continue
-        if function.attr not in ('call', '_callAs'):
-          continue
-        asPart = function.attr == '_callAs'
-        taken = node.args[1:] if asPart else node.args
+        taken, onObject, part = read
         if not taken or not isinstance(taken[0], ast.Name):
           continue
         if taken[0].id != 'ritual':
           continue
-        handed = len(taken) - 1
-        holder = function.value
-        onObject = asPart or isinstance(holder, ast.Attribute) and (
-            holder.attr == 'uglySide')
-        found.extend((name, handed, onObject) for name in picked)
+        handed = cls._countHanded(taken[1:])
+        found.extend((name, handed, onObject, part) for name in picked)
     return found
+
+  def _findPartFolder(self, partName: str) -> Optional[str]:
+    """
+    Gives the folder of the ritual files of a part, in the package
+    'ClassGenerator.setKeptFolder' names, as
+    '.../occult/rituals/QtCoreRituals'. None where no folder of the
+    package is set: only a file with hand work in it calls a ritual of
+    another ritual file, and hand work is kept only from there.
+    """
+    if not isinstance(partName, str):
+      raise TypeException('partName', partName, str)
+    kept = self.getClassGenerator().getKeptFolder()
+    if kept is None:
+      return None
+    return os.path.join(kept, 'occult', 'rituals', '%sRituals' % partName)
+
+  @staticmethod
+  def _readPartSigils(folder: str) -> Optional[Dict[str, List[str]]]:
+    """
+    Gives every sigil of the sigil files in a folder of ritual files, by
+    the name of its ritual. None where there is no such folder.
+
+    Raises
+    ------
+
+    TypeException
+      'folder' is not a 'str'.
+
+    ValueError
+      A sigil file is no JSON.
+
+    KeyError
+      A sigil file has no 'sigils'.
+    """
+    if not isinstance(folder, str):
+      raise TypeException('folder', folder, str)
+    if not os.path.isdir(folder):
+      return None
+    sigils = dict()  # type: Dict[str, List[str]]
+    for name in sorted(os.listdir(folder)):
+      if not name.endswith('.json'):
+        continue
+      with open(os.path.join(folder, name), encoding='utf-8') as file:
+        sigils.update(json.load(file)['sigils'])
+    return sigils
+
+  def _findListing(
+      self,
+      ritualName: str,
+      partSigils: Dict[str, Optional[Dict[str, List[str]]]],
+  ) -> Dict[str, List[str]]:
+    """
+    Gives the sigil of a ritual by each part whose sigil files list it,
+    as 'Rituals.getPartsOf' finds them: every folder of ritual files of
+    the package 'ClassGenerator.setKeptFolder' names, as
+    '.../occult/rituals/QtCoreRituals', is read, into 'partSigils' by
+    its folder as '_checkCalls' keeps them. Empty where no folder of the
+    package is set, or it has no folder of ritual files.
+
+    Raises
+    ------
+
+    TypeException
+      'ritualName' is not a 'str', or 'partSigils' not a 'dict'.
+    """
+    if not isinstance(ritualName, str):
+      raise TypeException('ritualName', ritualName, str)
+    if not isinstance(partSigils, dict):
+      raise TypeException('partSigils', partSigils, dict)
+    kept = self.getClassGenerator().getKeptFolder()
+    if kept is None:
+      return dict()
+    folder = os.path.join(kept, 'occult', 'rituals')
+    if not os.path.isdir(folder):
+      return dict()
+    found = dict()  # type: Dict[str, List[str]]
+    for name in sorted(os.listdir(folder)):
+      partFolder = os.path.join(folder, name)
+      if not name.endswith('Rituals') or not os.path.isdir(partFolder):
+        continue
+      if partFolder not in partSigils:
+        partSigils[partFolder] = self._readPartSigils(partFolder)
+      sigils = partSigils[partFolder] or dict()
+      if ritualName in sigils:
+        found[name[:-len('Rituals')]] = sigils[ritualName]
+    return found
+
+  def _checkElsewhere(
+      self,
+      ritualName: str,
+      seenFrom: str,
+      handed: Optional[int],
+      partSigils: Dict[str, Optional[Dict[str, List[str]]]],
+  ) -> List[str]:
+    """
+    Gives the faults of a call of a ritual the class's own ritual file
+    has no plan for, as hand work calls one of another ritual file. The
+    ritual is found as 'Rituals.callFrom' finds it: in the sigil files
+    of the part it is seen from; else, as '_findListing' reads them, in
+    those of the one part that lists it. It is a fault where no folder
+    of the package is set, where no part lists it, where several parts
+    do and the part it is seen from is none of them, as the order of
+    the parts 'Rituals.callFrom' then follows is that of the Qt of a
+    machine, which the files here do not tell, and where it is handed
+    a count of things its sigil does not say.
+
+    Parameters
+    ----------
+
+    ritualName : str
+      The ritual called.
+
+    seenFrom : str
+      The part it is seen from: the part named to 'Rituals.callFrom',
+      or the class's part for a call on the object.
+
+    handed : Optional[int]
+      How many things it is handed, the address of the object counted.
+      None where that is not known, as '_countHanded' says: the count is
+      then not compared with the sigil.
+
+    partSigils : Dict[str, Optional[Dict[str, List[str]]]]
+      The sigils read so far, by folder, as '_checkCalls' keeps them.
+
+    Raises
+    ------
+
+    TypeException
+      An argument is not of its type.
+    """
+    if not isinstance(ritualName, str):
+      raise TypeException('ritualName', ritualName, str)
+    if not isinstance(seenFrom, str):
+      raise TypeException('seenFrom', seenFrom, str)
+    if handed is not None and (
+        isinstance(handed, bool) or not isinstance(handed, int)):
+      raise TypeException('handed', handed, int, type(None))
+    if not isinstance(partSigils, dict):
+      raise TypeException('partSigils', partSigils, dict)
+    className = self.getClassGenerator().getClassName()
+    folder = self._findPartFolder(seenFrom)
+    if folder is None:
+      infoSpec = """The file of '%s' calls the ritual '%s' as the part
+      '%s' sees it, which is not of the class's ritual file, and there
+      is no folder of the ritual files of that part to find it in: none,
+      as no folder of the package is set by
+      'ClassGenerator.setKeptFolder'."""
+      return [' '.join((infoSpec % (
+          className, ritualName, seenFrom)).split())]
+    if folder not in partSigils:
+      partSigils[folder] = self._readPartSigils(folder)
+    sigils = partSigils[folder]
+    sigil = None if sigils is None else sigils.get(ritualName, None)
+    owner = seenFrom
+    if sigil is None:
+      listing = self._findListing(ritualName, partSigils)
+      if not listing and sigils is None:
+        infoSpec = """The file of '%s' calls the ritual '%s' as the part
+        '%s' sees it, which is not of the class's ritual file, and there
+        is no folder of the ritual files of that part to find it in:
+        '%s'; nor does a sigil file of another part list it."""
+        info = infoSpec % (className, ritualName, seenFrom, folder)
+        return [' '.join(info.split())]
+      if not listing:
+        infoSpec = """The file of '%s' calls the ritual '%s' as the part
+        '%s' sees it, and no ritual file of that part has it, nor one of
+        another part."""
+        info = infoSpec % (className, ritualName, seenFrom)
+        return [' '.join(info.split())]
+      if len(listing) > 1:
+        infoSpec = """The file of '%s' calls the ritual '%s' as the part
+        '%s' sees it, which does not list it, and %s each list it: which
+        of them 'Rituals.callFrom' runs it in follows the order of the
+        parts as the Qt of a machine sees them, which cannot be known
+        here."""
+        info = infoSpec % (
+            className, ritualName, seenFrom, ' and '.join(sorted(listing)))
+        return [' '.join(info.split())]
+      owner, sigil = next(iter(listing.items()))
+    if handed is not None and handed != len(sigil) - 1:
+      infoSpec = """The file of '%s' hands the ritual '%s' of the part
+      '%s' %d things, and its sigil says it takes %d."""
+      info = infoSpec % (
+          className, ritualName, owner, handed, len(sigil) - 1)
+      return [' '.join(info.split())]
+    return []
 
   def _checkCalls(self, tree: ast.AST, faults: List[str]) -> None:
     """Compares the rituals the file calls with the rituals of the
@@ -358,20 +610,41 @@ class ClassTester:
         which gives where a part of an object is."""
         faults.append(' '.join((infoSpec % (className, ritualName)).split()))
     called = set()
-    for ritualName, handed, onObject in self._findCalls(tree):
-      called.add(ritualName)
-      if ritualName not in plans:
-        infoSpec = """The file of '%s' calls the ritual '%s', which the
-        ritual file of the class does not have."""
-        info = infoSpec % (className, ritualName)
+    partName = generator.getPartName()
+    #  The sigils of the ritual files of each part read so far, by its
+    #  folder, for the rituals of other ritual files: None where there
+    #  is no such folder. See '_readPartSigils'.
+    partSigils = dict()  # type: Dict[str, Optional[Dict[str, List[str]]]]
+    for ritualName, handed, onObject, part in self._findCalls(tree):
+      if handed is not None and onObject:
+        #  The address of the object is handed over as well.
+        handed += 1
+      if part is None or (part not in ('', partName) and (
+          ritualName in plans)):
+        #  One of the class's own rituals is to be seen from the part of
+        #  the class, and no part is known where it is named by no text.
+        infoSpec = """The file of '%s' calls the ritual '%s' as the
+        part %s sees it, and the class is of the part '%s'."""
+        seen = 'it names by no text' if part is None else "'%s'" % part
+        info = infoSpec % (className, ritualName, seen, partName)
         faults.append(' '.join(info.split()))
+        called.add(ritualName)
         continue
+      if ritualName not in plans:
+        #  A ritual of another ritual file, as hand work may call one:
+        #  the copy of a value of another class. Through
+        #  'Rituals.callFrom' it is seen from the part named, and on the
+        #  object from the class's part, which its 'Ugly' knows. It is
+        #  checked against the sigil file that has it.
+        faults.extend(self._checkElsewhere(
+            ritualName, part or partName, handed, partSigils))
+        continue
+      called.add(ritualName)
       taken = len(plans[ritualName]) - 1
-      if handed + (1 if onObject else 0) != taken:
+      if handed is not None and handed != taken:
         infoSpec = """The file of '%s' hands the ritual '%s' %d things,
         and its sigil says it takes %d."""
-        info = infoSpec % (
-            className, ritualName, handed + (1 if onObject else 0), taken)
+        info = infoSpec % (className, ritualName, handed, taken)
         faults.append(' '.join(info.split()))
     leftOut = set()
     listed = [pair for one in everyOne for pair in one.getLeftOut()]
@@ -673,8 +946,7 @@ class ClassTester:
     generator = self.getClassGenerator()
     workFolder = generator.getWorkFolder()
     packageName = os.path.basename(workFolder)
-    moduleName = '%s.%s.%s' % (
-        packageName, generator.getPartName(), generator.getFileStem())
+    moduleName = generator.getModuleName(packageName)
     pythonName = generator.getPythonName()
     codeSpec = """import importlib
 module = importlib.import_module(%r)

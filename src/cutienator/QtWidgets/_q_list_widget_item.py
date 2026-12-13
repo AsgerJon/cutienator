@@ -5,8 +5,9 @@ QListWidgetItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07, and
+#  '__init__', '__doc__', written by hand on 2026-12-12, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,8 +81,8 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QListWidgetItem is created at the first use, not by
-    'QListWidgetItem(...)'.
+  - The C++ QListWidgetItem is created by 'QListWidgetItem(...)' at once, as
+    C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -96,6 +97,10 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     Qt's own 'setTextAlignment(Qt::AlignmentFlag)', and a join with members
     of other enums, 'CuteJoin', by 'setTextAlignment(int)', as C++ does.
     A number out of the range of Qt's 'int' raises 'OverflowError'.
+  - An item made with a list that is not None is held by Qt from then on,
+    which removes it with the list or by 'clear': Python never removes it,
+    and dropping the cute item after Qt removed it does nothing. Any other
+    item is Python's until Qt takes it. Written by hand on 2026-12-12.
   """
 
   #  The enums Qt writes inside QListWidgetItem, each a class in here as in
@@ -925,9 +930,14 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QListWidgetItem::QListWidgetItem(QListWidget *listview, int type)',
-    which is called at the first use.
+    Calls Qt's 'QListWidgetItem::QListWidgetItem(QListWidget *listview, int
+    type)' at once, as C++ does: Qt reads what it is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'listview' is not None, Qt's list
+    holds the item from now on and removes it, with itself or by 'clear', so
+    Python leaves the C++ item to Qt ('Ugly.disown') and never removes it:
+    dropping the cute item after Qt removed it crashed the program. Where it
+    is None, the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlistwidgetitem.html#QListWidgetItem
@@ -947,6 +957,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QListWidgetItemC1EP11QListWidgeti',
         self._addressOf(listview), type,
     ))
+    self._getUglySide()
+    if listview is not None:
+      self.uglySide.disown()
 
   @overload(str)
   @overload(str, QListWidget)
@@ -960,9 +973,15 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QListWidgetItem::QListWidgetItem(const
-    QString &text, QListWidget *listview, int type)', which is called at the
-    first use.
+    Calls Qt's 'QListWidgetItem::QListWidgetItem(const QString &text,
+    QListWidget *listview, int type)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'listview' is not None, Qt's list
+    holds the item from now on and removes it, with itself or by 'clear', so
+    Python leaves the C++ item to Qt ('Ugly.disown') and never removes it:
+    dropping the cute item after Qt removed it crashed the program. Where it
+    is None, the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlistwidgetitem.html#QListWidgetItem
@@ -987,6 +1006,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QListWidgetItemC1ERK7QStringP11QListWidgeti',
         text, self._addressOf(listview), type,
     ))
+    self._getUglySide()
+    if listview is not None:
+      self.uglySide.disown()
 
   @overload(QIcon, str)
   @overload(QIcon, str, QListWidget)
@@ -1001,9 +1023,15 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QListWidgetItem::QListWidgetItem(const
-    QIcon &icon, const QString &text, QListWidget *listview, int type)',
-    which is called at the first use.
+    Calls Qt's 'QListWidgetItem::QListWidgetItem(const QIcon &icon, const
+    QString &text, QListWidget *listview, int type)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'listview' is not None, Qt's list
+    holds the item from now on and removes it, with itself or by 'clear', so
+    Python leaves the C++ item to Qt ('Ugly.disown') and never removes it:
+    dropping the cute item after Qt removed it crashed the program. Where it
+    is None, the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlistwidgetitem.html#QListWidgetItem
@@ -1031,12 +1059,15 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QListWidgetItemC1ERK5QIconRK7QStringP11QListWidgeti',
         self._valueOf(icon), text, self._addressOf(listview), type,
     ))
+    self._getUglySide()
+    if listview is not None:
+      self.uglySide.disown()
 
   @overload(THIS)
   def __init__(self, other: QListWidgetItem) -> None:
     """
-    Notes what was given, for Qt's 'QListWidgetItem::QListWidgetItem(const
-    QListWidgetItem &other)', which is called at the first use.
+    Calls Qt's 'QListWidgetItem::QListWidgetItem(const QListWidgetItem
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlistwidgetitem.html#QListWidgetItem
@@ -1053,6 +1084,7 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QListWidgetItemC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

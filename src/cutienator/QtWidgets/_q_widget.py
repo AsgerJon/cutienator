@@ -4,7 +4,9 @@ QWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'setParent', 'render', written by hand on 2026-12-12 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4009,6 +4011,16 @@ class QWidget(QObject, QPaintDevice):
     """
     Calls Qt's 'void QWidget::setParent(QWidget *parent)'.
 
+    Written by hand on 2026-12-12: with a parent that is not None, Qt holds
+    the widget, so its cute side is kept alive until Qt removes the widget
+    ('Ugly.keepCuteSide'), as for a widget made with a parent: Qt then
+    calls what a class of the program wrote anew on the cute object the
+    program made, and 'Ugly.at' finds it, after the program let go of it.
+    'setParent(None)' does not undo that: Ugly has no call that lets go of
+    a cute side kept, so it lives on until Qt removes the widget, and the
+    program then removes it by 'deleteLater' or 'close' with
+    Qt.WidgetAttribute.WA_DeleteOnClose.
+
     Qt's own words: https://doc.qt.io/qt-6/qwidget.html#setParent
 
     Parameters
@@ -4022,12 +4034,24 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call(
         'ritual_ZN7QWidget9setParentEPS_', self._addressOf(parent),
     )
+    if parent is not None:
+      self.uglySide.keepCuteSide()
 
   @overload(THIS, Qt.WindowFlags)
   @overload(NoneType, Qt.WindowFlags)
   def setParent(self, parent: Optional[QWidget], f: Qt.WindowFlags) -> None:
     """
     Calls Qt's 'void QWidget::setParent(QWidget *parent, Qt::WindowFlags f)'.
+
+    Written by hand on 2026-12-12: with a parent that is not None, Qt holds
+    the widget, so its cute side is kept alive until Qt removes the widget
+    ('Ugly.keepCuteSide'), as for a widget made with a parent: Qt then
+    calls what a class of the program wrote anew on the cute object the
+    program made, and 'Ugly.at' finds it, after the program let go of it.
+    'setParent(None)' does not undo that: Ugly has no call that lets go of
+    a cute side kept, so it lives on until Qt removes the widget, and the
+    program then removes it by 'deleteLater' or 'close' with
+    Qt.WidgetAttribute.WA_DeleteOnClose.
 
     Qt's own words: https://doc.qt.io/qt-6/qwidget.html#setParent
 
@@ -4046,6 +4070,8 @@ class QWidget(QObject, QPaintDevice):
         'ritual_ZN7QWidget9setParentEPS_6QFlagsIN2Qt10WindowTypeEE',
         self._addressOf(parent), f.value,
     )
+    if parent is not None:
+      self.uglySide.keepCuteSide()
 
   @overload(bool)
   def setAcceptDrops(self, on: bool) -> None:
@@ -4301,14 +4327,19 @@ class QWidget(QObject, QPaintDevice):
     Calls Qt's 'void QWidget::render(QPaintDevice *target, const QPoint
     &targetOffset, const QRegion &sourceRegion, RenderFlags renderFlags)'.
 
+    Written by hand on 2026-12-12: Qt paints on the target and lets go of
+    it as the call returns, so it stays Python's own ('_lentAddressOf'),
+    where it was handed on as Qt's to keep, and a QImage or a QPixmap made
+    for the call was never removed.
+
     Qt's own words: https://doc.qt.io/qt-6/qwidget.html#render
 
     Parameters
     ----------
 
     target : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt borrows for the
+      call alone: it stays Python's own. None is passed on as no object.
 
     targetOffset : Optional[QPoint]
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -4333,8 +4364,9 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call(
         'ritual_ZN7QWidget6renderEP12QPaintDeviceRK6QPointRK7QRegion6QFlags'
         'INS_10RenderFlagEE',
-        self._addressOf(target, 'QPaintDevice'), self._valueOf(targetOffset),
-        self._valueOf(sourceRegion), renderFlags.value,
+        self._lentAddressOf(target, 'QPaintDevice'),
+        self._valueOf(targetOffset), self._valueOf(sourceRegion),
+        renderFlags.value,
     )
 
   @overload(QPainter)
@@ -4353,14 +4385,18 @@ class QWidget(QObject, QPaintDevice):
     Calls Qt's 'void QWidget::render(QPainter *painter, const QPoint
     &targetOffset, const QRegion &sourceRegion, RenderFlags renderFlags)'.
 
+    Written by hand on 2026-12-12: Qt paints with the painter and lets go
+    of it as the call returns, so it stays Python's own ('_lentAddressOf'),
+    where it was handed on as Qt's to keep, and was never removed.
+
     Qt's own words: https://doc.qt.io/qt-6/qwidget.html#render
 
     Parameters
     ----------
 
     painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt borrows for the
+      call alone: it stays Python's own. None is passed on as no object.
 
     targetOffset : Optional[QPoint]
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -4385,7 +4421,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call(
         'ritual_ZN7QWidget6renderEP8QPainterRK6QPointRK7QRegion6QFlagsINS_1'
         '0RenderFlagEE',
-        self._addressOf(painter), self._valueOf(targetOffset),
+        self._lentAddressOf(painter), self._valueOf(targetOffset),
         self._valueOf(sourceRegion), renderFlags.value,
     )
 

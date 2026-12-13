@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DAnimation/qchannel.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DAnimation/qchannel.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_cute_channel_component_at', for QChannel.__getitem__, and
+//  'ritual_cute_channel_reverse_iterator_at', '_minus', '_equal', '_step'
+//  and '_plus', for QChannel.const_reverse_iterator, written by hand on
+//  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qchannel.h>
 #include <QtCore/qstring.h>
 #include <Qt3DAnimation/qchannelcomponent.h>
@@ -201,4 +205,80 @@ void ritual_drop_Qt3DAnimation_QChannel__Qt3DAnimation_QChannel_const_reverse_it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_Qt3DAnimation_QChannel() {
   return new QMetaType(QMetaType::fromType<Qt3DAnimation::QChannel>());
+}
+
+//  Added by hand on 2026-12-12, for QChannel.__getitem__ and so for its
+//  '__iter__' and '__reversed__': the channel component at a place, as C++
+//  reads it through Qt's public 'const_iterator
+//  Qt3DAnimation::QChannel::begin() const', a 'const QChannelComponent *' to
+//  the first of the 'channelComponentCount()' of them, which Qt keeps one
+//  after another in a QList: 'begin()[index]', copied for Python, which owns
+//  the copy. Python checks the place is one from 0 up to below the count
+//  before it calls this, as C++ would read past the list for any other.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelComponent *ritual_cute_channel_component_at(
+    const Qt3DAnimation::QChannel *self,
+    int index) {
+  return new Qt3DAnimation::QChannelComponent(self->begin()[index]);
+}
+
+//  Added by hand on 2026-12-12, for the cute class
+//  QChannel.const_reverse_iterator, Python's side of Qt's
+//  'Qt3DAnimation::QChannel::const_reverse_iterator', which rbegin, rend,
+//  crbegin and crend give: C++'s
+//  'std::reverse_iterator<const QChannelComponent *>', which stands at a
+//  channel component and goes from the last to the first. Each ritual is one
+//  operator C++ writes on such an iterator, on one the rituals of rbegin and
+//  the like made with 'new', which the 'ritual_drop_' ritual of the iterator
+//  above removes. Nothing is checked here, as in C++: Python reads no
+//  further than 'crend()'.
+
+//  reference reverse_iterator::operator[](difference_type n) const: a copy
+//  of the channel component 'n' steps on from where the iterator stands,
+//  which Python owns; with 0, C++'s '*it'.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannelComponent *ritual_cute_channel_reverse_iterator_at(
+    const Qt3DAnimation::QChannel::const_reverse_iterator *self,
+    qsizetype n) {
+  return new Qt3DAnimation::QChannelComponent((*self)[n]);
+}
+
+//  difference_type operator-(const reverse_iterator &x, const
+//      reverse_iterator &y): how many steps 'y' takes to stand where 'x'
+//  stands.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_channel_reverse_iterator_minus(
+    const Qt3DAnimation::QChannel::const_reverse_iterator *x,
+    const Qt3DAnimation::QChannel::const_reverse_iterator *y) {
+  return *x - *y;
+}
+
+//  bool operator==(const reverse_iterator &x, const reverse_iterator &y)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_channel_reverse_iterator_equal(
+    const Qt3DAnimation::QChannel::const_reverse_iterator *x,
+    const Qt3DAnimation::QChannel::const_reverse_iterator *y) {
+  return *x == *y;
+}
+
+//  reverse_iterator &reverse_iterator::operator+=(difference_type n): 'n'
+//  steps on, back with 'n' below 0, as 'operator-=(-n)'; '++' is 1, '--'
+//  is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_channel_reverse_iterator_step(
+    Qt3DAnimation::QChannel::const_reverse_iterator *self,
+    qsizetype n) {
+  *self += n;
+}
+
+//  reverse_iterator reverse_iterator::operator+(difference_type n) const:
+//  a new iterator 'n' steps on, back with 'n' below 0, as 'operator-(-n)',
+//  which the 'ritual_drop_' ritual above removes.
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QChannel::const_reverse_iterator *
+ritual_cute_channel_reverse_iterator_plus(
+    const Qt3DAnimation::QChannel::const_reverse_iterator *self,
+    qsizetype n) {
+  return new Qt3DAnimation::QChannel::const_reverse_iterator(
+      *self + n);
 }

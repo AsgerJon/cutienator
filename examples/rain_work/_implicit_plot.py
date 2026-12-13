@@ -218,7 +218,7 @@ class ImplicitPlot(Plot):
   def compute(self, view: View, values: Dict[str, float], fast: bool,
               extra: Tuple[Any, ...]) -> Any:
     """Gives the path of the curve."""
-    gap = self.FAST_GAP if fast else self.GAP
+    gap = self.FAST_GAP if fast else self.GAP / view.getDensity()
     return self.createSegmentsPath(self.findSegments(view, values, gap))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

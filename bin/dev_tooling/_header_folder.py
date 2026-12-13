@@ -461,9 +461,11 @@ class HeaderFolder:
   )
   __named_class__ = re.compile(r'^\s*#\s*pragma\s+qt_class\((\w+)\)')
   #  Where a 'CMakeLists.txt' of the source begins to list files of a
-  #  part: for all of it, or, with 'CONDITION', for where that holds.
+  #  part: for all of it, or, with 'CONDITION', for where that holds. A
+  #  part of QML, as QtQml, lists them in 'qt_internal_add_qml_module'.
   __sources_call__ = re.compile(
-      r'^qt_internal_(?:add_module|extend_target)\(\s*(\w+)', re.M)
+      r'^qt_internal_(?:add_module|add_qml_module|extend_target)'
+      r'\(\s*(\w+)', re.M)
   #  The words a condition of such a list may be made of and still hold
   #  on every system: the switches of Qt, which are all in here, and
   #  the words that join them.
@@ -688,8 +690,7 @@ class HeaderFolder:
       places = [(
           'QtCore', os.path.join(self.getSourceFolder(), 'configure.cmake'))]
       places.extend(
-          (partName, os.path.join(
-              self.getPartFolder(partName), 'configure.cmake'))
+          (partName, self.getConfigureFile(partName))
           for partName in self.getPartNames())
       for partName, path in places:
         public, private = self._findSwitches(path)
@@ -699,6 +700,58 @@ class HeaderFolder:
           owners.setdefault(name, (partName, True))
       self.__switch_owners__ = owners
     return self.__switch_owners__.get(switchName)
+
+  def getConfigureFile(self, partName: str) -> str:
+    """
+    Gives the path of the 'configure.cmake' that declares the switches
+    of one part, as Qt's build takes it: the one its module names after
+    'CONFIGURE_FILE_PATH', as QtScxmlGlobal names the one of the folder
+    'qtscxml', else the one in the folder of the part. A part may have
+    none, as QtDBus: its lists of switches are empty.
+
+    Raises
+    ------
+
+    LookupError
+      The module names a 'configure.cmake' by a word of CMake other
+      than the folder of its 'CMakeLists.txt', or one that is not
+      there.
+    """
+    folder = self.getPartFolder(partName)
+    own = os.path.join(folder, 'configure.cmake')
+    listPath = os.path.join(folder, 'CMakeLists.txt')
+    if not os.path.isfile(listPath):
+      return own
+    with open(listPath) as file:
+      commands = self._readCommands(file.read())
+    target = partName[len('Qt'):]
+    for word, arguments in commands:
+      if word not in (
+          'qt_internal_add_module', 'qt_internal_add_qml_module'):
+        continue
+      words = arguments.split()
+      if not words or re.sub(r'Private$', '', words[0]) != target:
+        continue
+      named = re.search(
+          r'\bCONFIGURE_FILE_PATH\s+(?:"([^"]*)"|(\S+))', arguments)
+      if named is None:
+        return own
+      written = named.group(1) or named.group(2)
+      path = written.replace('${CMAKE_CURRENT_SOURCE_DIR}', folder)
+      if '$' in path:
+        infoSpec = """The module of the part '%s' names the file '%s'
+        after 'CONFIGURE_FILE_PATH' by a word of CMake that is not known
+        here; only '${CMAKE_CURRENT_SOURCE_DIR}', the folder of its
+        'CMakeLists.txt', is filled in."""
+        info = infoSpec % (partName, written)
+        raise LookupError(' '.join(info.split()))
+      if not os.path.isfile(path):
+        infoSpec = """The module of the part '%s' names the file '%s'
+        after 'CONFIGURE_FILE_PATH', and there is no such file: '%s'."""
+        info = infoSpec % (partName, written, os.path.normpath(path))
+        raise LookupError(' '.join(info.split()))
+      return os.path.normpath(path)
+    return own
 
   def getPartFolder(self, partName: str) -> str:
     """
@@ -1502,8 +1555,7 @@ class HeaderFolder:
         file.write(line)
     low, word = partName.lower(), self.__part_words__[partName]
     config = self.__config_names__.get(partName, low)
-    public, private = self._findSwitches(
-        os.path.join(self.getPartFolder(partName), 'configure.cmake'))
+    public, private = self._findSwitches(self.getConfigureFile(partName))
     self._writeList(os.path.join(target, '%s-config.h' % config), public)
     self._writeList(
         os.path.join(inner, 'private', '%s-config_p.h' % config), private)

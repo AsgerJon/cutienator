@@ -5,7 +5,8 @@ QRangeModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost, save 'data',
-#  'match', 'setSortRole', 'sortRoleChanged', written by hand on 2026-12-07
+#  'match', 'setSortRole', 'sortRoleChanged', written by hand on 2026-12-07,
+#  and the docstring of the stub '__init__', written by hand on 2026-12-12,
 #  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1297,12 +1298,43 @@ class QRangeModel(QAbstractItemModel):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QRangeModel::QRangeModel': a template: a pattern and no single
-    function.
+    function. Edited by hand on 2026-12-12: the docstring says why and
+    what would cover it.
+
+    Qt's three constructors, 'template <typename Range> explicit
+    QRangeModel(Range &&range, QObject *parent)' for a table or a list,
+    the same for a tree, and 'template <typename Range, typename Protocol>
+    explicit QRangeModel(Range &&range, Protocol &&protocol, QObject
+    *parent)', are function templates over the type of the range: the
+    compiler writes a QRangeModelImpl of its own for each type of range it
+    is given, and hands it to Qt's one constructor of a single function,
+    which takes that implementation, 'QRangeModel(QRangeModelImplBase
+    *impl, QObject *parent)'. A QRangeModelImplBase Python made itself is
+    no implementation (see 'QRangeModelImplBase._requireFilledIn'), so
+    that one cannot stand in.
+
+    What would cover it, by the rule of the Function Templates that the
+    type is taken from the value: 'QRangeModel(QList[str](...))' is
+    'QRangeModel<QList<QString>>'. A ritual for each specialization of
+    QList Python has, written by hand in the ritual file of QRangeModel
+    and named after the specialization, making 'new
+    QRangeModel(QList<T>(*range), parent)', where the model keeps its own
+    copy of the list, as C++ given a value does; and one taking the list
+    by its address, 'new QRangeModel(range, parent)' with 'QList<T>
+    *range', for a model working on the list of Python in place, which
+    then stands on it. A list of lists, as 'QList[QList[QVariant]]', is a
+    table. The tree forms take a protocol of C++ (functions on the rows)
+    and stay out until a protocol of Python is designed.
     """
     raise NotImplementedError(
         "'QRangeModel.__init__' has no cute function yet. Qt's "
         "'QRangeModel::QRangeModel': a template: a pattern and no single "
-        "function.")
+        "function: the compiler writes a QRangeModelImpl of its own for "
+        "each type of range. What would cover it: the type taken from the "
+        "value, 'QRangeModel(QList[str](...))', on a ritual for each "
+        "specialization of QList making 'new QRangeModel(QList<T>(*range), "
+        "parent)', and one taking the list by its address for a model "
+        "working on it in place.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

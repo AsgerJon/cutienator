@@ -4,7 +4,9 @@ QJSManagedValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qjsmanagedvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qjsmanagedvalue.h, Qt 6.12.0. Changes made here are lost, save
+#  'jsMetaInstantiate', 'jsMetaType', 'prototype', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDateTime, QMetaObject, QObject, QRegularExpression
   from ..QtCore import QUrl, QVariant
@@ -46,7 +48,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSManagedValue that has a ritual and that Python
-  can call so far, 44 names in all: 'equals', 'strictlyEquals', 'engine',
+  can call so far, 47 names in all: 'equals', 'strictlyEquals', 'engine',
   'setPrototype', 'type', 'isUndefined', 'isBoolean', 'isNumber', 'isString',
   'isObject', 'isSymbol', 'isFunction', 'isInteger', 'isNull',
   'isRegularExpression', 'isArray', 'isUrl', 'isVariant', 'isQObject',
@@ -55,7 +57,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   'toInteger', 'toRegularExpression', 'toUrl', 'toQObject', 'toQMetaObject',
   'toDateTime', 'hasProperty', 'hasOwnProperty', 'property', 'setProperty',
   'deleteProperty', 'call', 'callWithInstance', 'callAsConstructor',
-  'jsMetaMembers'. It can be made from Python, in 5 ways; see '__init__'.
+  'jsMetaMembers', 'jsMetaInstantiate', 'jsMetaType', 'prototype'. It can be
+  made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,12 +69,6 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'QJSManagedValue &QJSManagedValue::operator=(QJSManagedValue
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QJSManagedValue QJSManagedValue::prototype() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QJSManagedValue QJSManagedValue::jsMetaType() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QJSManagedValue QJSManagedValue::jsMetaInstantiate(const
-    QJSValueList &values) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -89,9 +86,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QJSManagedValue.
-  - Each name of Qt's QJSManagedValue that has no cute function yet,
-    'jsMetaInstantiate', 'jsMetaType', 'prototype', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - 'prototype', 'jsMetaType' and 'jsMetaInstantiate' are written by hand:
+    each gives the QJSManagedValue Qt gives, moved into one made for Python.
   """
 
   #  The enums Qt writes inside QJSManagedValue, each a class in here as in
@@ -1113,36 +1109,87 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QJSManagedValue14deletePropertyEj', arrayIndex,
     )
 
-  @staticmethod
-  def jsMetaInstantiate(*__, **_) -> Never:
+  @overload()
+  @overload(QList[QJSValue])
+  def jsMetaInstantiate(
+      self,
+      values: Optional[QList[QJSValue]] = None,
+  ) -> QJSManagedValue:
     """
-    Qt's 'QJSManagedValue QJSManagedValue::jsMetaInstantiate(const
-    QJSValueList &values) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QJSManagedValue.jsMetaInstantiate' has no cute function yet. Qt's "
-        "'QJSManagedValue QJSManagedValue::jsMetaInstantiate(const "
-        "QJSValueList &values) const': gives a type Python has no way to "
-        "take yet.")
+    Calls Qt's 'QJSManagedValue QJSManagedValue::jsMetaInstantiate(const
+    QJSValueList &values) const'. Written by hand on 2026-12-12.
 
-  @staticmethod
-  def jsMetaType(*__, **_) -> Never:
-    """
-    Qt's 'QJSManagedValue QJSManagedValue::jsMetaType() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QJSManagedValue.jsMetaType' has no cute function yet. Qt's "
-        "'QJSManagedValue QJSManagedValue::jsMetaType() const': gives a "
-        "type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsmanagedvalue.html#jsMetaInstantiate
 
-  @staticmethod
-  def prototype(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    values : Optional[QList[QJSValue]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[QJSValue]()' is then passed on.
+
+    Returns
+    -------
+
+    QJSManagedValue
+      A new cute QJSManagedValue around the one Qt gave back, which the
+      ritual RitualGenerator writes moves into one made on the heap: Qt
+      moves a QJSManagedValue and never copies it. As every
+      QJSManagedValue of Python, it is never removed by Python.
     """
-    Qt's 'QJSManagedValue QJSManagedValue::prototype() const': gives a type
-    Python has no way to take yet.
+    #  QJSManagedValue QJSManagedValue::jsMetaInstantiate(const QJSValueList
+    #      &values) const
+    if values is None:
+      from . import QJSValue
+      values = QList[QJSValue]()
+    address = self.uglySide.call(
+        'ritual_ZNK15QJSManagedValue17jsMetaInstantiateERK5QListI8QJSValueE',
+        self._valueOf(values),
+    )
+    #  A new cute object in any case: the C++ object is new.
+    return QJSManagedValue._cuteAnew(address)
+
+  def jsMetaType(self) -> QJSManagedValue:
     """
-    raise NotImplementedError(
-        "'QJSManagedValue.prototype' has no cute function yet. Qt's "
-        "'QJSManagedValue QJSManagedValue::prototype() const': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'QJSManagedValue QJSManagedValue::jsMetaType() const'.
+    Written by hand on 2026-12-12.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsmanagedvalue.html#jsMetaType
+
+    Returns
+    -------
+
+    QJSManagedValue
+      A new cute QJSManagedValue around the one Qt gave back, which the
+      ritual RitualGenerator writes moves into one made on the heap: Qt
+      moves a QJSManagedValue and never copies it. As every
+      QJSManagedValue of Python, it is never removed by Python.
+    """
+    #  QJSManagedValue QJSManagedValue::jsMetaType() const
+    address = self.uglySide.call('ritual_ZNK15QJSManagedValue10jsMetaTypeEv')
+    #  A new cute object in any case: the C++ object is new.
+    return QJSManagedValue._cuteAnew(address)
+
+  def prototype(self) -> QJSManagedValue:
+    """
+    Calls Qt's 'QJSManagedValue QJSManagedValue::prototype() const'. Written
+    by hand on 2026-12-12.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsmanagedvalue.html#prototype
+
+    Returns
+    -------
+
+    QJSManagedValue
+      A new cute QJSManagedValue around the one Qt gave back, which the
+      ritual RitualGenerator writes moves into one made on the heap: Qt
+      moves a QJSManagedValue and never copies it. As every
+      QJSManagedValue of Python, it is never removed by Python.
+    """
+    #  QJSManagedValue QJSManagedValue::prototype() const
+    address = self.uglySide.call('ritual_ZNK15QJSManagedValue9prototypeEv')
+    #  A new cute object in any case: the C++ object is new.
+    return QJSManagedValue._cuteAnew(address)

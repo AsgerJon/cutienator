@@ -1,7 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qversionnumber.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 1. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-12, after the ritual
+//  removing a const_reverse_iterator:
+//  ritual_cute_version_number_reverse_iterator_at, _minus, _equal, _step
+//  and _plus, for QVersionNumber.const_reverse_iterator; and after them
+//  ritual_cute_version_number_iterator_at, _minus, _equal, _step and
+//  _plus, for QVersionNumber.const_iterator.
 #include <QtCore/qversionnumber.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qanystringview.h>
@@ -402,6 +407,125 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QVersionNumber__QVersionNumber_const_reverse_iterator(
     QVersionNumber::const_reverse_iterator *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-12, for the cute class
+//  QVersionNumber.const_reverse_iterator, Python's side of Qt's
+//  'QVersionNumber::const_reverse_iterator', which rbegin, rend, crbegin and
+//  crend give: C++'s
+//  'std::reverse_iterator<QVersionNumber::const_iterator>', which stands at
+//  an element and goes from the last to the first. Each ritual is one
+//  operator C++ writes on such an iterator, on one the rituals of rbegin and
+//  the like made with 'new', which
+//  'ritual_drop_QVersionNumber__QVersionNumber_const_reverse_iterator'
+//  removes.
+
+//  reference reverse_iterator::operator[](difference_type n) const:
+//  the segment 'n' steps on from where the iterator stands; with 0, C++'s
+//  '*it'.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_version_number_reverse_iterator_at(
+    const QVersionNumber::const_reverse_iterator *self,
+    qsizetype n) {
+  return (*self)[n];
+}
+
+//  difference_type operator-(const reverse_iterator &x, const
+//      reverse_iterator &y): how many steps 'y' takes to stand where 'x'
+//  stands.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_version_number_reverse_iterator_minus(
+    const QVersionNumber::const_reverse_iterator *x,
+    const QVersionNumber::const_reverse_iterator *y) {
+  return *x - *y;
+}
+
+//  bool operator==(const reverse_iterator &x, const reverse_iterator &y)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_version_number_reverse_iterator_equal(
+    const QVersionNumber::const_reverse_iterator *x,
+    const QVersionNumber::const_reverse_iterator *y) {
+  return *x == *y;
+}
+
+//  reverse_iterator &reverse_iterator::operator+=(difference_type n): 'n'
+//  steps on, back with 'n' below 0, as 'operator-=(-n)'; '++' is 1, '--'
+//  is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_version_number_reverse_iterator_step(
+    QVersionNumber::const_reverse_iterator *self,
+    qsizetype n) {
+  *self += n;
+}
+
+//  reverse_iterator reverse_iterator::operator+(difference_type n) const:
+//  a new iterator 'n' steps on, back with 'n' below 0, as 'operator-(-n)',
+//  which 'ritual_drop_QVersionNumber__QVersionNumber_const_reverse_iterator'
+//  removes.
+extern "C" Q_DECL_EXPORT
+QVersionNumber::const_reverse_iterator *
+ritual_cute_version_number_reverse_iterator_plus(
+    const QVersionNumber::const_reverse_iterator *self,
+    qsizetype n) {
+  return new QVersionNumber::const_reverse_iterator(*self + n);
+}
+
+//  Added by hand on 2026-12-12, for the cute class
+//  QVersionNumber.const_iterator, Python's side of Qt's
+//  'QVersionNumber::const_iterator', which begin, end, cbegin, cend,
+//  constBegin and constEnd give: the class Qt writes as 'It' in a private
+//  part of QVersionNumber and names in its public part 'using
+//  const_iterator = It;'. It stands at a segment and goes from the first
+//  to the last. Each ritual is one public operator Qt writes on it, on
+//  one the rituals of begin and the like made with 'new', which
+//  'ritual_drop_QVersionNumber__QVersionNumber_const_iterator' removes;
+//  each names the class by its public name only.
+
+//  reference const_iterator::operator[](difference_type n) const: the
+//  segment 'n' steps on from where the iterator stands; with 0, C++'s
+//  '*it'.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_version_number_iterator_at(
+    const QVersionNumber::const_iterator *self,
+    qsizetype n) {
+  return (*self)[n];
+}
+
+//  difference_type operator-(const_iterator lhs, const_iterator rhs): how
+//  many steps 'rhs' takes to stand where 'lhs' stands.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_version_number_iterator_minus(
+    const QVersionNumber::const_iterator *x,
+    const QVersionNumber::const_iterator *y) {
+  return *x - *y;
+}
+
+//  bool operator==(const_iterator lhs, const_iterator rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_version_number_iterator_equal(
+    const QVersionNumber::const_iterator *x,
+    const QVersionNumber::const_iterator *y) {
+  return *x == *y;
+}
+
+//  const_iterator &const_iterator::operator+=(difference_type n): 'n'
+//  steps on, back with 'n' below 0, as 'operator-=(-n)'; '++' is 1, '--'
+//  is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_version_number_iterator_step(
+    QVersionNumber::const_iterator *self,
+    qsizetype n) {
+  *self += n;
+}
+
+//  const_iterator operator+(const_iterator it, difference_type n): a new
+//  iterator 'n' steps on, back with 'n' below 0, which
+//  'ritual_drop_QVersionNumber__QVersionNumber_const_iterator' removes.
+extern "C" Q_DECL_EXPORT
+QVersionNumber::const_iterator *ritual_cute_version_number_iterator_plus(
+    const QVersionNumber::const_iterator *self,
+    qsizetype n) {
+  return new QVersionNumber::const_iterator(*self + n);
 }
 
 #if QT_DEPRECATED_SINCE(6, 4) && QT_POINTER_SIZE != 4

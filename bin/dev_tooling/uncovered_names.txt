@@ -1970,7 +1970,6 @@ QrcMedia qtmultimedia/src/multimedia/qmultimediautils_p.h
 Qt3DQuick3DAnimationPlugin qt3d/src/quick3d/quick3danimation/qt3dquickanimationplugin_p.h
 Qt3DQuick3DCorePlugin qt3d/src/quick3d/imports/core/qt3dquick3dcoreplugin.h
 Qt3DQuick3DExtrasPlugin qt3d/src/quick3d/quick3dextras/qt3dquick3dextrasplugin_p.h
-Qt3DQuick3DRenderPlugin qt3d/src/quick3d/quick3drender/qt3dquick3drenderplugin.h
 Qt3DQuickWindow qt3d/src/quick3d/quick3dextras/qt3dquickwindow.h
 Qt3DQuickWindowPrivate qt3d/src/quick3d/quick3dextras/qt3dquickwindow_p.h
 Qt3DWindow qt3d/src/extras/defaults/qt3dwindow.h
@@ -2034,7 +2033,6 @@ QtPropertyBrowserUtils qttools/src/shared/qtpropertybrowser/qtpropertybrowseruti
 QtPropertyIconEngine qttools/src/shared/qtpropertybrowser/qtpropertybrowserutils_p.h
 QtQmlRemoteObjects qtremoteobjects/src/remoteobjectsqml/qremoteobjectsqml_p.h
 QtQmlRemoteObjectsResponse qtremoteobjects/src/remoteobjectsqml/qremoteobjectsqml_p.h
-QtQuickScene2DPlugin qt3d/src/quick3d/quick3dscene2d/qtquickscene2dplugin.h
 QtQuickVirtualKeyboardStylesBuiltinPlugin qtvirtualkeyboard/src/styles/builtin/qtquickvirtualkeyboardbstylesbuiltinplugin.h
 QtQuickVirtualKeyboardStylesPlugin qtvirtualkeyboard/src/styles/qtquickvirtualkeyboardstylesplugin.h
 QtROServerFactory qtremoteobjects/src/remoteobjects/qconnectionfactories.h

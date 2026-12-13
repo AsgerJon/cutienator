@@ -5,25 +5,29 @@ grid, and the plot of every line shown."""
 from __future__ import annotations
 
 import math
+import time
+from collections import deque
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from cutienator.QtCore import QLineF, QPointF, QRectF, QSize, Qt, QTimer
+from cutienator.QtCore import QPointF, QRectF, QSize, Qt, QTimer
 from cutienator.QtGui import QImage, QPainter, QPen
 from cutienator.QtWidgets import QWidget
 
 from ..cute_kit import Theme
 
 from ._formula_error import FormulaError
+from ._plane_look import PlaneLook
+from ._plane_painter import PlanePainter
 from ._sheet import Sheet
 from ._view import View
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Callable, List, Optional, Tuple
+  from typing import Any, Callable, Dict, List, Optional, Tuple
 
   from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
-  from cutienator.QtGui import QWheelEvent
+  from cutienator.QtGui import QKeyEvent, QWheelEvent
   from cutienator.QtCore import QEvent
 
   from ._entry import Entry
@@ -40,6 +44,12 @@ class PlotCanvas(QWidget):
   ---------
 
   - Dragging moves the plane; the wheel zooms where the mouse is.
+  - Dragging with the right button draws a rectangle; on release, the
+    plane is zoomed to it: its middle becomes the middle of the canvas,
+    and the whole rectangle shows. As both axes keep the same scale, a
+    rectangle of another shape than the canvas shows with room beside
+    it. A rectangle smaller than 'ZOOM_LEAST' pixels does nothing; Esc
+    drops it.
   - A click, without dragging, gives a direction field a seed: a
     solution curve through the point; see 'Sheet.findSeedEntry'.
   - Where the mouse is, the status bar shows 'x' and 'y', and what a
@@ -64,9 +74,9 @@ class PlotCanvas(QWidget):
     needs."""
     if abs(value) < step * 1.0e-9:
       return '0'
-    if 1.0e-4 <= step < 1.0e6:
+    if step < 1.0e6:
       digits = max(0, -int(math.floor(math.log10(step) + 1.0e-9)))
-      return '%.*f' % (digits, value)
+      return '%.*f' % (min(digits, 16), value)
     return '%.3g' % value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -76,12 +86,12 @@ class PlotCanvas(QWidget):
   #  Class Variables
   #  How far the mouse moves before a press is a drag, in pixels.
   DRAG_START = 4.0
+  #  The fewest pixels a side of a rectangle of zoom spans.
+  ZOOM_LEAST = 6.0
   #  The zoom of one step of the wheel.
   WHEEL_ZOOM = 1.2
   #  The milliseconds after the plane stops before it is drawn fine.
   SETTLE = 220
-  #  How many lines of the fine grid each line of the grid holds.
-  MINOR = 5
 
   #  Fallback Variables
 
@@ -96,6 +106,15 @@ class PlotCanvas(QWidget):
   __canvas_moving__ = False
   __settle_timer__ = None
   __pointer_at__ = None
+  #  Where a drag of the right button began and is now, or None.
+  __zoom_from__ = None
+  __zoom_to__ = None
+  #  When the last frames were drawn, by 'time.perf_counter', and how
+  #  long the last one took; see 'getFrameRate'.
+  __frame_times__ = None
+  __frame_cost__ = 0.0
+  #  The picture shown instead of the plane, as a frame of 'Emma'.
+  __shown_frame__ = None
 
   #  Public Variables
 
@@ -148,6 +167,16 @@ class PlotCanvas(QWidget):
     self.__canvas_sheet__ = sheet
     sheet.addListener(self._noteSheet)
     self.update()
+
+  def getFrameRate(self) -> Tuple[int, float]:
+    """Gives how many frames the canvas drew in the last second, and
+    the seconds the last one took. A canvas at rest draws no frames, so
+    its rate falls to 0 a second after it stops."""
+    if self.__frame_times__ is None:
+      return 0, 0.0
+    since = time.perf_counter() - 1.0
+    count = sum(1 for stamp in self.__frame_times__ if stamp > since)
+    return count, self.__frame_cost__
 
   def setStatusAction(self, action: StatusAction) -> None:
     """Has a function told what to show in the status bar of the point
@@ -247,79 +276,112 @@ class PlotCanvas(QWidget):
         return probed
     return text
 
-  def drawPlane(self, painter: QPainter, view: View, fast: bool) -> None:
-    """Draws the plane in a view: the plots under the grid, the grid,
-    and the plots over it."""
-    width, height = float(view.getWidth()), float(view.getHeight())
-    painter.fillRect(QRectF(0.0, 0.0, width, height),
-                     Theme.getColor('canvas'))
-    values = self.getSheet().getValues()
+  def drawPlane(self, painter: QPainter, view: View, fast: bool,
+                values: Optional[Dict[str, float]] = None) -> None:
+    """Draws the plane in a view, as the look of the sheet tells: the
+    paper, the plots under the grid, the grid, the plots over it, and
+    then the axes, the title and the legend; see 'PlanePainter'. The
+    parameters have the values of the sheet, or the values given, as
+    for a frame of 'Emma'."""
+    sheet = self.getSheet()
+    look = sheet.getLook()
+    step = PlaneLook.chooseStep(look, view.getUnit())
+    PlanePainter.fillPaper(painter, view, look)
+    if values is None:
+      values = sheet.getValues()
     drawn = []
     for entry, plot in self._getShown():
       try:
         data = plot.getData(view, values, fast, entry.getExtra())
-      except FormulaError:
+      except FormulaError as error:
+        sheet.noteDrawError(entry, str(error))
         continue
+      sheet.noteDrawError(entry, None)
       drawn.append((entry, plot, data))
     for entry, plot, data in drawn:
       plot.drawUnder(painter, view, data, entry.getColor())
-    self._drawGrid(painter, view)
+    PlanePainter.drawGrid(painter, view, look, step)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
     for entry, plot, data in drawn:
       plot.drawOver(painter, view, data, entry.getColor())
+    PlanePainter.drawAxes(painter, view, look, step)
+    PlanePainter.drawTitle(painter, view, look)
+    PlanePainter.drawLegend(painter, view, look,
+                            self._findLegendRows(drawn, values))
     painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
-  def _drawGrid(self, painter: QPainter, view: View) -> None:
-    """Draws the fine grid, the grid, the axes, and the numbers of the
-    lines of the grid along the axes."""
-    width, height = float(view.getWidth()), float(view.getHeight())
-    step = view.getGridStep()
-    for gap, color in ((step / self.MINOR, Theme.getColor('text', 14)),
-                       (step, Theme.getColor('text', 34))):
-      painter.setPen(QPen(color, 1.0))
-      across, down = view.findGridLines(gap)
-      for x in across:
-        left = round(float(view.toScreenX(x))) + 0.5
-        painter.drawLine(QLineF(left, 0.0, left, height))
-      for y in down:
-        top = round(float(view.toScreenY(y))) + 0.5
-        painter.drawLine(QLineF(0.0, top, width, top))
-    axisX = round(float(view.toScreenX(0.0))) + 0.5
-    axisY = round(float(view.toScreenY(0.0))) + 0.5
-    painter.setPen(QPen(Theme.getColor('text', 120), 1.0))
-    if 0.0 <= axisX <= width:
-      painter.drawLine(QLineF(axisX, 0.0, axisX, height))
-    if 0.0 <= axisY <= height:
-      painter.drawLine(QLineF(0.0, axisY, width, axisY))
-    self._drawNumbers(painter, view, axisX, axisY)
+  @staticmethod
+  def _findLegendRows(drawn: List[Tuple[Entry, Plot, Any]],
+                      values: Dict[str, float]) -> List[Any]:
+    """Gives a row of the legend for each plot drawn: its mark, its
+    color, and its text with what it found, as an integral."""
+    rows = []
+    for entry, plot, _ in drawn:
+      try:
+        note = plot.getLegendNote(values)
+      except FormulaError:
+        note = ''
+      text = entry.getText().strip()
+      if note:
+        text = '%s   %s' % (text, note)
+      rows.append((plot.getLegendMark(), entry.getColor(), text))
+    return rows
 
-  def _drawNumbers(self, painter: QPainter, view: View, axisX: float,
-                   axisY: float) -> None:
-    """Draws the numbers of the lines of the grid beside the axes, or
-    at the edge where an axis is out of view."""
-    width, height = float(view.getWidth()), float(view.getHeight())
-    step = view.getGridStep()
-    painter.setPen(Theme.getColor('muted'))
-    metrics = painter.fontMetrics()
-    rise = metrics.ascent()
-    down = min(height - 4.0, max(rise + 2.0, axisY + rise + 3.0))
-    across, upward = view.findGridLines(step)
-    for x in across:
-      if abs(x) < step * 1.0e-9:
-        continue
-      text = self.formatTick(x, step)
-      left = float(view.toScreenX(x)) + 3.0
-      painter.drawText(QPointF(left, down), text)
-    for y in upward:
-      if abs(y) < step * 1.0e-9:
-        continue
-      text = self.formatTick(y, step)
-      wide = metrics.horizontalAdvance(text)
-      left = min(width - wide - 4.0, max(4.0, axisX + 4.0))
-      painter.drawText(QPointF(left, float(view.toScreenY(y)) - 3.0),
-                       text)
-    if 0.0 <= axisX <= width and 0.0 <= axisY <= height:
-      painter.drawText(QPointF(axisX + 4.0, axisY + rise + 3.0), '0')
+  def renderFrame(self, width: int, height: int,
+                  values: Dict[str, float],
+                  size: Optional[Tuple[int, int]] = None) -> QImage:
+    """
+    Gives the plane drawn fine as a canvas of a width and a height
+    shows it, the same middle and unit, its parameters of values given,
+    without touching the sheet: a frame of 'Emma'. The picture is of
+    the size given, else of the width and height: the same plane with
+    more pixels or fewer, text and lines as large as on the canvas, see
+    'View.getDensity'. A picture of another shape shows all the canvas
+    shows, and more of the plane at the sides, or above and below.
+
+    Raises
+    ------
+
+    ValueError
+      A size is not positive.
+    """
+    wide, high = (width, height) if size is None else size
+    if min(width, height, wide, high) < 1:
+      infoSpec = """A frame is at least a pixel wide and high, not %d
+      x %d drawn as %d x %d."""
+      raise ValueError(' '.join((infoSpec % (
+          wide, high, width, height)).split()))
+    density = min(wide / float(width), high / float(height))
+    across = max(1, int(round(wide / density)))
+    down = max(1, int(round(high / density)))
+    x, y, unit = self.getSheet().getPlace()
+    view = View(x, y, unit, across, down, density)
+    image = QImage(wide, high, QImage.Format.Format_RGB32)
+    painter = QPainter(image)
+    painter.scale(wide / float(across), high / float(down))
+    self.drawPlane(painter, view, False, values)
+    painter.end()
+    return image
+
+  def _drawFrame(self, painter: QPainter, frame: QImage) -> None:
+    """Draws a picture in the middle of the canvas, as large as the
+    canvas holds it whole, on black."""
+    painter.fillRect(QRectF(0.0, 0.0, float(self.width()),
+                            float(self.height())), Qt.GlobalColor.black)
+    scale = min(self.width() / frame.width(),
+                self.height() / frame.height())
+    width, height = frame.width() * scale, frame.height() * scale
+    target = QRectF((self.width() - width) / 2.0,
+                    (self.height() - height) / 2.0, width, height)
+    painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform,
+                          scale != 1.0)
+    painter.drawImage(target, frame)
+
+  def setShownFrame(self, image: Optional[QImage]) -> None:
+    """Shows a picture instead of the plane, as a frame 'Emma' plays,
+    or the plane again where None is given."""
+    self.__shown_frame__ = image
+    self.update()
 
   def createImage(self, width: int, height: int) -> QImage:
     """Gives the plane as the canvas shows it, drawn fine into a picture
@@ -335,6 +397,29 @@ class PlotCanvas(QWidget):
   def resetView(self) -> None:
     """Shows the plane as a new sheet does."""
     self.setView(View(*Sheet.HOME, self.width(), self.height()))
+
+  def _getZoomRect(self) -> Optional[QRectF]:
+    """Gives the rectangle of zoom being drawn, or None where none is,
+    or it is smaller than 'ZOOM_LEAST' pixels."""
+    if self.__zoom_from__ is None or self.__zoom_to__ is None:
+      return None
+    start, stop = self.__zoom_from__, self.__zoom_to__
+    left, right = sorted((start.x(), stop.x()))
+    top, bottom = sorted((start.y(), stop.y()))
+    if min(right - left, bottom - top) < self.ZOOM_LEAST:
+      return None
+    return QRectF(left, top, right - left, bottom - top)
+
+  def zoomTo(self, rectangle: QRectF) -> None:
+    """Shows the part of the plane under a rectangle of the canvas, as
+    large as the canvas holds it whole."""
+    view = self.getView()
+    middle = rectangle.center()
+    factor = min(self.width() / rectangle.width(),
+                 self.height() / rectangle.height())
+    x, y = view.toMathX(middle.x()), view.toMathY(middle.y())
+    self.setView(View(x, y, view.getUnit() * factor, self.width(),
+                      self.height()))
 
   def zoomBy(self, factor: float,
              at: Optional[Tuple[float, float]] = None) -> None:
@@ -361,16 +446,40 @@ class PlotCanvas(QWidget):
     return QSize(900, 640)
 
   def paintEvent(self, event: QPaintEvent) -> None:
-    """Draws the plane."""
+    """Draws the plane, and notes when and how long, for the rate of
+    frames."""
+    began = time.perf_counter()
     painter = QPainter(self)
-    self.drawPlane(painter, self.getView(), self.isFast())
+    frame = self.__shown_frame__
+    if frame is not None:
+      self._drawFrame(painter, frame)
+    else:
+      self.drawPlane(painter, self.getView(), self.isFast())
+    rectangle = self._getZoomRect()
+    if rectangle is not None:
+      highlight = Theme.getColor('highlight')
+      pen = QPen(highlight, 1.5)
+      pen.setStyle(Qt.PenStyle.DashLine)
+      painter.setPen(pen)
+      painter.setBrush(Theme.getColor('highlight', 40))
+      painter.drawRect(rectangle)
     painter.end()
+    ended = time.perf_counter()
+    if self.__frame_times__ is None:
+      self.__frame_times__ = deque(maxlen=240)
+    self.__frame_times__.append(ended)
+    self.__frame_cost__ = ended - began
 
   def mousePressEvent(self, event: QMouseEvent) -> None:
-    """A press of the left button begins a drag or a click."""
+    """A press of the left button begins a drag or a click; of the
+    right button, a rectangle of zoom."""
+    point = event.position()
+    if event.button() == Qt.MouseButton.RightButton:
+      self.__zoom_from__ = self.__zoom_to__ = point
+      self.setFocus()
+      return
     if event.button() != Qt.MouseButton.LeftButton:
       return
-    point = event.position()
     self.__press_at__ = (point.x(), point.y(), self.getView())
     self.__dragging__ = False
 
@@ -379,6 +488,11 @@ class PlotCanvas(QWidget):
     mouse is."""
     point = event.position()
     self.__pointer_at__ = point
+    if self.__zoom_from__ is not None:
+      self.__zoom_to__ = point
+      self.update()
+      self._noteStatus()
+      return
     if self.__press_at__ is not None:
       startX, startY, view = self.__press_at__
       across, down = point.x() - startX, point.y() - startY
@@ -392,7 +506,14 @@ class PlotCanvas(QWidget):
 
   def mouseReleaseEvent(self, event: QMouseEvent) -> None:
     """Ends a drag; a click without one gives a direction field a
-    seed."""
+    seed. The right button zooms to its rectangle."""
+    if event.button() == Qt.MouseButton.RightButton:
+      rectangle = self._getZoomRect()
+      self.__zoom_from__ = self.__zoom_to__ = None
+      self.update()
+      if rectangle is not None:
+        self.zoomTo(rectangle)
+      return
     if event.button() != Qt.MouseButton.LeftButton:
       return
     pressed, dragged = self.__press_at__, self.__dragging__
@@ -421,6 +542,14 @@ class PlotCanvas(QWidget):
     """The canvas changed size: drawn fast until it settles."""
     if self.__canvas_sheet__ is not None:
       self._move()
+
+  def keyPressEvent(self, event: QKeyEvent) -> None:
+    """Esc drops a rectangle of zoom being drawn."""
+    if event.key() == Qt.Key.Key_Escape and self.__zoom_from__ is not None:
+      self.__zoom_from__ = self.__zoom_to__ = None
+      self.update()
+      return
+    super().keyPressEvent(event)
 
   def leaveEvent(self, event: QEvent) -> None:
     """The mouse left: the status bar shows no point."""

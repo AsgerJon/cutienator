@@ -4,7 +4,9 @@ QQuickFramebufferObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickframebufferobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickframebufferobject.h, Qt 6.12.0. Changes made here are
+#  lost, save '__doc__', '__take_ritual__', '__init__', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..occult import Rituals
 from . import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
   from . import QSGNode, QSGTextureProvider
@@ -49,9 +51,9 @@ class QQuickFramebufferObject(QQuickItem):
   'textureFollowsItemSize', 'setTextureFollowsItemSize', 'mirrorVertically',
   'setMirrorVertically', 'createRenderer', 'isTextureProvider',
   'textureProvider', 'releaseResources', 'geometryChange', 'updatePaintNode',
-  'textureFollowsItemSizeChanged', 'mirrorVerticallyChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'textureFollowsItemSizeChanged', 'mirrorVerticallyChanged'. It can be
+  made from Python, in 1 way, as an object of a class of a program that
+  writes 'createRenderer'; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +66,7 @@ class QQuickFramebufferObject(QQuickItem):
   What has no ritual
   ------------------
 
-  6 of the 22 functions Qt declares: 5 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  5 of the 22 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -82,9 +82,13 @@ class QQuickFramebufferObject(QQuickItem):
   - Qt tells when it has removed the C++ QQuickFramebufferObject. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickFramebufferObject that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QQuickFramebufferObject writes a function
+    of '__virtual_functions__', of this class or of those it is built on,
+    in the shape of the cute function of its name, and Qt calls what it
+    wrote; 'createRenderer' gives a 'QQuickFramebufferObject.Renderer' of a
+    class of the program, which Qt takes and removes itself. The Cute++
+    class that hands them over is written by hand (2026-12-12), as
+    RitualGenerator writes none for QQuickFramebufferObject.
   """
 
   #  The classes Qt writes inside QQuickFramebufferObject, each a class in
@@ -430,6 +434,12 @@ class QQuickFramebufferObject(QQuickItem):
       'textureFollowsItemSizeChanged', 'mirrorVerticallyChanged',
   )
 
+  #  A C++ QQuickFramebufferObject Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'. Written by hand on 2026-12-12, with the Cute++
+  #  class.
+  __take_ritual__ = 'ritual_take_QQuickFramebufferObject'
+
   #  The functions Qt calls itself that QQuickFramebufferObject is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
@@ -614,18 +624,36 @@ class QQuickFramebufferObject(QQuickItem):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QQuickItem)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QQuickItem] = None) -> None:
     """
-    Qt's 'QQuickFramebufferObject::QQuickFramebufferObject(QQuickItem
-    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
-    class does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQuickFramebufferObject::QQuickFramebufferObject(QQuickItem *parent)',
+    which is called at the first use. Written by hand on 2026-12-12, on the
+    ritual 'ritual_ZN23QQuickFramebufferObjectC1EP10QQuickItem' written by
+    hand: the C++ object is of the Cute++ class written by hand, which
+    fills in 'createRenderer', the function Qt leaves open.
+
+    The class is abstract: only a class of a program built on it, which
+    writes 'createRenderer', is made.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickframebufferobject.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickFramebufferObject.__init__' has no cute function yet. Qt's "
-        "'QQuickFramebufferObject::QQuickFramebufferObject(QQuickItem "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open.")
+    #  QQuickFramebufferObject::QQuickFramebufferObject(QQuickItem *parent)
+    self._noteCreation(QQuickFramebufferObject, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN23QQuickFramebufferObjectC1EP10QQuickItem',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

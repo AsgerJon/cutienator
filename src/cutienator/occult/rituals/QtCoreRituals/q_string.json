@@ -674,6 +674,21 @@
     "ritual_cute_string_std_u32string_size": ["long long", "address"],
     "ritual_cute_string_std_u16string_view_data": ["chars", "address"],
     "ritual_cute_string_std_u16string_view_size": ["long long", "address"],
-    "ritual_meta_type_QString": ["address"]
+    "ritual_meta_type_QString": ["address"],
+    "ritual_cute_string_reverse_iterator_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_string_reverse_iterator_minus": [
+      "long long", "address", "address"
+    ],
+    "ritual_cute_string_reverse_iterator_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_string_reverse_iterator_step": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_cute_string_reverse_iterator_plus": [
+      "address", "address", "long long"
+    ]
   }
 }

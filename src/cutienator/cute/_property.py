@@ -1,4 +1,4 @@
-"""Property is a property of Python that Qt and D-Bus know the type of."""
+"""Property is a property of Python with a type, which D-Bus offers."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
@@ -8,6 +8,8 @@ import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
+
+from ._slot import Slot
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional
@@ -67,6 +69,10 @@ class Property(property):
     anything else raises worktoy's TypeException.
   - A type no property takes raises TypeError where the object is put
     on D-Bus; see 'DBusTypes'.
+  - Qt's own system of properties does not know it: the meta-object of
+    the object has no such property ('indexOfProperty' gives -1), and
+    'QObject.property' and 'setProperty' of its name read and set a
+    dynamic property of Qt, apart from it. Read and set it in Python.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,22 +184,23 @@ class Property(property):
     """
     if self.__property_type__ is not None:
       return self.__property_type__
-    hint = inspect.signature(self.fget).return_annotation \
+    hint = Slot.readSignature(self.fget).return_annotation \
         if self.fget is not None else inspect.Signature.empty
     if hint is inspect.Signature.empty:
       infoSpec = """The property '%s' has no type: write it,
       '@Property(str)', or hint what its getter gives back."""
       raise TypeError(' '.join((infoSpec % self.getPropertyName()).split()))
-    if isinstance(hint, str):
+    text = Slot.hintText(hint)
+    if text is not None:
       space = dict(getattr(self.fget, '__globals__', {}))
       if owner is not None:
         space.setdefault(owner.__name__, owner)
       try:
-        hint = eval(hint, space)
+        hint = eval(text, space)
       except Exception as exception:
         infoSpec = """The return hint '%s' of the property '%s' cannot be
         read: %s"""
-        info = infoSpec % (hint, self.getPropertyName(), exception)
+        info = infoSpec % (text, self.getPropertyName(), exception)
         raise TypeError(' '.join(info.split())) from exception
     return hint
 

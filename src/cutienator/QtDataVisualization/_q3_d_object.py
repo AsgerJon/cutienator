@@ -4,7 +4,11 @@ Q3DObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDataVisualization/q3dobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtDataVisualization/q3dobject.h, Qt 6.12.0. Changes made here are lost,
+#  save '__virtual_functions__', written by hand on 2026-12-12 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held the function copyValuesFrom alone, now
+#  among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -77,6 +81,11 @@ class Q3DObject(QObject):
   - Qt tells when it has removed the C++ Q3DObject. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - A class of a program built on Q3DObject may write
+    'copyValuesFrom(source)' anew, and Qt calls what it wrote, as Q3DScene
+    does for each of its objects; 'super().copyValuesFrom(source)' runs
+    Qt's own. 'source' is the Q3DObject Qt hands over, by its address.
+    Written by hand on 2026-12-12.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,13 +150,18 @@ class Q3DObject(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Q3DObject'
 
-  #  The functions Qt calls itself that Q3DObject is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that Q3DObject is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes. Written by hand on 2026-12-12: Qt hands the source,
+  #  a QObject, by its address.
+  __virtual_functions__ = {
       'copyValuesFrom': (
-          'void Q3DObject::copyValuesFrom(const Q3DObject &)',
+          ('_ZN9Q3DObject14copyValuesFromERKS_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtDataVisualization:Q3DObject'),
+           )),
       ),
   }
 

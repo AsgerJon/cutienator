@@ -16,7 +16,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QMultiHash
-from . import QtGrpc
+from .. import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional

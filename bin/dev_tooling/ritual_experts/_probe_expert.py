@@ -187,6 +187,9 @@ class ProbeExpert(RitualExpert):
   __switches_on__ = ()  # type: Tuple[str, ...]
   #  Whether probing as the summon compiles was tried already.
   __summoned_tried__ = False
+  #  What the compiler said where 'settle' ended with a file it still
+  #  refuses, no ritual being to blame; '' where it ended with none.
+  __refused_as_written__ = ''
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +200,18 @@ class ProbeExpert(RitualExpert):
     reason."""
     self.getGenerator().getWritten()
     return (*(self.__unwritten_extras__ or ()),)
+
+  def getRefusedAsWritten(self) -> str:
+    """
+    Gives what the compiler said where 'settle' left the ritual file as
+    it is though the compiler refuses it: the lines it blamed lie in the
+    file's own code outside the rituals, as its '#if' lines or a Cute++
+    class, or no ritual is left to take out. '' where the compiler took
+    the file. As 'settle' left it: 'CopyExpert.getRefusedAsWritten'
+    says what holds once code taken from Qt's source is settled too.
+    """
+    self.getGenerator().getWritten()
+    return self.__refused_as_written__
 
   def getPrivateArguments(self) -> Tuple[str, ...]:
     """
@@ -370,16 +385,31 @@ class ProbeExpert(RitualExpert):
     ritual the compiler refuses, with what it said, round by round until
     it refuses none: one ritual the compiler cannot make where the file
     stands, as one naming a type the header spells short and the tree
-    does not know, never costs the class the others. What it refuses
-    before every ritual, in a line pulling a file in, in code taken from
-    Qt's source or in a Cute++ class, is left for 'CopyExpert.settle'
-    and the tester to find.
+    does not know, never costs the class the others.
+
+    Where the compiler blames no ritual, and every line it blames pulls
+    a file in, or it names no line of the file, the error lies in code
+    it writes itself for a class of a header; see '_findSuspects'. What
+    it refuses in a line of the file's own outside the rituals, as an
+    '#if' line, the struct 'OwnX' or a Cute++ class, costs no ritual: it
+    is left for 'CopyExpert.settle' and the tester to find, and
+    'getRefusedAsWritten' gives what the compiler said. But a line of
+    the Cute++ class handing on a constructor only because a ritual
+    makes its object by it costs that ritual; see 'findForwarded'.
+
+    Raises
+    ------
+
+    RuntimeError
+      The compiler still refuses the file after '__settle_rounds__'
+      rounds.
     """
     from . import (CopyExpert, HeldValueExpert, RitualFileExpert,
                    SmartPointerExpert)
     self.__unwritten_extras__ = []
+    self.__refused_as_written__ = ''
     generator = self.getGenerator()
-    for _ in range(self.__settle_rounds__):
+    for rounds in range(self.__settle_rounds__ + 1):
       text = generator.getRitualTextOf(written, unwritten)
       refused = self.probeText(text)[0]
       if refused and not self.__as_summoned__ and self.probeAsSummoned():
@@ -393,10 +423,20 @@ class ProbeExpert(RitualExpert):
           self.__as_summoned__ = False
       if not refused:
         return
+      if rounds == self.__settle_rounds__:
+        shown = '; '.join(
+            'line %d: %s' % pair for pair in sorted(refused.items()))
+        infoSpec = """The compiler still refuses the ritual file of '%s'
+        after %d rounds of taking out what it refuses: %s"""
+        info = infoSpec % (
+            generator.getClassName(), rounds, shown[:600])
+        raise RuntimeError(' '.join(info.split()))
       lines = text.split('\n')
       dropped = set()  # type: Set[str]
       for lineNumber, said in sorted(refused.items()):
         owner = RitualFileExpert.findRitualAt(lines, lineNumber)
+        if not owner and 0 < lineNumber <= len(lines):
+          owner = self.findForwarded(lines[lineNumber - 1], written)
         if not owner or owner in dropped:
           continue
         for plan in [*written]:
@@ -409,6 +449,14 @@ class ProbeExpert(RitualExpert):
           else:
             unwritten.append((plan['function'], reason))
         dropped.add(owner)
+      if not dropped and not self._isInHeaders(lines, refused):
+        #  The compiler blames a line of the file's own outside the
+        #  rituals, as the '#if' line of the file or a Cute++ class: no
+        #  ritual is to blame, and taking any out would not mend it.
+        shown = '; '.join(
+            'line %d: %s' % pair for pair in sorted(refused.items()))
+        self.__refused_as_written__ = ' '.join(shown.split())[:600]
+        return
       if not dropped:
         #  The compiler blames no ritual: the error lies in code it
         #  writes itself, which it notes at the class and not at the
@@ -421,6 +469,9 @@ class ProbeExpert(RitualExpert):
         said = ' '.join(next(iter(refused.values())).split())[:300]
         suspects = self._findSuspects(written)
         if not suspects:
+          shown = '; '.join(
+              'line %d: %s' % pair for pair in sorted(refused.items()))
+          self.__refused_as_written__ = ' '.join(shown.split())[:600]
           return
         infoSpec = """the compiler refuses code it writes itself for the
         class, where the file stands, and names no line of the ritual:
@@ -434,6 +485,56 @@ class ProbeExpert(RitualExpert):
             unwritten.append((plan['function'], reason))
       generator.getExpert(HeldValueExpert).forgetDrops(written)
       generator.getExpert(SmartPointerExpert).forgetHelpers(written)
+
+  @staticmethod
+  def findForwarded(line: str, written: List[Record]) -> str:
+    """
+    Gives the constructor ritual a line of the Cute++ class is written
+    for, where the line hands a constructor of the class on that C++
+    hands the Cute++ class no copy of, as 'CuteQFoo(const QFoo & other)
+    : QFoo(other) {}' for a ritual making a QFoo of a QFoo; see
+    'CuteClassExpert.writeCuteClass'. Where the compiler refuses such a
+    line, the ritual asking for it goes, as its own line would: it makes
+    its object by that constructor. '' for any other line, and for one
+    no ritual asks for. The line handing on the copy constructor of a
+    class C++ can copy is written with or without a ritual; where a
+    ritual takes the class so as well, that ritual is given and goes,
+    though the line stays.
+    """
+    handed = re.match(r'^  Cute\w+\((.+) other\) : ', line)
+    if handed is None:
+      return ''
+    for plan in written:
+      arguments = plan.get('arguments', ())[plan.get('placed', 0):]
+      if plan['kind'] != 'constructor' or len(arguments) != 1:
+        continue
+      argument = arguments[0]
+      if argument['passing']['kind'] not in ('reference', 'moved'):
+        continue
+      if argument['written'] == handed.group(1):
+        return plan['ritualName']
+    return ''
+
+  @staticmethod
+  def _isInHeaders(lines: List[str], refused: Dict[int, str]) -> bool:
+    """
+    Says whether what the compiler refuses lies in the header files the
+    file pulls in, where the code it writes itself for a class of Qt
+    is: each line it blames pulls a file in, or it names no line of the
+    file (0). A header file the compiler does not find is no such
+    code.
+    """
+    for lineNumber, said in refused.items():
+      if lineNumber == 0:
+        continue
+      if not 0 < lineNumber <= len(lines):
+        return False
+      squeezed = ''.join(lines[lineNumber - 1].split())
+      if not squeezed.startswith('#include'):
+        return False
+      if said.rstrip().endswith('file not found'):
+        return False
+    return True
 
   @staticmethod
   def _findSuspects(written: List[Record]) -> List[Record]:

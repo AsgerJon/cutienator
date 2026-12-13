@@ -65,7 +65,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """Gives a QSyncTask noting 'word' in 'seen' when it runs, done with
     success or with an error as 'ok' says."""
     from cutienator.cute import CuteMixin
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     task = QtTaskTree.QSyncTask(lambda: seen.append(word) or ok)
     #  Made here, where a missing ritual skips the test.
     self._orSkip(lambda: CuteMixin._valueOf(task))
@@ -73,7 +73,7 @@ class TestLedgerByHandTaskTree(BaseTest):
 
   def _run(self, recipe: Any) -> Any:
     """Runs a recipe to its end and gives what it is done with."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     return self._orSkip(lambda: QtTaskTree.QTaskTree.runBlocking(recipe))
 
   def _items(self, *items: Any) -> Any:
@@ -81,7 +81,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     kept by the test while the list is read."""
     from cutienator.cute import CuteMixin
     from cutienator.QtCore import QList
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     made = QList[QtTaskTree.GroupItem]([*items])
     self.kept.append(made)
     return self._orSkip(lambda: CuteMixin._valueOf(made))
@@ -98,7 +98,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """'QList[GroupItem]' is one class, made with QtTaskTree::GroupItem,
     and refuses anything else as an element before C++."""
     from cutienator.QtCore import QList
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     specialization = QList[QtTaskTree.GroupItem]
     self.assertIs(specialization, QList[QtTaskTree.GroupItem])
     self.assertIs(specialization.__element_class__, QtTaskTree.GroupItem)
@@ -116,7 +116,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     them back, which Python owns; a Group goes in as the GroupItem it is
     built on, as in C++."""
     from cutienator.QtCore import QList
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     specialization = QList[QtTaskTree.GroupItem]
     first, second = self._task(seen, 'a'), self._task(seen, 'b')
@@ -146,7 +146,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     a tuple, and a list or tuple holding anything else, before C++: the
     item is not even made."""
     from cutienator.QtCore import QList
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     item = QtTaskTree.GroupItem()
     with self.assertRaises(TypeException):
       item.addChildren(5)
@@ -170,7 +170,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """The items added run after what the group held, in order, from a
     list of Python, a tuple and a 'QList[GroupItem]' alike."""
     from cutienator.QtCore import QList
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     group = self._orSkip(
         lambda: self._task(seen, 'first') & QtTaskTree.DoneResult.Success)
@@ -195,7 +195,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_operator_refusals(self) -> None:
     """'&' and '|' take an item or a DoneResult on the right and nothing
     else: Python refuses the rest with TypeError, before C++."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     item = QtTaskTree.ExecutableItem()
     for other in (5, 2, -1, True, 1.0, 'x', None, [],
                   QtTaskTree.DoneWith.Success,
@@ -216,7 +216,7 @@ class TestLedgerByHandTaskTree(BaseTest):
 
   def test_invert(self) -> None:
     """'~item' is Qt's '!item': a group done with the opposite."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     group = self._orSkip(lambda: ~self._task(seen, 'ok'))
     self.assertIs(type(group), QtTaskTree.Group)
@@ -231,7 +231,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_and(self) -> None:
     """'first & second' is Qt's '&&': both in turn, stopping at the first
     error, done with success only where both are."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     group = self._orSkip(
         lambda: self._task(seen, 'a') & self._task(seen, 'b'))
@@ -250,7 +250,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_or(self) -> None:
     """'first | second' is Qt's '||': both in turn, stopping at the first
     success, done with an error only where both are."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     group = self._orSkip(
         lambda: self._task(seen, 'a') | self._task(seen, 'b'))
@@ -270,7 +270,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """'item & result' and 'item | result' are Qt's '&&' and '||' with a
     DoneResult: Error after '&' and Success after '|' set what the group
     is done with, the other leaves it as the item is done."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Success = QtTaskTree.DoneResult.Success
     Error = QtTaskTree.DoneResult.Error
     seen = []
@@ -293,7 +293,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_operators_on_groups(self) -> None:
     """A Group, built on ExecutableItem, takes the operators as well, on
     either side, as in C++."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     left = self._orSkip(lambda: ~~self._task(seen, 'a'))
     right = ~~self._task(seen, 'b')
@@ -311,7 +311,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """Gives the cute ThenItem of 'If(condition) >> Then{body}', the
     condition done with 'ok'."""
     from cutienator.cute import CuteMixin
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     ifItem = QtTaskTree.If(self._task(seen, 'if', ok))
     ifAddress = self._orSkip(lambda: CuteMixin._valueOf(ifItem))
     then = self._call(
@@ -326,7 +326,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """Gives the cute ElseItem of 'If(condition) >> Then{body} >>
     Else{body}', the condition done with 'ok'."""
     from cutienator.cute import CuteMixin
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     thenItem = self._thenItem(seen, ok)
     otherwise = self._call(
         'ritual_ZN10QtTaskTree4ElseC1ERK5QListINS_9GroupItemEE',
@@ -340,7 +340,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_then_item_to_executable_item(self) -> None:
     """'ExecutableItem(thenItem)' is Qt's 'operator ExecutableItem()': the
     item runs the branch its condition chooses."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     thenItem = self._thenItem(seen, True)
     item = self._orSkip(lambda: QtTaskTree.ExecutableItem(thenItem))
@@ -359,7 +359,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_else_item_to_executable_item(self) -> None:
     """'ExecutableItem(elseItem)' is Qt's 'operator ExecutableItem()': the
     item runs the 'Then' or the 'Else' its condition chooses."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     elseItem = self._elseItem(seen, False)
     item = self._orSkip(lambda: QtTaskTree.ExecutableItem(elseItem))
@@ -377,7 +377,7 @@ class TestLedgerByHandTaskTree(BaseTest):
     """A function taking an ExecutableItem takes a ThenItem or an
     ElseItem as C++ does, made one first: 'If(thenItem)'."""
     from cutienator.cute import CuteMixin
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     thenItem = self._thenItem(seen, True)
     elseItem = self._elseItem(seen, True)
@@ -392,7 +392,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def _forever(self, seen: List[str]) -> Any:
     """Gives a cute Forever of a task noting 'loop' each turn, done with
     an error the third time, which ends the loop."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     from cutienator.cute import CuteMixin
     task = QtTaskTree.QSyncTask(
         lambda: seen.append('loop') or len(seen) < 3)
@@ -405,7 +405,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_forever_to_group(self) -> None:
     """'Group(forever)' is Qt's 'operator Group()': the group runs the
     loop until a turn fails."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     forever = self._forever(seen)
     group = self._orSkip(lambda: QtTaskTree.Group(forever))
@@ -421,7 +421,7 @@ class TestLedgerByHandTaskTree(BaseTest):
   def test_forever_taken_as_group(self) -> None:
     """A function taking a Group takes a Forever as C++ does, made one
     first: 'tree.setRecipe(forever)'."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     seen = []
     forever = self._forever(seen)
     self.assertNotIsInstance(forever, QtTaskTree.Group)

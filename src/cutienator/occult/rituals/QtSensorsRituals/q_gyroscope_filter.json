@@ -1,7 +1,9 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtSensors/qgyroscope.h, Qt 6.12.0. Changes made here are lost."
+    "QtSensors/qgyroscope.h, Qt 6.12.0. Changes made here are lost,",
+    "save the constructor and the take ritual, added by hand on",
+    "2026-12-12."
   ],
   "sigils": {
     "ritual_ZN16QGyroscopeFilter6filterEP17QGyroscopeReading": [
@@ -10,6 +12,8 @@
     "ritual_ZN16QGyroscopeFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
+    "ritual_ZN16QGyroscopeFilterC1Ev": ["address"],
+    "ritual_take_QGyroscopeFilter": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QGyroscopeFilter": ["address"]
   }
 }

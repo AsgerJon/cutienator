@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost.
+//  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost,
+//  save simplifySelection of CuteQDesignerFormWindowInterface with its
+//  typedef CuteQDesignerFormWindowInterfaceCall41, written by hand on
+//  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtDesigner/abstractformwindow.h>
 #include <QtCore/qstring.h>
@@ -58,7 +61,10 @@ typedef bool (*CuteQDesignerFormWindowInterfaceCall37)(const void *, int *);
 typedef void * (*CuteQDesignerFormWindowInterfaceCall38)(const void *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall39)(const void *, const QString *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall40)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall41)(const void *, QList<QWidget *> *, int *);
+//  Written by hand on 2026-12-12: simplifySelection hands Python Qt's list
+//  and takes back the list it is to hold; see the function.
+typedef const QList<QWidget *> * (*CuteQDesignerFormWindowInterfaceCall41)(
+    const void *, QList<QWidget *> *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall42)(const void *, int *);
 typedef const QList<QString> * (*CuteQDesignerFormWindowInterfaceCall43)(const void *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall44)(const void *, const QString *, int *);
@@ -1091,12 +1097,17 @@ public:
 
   //  void QDesignerFormWindowInterface::simplifySelection(QList<QWidget *>
   //      *widgets) const
+  //  Written by hand on 2026-12-12. Qt hands the list to change in place:
+  //  the Python function is handed it and gives back the list it is to
+  //  hold, which is copied into it, as Python hands a 'QString &' back.
+  //  Qt has no function of its own here: without an answer from Python,
+  //  the list stays as it is.
   void simplifySelection(QList<QWidget *> *widgets) const override {
     if (taken[41]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall41 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall41>(taken[41]);
-      cuteCall(this, widgets, &cuteHandled);
-      if (cuteHandled) return;
+      const QList<QWidget *> * cuteGiven = cuteCall(this, widgets, &cuteHandled);
+      if (cuteHandled && cuteGiven && widgets) *widgets = *cuteGiven;
     }
   }
 

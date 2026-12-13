@@ -4,7 +4,8 @@ QPen binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qpen.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written by
+#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -82,8 +83,10 @@ class QPen(CuteMixin, metaclass=MetaCute):
     'Qt::PenStyle', which has no cute class yet.
   - Qt's 'bool operator!=(const Qt::PenStyle &lhs, const QPen &rhs)': names
     'Qt::PenStyle', which has no cute class yet.
-  - Qt's 'DataPtr &QPen::data_ptr()': gives
-    'QExplicitlySharedDataPointer<QPenPrivate>', which has no cute class yet.
+  - Qt's 'DataPtr &QPen::data_ptr()', which Qt marks internal: gives
+    'QExplicitlySharedDataPointer<QPenPrivate>', of Qt's private header
+    'qpen_p.h', outside Qt's public API, which cutienator binds alone; see
+    'data_ptr'.
 
   What has no ritual
   ------------------
@@ -809,11 +812,35 @@ class QPen(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QPen::data_ptr()': gives
-    'QExplicitlySharedDataPointer<QPenPrivate>', which has no cute class yet.
+    Qt's 'DataPtr &QPen::data_ptr()': Qt marks it internal; it gives the
+    pen's own 'QExplicitlySharedDataPointer<QPenPrivate>', the inside of the
+    class. QPenPrivate is declared in Qt's private header 'qpen_p.h' alone,
+    outside Qt's public API, which cutienator binds alone since 2026-12-08,
+    so no cute class stands for it. What C++ reads it for, Python has by Qt's
+    public functions: 'isDetached()' tells of the sharing of the data, and
+    the functions of the pen read every value the data holds. So it stays a
+    stub, as the ledger's ruling (b) on Qt's pointers to their own data has
+    it. The road: the address of the data given as a number, which tells
+    whether two pens share their data, as QUrl.data_ptr gives it since
+    2026-12-12, read by a hand ritual calling Qt's public 'data()' of the
+    QExplicitlySharedDataPointer; or a cute class of QPenPrivate, which needs
+    an exception for Qt's private header 'qpen_p.h', as the one Signal/Slot
+    has.
     """
     raise NotImplementedError(
-        "'QPen.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QPen::data_ptr()': gives "
-        "'QExplicitlySharedDataPointer<QPenPrivate>', which has no cute "
-        "class yet.")
+        "'QPen.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QPen::data_ptr()', which Qt marks internal: gives the pen's own "
+        "'QExplicitlySharedDataPointer<QPenPrivate>', the inside of the "
+        "class. QPenPrivate is declared in Qt's private header 'qpen_p.h' "
+        "alone, outside Qt's public API, which cutienator binds alone since "
+        "2026-12-08, so no cute class stands for it. What C++ reads it for, "
+        "Python has by Qt's public functions: 'isDetached()' tells of the "
+        "sharing of the data, and the functions of the pen read every value "
+        "the data holds. So it stays a stub, as the ledger's ruling (b) on "
+        "Qt's pointers to their own data has it. The road: the address of "
+        "the data given as a number, which tells whether two pens share "
+        "their data, as QUrl.data_ptr gives it since 2026-12-12, read by a "
+        "hand ritual calling Qt's public 'data()' of the "
+        "QExplicitlySharedDataPointer; or a cute class of QPenPrivate, "
+        "which needs an exception for Qt's private header 'qpen_p.h', as "
+        "the one Signal/Slot has.")

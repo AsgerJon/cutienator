@@ -5,7 +5,8 @@ QAssociativeIterator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-06 and kept by hand; see
+#  save '__init__', written by hand on 2026-12-06, and 'value', '__iter__',
+#  '_walkEnd', written by hand on 2026-12-12, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Iterator
 
   from . import QVariant
 
@@ -28,19 +29,19 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAssociativeIterator that has a ritual and that
-  Python can call so far, 1 name in all: 'key'. It can be made from Python,
-  in 1 way, written by hand; see '__init__'.
+  Python can call so far, 3 names in all: 'key', 'value', '__iter__'. It can
+  be made from Python, in 1 way, written by hand; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVariantRef<QAssociativeIterator> QAssociativeIterator::value()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QVariantRef<QAssociativeIterator> QAssociativeIterator::operator*()
-    const': an operator Python has no name for.
+    const': an operator Python has no name for. Python reads through the
+    iterator by walking it, '__iter__', which gives what it gives at each
+    entry, taken as a QVariant.
   - Qt's 'QVariantPointer<QAssociativeIterator>
-    QAssociativeIterator::operator->() const': an operator Python has no name
-    for.
+    QAssociativeIterator::operator->() const': the same; Python has no '->',
+    and '__iter__' gives the QVariant it points to.
 
   What to expect
   --------------
@@ -62,9 +63,14 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   - Python never removes a C++ QAssociativeIterator a function of another
     class hands it by its address. One 'QAssociativeIterator(it)' makes is
     Python's own, removed by Qt's destructor when the cute object goes.
-  - Each name of Qt's QAssociativeIterator that has no cute function yet,
-    'value', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'value' gives a QVariantRef, a reference to the mapped value in
+    the container, which has no cute class: 'value' is written by hand and
+    gives what the reference reads, a QVariant, as C++ takes it; see
+    'value'.
+  - 'for value in it:' walks from where 'it' stands to the end of the
+    iterable it came from, as C++ reads '*it' and steps '++it' until the
+    end, on a copy, so 'it' stays where it is; see '__iter__'. Written by
+    hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +114,39 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
     from . import QVariant
     return QVariant._cuteOwning(address)
 
+  def value(self) -> QVariant:
+    """
+    Calls Qt's 'QVariantRef<QAssociativeIterator>
+    QAssociativeIterator::value() const' and takes what it gives as a
+    QVariant at once, as C++ does with 'QVariant v = it.value();': the
+    mapped value at the iterator, or an invalid QVariant where the
+    container maps no value to its keys, as a set: Qt then gives a
+    QVariantRef standing at no iterator (qassociativeiterable.cpp), whose
+    'operator QVariant()' gives 'QVariant()' (qassociativeiterable.h).
+    Only Qt's 'operator*()', which '__iter__' reads, gives the key there.
+    Written by hand on 2026-12-12, on the ritual written by hand
+    'ritual_cute_associative_iterator_value': Qt's QVariantRef, a
+    reference to the value in the container, has no cute class.
+
+    C++ also writes through the reference, 'it.value() = v'; Python
+    cannot assign to what a call gives, and writes the same with
+    'QAssociativeIterable.setValue(it.key(), v)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterator.html
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant, a copy of the value, invalid where the
+      container maps none. Python owns it.
+    """
+    #  QVariantRef<QAssociativeIterator> QAssociativeIterator::value()
+    #      const, taken as a QVariant
+    address = self.uglySide.call('ritual_cute_associative_iterator_value')
+    from . import QVariant
+    return QVariant._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +158,50 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __iter__(self) -> Iterator[QVariant]:
+    """
+    Walks the iterable this iterator stands in, from where it stands to
+    its end, and gives at each entry what Qt's
+    'QVariantRef<QAssociativeIterator> QAssociativeIterator::operator*()
+    const' gives there, taken as a QVariant: the mapped value, or the key
+    where the container maps none, each a new cute QVariant Python owns.
+    Python has neither '*' nor '->' for an iterator, nor C++'s '++': this
+    is how it reads through one, as C++ does
+
+      for (; it != end; ++it) use(*it);
+
+    on a copy of this iterator, which stays where it is. The end is that
+    of the QAssociativeIterable or QtMetaContainerPrivate.Association this
+    iterator came from. As in C++, the container is not to change while
+    the walk goes on. Written by hand on 2026-12-12, on rituals written by
+    hand for Qt's 'operator*', taken as a QVariant, and for 'operator++'
+    and 'operator==', which the class has of the class template it is
+    built on.
+
+    Raises
+    ------
+
+    RuntimeError
+      This iterator came from no iterable Python made, so its end is not
+      known. Raised at once, before the walk.
+    """
+    from . import QVariant
+    end = self._walkEnd()
+    here = QAssociativeIterator(self)
+
+    def walk() -> Iterator[QVariant]:
+      """Reads and steps the copy until it stands at the end."""
+      while not here.uglySide.call(
+          'ritual_cute_associative_iterator_equals', self._valueOf(end)):
+        #  QVariantRef<QAssociativeIterator>
+        #      QAssociativeIterator::operator*() const, taken as a QVariant
+        yield QVariant._cuteOwning(here.uglySide.call(
+            'ritual_cute_associative_iterator_read'))
+        #  QIterator<QMetaAssociation> &operator++()
+        here.uglySide.call('ritual_cute_associative_iterator_step')
+
+    return walk()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +275,30 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _walkEnd(self) -> QAssociativeIterator:
+    """Gives a QAssociativeIterator at the end of the iterable this one
+    stands on, for '__iter__': 'mutableEnd' of a QAssociativeIterable, or
+    that of a QtMetaContainerPrivate.Association made a
+    QAssociativeIterator. Written by hand on 2026-12-12.
+
+    Raises
+    ------
+
+    RuntimeError
+      This iterator stands on neither, as one a function of another class
+      gave: its end is not known."""
+    from . import QAssociativeIterable
+    from .QtMetaContainerPrivate import Association
+    for iterable in self.__stands_on__ or ():
+      if isinstance(iterable, QAssociativeIterable):
+        return iterable.mutableEnd()
+      if isinstance(iterable, Association):
+        return QAssociativeIterator(iterable.mutableEnd())
+    infoSpec = """This QAssociativeIterator came from no
+    QAssociativeIterable or QtMetaContainerPrivate.Association Python
+    made, so the end of its walk is not known."""
+    raise RuntimeError(' '.join(infoSpec.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,14 +314,3 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def value(*__, **_) -> Never:
-    """
-    Qt's 'QVariantRef<QAssociativeIterator> QAssociativeIterator::value()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterator.value' has no cute function yet. Qt's "
-        "'QVariantRef<QAssociativeIterator> QAssociativeIterator::value() "
-        "const': gives a type Python has no way to take yet.")

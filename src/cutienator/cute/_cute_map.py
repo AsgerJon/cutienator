@@ -5,13 +5,14 @@ CuteMap is what the cute QMap and the cute QHash have in common.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ctypes
 import importlib
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from . import CuteMixin, CuteSpace, MetaCute
+from . import CuteMixin, CuteSpace, MetaCute, ShortNameMeta
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Iterator, List, Optional, Tuple
@@ -53,7 +54,15 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     Qt names otherwise, named so, as "QHash[int, 'qsizetype']"; a member
     of an enum of Qt; or an object of a class of Qt, as 'QByteArray'.
     Anything else is refused with 'TypeError', on the line that hands it
-    over.
+    over. A whole number its type of C++ cannot hold, as 2 ** 40 for
+    Qt's 'int', is refused with 'OverflowError', where C++ would cut it
+    down; it is in no map.
+  - A map made of a dict or of pairs holds a copy of each key and value
+    as it is on the line that makes it, as Qt copies what it is handed:
+    a QByteArray changed after is not changed in the map.
+  - Looking a key up, by 'in', '[key]', 'contains' or 'value', leaves
+    a key crossing by its address, as a QObject, Python's: Qt only
+    compares it. 'insert' hands it to Qt; see 'CuteMixin._addressOf'.
   - 'QMap[...]' with what is no side of a map, as '5' or a function,
     raises 'TypeError' on that line. One of sides that each have a name,
     whose specialization no file completed yet, is named on that line,
@@ -113,6 +122,8 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       if isinstance(qtPart, str):
         return '%s:%s' % (qtPart, qtClass.replace('::', '.'))
       return qtClass.replace('::', '.')
+    if isinstance(side, ShortNameMeta):
+      return side.getQtName()
     if side.__module__ != 'builtins':
       return side.__qualname__
     return None
@@ -182,11 +193,22 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   #  number that are no 'int'.
   __python_numbers__ = {int: 'int', float: 'qreal', bool: 'bool'}
   __number_classes__ = {'qreal': float, 'float': float, 'bool': bool}
+  #  The type of C each whole number crosses to C++ as, under the name
+  #  of its type of number, as '_findSideName' gives it. A number the
+  #  type cannot hold is refused; see 'CuteMixin._checkWhole'.
+  __whole_types__ = {
+      'int': ctypes.c_int, 'quint32': ctypes.c_uint,
+      'qint64': ctypes.c_longlong, 'quint64': ctypes.c_ulonglong,
+      'qsizetype': ctypes.c_ssize_t, 'qint16': ctypes.c_short,
+      'quint16': ctypes.c_ushort, 'quint8': ctypes.c_ubyte,
+      'qint8': ctypes.c_byte,
+  }
 
   #  Fallback Variables
 
   #  Private Variables
-  #  What a map was made of, kept until its C++ map is made.
+  #  What a map was made of, kept until its C++ map is made: on the line
+  #  that makes it, or at its first use where a gap put it off.
   __kept_pairs__: Optional[list] = None
 
   #  Public Variables
@@ -273,6 +295,15 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
         package = importlib.import_module('..%s' % partName, __package__)
         if top in package.__class_files__:
           getattr(package, top)
+          break
+        if top == partName:
+          #  A class of the namespace that has the name of its part, as
+          #  'Qt3DCore.QEntity': the package of the part is that
+          #  namespace; see 'CuteSpace.findInPart'.
+          try:
+            CuteSpace.findInPart(partName, name)
+          except AttributeError:
+            continue
           break
     if kind.__value_class__ is None:
       infoSpec = """Qt has no '%s' that cutienator knows."""
@@ -376,14 +407,14 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     Any
       A new map of the specialization made of the dict, or 'NotImplemented'
       for anything else, and for a dict with a key or a value the template
-      class does not hold.
+      class does not hold, a number too large for its type among them.
     """
     if cls.__value_name__ is None or not isinstance(
         value, (dict, list, tuple)):
       return NotImplemented
     try:
       return cls(value)
-    except TypeError:
+    except (TypeError, OverflowError):
       return NotImplemented
 
   def __len__(self) -> int:
@@ -391,11 +422,12 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     return self.size()
 
   def __contains__(self, key: Any) -> bool:
-    """Says whether the map has a key. What is no key of the specialization
-    is in no map of it."""
+    """Says whether the map has a key. What is no key of the specialization,
+    a number its type of key cannot hold among them, is in no map of
+    it."""
     try:
       return self.contains(key)
-    except TypeError:
+    except (TypeError, OverflowError):
       return False
 
   def __getitem__(self, key: Any) -> Any:
@@ -562,14 +594,17 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   def __init__(self, pairs: dict) -> None:
     """
     Makes a map of the keys and values of a dict of Python. Each is
-    checked here, on the line that makes the map. The C++ map is made
-    at the first use.
+    checked here, and the C++ map is made here, on the line that makes
+    the map; see '_makeOf'.
 
     Raises
     ------
 
     TypeError
       A key or a value is not of what the specialization holds.
+
+    OverflowError
+      A whole number does not fit in its type of C++.
     """
     self._makeOf([*pairs.items()])
 
@@ -584,8 +619,8 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
 
       QHash[QByteArray, QByteArray]([(QByteArray(b'k'), QByteArray(b'v'))])
 
-    Each is checked here, on the line that makes the map. The C++ map is
-    made at the first use.
+    Each is checked here, and the C++ map is made here, on the line that
+    makes the map; see '_makeOf'.
 
     Raises
     ------
@@ -593,6 +628,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     TypeError
       An entry is no pair, or a key or a value is not of what the
       specialization holds.
+
+    OverflowError
+      A whole number does not fit in its type of C++.
     """
     for pair in pairs:
       if not isinstance(pair, (list, tuple)) or len(pair) != 2:
@@ -602,8 +640,17 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     self._makeOf([(key, value) for key, value in pairs])
 
   def _makeOf(self, pairs: list) -> None:
-    """Notes the making of the C++ map of the pairs, each checked
-    here."""
+    """
+    Makes the C++ map of the pairs, each checked here. Qt copies each
+    key and value crossing as a value when it is put in, so the C++ map
+    is made on this line, of each as it is now: a QByteArray changed
+    after is not changed in the map, as in C++. A map of no pairs is
+    made at its first use.
+
+    A gap, as a part of Qt this machine does not have, fails where the
+    map is first used, as every gap does, not here: the making raises
+    'NotImplementedError' at each use from then on.
+    """
     kind = self._getMadeSpecialization()
     rituals = kind.__map_rituals__
     handed = [
@@ -620,26 +667,52 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       self.__kept_pairs__ = None
       return address
 
+    self._noteCreation(kind, create)
+    if not handed:
+      return
     #  What was handed over for a key or a value may be the address of
     #  its C++ object, so the pairs are kept until the C++ map is made.
     self.__kept_pairs__ = pairs
-    self._noteCreation(kind, create)
+    try:
+      self._getUglySide()
+    except NotImplementedError:
+      #  A gap: the making is still noted, and raises the same at each
+      #  use of the map; see above.
+      return
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _handSide(self, side: str, given: Any) -> Any:
+  def _handSide(self, side: str, given: Any, kept: bool = True) -> Any:
     """
     Turns a key or a value, as 'side' says ('key' or 'value'), into
     what the rituals of the map take in its place, and refuses one the
     specialization does not hold.
+
+    Parameters
+    ----------
+
+    side : str
+      'key' or 'value'.
+
+    given : Any
+      The key or the value.
+
+    kept : bool
+      Whether Qt keeps what it is handed, as 'insert' does. Qt keeps
+      nothing of a key it only looks up, so one crossing by its address
+      then stays Python's; see 'CuteMixin._addressOf'.
 
     Raises
     ------
 
     TypeError
       It is not of what the specialization holds. A 'bool' is no 'int' here.
+
+    OverflowError
+      It is a whole number its type of C++ cannot hold, which C++ would
+      cut down.
     """
     kind = self._getMadeSpecialization()
     wanted = getattr(kind, '__%s_class__' % side)
@@ -656,9 +729,18 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (kind.__name__, wanted.__name__, side,
                          type(given).__name__)
       raise TypeError(' '.join(info.split()))
+    if crossing == 'number':
+      whole = CuteMap.__whole_types__.get(
+          getattr(kind, '__%s_name__' % side), None)
+      if whole is not None:
+        CuteMixin._checkWhole(
+            whole, given, "A '%s' was handed for a %s" % (
+                kind.__name__, side))
     if crossing == 'value':
       return CuteMixin._valueOf(given)
     if crossing == 'address':
+      if not kept:
+        return given.uglySide.getAddress()
       return CuteMixin._addressOf(given)
     if crossing == 'enum':
       return given.value
@@ -680,10 +762,10 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       return wanted(given)
     return given
 
-  def _handKey(self, key: Any) -> Any:
+  def _handKey(self, key: Any, kept: bool = True) -> Any:
     """Gives a key as the rituals of the map take it; see
     '_handSide'."""
-    return self._handSide('key', key)
+    return self._handSide('key', key, kept)
 
   def _handValue(self, value: Any) -> Any:
     """Gives a value as the rituals of the map take it; see
@@ -721,29 +803,37 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
 
   def contains(self, key: Any) -> bool:
     """
-    Calls Qt's 'contains(const Key &key) const'.
+    Calls Qt's 'contains(const Key &key) const'. A key crossing by its
+    address stays Python's, as Qt keeps nothing of it.
 
     Raises
     ------
 
     TypeError
       The key is not of the class of the keys.
+
+    OverflowError
+      The key is a whole number its type of C++ cannot hold.
     """
-    return self._call('has', self._handKey(key))
+    return self._call('has', self._handKey(key, kept=False))
 
   def value(self, key: Any) -> Any:
     """
     Calls Qt's 'value(const Key &key) const'. For a key the map does
     not have, Qt gives a value made from nothing; '[key]' raises
-    'KeyError' there.
+    'KeyError' there. A key crossing by its address stays Python's, as
+    Qt keeps nothing of it.
 
     Raises
     ------
 
     TypeError
       The key is not of the class of the keys.
+
+    OverflowError
+      The key is a whole number its type of C++ cannot hold.
     """
-    return self._takeValue(self._call('get', self._handKey(key)))
+    return self._takeValue(self._call('get', self._handKey(key, kept=False)))
 
   def insert(self, key: Any, value: Any) -> None:
     """
@@ -756,6 +846,10 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
 
     TypeError
       The key or the value is not of what the specialization holds.
+
+    OverflowError
+      The key or the value is a whole number its type of C++ cannot
+      hold.
     """
     self._call('put', self._handKey(key), self._handValue(value))
 

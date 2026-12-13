@@ -5,6 +5,12 @@
 //  generator runs again.
 //  Edited by hand on 2026-12-06: ritual_cute_register_external_schema, for
 //  QRemoteObjectNode.registerExternalSchema.
+//  Edited by hand on 2026-12-12: ritual_cute_ro_source_location_make,
+//  ritual_cute_ro_source_location_drop, ritual_cute_ro_source_location_name
+//  and ritual_cute_ro_source_location_info, for the functions of
+//  QRemoteObjectNode and QRemoteObjectRegistry taking a
+//  QRemoteObjectSourceLocation, kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtRemoteObjects/qremoteobjectnode.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -603,4 +609,42 @@ void ritual_cute_register_external_schema(
   self->registerExternalSchema(*schema, [call, held](QUrl url) {
     call(held.get(), new QUrl(url));
   });
+}
+
+#include <QtRemoteObjects/qtremoteobjectglobal.h>
+
+//  Written by hand on 2026-12-12: a new QRemoteObjectSourceLocation, Qt's
+//  QPair<QString, QRemoteObjectSourceLocationInfo>, of a name and a copy of
+//  an info, for the functions of QRemoteObjectNode and QRemoteObjectRegistry
+//  taking one, to which Python hands a tuple (name, info);
+//  ritual_cute_ro_source_location_drop removes it.
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceLocation *ritual_cute_ro_source_location_make(
+    const QString *name,
+    const QRemoteObjectSourceLocationInfo *info) {
+  return new QRemoteObjectSourceLocation(*name, *info);
+}
+
+//  Written by hand on 2026-12-12: removes a QRemoteObjectSourceLocation.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_ro_source_location_drop(
+    QRemoteObjectSourceLocation *self) {
+  delete self;
+}
+
+//  Written by hand on 2026-12-12: the name of a QRemoteObjectSourceLocation,
+//  its first, the first of a tuple (name, info) of Python.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_ro_source_location_name(
+    const QRemoteObjectSourceLocation *self) {
+  return new QString(self->first);
+}
+
+//  Written by hand on 2026-12-12: a copy of the info of a
+//  QRemoteObjectSourceLocation, its second, the second of a tuple (name,
+//  info) of Python.
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceLocationInfo *ritual_cute_ro_source_location_info(
+    const QRemoteObjectSourceLocation *self) {
+  return new QRemoteObjectSourceLocationInfo(self->second);
 }

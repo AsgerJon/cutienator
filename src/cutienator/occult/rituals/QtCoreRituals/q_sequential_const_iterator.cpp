@@ -5,7 +5,10 @@
 //  longer writes for it. Edited by hand on 2026-12-06:
 //  ritual_cute_sequential_const_iterator_from_iterator and
 //  ritual_cute_sequential_const_iterator_from_meta_iterator, for
-//  QSequentialConstIterator.__init__. Kept as it is when the generator runs
+//  QSequentialConstIterator.__init__. Edited by hand on 2026-12-12:
+//  ritual_cute_sequential_const_iterator_step and
+//  ritual_cute_sequential_const_iterator_equal, for
+//  QSequentialConstIterator.__iter__. Kept as it is when the generator runs
 //  again.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
@@ -62,6 +65,31 @@ ritual_cute_sequential_const_iterator_from_meta_iterator(
     const QtMetaContainerPrivate::SequentialConstIterator *it) {
   QConstIterator<QMetaSequence> copy(*it);
   return new QSequentialConstIterator(std::move(copy));
+}
+
+//  QConstIterator<QMetaSequence>
+//      &QConstIterator<QMetaSequence>::operator++(), written by hand on
+//  2026-12-12, for QSequentialConstIterator.__iter__:
+//  steps the iterator to the next element, by the public step of Qt's
+//  class it is built on, which asks the container's QMetaSequence.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_sequential_const_iterator_step(
+    QSequentialConstIterator *self) {
+  ++*self;
+}
+
+//  bool QConstIterator<QMetaSequence>::operator==(const QConstIterator &o)
+//      const, written by hand on 2026-12-12, for
+//  QSequentialConstIterator.__iter__: whether the iterator stands where
+//  'other' stands, the end its iterable gives, a QSequentialConstIterator
+//  or a QtMetaContainerPrivate::SequentialConstIterator: both are built on
+//  QConstIterator<QMetaSequence>, which compares them by the container's
+//  QMetaSequence.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_sequential_const_iterator_equal(
+    const QSequentialConstIterator *self,
+    const QConstIterator<QMetaSequence> *other) {
+  return *self == *other;
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

@@ -22,6 +22,7 @@ UNSIGNED = (3, 5, 35, 36, 37)
 FLOATING = (6, 38)
 BOOL, QSTRING, QSTRINGLIST, QBYTEARRAY = 1, 10, 11, 12
 QVARIANTMAP, QVARIANTLIST, QLONGLONG = 8, 9, 4
+QVARIANTHASH, QOBJECTSTAR = 28, 39
 #  The names of the types QtDBus wraps a value in, which are made plain
 #  before Python reads them.
 WRAPPED = ('QDBusArgument', 'QDBusVariant', 'QDBusObjectPath',
@@ -35,10 +36,12 @@ class CuteValue:
   arguments of signals and slots of a program, and the values of D-Bus.
 
   - 'fromVariant' gives what a QVariant holds as Python has it: bool,
-    int, float, str, bytes, a list or a dict, each value of a list or
-    dict so too; a value of another class stays a QVariant. A value
-    QtDBus packed or wrapped, as a dict or a struct D-Bus carried, is
-    made plain first.
+    int, float, str, bytes, a list, or a dict of a QVariantMap or a
+    QVariantHash, each value of a list or dict so too; the cute object
+    of a QObject held by its address, 'QObject *', as PySide gives it,
+    or None for no object; a value of another class stays a QVariant. A
+    value QtDBus packed or wrapped, as a dict or a struct D-Bus carried,
+    is made plain first.
   - 'toVariant' makes a QVariant of a value of Python.
   - 'findKind' says how a type of Python a signal or slot names, as
     'bytes', 'List[str]' or 'dict', is handed to Qt: the type of Qt, as
@@ -50,7 +53,9 @@ class CuteValue:
   'QList<qlonglong>' or 'QList<double>'; any other list, as
   'QVariantList'; a tuple, as 'QVariantList' too; a dict, its keys
   text, as 'QVariantMap', which D-Bus carries as 'a{sv}'; and 'Any' or
-  'object', as 'QVariant'.
+  'object', as 'QVariant'. A QObject handed through 'Any' or 'object' is
+  held by its address and reaches the slot as itself; an object of a
+  class of Python alone is refused there, as Qt has no QVariant of it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,8 +167,17 @@ class CuteValue:
 
   @staticmethod
   def fromVariant(variant: Any) -> Any:
-    """Gives what a QVariant holds as Python has it; see the class."""
-    from ..QtCore import QVariant
+    """
+    Gives what a QVariant holds as Python has it; see the class. A value
+    that is no QVariant is given back as it is.
+
+    - A QVariantMap and a QVariantHash each give a dict, of each value
+      so too.
+    - A 'QObject *' gives the cute object of the QObject, the one the
+      program made where there is one, or None for no object, as
+      'QVariant.value' gives it. The box never kept the object alive.
+    """
+    from ..QtCore import QObject, QVariant
     if not isinstance(variant, QVariant):
       return variant
     if (variant.typeName() or '') in WRAPPED:
@@ -187,10 +201,15 @@ class CuteValue:
       return bytes(variant.toByteArray())
     if typeId == QVARIANTLIST:
       return [CuteValue.fromVariant(each) for each in variant.toList()]
-    if typeId == QVARIANTMAP:
-      found = variant.toMap()
+    if typeId in (QVARIANTMAP, QVARIANTHASH):
+      found = variant.toMap() if typeId == QVARIANTMAP else (
+          variant.toHash())
       return {key: CuteValue.fromVariant(found[key])
               for key in found.keys()}
+    if typeId == QOBJECTSTAR:
+      #  With the class named: 'value()' with none asks this function
+      #  first, which would never end.
+      return variant.value(QObject)
     return variant
 
   @staticmethod
@@ -198,24 +217,34 @@ class CuteValue:
     """
     Gives a new QVariant of a value of Python: bool, int (as
     'qlonglong'), float, str, bytes, a list (of text alone as a
-    'QStringList'), a dict with text keys, a QVariant as it is, or a
-    value of a class of Qt.
+    'QStringList'), a dict with text keys, a QVariant as it is, a
+    QObject by its address (as 'QObject *', as 'QVariant.fromValue'
+    holds one), or a copy of a value of a class of Qt.
 
     Raises
     ------
 
     TypeError
-      Qt has no QVariant of such a value.
+      Qt has no QVariant of such a value: no QMetaType, or one whose
+      values cannot be copied.
+
+    OverflowError
+      An int does not fit in a 'qlonglong', 64 bits with a sign. One up
+      to 2 ** 64 - 1 is handed as a 'quint64', as 'quint64(value)'.
     """
-    from ..QtCore import QByteArray, QStringList, QVariant
+    from ..QtCore import QByteArray, QObject, QStringList, QVariant
     if isinstance(value, QVariant):
       return value
+    from ._cute_mixin import CuteMixin
     from ._cute_number import CuteNumber
     if isinstance(value, bool):
       return QVariant(value)
     if isinstance(value, CuteNumber):
       return CuteValue._variantOfSized(value)
     if isinstance(value, int):
+      CuteMixin._checkWhole(
+          ctypes.c_longlong, value,
+          "A QVariant holds an int as a 'qlonglong', and was handed")
       number = ctypes.c_longlong(value)
       address = Rituals.callFrom(
           'QtCore', 'ritual_cute_variant_of', QLONGLONG,
@@ -233,6 +262,14 @@ class CuteValue:
       return CuteValue._variantOfKind(list, value)
     if isinstance(value, dict):
       return CuteValue._variantOfKind(dict, value)
+    if isinstance(value, QObject):
+      #  A QObject is never copied: the box holds its address, as
+      #  'QObject *', and does not keep it alive.
+      held = ctypes.c_void_p(value._addressAs('QObject'))
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_of', QVariant.__qobject_star__,
+          ctypes.addressof(held))
+      return QVariant._cuteOwning(address)
     qtClass = getattr(type(value), '__qt_class__', None)
     if isinstance(qtClass, str):
       #  The address first: making the C++ object opens the target file
@@ -250,7 +287,11 @@ class CuteValue:
       if typeId:
         address = Rituals.callFrom(
             'QtCore', 'ritual_cute_variant_of', typeId, held)
-        return QVariant._cuteOwning(address)
+        made = QVariant._cuteOwning(address)
+        #  Qt gives an empty QVariant where it cannot copy a value of
+        #  the type, as one whose copy constructor C++ deletes.
+        if made.typeId() == typeId:
+          return made
     infoSpec = """Qt has no QVariant of %r, a '%s'."""
     info = infoSpec % (value, type(value).__name__)
     raise TypeError(' '.join(info.split()))

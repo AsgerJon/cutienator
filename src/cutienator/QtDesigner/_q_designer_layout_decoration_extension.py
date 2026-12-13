@@ -5,8 +5,12 @@ QDesignerLayoutDecorationExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/layoutdecoration.h, Qt 6.12.0. Changes made here are lost,
-#  save 'currentCell', 'insertWidget', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save 'currentCell', 'insertWidget', written by hand on 2026-12-06, and
+#  '__doc__', '__init__', '__virtual_functions__' (with 'currentCell' and
+#  'insertWidget'), written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', whose two functions are among the virtual
+#  functions now.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,10 +19,11 @@ from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint, QRect
   from ..QtWidgets import QLayout, QLayoutItem, QWidget
@@ -48,9 +53,8 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 13 names in all: 'widgets', 'itemInfo',
   'indexOf', 'currentInsertMode', 'currentIndex', 'removeWidget',
   'insertRow', 'insertColumn', 'simplify', 'findItemAt', 'adjustIndicator',
-  'currentCell', 'insertWidget'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'currentCell', 'insertWidget'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +67,7 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 21 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  4 of the 21 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -78,15 +80,23 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerLayoutDecorationExtension.
-  - Each name of Qt's QDesignerLayoutDecorationExtension that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   - 'currentCell' and 'insertWidget' are written by hand: the cell, Qt's
     'QPair<int, int>', is a tuple '(row, column)' given back by
     'currentCell', and any sequence of two ints taken by
     'insertWidget(widget, cell)'. Both run the function of an extension Qt
-    Designer handed out; a class of Python built on this one cannot write
-    them anew, as '__virtual_left_out__' says.
+    Designer handed out.
+  - A class of a program built on QDesignerLayoutDecorationExtension writes
+    a function of '__virtual_functions__' in the shape of the cute function
+    of its name: 'currentCell(self)' gives back the tuple '(row, column)',
+    two ints; see 'CuteMixin._writeReferences'; and 'insertWidget(self,
+    widget, cell)' is handed the widget and the cell as such a tuple, read
+    from Qt's 'QPair<int, int>'; see 'pair' in 'CuteMixin._cuteOfHanded'.
+    It writes every abstract method, which worktoy holds it to, and these
+    two as well, which Qt leaves open too: written by hand, they are no
+    '@abstract', so '__init__' refuses a class leaving one unwritten, with
+    worktoy's 'MissingImplementation', as worktoy refuses one leaving an
+    abstract method unwritten. Qt would otherwise get the cell (0, 0) from
+    the first, and the second would put no widget in, quietly.
   """
 
   #  The enums Qt writes inside QDesignerLayoutDecorationExtension, each a
@@ -119,22 +129,6 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerLayoutDecorationExtension'
-
-  #  The functions Qt calls itself that QDesignerLayoutDecorationExtension is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'currentCell': (
-          'QPair<int, int> '
-          'QDesignerLayoutDecorationExtension::currentCell() const',
-      ),
-      'insertWidget': (
-          'void QDesignerLayoutDecorationExtension::insertWidget(QWidget '
-          '*, const QPair<int, int> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerLayoutDecorationExtension is
   #  the first to declare. A class of a program built on it can write one
@@ -177,6 +171,23 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
           ('_ZNK34QDesignerLayoutDecorationExtension12currentIndexEv',
            ('int', 'number', ''),
            ()),
+      ),
+      'currentCell': (
+          ('_ZNK34QDesignerLayoutDecorationExtension11currentCellEv',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
+      'insertWidget': (
+          ('_ZN34QDesignerLayoutDecorationExtension12insertWidgetEP7QWidget'
+           'RKSt4pairIiiE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtWidgets:QWidget'),
+               ('address', 'pair', 'int|int'),
+           )),
       ),
       'removeWidget': (
           ('_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget',
@@ -430,20 +441,46 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExtension(
-    )': the class is abstract, so C++ cannot make one, and the Cute++ class
-    does not fill in every function it leaves open.
+    )', which is called at the first use. Written by hand on 2026-12-12:
+    the C++ object is of the Cute++ class, which fills in every function
+    Qt leaves open, 'currentCell' and 'insertWidget' among them.
+
+    The class is abstract: only a class of a program built on it, which
+    writes every abstract method, is made. It writes 'currentCell' and
+    'insertWidget' as well, which are no worktoy '@abstract' (see their
+    docstrings), and a class leaving one of them unwritten is refused
+    here, as worktoy refuses one leaving an abstract method unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
+
+    Raises
+    ------
+
+    MissingImplementation
+      The class of the program leaves 'currentCell' or 'insertWidget'
+      unwritten. Qt Designer asks the extension for the cell a widget it
+      puts into the layout goes to, and has it put the widget there: the
+      C++ object would answer (0, 0), and put nothing in, quietly.
     """
-    raise NotImplementedError(
-        "'QDesignerLayoutDecorationExtension.__init__' has no cute function "
-        "yet. Qt's "
-        "'QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExten"
-        "sion()': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open.")
+    from worktoy.waitaminute.meta import MissingImplementation
+    written, _ = self._findWritten()
+    missing = [name for name in ('currentCell', 'insertWidget') if not any(
+        self._wroteItself(one, name) for one in written)]
+    if missing:
+      raise MissingImplementation(type(self), *missing)
+    #  QDesignerLayoutDecorationExtension::
+    #      QDesignerLayoutDecorationExtension()
+    self._noteCreation(
+        QDesignerLayoutDecorationExtension, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN34QDesignerLayoutDecorationExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,11 +610,17 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     Qt runs the function of the C++ object, an extension Qt Designer made
     and handed out, of a class of its own built on
-    QDesignerLayoutDecorationExtension. A class of Python built on
-    QDesignerLayoutDecorationExtension cannot write 'currentCell' anew:
-    the Cute++ class takes no Python function for it, so Qt would never
-    call what was written, and such a class is refused (see
-    '__virtual_left_out__').
+    QDesignerLayoutDecorationExtension.
+
+    In Qt it is an abstract method: a class of a program built on
+    QDesignerLayoutDecorationExtension writes it, and Qt calls what it
+    wrote, in the shape of this function, 'currentCell(self)', giving
+    back '(row, column)' (since 2026-12-12, by hand: the Cute++ class
+    hands Python the places of the two numbers; see
+    '__virtual_functions__'). It is no worktoy '@abstract', which would
+    run nothing for an extension Qt Designer made, so '__init__' refuses
+    a class that leaves it unwritten, as worktoy refuses one leaving an
+    abstract method unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -587,11 +630,25 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     tuple
       '(row, column)', two ints.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object Python made, of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().currentCell()': Qt
+      has no 'currentCell' of its own to run.
     """
     import ctypes
-    from ..occult import Rituals
     #  QPair<int, int> QDesignerLayoutDecorationExtension::currentCell()
     #      const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'currentCell' of its own to run for this '%s', which Python made:
+      it is an abstract method, and Qt calls the one a class of the
+      program wrote."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_ZNK34QDesignerLayoutDecorationExtension11currentCellEv')
     try:
@@ -620,9 +677,9 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     Qt runs the function of the C++ object, an extension Qt Designer made
     and handed out. A class of Python built on
-    QDesignerLayoutDecorationExtension cannot write 'insertWidget' anew:
-    Qt would never call what was written, and such a class is refused (see
-    '__virtual_left_out__').
+    QDesignerLayoutDecorationExtension writes 'insertWidget(self, widget,
+    cell)' itself, since Qt has none of its own, and Qt then calls what it
+    wrote, with the cell as a tuple of two ints.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html
@@ -647,6 +704,11 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
     OverflowError
       A number of 'cell' is too large for C's 'int'.
+
+    NotImplementedError
+      Called on an object Python made, of a class of a program built on
+      QDesignerLayoutDecorationExtension, as 'super().insertWidget(...)':
+      Qt has no 'insertWidget' of its own to run.
     """
     #  Brought in here: ClassGenerator keeps a function written by hand,
     #  and not a line at the top of the file bringing in for it.
@@ -669,6 +731,13 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
         infoSpec = """%d is too large for C's 'int', which Qt's
         'insertWidget' takes for the row and the column."""
         raise OverflowError(' '.join((infoSpec % number).split()))
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerLayoutDecorationExtension has no
+      'insertWidget' of its own to run for this '%s', which Python made:
+      it is an abstract method, and Qt calls the one a class of the
+      program wrote."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     #  void QDesignerLayoutDecorationExtension::insertWidget(QWidget
     #      *widget, const QPair<int, int> &cell)
     self.uglySide.call(

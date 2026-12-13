@@ -4,7 +4,9 @@ QOcspResponse binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qocspresponse.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qocspresponse.h, Qt 6.12.0. Changes made here are lost, save
+#  'responder', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,8 +20,6 @@ from ..QtCore import QList
 from . import QOcspCertificateStatus, QOcspRevocationReason
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QSslCertificate
 
 
@@ -36,9 +36,9 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOcspResponse that has a ritual and that Python can
-  call so far, 6 names in all: 'certificateStatus', 'revocationReason',
-  'subject', 'swap', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 7 names in all: 'certificateStatus', 'revocationReason',
+  'subject', 'swap', '__eq__', '__ne__', 'responder'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOcspResponse &QOcspResponse::operator=(QOcspResponse &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'class QSslCertificate QOcspResponse::responder() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -71,9 +69,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOcspResponse back gives a copy the ritual made for
     Python, in a new cute QOcspResponse.
-  - Each name of Qt's QOcspResponse that has no cute function yet,
-    'responder', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,16 +319,27 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QOcspResponse4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def responder(*__, **_) -> Never:
+  def responder(self) -> QSslCertificate:
     """
-    Qt's 'class QSslCertificate QOcspResponse::responder() const': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'class QSslCertificate QOcspResponse::responder() const'.
+    Written by hand on 2026-12-12: Qt's header writes the type it gives
+    with the word 'class' before it, which ClassGenerator did not read as
+    QSslCertificate; the ritual RitualGenerator writes gives a copy, as
+    'subject' does.
+
+    Qt's own words: https://doc.qt.io/qt-6/qocspresponse.html#responder
+
+    Returns
+    -------
+
+    QSslCertificate
+      A new cute QSslCertificate around the copy Qt gave back. Python owns
+      it.
     """
-    raise NotImplementedError(
-        "'QOcspResponse.responder' has no cute function yet. Qt's 'class "
-        "QSslCertificate QOcspResponse::responder() const': gives a type "
-        "Python has no way to take yet.")
+    #  class QSslCertificate QOcspResponse::responder() const
+    address = self.uglySide.call('ritual_ZNK13QOcspResponse9responderEv')
+    from . import QSslCertificate
+    return QSslCertificate._cuteOwning(address)
 
 
 #  Qt's 'QList<QOcspResponse>': the list of QOcspResponse, which

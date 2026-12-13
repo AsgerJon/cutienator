@@ -5,7 +5,8 @@
 //  functions the generator leaves out: 1.
 //  Edited by hand on 2026-12-08 (Qt's public API alone):
 //  ritual_cute_string_decoder_decode, for QStringDecoder.decode, on Qt's
-//  public decode.
+//  public decode. Edited by hand on 2026-12-12:
+//  ritual_cute_string_decoder_finalize, for QStringDecoder.finalize.
 #include <QtCore/qstringconverter.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -178,6 +179,28 @@ QString *ritual_cute_string_decoder_decode(
     QStringDecoder *self,
     const QByteArrayView *ba) {
   return new QString(self->decode(*ba));
+}
+
+//  Added by hand on 2026-12-12, for QStringDecoder.finalize: Qt's public
+//  'FinalizeResult QStringDecoder::finalize(char16_t *out, qsizetype
+//  maxlen)', of which 'finalize()' is 'finalize(nullptr, 0)', and which
+//  'FinalizeResultQChar finalize(QChar *out, qsizetype maxlen)' calls with
+//  'out' cast to 'char16_t *', giving 'next' back cast to 'QChar *'. What
+//  it gives, 'QStringConverter::FinalizeResultChar<char16_t>', is a struct
+//  template with no cute class, so its three members are handed back one
+//  by one: 'next' as what the ritual gives, 'invalidChars' and 'error'
+//  written where Python says, 'error' as the number of its enum.
+extern "C" Q_DECL_EXPORT
+char16_t *ritual_cute_string_decoder_finalize(
+    QStringDecoder *self,
+    char16_t *out,
+    qsizetype maxlen,
+    qint16 *invalidChars,
+    quint8 *error) {
+  const QStringDecoder::FinalizeResult result = self->finalize(out, maxlen);
+  *invalidChars = result.invalidChars;
+  *error = static_cast<quint8>(result.error);
+  return result.next;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

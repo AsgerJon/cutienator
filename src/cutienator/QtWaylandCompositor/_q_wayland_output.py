@@ -6,8 +6,9 @@ QWaylandOutput binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandoutput.h, Qt 6.12.0. Changes made here are
 #  lost, save 'physicalSizeFollowsSize', 'setPhysicalSizeFollowsSize',
-#  written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07 and 2026-12-12, and 'setSubpixel',
+#  'setTransform', '__doc__', written by hand on 2026-12-12, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -58,21 +59,21 @@ class QWaylandOutput(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandOutput that has a ritual and that Python can
-  call so far, 52 names in all: 'metaObject', 'tr', 'fromResource',
+  call so far, 54 names in all: 'metaObject', 'tr', 'fromResource',
   'resourceForClient', 'compositor', 'setCompositor', 'window', 'setWindow',
   'manufacturer', 'setManufacturer', 'model', 'setModel', 'position',
   'setPosition', 'modes', 'addMode', 'currentMode', 'setCurrentMode',
   'geometry', 'availableGeometry', 'setAvailableGeometry', 'physicalSize',
-  'setPhysicalSize', 'subpixel', 'transform', 'scaleFactor',
-  'setScaleFactor', 'sizeFollowsWindow', 'setSizeFollowsWindow',
-  'frameStarted', 'sendFrameCallbacks', 'surfaceEnter', 'surfaceLeave',
-  'update', 'compositorChanged', 'windowChanged', 'positionChanged',
-  'geometryChanged', 'modeAdded', 'currentModeChanged',
-  'availableGeometryChanged', 'physicalSizeChanged', 'scaleFactorChanged',
-  'subpixelChanged', 'transformChanged', 'sizeFollowsWindowChanged',
-  'physicalSizeFollowsSizeChanged', 'manufacturerChanged', 'modelChanged',
-  'windowDestroyed', 'event', 'initialize'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setPhysicalSize', 'subpixel', 'setSubpixel', 'transform', 'setTransform',
+  'scaleFactor', 'setScaleFactor', 'sizeFollowsWindow',
+  'setSizeFollowsWindow', 'frameStarted', 'sendFrameCallbacks',
+  'surfaceEnter', 'surfaceLeave', 'update', 'compositorChanged',
+  'windowChanged', 'positionChanged', 'geometryChanged', 'modeAdded',
+  'currentModeChanged', 'availableGeometryChanged', 'physicalSizeChanged',
+  'scaleFactorChanged', 'subpixelChanged', 'transformChanged',
+  'sizeFollowsWindowChanged', 'physicalSizeFollowsSizeChanged',
+  'manufacturerChanged', 'modelChanged', 'windowDestroyed', 'event',
+  'initialize'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,10 +86,6 @@ class QWaylandOutput(QWaylandObject):
     inner workings.
   - Qt's 'QWaylandOutput::~QWaylandOutput()': the destructor: Python never
     removes a C++ QWaylandOutput.
-  - Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names
-    'QWaylandOutput::Subpixel', which has no cute class yet.
-  - Qt's 'void QWaylandOutput::setTransform(const Transform &transform)':
-    names 'QWaylandOutput::Transform', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -111,10 +108,12 @@ class QWaylandOutput(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandOutput. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - 'setSubpixel' and 'setTransform' are written by hand: Qt takes the
+    member of its enum by reference, and they hand Qt the address of its
+    number; see 'setSubpixel'.
   - Each name of Qt's QWaylandOutput that has no cute function yet,
-    'physicalSizeFollowsSize', 'setPhysicalSizeFollowsSize', 'setSubpixel',
-    'setTransform', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'physicalSizeFollowsSize', 'setPhysicalSizeFollowsSize', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   class QmlIsUncreatable(CuteNum, scoped=True):
@@ -1163,7 +1162,9 @@ class QWaylandOutput(QWaylandObject):
     source but that header names it, and Qt's library has no such function
     (it has only the signal 'physicalSizeFollowsSizeChanged', which moc
     writes). There is no code to call or to copy. Looked at by hand on
-    2026-12-07.
+    2026-12-07, and again on 2026-12-12. The road: none on Qt 6.12.0; once
+    a version of Qt defines it, RitualGenerator writes its ritual as for
+    any other function, and this stub goes.
     """
     raise NotImplementedError(
         "'QWaylandOutput.physicalSizeFollowsSize' has no cute function yet. "
@@ -1171,7 +1172,8 @@ class QWaylandOutput(QWaylandObject):
         "header declares it (qwaylandoutput.h, line 119), and Qt's source "
         "defines it nowhere: no file of Qt 6.12.0's source but that header "
         "names it, and Qt's library has no such function. There is no code "
-        "to call or to copy.")
+        "to call or to copy. It is covered once a version of Qt defines "
+        "it.")
 
   @staticmethod
   def setPhysicalSizeFollowsSize(*__, **_) -> Never:
@@ -1182,7 +1184,10 @@ class QWaylandOutput(QWaylandObject):
     and Qt's source defines it nowhere: no file of Qt 6.12.0's source but
     that header names it, and Qt's library has no such function (it has
     only the signal 'physicalSizeFollowsSizeChanged', which moc writes).
-    There is no code to call or to copy. Looked at by hand on 2026-12-07.
+    There is no code to call or to copy. Looked at by hand on 2026-12-07,
+    and again on 2026-12-12. The road: none on Qt 6.12.0; once a version
+    of Qt defines it, RitualGenerator writes its ritual as for any other
+    function, and this stub goes.
     """
     raise NotImplementedError(
         "'QWaylandOutput.setPhysicalSizeFollowsSize' has no cute function "
@@ -1190,29 +1195,62 @@ class QWaylandOutput(QWaylandObject):
         "follow)': Qt's header declares it (qwaylandoutput.h, line 120), "
         "and Qt's source defines it nowhere: no file of Qt 6.12.0's source "
         "but that header names it, and Qt's library has no such function. "
-        "There is no code to call or to copy.")
+        "There is no code to call or to copy. It is covered once a version "
+        "of Qt defines it.")
 
-  @staticmethod
-  def setSubpixel(*__, **_) -> Never:
+  @overload(Subpixel)
+  def setSubpixel(self, subpixel: Subpixel) -> None:
     """
-    Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names
-    'QWaylandOutput::Subpixel', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandOutput.setSubpixel' has no cute function yet. Qt's 'void "
-        "QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names "
-        "'QWaylandOutput::Subpixel', which has no cute class yet.")
+    Calls Qt's 'void QWaylandOutput::setSubpixel(const Subpixel
+    &subpixel)'. Written by hand, on the ritual RitualGenerator writes of
+    it, which takes the member by its address, as Qt takes it by
+    reference: Python hands it the address of a 'ctypes.c_int' holding the
+    number of the member, which Qt reads during the call alone. Qt's
+    'QWaylandOutput::Subpixel' has the members 0 to 5 and no type of C of
+    its own, so it has the size of an 'int' with GCC, Clang and MSVC.
 
-  @staticmethod
-  def setTransform(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#subpixel
+
+    Parameters
+    ----------
+
+    subpixel : Subpixel
+      Passed on as the address of its number.
     """
-    Qt's 'void QWaylandOutput::setTransform(const Transform &transform)':
-    names 'QWaylandOutput::Transform', which has no cute class yet.
+    import ctypes
+    number = ctypes.c_int(subpixel.value)
+    #  void QWaylandOutput::setSubpixel(const Subpixel &subpixel)
+    self.uglySide.call(
+        'ritual_ZN14QWaylandOutput11setSubpixelERKNS_8SubpixelE',
+        ctypes.addressof(number),
+    )
+
+  @overload(Transform)
+  def setTransform(self, transform: Transform) -> None:
     """
-    raise NotImplementedError(
-        "'QWaylandOutput.setTransform' has no cute function yet. Qt's 'void "
-        "QWaylandOutput::setTransform(const Transform &transform)': names "
-        "'QWaylandOutput::Transform', which has no cute class yet.")
+    Calls Qt's 'void QWaylandOutput::setTransform(const Transform
+    &transform)'. Written by hand, on the ritual RitualGenerator writes of
+    it, which takes the member by its address, as Qt takes it by
+    reference: Python hands it the address of a 'ctypes.c_int' holding the
+    number of the member, which Qt reads during the call alone. Qt's
+    'QWaylandOutput::Transform' has the members 0 to 7 and no type of C of
+    its own, so it has the size of an 'int' with GCC, Clang and MSVC.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#transform
+
+    Parameters
+    ----------
+
+    transform : Transform
+      Passed on as the address of its number.
+    """
+    import ctypes
+    number = ctypes.c_int(transform.value)
+    #  void QWaylandOutput::setTransform(const Transform &transform)
+    self.uglySide.call(
+        'ritual_ZN14QWaylandOutput12setTransformERKNS_9TransformE',
+        ctypes.addressof(number),
+    )
 
 
 #  Qt's 'QList<QWaylandOutput *>': the list of QWaylandOutput, which

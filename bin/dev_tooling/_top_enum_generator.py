@@ -1,56 +1,59 @@
-"""TopEnumGenerator writes the cute file of the enums Qt writes at the top
-of a part, inside no class and no namespace."""
+"""TopEnumGenerator writes the files of the enumerating classes of the enums
+Qt writes at the top of a part, inside no class and no namespace."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
 import os
-import textwrap
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import DependencyTree, HeaderReader, EnumGenerator
+from . import DependencyTree, EnumGenerator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import List, Optional, Tuple
 
   Names = Tuple[str, ...]
+  Pairs = Tuple[Tuple[str, str], ...]
 
 
 class TopEnumGenerator:
   """
-  Writes the Python file of the enums Qt writes at the top of a part,
-  inside no class and no namespace, as 'QtMsgType' and 'QCborTag' of
-  QtCore: each enum a class at the top of the file, which the package of
-  the part lists, as PySide6 has them ('from cutienator.QtCore import
-  QtMsgType').
+  Writes the Python files of the enumerating classes of the enums Qt
+  writes at the top of a part, inside no class and no namespace, as
+  'QtMsgType' and 'QCborTag' of QtCore: one file for each, in the
+  package of the part (his rule of 2026-12-13: each enumerating class
+  has a file of its own), which that package lists, as PySide6 has them
+  ('from cutienator.QtCore import QtMsgType').
 
     generator = TopEnumGenerator()
     generator.setDependencyTree(tree)
     generator.setPartName('QtCore')
     generator.setWorkFolder('src/cutienator')
-    generator.getEnumNames()       # ('QCborSimpleType', 'QCborTag', ...)
-    generator.write()              # src/cutienator/QtCore/_top_enums.py
+    generator.getEnumNames()   # ('QCborSimpleType', 'QCborTag', ...)
+    generator.getEntries()     # (('QtMsgType', '_qt_msg_type'), ...)
+    generator.getMembers()     # (('QtDebugMsg', 'QtMsgType'), ...)
+    generator.write()          # src/cutienator/QtCore/_qt_msg_type.py
+                               # and one more for each other
 
   What to expect
   --------------
 
-  - The classes are what 'EnumGenerator' writes for each enum, at the
-    top of the file instead of in the body of a class or namespace.
-  - Where Qt names a type for the combinations of a flags enum at the
-    top of the part as well, that name holds the same class.
-  - An enum 'EnumGenerator' refuses is left out, as everywhere.
-  - A part with no such enum has no file; 'getEnumNames' is empty.
+  - It writes no '__init__.py'. 'PackageGenerator' writes the package of
+    the part, and lists there what 'getEntries' and 'getMembers' give:
+    each enumerating class, each name Qt has for the combinations of
+    one, and each member C++ has as a name at the top of the part
+    itself, as 'QtDebugMsg'.
+  - Each file is what 'EnumGenerator' writes for its enum; see
+    'EnumGenerator.getFileText'.
+  - An enum 'EnumGenerator' refuses has no file, as everywhere.
+  - A part with no such enum has no files; 'getEnumNames' is empty.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  #  Class Variables
-  #  The stem of the file, in the folder of every part that has one.
-  __file_stem__ = '_top_enums'
 
   #  Private Variables
   __dependency_tree__ = None  # type: Optional[DependencyTree]
@@ -61,11 +64,6 @@ class TopEnumGenerator:
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @classmethod
-  def getFileStem(cls) -> str:
-    """Gives the name of the file without its ending, '_top_enums'."""
-    return cls.__file_stem__
-
   def getDependencyTree(self) -> DependencyTree:
     """Gives the tree the enums are taken from."""
     if self.__dependency_tree__ is None:
@@ -73,7 +71,7 @@ class TopEnumGenerator:
     return self.__dependency_tree__
 
   def getPartName(self) -> str:
-    """Gives the part of Qt whose enums the file holds, as 'QtCore'."""
+    """Gives the part of Qt whose enums are written, as 'QtCore'."""
     if self.__part_name__ is None:
       raise MissingVariable(self, '__part_name__', str)
     return self.__part_name__
@@ -85,8 +83,8 @@ class TopEnumGenerator:
     return self.__work_folder__
 
   def getEnumGenerator(self, enumName: str) -> EnumGenerator:
-    """Gives a generator for one enum of the file, with the same tree,
-    part and folder."""
+    """Gives a generator for one enum of the top of the part, with the
+    same tree, part and folder."""
     generator = EnumGenerator()
     generator.setDependencyTree(self.getDependencyTree())
     generator.setPartName(self.getPartName())
@@ -95,7 +93,7 @@ class TopEnumGenerator:
     return generator
 
   def getEnumNames(self) -> Names:
-    """Gives the name of each enum the file holds, in alphabetical
+    """Gives the name of each enum that gets a file, in alphabetical
     order: every enum Qt writes at the top of the part, inside no class
     and no namespace, that 'EnumGenerator' does not refuse."""
     tree, partName = self.getDependencyTree(), self.getPartName()
@@ -112,80 +110,44 @@ class TopEnumGenerator:
         found.append(enumName)
     return (*sorted(set(found)),)
 
-  def getNames(self) -> Names:
-    """Gives every name the file binds, for the package of the part to
-    list: each enum, and each name Qt has for the combinations of a
-    flags enum at the top of the part."""
-    names = []  # type: List[str]
+  def getEntries(self) -> Pairs:
+    """
+    Gives every name the files bind, each with the stem of its file,
+    for the package of the part to list, in the order of
+    'getEnumNames': each enumerating class, as ('QtMsgType',
+    '_qt_msg_type'), and after it the name Qt has for its combinations
+    where Qt writes that at the top of the part too.
+    """
+    entries = []  # type: List[Tuple[str, str]]
     for enumName in self.getEnumNames():
-      names.append(enumName)
-      flagsName = self.getEnumGenerator(enumName).getFlagsName()
-      if flagsName is not None and '::' not in flagsName:
-        names.append(flagsName)
-    return (*names,)
-
-  def getEnumFile(self) -> str:
-    """Gives the full path of the file, as '/some/folder/QtCore/
-    _top_enums.py'. Having the path does not mean the file is there;
-    'write' makes it."""
-    name = '%s.py' % self.getFileStem()
-    return os.path.join(self.getWorkFolder(), self.getPartName(), name)
-
-  def getEnumText(self) -> str:
-    """
-    Gives the whole text of the file, without writing it.
-
-    Raises
-    ------
-
-    ValueError
-      The part has no enum at its top.
-    """
-    partName = self.getPartName()
-    enumNames = self.getEnumNames()
-    if not enumNames:
-      infoSpec = """Qt writes no enum at the top of %s."""
-      raise ValueError(infoSpec % partName)
-    bases, classes, flagsCount = set(), [], 0
-    for enumName in enumNames:
       generator = self.getEnumGenerator(enumName)
-      bases.add('CuteFlags' if generator.isFlags() else 'CuteNum')
-      classes.extend(('', ''))
-      #  The lines stand in the body of a class there, two letters in.
-      for line in generator.getNestedLines(79):
-        classes.append(line[2:] if line.startswith('  ') else line)
-      flagsName = generator.getFlagsName()
-      if flagsName is not None and '::' not in flagsName:
-        classes.extend(('', '%s = %s' % (flagsName, enumName)))
-        flagsCount += 1
-    imports = []
-    if 'CuteNum' in bases:
-      imports.extend(('from worktoy.keenum import Kee', ''))
-    imports.append('from ..cute import %s' % ', '.join(sorted(bases)))
-    infoSpec = """Written by dev_tooling.TopEnumGenerator from the records
-    of Qt %s. Changes made here are lost."""
-    heading = ' '.join((infoSpec % HeaderReader.getQtVersion()).split())
-    infoSpec = """The %d enums Qt writes at the top of %s, inside no
-    class and no namespace, each a class here."""
-    about = infoSpec % (len(enumNames), partName)
-    if flagsCount:
-      infoSpec = """%s Also the %d names Qt has for the combinations of
-      a flags enum among them, each holding the class of that enum."""
-      about = infoSpec % (about, flagsCount)
-    about = ' '.join(about.split())
-    lines = [
-      '"""',
-      *textwrap.wrap(about, 77),
-      '"""',
-      '#  Apache-2.0 license',
-      '#  Copyright (c) 2026 Asger Jon Vistisen',
-      *('#  %s' % line for line in textwrap.wrap(heading, 73)),
-      'from __future__ import annotations',
-      '',
-      *imports,
-      *classes,
-    ]
-    return '%s\n' % '\n'.join(lines)
+      stem = generator.getFileStem()
+      entries.append((enumName, stem))
+      flagsName = generator.getBesideFlagsName()
+      if flagsName is not None:
+        entries.append((flagsName, stem))
+    return (*entries,)
+
+  def getMembers(self) -> Pairs:
+    """
+    Gives each member C++ has as a name at the top of the part itself,
+    with the name of its enumerating class, as ('QtDebugMsg',
+    'QtMsgType'), in the order of 'getEnumNames' and then as Qt writes
+    them. The members of a scoped enum are not among them: C++ keeps
+    them inside the enum.
+    """
+    members = []  # type: List[Tuple[str, str]]
+    for enumName in self.getEnumNames():
+      generator = self.getEnumGenerator(enumName)
+      members.extend((name, enumName) for name in generator.getHandedNames())
+    return (*members,)
+
+  def getFiles(self) -> Names:
+    """Gives the full path of each file 'write' writes, in the order of
+    'getEnumNames'."""
+    return (*(
+        self.getEnumGenerator(enumName).getEnumFile()
+        for enumName in self.getEnumNames()),)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,15 +189,15 @@ class TopEnumGenerator:
 
   def write(self) -> Names:
     """
-    Writes the file, replacing the one written before.
+    Writes the file of each enumerating class of the top of the part,
+    replacing those written before.
 
     Returns
     -------
 
     Names
-      The full path of the file written.
+      The full path of each file written.
     """
-    enumFile = self.getEnumFile()
-    with open(enumFile, 'w') as file:
-      file.write(self.getEnumText())
-    return (enumFile,)
+    return (*(
+        self.getEnumGenerator(enumName).write()
+        for enumName in self.getEnumNames()),)

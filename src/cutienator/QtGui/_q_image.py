@@ -5,7 +5,8 @@ QImage binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qimage.h,
 #  Qt 6.12.0. Changes made here are lost, save 'bits', written by hand on
-#  2026-11-28 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-11-28, and 'data_ptr', '__doc__', written by hand on 2026-12-12, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -108,8 +109,9 @@ class QImage(QPaintDevice):
     binds a name and has no operator for it.
   - Qt's 'QVariant QImage::operator QVariant() const': an operator Python has
     no name for.
-  - Qt's 'DataPtr &QImage::data_ptr()': gives 'QImageData *', which has no
-    cute class yet.
+  - Qt's 'DataPtr &QImage::data_ptr()', which Qt marks internal: gives
+    'QImageData *', of Qt's private header 'qimage_p.h', outside Qt's public
+    API, which cutienator binds alone; see 'data_ptr'.
 
   What has no ritual
   ------------------
@@ -3176,13 +3178,38 @@ class QImage(QPaintDevice):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QImage::data_ptr()': gives 'QImageData *', which has no
-    cute class yet.
+    Qt's 'DataPtr &QImage::data_ptr()': Qt marks it internal; it gives the
+    image's own 'QImageData *', the inside of the class. QImageData is
+    declared in Qt's private header 'qimage_p.h' alone, outside Qt's public
+    API, which cutienator binds alone since 2026-12-08, so no cute class
+    stands for it. What C++ reads it for, Python has by Qt's public
+    functions: 'isDetached()' and 'detach()' tell of and end the sharing of
+    the data, 'cacheKey()' names the data, and 'bits()' and 'constBits()'
+    give the pixels. So it stays a stub, as the ledger's ruling (b) on Qt's
+    pointers to their own data has it. The road: the address of the data
+    given as a number, which tells whether two images share their data, as
+    QUrl.data_ptr gives it since 2026-12-12, read where RitualGenerator's
+    ritual 'ritual_ZN6QImage8data_ptrEv' gives the pointer is; or a cute
+    class of QImageData, which needs an exception for Qt's private header
+    'qimage_p.h', as the one Signal/Slot has.
     """
     raise NotImplementedError(
-        "'QImage.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QImage::data_ptr()': gives 'QImageData *', which has no cute "
-        "class yet.")
+        "'QImage.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QImage::data_ptr()', which Qt marks internal: gives the image's "
+        "own 'QImageData *', the inside of the class. QImageData is "
+        "declared in Qt's private header 'qimage_p.h' alone, outside Qt's "
+        "public API, which cutienator binds alone since 2026-12-08, so no "
+        "cute class stands for it. What C++ reads it for, Python has by "
+        "Qt's public functions: 'isDetached()' and 'detach()' tell of and "
+        "end the sharing of the data, 'cacheKey()' names the data, and "
+        "'bits()' and 'constBits()' give the pixels. So it stays a stub, as "
+        "the ledger's ruling (b) on Qt's pointers to their own data has it. "
+        "The road: the address of the data given as a number, which tells "
+        "whether two images share their data, as QUrl.data_ptr gives it "
+        "since 2026-12-12, read where RitualGenerator's ritual "
+        "'ritual_ZN6QImage8data_ptrEv' gives the pointer is; or a cute "
+        "class of QImageData, which needs an exception for Qt's private "
+        "header 'qimage_p.h', as the one Signal/Slot has.")
 
 
 #  Qt's 'QList<QImage *>': the list of QImage, which 'QList[QImage]' gives.

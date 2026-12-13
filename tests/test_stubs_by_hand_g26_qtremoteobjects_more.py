@@ -39,7 +39,7 @@ def _app() -> Any:
 def _keptForQt() -> int:
   """Gives how many functions of Python the functors of QtTaskTree's
   rituals written by hand hold."""
-  from cutienator.QtTaskTree import _qt_task_tree__executable_item as ei
+  from cutienator.QtTaskTree import _executable_item as ei
   return len(ei.__dict__.get('__kept_for_qt__', ({},))[0])
 
 
@@ -105,7 +105,7 @@ class TestStubsByHandG26(BaseTest):
   @_orSkipAll
   def test_conditions(self) -> None:
     """If.condition and ElseIf.condition give a copy of the item."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     item = QtTaskTree.QSyncTask(lambda: True)
     got = self._orSkip(lambda: QtTaskTree.If(item).condition())
     self.assertIsInstance(got, QtTaskTree.ExecutableItem)
@@ -117,7 +117,7 @@ class TestStubsByHandG26(BaseTest):
   @_orSkipAll
   def test_for_iterator(self) -> None:
     """For.iterator gives a copy Python owns, which For takes back."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     found = self._orSkip(lambda: QtTaskTree.For(5).iterator())
     self.assertIsInstance(found, QtTaskTree.Iterator)
     again = QtTaskTree.For(found).iterator()
@@ -130,7 +130,7 @@ class TestStubsByHandG26(BaseTest):
     """Do.children, Else.body and Then.body, on objects made by Qt's
     constructors from an empty list (24 bytes of zero, as Qt 6 lays out
     an empty QList): Python has no list of GroupItem to make one of."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     from cutienator.occult import Rituals
     empty = (ctypes.c_char * 24)()
     made = {
@@ -157,7 +157,7 @@ class TestStubsByHandG26(BaseTest):
     """The handler is called once the time runs out, not before, and is
     let go with the last copy of the group."""
     from cutienator.QtCore import QTimer
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     calls = []
     timer = QTimer()
     waiting = QtTaskTree.QSyncTask(lambda: True).withAccept(
@@ -181,7 +181,7 @@ class TestStubsByHandG26(BaseTest):
   @_orSkipAll
   def test_with_timeout_refused(self) -> None:
     """What C++ refuses is refused before C++."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     item = QtTaskTree.QSyncTask(lambda: True)
     with self.assertRaises(ValueError):
       item.withTimeout(timedelta(microseconds=1500))

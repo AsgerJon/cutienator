@@ -88,7 +88,9 @@ class Cute(ShortNameMeta, KeeMeta):
 
     It is made the way worktoy makes every member: from a 'Kee' of its
     number. Its name is the number written out, and it has no place in
-    the order of the enum.
+    the order of the enum. Two threads asking for a new number at once
+    may each make a member, but the one stored first is the one both
+    are given; the other, never stored, is dropped with its owner.
     """
     nameless = cls.__nameless_members__
     try:
@@ -99,8 +101,7 @@ class Cute(ShortNameMeta, KeeMeta):
       kee._setIndex(-1)
       member = type.__call__(cls, kee)
       member._addOwner(cls)
-      nameless[number] = member
-      return member
+      return nameless.setdefault(number, member)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

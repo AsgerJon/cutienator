@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteSpace, MetaCute, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -215,6 +215,8 @@ class QList(CuteMixin, metaclass=MetaCute):
       if isinstance(qtPart, str):
         return '%s:%s' % (qtPart, qtClass.replace('::', '.'))
       return qtClass.replace('::', '.')
+    if isinstance(element, ShortNameMeta):
+      return element.getQtName()
     if element.__module__ != 'builtins':
       return element.__qualname__
     return element.__name__
@@ -286,12 +288,9 @@ class QList(CuteMixin, metaclass=MetaCute):
       #  brings in, and one of a class whose name two parts have is
       #  named with its part first, as 'QtGraphs:QBarSet'.
       partName, _, name = kind.__element_name__.rpartition(':')
-      words = name.split('.')
       for partName in (partName,) if partName else Rituals.getComponents():
-        found = importlib.import_module('..%s' % partName, __package__)
         try:
-          for word in words:
-            found = getattr(found, word)
+          CuteSpace.findInPart(partName, name)
         except AttributeError:
           continue
         break

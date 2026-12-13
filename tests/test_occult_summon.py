@@ -198,6 +198,28 @@ class TestOccultSummon(BaseTest):
           Summon._run(program, long)
         self.assertEqual(run.call_args[0][0], (program, long))
 
+  def test_a_program_says_it_in_english(self) -> None:
+    """A program is run in the C locale and without 'LANGUAGE', whatever
+    the machine is set to, so GNU's 'ld' says what it says in English;
+    on Windows 'VSLANG' asks the same of Microsoft's tools. The
+    environment of this Python stays as it is."""
+    shown = 'echo "$LC_ALL|${LANGUAGE-unset}|${VSLANG-unset}"'
+    german = dict(LC_ALL='de_DE.UTF-8', LANGUAGE='de', LANG='de_DE.UTF-8')
+    with mock.patch.dict(os.environ, german):
+      said = Summon._run('sh', '-c', shown)
+      self.assertEqual(os.environ['LANGUAGE'], 'de')
+      self.assertEqual(os.environ['LC_ALL'], 'de_DE.UTF-8')
+    self.assertEqual(said, 'C|unset|unset\n')
+    done = types.SimpleNamespace(returncode=0, stdout='', stderr='')
+    with mock.patch.dict(os.environ, german), \
+        mock.patch.object(os, 'name', 'nt'), \
+        mock.patch.object(subprocess, 'run', return_value=done) as run:
+      Summon._run('sh', '-c', 'true')
+    environment = run.call_args[1]['env']
+    self.assertEqual((environment['LC_ALL'], environment['VSLANG']),
+                     ('C', '1033'))
+    self.assertNotIn('LANGUAGE', environment)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WHAT QMAKE SAYS  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,6 +367,7 @@ class TestOccultSummon(BaseTest):
     """Each shared object is taken as its full path; none told is none;
     one that is no 'str', or not there, is refused."""
     build = Summon()
+    build.setQtSharedObjects()
     self.assertEqual(build.getQtSharedObjects(), ())
     core = self._write('qt/lib/libQt6Core.so.6', '')
     build.setQtSharedObjects(core)
@@ -354,12 +377,14 @@ class TestOccultSummon(BaseTest):
     with self.assertRaises(FileNotFoundError):
       build.setQtSharedObjects('/no/such/libQt6Core.so.6')
 
-  def test_shared_objects_never_set_do_not_loop(self) -> None:
-    """When setting them leaves none, the getter raises, not loops."""
+  def test_shared_objects_never_set_are_missing(self) -> None:
+    """Shared objects never told are missing: none is taken for an
+    answer, and the build still waits for them."""
     build = Summon()
-    with mock.patch.object(Summon, 'setQtSharedObjects'):
-      with self.assertRaises(RecursionError):
-        build.getQtSharedObjects()
+    with self.assertRaises(MissingVariable) as caught:
+      build.getQtSharedObjects()
+    self.assertIn('__qt_shared_objects__', str(caught.exception))
+    self.assertIn('setQtSharedObjects', str(build))
 
   def test_the_static_dependencies(self) -> None:
     """The words beside a static library of Qt, none to begin with; one
@@ -799,6 +824,30 @@ class TestOccultSummon(BaseTest):
     self.assertIn('could not be built', written['about'][0])
     self.assertIsNone(Summon.readNotBuilt(self._write('x.json', '{}')))
 
+  def test_the_placeholder_removes_the_old_target_file(self) -> None:
+    """The target file an earlier build left goes, with every file the
+    left-out file is of, as a '.lib' beside it, so the part is not
+    opened as it was; other files, and folders, stay."""
+    build = self._build(_ONE)
+    target, leftOut = build.getTargetFile(), build.getLeftOutFile()
+    stem = os.path.splitext(target)[0]
+    gone = (target, stem + '.lib', stem + '.dylib')
+    kept = (stem + '.so.txt', stem + 'Extra.so',
+            os.path.join(self.folder, 'libcutienator_QtOther.so'))
+    for path in (*gone, *kept):
+      with open(path, 'w') as file:
+        file.write('old')
+    os.makedirs(stem + '.d')
+    Summon.writeNotBuilt(leftOut, 'the link failed')
+    for path in gone:
+      with self.subTest(gone=path):
+        self.assertFalse(os.path.exists(path))
+    for path in kept:
+      with self.subTest(kept=path):
+        self.assertTrue(os.path.isfile(path))
+    self.assertTrue(os.path.isdir(stem + '.d'))
+    self.assertEqual(Summon.readNotBuilt(leftOut), 'the link failed')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  COMPILING  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -946,8 +995,11 @@ class TestOccultSummon(BaseTest):
       self.assertIsNone(build._findByTrial(ritualFile, exorcist))
     compileCopy.assert_not_called()
 
-  def test_a_trial_cleared_by_what_the_compiler_blames(self) -> None:
-    """A copy still refused, but only at the items left out, clears."""
+  def test_a_trial_not_cleared_at_what_it_left_out(self) -> None:
+    """A copy still refused at a line of an item left out is not
+    cleared: the copy keeps of it only what no leaving out clears, as
+    an '#if'. Leaving out every item does not clear it either, so
+    nothing is found, and no ritual is blamed at random."""
     build, ritualFile, exorcist, compileCopy = self._trialBuild(
         lambda text: False)
 
@@ -956,7 +1008,7 @@ class TestOccultSummon(BaseTest):
 
     with mock.patch.object(build, '_compileCopy', side_effect=blamedOnly):
       found = build._findByTrial(ritualFile, exorcist)
-    self.assertEqual(found, ('ritual', 'ritual_cutie_fine', 3, 7))
+    self.assertIsNone(found)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  EXORCISING   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1013,12 +1065,51 @@ class TestOccultSummon(BaseTest):
     self.assertIn('error: at no item', exorcist.getWholeReason())
 
   def test_exorcising_a_message_with_no_error(self) -> None:
-    """What 'clang++' said with no error in it is quoted at its end."""
+    """What 'clang++' said naming no line, as when it crashed, raises
+    with all of it, naming both files: nothing says which ritual to
+    leave out, and the file is not left out whole for it."""
     build, ritualFile, exorcist = self._exorciseBuild()
-    with mock.patch.object(build, '_findByTrial', return_value=None), \
-        mock.patch.object(build, '_compileCopy', return_value=None):
-      build._exorcise(ritualFile, exorcist, ' clang crashed ', ritualFile)
-    self.assertTrue(exorcist.getWholeReason().endswith('clang crashed'))
+    with mock.patch.object(build, '_findByTrial') as trial, \
+        mock.patch.object(build, '_compileCopy', return_value=None) as cc:
+      with self.assertRaises(RuntimeError) as caught:
+        build._exorcise(ritualFile, exorcist, ' clang crashed ', ritualFile)
+    said = str(caught.exception)
+    self.assertIn('named no line', said)
+    self.assertIn(ritualFile, said)
+    self.assertTrue(said.endswith('clang crashed'))
+    trial.assert_not_called()
+    cc.assert_not_called()
+    self.assertIsNone(exorcist.getWholeReason())
+    self.assertEqual(exorcist.getDropped(), {})
+
+  def test_a_failed_exorcism_removes_the_object_file(self) -> None:
+    """When exorcising raises, as when 'clang++' is stopped in the
+    middle of a trial, the object file of the ritual file goes: the
+    trial before made it of a copy without items no record drops. One
+    that ends well keeps it."""
+    build, ritualFile, exorcist = self._exorciseBuild()
+    objectFile = build.getObjectFile(ritualFile)
+    said = []
+
+    def compileCopy(ritualFile: str, copyFile: str) -> Any:
+      said.append(copyFile)
+      if len(said) == 1:
+        return '%s:1:1: error: at no item' % copyFile
+      if len(said) == 2:
+        open(objectFile, 'w').close()
+        return None
+      return 'clang++: error: unable to execute command: Killed'
+
+    with mock.patch.object(build, '_compileCopy', side_effect=compileCopy):
+      with self.assertRaises(RuntimeError) as caught:
+        build._exorcise(ritualFile, exorcist, None, ritualFile)
+    self.assertIn('Killed', str(caught.exception))
+    self.assertEqual(len(said), 3)
+    self.assertFalse(os.path.exists(objectFile))
+    with mock.patch.object(build, '_compileCopy', side_effect=(
+        lambda ritualFile, copyFile: open(objectFile, 'w').close())):
+      build._exorcise(ritualFile, exorcist, None, ritualFile)
+    self.assertTrue(os.path.isfile(objectFile))
 
   def test_exorcising_too_many_rounds(self) -> None:
     """A copy still refused after every round is dropped whole."""
@@ -1233,6 +1324,52 @@ class TestOccultSummon(BaseTest):
       build.run()
     self.assertNotIn('-include-pch', commands[0])
     self.assertIn('no qglobal.h', build.getRecord()['common header'])
+
+  def test_a_run_after_one_not_built_says_what_its_file_is(self) -> None:
+    """A run after one that was not built writes the left-out file
+    saying what it is, not that the target file could not be built."""
+    build = self._build(_TWO)
+    ritualFile, = build.getRitualFiles()
+    Summon.writeNotBuilt(build.getLeftOutFile(), 'the link failed')
+
+    def run(*command: str) -> str:
+      if '-c' in command and ritualFile in command:
+        raise RuntimeError('%s:12:3: error: broken' % ritualFile)
+      return ''
+
+    with mock.patch.object(Summon, '_run', side_effect=run), \
+        mock.patch.object(
+            build, '_compileCopy', side_effect=self._refusesBroken):
+      build.run()
+    with open(build.getLeftOutFile(), encoding='utf-8') as file:
+      written = json.load(file)
+    self.assertNotIn('not built', written)
+    about = ' '.join(written['about'])
+    self.assertTrue(about.startswith("What 'Summon' left out"))
+    self.assertNotIn('could not be built', about)
+    self.assertEqual([*build.getLeftOut()], ['ritual_cutie_broken'])
+
+  def test_a_run_forgets_a_common_header_refused_before(self) -> None:
+    """A run that precompiles the common header forgets what 'clang++'
+    said of the common header of an earlier build, also when only some
+    ritual files are compiled anew; the left-out file then goes."""
+    build = self._build(_ONE, _TWO)
+    first, second = build.getRitualFiles()
+    for ritualFile in (first, second):
+      objectFile = build.getObjectFile(ritualFile)
+      os.makedirs(os.path.dirname(objectFile), exist_ok=True)
+      open(objectFile, 'w').close()
+    with open(build.getToldFile(), 'w') as file:
+      file.write(build.getToldText())
+    later = time.time() + 100
+    os.utime(first, (later, later))
+    record = build.getRecord()
+    record['common header'] = 'refused once'
+    build._writeRecord(record)
+    self.assertEqual(build.getStaleRitualFiles(), (first,))
+    with mock.patch.object(Summon, '_run', return_value=''):
+      build.run()
+    self.assertFalse(os.path.exists(build.getLeftOutFile()))
 
   @staticmethod
   def _refusesBroken(ritualFile: str, copyFile: str) -> Any:

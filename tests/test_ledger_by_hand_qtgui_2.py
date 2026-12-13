@@ -3,9 +3,11 @@ TestLedgerByHandQtGui2 tests the missing items of the ledger of QtGui
 written by hand on 2026-12-07 (group qtgui-2): the roles Qt declares as
 'int', taken as members of 'Qt.ItemDataRole' (and of
 'QFileSystemModel.Roles') by QStandardItem, QStandardItemModel and
-QFileSystemModel, and QRhi's 'beginFrame' and 'beginOffscreenFrame' with
-'QRhi.BeginFrameFlag', the flags enum with no names. They run against the
-real target files; every ritual they call is one RitualGenerator wrote.
+QFileSystemModel. They run against the real target files; every ritual
+they call is one RitualGenerator wrote. The tests of QRhi's 'beginFrame'
+and 'beginOffscreenFrame' with 'QRhi.BeginFrameFlag' stood on Qt's QRhi,
+out of its public API since 2026-12-08: they are in
+archive/tests/removed_20261212.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -226,89 +228,6 @@ class TestLedgerByHandQtGui2(BaseTest):
         model.myComputer(role='NoSuchRole')
     finally:
       os.rmdir(folder)
-
-  def test_rhi_begin_frame_flags(self) -> None:
-    """QRhi.BeginFrameFlag has no names: its one value is NULL."""
-    from cutienator.QtGui import QRhi
-    self.assertIs(QRhi.BeginFrameFlags, QRhi.BeginFrameFlag)
-    self.assertIs(QRhi.BeginFrameFlags(), QRhi.BeginFrameFlag.NULL)
-    self.assertEqual(QRhi.BeginFrameFlags().value, 0)
-    self.assertEqual(list(QRhi.BeginFrameFlag), [])
-
-  def test_rhi_offscreen_frame(self) -> None:
-    """A frame of the Null backend, with the command buffer Qt writes
-    given back after the result."""
-    from cutienator.occult import Rituals
-    from cutienator.QtGui import QRhi, QRhiCommandBuffer
-    rhi = QRhi.create(QRhi.Implementation.Null, None)
-    self.assertIsNotNone(rhi)
-    try:
-      result, cb = rhi.beginOffscreenFrame()
-      self.assertIs(result, QRhi.FrameOpResult.FrameOpSuccess)
-      self.assertIsInstance(cb, QRhiCommandBuffer)
-      self.assertTrue(rhi.isRecordingFrame())
-      #  Within a frame, Qt ignores the call and writes no buffer.
-      again = rhi.beginOffscreenFrame(QRhi.BeginFrameFlags())
-      self.assertEqual(again, (QRhi.FrameOpResult.FrameOpSuccess, None))
-      self.assertIs(rhi.endOffscreenFrame(),
-                    QRhi.FrameOpResult.FrameOpSuccess)
-      self.assertFalse(rhi.isRecordingFrame())
-      result, other = rhi.beginOffscreenFrame(QRhi.BeginFrameFlag.NULL)
-      self.assertIs(result, QRhi.FrameOpResult.FrameOpSuccess)
-      #  The Null backend has one command buffer for offscreen frames.
-      self.assertIs(other, cb)
-      rhi.endOffscreenFrame()
-      with self.assertRaises(DispatchException):
-        rhi.beginOffscreenFrame(QRhi.EndFrameFlag.SkipPresent)
-      with self.assertRaises(DispatchException):
-        rhi.beginOffscreenFrame(None, QRhi.BeginFrameFlags())
-      #  Flags given by their keyword are sorted as by position.
-      with self.assertRaises(DispatchException):
-        rhi.beginOffscreenFrame(flags=QRhi.EndFrameFlag.SkipPresent)
-      self.assertFalse(rhi.isRecordingFrame())
-      result, again = rhi.beginOffscreenFrame(flags=QRhi.BeginFrameFlags())
-      self.assertIs(result, QRhi.FrameOpResult.FrameOpSuccess)
-      self.assertIs(again, cb)
-      rhi.endOffscreenFrame()
-    finally:
-      #  Python never removes a QRhi; C++ does, here by its destructor.
-      Rituals.callFrom('QtGui', 'ritual_ZN4QRhiD1Ev', rhi._addressOf(rhi))
-
-  def test_rhi_begin_frame(self) -> None:
-    """A frame on a swap chain of the Null backend, with and without
-    flags."""
-    from cutienator.occult import Rituals
-    from cutienator.QtGui import QRhi
-    rhi = QRhi.create(QRhi.Implementation.Null, None)
-    self.assertIsNotNone(rhi)
-    try:
-      swapChain = rhi.newSwapChain()
-      self.assertIsNotNone(swapChain)
-      self.assertFalse(rhi.isRecordingFrame())
-      self.assertIs(rhi.beginFrame(swapChain),
-                    QRhi.FrameOpResult.FrameOpSuccess)
-      self.assertTrue(rhi.isRecordingFrame())
-      self.assertIs(rhi.endFrame(swapChain),
-                    QRhi.FrameOpResult.FrameOpSuccess)
-      self.assertFalse(rhi.isRecordingFrame())
-      self.assertIs(rhi.beginFrame(swapChain, QRhi.BeginFrameFlags()),
-                    QRhi.FrameOpResult.FrameOpSuccess)
-      self.assertTrue(rhi.isRecordingFrame())
-      rhi.endFrame(swapChain)
-      with self.assertRaises(DispatchException):
-        rhi.beginFrame(swapChain, QRhi.EndFrameFlag.SkipPresent)
-      with self.assertRaises(DispatchException):
-        rhi.beginFrame(rhi)
-      #  Flags given by their keyword are sorted as by position.
-      with self.assertRaises(DispatchException):
-        rhi.beginFrame(swapChain, flags=QRhi.EndFrameFlag.SkipPresent)
-      self.assertFalse(rhi.isRecordingFrame())
-      self.assertIs(rhi.beginFrame(swapChain, flags=QRhi.BeginFrameFlags()),
-                    QRhi.FrameOpResult.FrameOpSuccess)
-      rhi.endFrame(swapChain)
-      self.assertFalse(rhi.isRecordingFrame())
-    finally:
-      Rituals.callFrom('QtGui', 'ritual_ZN4QRhiD1Ev', rhi._addressOf(rhi))
 
 
 if __name__ == '__main__':  # pragma: no cover

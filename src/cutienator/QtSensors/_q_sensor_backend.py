@@ -4,7 +4,9 @@ QSensorBackend binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSensors/qsensorbackend.h, Qt 6.12.0. Changes made here are lost.
+#  QtSensors/qsensorbackend.h, Qt 6.12.0. Changes made here are lost, save
+#  the docstring of the stub 'setReading', written by hand on 2026-12-12 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -484,10 +486,38 @@ class QSensorBackend(QObject):
   @staticmethod
   def setReading(*__, **_) -> Never:
     """
-    Qt's 'QSensorBackend::setReading': a template: a pattern and no single
-    function.
+    Qt's 'template <typename T> T *QSensorBackend::setReading(T
+    *readingClass)': a function template that makes the reading where none is
+    handed, and hands it and two more readings of the class T, made with 'new
+    T(this)', to QSensorBackend's private 'setReadings'. That call is made
+    inside Qt's public template, so a ritual calling 'setReading<T>' stays
+    within Qt's public API; the ritual file of QSensorBackend has five such
+    rituals already, for QAccelerometerReading, QGyroscopeReading,
+    QMagnetometerReading, QLightReading and QProximityReading. The cute
+    function was taken out on 2026-12-08, so a sensor backend written in
+    Python cannot give its sensor readings yet. The road: a ritual calling
+    'setReading<T>' for each of the 11 other reading classes of Qt; then
+    'setReading(reading)', picking the ritual by the class of the reading,
+    and 'setReading(None, QAccelerometerReading)', the class after the value
+    as C++ writes it in angle brackets. A reading class written in Python can
+    never be T: Qt makes more of T itself with 'new'.
     """
     raise NotImplementedError(
         "'QSensorBackend.setReading' has no cute function yet. Qt's "
-        "'QSensorBackend::setReading': a template: a pattern and no single "
-        "function.")
+        "'template <typename T> T *QSensorBackend::setReading(T "
+        "*readingClass)': a function template that makes the reading where "
+        "none is handed, and hands it and two more readings of the class T, "
+        "made with 'new T(this)', to QSensorBackend's private "
+        "'setReadings'. That call is made inside Qt's public template, so a "
+        "ritual calling 'setReading<T>' stays within Qt's public API; the "
+        "ritual file of QSensorBackend has five such rituals already, for "
+        "QAccelerometerReading, QGyroscopeReading, QMagnetometerReading, "
+        "QLightReading and QProximityReading. The cute function was taken "
+        "out on 2026-12-08, so a sensor backend written in Python cannot "
+        "give its sensor readings yet. The road: a ritual calling "
+        "'setReading<T>' for each of the 11 other reading classes of Qt; "
+        "then 'setReading(reading)', picking the ritual by the class of the "
+        "reading, and 'setReading(None, QAccelerometerReading)', the class "
+        "after the value as C++ writes it in angle brackets. A reading "
+        "class written in Python can never be T: Qt makes more of T itself "
+        "with 'new'.")

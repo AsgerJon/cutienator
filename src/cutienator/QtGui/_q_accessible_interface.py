@@ -5,8 +5,12 @@ QAccessibleInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
-#  'relations', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'relations', written by hand on 2026-12-06 and again on 2026-12-12, and
+#  '_handRelationsToQt', '_createTakenCall', '__virtual_functions__',
+#  '__doc__', written by hand on 2026-12-12, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held the function relations alone, now
+#  among the virtual functions.
 from __future__ import annotations
 
 import builtins
@@ -14,6 +18,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -21,7 +26,7 @@ from ..QtCore import QHash, QList
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, List, Never, Optional, Tuple
 
   from ..QtCore import QObject, QRect
   from . import QAccessibleActionInterface, QAccessibleAttributesInterface
@@ -81,8 +86,9 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'relations', which gives a QList of std::pair, is written by
     hand: it gives a list of Python of tuples, each the cute interface and
     the relation, as 'for other, relation in interface.relations(): ...'.
-    A class of a program cannot write it anew yet; see
-    '__virtual_left_out__'.
+    A class of a program writes it anew in the same shape, giving such a
+    list, or any iterable of such pairs, and Qt calls what it wrote; see
+    '_handRelationsToQt' and '_createTakenCall'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,17 +107,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleInterface'
-
-  #  The functions Qt calls itself that QAccessibleInterface is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'relations': (
-          'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> '
-          'QAccessibleInterface::relations(QAccessible::Relation) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAccessibleInterface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -225,6 +220,18 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
            ('address', 'memory', ''),
            (
                ('int', 'enum', 'QtGui:QAccessible.InterfaceType'),
+           )),
+      ),
+      #  Written by hand on 2026-12-12: the program writes 'relations' in
+      #  the shape of its cute function, giving a list of tuples; C++
+      #  calls '_handRelationsToQt' in its place, which gives the address
+      #  of the list of C++ made of them; see '_createTakenCall'.
+      'relations': (
+          ('_ZNK20QAccessibleInterface9relationsE6QFlagsIN11QAccessible12Re'
+           'lationFlagEE',
+           ('address', 'memory', ''),
+           (
+               ('unsigned int', 'flags', 'QtGui:QAccessible.RelationFlag'),
            )),
       ),
   }
@@ -934,7 +941,13 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     other, relation in interface.relations(QAccessible.Labelled): ...'.
     Written by hand: Python reads the list Qt gave back pair by pair, by
     two rituals written by hand, and removes it. A list of Python, as no
-    cute QList holds a pair.
+    cute QList holds a pair. On an interface Python made of a class of a
+    program built on QAccessibleInterface itself that writes 'relations'
+    anew, this runs Qt's own function, as 'super()' reaches it, on the
+    hand ritual 'ritual_cute_accessible_relations_own'; on every other
+    interface, as one whose class writes none, or a QAccessibleWidget
+    Python made, Qt's virtual call, which reaches the function of its
+    class of Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleinterface.html#relations
@@ -964,6 +977,16 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     ritual = (
         'ritual_ZNK20QAccessibleInterface9relationsE6QFlagsIN11QAccessible1'
         '2RelationFlagEE')
+    #  Qt's own, past the Cute++ class, only where that class may hand the
+    #  call to Python: an interface Python made of a class of a program
+    #  built on QAccessibleInterface itself that writes 'relations', which
+    #  may call this through 'super()'. Every other interface takes Qt's
+    #  virtual call, which reaches the 'relations' of its class of Qt, as
+    #  QAccessibleWidget's, whose cute class has no 'relations' of its own.
+    written, generated = self._findWritten()
+    if self.uglySide.isOurs() and generated is QAccessibleInterface and any(
+        CuteMixin._wroteItself(one, 'relations') for one in written):
+      ritual = 'ritual_cute_accessible_relations_own'
     #  The ritual takes the flags as C++'s 'int', and Qt's 'unsigned int'
     #  of them, as 'AllRelations', 0xffffffff, crosses as its bits.
     number = match.value & 0xFFFFFFFF
@@ -989,6 +1012,99 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
           'erface_QAccessible_Relation',
           address)
     return found
+
+  def _handRelationsToQt(self, match: QAccessible.Relation) -> int:
+    """
+    Calls the 'relations' a class of a program wrote anew, which Qt calls
+    through the Cute++ class, and gives the address of a new list of C++
+    made of what it gave, a 'QList<std::pair<QAccessibleInterface *,
+    QAccessible::Relation>>', which the Cute++ class takes over and
+    removes; see '_createTakenCall'. Written by hand, on the hand rituals
+    'ritual_cute_accessible_relations_make' and
+    'ritual_cute_accessible_relations_add'.
+
+    What the function wrote gives is read whole before C++ sees any of
+    it: an iterable, as a list, a tuple or a generator, of pairs, each a
+    sequence of two, the interface and the relation, as the cute
+    'relations' gives them. The interface is a QAccessibleInterface, None
+    refused, as Qt reads every interface of the list; the relation a
+    member or a join of members of 'QAccessible.RelationFlag'.
+
+    Parameters
+    ----------
+
+    match : QAccessible.Relation
+      The relations Qt asks for, handed on to the function written.
+
+    Returns
+    -------
+
+    int
+      The address of the new list.
+
+    Raises
+    ------
+
+    TypeException
+      What the function wrote gave is no iterable of such pairs.
+    """
+    given = self.relations(match)
+    try:
+      items = list(given)
+    except TypeError as reason:
+      raise TypeException('relations', given, list) from reason
+    pairs = []  # type: List[Tuple[QAccessibleInterface, Any]]
+    for item in items:
+      if isinstance(item, (str, bytes)) or not isinstance(
+          item, (tuple, list)) or len(item) != 2:
+        raise TypeException('relations', item, tuple)
+      other, relation = item
+      if not isinstance(other, QAccessibleInterface):
+        raise TypeException('relations', other, QAccessibleInterface)
+      if not isinstance(relation, QAccessible.RelationFlag):
+        raise TypeException('relations', relation, QAccessible.RelationFlag)
+      pairs.append((other, relation))
+    made = Rituals.callFrom('QtGui', 'ritual_cute_accessible_relations_make')
+    try:
+      for other, relation in pairs:
+        Rituals.callFrom(
+            'QtGui', 'ritual_cute_accessible_relations_add', made,
+            CuteMixin._addressOf(other, 'QAccessibleInterface'),
+            relation.value & 0xFFFFFFFF)
+    except BaseException:
+      Rituals.callFrom(
+          'QtGui',
+          'ritual_drop_QAccessibleInterface__QList_std_pair_QAccessibleInt'
+          'erface_QAccessible_Relation',
+          made)
+      raise
+    return made
+
+  @classmethod
+  def _createTakenCall(
+      cls,
+      name: str,
+      gives: Tuple[str, str, str],
+      takes: Tuple[Tuple[str, str, str], ...],
+  ) -> Any:
+    """
+    Makes the function C++ calls in the place of a function of Qt that a
+    class of a program built on QAccessibleInterface wrote anew, as
+    'CuteMixin._createTakenCall' makes it, with one difference, for
+    'relations': Qt takes back a QList of std::pair, which no cute class
+    holds, and the function the program wrote gives a list of tuples, as
+    the cute function of the name does. So the function C++ calls in its
+    place calls '_handRelationsToQt', which calls the program's
+    'relations' and gives the address of the list of C++ made of what it
+    gave, as the 'memory' that '__virtual_functions__' names for it.
+    Written by hand on 2026-12-12: 'CuteMixin' turns what a function of a
+    program gives into what C++ takes back by the kind of it alone, and
+    has no kind for a list of pairs.
+    """
+    if name == 'relations':
+      name = '_handRelationsToQt'
+    return super(QAccessibleInterface, cls)._createTakenCall(
+        name, gives, takes)
 
 
 #  Qt's 'QList<QAccessibleInterface *>': the list of QAccessibleInterface,

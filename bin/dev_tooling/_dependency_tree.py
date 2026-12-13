@@ -87,9 +87,13 @@ class DependencyTree:
     pattern and no class, and is not in it.
   - What gives classes gives keys, as ('QtCore', 'QObject'): a name
     alone may stand for two classes.
-  - A class declared private or protected inside another class is left
-    out, since it becomes no Python class. 'getLeftOut' names each of
-    them.
+  - A class declared private or protected inside another class is in
+    the tree as any other, as 'QEvent::InputEventTag': nothing of C++
+    is private to the rituals, which are compiled with
+    '-fno-access-control'. 'getLeftOut' names the few that are left
+    out: the 'QPrivateSignal' 'Q_OBJECT' declares in each class, a
+    class defined away from a class that does not declare it, and a
+    class defined in full twice.
   - 'Built on' is the tree. It has no rings, which is checked when the
     tree is made; 'getClasses' gives an order with every parent before
     its children. A class can have two parents, as 'QWidget'.
@@ -98,14 +102,17 @@ class DependencyTree:
     'QObject'. 'getRings' gives the rings. 'getMakeOrder' gives an
     order in which as few classes as it could find take a class made
     later, and 'getTakenLater' names those classes for one class.
-  - Private functions, forbidden functions and templates are left out
-    of 'takes' and 'gives', since none of them gets a Python method.
+  - Forbidden functions ('= delete'), those the compiler writes itself
+    and templates are left out of 'takes' and 'gives'. Private and
+    protected functions are not: a ritual calls them like any other.
   - A parent that is no class of the tree, as the filled-in template
     'QList<QPoint>', is given by 'getParents' as C++ writes it, and
     counts for nothing in the order.
-  - Two more things come out of the same records and are kept beside
-    the tree: 'getEnumNames', every enum, and 'getAliasTypes', every
-    second name a header gives a type.
+  - More things come out of the same records and are kept beside the
+    tree: 'getEnumNames', every enum, 'getAnonymousRecords', the names
+    of each enum with no name, which are constants of the class around
+    it, as 'QGraphicsItem::UserType', and 'getAliasTypes', every second
+    name a header gives a type.
   - 'getCopyableNames' is the one answer that comes from no record: the
     compiler is asked which classes it can copy.
   """
@@ -271,12 +278,15 @@ class DependencyTree:
   __enum_names__ = None  # type: Optional[FrozenSet[Key]]
   __enum_types__ = None  # type: Optional[Dict[Key, Tuple[str, str]]]
   __enum_records__ = None  # type: Optional[Dict[Key, Record]]
+  #  Each enum with no name, under the class or namespace it is written
+  #  in; see 'getAnonymousRecords'.
+  __anonymous_records__ = None  # type: Optional[Dict[Key, Tuple]]
   __alias_types__ = None  # type: Optional[Dict[Key, str]]
   __copyable_names__ = None  # type: Optional[FrozenSet[Key]]
-  #  The classes whose header file did not compile among the others
-  #  when the compiler was asked what it can copy; see
-  #  '_createCopyableNames'.
-  __not_asked_copyable__ = None  # type: Optional[FrozenSet[Key]]
+  #  The classes the compiler was not asked whether it can copy, as
+  #  their header file did not compile among the others, with why; see
+  #  'getNotAskedCopyable'.
+  __not_asked_copyable__ = None  # type: Optional[Dict[Key, str]]
   #  Under each part, each class it defines; see '__getitem__'.
   __classes_by_part__ = None  # type: Optional[Dict[str, Dict[str, Record]]]
   #  For each part, the parts a name is looked up in when seen from it,
@@ -459,6 +469,7 @@ class DependencyTree:
     enumTypes = dict()  # type: Dict[Key, Tuple[str, str]]
     enumRecords = dict()  # type: Dict[Key, Record]
     aliasTypes = dict()  # type: Dict[Key, str]
+    anonymous = dict()  # type: Dict[Key, List[Record]]
     definedPaths = dict()  # type: Dict[Key, str]
     leftOut = []  # type: List[Key]
     twice = set()  # type: Set[Key]
@@ -472,7 +483,7 @@ class DependencyTree:
       #  one reading, so each part is worked through on its own.
       found = dict(
           entries=dict(), namespaces=dict(), enums=[], aliases=[],
-          defined=dict(),
+          defined=dict(), anonymous=[],
       )  # type: Dict[str, Any]
       for headerFile in headerReader.getHeaderFiles():
         if not headerFile.wasRead():
@@ -499,6 +510,9 @@ class DependencyTree:
       found['aliases'] = [
           one for one in found['aliases']
           if one[1] is None or one[1] in names]
+      found['anonymous'] = [
+          one for one in found['anonymous']
+          if one[1] is None or one[1] in names]
       for prefix, insideId, ownName, fixedType, detail in found['enums']:
         outer = prefix if insideId is None else '%s::' % names[insideId]
         enumKey = (partName, '%s%s' % (outer, ownName))
@@ -515,6 +529,16 @@ class DependencyTree:
       for prefix, insideId, ownName, cppType in found['aliases']:
         outer = prefix if insideId is None else '%s::' % names[insideId]
         aliasTypes[(partName, '%s%s' % (outer, ownName))] = cppType
+      for prefix, insideId, detail in found['anonymous']:
+        if not detail['members']:
+          continue
+        outer = prefix if insideId is None else '%s::' % names[insideId]
+        record = dict(
+            partName=partName, ownerName=outer[:-2],
+            insideClass=False if insideId is None else True, **detail)
+        kept = anonymous.setdefault((partName, outer[:-2]), [])
+        if record not in kept:
+          kept.append(record)
       #  Who may use each class that is declared inside another class.
       declared = dict()  # type: Dict[str, str]
       for entryId, entry in entries.items():
@@ -571,6 +595,8 @@ class DependencyTree:
     self.__enum_names__ = frozenset(enumNames)
     self.__enum_types__ = enumTypes
     self.__enum_records__ = enumRecords
+    self.__anonymous_records__ = {
+        key: (*records,) for key, records in anonymous.items()}
     self.__alias_types__ = aliasTypes
     self.__defined_names__ = frozenset(name for _, name in definedPaths)
     self.__defined_paths__ = definedPaths
@@ -769,12 +795,18 @@ class DependencyTree:
   def getLeftOut(self) -> Keys:
     """
     Gives the classes that are defined in full and are not in the tree,
-    in alphabetical order.
+    in alphabetical order. 'getMissedClasses' says why of the last two.
 
-    These are the classes declared private or protected inside another
-    class, as 'QObject::QPrivateSignal' and 'QEvent::InputEventTag'.
-    Only Qt's own code may use the private ones, and only a subclass
-    the protected ones, so none of them becomes a Python class.
+    - The 'QPrivateSignal' that 'Q_OBJECT' declares private in each
+      class, as 'QObject::QPrivateSignal': Qt's mark that only the
+      class emits a signal, which the ritual makes itself.
+    - A class defined away from the class it belongs to, where that
+      class does not declare it.
+    - A class defined in full twice in one part.
+
+    Every other class declared private or protected inside another, as
+    'QEvent::InputEventTag', is a class of the tree: nothing of C++ is
+    private to the rituals, which are compiled with '-fno-access-control'.
     """
     self.getClasses()
     return self.__left_out_names__
@@ -1302,6 +1334,53 @@ class DependencyTree:
     self.getClasses()
     return (*sorted(self.__enum_records__, key=_byName),)
 
+  def getAnonymousOwners(self) -> Keys:
+    """
+    Gives every class and namespace Qt writes an enum with no name in,
+    by its part and its full name, as ('QtWidgets', 'QGraphicsItem'),
+    in alphabetical order; an enum written in none has the name ''.
+
+    Kept beside the tree, from the same records; see
+    'getAnonymousRecords'.
+    """
+    self.getClasses()
+    return (*sorted(self.__anonymous_records__, key=_byName),)
+
+  def getAnonymousRecords(
+      self, ownerName: str, partName: str) -> Tuple[Record, ...]:
+    """
+    Gives what the parts say of each enum with no name that a class or
+    a namespace has, as 'enum { Type = 2 };' in 'QGraphicsPathItem' and
+    'enum { UserType = 65536 };' in 'QGraphicsItem'. C++ puts the names
+    of such an enum in the class or the namespace itself: they are its
+    constants, 'QGraphicsItem::UserType', and the enum is no type. No
+    enum of 'getEnumRecordNames' is one of them.
+
+    Kept beside the tree, from the same records.
+
+    Parameters
+    ----------
+
+    ownerName : str
+      The full name of the class or namespace, as 'QGraphicsItem', or
+      '' for names written in none.
+
+    partName : str
+      The part of Qt the class or namespace is written in.
+
+    Returns
+    -------
+
+    Tuple[Record, ...]
+      One dictionary for each such enum, a new one each time, in the
+      order the header files have them; none for an owner without
+      one. Each has the keys of 'getEnumRecord', but for 'ownName' and
+      'scoped'.
+    """
+    self.getClasses()
+    records = self.__anonymous_records__.get((partName, ownerName), ())
+    return (*(dict(record) for record in records),)
+
   def _createCopyableNames(self, ) -> None:
     """
     Asks the compiler which classes of the tree it can copy, and keeps
@@ -1318,12 +1397,18 @@ class DependencyTree:
     that declares its copying itself, and leave it open for the many
     classes that let the compiler write it.
 
+    A class whose header file does not compile among the others is
+    not asked, counts as not copyable, and is named by
+    'getNotAskedCopyable' with why.
+
     Raises
     ------
 
     RuntimeError
-      'clang++' refused the file, or the object file does not hold one
-      letter for each class. What was said is in the message.
+      'clang++' refused the file of a part for what no line can be
+      taken out for, or still after forty rounds of taking lines out;
+      or the object file does not hold one letter for each class. What
+      was said is in the message.
     """
     classKeys = self.getClasses()
     #  The folders of the headers Qt calls private, for the file of each
@@ -1342,7 +1427,7 @@ class DependencyTree:
     byPart = dict()  # type: Dict[str, List[Key]]
     for classKey in classKeys:
       byPart.setdefault(classKey[0], []).append(classKey)
-    copyable, refused = set(), set()  # type: Set[Key], Set[Key]
+    copyable, refused = set(), dict()  # type: Set[Key], Dict[Key, str]
     with ThreadPoolExecutor(os.cpu_count() or 1) as pool:
       for found, left in pool.map(
           lambda keys: self._findCopyable(keys, private[keys[0][0]]),
@@ -1350,40 +1435,41 @@ class DependencyTree:
         copyable.update(found)
         refused.update(left)
     self.__copyable_names__ = frozenset(copyable)
-    self.__not_asked_copyable__ = frozenset(refused)
+    self.__not_asked_copyable__ = refused
 
   def _findCopyable(
       self,
       classKeys: List[Key],
       private: List[str],
-  ) -> Tuple[Set[Key], Set[Key]]:
+  ) -> Tuple[Set[Key], Dict[Key, str]]:
     """
     Asks the compiler which of some classes of one part it can copy, as
     '_createCopyableNames' tells, in one file of their header files.
-    Gives those it can copy, and those whose header files the compiler
-    refused among the others.
+    Gives those it can copy, and, with why, those it was not asked of,
+    as their header files did not compile among the others.
 
     Raises
     ------
 
     RuntimeError
-      The object file does not hold one letter for each class. Where
       'clang++' refuses the file for what no line can be taken out
-      for, none of the classes counts as copyable.
+      for, or still after forty rounds of taking lines out; or the
+      object file does not hold one letter for each class.
     """
     #  The lines that pull in the header file of each class. A class
     #  whose header file no line can pull in counts as not copyable.
     linesOf = dict()  # type: Dict[Key, List[str]]
     includeLines = []  # type: List[str]
-    unplaced = set()  # type: Set[Key]
+    refused = dict()  # type: Dict[Key, str]
     for classKey in classKeys:
       partName, className = classKey
       headerReader = self.getHeaderReader(className, partName)
       try:
         lines = headerReader.getIncludeLines(
             self.getHeaderPath(className, partName))
-      except LookupError:
-        unplaced.add(classKey)
+      except LookupError as lookupError:
+        refused[classKey] = (
+            'No line of C++ pulls its header file in: %s' % lookupError)
         lines = ''
       linesOf[classKey] = [l for l in lines.split('\n') if l.strip()]
       for line in linesOf[classKey]:
@@ -1394,8 +1480,14 @@ class DependencyTree:
     #  a size the file pulling it in defines. The lines the compiler
     #  names are taken out, the classes of their header files count as
     #  not copyable, and the file is compiled again.
-    blocked, refused = set(), {*unplaced}  # type: Set[str], Set[Key]
-    for _ in range(40):
+    blocked = set()  # type: Set[str]
+    said, stderr, rounds = None, '', 0  # type: Optional[bytes], str, int
+    while said is None:
+      if rounds == 40:
+        self._refuseCopyable(classKeys[0][0], stderr, (
+            'it still refuses the file after forty rounds of taking out '
+            'the lines it names'))
+      rounds += 1
       kept = [l for l in includeLines if l not in blocked]
       lines = [
           *kept,
@@ -1437,19 +1529,22 @@ class DependencyTree:
         elif firstClassLine <= number < firstClassLine + len(classKeys):
           key = classKeys[number - firstClassLine]
           if key not in refused:
-            refused.add(key)
+            refused[key] = 'The compiler refused to ask it of the class.'
             grown = True
       for key in classKeys:
-        if key not in refused and any(
-            line in blocked for line in linesOf[key]):
-          refused.add(key)
-          grown = True
+        if key in refused:
+          continue
+        for line in linesOf[key]:
+          if line in blocked:
+            refused[key] = (
+                "Its line '%s' did not compile among the others." % line)
+            grown = True
+            break
       if not grown:
-        #  The compiler refuses the file for what no line can be taken
-        #  out for: none of these classes counts as copyable.
-        return set(), {*classKeys}
-    else:
-      return set(), {*classKeys}
+        #  No class of the part could be asked.
+        self._refuseCopyable(classKeys[0][0], stderr, (
+            'it refuses the file for what no line of it can be taken out '
+            'for'))
     if len(said) != len(classKeys) + 1 or said.strip(b'01') != b'\x00':
       infoSpec = """Asking the compiler which classes it can copy gave
       %d letters for %d classes, or other letters than '0' and '1'."""
@@ -1460,6 +1555,16 @@ class DependencyTree:
       if letter == '1':
         copyable.add(key)
     return copyable, refused
+
+  @staticmethod
+  def _refuseCopyable(partName: str, said: str, why: str) -> None:
+    """Raises RuntimeError: the compiler refuses the file asking which
+    classes of a part it can copy, for the reason 'why', so no class of
+    the part can be asked. 'said' is what the compiler said."""
+    infoSpec = """Asking the compiler which classes of the part '%s' it
+    can copy: %s, so none of them could be asked. It said: %s"""
+    info = infoSpec % (partName, why, ' '.join(said.split())[:1200])
+    raise RuntimeError(' '.join(info.split()))
 
   def _askCopyable(
       self,
@@ -1541,6 +1646,24 @@ class DependencyTree:
       self._createCopyableNames()
       return self.getCopyableNames(_recursion=True)
     return self.__copyable_names__
+
+  def getNotAskedCopyable(self) -> Dict[Key, str]:
+    """
+    Gives each class of the tree the compiler was not asked whether it
+    can copy, by its key, with why: its header file did not compile
+    among those of the other classes of its part, as QtBluetooth's
+    'qprivatelinearbuffer_p.h' does not, or no line of C++ pulls it in.
+    Each counts as not copyable in 'getCopyableNames', where C++ may
+    well copy it. Asked with 'getCopyableNames'.
+
+    Raises
+    ------
+
+    RuntimeError
+      The compiler could not be asked; see '_createCopyableNames'.
+    """
+    self.getCopyableNames()
+    return dict(self.__not_asked_copyable__)
 
   def getDefinedNames(self) -> FrozenSet[str]:
     """
@@ -1751,8 +1874,10 @@ class DependencyTree:
     self.__enum_names__ = None
     self.__enum_types__ = None
     self.__enum_records__ = None
+    self.__anonymous_records__ = None
     self.__alias_types__ = None
     self.__copyable_names__ = None
+    self.__not_asked_copyable__ = None
     self.__defined_names__ = None
     self.__defined_paths__ = None
     self.__classes_by_part__ = None
@@ -1959,7 +2084,9 @@ class DependencyTree:
       for a type, with where it is written. An enum comes with the
       number type its declaration fixes for it, or None, and with its
       names and their numbers, whether C++ scopes it, who may use it
-      and the header file it lies in.
+      and the header file it lies in. 'anonymous': each enum with no
+      name, with where it is written, its names and their numbers, who
+      may use it and the header file it lies in.
 
     anonymousAt : Optional[int]
       Inside an anonymous namespace: how many words of the names come
@@ -1985,6 +2112,14 @@ class DependencyTree:
         )
       return
     if not node.get('name'):
+      if kind == 'EnumDecl':
+        #  An enum with no name, as the 'enum { Type = 2 }' of each
+        #  QGraphics*Item: C++ puts its names in the class or namespace
+        #  around it, as constants of that; see 'getAnonymousRecords'.
+        found['anonymous'].append((prefix, insideId, dict(
+            **self._collectEnumMembers(node),
+            access=access, headerPath=headerPath,
+        )))
       return
     if kind == 'EnumDecl':
       fixedType = node.get('fixedUnderlyingType')

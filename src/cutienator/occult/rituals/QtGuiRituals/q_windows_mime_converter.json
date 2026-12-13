@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qwindowsmimeconverter.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtGui/qwindowsmimeconverter.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN21QWindowsMimeConverterD1Ev": ["nothing", "address"],
@@ -33,6 +33,12 @@
     "ritual_drop_QWindowsMimeConverter__QList_FORMATETC": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QWindowsMimeConverter": ["address"]
+    "ritual_meta_type_QWindowsMimeConverter": ["address"],
+    "ritual_ZN21QWindowsMimeConverterC1Ev": ["address"],
+    "ritual_cute_windows_mime_formatetc_size": ["long long"],
+    "ritual_cute_windows_mime_formats_make": ["address"],
+    "ritual_cute_windows_mime_formats_add": [
+      "nothing", "address", "chars"
+    ]
   }
 }

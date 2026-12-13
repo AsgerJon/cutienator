@@ -6,8 +6,10 @@ QByteArrayView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05, 'fromArray', written by hand on 2026-12-06, and '__bytes__', '__init__', written by hand on
-#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-05 (the docstrings of the last four again on
+#  2026-12-12), 'fromArray', written by hand on 2026-12-06, and
+#  '__bytes__', '__init__', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2074,30 +2076,61 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives an
-    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives
+    'QByteArrayView::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QByteArrayView.const_reverse_iterator', written inside QByteArrayView as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK14QByteArrayView7crbeginEv', and the one removing what it
+    gives,
+    'ritual_drop_QByteArrayView__QByteArrayView_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QByteArrayView.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::crbegin() const': gives an "
-        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QByteArrayView::crbegin() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QByteArrayView.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives an
-    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives
+    'QByteArrayView::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QByteArrayView.const_reverse_iterator', written inside QByteArrayView as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK14QByteArrayView5crendEv', and the one removing what it gives,
+    'ritual_drop_QByteArrayView__QByteArrayView_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QByteArrayView.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::crend() const': gives an "
-        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QByteArrayView::crend() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QByteArrayView.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @staticmethod
   def fromArray(data: object) -> QByteArrayView:
@@ -2179,27 +2212,58 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives an
-    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives
+    'QByteArrayView::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QByteArrayView.const_reverse_iterator', written inside QByteArrayView as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK14QByteArrayView6rbeginEv', and the one removing what it
+    gives,
+    'ritual_drop_QByteArrayView__QByteArrayView_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QByteArrayView.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::rbegin() const': gives an "
-        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QByteArrayView::rbegin() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QByteArrayView.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives an
-    iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: Python goes through it backwards with reversed(x).
+    Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives
+    'QByteArrayView::const_reverse_iterator', which is
+    'std::reverse_iterator<const char *>', a specialization of a class
+    template of the C++ standard library, and has no cute class. Python goes
+    through it backwards with reversed(x).
+
+    The road, which needs a file this one is not: a cute class
+    'QByteArrayView.const_reverse_iterator', written inside QByteArrayView as
+    QCborArray.ConstIterator is inside QCborArray, reading by 'it[n]' and
+    stepping by 'it += n', on rituals written by hand for 'operator[]',
+    'operator+=', 'operator==' and 'base()' of std::reverse_iterator, in this
+    class's ritual file; and its line in the table '__late_names__' of
+    QtCore/__init__.py, which PackageGenerator writes, without which the
+    class cannot be made. The ritual of this function,
+    'ritual_ZNK14QByteArrayView4rendEv', and the one removing what it gives,
+    'ritual_drop_QByteArrayView__QByteArrayView_const_reverse_iterator', are
+    built already.
     """
     raise NotImplementedError(
         "'QByteArrayView.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArrayView::rend() const': gives an "
-        "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: Python goes through it backwards with "
-        "reversed(x).")
+        "'const_reverse_iterator QByteArrayView::rend() const' gives "
+        "'std::reverse_iterator<const char *>', which has no cute class: "
+        "Python goes through it backwards with reversed(x). A cute class "
+        "'QByteArrayView.const_reverse_iterator' would cover it, with its "
+        "line in '__late_names__' of QtCore/__init__.py; see the docstring.")

@@ -4,7 +4,10 @@ QTextFrame binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
+#  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__',
+#  '__iter__', '__reversed__', '__doc__', written by hand on 2026-12-12 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +21,7 @@ from ..QtCore import QList
 from . import QTextObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, List, Optional, Union
 
   from ..QtCore import QMetaObject
   from . import QTextBlock, QTextCursor, QTextDocument, QTextFrameFormat
@@ -48,11 +51,11 @@ class QTextFrame(QTextObject):
   -----------
 
   Every function of Qt's QTextFrame that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'setFrameFormat',
+  call so far, 16 names in all: 'metaObject', 'tr', 'setFrameFormat',
   'frameFormat', 'firstCursorPosition', 'lastCursorPosition',
   'firstPosition', 'lastPosition', 'layoutData', 'setLayoutData',
-  'childFrames', 'parentFrame', 'begin', 'end'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'childFrames', 'parentFrame', 'begin', 'end', '__iter__', '__reversed__'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +85,10 @@ class QTextFrame(QTextObject):
   - Qt tells when it has removed the C++ QTextFrame. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - 'for child in frame' and 'reversed(frame)' go through the frames inside
+    the frame and its blocks, from the first and from the last, by Qt's own
+    iterator and its operators '++' and '--': '__iter__' and
+    '__reversed__', written by hand; see 'iterator.__next__'.
   """
 
   #  The classes Qt writes inside QTextFrame, each a class in here as in C++.
@@ -99,21 +106,19 @@ class QTextFrame(QTextObject):
     -----------
 
     Every function of Qt's QTextFrame::iterator that has a ritual and that
-    Python can call so far, 6 names in all: 'parentFrame', 'currentFrame',
-    'currentBlock', 'atEnd', '__eq__', '__ne__'. It can be made from Python,
-    in 2 ways; see '__init__'.
+    Python can call so far, 8 names in all: 'parentFrame', 'currentFrame',
+    'currentBlock', 'atEnd', '__eq__', '__ne__', '__iter__', '__next__'. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'iterator &QTextFrame::iterator::operator++()': an operator Python
-      has no name for.
-    - Qt's 'iterator QTextFrame::iterator::operator++(int a0)': an operator
-      Python has no name for.
-    - Qt's 'iterator &QTextFrame::iterator::operator--()': an operator Python
-      has no name for.
-    - Qt's 'iterator QTextFrame::iterator::operator--(int a0)': an operator
-      Python has no name for.
+    - Qt's 'iterator QTextFrame::iterator::operator++(int a0)': the step of
+      'operator++()', which '__next__' takes, giving a copy of the iterator
+      from before it, which Python has no use for.
+    - Qt's 'iterator QTextFrame::iterator::operator--(int a0)': the step of
+      'operator--()', which 'QTextFrame.__reversed__' takes, giving a copy
+      of the iterator from before it, which Python has no use for.
     - Qt's 'QTextFrame::iterator::~iterator()': the destructor: Python
       removes its C++ QTextFrame::iterator by it, and has no other use for
       it.
@@ -135,6 +140,11 @@ class QTextFrame(QTextObject):
       there is as in C++.
     - A function giving a QTextFrame::iterator back gives a copy the ritual
       made for Python, in a new cute QTextFrame::iterator.
+    - The iterator is an iterator of Python, written by hand: 'next(it)'
+      gives the child frame or the block it stands at and steps it on by
+      Qt's 'operator++()', and raises 'StopIteration' at the end of the
+      frame; 'QTextFrame.__reversed__' steps back by Qt's 'operator--()'.
+      Python has no operator of its own for either step.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +268,57 @@ class QTextFrame(QTextObject):
     def __deepcopy__(self, memo: dict) -> iterator:
       """As '__copy__': C++ copies a QTextFrame::iterator whole."""
       return QTextFrame.iterator(self)
+
+    def __iter__(self) -> QTextFrame.iterator:
+      """
+      Gives the iterator itself, as every iterator of Python does, so that
+      'for child in frame.begin(): ...' goes through what the frame holds
+      from where it stands. Written by hand.
+      """
+      return self
+
+    def __next__(self) -> Union[QTextFrame, QTextBlock]:
+      """
+      Gives what the iterator stands at, a frame inside the frame or a
+      block of it, and steps it on to the next by Qt's 'iterator
+      &QTextFrame::iterator::operator++()', as C++ reads 'currentFrame()'
+      and 'currentBlock()' and then writes '++it'. A child frame is given
+      as the cute QTextFrame of it, where 'currentFrame()' gives one, and
+      the step goes past the whole of it; else the block, as
+      'currentBlock()' gives it. At the end of the frame, where 'atEnd()'
+      is true, it raises 'StopIteration' and does not step: Qt's operator
+      steps past the end to nothing at all. Written by hand, on the ritual
+      RitualGenerator writes of Qt's operator. Qt's 'operator++(int)' is
+      the same step, giving a copy of the iterator from before it, which
+      Python has no use for: what 'next(it)' gives is what stood at that
+      place.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextframe-iterator.html#operator++
+
+      Returns
+      -------
+
+      Union[QTextFrame, QTextBlock]
+        The cute object standing for the child frame, which Qt keeps
+        owning; else a new cute QTextBlock around the copy Qt gave back,
+        which Python owns.
+
+      Raises
+      ------
+
+      StopIteration
+        The iterator stands at the end of its frame.
+      """
+      if self.atEnd():
+        raise StopIteration
+      child = self.currentFrame()
+      if child is None:
+        child = self.currentBlock()
+      #  iterator &QTextFrame::iterator::operator++(), which gives the
+      #  address of this very iterator back.
+      self.uglySide.call('ritual_ZN10QTextFrame8iteratorppEv')
+      return child
 
     @overload(THIS)
     def __eq__(self, o: QTextFrame.iterator) -> bool:
@@ -681,6 +742,43 @@ class QTextFrame(QTextObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __iter__(self) -> QTextFrame.iterator:
+    """
+    Gives an iterator standing at the first of what the frame holds, as
+    Qt's 'begin()' gives it: 'for child in frame: ...' goes through the
+    frames inside it and its blocks in their order, each child frame as a
+    whole, as C++ goes from 'begin()' while '!atEnd()', reading
+    'currentFrame()' and 'currentBlock()' and writing '++it'; see
+    'iterator.__next__'. Written by hand.
+    """
+    return self.begin()
+
+  def __reversed__(self) -> Iterator[Union[QTextFrame, QTextBlock]]:
+    """
+    Gives what the frame holds from the last to the first, each child
+    frame as a whole, as C++ goes from 'end()' back to 'begin()' by Qt's
+    'iterator &QTextFrame::iterator::operator--()', reading
+    'currentFrame()' and 'currentBlock()' after each step: the cute
+    QTextFrame of a child frame, else a new cute QTextBlock around a copy
+    Python owns. The whole way back is gone at the call, so a change of
+    the document after it changes none of the blocks. Qt's
+    'operator--(int)' is the same step, giving a copy of the iterator from
+    before it, which Python has no use for. Written by hand, on the ritual
+    RitualGenerator writes of Qt's operator.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextframe-iterator.html#operator--
+    """
+    first, at = self.begin(), self.end()
+    children = []  # type: List[Union[QTextFrame, QTextBlock]]
+    while at != first:
+      #  iterator &QTextFrame::iterator::operator--(), which gives the
+      #  address of the very iterator back.
+      at.uglySide.call('ritual_ZN10QTextFrame8iteratormmEv')
+      child = at.currentFrame()
+      children.append(at.currentBlock() if child is None else child)
+    return iter(children)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

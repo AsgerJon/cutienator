@@ -147,6 +147,15 @@
     "ritual_cute_process_set_child_process_modifier": [
       "nothing", "address", "address", "address", "address"
     ],
+    "ritual_cute_process_child_process_modifier_is_set": [
+      "bool", "address"
+    ],
+    "ritual_cute_process_child_process_modifier_key": [
+      "address", "address"
+    ],
+    "ritual_cute_process_child_process_modifier_call": [
+      "nothing", "address"
+    ],
     "ritual_own_ZN8QProcess9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ]

@@ -4,7 +4,9 @@ QStylePainter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qstylepainter.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qstylepainter.h, Qt 6.12.0. Changes made here are lost, save
+#  'begin', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -222,18 +224,25 @@ class QStylePainter(QPainter):
     """
     Calls Qt's 'bool QStylePainter::begin(QWidget *w)'.
 
+    Written by hand on 2026-12-12: Qt paints on the widget until 'end',
+    and keeps it no longer, so the painter holds it until then
+    ('_lentAddressOf'), or for as long as the painter lives, as
+    'QPainter.begin' holds its device; it was handed on as Qt's to keep.
+
     Qt's own words: https://doc.qt.io/qt-6/qstylepainter.html#begin
 
     Parameters
     ----------
 
     w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end', the painter holding it until then. None is passed on as no
       object.
     """
     #  bool QStylePainter::begin(QWidget *w)
     return self.uglySide.call(
-        'ritual_ZN13QStylePainter5beginEP7QWidget', self._addressOf(w),
+        'ritual_ZN13QStylePainter5beginEP7QWidget',
+        self._lentAddressOf(w, None, self),
     )
 
   @overload(QPaintDevice, QWidget)
@@ -244,23 +253,32 @@ class QStylePainter(QPainter):
     """
     Calls Qt's 'bool QStylePainter::begin(QPaintDevice *pd, QWidget *w)'.
 
+    Written by hand on 2026-12-12: Qt paints on the device, in the style
+    of the widget, until 'end', and keeps neither longer, so the device
+    stays Python's own, and the painter holds both until then
+    ('_lentAddressOf'), or for as long as the painter lives, as
+    'QPainter.begin' holds its device; they were handed on as Qt's to keep.
+
     Qt's own words: https://doc.qt.io/qt-6/qstylepainter.html#begin
 
     Parameters
     ----------
 
     pd : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end': it stays Python's own, and the painter holds it until then.
+      None is passed on as no object.
 
     w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end', the painter holding it until then. None is passed on as no
       object.
     """
     #  bool QStylePainter::begin(QPaintDevice *pd, QWidget *w)
     return self.uglySide.call(
         'ritual_ZN13QStylePainter5beginEP12QPaintDeviceP7QWidget',
-        self._addressOf(pd, 'QPaintDevice'), self._addressOf(w),
+        self._lentAddressOf(pd, 'QPaintDevice', self),
+        self._lentAddressOf(w, None, self),
     )
 
   @overload(QStyle.PrimitiveElement, QStyleOption)

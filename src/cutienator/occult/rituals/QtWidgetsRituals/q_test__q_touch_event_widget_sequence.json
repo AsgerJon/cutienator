@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtWidgets/qtestsupport_widgets.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtWidgets/qtestsupport_widgets.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN5QTest25QTouchEventWidgetSequenceD1Ev": ["nothing", "address"],
@@ -30,6 +30,9 @@
     "ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_": [
       "address", "address"
     ],
-    "ritual_meta_type_QTest_QTouchEventWidgetSequence": ["address"]
+    "ritual_meta_type_QTest_QTouchEventWidgetSequence": ["address"],
+    "ritual_cute_touch_widget_sequence_stationary_own": [
+      "address", "address", "int"
+    ]
   }
 }

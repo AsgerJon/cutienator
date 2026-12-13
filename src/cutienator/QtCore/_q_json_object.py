@@ -6,8 +6,9 @@ QJsonObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qjsonobject.h, Qt 6.12.0. Changes made here are lost, save
 #  '__iter__', 'asKeyValueRange', 'constKeyValueBegin', 'constKeyValueEnd',
-#  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 (the
+#  docstrings of the last five again on 2026-12-12) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -256,83 +257,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       ritual made for Python, in a new cute QJsonObject::const_iterator.
     """
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QJsonObject.const_iterator,
-        rhs: QJsonObject.const_iterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool
-      QJsonObject::const_iterator::comparesEqual_helper(const const_iterator
-      &lhs, const const_iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonobject-const_iterator.html
-
-      Parameters
-      ----------
-
-      lhs : QJsonObject.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::const_iterator,
-        which stays Python's own.
-
-      rhs : QJsonObject.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::const_iterator,
-        which stays Python's own.
-      """
-      #  bool QJsonObject::const_iterator::comparesEqual_helper(const
-      #      const_iterator &lhs, const const_iterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN11QJsonObject14const_iterator20comparesEqual_helperERKS'
-          '0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QJsonObject.const_iterator,
-        rhs: QJsonObject.const_iterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QJsonObject::const_iterator::compareThreeWay_helper(const
-      const_iterator &lhs, const const_iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonobject-const_iterator.html
-
-      Parameters
-      ----------
-
-      lhs : QJsonObject.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::const_iterator,
-        which stays Python's own.
-
-      rhs : QJsonObject.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::const_iterator,
-        which stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QJsonObject::const_iterator::compareThreeWay_helper(const
-      #      const_iterator &lhs, const const_iterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN11QJsonObject14const_iterator22compareThreeWay_helperER'
-          'KS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     #  The cute classes this class names and is not built on. Each waits
     #  until it is made; see 'WAIT'. A type checker reads the imports at the
     #  top of the file instead.
@@ -355,31 +279,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  class: Python owns every C++ QJsonObject::const_iterator behind a cute
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN11QJsonObject14const_iteratorD1Ev'
-
-    #  The data members of Qt's QJsonObject::const_iterator, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    item = Field()
-
-    @item.GET
-    def _getItem(self) -> QJsonValueConstRef:
-      """
-      Reads Qt's data member 'QJsonValueConstRef
-      QJsonObject::const_iterator::item' in place: what it gives stands for
-      the member itself, and a change made through it changes this
-      QJsonObject::const_iterator. It keeps this object alive while it is
-      held.
-      """
-      #  reads the data member QJsonValueConstRef
-      #      QJsonObject::const_iterator::item
-      address = self.uglySide.call(
-          'ritual_get_11QJsonObject14const_iterator4item',
-      )
-      from . import QJsonValueConstRef
-      return QJsonValueConstRef._cuteInside(address, self)
 
     #  Fallback Variables
 
@@ -1040,80 +939,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       made for Python, in a new cute QJsonObject::iterator.
     """
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QJsonObject.iterator,
-        rhs: QJsonObject.iterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QJsonObject::iterator::comparesEqual_helper(const
-      iterator &lhs, const iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonobject-iterator.html#comparesEqual_helper
-
-      Parameters
-      ----------
-
-      lhs : QJsonObject.iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::iterator, which
-        stays Python's own.
-
-      rhs : QJsonObject.iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::iterator, which
-        stays Python's own.
-      """
-      #  bool QJsonObject::iterator::comparesEqual_helper(const iterator
-      #      &lhs, const iterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN11QJsonObject8iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QJsonObject.iterator,
-        rhs: QJsonObject.iterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QJsonObject::iterator::compareThreeWay_helper(const iterator &lhs,
-      const iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonobject-iterator.html#compareThreeWay_helper
-
-      Parameters
-      ----------
-
-      lhs : QJsonObject.iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::iterator, which
-        stays Python's own.
-
-      rhs : QJsonObject.iterator
-        Passed on as a value: Qt reads the C++ QJsonObject::iterator, which
-        stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QJsonObject::iterator::compareThreeWay_helper(const iterator
-      #      &lhs, const iterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN11QJsonObject8iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     #  The cute classes this class names and is not built on. Each waits
     #  until it is made; see 'WAIT'. A type checker reads the imports at the
     #  top of the file instead.
@@ -1136,26 +961,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  Python owns every C++ QJsonObject::iterator behind a cute one, and
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN11QJsonObject8iteratorD1Ev'
-
-    #  The data members of Qt's QJsonObject::iterator, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    item = Field()
-
-    @item.GET
-    def _getItem(self) -> QJsonValueRef:
-      """
-      Reads Qt's data member 'QJsonValueRef QJsonObject::iterator::item' in
-      place: what it gives stands for the member itself, and a change made
-      through it changes this QJsonObject::iterator. It keeps this object
-      alive while it is held.
-      """
-      #  reads the data member QJsonValueRef QJsonObject::iterator::item
-      address = self.uglySide.call('ritual_get_11QJsonObject8iterator4item')
-      from . import QJsonValueRef
-      return QJsonValueRef._cuteInside(address, self)
 
     #  Fallback Variables
 
@@ -1219,20 +1024,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       )
       from . import QJsonValueRef
       return QJsonValueRef._cuteOwning(address)
-
-    @item.SET
-    def _setItem(self, value: QJsonValueRef) -> None:
-      """
-      Writes Qt's data member 'QJsonValueRef QJsonObject::iterator::item'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      from . import QJsonValueRef
-      if not isinstance(value, QJsonValueRef):
-        raise TypeException('item', value, QJsonValueRef)
-      #  writes the data member QJsonValueRef QJsonObject::iterator::item
-      self.uglySide.call(
-          'ritual_set_11QJsonObject8iterator4item', self._valueOf(value),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2718,103 +2509,169 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def asKeyValueRange(*__, **_) -> Never:
     """
-    - Qt's 'QtPrivate::QKeyValueRange<QJsonObject &>
-      QJsonObject::asKeyValueRange()': gives a range of C++,
-      'QtPrivate::QKeyValueRange<QJsonObject &>', which has no cute class:
-      Python goes through the keys with a for loop over x and reads each
-      value with x.value(key).
-    - Qt's 'QtPrivate::QKeyValueRange<const QJsonObject &>
-      QJsonObject::asKeyValueRange() const': gives a range of C++,
-      'QtPrivate::QKeyValueRange<const QJsonObject &>', which has no cute
-      class: Python goes through the keys with a for loop over x and reads
-      each value with x.value(key).
+    Qt's 'QtPrivate::QKeyValueRange<QJsonObject &>
+    QJsonObject::asKeyValueRange()' and 'QtPrivate::QKeyValueRange<const
+    QJsonObject &> QJsonObject::asKeyValueRange() const': give a range of
+    C++, for C++'s 'for (auto [key, value] : object.asKeyValueRange())', a
+    specialization of Qt's class template QtPrivate::QKeyValueRange, which
+    has no cute class, of a namespace, QtPrivate, which has no package.
+    Python goes through the keys with a for loop over x and reads each value
+    with x.value(key).
+
+    Two roads, and the choice is the owner's: (1) a cute class for each
+    specialization, in a package 'QtCore.QtPrivate' that does not exist yet,
+    walked by '__iter__' over the key_value_iterator classes the other stubs
+    name, which needs those files; or (2) 'asKeyValueRange' written by hand
+    here, giving the pairs of key and value as a for loop of C++ takes them,
+    '(key, value)' tuples, as 'QStringEncoder.encode' takes what Qt gives at
+    the call: a generator walking 'keys()' and reading 'value(key)', which
+    needs no other file and no new ritual. The rituals of these functions,
+    'ritual_ZNR11QJsonObject15asKeyValueRangeEv' and
+    'ritual_ZNKR11QJsonObject15asKeyValueRangeEv', are built already.
     """
     raise NotImplementedError(
         "'QJsonObject.asKeyValueRange' has no cute function yet. Qt's "
-        "'QtPrivate::QKeyValueRange<QJsonObject &> "
-        "QJsonObject::asKeyValueRange()': gives a range of C++, "
-        "'QtPrivate::QKeyValueRange<QJsonObject &>', which has no cute "
-        "class: Python goes through the keys with a for loop over x and "
-        "reads each value with x.value(key). Qt's "
-        "'QtPrivate::QKeyValueRange<const QJsonObject &> "
-        "QJsonObject::asKeyValueRange() const': gives a range of C++, "
-        "'QtPrivate::QKeyValueRange<const QJsonObject &>', which has no "
-        "cute class: Python goes through the keys with a for loop over x "
-        "and reads each value with x.value(key).")
+        "'asKeyValueRange' gives a specialization of Qt's class template "
+        "QtPrivate::QKeyValueRange, which has no cute class: Python goes "
+        "through the keys with a for loop over x and reads each value with "
+        "x.value(key). The road is in the docstring.")
 
   @staticmethod
   def constKeyValueBegin(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QJsonObject::constKeyValueBegin() const':
-    gives an iterator of C++, 'QJsonObject::const_key_value_iterator', which
-    has no cute class: Python goes through the keys with a for loop over x
-    and reads each value with x.value(key).
+    gives 'QJsonObject::const_key_value_iterator', which Qt's qjsonobject.h
+    declares as 'QKeyValueIterator<QAnyStringView, QJsonValueConstRef,
+    const_iterator, QtPrivate::QJsonObjectKeyValues<QJsonValueConstRef,
+    const_iterator>>', a specialization of Qt's class template
+    QKeyValueIterator, which has no cute class; its 'operator*' gives a
+    std::pair of the key, a QAnyStringView, and the value. Python goes
+    through the keys with a for loop over x and reads each value with
+    x.value(key).
+
+    The road, which needs a file this one is not: a cute class for each,
+    'QJsonObject.key_value_iterator' and
+    'QJsonObject.const_key_value_iterator', written inside QJsonObject as
+    'QJsonObject.iterator' is, giving the pair of key and value Qt's
+    'operator*' gives (a std::pair) as a tuple, stepping by 'it += 1' and
+    comparing by '==', on rituals written by hand for 'operator*',
+    'operator++' and 'operator==', and giving by 'base()' the cute
+    'QJsonObject.iterator' or 'QJsonObject.const_iterator' it stands on; and
+    their lines in the table '__late_names__' of QtCore/__init__.py, which
+    PackageGenerator writes, without which the classes cannot be made. The
+    ritual of this function, 'ritual_ZNK11QJsonObject18constKeyValueBeginEv',
+    and the one removing what it gives, are built already.
     """
     raise NotImplementedError(
         "'QJsonObject.constKeyValueBegin' has no cute function yet. Qt's "
-        "'const_key_value_iterator QJsonObject::constKeyValueBegin() "
-        "const': gives an iterator of C++, "
-        "'QJsonObject::const_key_value_iterator', which has no cute class: "
-        "Python goes through the keys with a for loop over x and reads each "
-        "value with x.value(key).")
+        "'constKeyValueBegin' gives a specialization of Qt's class template "
+        "QKeyValueIterator, which has no cute class: Python goes through "
+        "the keys with a for loop over x and reads each value with "
+        "x.value(key). The road is in the docstring.")
 
   @staticmethod
   def constKeyValueEnd(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QJsonObject::constKeyValueEnd() const':
-    gives an iterator of C++, 'QJsonObject::const_key_value_iterator', which
-    has no cute class: Python goes through the keys with a for loop over x
-    and reads each value with x.value(key).
+    gives 'QJsonObject::const_key_value_iterator', which Qt's qjsonobject.h
+    declares as 'QKeyValueIterator<QAnyStringView, QJsonValueConstRef,
+    const_iterator, QtPrivate::QJsonObjectKeyValues<QJsonValueConstRef,
+    const_iterator>>', a specialization of Qt's class template
+    QKeyValueIterator, which has no cute class; its 'operator*' gives a
+    std::pair of the key, a QAnyStringView, and the value. Python goes
+    through the keys with a for loop over x and reads each value with
+    x.value(key).
+
+    The road, which needs a file this one is not: a cute class for each,
+    'QJsonObject.key_value_iterator' and
+    'QJsonObject.const_key_value_iterator', written inside QJsonObject as
+    'QJsonObject.iterator' is, giving the pair of key and value Qt's
+    'operator*' gives (a std::pair) as a tuple, stepping by 'it += 1' and
+    comparing by '==', on rituals written by hand for 'operator*',
+    'operator++' and 'operator==', and giving by 'base()' the cute
+    'QJsonObject.iterator' or 'QJsonObject.const_iterator' it stands on; and
+    their lines in the table '__late_names__' of QtCore/__init__.py, which
+    PackageGenerator writes, without which the classes cannot be made. The
+    ritual of this function, 'ritual_ZNK11QJsonObject16constKeyValueEndEv',
+    and the one removing what it gives, are built already.
     """
     raise NotImplementedError(
         "'QJsonObject.constKeyValueEnd' has no cute function yet. Qt's "
-        "'const_key_value_iterator QJsonObject::constKeyValueEnd() const': "
-        "gives an iterator of C++, 'QJsonObject::const_key_value_iterator', "
-        "which has no cute class: Python goes through the keys with a for "
-        "loop over x and reads each value with x.value(key).")
+        "'constKeyValueEnd' gives a specialization of Qt's class template "
+        "QKeyValueIterator, which has no cute class: Python goes through "
+        "the keys with a for loop over x and reads each value with "
+        "x.value(key). The road is in the docstring.")
 
   @staticmethod
   def keyValueBegin(*__, **_) -> Never:
     """
-    - Qt's 'key_value_iterator QJsonObject::keyValueBegin()': gives an
-      iterator of C++, 'QJsonObject::key_value_iterator', which has no cute
-      class: Python goes through the keys with a for loop over x and reads
-      each value with x.value(key).
-    - Qt's 'const_key_value_iterator QJsonObject::keyValueBegin() const':
-      gives an iterator of C++, 'QJsonObject::const_key_value_iterator',
-      which has no cute class: Python goes through the keys with a for loop
-      over x and reads each value with x.value(key).
+    Qt's 'key_value_iterator QJsonObject::keyValueBegin()' and
+    'const_key_value_iterator QJsonObject::keyValueBegin() const': give
+    'QJsonObject::key_value_iterator', which Qt's qjsonobject.h declares as
+    'QKeyValueIterator<QAnyStringView, QJsonValueRef, iterator,
+    QtPrivate::QJsonObjectKeyValues<QJsonValueRef, iterator>>', and
+    'QJsonObject::const_key_value_iterator', which it declares as
+    'QKeyValueIterator<QAnyStringView, QJsonValueConstRef, const_iterator,
+    QtPrivate::QJsonObjectKeyValues<QJsonValueConstRef, const_iterator>>':
+    specializations of Qt's class template QKeyValueIterator, which have no
+    cute class; their 'operator*' gives a std::pair of the key, a
+    QAnyStringView, and the value. Python goes through the keys with a for
+    loop over x and reads each value with x.value(key).
+
+    The road, which needs a file this one is not: a cute class for each,
+    'QJsonObject.key_value_iterator' and
+    'QJsonObject.const_key_value_iterator', written inside QJsonObject as
+    'QJsonObject.iterator' is, giving the pair of key and value Qt's
+    'operator*' gives (a std::pair) as a tuple, stepping by 'it += 1' and
+    comparing by '==', on rituals written by hand for 'operator*',
+    'operator++' and 'operator==', and giving by 'base()' the cute
+    'QJsonObject.iterator' or 'QJsonObject.const_iterator' it stands on; and
+    their lines in the table '__late_names__' of QtCore/__init__.py, which
+    PackageGenerator writes, without which the classes cannot be made. The
+    rituals of these functions, 'ritual_ZN11QJsonObject13keyValueBeginEv' and
+    'ritual_ZNK11QJsonObject13keyValueBeginEv', and those removing what they
+    give, are built already.
     """
     raise NotImplementedError(
         "'QJsonObject.keyValueBegin' has no cute function yet. Qt's "
-        "'key_value_iterator QJsonObject::keyValueBegin()': gives an "
-        "iterator of C++, 'QJsonObject::key_value_iterator', which has no "
-        "cute class: Python goes through the keys with a for loop over x "
-        "and reads each value with x.value(key). Qt's "
-        "'const_key_value_iterator QJsonObject::keyValueBegin() const': "
-        "gives an iterator of C++, 'QJsonObject::const_key_value_iterator', "
-        "which has no cute class: Python goes through the keys with a for "
-        "loop over x and reads each value with x.value(key).")
+        "'keyValueBegin' gives a specialization of Qt's class template "
+        "QKeyValueIterator, which has no cute class: Python goes through "
+        "the keys with a for loop over x and reads each value with "
+        "x.value(key). The road is in the docstring.")
 
   @staticmethod
   def keyValueEnd(*__, **_) -> Never:
     """
-    - Qt's 'key_value_iterator QJsonObject::keyValueEnd()': gives an iterator
-      of C++, 'QJsonObject::key_value_iterator', which has no cute class:
-      Python goes through the keys with a for loop over x and reads each
-      value with x.value(key).
-    - Qt's 'const_key_value_iterator QJsonObject::keyValueEnd() const': gives
-      an iterator of C++, 'QJsonObject::const_key_value_iterator', which has
-      no cute class: Python goes through the keys with a for loop over x and
-      reads each value with x.value(key).
+    Qt's 'key_value_iterator QJsonObject::keyValueEnd()' and
+    'const_key_value_iterator QJsonObject::keyValueEnd() const': give
+    'QJsonObject::key_value_iterator', which Qt's qjsonobject.h declares as
+    'QKeyValueIterator<QAnyStringView, QJsonValueRef, iterator,
+    QtPrivate::QJsonObjectKeyValues<QJsonValueRef, iterator>>', and
+    'QJsonObject::const_key_value_iterator', which it declares as
+    'QKeyValueIterator<QAnyStringView, QJsonValueConstRef, const_iterator,
+    QtPrivate::QJsonObjectKeyValues<QJsonValueConstRef, const_iterator>>':
+    specializations of Qt's class template QKeyValueIterator, which have no
+    cute class; their 'operator*' gives a std::pair of the key, a
+    QAnyStringView, and the value. Python goes through the keys with a for
+    loop over x and reads each value with x.value(key).
+
+    The road, which needs a file this one is not: a cute class for each,
+    'QJsonObject.key_value_iterator' and
+    'QJsonObject.const_key_value_iterator', written inside QJsonObject as
+    'QJsonObject.iterator' is, giving the pair of key and value Qt's
+    'operator*' gives (a std::pair) as a tuple, stepping by 'it += 1' and
+    comparing by '==', on rituals written by hand for 'operator*',
+    'operator++' and 'operator==', and giving by 'base()' the cute
+    'QJsonObject.iterator' or 'QJsonObject.const_iterator' it stands on; and
+    their lines in the table '__late_names__' of QtCore/__init__.py, which
+    PackageGenerator writes, without which the classes cannot be made. The
+    rituals of these functions, 'ritual_ZN11QJsonObject11keyValueEndEv' and
+    'ritual_ZNK11QJsonObject11keyValueEndEv', and those removing what they
+    give, are built already.
     """
     raise NotImplementedError(
         "'QJsonObject.keyValueEnd' has no cute function yet. Qt's "
-        "'key_value_iterator QJsonObject::keyValueEnd()': gives an iterator "
-        "of C++, 'QJsonObject::key_value_iterator', which has no cute "
-        "class: Python goes through the keys with a for loop over x and "
-        "reads each value with x.value(key). Qt's 'const_key_value_iterator "
-        "QJsonObject::keyValueEnd() const': gives an iterator of C++, "
-        "'QJsonObject::const_key_value_iterator', which has no cute class: "
-        "Python goes through the keys with a for loop over x and reads each "
-        "value with x.value(key).")
+        "'keyValueEnd' gives a specialization of Qt's class template "
+        "QKeyValueIterator, which has no cute class: Python goes through "
+        "the keys with a for loop over x and reads each value with "
+        "x.value(key). The road is in the docstring.")

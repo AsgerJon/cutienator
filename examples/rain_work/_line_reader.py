@@ -13,6 +13,7 @@ from ._complex_plot import ComplexPlot
 from ._curve_plot import CurvePlot
 from ._formula import Formula
 from ._formula_error import FormulaError
+from ._fractal_plot import FractalPlot
 from ._implicit_plot import ImplicitPlot
 from ._region_plot import RegionPlot
 from ._slope_plot import SlopePlot
@@ -40,15 +41,26 @@ class LineReader:
   - An equation in 'dy/dx', as 'dy/dx == x - y': a direction field,
     'SlopePlot'.
   - 'z == F(s)', or just 'F(s)': a complex map, 'ComplexPlot'.
+  - 'z == F(z, s)', 'z' on both sides: an escape-time fractal, as the
+    Mandelbrot set 'z == z**2 + s', 'FractalPlot'.
+
+  The two syntaxes
+  ----------------
+
+  A line is read in the syntax of its sheet, one of 'SYNTAXES':
+
+  - 'python', the default: Python's own. '^' is XOR, of whole numbers,
+    and a power is written '**'.
+  - 'mathematics': '^' is a power, as 'x^2', and is written '**' before
+    Python reads the line.
 
   What is written for the user
   ----------------------------
 
-  Before Python reads the line, 'prepare' writes it as Python writes
-  it: '^' becomes '**', a single '=' becomes '==', 'dy/dx' and "y'"
-  become the name 'dydx', and signs of mathematics, as '∫', '·', '−',
-  'π', '≤' and '≥', become their Python spelling. So 'y = 2x^2' only
-  lacks the '*', which the error asks for.
+  In both, before Python reads the line, 'prepare' writes what is
+  RainWork's own as Python writes it: a single '=' becomes '==',
+  'dy/dx' and "y'" become the name 'dydx', and signs of mathematics, as
+  '∫', '·', '−', 'π', '≤' and '≥', become their Python spelling.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -56,14 +68,27 @@ class LineReader:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def prepare(text: str) -> str:
-    """Gives a line as Python writes it, as the class tells."""
+  def prepare(text: str, syntax: str = 'python') -> str:
+    """
+    Gives a line as Python writes it, in a syntax, as the class tells.
+
+    Raises
+    ------
+
+    ValueError
+      The syntax is none of 'SYNTAXES'.
+    """
+    if syntax not in LineReader.SYNTAXES:
+      infoSpec = """A syntax is one of %s, not %r."""
+      raise ValueError(infoSpec % (', '.join(LineReader.SYNTAXES),
+                                   syntax))
     for sign, spelled in (('∫', '§'), ('·', '*'),
                           ('×', '*'), ('−', '-'),
                           ('π', 'pi'), ('≤', '<='),
                           ('≥', '>='), ('≠', '!=')):
       text = text.replace(sign, spelled)
-    text = text.replace('^', '**')
+    if syntax == 'mathematics':
+      text = text.replace('^', '**')
     text = re.sub(r'\bd\s*y\s*/\s*d\s*x\b', 'dydx', text)
     text = re.sub(r"\by\s*'", 'dydx', text)
     return re.sub(r'(?<![<>=!])=(?!=)', '==', text).strip()
@@ -88,6 +113,8 @@ class LineReader:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  The syntaxes a line is read in; see the class.
+  SYNTAXES = ('python', 'mathematics')
   #  The comparisons of a region, by the node 'ast' reads.
   SIGNS = {ast.Lt: '<', ast.LtE: '<=', ast.Gt: '>', ast.GtE: '>='}
   #  How the interval of an area is written, after the bar.
@@ -126,9 +153,10 @@ class LineReader:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
-  def read(cls, text: str) -> Optional[Plot]:
+  def read(cls, text: str, syntax: str = 'python') -> Optional[Plot]:
     """
-    Gives the plot of a line, or None for an empty line.
+    Gives the plot of a line read in a syntax, or None for an empty
+    line, or a comment, a line starting with '#'.
 
     Raises
     ------
@@ -136,8 +164,8 @@ class LineReader:
     FormulaError
       The line cannot be read, or is no form of 'LineReader'.
     """
-    prepared = cls.prepare(text)
-    if not prepared:
+    prepared = cls.prepare(text, syntax)
+    if not prepared or prepared.startswith('#'):
       return None
     if prepared.startswith('§'):
       return cls._readArea(prepared[1:])
@@ -213,20 +241,26 @@ class LineReader:
   @classmethod
   def _readMap(cls, left: Formula, right: Formula) -> Plot:
     """
-    Gives the complex map of 'z == F(s)' or 'F(s) == z'.
+    Gives the complex map of 'z == F(s)' or 'F(s) == z', or the
+    fractal of 'z == F(z, s)'.
 
     Raises
     ------
 
     FormulaError
-      The equation is not of that form.
+      The equation is of neither form.
     """
     for bare, other in ((left, right), (right, left)):
-      if bare.isName('z') and other.getVariables() <= {'s'}:
+      if not bare.isName('z'):
+        continue
+      used = other.getVariables()
+      if used <= {'s'}:
         return ComplexPlot(other)
+      if 'z' in used and used <= {'s', 'z'}:
+        return FractalPlot(other)
     raise FormulaError(
-        "A complex map is written 'z == F(s)', with 's' alone on one "
-        "side of 'z'; 'x' and 'y' are not used in it.")
+        "A complex map is written 'z == F(s)', a fractal 'z == F(z, s)', "
+        "with 'z' alone on one side; 'x' and 'y' are not used in them.")
 
   @classmethod
   def _readRegion(cls, left: Formula, right: Formula,

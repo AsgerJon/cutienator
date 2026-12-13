@@ -82,7 +82,8 @@ class TestStubsByHandG10QtDesignerMore(BaseTest):
 
   def test_layout_cell_refused_before_cpp(self) -> None:
     """'insertWidget' refuses a cell that is no pair of ints of C before
-    it asks for the C++ object, which only Qt Designer makes."""
+    it asks for the C++ object, which this one, made by '__new__', never
+    gets."""
     from worktoy.waitaminute import TypeException
     from cutienator.QtDesigner import QDesignerLayoutDecorationExtension
     cls = QDesignerLayoutDecorationExtension
@@ -97,7 +98,10 @@ class TestStubsByHandG10QtDesignerMore(BaseTest):
     for cell in [(2 ** 31, 0), (0, -2 ** 31 - 1)]:
       with self.assertRaises(OverflowError):
         extension.insertWidget(None, cell)
-    #  A good cell reaches the C++ object, which Python cannot make.
+    #  A good cell reaches the C++ object. This one was made by
+    #  '__new__' and never noted its creation, so CuteMixin refuses to
+    #  make its C++ object, saying it 'cannot be made from Python',
+    #  though the class has a constructor ritual since 2026-12-12.
     for cell in [(2 ** 31 - 1, -2 ** 31), [0, 1]]:
       with self.assertRaises(TypeError) as caught:
         extension.insertWidget(None, cell)
@@ -107,12 +111,14 @@ class TestStubsByHandG10QtDesignerMore(BaseTest):
     self.assertIn('cannot be made from Python', str(caught.exception))
 
   def test_layout_left_out_for_a_class_of_python(self) -> None:
-    """The two stay functions Qt calls itself that a class of Python
-    cannot write anew."""
+    """No function Qt calls itself stays one a class of Python cannot
+    write anew: 'currentCell' and 'insertWidget' are in
+    '__virtual_functions__' since 2026-12-12."""
     from cutienator.QtDesigner import QDesignerLayoutDecorationExtension
-    leftOut = vars(QDesignerLayoutDecorationExtension)[
-        '__virtual_left_out__']
-    self.assertEqual(sorted(leftOut), ['currentCell', 'insertWidget'])
+    space = vars(QDesignerLayoutDecorationExtension)
+    self.assertNotIn('__virtual_left_out__', space)
+    for name in ('currentCell', 'insertWidget'):
+      self.assertIn(name, space['__virtual_functions__'])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QGrpcInterceptorChain  # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,7 +127,8 @@ class TestStubsByHandG10QtDesignerMore(BaseTest):
   def test_chain_capabilities(self) -> None:
     """What the chain does, all together and at each place; a place it
     does not have is refused."""
-    from cutienator.QtGrpc import QGrpcInterceptorChain, QtGrpc
+    from cutienator import QtGrpc
+    from cutienator.QtGrpc import QGrpcInterceptorChain
     capability = QtGrpc.InterceptorCapability
     chain = self._orSkip(QGrpcInterceptorChain)
     self.assertEqual(

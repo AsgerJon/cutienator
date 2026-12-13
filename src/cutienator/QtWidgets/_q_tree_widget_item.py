@@ -6,7 +6,9 @@ QTreeWidgetItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseWideInt', 'data', 'setData', 'setTextAlignment', written by hand
-#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-07, and '__init__', '__copy__', '__deepcopy__', '__doc__',
+#  written by hand on 2026-12-12, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -89,8 +91,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTreeWidgetItem is created at the first use, not by
-    'QTreeWidgetItem(...)'.
+  - The C++ QTreeWidgetItem is created by 'QTreeWidgetItem(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -109,6 +112,12 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     Qt's 'int' cannot hold with 'OverflowError', where the ritual would
     cut it to another column, role or flags: written by hand on
     2026-12-07.
+  - An item made with a tree or a parent item that is not None is held by Qt
+    from then on, which removes it with the tree or the parent, or by
+    'clear': Python never removes it, and dropping the cute item after Qt
+    removed it does nothing. Any other item is Python's until Qt takes it.
+    'copy.copy' and 'copy.deepcopy' are refused, naming 'clone()', which
+    copies an item with its children. Written by hand on 2026-12-12.
   """
 
   #  The enums Qt writes inside QTreeWidgetItem, each a class in here as in
@@ -1359,6 +1368,41 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  def __copy__(self) -> QTreeWidgetItem:
+    """
+    Refuses 'copy.copy', naming 'clone()'. Written by hand on 2026-12-12:
+    Python's own copy would stand for the very C++ object of this one, and
+    the cute class has no form of Qt's copy constructor, as
+    'QTreeWidgetItem(item)' makes a child of 'item'. Qt's 'clone()' makes
+    a copy of the item and of its children.
+
+    Raises
+    ------
+
+    TypeError
+      Always: 'clone()' copies an item.
+    """
+    infoSpec = """A '%s' has no copy of its own for 'copy.copy': Python's
+    would stand for the very C++ object of this one. Its 'clone()' makes a
+    copy of the item and of its children, as Qt makes one."""
+    raise TypeError(' '.join((infoSpec % type(self).__name__).split()))
+
+  def __deepcopy__(self, memo: dict) -> QTreeWidgetItem:
+    """
+    Refuses 'copy.deepcopy', as '__copy__' refuses 'copy.copy', naming
+    'clone()'. Written by hand on 2026-12-12.
+
+    Raises
+    ------
+
+    TypeError
+      Always: 'clone()' copies an item, with its children.
+    """
+    infoSpec = """A '%s' has no copy of its own for 'copy.deepcopy':
+    Python's would stand for the very C++ object of this one. Its 'clone()'
+    makes a copy of the item and of its children, as Qt makes one."""
+    raise TypeError(' '.join((infoSpec % type(self).__name__).split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1388,8 +1432,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   @overload(QStringList, int)
   def __init__(self, strings: QStringList, type: int = 0) -> None:
     """
-    Notes what was given, for Qt's 'QTreeWidgetItem::QTreeWidgetItem(const
-    QStringList &strings, int type)', which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(const QStringList &strings,
+    int type)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1410,6 +1454,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1ERK5QListI7QStringEi',
         self._valueOf(strings), type,
     ))
+    self._getUglySide()
 
   @overload(QTreeWidget)
   @overload(NoneType)
@@ -1417,9 +1462,14 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, int)
   def __init__(self, treeview: Optional[QTreeWidget], type: int = 0) -> None:
     """
-    Notes what was given, for Qt's
-    'QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int type)',
-    which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int
+    type)' at once, as C++ does: Qt reads what it is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'treeview' is not None, Qt's tree
+    holds the item from now on and removes it, with itself or by 'clear', so
+    Python leaves the C++ item to Qt ('Ugly.disown') and never removes it:
+    dropping the cute item after Qt removed it crashed the program. Where it
+    is None, the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1439,6 +1489,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgeti',
         self._addressOf(treeview), type,
     ))
+    self._getUglySide()
+    if treeview is not None:
+      self.uglySide.disown()
 
   @overload(QTreeWidget, QStringList)
   @overload(NoneType, QStringList)
@@ -1451,9 +1504,15 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, const
-    QStringList &strings, int type)', which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, const
+    QStringList &strings, int type)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'treeview' is not None, Qt's tree
+    holds the item from now on and removes it, with itself or by 'clear', so
+    Python leaves the C++ item to Qt ('Ugly.disown') and never removes it:
+    dropping the cute item after Qt removed it crashed the program. Where it
+    is None, the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1480,6 +1539,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetRK5QListI7QStringEi',
         self._addressOf(treeview), self._valueOf(strings), type,
     ))
+    self._getUglySide()
+    if treeview is not None:
+      self.uglySide.disown()
 
   @overload(QTreeWidget, THIS)
   @overload(QTreeWidget, NoneType)
@@ -1496,9 +1558,15 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, QTreeWidgetItem
-    *after, int type)', which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview,
+    QTreeWidgetItem *after, int type)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'treeview' is not None, Qt's tree
+    holds the item from now on and removes it, with itself or by 'clear', so
+    Python leaves the C++ item to Qt ('Ugly.disown') and never removes it:
+    dropping the cute item after Qt removed it crashed the program. Where it
+    is None, the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1523,6 +1591,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetPS_i',
         self._addressOf(treeview), self._addressOf(after), type,
     ))
+    self._getUglySide()
+    if treeview is not None:
+      self.uglySide.disown()
 
   @overload(THIS)
   @overload(THIS, int)
@@ -1532,9 +1603,14 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, int type)',
-    which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, int
+    type)' at once, as C++ does: Qt reads what it is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'parent' is not None, Qt's parent
+    item holds the item from now on and removes it with itself, so Python
+    leaves the C++ item to Qt ('Ugly.disown') and never removes it: dropping
+    the cute item after Qt removed it crashed the program. Where it is None,
+    the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1554,6 +1630,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_i',
         self._addressOf(parent), type,
     ))
+    self._getUglySide()
+    if parent is not None:
+      self.uglySide.disown()
 
   @overload(THIS, QStringList)
   @overload(THIS, QStringList, int)
@@ -1564,9 +1643,15 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, const
-    QStringList &strings, int type)', which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent,
+    const QStringList &strings, int type)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'parent' is not None, Qt's parent
+    item holds the item from now on and removes it with itself, so Python
+    leaves the C++ item to Qt ('Ugly.disown') and never removes it: dropping
+    the cute item after Qt removed it crashed the program. Where it is None,
+    the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1592,6 +1677,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_RK5QListI7QStringEi',
         self._addressOf(parent), self._valueOf(strings), type,
     ))
+    self._getUglySide()
+    if parent is not None:
+      self.uglySide.disown()
 
   @overload(THIS, THIS)
   @overload(THIS, NoneType)
@@ -1604,9 +1692,15 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       type: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent,
-    QTreeWidgetItem *after, int type)', which is called at the first use.
+    Calls Qt's 'QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent,
+    QTreeWidgetItem *after, int type)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
+
+    Written by hand on 2026-12-12: where 'parent' is not None, Qt's parent
+    item holds the item from now on and removes it with itself, so Python
+    leaves the C++ item to Qt ('Ugly.disown') and never removes it: dropping
+    the cute item after Qt removed it crashed the program. Where it is None,
+    the item is Python's, as before.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitem.html#QTreeWidgetItem
@@ -1631,6 +1725,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_S0_i',
         self._addressOf(parent), self._addressOf(after), type,
     ))
+    self._getUglySide()
+    if parent is not None:
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

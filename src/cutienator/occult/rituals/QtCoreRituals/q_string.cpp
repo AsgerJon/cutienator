@@ -19,7 +19,10 @@
 //  ritual_ZNK7QString3argIyLb1EEES_T_ii5QChar, Qt's public template arg for
 //  qlonglong and qulonglong, for QString.arg of whole numbers;
 //  ritual_cute_string_remove_if and ritual_cute_string_assign_char8 on
-//  Qt's public API: 'erase_if' and 'assign(first, last)'.
+//  Qt's public API: 'erase_if' and 'assign(first, last)'. Edited by hand on
+//  2026-12-12, at the end of the hand rituals:
+//  ritual_cute_string_reverse_iterator_at, _minus, _equal, _step and
+//  _plus, for QString.const_reverse_iterator.
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qlatin1stringview.h>
@@ -3598,6 +3601,64 @@ extern "C" Q_DECL_EXPORT
 qsizetype ritual_cute_string_std_u16string_view_size(
     const std::u16string_view *self) {
   return static_cast<qsizetype>(self->size());
+}
+
+//  Added by hand on 2026-12-12, for the cute class
+//  QString.const_reverse_iterator, Python's side of Qt's
+//  'QString::const_reverse_iterator', which rbegin, rend, crbegin and crend
+//  give: C++'s 'std::reverse_iterator<const QChar *>', which stands at an
+//  element and goes from the last to the first. Each ritual is one operator
+//  C++ writes on such an iterator, on one the rituals of rbegin and the like
+//  made with 'new', which
+//  'ritual_drop_QString__QString_const_reverse_iterator' removes.
+
+//  reference reverse_iterator::operator[](difference_type n) const:
+//  a copy of the letter 'n' steps on from where the iterator stands; with 0,
+//  C++'s '*it'.
+extern "C" Q_DECL_EXPORT
+QChar *ritual_cute_string_reverse_iterator_at(
+    const QString::const_reverse_iterator *self,
+    qsizetype n) {
+  return new QChar((*self)[n]);
+}
+
+//  difference_type operator-(const reverse_iterator &x, const
+//      reverse_iterator &y): how many steps 'y' takes to stand where 'x'
+//  stands.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_reverse_iterator_minus(
+    const QString::const_reverse_iterator *x,
+    const QString::const_reverse_iterator *y) {
+  return *x - *y;
+}
+
+//  bool operator==(const reverse_iterator &x, const reverse_iterator &y)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_string_reverse_iterator_equal(
+    const QString::const_reverse_iterator *x,
+    const QString::const_reverse_iterator *y) {
+  return *x == *y;
+}
+
+//  reverse_iterator &reverse_iterator::operator+=(difference_type n): 'n'
+//  steps on, back with 'n' below 0, as 'operator-=(-n)'; '++' is 1, '--'
+//  is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_string_reverse_iterator_step(
+    QString::const_reverse_iterator *self,
+    qsizetype n) {
+  *self += n;
+}
+
+//  reverse_iterator reverse_iterator::operator+(difference_type n) const:
+//  a new iterator 'n' steps on, back with 'n' below 0, as 'operator-(-n)',
+//  which 'ritual_drop_QString__QString_const_reverse_iterator' removes.
+extern "C" Q_DECL_EXPORT
+QString::const_reverse_iterator *
+ritual_cute_string_reverse_iterator_plus(
+    const QString::const_reverse_iterator *self,
+    qsizetype n) {
+  return new QString::const_reverse_iterator(*self + n);
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

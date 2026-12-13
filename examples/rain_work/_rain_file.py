@@ -25,9 +25,14 @@ class RainFile:
   -------------
 
   - 'kind' and 'version': 'RainWork' and 1.
+  - 'syntax': the syntax the lines are read in, 'python' or
+    'mathematics'; see 'LineReader'. A file without it is 'python'.
+  - 'look': the options of the look of the plane it sets, by key, as
+    its axes and legend; see 'PlaneLook'.
   - 'lines': each line, its 'text', its 'color' as '#rrggbb', whether
-    it is 'shown', and the 'seeds' of its solution curves as pairs of
-    'x' and 'y'.
+    it is 'shown', the 'seeds' of its solution curves as pairs of 'x'
+    and 'y', and its 'style': the options of its look, by key, see
+    'StyleOption'.
   - 'parameters': each parameter the lines use, its 'name', 'value',
     the range from 'low' to 'high', the seconds of a sweep, 'period',
     and whether it turns at the ends, 'bounce'.

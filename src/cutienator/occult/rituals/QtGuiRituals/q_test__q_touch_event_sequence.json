@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qtestsupport_gui.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qtestsupport_gui.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN5QTest19QTouchEventSequenceD1Ev": ["nothing", "address"],
@@ -68,6 +69,9 @@
     "ritual_meta_type_QTest_QTouchEventSequence": ["address"],
     "ritual_own_ZN5QTest19QTouchEventSequence6commitEb": [
       "bool", "address", "bool"
+    ],
+    "ritual_cute_touch_sequence_stationary_own": [
+      "address", "address", "int"
     ]
   }
 }

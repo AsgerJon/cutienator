@@ -6,20 +6,24 @@ QString binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstring.h, Qt 6.12.0. Changes made here are lost, save
 #  '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
-#  2026-12-05, and '_findWholeArg', 'arg', '_findChar8', '_nextTokens',
-#  '_walkTokens', 'removeIf', 'tokenize', '_cutPrintf', '_printfKind',
-#  '_printfArgs', 'asprintf', '_stdTextEncoding', '_fromStdText',
-#  '_toStdText' (changed by hand again on 2026-12-07), 'fromStdString',
-#  'fromStdU16String', 'fromStdU32String', 'fromStdWString', 'toStdString',
-#  'toStdU16String', 'toStdU32String', 'toStdWString', written by hand on
-#  2026-12-06, '__str__', written by hand on 2026-12-07, and 'assign', its
-#  form taking an iterable written by hand on 2026-12-08, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  2026-12-05 (the last four again on 2026-12-12, with
+#  'const_reverse_iterator' and 'data_ptr', its docstring and message), and
+#  '_findWholeArg', 'arg', '_findChar8', '_nextTokens', '_walkTokens',
+#  'removeIf', 'tokenize', '_cutPrintf', '_printfKind', '_printfArgs',
+#  'asprintf', '_stdTextEncoding', '_fromStdText', '_toStdText' (changed by
+#  hand again on 2026-12-07), 'fromStdString', 'fromStdU16String',
+#  'fromStdU32String', 'fromStdWString', 'toStdString', 'toStdU16String',
+#  'toStdU32String', 'toStdWString', written by hand on 2026-12-06,
+#  '__str__', written by hand on 2026-12-07, 'assign', its form taking an
+#  iterable written by hand on 2026-12-08, and '__copy__', '__deepcopy__',
+#  written by hand on 2026-12-12, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -60,7 +64,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 122 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  so far, 126 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
   'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
   'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
   'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
@@ -82,7 +86,8 @@ class QString(CuteMixin, metaclass=MetaCute):
   'isRightToLeft', 'isValidUtf16', 'arg', 'removeIf', 'tokenize', 'asprintf',
   'fromStdString', 'fromStdU16String', 'fromStdU32String', 'fromStdWString',
   'toStdString', 'toStdU16String', 'toStdU32String', 'toStdWString',
-  '__str__'. It can be made from Python, in 7 ways; see '__init__'.
+  '__str__', 'rbegin', 'rend', 'crbegin', 'crend'. It can be made from
+  Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -391,30 +396,17 @@ class QString(CuteMixin, metaclass=MetaCute):
     'iterator QString::begin()' takes.
   - Qt's 'const_iterator QString::end() const': takes in Python what
     'iterator QString::end()' takes.
-  - Qt's 'reverse_iterator QString::rbegin()': gives an iterator of C++,
-    'QString::reverse_iterator', which has no cute class: Python goes through
-    it backwards with reversed(x).
-  - Qt's 'reverse_iterator QString::rend()': gives an iterator of C++,
-    'QString::reverse_iterator', which has no cute class: Python goes through
-    it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QString::rbegin() const': gives an iterator
-    of C++, 'QString::const_reverse_iterator', which has no cute class:
-    Python goes through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QString::rend() const': gives an iterator of
-    C++, 'QString::const_reverse_iterator', which has no cute class: Python
-    goes through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QString::crbegin() const': gives an iterator
-    of C++, 'QString::const_reverse_iterator', which has no cute class:
-    Python goes through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
-    of C++, 'QString::const_reverse_iterator', which has no cute class:
-    Python goes through it backwards with reversed(x).
+  - Qt's 'reverse_iterator QString::rbegin()': takes in Python what
+    'const_reverse_iterator QString::rbegin() const' takes.
+  - Qt's 'reverse_iterator QString::rend()': takes in Python what
+    'const_reverse_iterator QString::rend() const' takes.
   - Qt's 'QString::QString(DataPointer &&dd)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'DataPointer &QString::data_ptr()': gives
-    'QArrayDataPointer<char16_t>', which has no cute class yet.
-  - Qt's 'const DataPointer &QString::data_ptr() const': gives
-    'QArrayDataPointer<char16_t>', which has no cute class yet.
+  - Qt's 'DataPointer &QString::data_ptr()' and 'const DataPointer
+    &QString::data_ptr() const': give the QArrayDataPointer<char16_t>
+    inside the QString, a specialization of Qt's class template
+    QArrayDataPointer, which has no cute class yet; see 'data_ptr' for what
+    would cover it.
 
   What has no ritual
   ------------------
@@ -432,9 +424,14 @@ class QString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QString back gives a copy the ritual made for Python,
     in a new cute QString.
-  - Each name of Qt's QString that has no cute function yet, 'crbegin',
-    'crend', 'data_ptr', 'rbegin', 'rend', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QString that has no cute function yet, 'data_ptr',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why and what would cover it.
+  - Qt's 'rbegin', 'rend', 'crbegin' and 'crend' are written by hand: each
+    gives a cute 'QString.const_reverse_iterator', C++'s
+    'std::reverse_iterator<const QChar *>', with C++'s operators on rituals
+    written by hand: 'it[n]', 'it + n', 'it - other', 'it += 1' as C++'s
+    '++it', the comparisons, and 'for letter in it'. It holds the text.
   - Qt's function taking any number of arguments, 'asprintf', is written
     by hand: the values come after the format, as in C, as
     'QString.asprintf(b"%d of %s", 3, b"four")', and each is checked
@@ -470,6 +467,8 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Qt's conversion operator 'operator std::u16string_view()', which C++
     calls by itself wherever a std::u16string_view is taken, is '__str__',
     written by hand: 'str(QString("abc"))' gives 'abc', every letter.
+  - 'copy.copy' and 'copy.deepcopy' give a new QString of its own holding
+    the same letters, written by hand; see '__copy__'.
   """
 
   #  The enums Qt writes inside QString, each a class in here as in C++, and
@@ -499,6 +498,470 @@ class QString(CuteMixin, metaclass=MetaCute):
     SectionCaseInsensitiveSeps = 0x8
 
   SectionFlags = SectionFlag
+
+  #  The classes Qt writes inside QString, each a class in here as in C++.
+
+  class const_reverse_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QString::const_reverse_iterator, C++'s
+    'std::reverse_iterator<const QChar *>': a plain Python object standing in
+    front of one, which stands at a letter of a QString and goes from the
+    last letter to the first. 'rbegin', 'crbegin', 'rend' and 'crend' give
+    it. Written by hand on 2026-12-12, on rituals written by hand, each one
+    operator C++ writes on such an iterator; no class run writes it.
+
+    A C++ QString::const_reverse_iterator behind a cute one is Python's own,
+    made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes. It holds the QString that
+    gave it, which so lives at least as long.
+
+    What exists
+    -----------
+
+    - 'it[n]', C++'s 'it[n]': the letter 'n' steps on, towards the first;
+      'it[0]' is C++'s '*it', the letter it stands at. A QChar holding a
+      copy of the letter, as 'QString.at' gives it.
+    - 'it + n', 'n + it' and 'it - n': a new iterator 'n' steps on, or
+      back; 'it += n' and 'it -= n' step this one, so C++'s '++it' is
+      'it += 1' and '--it' is 'it -= 1'.
+    - 'it - other': how many steps 'other' takes to stand where 'it'
+      stands, so 'x.crend() - x.crbegin()' is the size.
+    - 'it == other', 'it != other', 'it < other', 'it > other', 'it <=
+      other' and 'it >= other', as C++ compares them: 'it < other' where
+      'it' stands before 'other' on the way from the last letter to the
+      first.
+    - 'for letter in it': each letter from the one it stands at to the first,
+      as C++'s 'for (; it != x.crend(); ++it)' reads them; the iterator
+      itself stays where it stands.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QString gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - As in C++, the iterator reads the letters where the QString kept
+      them when it was made: a change of the text that moves them, as one
+      making it longer, leaves it reading memory that is gone, and no step
+      past the letters of the text is checked. Walk it before changing the
+      text.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for is
+    #  'QString::const_reverse_iterator'. Its '__qt_class__' says so once the
+    #  table of late names of QtCore, '__late_names__', holds
+    #  'QString.const_reverse_iterator': MetaCute refuses a class whose body
+    #  names a class of Qt the table does not know.
+
+    #  The ritual removing a C++ QString::const_reverse_iterator a ritual
+    #  made for Python. Naming it makes Python own every one behind a cute
+    #  one.
+    __delete_ritual__ = (
+        'ritual_drop_QString__QString_const_reverse_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __getitem__(self, n: int) -> QChar:
+      """
+      Calls C++'s 'reference reverse_iterator::operator[](difference_type n)
+      const' of 'QString::const_reverse_iterator', by a ritual written by
+      hand: the letter 'n' steps on from where the iterator stands, towards
+      the first; 'it[0]' is the one it stands at, C++'s '*it'. As in C++, no
+      step past the letters of the QString is checked.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QChar
+        A new cute QChar around a copy of the letter. Python owns it.
+      """
+      #  reference reverse_iterator::operator[](difference_type n) const
+      address = self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_at', n,
+      )
+      return QChar._cuteOwning(address)
+
+    @overload(THIS)
+    def __eq__(self, other: QString.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator==(const reverse_iterator &x, const
+      reverse_iterator &y)', by a ritual written by hand: whether both
+      stand at the same letter.
+
+      Parameters
+      ----------
+
+      other : QString.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator==(const reverse_iterator &x, const reverse_iterator
+      #      &y)
+      return self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QString.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator!=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s '!(x == y)': on the ritual of
+      '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QString.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator!=(const reverse_iterator &x, const reverse_iterator
+      #      &y), as !(x == y)
+      return not self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __lt__(self, other: QString.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator<(const reverse_iterator &x, const
+      reverse_iterator &y)': whether this iterator stands before 'other'
+      on the way from the last letter to the first, which is C++'s 'x - y <
+      0': on the ritual of '__sub__'.
+      """
+      return self - other < 0
+
+    @overload.fallback
+    def __lt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __gt__(self, other: QString.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator>(const reverse_iterator &x, const
+      reverse_iterator &y)': whether this iterator stands after 'other'
+      on the way from the last letter to the first, which is C++'s 'x - y >
+      0': on the ritual of '__sub__'.
+      """
+      return self - other > 0
+
+    @overload.fallback
+    def __gt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __le__(self, other: QString.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator<=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s 'x - y <= 0': on the ritual of
+      '__sub__'.
+      """
+      return self - other <= 0
+
+    @overload.fallback
+    def __le__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ge__(self, other: QString.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator>=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s 'x - y >= 0': on the ritual of
+      '__sub__'.
+      """
+      return self - other >= 0
+
+    @overload.fallback
+    def __ge__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __add__(self, n: int) -> QString.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator reverse_iterator::operator+(
+      difference_type n) const', by a ritual written by hand: a new
+      iterator 'n' steps on, towards the first letter, back with 'n' below
+      0. It holds the QString this one holds.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QString.const_reverse_iterator
+        A new cute QString::const_reverse_iterator around the one the ritual
+        made. Python owns it.
+      """
+      #  reverse_iterator reverse_iterator::operator+(difference_type n)
+      #      const
+      address = self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_plus', n,
+      )
+      made = QString.const_reverse_iterator._cuteOwning(address)
+      made._standOn(*(self.__stands_on__ or ()))
+      return made
+
+    @overload.fallback
+    def __add__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __radd__(self, n: int) -> QString.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator operator+(difference_type n, const
+      reverse_iterator &x)', which is C++'s 'x + n': as '__add__'.
+      """
+      return self + n
+
+    @overload.fallback
+    def __radd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __sub__(self, other: QString.const_reverse_iterator) -> int:
+      """
+      Calls C++'s 'difference_type operator-(const reverse_iterator &x,
+      const reverse_iterator &y)', by a ritual written by hand: how many
+      steps 'other' takes to stand where this iterator stands, below 0
+      where this one stands before it.
+
+      Parameters
+      ----------
+
+      other : QString.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  difference_type operator-(const reverse_iterator &x, const
+      #      reverse_iterator &y)
+      return self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_minus',
+          self._valueOf(other),
+      )
+
+    @overload(int)
+    def __sub__(self, n: int) -> QString.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator reverse_iterator::operator-(
+      difference_type n) const', which is C++'s 'x + -n': as '__add__'.
+      """
+      return self + -n
+
+    @overload.fallback
+    def __sub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __iadd__(self, n: int) -> QString.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator &reverse_iterator::operator+=(
+      difference_type n)', by a ritual written by hand: this iterator
+      steps 'n' on, towards the first letter, back with 'n' below 0; C++'s
+      '++it' is 'it += 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+      """
+      #  reverse_iterator &reverse_iterator::operator+=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_step', n,
+      )
+      return self
+
+    @overload.fallback
+    def __iadd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __isub__(self, n: int) -> QString.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator &reverse_iterator::operator-=(
+      difference_type n)', which is C++'s 'x += -n': on the ritual of
+      '__iadd__'; C++'s '--it' is 'it -= 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as its negative.
+      """
+      #  reverse_iterator &reverse_iterator::operator-=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_string_reverse_iterator_step', -n,
+      )
+      return self
+
+    @overload.fallback
+    def __isub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(self) -> Iterator[QChar]:
+      """
+      Gives each letter from the one this iterator stands at to the first of
+      the QString, as C++'s 'for (; it != x.crend(); ++it)' reads them, as
+      'for letter in x.rbegin()'. Written by hand: '__sub__' counts the steps
+      to 'crend()' of the QString the iterator holds, once, and '__getitem__'
+      reads each; the iterator itself stays where it stands. As in C++,
+      the QString must not change while the walk goes on.
+
+      Returns
+      -------
+
+      Iterator[QChar]
+        Each letter, as '__getitem__' gives it.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QString: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QString):
+          break
+      else:
+        infoSpec = """This const_reverse_iterator holds no %s, so
+        where it ends is not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'QString').split()))
+      count = owner.crend() - self
+
+      def walk() -> Iterator[QChar]:
+        """Reads each, from where the iterator stands."""
+        for n in range(count):
+          yield self[n]
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3801,6 +4264,35 @@ class QString(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QString:
+    """
+    Gives a new QString holding the letters this one holds, a C++ QString
+    of its own, which Python owns: 'copy.copy(text)'. Written by hand on
+    2026-12-12: Qt's copy constructor has a ritual that takes text, not a
+    QString, so the copy is made by Qt's 'QString::QString(const QChar
+    *unicode, qsizetype size)' of this one's 'constData()' and 'size()',
+    at once, which copies every unit of UTF-16 as it is, half of a pair
+    of surrogates included. A null QString gives a null QString.
+
+    Returns
+    -------
+
+    QString
+      The new QString. A change of either leaves the other as it is.
+    """
+    if self.isNull():
+      return QString()
+    made = QString(self.constData(), self.size())
+    #  Made at once, while this one's letters stand where 'constData'
+    #  said.
+    made._getUglySide()
+    return made
+
+  def __deepcopy__(self, memo: dict) -> QString:
+    """As '__copy__': a QString holds its letters whole, so there is
+    nothing deeper to copy. Written by hand on 2026-12-12."""
+    return self.__copy__()
+
   def __iter__(self) -> Iterator[QChar]:
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
@@ -3813,8 +4305,8 @@ class QString(CuteMixin, metaclass=MetaCute):
   def __reversed__(self) -> Iterator[QChar]:
     """
     Gives each element in turn, as 'at' gives it, from the last down to the
-    first. Qt goes through them backwards by 'rbegin()' and 'rend()', whose
-    iterators have no cute class: this stands in for them.
+    first. Qt goes through them backwards by 'rbegin()' and 'rend()', and
+    so does 'for letter in x.rbegin()'; this is Python's word for it.
     """
     for index in range(self.size() - 1, -1, -1):
       yield self.at(index)
@@ -6246,31 +6738,54 @@ class QString(CuteMixin, metaclass=MetaCute):
     given at place %d."""
     raise TypeError(' '.join((infoSpec % (cls.__name__, index)).split()))
 
-  @staticmethod
-  def crbegin(*__, **_) -> Never:
+  def crbegin(self) -> const_reverse_iterator:
     """
-    Qt's 'const_reverse_iterator QString::crbegin() const': gives an iterator
-    of C++, 'QString::const_reverse_iterator', which has no cute class:
-    Python goes through it backwards with reversed(x).
-    """
-    raise NotImplementedError(
-        "'QString.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QString::crbegin() const': gives an "
-        "iterator of C++, 'QString::const_reverse_iterator', which has no "
-        "cute class: Python goes through it backwards with reversed(x).")
+    Calls Qt's 'const_reverse_iterator QString::crbegin() const': an
+    iterator standing at the last letter, going towards the first, which
+    'for letter in x.crbegin()' walks. Written by hand: the iterator,
+    C++'s 'std::reverse_iterator<const QChar *>', is the cute
+    QString.const_reverse_iterator.
 
-  @staticmethod
-  def crend(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#crbegin
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QString::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QString.
     """
-    Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
-    of C++, 'QString::const_reverse_iterator', which has no cute class:
-    Python goes through it backwards with reversed(x).
+    #  const_reverse_iterator QString::crbegin() const
+    address = self.uglySide.call('ritual_ZNK7QString7crbeginEv')
+    iterator = QString.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QString as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def crend(self) -> const_reverse_iterator:
     """
-    raise NotImplementedError(
-        "'QString.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QString::crend() const': gives an iterator "
-        "of C++, 'QString::const_reverse_iterator', which has no cute "
-        "class: Python goes through it backwards with reversed(x).")
+    Calls Qt's 'const_reverse_iterator QString::crend() const': an
+    iterator standing past the first letter, where an iterator going from
+    the last letter to the first ends: nothing to walk, and what 'it ==
+    x.crend()' compares with. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<const QChar *>', is the cute
+    QString.const_reverse_iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#crend
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QString::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QString.
+    """
+    #  const_reverse_iterator QString::crend() const
+    address = self.uglySide.call('ritual_ZNK7QString5crendEv')
+    iterator = QString.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QString as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -6279,13 +6794,31 @@ class QString(CuteMixin, metaclass=MetaCute):
       'QArrayDataPointer<char16_t>', which has no cute class yet.
     - Qt's 'const DataPointer &QString::data_ptr() const': gives
       'QArrayDataPointer<char16_t>', which has no cute class yet.
+
+    Edited by hand on 2026-12-12: why, and what would cover it. Both give
+    a reference to the 'QString::DataPointer' inside the QString, Qt's
+    QArrayDataPointer<char16_t>, the specialization for 'char16_t' of
+    Qt's class template QArrayDataPointer (qarraydatapointer.h, a public
+    header), of which no cute class exists yet. Qt's QByteArray::data_ptr
+    and QBitArray::data_ptr give the specialization for 'char'. What would
+    cover it: a cute class template 'QArrayDataPointer' in a class file of
+    its own, 'QtCore/_q_array_data_pointer.py', whose specializations
+    'QArrayDataPointer[...]' are made as those of 'QList' are, for 'char'
+    and 'char16_t', on rituals of its public members ('data', 'size',
+    'd_ptr', 'isShared', 'isMutable', 'needsDetach', 'allocatedCapacity',
+    'freeSpaceAtBegin', 'freeSpaceAtEnd', 'detach', ...) in a ritual file
+    of its own, and its name in the package of QtCore. 'data_ptr' then
+    gives one standing for the member inside this QString, read in place
+    as '_cuteInside' reads a member, for both forms.
     """
     raise NotImplementedError(
         "'QString.data_ptr' has no cute function yet. Qt's 'DataPointer "
-        "&QString::data_ptr()': gives 'QArrayDataPointer<char16_t>', which "
-        "has no cute class yet. Qt's 'const DataPointer "
-        "&QString::data_ptr() const': gives 'QArrayDataPointer<char16_t>', "
-        "which has no cute class yet.")
+        "&QString::data_ptr()' and 'const DataPointer "
+        "&QString::data_ptr() const' give the QArrayDataPointer<char16_t> "
+        "inside the QString, a specialization of Qt's class template "
+        "QArrayDataPointer, of which no cute class exists yet: one in a "
+        "class file of its own, with its specializations for char and "
+        "char16_t, would cover it.")
 
   @staticmethod
   @overload(bytes)
@@ -6434,24 +6967,32 @@ class QString(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QString14fromStdWStringERKNSt7__cxx1112basic_stringIw'
         'St11char_traitsIwESaIwEEE')
 
-  @staticmethod
-  def rbegin(*__, **_) -> Never:
+  def rbegin(self) -> const_reverse_iterator:
     """
-    - Qt's 'reverse_iterator QString::rbegin()': gives an iterator of C++,
-      'QString::reverse_iterator', which has no cute class: Python goes
-      through it backwards with reversed(x).
-    - Qt's 'const_reverse_iterator QString::rbegin() const': gives an
-      iterator of C++, 'QString::const_reverse_iterator', which has no cute
-      class: Python goes through it backwards with reversed(x).
+    Calls Qt's 'const_reverse_iterator QString::rbegin() const': an
+    iterator standing at the last letter, going towards the first, which
+    'for letter in x.rbegin()' walks. Written by hand: the iterator,
+    C++'s 'std::reverse_iterator<const QChar *>', is the cute
+    QString.const_reverse_iterator. Qt's 'reverse_iterator
+    QString::rbegin()', its form for a text that may change, takes in
+    Python what this one takes: Python has no const, and changes the
+    letters by the functions of the QString.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#rbegin
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QString::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QString.
     """
-    raise NotImplementedError(
-        "'QString.rbegin' has no cute function yet. Qt's 'reverse_iterator "
-        "QString::rbegin()': gives an iterator of C++, "
-        "'QString::reverse_iterator', which has no cute class: Python goes "
-        "through it backwards with reversed(x). Qt's "
-        "'const_reverse_iterator QString::rbegin() const': gives an "
-        "iterator of C++, 'QString::const_reverse_iterator', which has no "
-        "cute class: Python goes through it backwards with reversed(x).")
+    #  const_reverse_iterator QString::rbegin() const
+    address = self.uglySide.call('ritual_ZNK7QString6rbeginEv')
+    iterator = QString.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QString as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def removeIf(self, pred: Any) -> str:
     """
@@ -6519,24 +7060,33 @@ class QString(CuteMixin, metaclass=MetaCute):
       raise raised[0]
     return Rituals.takeText(self._valueOf(self))
 
-  @staticmethod
-  def rend(*__, **_) -> Never:
+  def rend(self) -> const_reverse_iterator:
     """
-    - Qt's 'reverse_iterator QString::rend()': gives an iterator of C++,
-      'QString::reverse_iterator', which has no cute class: Python goes
-      through it backwards with reversed(x).
-    - Qt's 'const_reverse_iterator QString::rend() const': gives an iterator
-      of C++, 'QString::const_reverse_iterator', which has no cute class:
-      Python goes through it backwards with reversed(x).
+    Calls Qt's 'const_reverse_iterator QString::rend() const': an
+    iterator standing past the first letter, where an iterator going from
+    the last letter to the first ends: nothing to walk, and what 'it ==
+    x.rend()' compares with. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<const QChar *>', is the cute
+    QString.const_reverse_iterator. Qt's 'reverse_iterator
+    QString::rend()', its form for a text that may change, takes in
+    Python what this one takes: Python has no const, and changes the
+    letters by the functions of the QString.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#rend
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QString::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QString.
     """
-    raise NotImplementedError(
-        "'QString.rend' has no cute function yet. Qt's 'reverse_iterator "
-        "QString::rend()': gives an iterator of C++, "
-        "'QString::reverse_iterator', which has no cute class: Python goes "
-        "through it backwards with reversed(x). Qt's "
-        "'const_reverse_iterator QString::rend() const': gives an iterator "
-        "of C++, 'QString::const_reverse_iterator', which has no cute "
-        "class: Python goes through it backwards with reversed(x).")
+    #  const_reverse_iterator QString::rend() const
+    address = self.uglySide.call('ritual_ZNK7QString4rendEv')
+    iterator = QString.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QString as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def toStdString(self) -> bytes:
     """

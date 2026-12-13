@@ -159,6 +159,32 @@
     ],
     "ritual_drop_QHelpEngineCore__ssp_QHelpContentItem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_future_take_result_help_index": ["address", "address"],
+    "ritual_cute_future_take_result_help_content": ["address", "address"],
+    "ritual_cute_future_copy_help_index": ["address", "address"],
+    "ritual_cute_future_begin_help_index": ["address", "address"],
+    "ritual_cute_future_end_help_index": ["address", "address"],
+    "ritual_cute_future_iterator_step_help_index": ["bool", "address"],
+    "ritual_cute_future_iterator_equal_help_index": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_future_iterator_read_help_index": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_future_iterator_copy_help_index": ["address", "address"],
+    "ritual_cute_future_iterator_drop_help_index": ["nothing", "address"],
+    "ritual_cute_future_copy_help_content": ["address", "address"],
+    "ritual_cute_future_begin_help_content": ["address", "address"],
+    "ritual_cute_future_end_help_content": ["address", "address"],
+    "ritual_cute_future_iterator_step_help_content": ["bool", "address"],
+    "ritual_cute_future_iterator_equal_help_content": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_future_iterator_read_help_content": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_future_iterator_copy_help_content": ["address", "address"],
+    "ritual_cute_future_iterator_drop_help_content": ["nothing", "address"]
   }
 }

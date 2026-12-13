@@ -5,7 +5,8 @@ QWebEngineNewWindowRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginenewwindowrequest.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save '__init__', whose docstring and message were written by
+#  hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -295,16 +296,25 @@ class QWebEngineNewWindowRequest(QObject):
     Qt's
     'QWebEngineNewWindowRequest::QWebEngineNewWindowRequest(DestinationType
     a0, const QRect &a1, const QUrl &a2, bool a3,
-    QSharedPointer<QtWebEngineCore::WebContentsAdapter> a4, QObject *a5)':
-    takes a type Python has no way to hand over yet.
+    QSharedPointer<QtWebEngineCore::WebContentsAdapter> a4, QObject *a5)': Qt
+    declares it protected, for the classes of Qt the class names its
+    friends, QWebEnginePage among them, and it takes a shared pointer to
+    QtWebEngineCore::WebContentsAdapter, a class of QtWebEngine's inner
+    workings that no public header of Qt declares beyond its name: Python
+    can never have one to hand over, nor can a Cute++ class built on
+    QWebEngineNewWindowRequest. Qt makes these requests itself, for the web
+    page that asks for a new window, and hands them out by the signal
+    'newWindowRequested' of QWebEnginePage, where Python takes them.
+
+    The road: none in Qt's public API. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QWebEngineNewWindowRequest.__init__' has no cute function yet. "
-        "Qt's "
-        "'QWebEngineNewWindowRequest::QWebEngineNewWindowRequest(Destination"
-        "Type a0, const QRect &a1, const QUrl &a2, bool a3, "
-        "QSharedPointer<QtWebEngineCore::WebContentsAdapter> a4, QObject "
-        "*a5)': takes a type Python has no way to hand over yet.")
+        "Qt's 'QWebEngineNewWindowRequest::QWebEngineNewWindowRequest(...)' "
+        "is protected and takes a "
+        "'QSharedPointer<QtWebEngineCore::WebContentsAdapter>', a class no "
+        "public header of Qt declares; Qt makes these requests itself and "
+        "hands them out by 'newWindowRequested'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

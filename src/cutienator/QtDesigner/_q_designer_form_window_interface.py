@@ -4,7 +4,10 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost,
+#  save 'simplifySelection', '__virtual_functions__' (with
+#  'simplifySelection'), '__virtual_left_out__' (without it), written by
+#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -15,7 +18,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject, QStringList
+from ..QtCore import Qt, QList, QObject, QStringList
 from ..QtWidgets import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -108,6 +111,25 @@ class QDesignerFormWindowInterface(QWidget):
     to fill as a memoryview for the call alone; a number Qt takes back
     through its address it gives back after its result. See
     'CuteMixin._turnHanded'.
+  - 'simplifySelection' is written by hand on 2026-12-12: Qt hands the
+    widgets to change in place, as 'QList<QWidget *> *', and such a class
+    writes 'simplifySelection(self, widgets)', handed Qt's list as a
+    'QList[QWidget]' for the call alone, and giving back the list Qt is to
+    hold: that one, another 'QList[QWidget]', or a list or tuple of
+    QWidget. The Cute++ class copies it into Qt's list.
+  - Such a class cannot write 'resourceSet' or 'setResourceSet' anew, and
+    is refused when it does, as '__virtual_left_out__' says: both name
+    'QtResourceSet', a class of Qt Designer's private header
+    'qtresourcemodel_p.h', which Qt keeps out of its public API, and
+    cutienator covers that alone, since 2026-12-08. The Cute++ class takes
+    a Python function for each, handing the QtResourceSet as its address.
+    Two roads would cover them, neither taken: the address as a whole
+    number, as a Vulkan handle is one, 'memory' in
+    '__virtual_functions__' (a Python function could only keep it and give
+    it back); or a cute QtResourceSet on Qt's private header, which Qt's
+    public API alone rules out. Until then, on an object Python made,
+    Qt's 'resourceSet()' gives no object, and 'setResourceSet' does
+    nothing.
   """
 
   #  The enums Qt writes inside QDesignerFormWindowInterface, each a class in
@@ -292,11 +314,6 @@ class QDesignerFormWindowInterface(QWidget):
       'setResourceSet': (
           'void QDesignerFormWindowInterface::setResourceSet(QtResourceSet '
           '*)',
-      ),
-      'simplifySelection': (
-          'void '
-          'QDesignerFormWindowInterface::simplifySelection(QList<QWidget '
-          '*> *) const',
       ),
   }
 
@@ -552,6 +569,14 @@ class QDesignerFormWindowInterface(QWidget):
           ('_ZN28QDesignerFormWindowInterface10endCommandEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'simplifySelection': (
+          ('_ZNK28QDesignerFormWindowInterface17simplifySelectionEP5QListIP'
+           '7QWidgetE',
+           ('address', 'list', 'QList|QtWidgets:QWidget'),
+           (
+               ('address', 'list', 'QList|QtWidgets:QWidget'),
+           )),
       ),
       'emitSelectionChanged': (
           ('_ZN28QDesignerFormWindowInterface20emitSelectionChangedEv',
@@ -1675,15 +1700,21 @@ class QDesignerFormWindowInterface(QWidget):
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#endCommand
     """
 
-  @overload(object)
+  @overload(QList[QWidget])
   @abstract
-  def simplifySelection(self, widgets: object) -> None:
+  def simplifySelection(self, widgets: QList[QWidget]) -> QList[QWidget]:
     """
     Qt's 'void QDesignerFormWindowInterface::simplifySelection(QList<QWidget
     *> *widgets) const', an abstract method: a class built on
     QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
     worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    unwritten. Written by hand on 2026-12-12, in the shape Qt's call
+    hands over and takes back; see '__virtual_functions__'.
+
+    Qt hands the widgets selected, to simplify in place: Qt Designer's
+    own form window leaves out each one that lies inside another of them.
+    In Python they come in, and the list Qt is to hold goes back, as a
+    'QString &' Qt hands to change does.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
@@ -1691,12 +1722,17 @@ class QDesignerFormWindowInterface(QWidget):
     Parameters
     ----------
 
-    widgets : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    widgets : QList[QWidget]
+      Qt's list, for the call alone: Qt goes on using it, so it is neither
+      kept nor given to another thread.
+
+    Returns
+    -------
+
+    QList[QWidget]
+      The list Qt is to hold: 'widgets' itself, another 'QList[QWidget]',
+      or a list or tuple of QWidget, which the list is made of. Qt copies
+      it into its own.
     """
 
   @abstract

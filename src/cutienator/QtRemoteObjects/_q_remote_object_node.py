@@ -6,8 +6,10 @@ QRemoteObjectNode binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_keepForRemoting', '_refuseHandler', 'registerExternalSchema',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and '_madeSourceLocation',
+#  'remoteObjectAdded', 'remoteObjectRemoved', the docstring of 'acquire'
+#  and the class docstring, written by hand on 2026-12-12, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
-from . import QtRemoteObjects
+from .. import QtRemoteObjects
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Never, Optional, Tuple
@@ -58,14 +60,14 @@ class QRemoteObjectNode(QObject):
   -----------
 
   Every function of Qt's QRemoteObjectNode that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'connectToNode',
+  can call so far, 25 names in all: 'metaObject', 'tr', 'connectToNode',
   'addClientSideConnection', 'setName', 'instances', 'acquireDynamic',
   'acquireModel', 'registryUrl', 'setRegistryUrl', 'waitForRegistry',
   'registry', 'persistedStore', 'setPersistedStore', 'lastError',
   'heartbeatInterval', 'setHeartbeatInterval', 'registryUrlChanged',
   'persistedStoreChanged', 'error', 'heartbeatIntervalChanged', 'timerEvent',
-  'registerExternalSchema'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'registerExternalSchema', 'remoteObjectAdded', 'remoteObjectRemoved'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,12 +78,6 @@ class QRemoteObjectNode(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectNode::~QRemoteObjectNode()': the destructor: Python
     never removes a C++ QRemoteObjectNode.
-  - Qt's 'void QRemoteObjectNode::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
-    which has no cute class yet.
-  - Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -103,8 +99,13 @@ class QRemoteObjectNode(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectNode that has no cute function yet,
-    'remoteObjectAdded', 'remoteObjectRemoved', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'acquire', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
+  - The signals 'remoteObjectAdded' and 'remoteObjectRemoved' hand over
+    Qt's QRemoteObjectSourceLocation, a pair, which is a tuple (name, info)
+    in Python: 'node.remoteObjectAdded.emit(("Thing", info))', written by
+    hand. A function connected to the signal gets the tuple (name, info);
+    see 'Signal._makeLocationReader'.
   - 'registerExternalSchema', taking a handler Qt keeps, is written by hand
     on a ritual written by hand: 'node.registerExternalSchema("myschema",
     handler)', the handler any callable taking a QUrl. Python holds it as
@@ -983,13 +984,38 @@ class QRemoteObjectNode(QObject):
   @staticmethod
   def acquire(*__, **_) -> Never:
     """
-    Qt's 'QRemoteObjectNode::acquire': a template: a pattern and no single
-    function.
+    Qt's 'template <class ObjectType> ObjectType
+    *QRemoteObjectNode::acquire(const QString &name = QString())': a function
+    template whose whole body is 'new ObjectType(this, name)', for a replica
+    class repc writes from a '.rep' file. That constructor is private in
+    every such class, and QRemoteObjectNode is its friend, so a ritual
+    calling Qt's public 'acquire<T>(name)' reaches it within Qt's public API.
+    The hand version, taken out on 2026-12-08, called the private constructor
+    itself. What is missing is the class T: Python has no class repc wrote.
+    'acquireDynamic(name)' gives a replica of any source by its name, and
+    'acquireModel(name)' one of a model. The road: for each replica class,
+    the C++ repc writes of it in a ritual file, with a ritual calling
+    'node->acquire<T>(name)', and a cute class of it; then 'acquire(name,
+    ReplicaClass)', the class after the value as C++ writes it in angle
+    brackets.
     """
     raise NotImplementedError(
         "'QRemoteObjectNode.acquire' has no cute function yet. Qt's "
-        "'QRemoteObjectNode::acquire': a template: a pattern and no single "
-        "function.")
+        "'template <class ObjectType> ObjectType "
+        "*QRemoteObjectNode::acquire(const QString &name = QString())': a "
+        "function template whose whole body is 'new ObjectType(this, "
+        "name)', for a replica class repc writes from a '.rep' file. That "
+        "constructor is private in every such class, and QRemoteObjectNode "
+        "is its friend, so a ritual calling Qt's public 'acquire<T>(name)' "
+        "reaches it within Qt's public API. The hand version, taken out on "
+        "2026-12-08, called the private constructor itself. What is missing "
+        "is the class T: Python has no class repc wrote. "
+        "'acquireDynamic(name)' gives a replica of any source by its name, "
+        "and 'acquireModel(name)' one of a model. The road: for each "
+        "replica class, the C++ repc writes of it in a ritual file, with a "
+        "ritual calling 'node->acquire<T>(name)', and a cute class of it; "
+        "then 'acquire(name, ReplicaClass)', the class after the value as "
+        "C++ writes it in angle brackets.")
 
   def registerExternalSchema(self, schema: str, handler: Callable) -> None:
     """
@@ -1049,27 +1075,117 @@ class QRemoteObjectNode(QObject):
         lambda address: (QUrl._cuteOwning(address),), schema)
 
   @staticmethod
-  def remoteObjectAdded(*__, **_) -> Never:
+  def _madeSourceLocation(location: Any) -> int:
     """
-    Qt's 'void QRemoteObjectNode::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectNode.remoteObjectAdded' has no cute function yet. "
-        "Qt's 'void QRemoteObjectNode::remoteObjectAdded(const "
-        "QRemoteObjectSourceLocation &a0)': names "
-        "'QRemoteObjectSourceLocation', which has no cute class yet.")
+    Gives the address of a new C++ QRemoteObjectSourceLocation, Qt's
+    QPair<QString, QRemoteObjectSourceLocationInfo>, made of the tuple
+    (name, info) Python stands it for, on the ritual
+    'ritual_cute_ro_source_location_make', written by hand on 2026-12-12.
+    The caller removes it with 'ritual_cute_ro_source_location_drop'. Each
+    function of QRemoteObjectNode and of QRemoteObjectRegistry taking a
+    QRemoteObjectSourceLocation hands it on so.
 
-  @staticmethod
-  def remoteObjectRemoved(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    location : Any
+      A tuple or a list of two: the name of the source, a str, and its
+      QRemoteObjectSourceLocationInfo, which Qt copies.
+
+    Raises
+    ------
+
+    TypeException
+      'location' is no tuple or list, its name no str, or its info no
+      QRemoteObjectSourceLocationInfo.
+
+    TypeError
+      'location' holds other than two things.
     """
-    Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
-    which has no cute class yet.
+    from worktoy.waitaminute import TypeException
+    from . import QRemoteObjectSourceLocationInfo
+    if not isinstance(location, (tuple, list)):
+      raise TypeException('location', location, tuple, list)
+    if len(location) != 2:
+      infoSpec = """A QRemoteObjectSourceLocation is a pair, a tuple (name,
+      info) of two things; the one given holds %d."""
+      raise TypeError(' '.join((infoSpec % len(location)).split()))
+    name, info = location
+    if not isinstance(name, str):
+      raise TypeException('name', name, str)
+    if not isinstance(info, QRemoteObjectSourceLocationInfo):
+      raise TypeException('info', info, QRemoteObjectSourceLocationInfo)
+    return Rituals.callFrom(
+        'QtRemoteObjects', 'ritual_cute_ro_source_location_make', name,
+        CuteMixin._valueOf(info))
+
+  def remoteObjectAdded(self, location: Tuple[str, Any]) -> None:
     """
-    raise NotImplementedError(
-        "'QRemoteObjectNode.remoteObjectRemoved' has no cute function yet. "
-        "Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const "
-        "QRemoteObjectSourceLocation &a0)': names "
-        "'QRemoteObjectSourceLocation', which has no cute class yet.")
+    Calls Qt's 'void QRemoteObjectNode::remoteObjectAdded(const
+    QRemoteObjectSourceLocation &a0)', the function emitting the signal of
+    that name, as 'node.remoteObjectAdded.emit(location)' calls it. Written
+    by hand on 2026-12-12: Qt's QRemoteObjectSourceLocation, a
+    QPair<QString, QRemoteObjectSourceLocationInfo>, is a tuple (name, info)
+    in Python, made into the pair Qt takes for the call alone; see
+    '_madeSourceLocation'.
+
+    A function connected to the signal gets the tuple (name, info), the
+    info a copy of its own, read by the rituals
+    'ritual_cute_ro_source_location_name' and
+    'ritual_cute_ro_source_location_info' (written by hand on 2026-12-12, in
+    the ritual file of QRemoteObjectNode); see 'Signal._makeLocationReader'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectnode.html#remoteObjectAdded
+
+    Parameters
+    ----------
+
+    location : Tuple[str, QRemoteObjectSourceLocationInfo]
+      The name of the source and where it is, Qt's pair as a tuple. Any
+      other value is refused before C++; see '_madeSourceLocation'.
+    """
+    address = QRemoteObjectNode._madeSourceLocation(location)
+    try:
+      #  void QRemoteObjectNode::remoteObjectAdded(const
+      #      QRemoteObjectSourceLocation &a0)
+      self.uglySide.call(
+          'ritual_ZN17QRemoteObjectNode17remoteObjectAddedERKSt4pairI7QStri'
+          'ng31QRemoteObjectSourceLocationInfoE',
+          address,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtRemoteObjects', 'ritual_cute_ro_source_location_drop', address)
+
+  def remoteObjectRemoved(self, location: Tuple[str, Any]) -> None:
+    """
+    Calls Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const
+    QRemoteObjectSourceLocation &a0)', the function emitting the signal of
+    that name, as 'node.remoteObjectRemoved.emit(location)' calls it.
+    Written by hand on 2026-12-12, as 'remoteObjectAdded'. A function
+    connected to the signal gets the tuple (name, info); see
+    'Signal._makeLocationReader'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectnode.html#remoteObjectRemoved
+
+    Parameters
+    ----------
+
+    location : Tuple[str, QRemoteObjectSourceLocationInfo]
+      The name of the source and where it was, Qt's pair as a tuple. Any
+      other value is refused before C++; see '_madeSourceLocation'.
+    """
+    address = QRemoteObjectNode._madeSourceLocation(location)
+    try:
+      #  void QRemoteObjectNode::remoteObjectRemoved(const
+      #      QRemoteObjectSourceLocation &a0)
+      self.uglySide.call(
+          'ritual_ZN17QRemoteObjectNode19remoteObjectRemovedERKSt4pairI7QSt'
+          'ring31QRemoteObjectSourceLocationInfoE',
+          address,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtRemoteObjects', 'ritual_cute_ro_source_location_drop', address)

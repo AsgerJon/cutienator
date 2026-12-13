@@ -105,20 +105,20 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     """Gives a recipe that is done at once, with success or with an
     error: a task giving 'ok', in a group with a cancel by a signal
     nothing emits."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     task = QtTaskTree.QSyncTask(lambda: ok)
     return self._orSkip(lambda: task.withCancel(lambda: self.never.fired))
 
   def _slow(self, go: Any) -> Any:
     """Gives a recipe that is done when 'go' emits 'fired'."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     task = QtTaskTree.QSyncTask(lambda: True)
     return self._orSkip(lambda: task.withAccept(lambda: go.fired))
 
   def _runners(self) -> List[Tuple[Any, Callable]]:
     """Gives a new runner of each of the three classes, with its 'start'
     or 'enqueue'."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     single = QtTaskTree.QSingleTaskTreeRunner()
     parallel = QtTaskTree.QParallelTaskTreeRunner()
     sequential = QtTaskTree.QSequentialTaskTreeRunner()
@@ -134,7 +134,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     recipe is a Group, the handlers fit, callDone is a CallDone."""
     from worktoy.waitaminute import TypeException
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Group, Flag = QtTaskTree.Group, QtTaskTree.CallDoneFlag
     recipe = Group.__new__(Group)
     for runner, run in self._runners():
@@ -159,7 +159,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     """'groupHandler' takes a GroupHandler alone, refused before Qt
     otherwise."""
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     GroupItem = QtTaskTree.GroupItem
     for wrong in ((), (None,), (5,), (GroupItem.TaskHandler(),),
                   (GroupItem.GroupHandler(), 5)):
@@ -173,7 +173,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
   def test_group_handler(self) -> None:
     """'groupHandler' gives a new GroupItem Python owns and removes, as
     many times as asked."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     GroupItem = QtTaskTree.GroupItem
     handler = GroupItem.GroupHandler()
     self._orSkip(lambda: setattr(
@@ -200,7 +200,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     of whose three members are zero."""
     from cutienator.cute import CuteMixin
     from cutienator.occult import Rituals
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     first, second = QtTaskTree.ExecutableItem(), QtTaskTree.ExecutableItem()
     nothing = ctypes.create_string_buffer(3 * ctypes.sizeof(ctypes.c_void_p))
     then = self._orSkip(lambda: Rituals.callFrom(
@@ -220,7 +220,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     body; 'nextCondition' the condition of the 'ElseIf'; each a copy
     Python owns, sharing the data of what was given, as C++ copies
     do."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     item, first, second = self._elseIfItem()
     branches = self._orSkip(item.conditions)
     self.assertIsInstance(branches, list)
@@ -251,7 +251,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     tree about to start and the done handler with the task tree and the
     DoneWith; None is no handler; the done handler is called for what
     callDone names."""
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Flag, DoneWith = QtTaskTree.CallDoneFlag, QtTaskTree.DoneWith
     QTaskTree = QtTaskTree.QTaskTree
     good, bad = self._recipe(True), self._recipe(False)
@@ -299,7 +299,7 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     def fail(*args: Any) -> None:
       raise ValueError('raised by a handler')
 
-    from cutienator.QtTaskTree import QtTaskTree
+    from cutienator import QtTaskTree
     Flag = QtTaskTree.CallDoneFlag
     good = self._recipe(True)
     for runner, run in self._runners():

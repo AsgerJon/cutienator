@@ -1,7 +1,9 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost."
+    "QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost, save",
+    "ritual_cute_sensor_rates_size and ritual_cute_sensor_rate_at,",
+    "added by hand on 2026-12-12."
   ],
   "sigils": {
     "ritual_ZNK7QSensor10metaObjectEv": ["address", "address"],
@@ -104,6 +106,10 @@
     "ritual_ZNK7QSensor7backendEv": ["address", "address"],
     "ritual_take_QSensor": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSensor": ["address"],
-    "ritual_drop_QSensor__qrangelist": ["nothing", "address"]
+    "ritual_drop_QSensor__qrangelist": ["nothing", "address"],
+    "ritual_cute_sensor_rates_size": ["long long", "address"],
+    "ritual_cute_sensor_rate_at": [
+      "nothing", "address", "long long", "address"
+    ]
   }
 }

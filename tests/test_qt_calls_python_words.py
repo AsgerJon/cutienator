@@ -9,13 +9,14 @@ Qt calls it only from a platform plugin, on an object of its own, or as
 it loads a plugin, the test calls it through the ritual of the cute
 function, whose C++ call goes to the Cute++ class as Qt's would. They
 stand on the class files and ritual files the finishing class run brings
-in, and the target files Summon builds of them.
+in, and the target files Summon builds of them. The tests that stood on
+Qt's private API (QWindowSystemInterface, QPlatformPixmap), out since
+2026-12-08, are in archive/tests/removed_20261212.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-import ctypes
 import sys
 from typing import TYPE_CHECKING
 
@@ -44,13 +45,6 @@ class TestQtCallsPythonWords(BaseTest):
   def setUpClass(cls) -> None:
     """The application, which every QObject wants."""
     cls.app = _app()
-
-  def _needGui(self) -> None:
-    """Skips a test of a window where the application of the suite is
-    no QGuiApplication: an earlier module made a QCoreApplication."""
-    from cutienator.QtGui import QGuiApplication
-    if not isinstance(self.app, QGuiApplication):
-      self.skipTest('the application of this run is no QGuiApplication')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  'chars': QTranslator.translate   # # # # # # # # # # # # # # # # # # # #
@@ -95,80 +89,11 @@ class TestQtCallsPythonWords(BaseTest):
   #  'memory' and 'number given back': nativeEvent   # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_window_native_event(self) -> None:
-    """Qt's own QWindowSystemInterface.handleNativeEvent hands the event
-    to the nativeEvent a window of a program wrote, and gives on what it
-    gave back."""
-    self._needGui()
-    from cutienator.QtCore import QByteArray
-    from cutienator.QtGui import QWindow, QWindowSystemInterface
-
-    class Native(QWindow):
-      """A window that reads the native events Qt hands it."""
-
-      def __init__(self) -> None:
-        super().__init__()
-        self.seen = []  # type: List[Tuple[Any, ...]]
-
-      def nativeEvent(self, eventType: Any,
-                      message: Optional[int]) -> Tuple[bool, int]:
-        """Reads the first byte of the event at its address; stops one
-        whose first byte is 7, and gives Qt the result 4660 and that
-        byte."""
-        self.seen.append((bytes(eventType), message))
-        if message is None:
-          return False, 0
-        first = ctypes.c_uint8.from_address(message).value
-        return first == 7, 4660 + first
-    window = Native()
-    kind = QByteArray(b'xcb_generic_event_t')
-    event = (ctypes.c_uint8 * 4)(7, 1, 2, 3)
-    address = ctypes.addressof(event)
-    self.assertEqual(QWindowSystemInterface.handleNativeEvent(
-        window, kind, address), (True, 4667))
-    self.assertEqual(window.seen, [(b'xcb_generic_event_t', address)])
-    other = (ctypes.c_uint8 * 4)(8, 0, 0, 0)
-    stopped, _ = QWindowSystemInterface.handleNativeEvent(
-        window, kind, ctypes.addressof(other))
-    self.assertFalse(stopped)
-
-  def test_widget_native_event(self) -> None:
-    """Qt hands the native event of the window of a widget on to the
-    nativeEvent the widget of a program wrote."""
-    self._needGui()
-    from cutienator.QtCore import QByteArray
-    from cutienator.QtGui import QWindowSystemInterface
-    from cutienator.QtWidgets import QApplication, QWidget
-    if not isinstance(self.app, QApplication):
-      self.skipTest('the application of this run is no QApplication')
-
-    class Native(QWidget):
-      """A widget that reads the native events Qt hands it."""
-
-      def __init__(self) -> None:
-        super().__init__()
-        self.seen = []  # type: List[Tuple[Any, ...]]
-
-      def nativeEvent(self, eventType: Any,
-                      message: Optional[int]) -> Tuple[bool, int]:
-        """Reads the first byte of the event at its address; stops one
-        whose first byte is 7, and gives Qt the result 4660 and that
-        byte."""
-        self.seen.append((bytes(eventType), message))
-        if message is None:
-          return False, 0
-        first = ctypes.c_uint8.from_address(message).value
-        return first == 7, 4660 + first
-    widget = Native()
-    widget.winId()
-    window = widget.windowHandle()
-    self.assertIsNotNone(window)
-    kind = QByteArray(b'xcb_generic_event_t')
-    event = (ctypes.c_uint8 * 2)(7, 9)
-    address = ctypes.addressof(event)
-    self.assertEqual(QWindowSystemInterface.handleNativeEvent(
-        window, kind, address), (True, 4667))
-    self.assertEqual(widget.seen, [(b'xcb_generic_event_t', address)])
+  #  The tests of nativeEvent had Qt's QWindowSystemInterface call it,
+  #  out of Qt's public API since 2026-12-08: they are in
+  #  archive/tests/removed_20261212.py. The nativeEvent of a QWindow of
+  #  a program is called through the ritual of the cute function in
+  #  tests/test_gaps_20261212_gui.py, test_window_native_event.
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  'bytes' with its length taken as one argument: QTextCodec   # # # # # #
@@ -271,75 +196,6 @@ class TestQtCallsPythonWords(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  'bytes' with its length an argument of its own, and 'chars'   # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def test_pixmap_bytes_beside_length(self) -> None:
-    """'fromData' of a platform pixmap a program writes is handed the
-    bytes Qt hands, a copy of as many as the length beside them says,
-    the length itself, and the format, text as C has it, as 'str', in
-    the shape of the cute fromData(buffer, len, format, flags). Qt calls
-    it on a pixmap of its own platform alone, so the test calls it
-    through the ritual of the cute function, whose C++ call goes to the
-    Cute++ class, as Qt's would."""
-    self._needGui()
-    from cutienator.occult import Rituals
-    from cutienator.QtGui import QImage, QPlatformPixmap
-    ritual = ('ritual_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19'
-              'ImageConversionFlagEE')
-
-    class Pix(QPlatformPixmap):
-      """A platform pixmap that notes the data Qt hands it."""
-
-      def __init__(self) -> None:
-        super().__init__(QPlatformPixmap.PixelType.PixmapType, 77)
-        self.calls = []  # type: List[Tuple[Any, ...]]
-
-      def metric(self, metric: Any) -> int:
-        """No metric."""
-        return 0
-
-      def hasAlphaChannel(self) -> bool:
-        """No alpha channel."""
-        return False
-
-      def toImage(self) -> Any:
-        """An empty image."""
-        return QImage()
-
-      def paintEngine(self) -> Any:
-        """No engine."""
-        return None
-
-      def devicePixelRatio(self) -> float:
-        """One pixel to a pixel."""
-        return 1.0
-
-      def setDevicePixelRatio(self, scaleFactor: float) -> None:
-        """Keeps nothing."""
-
-      def resize(self, width: int, height: int) -> None:
-        """Keeps nothing."""
-
-      def fromImage(self, image: Any, flags: Any) -> None:
-        """Keeps nothing."""
-
-      def fill(self, color: Any) -> None:
-        """Keeps nothing."""
-
-      def fromData(self, buffer: bytes, length: int,
-                   format: Optional[str], flags: Any) -> bool:
-        """Notes what Qt handed."""
-        self.calls.append((buffer, length, format))
-        return True
-
-    pix = Pix()
-    data = ctypes.create_string_buffer(b'\x89PNG\x00rest', 10)
-    self.assertTrue(Rituals.callFrom(
-        'QtGui', ritual, pix.uglySide.getAddress(),
-        ctypes.addressof(data), 5, b'PNG', 0))
-    self.assertEqual(pix.calls, [(b'\x89PNG\x00', 5, 'PNG')])
-    self.assertTrue(Rituals.callFrom(
-        'QtGui', ritual, pix.uglySide.getAddress(), None, 0, None, 0))
-    self.assertEqual(pix.calls[-1], (b'', 0, None))
 
   def test_qml_types_chars(self) -> None:
     """'registerTypes' of a QML extension a program writes is handed the

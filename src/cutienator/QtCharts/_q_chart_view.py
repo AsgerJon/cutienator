@@ -4,7 +4,9 @@ QChartView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qchartview.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qchartview.h, Qt 6.12.0. Changes made here are lost, save
+#  'setRubberBand', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..occult import Rituals
 from ..QtWidgets import QGraphicsView, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMouseEvent, QResizeEvent
@@ -46,9 +48,10 @@ class QChartView(QGraphicsView):
   -----------
 
   Every function of Qt's QChartView that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'tr', 'rubberBand', 'chart',
+  call so far, 10 names in all: 'metaObject', 'tr', 'rubberBand', 'chart',
   'setChart', 'resizeEvent', 'mousePressEvent', 'mouseMoveEvent',
-  'mouseReleaseEvent'. It can be made from Python, in 2 ways; see '__init__'.
+  'mouseReleaseEvent', 'setRubberBand'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +62,6 @@ class QChartView(QGraphicsView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QChartView::~QChartView()': the destructor: Python never removes a
     C++ QChartView.
-  - Qt's 'void QChartView::setRubberBand(const RubberBands &rubberBands)':
-    names 'QChartView::RubberBands', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -80,9 +81,9 @@ class QChartView(QGraphicsView):
   - Qt tells when it has removed the C++ QChartView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QChartView that has no cute function yet,
-    'setRubberBand', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'setRubberBand' is written by hand: it takes the flags,
+    'QChartView.RubberBands', and hands Qt their number by its address, as
+    the ritual RitualGenerator writes takes it.
   """
 
   #  The enums Qt writes inside QChartView, each a class in here as in C++,
@@ -422,13 +423,31 @@ class QChartView(QGraphicsView):
       ritual = 'ritual_own_ZN10QChartView17mouseReleaseEventEP11QMouseEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
-  @staticmethod
-  def setRubberBand(*__, **_) -> Never:
+  @overload(RubberBands)
+  def setRubberBand(self, rubberBands: RubberBands) -> None:
     """
-    Qt's 'void QChartView::setRubberBand(const RubberBands &rubberBands)':
-    names 'QChartView::RubberBands', which has no cute class yet.
+    Calls Qt's 'void QChartView::setRubberBand(const RubberBands
+    &rubberBands)'. Written by hand on 2026-12-12: Qt takes the flags by
+    reference, and the ritual RitualGenerator writes takes them by their
+    address, 'const QChartView::RubberBands *'. It is called here with the
+    address of a C 'int' holding their number: a QFlags of
+    QChartView::RubberBand holds it in the four bytes of an 'int', or of an
+    'unsigned int', by the compiler, on every system.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchartview.html#setRubberBand
+
+    Parameters
+    ----------
+
+    rubberBands : RubberBands
+      Passed on as its number, as 'QChartView.RubberBand.RectangleRubberBand'
+      or a join of members.
     """
-    raise NotImplementedError(
-        "'QChartView.setRubberBand' has no cute function yet. Qt's 'void "
-        "QChartView::setRubberBand(const RubberBands &rubberBands)': names "
-        "'QChartView::RubberBands', which has no cute class yet.")
+    import ctypes
+    #  The flags as C++ keeps them, held here until the ritual has run.
+    number = ctypes.c_int(rubberBands.value)
+    #  void QChartView::setRubberBand(const RubberBands &rubberBands)
+    self.uglySide.call(
+        'ritual_ZN10QChartView13setRubberBandERK6QFlagsINS_10RubberBandEE',
+        ctypes.addressof(number),
+    )

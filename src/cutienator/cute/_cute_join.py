@@ -37,7 +37,9 @@ class CuteJoin:
     number of it. It is true where its number is not 0.
   - Its text names what was joined by '|', as
     '<CuteJoin>.AlignLeft|TextWordWrap'; one made by '&' or '^' is
-    shown by its number.
+    shown by its number, and so is such a join where it is joined on
+    by '|', as '<CuteJoin>.0x1001|TextExpandTabs': the text names
+    every bit the number holds.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,7 +77,15 @@ class CuteJoin:
     if first is None or second is None:
       return NotImplemented
     if sign == '|':
-      return cls(first[0] | second[0], first[1] + second[1])
+      words = []
+      for number, names in (first, second):
+        #  A part made by '&' or '^' has no names: its bits are named
+        #  by their number, so the text names every bit of the join.
+        if names or not number:
+          words.extend(names)
+        else:
+          words.append(hex(number))
+      return cls(first[0] | second[0], (*words,))
     if sign == '&':
       return cls(first[0] & second[0], ())
     if sign == '^':
@@ -108,7 +118,9 @@ class CuteJoin:
     return self.__join_value__
 
   def getNames(self) -> Tuple[str, ...]:
-    """Gives the names joined by '|', none for a join by '&' or '^'."""
+    """Gives the names joined by '|', with the number of a part made by
+    '&' or '^' among them, as '0x1001'; none for a join by '&' or
+    '^'."""
     return self.__join_names__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 from cutienator.occult import System
 
 from . import HeaderFolder, HeaderReader, Machine, RitualGenerator
+from .ritual_experts import ListExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Set, Tuple
@@ -73,11 +74,25 @@ class RitualTester:
      installed Qt; the compiler of that Qt is asked which hold. Any
      other ritual has to be there.
   4. Every ritual is named after a function the class really has, as
-     the record of the class has it.
+     the record of the class has it: the ritual of a function once more
+     with a list in the place of an address and a count, as
+     'ritual_listed_ZN8QPainter10drawPointsEPK7QPointFi', after that
+     function too. The ritual reading or writing a data member is named
+     after a data member the class has, as
+     'ritual_get_9QTextEdit14ExtraSelection6cursor', and so is every
+     reason given for one.
   5. Every function the header declares for the class is accounted
-     for: written, or not written with a reason. One more is expected
-     for a class C++ can copy that declares no destructor: the
-     destructor the compiler writes for it.
+     for: written, or not written with a reason. More are expected for
+     what the compiler writes itself: the destructor of a class C++ can
+     copy that declares none; the plain constructor of a class that
+     declares no constructor; the copying one of a class C++ can copy
+     that declares none. A data member is no function, and neither is
+     a function once more with a list: each such ritual counts nothing,
+     written or not. One not written is told from a function of the
+     header by nothing but its words, so the generator says which they
+     are ('RitualGenerator.getNotWrittenListed'): no more of them,
+     written or not, than the header has functions taking an address
+     and a count, and each an entry of those not written.
 
   What to expect
   --------------
@@ -136,6 +151,12 @@ class RitualTester:
       'CXXConstructorDecl', 'CXXDestructorDecl', 'CXXMethodDecl',
       'CXXConversionDecl', 'FunctionTemplateDecl',
   )
+  #  The words a reason for a data member is given in, as 'FieldExpert'
+  #  writes them, for the member itself or for the ritual reading or
+  #  writing it: 'the data member QTextCursor QTextEdit::ExtraSelection'
+  #  '::cursor'. The name of the member is the last word, after '::'.
+  __member_reason__ = re.compile(
+      r'^(?:(?:reads|writes) )?the data member .*::(\w*)$')
 
 
   #  Fallback Variables
@@ -467,7 +488,6 @@ class RitualTester:
     """Runs every check and keeps the faults found."""
     generator = self.getRitualGenerator()
     ritualFile = generator.getRitualFile()
-    className = generator.getClassName()
     self.__compiler_said__ = ''
     self.__offered_names__ = ()
     if not os.path.isfile(ritualFile):
@@ -506,43 +526,11 @@ class RitualTester:
           than the generator decided."""
           faults.append(' '.join((infoSpec % sigilFile).split()))
     written = generator.getWritten()
-    notWritten = generator.getNotWritten()
     names = [ritual['ritualName'] for ritual in written]
     for name in sorted({n for n in names if names.count(n) > 1}):
       infoSpec = """The generator wrote two rituals named '%s'."""
       faults.append(infoSpec % name)
-    counted, compilerNames = self._countFunctions(className)
-    #  Some kinds of ritual stand for no function of the header by
-    #  themselves: the one giving where a part of an object is, the one
-    #  handing a Python function over, those of a list or a map, the one
-    #  removing a held value Python got, and the one running just the
-    #  class's own function, which is named after that function.
-    apart = ('cast', 'take', 'own', 'list', 'map', 'drop',
-             'method list', 'smart helper', 'meta type')
-    for ritual in written:
-      name, kind = ritual['ritualName'], ritual['kind']
-      if kind in ('cast', 'take', 'list', 'map', 'drop', 'method list',
-                  'smart helper', 'meta type'):
-        continue
-      start = len('ritual_own') if kind == 'own' else len('ritual')
-      if name[start:] not in compilerNames:
-        infoSpec = """The ritual '%s' is named after no function the
-        class '%s' has."""
-        faults.append(' '.join((infoSpec % (name, className)).split()))
-    counting = [r for r in written if r['kind'] not in apart]
-    accounted = len(counting) + len(notWritten)
-    if accounted != counted:
-      infoSpec = """The header declares %d functions for the class '%s',
-      and the generator accounts for %d: %d written and %d not."""
-      info = infoSpec % (
-          counted, className, accounted, len(counting), len(notWritten),
-      )
-      answered = [' '.join(r['function'].split()) for r in counting]
-      answered.extend(' '.join(n.split()) for n, _ in notWritten)
-      twice = sorted({n for n in answered if answered.count(n) > 1})
-      if twice:
-        info = '%s Answered more than once: %s.' % (info, '; '.join(twice))
-      faults.append(' '.join(info.split()))
+    faults.extend(self._findAccountingFaults())
     returnCode, _, complained = self._run(*self.getCommand())
     self.__compiler_said__ = complained.strip()
     if returnCode:
@@ -689,21 +677,184 @@ class RitualTester:
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _findAccountingFaults(self) -> List[str]:
+    """
+    Gives the faults of checks 4 and 5, which look at the plans of the
+    generator and the record of the class, and compile nothing: each
+    ritual named after no function, or no data member, the class has,
+    each reason given for a data member the class lacks, and a count of
+    the functions accounted for that does not match the header.
+    """
+    generator = self.getRitualGenerator()
+    className = generator.getClassName()
+    written, notWritten = generator.getWritten(), generator.getNotWritten()
+    faults = []  # type: List[str]
+    counted, compilerNames = self._countFunctions(className)
+    memberNames = self._findMemberNames(className)
+    lengths = ''.join(self._findNamePieces(className))
+    fieldNames = {
+        'ritual_%s_%s%d%s' % (role, lengths, len(name), name)
+        for name in memberNames if name for role in ('get', 'set')}
+    listed = 'ritual_listed'
+    #  Some kinds of ritual stand for no function of the header by
+    #  themselves: the one giving where a part of an object is, the one
+    #  handing a Python function over, those of a list or a map, the one
+    #  removing a held value Python got, and the one running just the
+    #  class's own function, which is named after that function. Nor
+    #  does one reading or writing a data member, which is named after
+    #  that member, or one of a function once more with a list, which
+    #  is named after that function.
+    apart = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
+             'method list', 'smart helper', 'meta type')
+    for ritual in written:
+      name, kind = ritual['ritualName'], ritual['kind']
+      if kind in ('cast', 'take', 'list', 'map', 'drop', 'method list',
+                  'smart helper', 'meta type'):
+        continue
+      if kind == 'field':
+        if name not in fieldNames:
+          infoSpec = """The ritual '%s' is named after no data member the
+          class '%s' has."""
+          faults.append(' '.join((infoSpec % (name, className)).split()))
+        continue
+      start = len('ritual')
+      if kind == 'own':
+        start = len('ritual_own')
+      elif name.startswith(listed):
+        start = len(listed)
+      if name[start:] not in compilerNames:
+        infoSpec = """The ritual '%s' is named after no function the
+        class '%s' has."""
+        faults.append(' '.join((infoSpec % (name, className)).split()))
+    counting = [
+        r for r in written
+        if r['kind'] not in apart and not r['ritualName'].startswith(listed)]
+    twinsWritten = len([
+        r for r in written if r['ritualName'].startswith(listed)])
+    functionsNot = []  # type: List[Tuple[str, str]]
+    for entry in notWritten:
+      shown = entry[0]
+      matched = self.__member_reason__.match(' '.join(shown.split()))
+      if matched is None:
+        #  The very entry, which 'getNotWrittenListed' may give too.
+        functionsNot.append(entry)
+        continue
+      if matched.group(1) not in memberNames:
+        infoSpec = """The generator gives a reason for '%s', and the
+        class '%s' has no data member of that name."""
+        faults.append(' '.join((infoSpec % (shown, className)).split()))
+    #  A function once more with a list, not written, is told apart from
+    #  a function of the header by nothing but its words: the generator
+    #  says which entries they are, and they count nothing.
+    listedNot = generator.getNotWrittenListed()
+    if not isinstance(listedNot, tuple):
+      raise TypeException('listedNot', listedNot, tuple)
+    entries = {id(entry) for entry in notWritten}
+    for shown, _ in [e for e in listedNot if id(e) not in entries]:
+      infoSpec = """The generator gives '%s' as a function once more
+      with a list not written, and it is no entry of those not written
+      of the class '%s'."""
+      faults.append(' '.join((infoSpec % (shown, className)).split()))
+    pairs = self._countPairs(className)
+    if twinsWritten + len(listedNot) > pairs:
+      infoSpec = """The header declares %d functions for the class '%s'
+      that take an address and a count, and the generator gives %d
+      rituals of a function once more with a list: %d written and %d
+      not."""
+      info = infoSpec % (
+          pairs, className, twinsWritten + len(listedNot), twinsWritten,
+          len(listedNot))
+      faults.append(' '.join(info.split()))
+    left = {id(entry) for entry in listedNot}
+    functionsNot = [
+        entry for entry in functionsNot if id(entry) not in left]
+    accounted = len(counting) + len(functionsNot)
+    if counted != accounted:
+      infoSpec = """The header declares %d functions for the class '%s',
+      and the generator accounts for %d: %d written and %d not."""
+      info = infoSpec % (
+          counted, className, accounted, len(counting), len(functionsNot),
+      )
+      answered = [' '.join(r['function'].split()) for r in counting]
+      answered.extend(' '.join(n.split()) for n, _ in functionsNot)
+      twice = sorted({n for n in answered if answered.count(n) > 1})
+      if twice:
+        info = '%s Answered more than once: %s.' % (info, '; '.join(twice))
+      faults.append(' '.join(info.split()))
+    return faults
+
+  def _findNamePieces(self, className: str) -> List[str]:
+    """
+    Gives the words of the class name as the compiler writes them in its
+    own name of a function of the class, each with its length in front,
+    as ['9QTextEdit', '14ExtraSelection'], read from the tree and not
+    from the generator: a class in an anonymous namespace has that
+    namespace among them, as the compiler names it, '12_GLOBAL__N_1';
+    see 'DependencyTree.getAnonymousPlace'.
+    """
+    generator = self.getRitualGenerator()
+    tree = generator.getDependencyTree()
+    pieces = ['%d%s' % (len(word), word) for word in className.split('::')]
+    place = tree.getAnonymousPlace(className, generator.getPartName())
+    if place is not None:
+      pieces.insert(place, '12_GLOBAL__N_1')
+    return pieces
+
+  def _findMemberNames(self, className: str) -> Set[str]:
+    """Gives the name of each data member the record of the class has,
+    '' for one the compiler gives no name."""
+    generator = self.getRitualGenerator()
+    tree, partName = generator.getDependencyTree(), generator.getPartName()
+    record = tree.getClassRecord(className, partName)
+    return {
+        member.get('name', '') for member in record.get('inner', ())
+        if isinstance(member, dict) and member.get('kind') == 'FieldDecl'}
+
+  def _countPairs(self, className: str) -> int:
+    """Gives how many functions the header declares for the class that
+    take the address of objects of a class together with how many there
+    are, as 'drawPoints(const QPointF *points, int pointCount)': each
+    may have a ritual once more with a list; see
+    'ListExpert.findCounted'."""
+    generator = self.getRitualGenerator()
+    tree, partName = generator.getDependencyTree(), generator.getPartName()
+    record = tree.getClassRecord(className, partName)
+    kinds = ('CXXConstructorDecl', 'CXXDestructorDecl', 'CXXMethodDecl',
+             'CXXConversionDecl')
+    return len([
+        member for member in record.get('inner', ())
+        if isinstance(member, dict) and member.get('kind') in kinds
+        and not member.get('isImplicit') and ListExpert.findCounted(member)])
+
   def _countFunctions(self, className: str) -> Tuple[int, Set[str]]:
     """
     Reads the record of a class without the help of the generator, and
     gives how many functions the header declares for it, and the
     compiler's own name of each one that has such a name.
 
-    A class C++ can copy that declares no destructor counts one more:
-    the destructor the compiler writes for it, under the name the
-    compiler gives a destructor, as '_ZN5QSizeD1Ev' for 'QSize'.
+    The functions the compiler writes itself count as well, under the
+    name the compiler gives each: for a class C++ can copy that
+    declares no destructor, that destructor, as '_ZN5QSizeD1Ev' for
+    'QSize'; for a class that declares no constructor, the plain one
+    where the compiler can write it, as '_ZN9QTextEdit14ExtraSelection'
+    'C1Ev'; for a class C++ can copy that declares no constructor
+    copying an object, that one where the compiler writes it taking a
+    'const' object, as '_ZN6QColorC1ERKS_', whose 'S_' stands for the
+    class, written once already, and 'S0_' for a class in another, as
+    'QTextEdit::ExtraSelection'.
     """
     generator = self.getRitualGenerator()
     tree, partName = generator.getDependencyTree(), generator.getPartName()
     record = tree.getClassRecord(className, partName)
     count, compilerNames = 0, set()  # type: int, Set[str]
     declaresDestructor = False
+    pieces = self._findNamePieces(className)
+    lengths = ''.join(pieces)
+    data = record.get('definitionData') or dict()
+    ownName = className.split('::')[-1]
+    copying = re.compile(
+        r'^void \(const (?:[\w:]+::)?%s &\)' % re.escape(ownName))
+    constructors = []  # type: List[Record]
     for member in record.get('inner', ()):
       if member.get('kind') == 'FriendDecl':
         #  An operator Qt writes inside the class with 'friend' in front
@@ -726,15 +877,27 @@ class RitualTester:
       count += 1
       if member['kind'] == 'CXXDestructorDecl':
         declaresDestructor = True
+      if member['kind'] == 'CXXConstructorDecl':
+        constructors.append(member)
       if 'mangledName' in member:
         compilerNames.add(member['mangledName'])
     copyable = tree.getClassKey(className, partName) in (
         tree.getCopyableNames())
     if not declaresDestructor and copyable:
       count += 1
-      words = className.split('::')
-      lengths = ''.join('%d%s' % (len(word), word) for word in words)
       compilerNames.add('_ZN%sD1Ev' % lengths)
+    if not constructors and (data.get('defaultCtor') or dict()).get(
+        'exists'):
+      count += 1
+      compilerNames.add('_ZN%sC1Ev' % lengths)
+    copies = [
+        member for member in constructors
+        if copying.match(member.get('type', dict()).get('qualType', ''))]
+    hasConst = (data.get('copyCtor') or dict()).get('implicitHasConstParam')
+    if copyable and not copies and hasConst:
+      itself = 'S_' if len(pieces) == 1 else 'S%d_' % (len(pieces) - 2)
+      count += 1
+      compilerNames.add('_ZN%sC1ERK%s' % (lengths, itself))
     return count, compilerNames
 
   def _listOffered(self) -> Set[str]:

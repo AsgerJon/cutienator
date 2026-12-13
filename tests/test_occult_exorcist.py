@@ -519,6 +519,37 @@ class TestOccultExorcist(BaseTest):
         _SIZE, _EQUAL, _RITUAL_SIZE, _RITUAL_CLEAR,
     ))
 
+  def test_a_from_line_going_on_marks_no_copied_code(self) -> None:
+    """A line '//  from ' marks a piece of Qt's code where it begins a
+    comment, after an empty line or a line of code; one going on with
+    a comment, as the heading of 'q_ax_base.cpp' has it, marks none."""
+    lines = (
+        '//  Written by hand on 2026-11-25 from QtAxContainer/qaxbase.h,',
+        "//  from Qt's source. Kept as it is when the generator runs",  # 2
+        '#include <QtCore/qglobal.h>',  # 3
+        '#if defined(Q_OS_WIN)',  # 4
+        'struct OwnQAxBase : QAxBase {',  # 5
+        '};',  # 6
+        '',  # 7
+        '//  from src/a.cpp, line 1, as _Z1av',  # 8
+        'int a() { return 1; }',  # 9
+        '}  // namespace QtCutie',  # 10
+        '//  from src/b.cpp, line 2',  # 11
+        '//  from there, a comment going on',  # 12
+        'int b() { return 2; }',  # 13
+        '#endif',  # 14
+    )
+    exorcist = self._exorcist(lines)
+    copied = [i for i in exorcist.getItems() if i[0] == 'copied']
+    self.assertEqual(copied, [
+        ('copied', 'src/a.cpp, line 1, as _Z1av', 8, 10),
+        ('copied', 'src/b.cpp, line 2', 11, 14),
+    ])
+    blamed, unblamed = exorcist.readBlame(
+        '/w/q_cutie.cpp:5:1: error: no QAxBase', '/w/q_cutie.cpp')
+    self.assertEqual((blamed, unblamed),
+                     ([], ['q_cutie.cpp:5:1: error: no QAxBase']))
+
   def test_comments_before_no_function_are_passed_by(self) -> None:
     """A comment in a Cute class before no function makes no item."""
     exorcist = self._exorcist(_ODD)
@@ -640,6 +671,66 @@ class TestOccultExorcist(BaseTest):
     self.assertEqual(copy[6], '#endif')
     self.assertEqual(copy[4], '')
 
+  def test_the_copy_keeps_what_a_condition_goes_on_to(self) -> None:
+    """The lines an '#if' goes on to after a backslash stay with it,
+    as the Cute class of 'q_vulkan_window.cpp' has them; the lines a
+    '#define' goes on to go with their item."""
+    lines = (
+        '#include <QtCore/QtCore>',  # 1
+        '#if X',  # 2
+        '#endif',  # 3
+        'class CuteQCutie : public QCutie {',  # 4
+        '#if (QT_CONFIG(vulkan) && A) || \\',  # 5
+        '    B || \\',  # 6
+        '    defined(Q_QDOC)',  # 7
+        '  int x = 0;',  # 8
+        '#define CUTE_X \\',  # 9
+        '    1',  # 10
+        '#endif',  # 11
+        '};',  # 12
+        'int after = 1; \\',  # 13
+    )
+    exorcist = self._exorcist(lines)
+    cute, = exorcist.getItems()[-1:]
+    self.assertEqual(cute, ('cute class', 'CuteQCutie', 4, 12))
+    exorcist.drop(cute, 'refused')
+    copy = exorcist.getCopyText().split('\n')
+    for number in range(1, len(lines) + 1):
+      with self.subTest(line=number):
+        if number in (4, 8, 9, 10, 12):
+          self.assertEqual(copy[number - 1], '')
+        else:
+          self.assertEqual(copy[number - 1], lines[number - 1])
+
+  def test_the_copy_keeps_a_fixed_include_in_any_item(self) -> None:
+    """An '#include' never dropped stays when the item it lies in is
+    dropped or tried; another '#include' there goes."""
+    lines = (
+        '//  Written by hand.',  # 1
+        '',  # 2
+        '//  from src/corelib/cutie.cpp, line 3',  # 3
+        '#include <QtCore/qglobal.h>',  # 4
+        'int helper();',  # 5
+        '#include <QtCore/qtcore-config.h>',  # 6
+        '#if X',  # 7
+        '#include <QtCore/qcutie.h>',  # 8
+        '#endif',  # 9
+    )
+    exorcist = self._exorcist(lines)
+    copied = ('copied', 'src/corelib/cutie.cpp, line 3', 3, 9)
+    self.assertIn(copied, exorcist.getItems())
+    for dropped, tried in (((copied,), ()), ((), (copied,))):
+      with self.subTest(dropped=dropped, tried=tried):
+        exorcist.setRitualFile(exorcist.getRitualFile())
+        for item in dropped:
+          exorcist.drop(item, 'refused')
+        copy = exorcist.getCopyText(*tried).split('\n')
+        self.assertEqual(copy, [
+            '//  Written by hand.', '', '',
+            '#include <QtCore/qglobal.h>', '',
+            '#include <QtCore/qtcore-config.h>', '#if X', '', '#endif',
+        ])
+
   def test_the_copy_of_a_file_dropped_whole(self) -> None:
     """A file dropped whole gives empty lines, as many as it has."""
     exorcist = self._exorcist()
@@ -729,7 +820,8 @@ class TestOccultExorcist(BaseTest):
   def test_the_items_errors_are_blamed_on(self) -> None:
     """Each item an error points at, once, with the error's words and
     the ritual file's name; an error at no item, or at a fixed include,
-    is unblamed; one at an item dropped or tried is passed by."""
+    is unblamed; so is one of the copy at an item dropped or tried,
+    since leaving out more does not clear it."""
     exorcist = self._exorcist()
     exorcist.drop(_RITUAL_CLEAR, 'refused')
     compiled = '/w/q_cutie.exorcised.cpp'
@@ -754,7 +846,17 @@ class TestOccultExorcist(BaseTest):
     self.assertEqual(unblamed, [
         'q_cutie.cpp:1:1: error: at no item',
         'qglobal_p.h:3:1: error: in a fixed include',
+        'q_cutie.cpp:55:3: error: in a dropped ritual',
+        'q_cutie.cpp:41:3: error: in a tried one',
     ])
+
+  def test_an_error_of_the_ritual_file_at_a_dropped_item(self) -> None:
+    """An error of the ritual file itself at an item dropped is passed
+    by: the copy leaves that item out."""
+    exorcist = self._exorcist()
+    exorcist.drop(_RITUAL_CLEAR, 'refused')
+    said = '/w/q_cutie.cpp:55:3: error: in a dropped ritual'
+    self.assertEqual(exorcist.readBlame(said, '/w/q_cutie.cpp'), ([], []))
 
   def test_blaming_the_compiler_drops_the_items(self) -> None:
     """Each item blamed is dropped; it says whether one was."""
@@ -826,6 +928,37 @@ class TestOccultExorcist(BaseTest):
       with self.subTest(referrer=referrer):
         self.assertEqual(exorcist._findReferrer(referrer), item)
 
+  def test_the_ritual_a_lambda_lies_in(self) -> None:
+    """What a linker names inside a ritual, as a lambda it makes, is
+    the ritual, as each linker names it; inside no ritual it is none."""
+    exorcist = self._exorcist()
+    size = 'ritual_ZNK6QCutie4sizeEv'
+    for referrer, item in (
+        ('%s::$_0::operator()(QStringView) const' % size, _RITUAL_SIZE),
+        ('_%s::$_0::operator()(QStringView) const' % size, _RITUAL_SIZE),
+        ('%s::{lambda(QStringView)#1}::operator()(QStringView) const'
+         % size, _RITUAL_SIZE),
+        ('std::_Function_handler<bool (QStringView), %s::$_0>::'
+         '_M_invoke(std::_Any_data const&, QStringView&&)' % size,
+         _RITUAL_SIZE),
+        ("public: bool __cdecl `%s'::`2'::<lambda_1>::operator()(class "
+         "QStringView)const " % size, _RITUAL_SIZE),
+        ('"public: bool __cdecl `%s\'::`2\'::<lambda_1>::operator()'
+         '(void)const " (??R<lambda_1>@?1??%s@@9@QEBA_NXZ)' % (
+             size, size), _RITUAL_SIZE),
+        ('_ZZ%d%sENK3$_0clE11QStringView' % (len(size), size),
+         _RITUAL_SIZE),
+        ('__ZZ%d%sENK3$_0clEv' % (len(size), size), _RITUAL_SIZE),
+        ('ritual_gone::$_0::operator()() const', None),
+        ('QCutie::ritual_x::f()', None),
+    ):
+      with self.subTest(referrer=referrer):
+        self.assertEqual(exorcist._findReferrer(referrer), item)
+    for said in ('CutieHelper::help()', 'ritual_ZN6QCutie5clearEv',
+                 '_ZN11CutieHelper4helpEv', '_ZZ4mainE1x'):
+      with self.subTest(said=said):
+        self.assertIsNone(Exorcist._readEnclosingRitual(said))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  BLAMING THE LINKER   # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -869,3 +1002,13 @@ class TestOccultExorcist(BaseTest):
     self.assertIs(exorcist.blameLinker([
         (None, 'vtable for QCutie', 'undefined')]), False)
     self.assertEqual(exorcist.getDropped(), {})
+
+  def test_blaming_the_linker_for_a_lambda(self) -> None:
+    """A lambda of a ritual needing what no library offers drops that
+    ritual alone, not the whole file."""
+    exorcist = self._exorcist()
+    found = exorcist.blameLinker([(
+        'ritual_ZN6QCutie5clearEv::$_0::operator()() const',
+        'QCutie::gone()', 'undefined')])
+    self.assertIs(found, True)
+    self.assertEqual([*exorcist.getDropped()], [_RITUAL_CLEAR])

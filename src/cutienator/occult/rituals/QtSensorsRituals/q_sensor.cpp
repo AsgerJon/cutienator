@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost.
+//  QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_sensor_rates_size and ritual_cute_sensor_rate_at, written by
+//  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtSensors/qsensor.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -668,4 +670,27 @@ const QMetaObject *ritual_method_list_QSensor() {
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QSensor__qrangelist(qrangelist *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-12, for QSensor.availableDataRates: the
+//  number of ranges in the qrangelist 'availableDataRates' gave. Python
+//  reads the list range by range, as no cute QList holds a QPair, and
+//  removes it with ritual_drop_QSensor__qrangelist.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_sensor_rates_size(const qrangelist *list) {
+  return list->size();
+}
+
+//  Written by hand on 2026-12-12, for QSensor.availableDataRates: the range
+//  at 'index' of the qrangelist 'availableDataRates' gave, its first rate
+//  written at 'bounds' and its second after it, two of C's int, as Qt's
+//  qrange, a QPair<int, int>, holds them.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_sensor_rate_at(
+    const qrangelist *list,
+    long long index,
+    int *bounds) {
+  const qrange &range = list->at(index);
+  bounds[0] = range.first;
+  bounds[1] = range.second;
 }

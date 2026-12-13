@@ -4,7 +4,8 @@
 //  generator runs again.
 //  Edited by hand on 2026-12-08 (Qt's public API alone):
 //  ritual_cute_string_encoder_encode, for QStringEncoder.encode, on Qt's
-//  public encode.
+//  public encode. Edited by hand on 2026-12-12:
+//  ritual_cute_string_encoder_finalize, for QStringEncoder.finalize.
 #include <QtCore/qstringconverter.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -133,6 +134,26 @@ QByteArray *ritual_cute_string_encoder_encode(
     QStringEncoder *self,
     const QString *in) {
   return new QByteArray(self->encode(QStringView(*in)));
+}
+
+//  Added by hand on 2026-12-12, for QStringEncoder.finalize: Qt's public
+//  'FinalizeResult QStringEncoder::finalize(char *out, qsizetype maxlen)',
+//  of which 'finalize()' is 'finalize(nullptr, 0)'. What it gives,
+//  'QStringConverter::FinalizeResultChar<char>', is a struct template with
+//  no cute class, so its three members are handed back one by one: 'next'
+//  as what the ritual gives, 'invalidChars' and 'error' written where
+//  Python says, 'error' as the number of its enum.
+extern "C" Q_DECL_EXPORT
+char *ritual_cute_string_encoder_finalize(
+    QStringEncoder *self,
+    char *out,
+    qsizetype maxlen,
+    qint16 *invalidChars,
+    quint8 *error) {
+  const QStringEncoder::FinalizeResult result = self->finalize(out, maxlen);
+  *invalidChars = result.invalidChars;
+  *error = static_cast<quint8>(result.error);
+  return result.next;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

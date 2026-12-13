@@ -4,7 +4,9 @@ QWebViewSettings binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebView/qwebviewsettings.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebView/qwebviewsettings.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', the class docstring, written by hand on 2026-12-12 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,6 +46,13 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWebViewSettings.
+  - 'doSetAttribute' and 'doTestAttribute', which Qt declares private and '=
+    0', stay in '__virtual_left_out__': Qt declares the constructor and the
+    destructor of QWebViewSettings private as well, for its friend
+    QWebViewSettingsPrivate alone, so no class of C++ can be built on it, and
+    so no Cute++ class can hand these two to Python. The settings of a
+    QWebView come from its 'settings()', Qt's own. The road: none in Qt's
+    public API. Written by hand on 2026-12-12.
   """
 
   #  The enums Qt writes inside QWebViewSettings, each a class in here as in

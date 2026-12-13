@@ -160,8 +160,18 @@ class SmartPointerExpert(TypeExpert):
 
   def _findSmart(self, written: str, plain: str) -> Optional[Record]:
     """Gives how the smart pointer crosses, or None where it is no smart
-    pointer to an object of a class with a cute class."""
+    pointer to an object of a class with a cute class. A second name
+    taken to be read only, as 'const Qt3DCore::QAspectJobPtr &', is
+    followed under the 'const' and '&': the compiler's records hold no
+    type behind such a reference."""
+    generator = self.getGenerator()
     split = self._splitTemplate(plain)
+    if split is None:
+      bare = CppText.stripReadOnly(plain.strip())
+      followed = generator._followAliases(bare)
+      if followed != bare and plain.strip().endswith(' &'):
+        plain = 'const %s &' % followed
+        split = self._splitTemplate(plain)
     if split is None:
       return None
     template, inner, tail = split
@@ -171,7 +181,6 @@ class SmartPointerExpert(TypeExpert):
     if tail == ' &' and not plain.strip().startswith('const '):
       #  A pointer Qt changes where it is: 'ReferenceExpert''s.
       return None
-    generator = self.getGenerator()
     inner = generator._followAliases(inner)
     tables = generator._getTypeTables()
     if inner not in tables['classes']:

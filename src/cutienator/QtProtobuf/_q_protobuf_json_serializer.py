@@ -5,15 +5,34 @@ QProtobufJsonSerializer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtProtobuf/qprotobufjsonserializer.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'serializeMessage', 'deserializeMessage', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QAbstractProtobufSerializer
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QByteArray, QByteArrayView
+  from . import QProtobufMessage
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QByteArrayView = WAIT['QByteArrayView']
+  QProtobufMessage = WAIT['QProtobufMessage']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QProtobufJsonSerializer(QAbstractProtobufSerializer):
@@ -99,6 +118,94 @@ class QProtobufJsonSerializer(QAbstractProtobufSerializer):
     return QAbstractProtobufSerializer.Error(self.uglySide.call(
         'ritual_ZNK23QProtobufJsonSerializer9lastErrorEv',
     ))
+
+  @overload(QProtobufMessage)
+  @overload(NoneType)
+  def serializeMessage(
+      self,
+      message: Optional[QProtobufMessage],
+  ) -> QByteArray:
+    """
+    Qt's 'QByteArray QProtobufJsonSerializer::serializeMessage(const
+    QProtobufMessage *message) const', the abstract method of
+    QAbstractProtobufSerializer filled in. Not a gap: Qt declares this
+    override private (qprotobufjsonserializer.h:28), and Qt calls its own,
+    from 'serialize'. It stands here so that worktoy makes objects of the
+    class. Written by hand on 2026-12-12.
+
+    Qt declares QProtobufJsonSerializer final: no class is built on it. Here
+    a class of a program built on it that writes 'serializeMessage' anew is
+    refused with 'NotImplementedError' as its object is made
+    ('CuteMixin._refuseLeftOut'), as no Cute++ class stands behind
+    QProtobufJsonSerializer.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractprotobufserializer.html#serializeMessage
+
+    Parameters
+    ----------
+
+    message : Optional[QProtobufMessage]
+      The message to serialize.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Always: a call from Python cannot reach Qt's private function. Call
+      'serialize', which calls it.
+    """
+    infoSpec = """Qt declares 'QByteArray
+    QProtobufJsonSerializer::serializeMessage(const QProtobufMessage
+    *message) const' private: Qt calls its own from 'serialize', which Python
+    calls, and no call from Python reaches it."""
+    raise NotImplementedError(' '.join(infoSpec.split()))
+
+  @overload(QProtobufMessage, QByteArrayView)
+  @overload(NoneType, QByteArrayView)
+  def deserializeMessage(
+      self,
+      message: Optional[QProtobufMessage],
+      data: QByteArrayView,
+  ) -> bool:
+    """
+    Qt's 'bool QProtobufJsonSerializer::deserializeMessage(QProtobufMessage
+    *message, QByteArrayView data) const', the abstract method of
+    QAbstractProtobufSerializer filled in. Not a gap: Qt declares this
+    override private (qprotobufjsonserializer.h:29), and Qt calls its own,
+    from 'deserialize'. It stands here so that worktoy makes objects of the
+    class. Written by hand on 2026-12-12.
+
+    Qt declares QProtobufJsonSerializer final: no class is built on it. Here
+    a class of a program built on it that writes 'deserializeMessage' anew is
+    refused with 'NotImplementedError' as its object is made
+    ('CuteMixin._refuseLeftOut'), as no Cute++ class stands behind
+    QProtobufJsonSerializer.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractprotobufserializer.html
+
+    Parameters
+    ----------
+
+    message : Optional[QProtobufMessage]
+      The message to fill.
+
+    data : QByteArrayView
+      The bytes to read.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Always: a call from Python cannot reach Qt's private function. Call
+      'deserialize', which calls it.
+    """
+    infoSpec = """Qt declares 'bool
+    QProtobufJsonSerializer::deserializeMessage(QProtobufMessage *message,
+    QByteArrayView data) const' private: Qt calls its own from 'deserialize',
+    which Python calls, and no call from Python reaches it."""
+    raise NotImplementedError(' '.join(infoSpec.split()))
 
   def lastErrorString(self) -> str:
     """

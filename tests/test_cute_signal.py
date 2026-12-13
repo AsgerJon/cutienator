@@ -10,10 +10,13 @@ from __future__ import annotations
 import ctypes
 import gc
 import sys
+import unittest
+import weakref
 from typing import TYPE_CHECKING
 from unittest import mock
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import MetaCute, Signal
@@ -23,12 +26,104 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
 
 def _makeApp() -> Any:
-  """Gives the QCoreApplication of the tests, made once."""
+  """Gives the application of the tests, made once: a QApplication,
+  which the menus and completers of 'TestCuteSignalWidgets' want, where
+  none was made before."""
   from cutienator.QtCore import QCoreApplication
   found = QCoreApplication.instance()
   if found is None:
-    found = QCoreApplication(sys.argv[:1])
+    from cutienator.QtWidgets import QApplication
+    found = QApplication(sys.argv[:1])
   return found
+
+
+def _removeLater() -> None:
+  """Runs the removals 'deleteLater' and Python's letting go of an
+  object have asked Qt for."""
+  from cutienator.QtCore import QCoreApplication, QEvent
+  gc.collect()
+  QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+
+
+#  What 'Rituals' says when a ritual is not built here yet, as opposed to
+#  one the compiler refused, one no sigil file lists, or a stub.
+NOT_BUILT = (
+    'is not offered by',
+    'which is not installed here',
+    'was not built here',
+    "between Qt's own '#if' lines",
+)
+
+#  The program 'test_no_slot_while_an_exception_is_kept' runs in a
+#  process of its own: a timer function raises while 'exec' runs, and a
+#  function connected to 'aboutToQuit' calls a ritual.
+KEPT_CHILD = '''
+import sys
+from cutienator.QtCore import QCoreApplication, QObject, QSize, QTimer
+from cutienator.cute import Signal
+from cutienator.occult import Rituals
+
+app = QCoreApplication(sys.argv[:1])
+calls = []
+
+
+def raiser():
+  raise ValueError('raised in a timer function')
+
+
+def onQuit():
+  calls.append(Rituals.hasKeptException())
+  QSize(1, 2).width()
+
+
+app.aboutToQuit.connect(onQuit)
+QTimer.singleShot(0, raiser)
+try:
+  app.exec()
+  print('exec returned', flush=True)
+except ValueError as exception:
+  print('exec raised', exception, flush=True)
+print('calls', len(calls), flush=True)
+print('kept at end', Rituals.hasKeptException(), flush=True)
+
+
+class Counter(QObject):
+  changed = Signal(int)
+
+
+seen = []
+counter = Counter()
+counter.changed.connect(seen.append)
+counter.changed.emit(7)
+print('after', seen, flush=True)
+'''
+
+
+def _isNotBuilt(exception: BaseException) -> bool:
+  """Says whether a NotImplementedError is that of a ritual not built
+  here yet, by the words of 'Rituals'; see 'NOT_BUILT'."""
+  return any(words in str(exception) for words in NOT_BUILT)
+
+
+def _runChild(code: str) -> Any:
+  """Runs a program of Python in a process of its own, offscreen, with
+  this cutienator found first, and gives what 'subprocess.run' gives,
+  its output and errors together in 'stdout'."""
+  import os
+  import subprocess
+  import cutienator
+  found = os.path.dirname(os.path.dirname(os.path.abspath(
+      cutienator.__file__)))
+  paths = [found] + [
+      os.path.abspath(each)
+      for each in os.environ.get('PYTHONPATH', '').split(os.pathsep)
+      if each]
+  env = dict(os.environ, PYTHONPATH=os.pathsep.join(paths))
+  env.setdefault('QT_QPA_PLATFORM', 'offscreen')
+  return subprocess.run(
+      [sys.executable, '-B', '-c', code], env=env,
+      stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+      universal_newlines=True, timeout=600)
 
 
 class TestCuteSignal(BaseTest):
@@ -114,14 +209,15 @@ class TestCuteSignal(BaseTest):
       self.Watched.destroyed.emit()
 
   def test_private_signal(self) -> None:
-    """A private signal of Qt connects; only its own class sends it,
-    so Python cannot (his decision of 2026-12-08)."""
+    """A private signal of Qt, which C++ lets its own class alone
+    send, is an eldritch signal: a program connects to it and emits it
+    (his word of 2026-12-13: emitting is using; before, from
+    2026-12-08, Python could not emit it)."""
     watched = self.Watched()
     watched.objectNameChanged.connect(lambda name: self.seen.append(name))
     watched.setObjectName('hej')
-    with self.assertRaises(NotImplementedError):
-      watched.objectNameChanged.emit('x')
-    self.assertEqual(self.seen, ['hej'])
+    watched.objectNameChanged.emit('x')
+    self.assertEqual(self.seen, ['hej', 'x'])
 
   def test_destroyed_hands_the_object(self) -> None:
     """'destroyed' hands over an object, or None."""
@@ -281,11 +377,27 @@ class TestCuteSignal(BaseTest):
         odd = Signal(set)
 
   def test_object_gone(self) -> None:
-    """A tied signal of an object Python let go of refuses."""
+    """A tied signal holds its object, as PySide6's does: the object
+    goes with the last signal read through it, and the signal emits
+    until then; a signal of an object Qt has removed refuses (finding 16
+    of the review of 2026-12-12)."""
     counter = self.Counter()
+    counter.changed.connect(self._note)
+    held = weakref.ref(counter)
     signal = counter.changed
     del counter
     gc.collect()
+    self.assertIsNotNone(held())
+    signal.emit(1)
+    self.assertEqual(self.seen, [(1,)])
+    del signal
+    gc.collect()
+    self.assertIsNone(held())
+    parent = self.QObject()
+    signal = self.Counter(parent).changed
+    parent.deleteLater()
+    del parent
+    _removeLater()
     with self.assertRaises(RuntimeError):
       signal.emit(1)
 
@@ -610,3 +722,729 @@ class TestCuteSignal(BaseTest):
     method = meta.method(meta.indexOfSignal('itemChanged(QStandardItem*)'))
     found = Signal._findPythonType(method.parameterType(0))
     self.assertIs(found, QStandardItem)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  The review of 2026-12-12
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_overload_chosen_by_types(self) -> None:
+    """A cute function of overloads is called in the longest form whose
+    types take what the signal hands over, as Qt picks a slot, and none
+    raises TypeError at 'connect' (finding 13)."""
+    from cutienator.QtCore import QObject, QTimer
+
+    class Clicky(QObject):
+      clicked = Signal(bool)
+      number = Signal(int)
+
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.seen = []  # type: List[Any]
+
+      @overload(float)
+      def half(self, value: float) -> None:
+        self.seen.append(value / 2)
+
+    clicky, timer = Clicky(), QTimer()
+    timer.setInterval(1000)
+    clicky.clicked.connect(timer.start)
+    clicky.clicked.emit(False)
+    self.assertTrue(timer.isActive())
+    self.assertEqual(timer.interval(), 1000)
+    timer.stop()
+    watched, other = self.Watched(), QTimer()
+    other.setInterval(500)
+    watched.objectNameChanged.connect(other.start)
+    watched.setObjectName('x')
+    self.assertTrue(other.isActive())
+    self.assertEqual(other.interval(), 500)
+    other.stop()
+    with self.assertRaises(TypeError):
+      watched.objectNameChanged.connect(timer.setInterval)
+    with self.assertRaises(TypeError):
+      clicky.clicked.connect(timer.setInterval)
+    clicky.number.connect(clicky.half)
+    clicky.number.emit(3)
+    self.assertEqual(clicky.seen, [1.5])
+    clicky.number.connect(timer.setTimerType)
+    clicky.number.emit(2)
+    self.assertIs(timer.timerType(), self.Qt.TimerType.VeryCoarseTimer)
+
+  def test_method_of_a_passing_object(self) -> None:
+    """A method of a QObject of a class of Qt read through a cute object
+    made for the read alone lasts as long as its C++ object (finding
+    14)."""
+    from cutienator.QtCore import QThread
+    before = QThread.currentThread().objectName()
+    watched = self.Watched()
+    try:
+      connection = watched.objectNameChanged.connect(
+          QThread.currentThread().setObjectName)
+      gc.collect()
+      watched.setObjectName('first')
+      self.assertEqual(QThread.currentThread().objectName(), 'first')
+      watched.setObjectName('second')
+      self.assertEqual(QThread.currentThread().objectName(), 'second')
+      self.assertTrue(connection)
+      self.assertTrue(watched.objectNameChanged.disconnect(
+          QThread.currentThread().setObjectName))
+    finally:
+      QThread.currentThread().setObjectName(before)
+
+  def test_destroyed_hands_no_new_object(self) -> None:
+    """'destroyed' hands over the cute object standing for the object Qt
+    removes, or None, never a new one around what is being removed
+    (finding 15)."""
+    seen = []  # type: List[Any]
+    gone = self.QObject()
+    gone.destroyed.connect(seen.append)
+    del gone
+    _removeLater()
+    self.assertEqual(seen, [None])
+    del seen[:]
+    parent = self.QObject()
+    child = self.QObject(parent)
+    child.destroyed.connect(seen.append)
+    parent.deleteLater()
+    _removeLater()
+    self.assertEqual(len(seen), 1)
+    self.assertIs(seen[0], child)
+    self.assertTrue(child.uglySide.isGone())
+
+  def test_one_line_forms(self) -> None:
+    """A signal read through a cute object made for the read alone
+    connects and disconnects in one line, and any cute object standing
+    for the sender finds its connections (finding 16)."""
+    from cutienator.QtCore import QThread
+    before = QThread.currentThread().objectName()
+    try:
+      QThread.currentThread().objectNameChanged.connect(self._note)
+      QThread.currentThread().setObjectName('one')
+      self.assertTrue(QThread.currentThread().objectNameChanged.disconnect(
+          self._note))
+      QThread.currentThread().setObjectName('two')
+      self.assertEqual(self.seen, [('one',)])
+      thread = QThread.currentThread()
+      thread.objectNameChanged.connect(self._note)
+      del thread
+      gc.collect()
+      again = QThread.currentThread()
+      self.assertTrue(again.objectNameChanged.disconnect(self._note))
+      self.assertFalse(again.objectNameChanged.disconnect())
+      again.setObjectName('three')
+      self.assertEqual(self.seen, [('one',)])
+    finally:
+      QThread.currentThread().objectNameChanged.disconnect(self._note)
+      QThread.currentThread().setObjectName(before)
+
+  def test_tied_by_identity(self) -> None:
+    """The signal of an object is that of the object itself, whatever its
+    '__eq__' and '__hash__' say (finding 50)."""
+
+    class Same(self.QObject):
+      changed = Signal(int)
+
+      def __eq__(self, other: Any) -> bool:
+        return isinstance(other, Same)
+
+      def __hash__(self) -> int:
+        return 7
+
+    class Unhashable(self.QObject):
+      changed = Signal(int)
+
+      def __eq__(self, other: Any) -> bool:
+        return self is other
+
+      __hash__ = None
+
+    first, second = Same(), Same()
+    self.assertIsNot(first.changed, second.changed)
+    second.changed.connect(self._note)
+    first.changed.emit(5)
+    self.assertEqual(self.seen, [])
+    second.changed.emit(6)
+    self.assertEqual(self.seen, [(6,)])
+    plain = Unhashable()
+    plain.changed.connect(self._note)
+    plain.changed.emit(7)
+    self.assertEqual(self.seen, [(6,), (7,)])
+
+  def test_forms_of_one_count(self) -> None:
+    """Forms of as many arguments are told apart by their types: a bare
+    signal of a program by the number of the form, the records of a
+    method by theirs (finding 51)."""
+
+    from cutienator.QtCore import QObject
+
+    class Thing(QObject):
+      derp = Signal()
+
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.seen = []  # type: List[Any]
+
+      @derp.connect
+      @overload(int)
+      def derpSlot(self, a: int) -> None:
+        self.seen.append(('int', a))
+
+      @derp.connect
+      @overload(str)
+      def derpSlot(self, a: str) -> None:
+        self.seen.append(('str', a))
+
+    thing = Thing()
+    thing.derp.emit(1)
+    thing.derp.emit('x')
+    self.assertEqual(thing.seen, [('int', 1), ('str', 'x')])
+
+  def test_signal_to_signal(self) -> None:
+    """A signal connected to the signal of an object emits it; the
+    connection ends with that object, and 'disconnect' takes the signal
+    (finding 52)."""
+
+    class Pair(self.QObject):
+      sig = Signal(int)
+      other = Signal(int)
+      text = Signal(str)
+
+    first, second = Pair(), Pair()
+    second.other.connect(self._note)
+    first.sig.connect(second.other)
+    first.sig.emit(4)
+    self.assertEqual(self.seen, [(4,)])
+    self.assertTrue(first.sig.disconnect(second.other))
+    first.sig.emit(5)
+    self.assertEqual(self.seen, [(4,)])
+    watched = self.Watched()
+    second.text.connect(self._note)
+    watched.objectNameChanged.connect(second.text)
+    watched.setObjectName('named')
+    self.assertEqual(self.seen, [(4,), ('named',)])
+    with self.assertRaises(TypeError):
+      first.sig.connect(second.text)
+    #  Its 'emit' is the signal itself, as in PySide6: the signal read
+    #  for it goes at once, and the connection stays.
+    first.sig.connect(second.other.emit)
+    gc.collect()
+    first.sig.emit(7)
+    self.assertEqual(self.seen[-1], (7,))
+    self.assertTrue(first.sig.disconnect(second.other.emit))
+    self.assertFalse(first.sig.disconnect(second.other))
+    first.sig.connect(second.other)
+    held = weakref.ref(second)
+    del second
+    _removeLater()
+    self.assertIsNone(held())
+    first.sig.emit(6)
+    self.assertEqual(self.seen, [(4,), ('named',), (7,)])
+
+  def test_form_in_brackets(self) -> None:
+    """The types in brackets name one form, by type or by the name of
+    the type of C++; 'connect', 'emit' and 'disconnect' then work on it
+    alone; a form the signal has not raises KeyError (finding 52)."""
+    counter = self.Counter()
+    one = counter.derp[int]
+    self.assertIsNot(one, counter.derp)
+    one.connect(self._note)
+    counter.derp.emit(1, 2)
+    counter.derp.emit(3)
+    self.assertEqual(self.seen, [(3,)])
+    self.assertEqual(counter.seen, [('two', 1, 2), ('one', 3)])
+    counter.derp['qlonglong', 'qlonglong'].connect(self._note)
+    counter.derp[int, int].emit(4, 5)
+    self.assertEqual(self.seen, [(3,), (4, 5)])
+    self.assertTrue(counter.derp[int].disconnect(self._note))
+    counter.derp.emit(6)
+    counter.derp.emit(7, 8)
+    self.assertEqual(self.seen, [(3,), (4, 5), (7, 8)])
+    with self.assertRaises(KeyError):
+      counter.derp[str]
+    with self.assertRaises(TypeError):
+      self.Counter.derp[int]
+
+  def test_unique_connection(self) -> None:
+    """'UniqueConnection' connects a function once to a form, and gives
+    an empty connection after; a type of connection is one of Qt
+    (finding 53)."""
+    counter = self.Counter()
+    unique = self.Qt.ConnectionType.UniqueConnection
+    first = counter.changed.connect(self._note, unique)
+    again = counter.changed.connect(self._note, unique)
+    self.assertTrue(first)
+    self.assertFalse(again)
+    counter.changed.emit(1)
+    self.assertEqual(self.seen, [(1,)])
+    joined = self.Qt.ConnectionType.DirectConnection | unique
+    self.assertFalse(counter.changed.connect(self._note, joined))
+    with self.assertRaises(TypeException):
+      counter.changed.connect(self._note, 7)
+
+  def test_none_and_object(self) -> None:
+    """None crosses a signal of a program as no object and as an empty
+    QVariant; an object of a class of Python alone is refused, as Qt
+    has no QVariant of it (finding 54)."""
+
+    class Carrier(self.QObject):
+      anything = Signal(object)
+      handed = Signal(self.QObject)
+
+    class Plain:
+      """No value of Qt."""
+
+    carrier = Carrier()
+    carrier.anything.connect(self._note)
+    carrier.handed.connect(self._note)
+    carrier.anything.emit(None)
+    carrier.anything.emit(5)
+    carrier.handed.emit(None)
+    self.assertEqual(self.seen, [(None,), (5,), (None,)])
+    with self.assertRaises(TypeError):
+      carrier.anything.emit(Plain())
+
+  def test_numbers_out_of_range(self) -> None:
+    """A number its type of C++ cannot hold raises OverflowError, never
+    crossing as another number (finding 55)."""
+    counter = self.Counter()
+    counter.changed.connect(self._note)
+    counter.changed.emit(2 ** 63 - 1)
+    counter.changed.emit(-2 ** 63)
+    for number in (2 ** 63, 2 ** 64 + 5, -2 ** 63 - 1):
+      with self.assertRaises(OverflowError):
+        counter.changed.emit(number)
+    self.assertEqual(self.seen, [(2 ** 63 - 1,), (-2 ** 63,)])
+    with self.assertRaises(OverflowError):
+      Signal._checkRange(2 ** 32, -2 ** 31, 2 ** 32 - 1, 'int')
+
+  def test_void_pointer_read_as_address(self) -> None:
+    """A 'void *' is handed over as its address, never copied as a value
+    (finding 79)."""
+    self.assertIs(Signal._findPythonType(31), int)
+    pointer = ctypes.c_void_p(0x1234)
+    argv = (ctypes.c_void_p * 2)(None, ctypes.addressof(pointer))
+    for given in (object, int):
+      read = Signal._makeReader(given, 31)
+      self.assertEqual(read(ctypes.addressof(argv), 1), 0x1234)
+    empty = ctypes.c_void_p(None)
+    argv[1] = ctypes.addressof(empty)
+    self.assertEqual(
+        Signal._makeReader(object, 31)(ctypes.addressof(argv), 1), 0)
+
+  def test_text_with_nul(self) -> None:
+    """Text crosses whole, a NUL in it too (finding 80)."""
+
+    class Texty(self.QObject):
+      text = Signal(str)
+
+    texty = Texty()
+    texty.text.connect(self._note)
+    texty.text.emit('a\x00b')
+    texty.text.emit('\u00e6\U0001f600')
+    self.assertEqual(self.seen, [('a\x00b',), ('\u00e6\U0001f600',)])
+    #  What a slot of a program gives back, put where Qt asked for it.
+    from cutienator.occult import Rituals
+    asked = Rituals.holdText('')
+    argv = (ctypes.c_void_p * 1)(asked)
+    Signal._giveBack(ctypes.addressof(argv), 10, 'c\x00d', str, 'texts')
+    self.assertEqual(Rituals.releaseText(asked), 'c\x00d')
+
+  @unittest.skipIf(sys.version_info < (3, 14), 'hints read on demand')
+  def test_function_with_unknown_hint(self) -> None:
+    """A function whose hint names nothing made connects, its hints left
+    unread, from Python 3.14 on (finding 82)."""
+    space = {}  # type: dict
+    source = ('def unknown(value: NothingNamedSo) -> None:\n'
+              '  seen.append(value)\n')
+    space['seen'] = self.seen
+    exec(compile(source, '<hinted>', 'exec', dont_inherit=True), space)
+    counter = self.Counter()
+    counter.changed.connect(space['unknown'])
+    counter.changed.emit(3)
+    self.assertEqual(self.seen, [3])
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  The verifier of group "signal", review of 2026-12-12
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_hold_with_no_sender_ends_with_its_object(self) -> None:
+    """The 'emit' of the signal of an object of a class of Qt, held with
+    no sender, as the D-Bus receiver holds it, ends with its cute object,
+    never read anew at an address no connection of Qt watches."""
+    from cutienator.QtCore import QTimer
+    timer = QTimer()
+    held = Signal._holdSlot(timer.objectNameChanged.emit)
+    self.assertIs(held().__self__._getTiedObject(), timer)
+    #  Its C++ object waits for its removal, and no cute object of it is
+    #  left: none is made anew around it.
+    del timer
+    gc.collect()
+    self.assertIsNone(held())
+    _removeLater()
+    watched = self.Watched()
+    held = Signal._holdSlot(watched.objectNameChanged.emit)
+    self.assertIs(held().__self__._getTiedObject(), watched)
+    del watched
+    gc.collect()
+    self.assertIsNone(held())
+
+  def test_connection_type_of_qt_alone(self) -> None:
+    """A join of members of another enum is no type of connection, nor
+    is a join by '&'; a join of two ways of calling is refused; a way
+    joined with 'UniqueConnection', or with 'AutoConnection', is one."""
+    counter = self.Counter()
+    kind, timer = self.Qt.ConnectionType, self.Qt.TimerType
+    for wrong in (timer.CoarseTimer | timer.VeryCoarseTimer,
+                  kind.QueuedConnection & kind.UniqueConnection,
+                  kind.QueuedConnection | timer.CoarseTimer, 2):
+      with self.assertRaises(TypeException):
+        counter.changed.connect(self._note, wrong)
+    with self.assertRaises(ValueError):
+      counter.changed.connect(
+          self._note, kind.DirectConnection | kind.QueuedConnection)
+    self.assertIsNone(Signal.__sender_records__.get(
+        (counter._addressAs('QObject'), 'changed'), None))
+    self.assertTrue(counter.changed.connect(
+        self._note, kind.DirectConnection | kind.UniqueConnection))
+    self.assertTrue(counter.changed.connect(
+        self.seen.append, kind.AutoConnection | kind.DirectConnection))
+    counter.changed.emit(1)
+    self.assertEqual(self.seen, [(1,), 1])
+
+  def test_unique_gives_the_new_connection(self) -> None:
+    """'connect' with 'UniqueConnection' of a function of two forms, one
+    connected already, gives the connection of the other, made now; an
+    empty one when both were connected."""
+    from cutienator.QtCore import QObject
+
+    class Receiver(QObject):
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.seen = []  # type: List[Any]
+
+      @overload(int, int)
+      def on(self, a: int, b: int) -> None:
+        self.seen.append((a, b))
+
+      @overload(int)
+      def on(self, a: int) -> None:
+        self.seen.append((a,))
+
+    counter, receiver = self.Counter(), Receiver()
+    unique = self.Qt.ConnectionType.UniqueConnection
+    self.assertTrue(counter.derp[int, int].connect(receiver.on, unique))
+    made = counter.derp.connect(receiver.on, unique)
+    self.assertTrue(made)
+    self.assertFalse(counter.derp.connect(receiver.on, unique))
+    counter.derp.emit(1, 2)
+    counter.derp.emit(3)
+    self.assertEqual(receiver.seen, [(1, 2), (3,)])
+    self.assertTrue(counter.derp.disconnect(made))
+    counter.derp.emit(4)
+    counter.derp.emit(5, 6)
+    self.assertEqual(receiver.seen, [(1, 2), (3,), (5, 6)])
+
+  def test_number_for_an_enum_is_a_member(self) -> None:
+    """A whole number a signal hands to a function taking a member of an
+    enum of Qt is that member; a number no member has raises
+    ValueError where Python was, never made a member."""
+    from cutienator.QtCore import QTimer
+    counter, timer = self.Counter(), QTimer()
+    counter.changed.connect(timer.setTimerType)
+    counter.changed.emit(2)
+    self.assertIs(timer.timerType(), self.Qt.TimerType.VeryCoarseTimer)
+    with self.assertRaises(ValueError) as caught:
+      counter.changed.emit(99)
+    self.assertIn('TimerType', str(caught.exception))
+    self.assertIs(timer.timerType(), self.Qt.TimerType.VeryCoarseTimer)
+
+  def test_standing_of_an_ugly_with_no_cute_object(self) -> None:
+    """'destroyed' hands None for an Ugly that was never given a cute
+    object, as for one whose cute object is gone."""
+    from cutienator.occult import Ugly
+    place = ctypes.create_string_buffer(8)
+    address = ctypes.addressof(place)
+    ugly = Ugly()
+    Ugly.__by_address__[address] = ugly
+    try:
+      self.assertIsNone(Signal._findStanding(address))
+    finally:
+      Ugly.__by_address__.pop(address, None)
+    self.assertIsNone(Signal._findStanding(address))
+
+  def test_widgets_in_a_process_of_its_own(self) -> None:
+    """Runs 'TestCuteSignalWidgets' in a process of its own where the
+    application here is no QApplication, as in a run of the whole
+    suite, and passes where it passes there."""
+    from cutienator.QtWidgets import QApplication
+    if isinstance(self.app, QApplication):
+      self.skipTest('TestCuteSignalWidgets runs in this process')
+    import os
+    import subprocess
+    import cutienator
+    found = os.path.dirname(os.path.dirname(os.path.abspath(
+        cutienator.__file__)))
+    paths = [found] + [
+        os.path.abspath(each)
+        for each in os.environ.get('PYTHONPATH', '').split(os.pathsep)
+        if each]
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(paths))
+    env.setdefault('QT_QPA_PLATFORM', 'offscreen')
+    #  The folder this module is found in by its name, as 'tests' for
+    #  'test_cute_signal', or the repository for 'tests.test_cute_signal'.
+    folder = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(__name__.count('.')):
+      folder = os.path.dirname(folder)
+    name = '%s.TestCuteSignalWidgets' % __name__
+    done = subprocess.run(
+        [sys.executable, '-B', '-m', 'unittest', '-v', name],
+        cwd=folder, env=env, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, universal_newlines=True, timeout=600)
+    self.assertEqual(done.returncode, 0, done.stdout[-4000:])
+    self.assertIn('\nOK', done.stdout)
+    if 'skipped' in done.stdout:
+      self.skipTest('the process of its own skipped: %s' % (
+          done.stdout.strip().splitlines()[-1]))
+
+  def test_no_slot_while_an_exception_is_kept(self) -> None:
+    """While 'Rituals.keepException' keeps an exception, no function
+    connected to a signal is called (its rule 2): 'exec' raises what a
+    timer function raised once, and a function on 'aboutToQuit' that
+    calls a ritual is not called, where it was called over and over,
+    each time meeting the kept exception, keeping it again and stopping
+    the loop anew (the verifier of group "rituals", review of
+    2026-12-12). Run in a process of its own, as 'exec' stops the loop
+    of the application. A function connected afterwards is called."""
+    done = _runChild(KEPT_CHILD)
+    self.assertEqual(done.returncode, 0, done.stdout[-4000:])
+    lines = done.stdout.splitlines()
+    self.assertEqual(
+        lines.count('exec raised raised in a timer function'), 1,
+        done.stdout[-4000:])
+    self.assertIn('calls 0', lines, done.stdout[-4000:])
+    self.assertIn('kept at end False', lines, done.stdout[-4000:])
+    self.assertIn('after [7]', lines, done.stdout[-4000:])
+
+  def test_source_location_read_as_a_tuple(self) -> None:
+    """QtRemoteObjects' pair QRemoteObjectSourceLocation, by either name
+    QMetaType gives it, is handed to Python as a tuple (name, info), read
+    by the rituals 'ritual_cute_ro_source_location_name' and
+    'ritual_cute_ro_source_location_info', never as the QVariantList
+    'CuteValue.findKind' takes a tuple for (gaps of 2026-12-12, group
+    sensors_remote). QtRemoteObjects need not be installed: the
+    meta-type and the rituals are stood in for."""
+    from cutienator.occult import Rituals
+    from cutienator.QtRemoteObjects import QRemoteObjectSourceLocationInfo
+    for name in ('std::pair<QString, QRemoteObjectSourceLocationInfo>',
+                 'QRemoteObjectSourceLocation'):
+      with self.subTest(name=name):
+        metaType = mock.MagicMock()
+        metaType.return_value.name.return_value = name
+        metaType.return_value.flags.return_value.value = 0
+        called = []  # type: List[Any]
+
+        def callFrom(part: str, ritual: str, *args: Any) -> Any:
+          called.append((part, ritual) + args)
+          if ritual.endswith('_name'):
+            return 'Thing'
+          return 0x5678
+
+        owning = mock.MagicMock(return_value='the info')
+        handed = (ctypes.c_void_p * 3)(None, 0x1234, None)
+        with mock.patch('cutienator.QtCore.QMetaType', metaType), (
+            mock.patch.object(Rituals, 'callFrom', callFrom)), (
+            mock.patch.object(
+                QRemoteObjectSourceLocationInfo, '_cuteOwning', owning)):
+          self.assertIs(Signal._findPythonType(0x10001), tuple)
+          for given in (tuple, object):
+            read = Signal._makeReader(given, 0x10001)
+            self.assertEqual(
+                read(ctypes.addressof(handed), 1), ('Thing', 'the info'))
+          with self.assertRaises(TypeError):
+            Signal._makeReader(int, 0x10001)
+        part = 'QtRemoteObjects'
+        self.assertEqual(called[:2], [
+            (part, 'ritual_cute_ro_source_location_name', 0x1234),
+            (part, 'ritual_cute_ro_source_location_info', 0x1234)])
+        owning.assert_called_with(0x5678)
+
+  def test_remote_object_added_to_a_function(self) -> None:
+    """A function of Python connected to 'QRemoteObjectNode.
+    remoteObjectAdded' gets the tuple (name, info) emitted. Skipped,
+    naming the ritual, where QtRemoteObjects or the rituals are not
+    built here."""
+    from cutienator.QtRemoteObjects import (
+        QRemoteObjectNode, QRemoteObjectSourceLocationInfo)
+    from cutienator.QtCore import QUrl
+    try:
+      node = QRemoteObjectNode()
+      info = QRemoteObjectSourceLocationInfo(
+          'Thing', QUrl('local:registry'))
+      seen = []  # type: List[Any]
+      node.remoteObjectAdded.connect(seen.append)
+      node.remoteObjectAdded.emit(('Thing', info))
+    except NotImplementedError as exception:
+      if not _isNotBuilt(exception):
+        raise
+      self.skipTest(str(exception))
+    self.assertEqual(len(seen), 1)
+    name, found = seen[0]
+    self.assertEqual(name, 'Thing')
+    self.assertIsInstance(found, QRemoteObjectSourceLocationInfo)
+    self.assertEqual(found.typeName, 'Thing')
+
+
+class TestCuteSignalWidgets(BaseTest):
+  """Signals of QtWidgets handing over objects and forms of one count,
+  which want a QApplication; skipped where another application was made
+  first in the run."""
+
+  @classmethod
+  def setUpClass(cls) -> None:
+    """The application, a QApplication."""
+    cls.app = _makeApp()
+    from cutienator.QtWidgets import QApplication
+    if not isinstance(cls.app, QApplication):
+      raise unittest.SkipTest(
+          'these tests need a QApplication, and another application '
+          'was made before them in this run')
+
+  def test_pointer_signal_to_overload(self) -> None:
+    """'QMenu.triggered' hands its QAction to a method with an
+    '@overload(QAction)' record (finding 13, the pointer signals)."""
+    from cutienator.QtCore import QObject
+    from cutienator.QtGui import QAction
+    from cutienator.QtWidgets import QMenu
+
+    class Handler(QObject):
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.seen = []  # type: List[Any]
+
+      @overload(QAction)
+      def onAction(self, action: QAction) -> None:
+        self.seen.append(action.text())
+
+    menu, handler = QMenu(), Handler()
+    action = menu.addAction('hello')
+    menu.triggered.connect(handler.onAction)
+    action.trigger()
+    self.assertEqual(handler.seen, ['hello'])
+
+  def test_completer_forms(self) -> None:
+    """'QCompleter.activated' of a QString or a QModelIndex: a method
+    with an '@overload(QModelIndex)' record connects the QModelIndex
+    form, and the types in brackets name one (findings 51 and 52)."""
+    from cutienator.QtCore import QModelIndex, QObject, QStringListModel
+    from cutienator.QtWidgets import QCompleter
+
+    class Receiver(QObject):
+      def __init__(self) -> None:
+        QObject.__init__(self)
+        self.seen = []  # type: List[Any]
+
+      @overload(QModelIndex)
+      def onIndex(self, index: QModelIndex) -> None:
+        self.seen.append(('index', index.row()))
+
+      @overload(str)
+      def onEither(self, text: str) -> None:
+        self.seen.append(('either', text))
+
+      @overload(QModelIndex)
+      def onEither(self, index: QModelIndex) -> None:
+        self.seen.append(('either', index.row()))
+
+    completer, receiver = QCompleter(), Receiver()
+    model = QStringListModel(['a', 'b'])
+    completer.activated.connect(receiver.onIndex)
+    completer.activated.emit(model.index(1, 0))
+    completer.activated.emit('text')
+    self.assertEqual(receiver.seen, [('index', 1)])
+    del receiver.seen[:]
+    completer.activated.disconnect()
+    completer.activated.connect(receiver.onEither)
+    completer.activated.emit('text')
+    completer.activated.emit(model.index(0, 0))
+    self.assertEqual(receiver.seen, [('either', 'text'), ('either', 0)])
+    completer.activated.disconnect()
+    seen = []  # type: List[Any]
+    completer.activated[str].connect(seen.append)
+    completer.activated['QModelIndex'].connect(
+        lambda index: seen.append(index.row()))
+    completer.activated.emit('typed')
+    completer.activated.emit(model.index(0, 0))
+    self.assertEqual(seen, ['typed', 0])
+    with self.assertRaises(KeyError):
+      completer.activated[int]
+
+  def test_emit_in_brackets(self) -> None:
+    """The 'emit' of a signal of Qt read with types in brackets takes the
+    arguments of that form alone, never emitting another form by their
+    types (the verifier of group "signal", review of 2026-12-12)."""
+    from cutienator.QtCore import QModelIndex, QStringListModel
+    from cutienator.QtWidgets import QCompleter
+    completer = QCompleter()
+    model = QStringListModel(['a', 'b'])
+    seen = []  # type: List[Any]
+    completer.activated[str].connect(seen.append)
+    completer.activated['QModelIndex'].connect(
+        lambda index: seen.append(index.row()))
+    with self.assertRaises(TypeError):
+      completer.activated[QModelIndex].emit('text')
+    with self.assertRaises(TypeError):
+      completer.activated[str].emit(model.index(1, 0))
+    self.assertEqual(seen, [])
+    completer.activated[QModelIndex].emit(model.index(1, 0))
+    completer.activated['QString'].emit('typed')
+    self.assertEqual(seen, [1, 'typed'])
+
+  def test_emit_in_brackets_takes_a_member_number(self) -> None:
+    """A bracketed 'emit' takes a whole number a member of the enum it
+    names has, as the plain 'emit' does (the verifier of the repair
+    round, review of 2026-12-12)."""
+    from cutienator.QtCore import Qt
+    from cutienator.QtWidgets import QToolBar
+    bar = QToolBar()
+    seen = []  # type: List[Any]
+    bar.orientationChanged.connect(seen.append)
+    bar.orientationChanged[Qt.Orientation].emit(2)
+    self.assertEqual(seen, [Qt.Orientation.Vertical])
+    with self.assertRaises(TypeError):
+      bar.orientationChanged[Qt.Orientation].emit(3)
+
+  def test_emit_in_brackets_takes_an_implicit_source(self) -> None:
+    """A bracketed 'emit' takes what the class it names is made of as
+    C++ would, by its '__implicit_from__', as the plain 'emit' does: a
+    QPersistentModelIndex where QModelIndex is named (the verifier of
+    the repair round, review of 2026-12-12)."""
+    from cutienator.QtCore import (
+        QModelIndex, QPersistentModelIndex, QStringListModel)
+    from cutienator.QtWidgets import QCompleter
+    completer = QCompleter()
+    model = QStringListModel(['a', 'b'])
+    seen = []  # type: List[Any]
+    completer.activated['QModelIndex'].connect(
+        lambda index: seen.append(index.row()))
+    persistent = QPersistentModelIndex(model.index(1, 0))
+    completer.activated[QModelIndex].emit(persistent)
+    self.assertEqual(seen, [1])
+    with self.assertRaises(TypeError):
+      completer.activated[str].emit(persistent)
+    self.assertEqual(seen, [1])
+
+  def test_hold_of_a_removed_child_ends(self) -> None:
+    """The 'emit' of the signal of a child Qt made, held with no sender
+    as the D-Bus receiver holds it, ends when its cute object goes,
+    never read anew at the address of a C++ object Qt has removed (the
+    verifier of group "signal", review of 2026-12-12)."""
+    from cutienator.QtWidgets import QMainWindow
+    window = QMainWindow()
+    bar = window.statusBar()
+    held = Signal._holdSlot(bar.messageChanged.emit)
+    del bar
+    gc.collect()
+    window.deleteLater()
+    del window
+    _removeLater()
+    self.assertIsNone(held())

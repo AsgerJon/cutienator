@@ -27,7 +27,10 @@ class RetakeExpert(RitualExpert):
   order, from 'tmp/keep/finish/gen/retake.py', which the finishing
   class run of 2026-12-01 used; RitualGenerator.retake calls it.
 
-  What it brings in, and nothing else:
+  A file no hand has worked on is written whole, anew, as
+  RitualGenerator writes it now (his decision of 2026-12-08; see
+  'retake'). Into a file a hand has worked on it brings, and nothing
+  else:
 
   1. The Cute++ class, where it now takes more functions over: its
      block, and the struct 'OwnX', are put in the place of the shipped
@@ -37,26 +40,39 @@ class RetakeExpert(RitualExpert):
      the block right above its first ritual, the lines pulling in what
      it names, its ritual handing a Python function over
      ('ritual_take_...') at the end of the file, and each of its
-     constructors written anew, to make an object of the Cute++ class;
-     not a file edited by hand.
+     constructors written anew, to make an object of the Cute++ class.
+     Neither in a file edited by hand: a hand may have changed its
+     Cute++ class, as that of 'QAxFactory'; the functions it would take
+     over more are named under 'keysLeft' instead.
   2. The constructors of a class whose abstract methods Python now
      writes, which the shipped file lacks. Not in a file edited by
      hand: a hand may have taken one out.
-  3. The rituals of a kind of list, set or map, and the method list,
-     that the shipped file lacks, at the end of the file.
-  4. A shipped ritual taking or giving a kind of 'NEW_KINDS', written
-     anew where RitualGenerator now writes it otherwise.
+  3. The rituals of a kind of list, set or map, the method list, and
+     those reading, making and removing the copies of shared pointers
+     Python holds, that the shipped file lacks, at the end of the file.
+  4. A shipped ritual taking or giving a kind of '__new_kinds__', or an
+     enum to be read only by reference, written anew, with its sigil,
+     where RitualGenerator now writes it otherwise; not one whose own
+     comment says a hand wrote or changed it, which stays and is named
+     under 'drifted'. Every other shipped ritual whose sigil
+     RitualGenerator writes otherwise now stays as well, and is named
+     there too: the class file calls it by the new sigil, and a hand may
+     call it by the shipped one.
   5. A whole ritual file, for a class inside another that declares it
      private or protected, where the repository ships none.
   6. The code taken from Qt's source that the rituals lean on, which
      the shipped file lacks; not in a file edited by hand.
 
-  It never removes anything, and never writes a text the compiler
-  refuses: where the compiler refuses what it would write, the shipped
-  file stays as it is. A file 'by_hand.txt' marks 'LEFT_OUT' is not
-  touched; one marked 'EDITED', or whose first comment says 'by hand',
-  is changed only as said above, and what it did says 'byHand', so that
-  each such file is looked over.
+  And it takes out, with their sigils, the rituals RitualGenerator now
+  leaves out of Qt's public API ('closed'), and the rituals of the
+  Cute++ class running just Qt's own function ('ritual_own_...') it no
+  longer writes.
+
+  It never writes a text the compiler refuses: where the compiler
+  refuses what it would write, the shipped file stays as it is. A file
+  'by_hand.txt' marks 'LEFT_OUT' is not touched; one marked 'EDITED',
+  or whose first comment says 'by hand', is changed only as said above,
+  and what it did says 'byHand', so that each such file is looked over.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -76,8 +92,15 @@ class RetakeExpert(RitualExpert):
   #  hand broke a long one: 'std::strcmp(\n key,\n "_ZN..." "...")'.
   __take_key__ = re.compile(r'std::strcmp\(\s*key,\s*((?:"[^"]*"\s*)+)\)')
   #  The kinds whose shipped rituals are written anew: a ritual of the
-  #  repository taking or giving one of them held the value whole.
-  __new_kinds__ = ('optional', 'path')
+  #  repository taking or giving one of them held the value whole, as
+  #  that of a shared pointer taken with no guard for no address, or
+  #  as a 'QWeakPointer' the class file hands no such pointer for (core
+  #  review of 2026-12-12, findings 6 and 28).
+  __new_kinds__ = ('optional', 'path', 'smart')
+  #  The name of a file of 'by_hand.txt': a ritual file, a class file
+  #  or a package file, as 'q_byte_array', '_q_byte_array' or
+  #  '__init__'; see 'readByHand'.
+  __stem_pattern__ = re.compile(r'_*[a-z0-9][a-z0-9_]*')
   #  The marks of the code taken from Qt's source in a ritual file.
   __copied_line__ = re.compile(
       r'^//  from (\S+), line (\d+), as (\S+)$', re.M)
@@ -93,29 +116,87 @@ class RetakeExpert(RitualExpert):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def readByHand(path: str) -> Dict[Tuple[str, str], str]:
-    """Gives the (part, stem) of every file 'by_hand.txt' names, each
-    with its word: 'EDITED' or 'LEFT_OUT'."""
-    found = dict()
+  @classmethod
+  def readByHand(cls, path: str) -> Dict[Tuple[str, str], str]:
+    """
+    Gives the (part, stem) of every file 'by_hand.txt' names, each with
+    its word: 'EDITED' or 'LEFT_OUT'.
+
+    A line is 'PART CLASS STEM WORD REASON'. Two other forms are read
+    as well. A line naming several classes, each but the last with a
+    comma after it, names as many files the same way, and may say more
+    before its word: 'QtFoo QA, QB qa, qb, their tests EDITED ...'. A
+    line naming what it covers in words where the class stands names
+    the file right before its word: 'QtCore QList/QSet/QMap of numbers
+    and text q_list_of_numbers EDITED ...'.
+
+    Raises
+    ------
+
+    ValueError
+      A line has no word 'EDITED' or 'LEFT_OUT' after its part, class
+      and file, names a file whose name is no stem, or names more than
+      one file in words.
+    """
+    found = dict()  # type: Dict[Tuple[str, str], str]
+    stem = cls.__stem_pattern__
     with open(path) as file:
-      for line in file:
+      for number, line in enumerate(file, 1):
         if not line.strip() or line.startswith('#'):
           continue
         words = line.split()
-        found[(words[0], words[2])] = words[3]
+        marks = [
+            index for index, word in enumerate(words)
+            if word in ('EDITED', 'LEFT_OUT')]
+        if not marks or marks[0] < 3:
+          raise ValueError(
+              '%s, line %d, names no part, class and file before the '
+              'word EDITED or LEFT_OUT: %s' % (path, number, line.strip()))
+        at = marks[0]
+        if words[1].endswith(','):
+          last = 1
+          while last < at and words[last].endswith(','):
+            last += 1
+          stems = [one.rstrip(',') for one in words[last + 1:2 * last + 1]]
+          if 2 * last + 1 > at:
+            stems = []
+        else:
+          stems = [words[at - 1]]
+          between = [one.rstrip(',') for one in words[2:at - 1]]
+          if any('_' in one and stem.fullmatch(one) for one in between):
+            raise ValueError(
+                '%s, line %d, names more than one file without commas '
+                'between the classes: %s' % (path, number, line.strip()))
+        if not stems or not all(stem.fullmatch(one) for one in stems):
+          raise ValueError(
+              '%s, line %d, names no file whose name is a stem: %s' % (
+                  path, number, line.strip()))
+        for one in stems:
+          found[(words[0], one)] = words[at]
     return found
 
   @staticmethod
   def isByHand(text: str) -> bool:
     """Says whether a ritual file's first comment says it was edited by
-    hand."""
+    hand, also where 'by' ends one line of it and 'hand' begins the
+    next."""
     head = []
     for line in text.split('\n'):
       if not line.startswith('//'):
         break
-      head.append(line)
-    return 'by hand' in ' '.join(' '.join(head).split())
+      head.append(line[2:])
+    return 'by hand' in ' '.join(' '.join(head).split()).lower()
+
+  @classmethod
+  def isRitualByHand(cls, text: str, name: str, path: str) -> bool:
+    """Says whether a comment of the ritual 'name' of a ritual file, over
+    it or in its body, says a hand wrote or changed it, as 'Rewritten
+    by hand on 2026-12-12'."""
+    start, end = cls.findRitual(text, name, path)
+    said = [
+        line.lstrip()[2:] for line in text[start:end].split('\n')
+        if line.lstrip().startswith('//')]
+    return 'by hand' in ' '.join(' '.join(said).split()).lower()
 
   @staticmethod
   def findBlock(text: str, opening: str, start: int = 0) -> Tuple[int, int]:
@@ -163,22 +244,40 @@ class RetakeExpert(RitualExpert):
 
   @classmethod
   def usesNewKind(cls, plan: Record) -> bool:
-    """Says whether a ritual takes or gives a kind of '__new_kinds__'."""
-    giving = plan.get('giving') or dict()
-    if giving.get('kind') in cls.__new_kinds__:
+    """Says whether a ritual takes or gives a kind of '__new_kinds__',
+    or an enum to be read only by reference, as 'const
+    QLocale::Language &': the ritual took the address of that before
+    EnumExpert took it as the enum itself (core review of 2026-12-12,
+    finding 27)."""
+    records = [plan.get('giving') or dict()]
+    records.extend(a['passing'] for a in plan.get('arguments') or ())
+    if any(r.get('kind') in cls.__new_kinds__ for r in records):
       return True
-    return any(a['passing'].get('kind') in cls.__new_kinds__
-               for a in plan.get('arguments') or ())
+    giving = plan.get('giving') or dict()
+    if giving.get('kind') == 'enum' and '&' in giving.get('written', ''):
+      return True
+    return any(
+        a['passing'].get('kind') == 'enum' and '&' in a.get('written', '')
+        for a in plan.get('arguments') or ())
 
   @staticmethod
   def coreOf(ritualText: str) -> str:
-    """Gives a ritual's text without the '#if' lines around it."""
+    """Gives a ritual's text without the '#if' lines around it, a long
+    one going on in the next line after a backslash included."""
     lines = ritualText.strip('\n').split('\n')
     while lines and lines[0].startswith('#if'):
-      lines.pop(0)
+      going = True
+      while going and lines:
+        going = lines.pop(0).rstrip().endswith('\\')
     while lines and lines[-1].startswith('#endif'):
       lines.pop()
     return '\n'.join(lines)
+
+  @classmethod
+  def ownTextOf(cls, plan: Record) -> str:
+    """Gives the text of a ritual without the '#if' lines around it:
+    the one the plan keeps as 'bare', where it keeps one."""
+    return plan.get('bare') or cls.coreOf(plan['text'])
 
   @staticmethod
   def findRitual(text: str, name: str, path: str) -> Tuple[int, int]:
@@ -216,6 +315,22 @@ class RetakeExpert(RitualExpert):
     'ritualText' writes it, the breaking of lines aside."""
     start, end = cls.findRitual(text, name, path)
     return text[start:end].split() == cls.coreOf(ritualText).split()
+
+  @classmethod
+  def isSameCode(cls, text: str, name: str, ritualText: str,
+                 path: str) -> bool:
+    """Says whether the ritual file has the ritual 'name' as
+    'ritualText' writes it, the breaking of lines and the comment over
+    it aside."""
+    start, end = cls.findRitual(text, name, path)
+
+    def codeOf(ritual: str) -> List[str]:
+      """The words of the lines that are no comment."""
+      return ' '.join(
+          line for line in ritual.split('\n')
+          if not line.startswith('//')).split()
+
+    return codeOf(text[start:end]) == codeOf(cls.coreOf(ritualText))
 
   @classmethod
   def replaceRitual(cls, text: str, name: str, ritualText: str,
@@ -286,9 +401,33 @@ class RetakeExpert(RitualExpert):
     """
     Brings the ritual file of the generator's class, in the folder of
     ritual files of its part, up to what RitualGenerator writes now;
-    see the class. Gives what was done: 'did' is 'new' (the file
-    written whole), 'changed', 'same', 'kept' (the compiler refused
-    what would be written), or 'skipped', with 'why'.
+    see the class. Gives what was done, with 'part', 'name' and 'stem'.
+    'did' is one of:
+
+    - 'new': a ritual file the repository did not ship, written whole.
+    - 'anew': a shipped file no hand has worked on, written whole as
+      RitualGenerator writes it now, which its settling had the
+      compiler take.
+    - 'changed': rituals brought in or taken out, as 'added' (appended
+      at the end), 'anew' (shipped rituals written anew), 'closed'
+      (taken out), 'keys' (functions the Cute++ class written anew
+      takes over more) and 'copied' (code taken from Qt's source) say.
+    - 'same': nothing to bring in.
+    - 'kept': the shipped file stays as it is, as 'why' says: the
+      compiler refused what would be written; or nothing else is to be
+      brought in, and the Cute++ class of a file edited by hand would
+      take over the functions of 'keysLeft' as well, or the Cute++
+      class RitualGenerator writes would lose functions the shipped one
+      takes over.
+    - 'skipped': not looked at, as 'why' says.
+
+    'byHand' is True for a file a hand worked on. 'keysLeft', with
+    'kept' or 'changed', names the functions the Cute++ class of a file
+    edited by hand would take over more and does not, for a hand to
+    add; they are never under 'keys'. 'drifted' names the shipped
+    rituals that differ from what RitualGenerator writes now in a way
+    the class file notices, and were kept as they are, for a hand to
+    look at; see the class.
 
     Parameters
     ----------
@@ -314,6 +453,11 @@ class RetakeExpert(RitualExpert):
       return dict(done, did='skipped', why='an Objective-C++ file')
     if not os.path.isfile(cppPath):
       if '::' in className and self._isNonPublic():
+        refused = generator.getExpert(CopyExpert).getRefusedAsWritten()
+        if refused:
+          return dict(done, did='skipped', why=(
+              'not shipped, and the compiler refuses the file as '
+              'RitualGenerator would write it: %s' % refused[:300]))
         generator.setWorkFolder(folder)
         generator.write()
         return dict(done, did='new')
@@ -340,6 +484,13 @@ class RetakeExpert(RitualExpert):
         name for name in json.loads(jsonText).get('sigils', {})
         if name not in ownNames and not name.startswith('ritual_own_')}
     if not done.get('byHand') and not self.isByHand(text) and not extra:
+      refused = generator.getExpert(CopyExpert).getRefusedAsWritten()
+      if refused:
+        #  RitualGenerator's settling left a text the compiler refuses:
+        #  the shipped file stays.
+        return dict(done, did='kept', why=(
+            'the compiler refuses the file as RitualGenerator would write '
+            'it: %s' % refused[:300]))
       generator.setWorkFolder(folder)
       generator.write()
       return dict(done, did='anew')
@@ -370,11 +521,33 @@ class RetakeExpert(RitualExpert):
         for found in self.__take_key__.findall(text[begin:end])
     ] if begin >= 0 else []
     sigils = generator.getSigils()
-    changed = [
+    stale = [
         plan for plan in generator.getWritten()
         if plan['ritualName'] in shipped and self.usesNewKind(plan)
         and not self.isSameRitual(
-            text, plan['ritualName'], plan['text'], cppPath)]
+            text, plan['ritualName'], self.ownTextOf(plan), cppPath)]
+    #  One whose own comment says a hand wrote or changed it stays as the
+    #  hand left it, and is named under 'drifted' where its code is not
+    #  what RitualGenerator writes now.
+    handed = {
+        plan['ritualName'] for plan in stale
+        if self.isRitualByHand(text, plan['ritualName'], cppPath)}
+    drifted = [
+        plan['ritualName'] for plan in stale
+        if plan['ritualName'] in handed and not self.isSameCode(
+            text, plan['ritualName'], self.ownTextOf(plan), cppPath)]
+    changed = [plan for plan in stale if plan['ritualName'] not in handed]
+    #  So is one of any other kind whose sigil RitualGenerator writes
+    #  otherwise now: the class file calls it by the new one, and a hand
+    #  may call it by the shipped one; a hand looks at it.
+    staleNames = {plan['ritualName'] for plan in stale}
+    drifted.extend(
+        plan['ritualName'] for plan in generator.getWritten()
+        if plan['ritualName'] in shipped
+        and plan['ritualName'] not in staleNames
+        and [*shipped[plan['ritualName']]] != [*sigils[plan['ritualName']]])
+    if drifted:
+      done['drifted'] = drifted
     if self.isByHand(text):
       done['byHand'] = True
     newCtors = [] if done.get('byHand') else [
@@ -388,9 +561,13 @@ class RetakeExpert(RitualExpert):
     #  with its block below. A file edited by hand may lack a ritual on
     #  purpose, as one of a function Qt declares and defines nowhere,
     #  which the hand edit took out: it gets the rituals of lists, maps,
-    #  method lists and meta types alone, as before 2026-12-04.
+    #  method lists and meta types alone, as before 2026-12-04, and
+    #  those reading, making and removing the copies of shared pointers
+    #  Python holds, which the rituals of shared pointers written anew
+    #  above, and the class file, call (2026-12-12).
     if done.get('byHand'):
-      appended = ('list', 'map', 'method list', 'meta type')
+      appended = (
+          'list', 'map', 'method list', 'meta type', 'smart helper')
       newLists = [
           plan for plan in generator.getWritten()
           if plan['kind'] in appended and plan['ritualName'] not in shipped]
@@ -410,7 +587,7 @@ class RetakeExpert(RitualExpert):
                          [])
     for plan in changed:
       text = self.replaceRitual(
-          text, plan['ritualName'], plan['text'], cppPath)
+          text, plan['ritualName'], self.ownTextOf(plan), cppPath)
       jsonText = self.replaceSigil(
           jsonText, plan['ritualName'], sigils[plan['ritualName']],
           jsonPath)
@@ -434,11 +611,11 @@ class RetakeExpert(RitualExpert):
         if plan['kind'] != 'constructor' or (
             plan['ritualName'] not in shipped):
           continue
-        if self.isSameRitual(text, plan['ritualName'], plan['text'],
-                             cppPath):
+        if self.isSameRitual(text, plan['ritualName'],
+                             self.ownTextOf(plan), cppPath):
           continue
         text = self.replaceRitual(
-            text, plan['ritualName'], plan['text'], cppPath)
+            text, plan['ritualName'], self.ownTextOf(plan), cppPath)
         changed.append(plan)
     if begin < 0 or end < 3:
       return self._appendRituals(
@@ -447,6 +624,22 @@ class RetakeExpert(RitualExpert):
     if set(newKeys) == set(oldKeys):
       return self._appendRituals(done, cppPath, text, jsonPath, jsonText,
                                  newCtors, newLists, changed)
+    if done.get('byHand'):
+      #  A file edited by hand keeps its Cute++ class and its struct
+      #  'OwnX': a hand may have changed them, as the Cute++ class of
+      #  'QAxFactory' on 2026-12-05, which the compile here, for Linux
+      #  alone, would not miss. The functions it would take over more
+      #  are named under 'keysLeft', for a hand to add; 'keys' names
+      #  only those a Cute++ class written anew takes over.
+      keys = sorted(set(newKeys) - set(oldKeys))
+      why = ('the Cute++ class of a file edited by hand stays as it is; '
+             'it would take over %s as well' % (keys,))
+      done = dict(done, keysLeft=keys)
+      if not newLists and not changed and not done.get('closed'):
+        return dict(done, did='kept', why=why)
+      return self._appendRituals(
+          done, cppPath, text, jsonPath, jsonText, newCtors, newLists,
+          changed, why=why)
     #  The rituals put anew are the same length or longer above the
     #  block, so the block is looked for again.
     begin, end = self.findBlock(text, opening)
@@ -641,13 +834,25 @@ class RetakeExpert(RitualExpert):
     Qt's source is tried, then the text without it, and where the
     compiler refuses both, the shipped file stays as it is ('did':
     'kept'). A file edited by hand gets no code taken from Qt's source.
+
+    Where both texts are as shipped, nothing is compiled or written, and
+    'did' is 'kept' as well, not 'changed'; 'why' says the reason.
     """
     json.loads(jsonText)
-    candidates = [(text, [])]
+    candidates = []  # type: List[Tuple[str, List[str]]]
     if not done.get('byHand'):
       withCopies, brought = self._bringCopies(text, cppPath)
       if brought:
-        candidates.insert(0, (withCopies, brought))
+        candidates.append((withCopies, brought))
+    with open(cppPath) as file:
+      shippedText = file.read()
+    with open(jsonPath) as file:
+      shippedJson = file.read()
+    if (text, jsonText) != (shippedText, shippedJson):
+      candidates.append((text, []))
+    if not candidates:
+      return dict(done, did='kept',
+                  why=why or 'what would be written is what is shipped')
     chosen, said = None, {}
     for candidate, brought in candidates:
       refused = self._refusedBy(candidate)

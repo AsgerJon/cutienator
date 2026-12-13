@@ -5,8 +5,10 @@ QState binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachine/qstate.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableChildMode', 'bindableErrorState', 'bindableInitialState', written
-#  by hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'bindableChildMode', 'bindableErrorState', 'bindableInitialState',
+#  'finished', 'propertiesAssigned', 'childModeChanged',
+#  'initialStateChanged', 'errorStateChanged', written by hand on 2026-12-04
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QAbstractState
@@ -598,56 +600,58 @@ class QState(QAbstractState):
 
   def finished(self) -> None:
     """
-    Calls Qt's 'void QState::finished(QPrivateSignal a0)'.
+    Qt's 'void QState::finished(QPrivateSignal a0)': an eldritch signal. C++
+    lets the class alone emit it, so no ritual does; emitting it from Python
+    goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#finished
     """
-    #  void QState::finished(QPrivateSignal a0)
-    self.uglySide.call('ritual_ZN6QState8finishedENS_14QPrivateSignalE')
+    Signal.emitThroughMeta(self, 'finished')
 
   def propertiesAssigned(self) -> None:
     """
-    Calls Qt's 'void QState::propertiesAssigned(QPrivateSignal a0)'.
+    Qt's 'void QState::propertiesAssigned(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#propertiesAssigned
     """
-    #  void QState::propertiesAssigned(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN6QState18propertiesAssignedENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'propertiesAssigned')
 
   def childModeChanged(self) -> None:
     """
-    Calls Qt's 'void QState::childModeChanged(QPrivateSignal a0)'.
+    Qt's 'void QState::childModeChanged(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#childModeChanged
     """
-    #  void QState::childModeChanged(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN6QState16childModeChangedENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'childModeChanged')
 
   def initialStateChanged(self) -> None:
     """
-    Calls Qt's 'void QState::initialStateChanged(QPrivateSignal a0)'.
+    Qt's 'void QState::initialStateChanged(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#initialStateChanged
     """
-    #  void QState::initialStateChanged(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN6QState19initialStateChangedENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'initialStateChanged')
 
   def errorStateChanged(self) -> None:
     """
-    Calls Qt's 'void QState::errorStateChanged(QPrivateSignal a0)'.
+    Qt's 'void QState::errorStateChanged(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#errorStateChanged
     """
-    #  void QState::errorStateChanged(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN6QState17errorStateChangedENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'errorStateChanged')
 
   @overload(QEvent)
   @overload(NoneType)

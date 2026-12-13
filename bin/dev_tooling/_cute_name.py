@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import MissingVariable, TypeException
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Optional
+  from typing import Any, Dict, Optional, Tuple
 
   Record = Dict[str, Any]
 
@@ -35,6 +35,33 @@ class CuteName:
   where it is found ('findWhere'). What the file then needs, the
   viewer is told, as an owner to bring in.
   """
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def getSpaceFolders(partName: str, spaceName: str) -> Tuple[str, ...]:
+    """
+    Gives the folders of the package of a namespace of Qt, inside the
+    folder of the package of a part, one name for each namespace around
+    the next: ('Qt',) for 'Qt' of QtCore, which is
+    'cutienator/QtCore/Qt', and ('QV4', 'Heap') for 'QV4::Heap' of
+    QtQml. This is the one rule of where a namespace lies (his rule of
+    2026-12-13):
+
+    - A namespace is a package, a folder with an '__init__.py', inside
+      the package of what Qt writes it in.
+    - A namespace that has the name of its part is the package of that
+      part itself, and no folder inside it: () for 'QtConcurrent' of
+      QtConcurrent, which is 'cutienator/QtConcurrent', and
+      ('Render',) for 'Qt3DRender::Render' of Qt3DRender.
+    - '' is no namespace: the package of the part, ().
+    """
+    pieces = spaceName.split('::') if spaceName else []
+    if pieces and pieces[0] == partName:
+      pieces = pieces[1:]
+    return (*pieces,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

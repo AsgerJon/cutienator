@@ -13,7 +13,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from . import QtGrpc
+from .. import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional

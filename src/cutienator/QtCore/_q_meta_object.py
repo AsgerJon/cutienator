@@ -8,8 +8,9 @@ QMetaObject binding of the Qt C++
 #  'staticMetaObject', written by hand on 2026-12-06, 'invokeMethod' (its
 #  forms taking a function; the others as ClassGenerator wrote them),
 #  written by hand on 2026-12-08, and '__cast_as__', 'Connection.__bool__',
-#  'Connection.__doc__', 'SuperData.__doc__', written by hand on 2026-12-07
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'Connection.__doc__', 'SuperData.__doc__', written by hand on 2026-12-07,
+#  and 'SuperData.link', written by hand on 2026-12-12, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -151,10 +152,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QMetaObject::Connection that has a ritual and that
-    Python can call so far, 3 names in all: 'isConnected_helper', 'swap',
-    '__bool__'. It can be made from Python, in 3 ways; see '__init__'. The
-    data members of Qt's QMetaObject::Connection that Python can read are
-    attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+    Python can call so far, 2 names in all: 'swap', '__bool__'. It can be
+    made from Python, in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -168,8 +167,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       type Python has no way to hand over yet.
     - Qt's 'Connection &QMetaObject::Connection::operator=(Connection
       &&other)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'writes the data member void * QMetaObject::Connection::d_ptr': a
-      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -205,34 +202,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  Python owns every C++ QMetaObject::Connection behind a cute one, and
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN11QMetaObject10ConnectionD1Ev'
-
-    #  The data members of Qt's QMetaObject::Connection, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    d_ptr = Field()
-
-    @d_ptr.GET
-    def _getD_ptr(self) -> Optional[int]:
-      """
-      Reads Qt's data member 'void * QMetaObject::Connection::d_ptr'.
-      """
-      #  reads the data member void * QMetaObject::Connection::d_ptr
-      return self.uglySide.call('ritual_get_11QMetaObject10Connection5d_ptr')
-
-    def isConnected_helper(self) -> bool:
-      """
-      Calls Qt's 'bool QMetaObject::Connection::isConnected_helper() const'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qmetaobject-connection.html#isConnected_helper
-      """
-      #  bool QMetaObject::Connection::isConnected_helper() const
-      return self.uglySide.call(
-          'ritual_ZNK11QMetaObject10Connection18isConnected_helperEv',
-      )
 
     #  Fallback Variables
 
@@ -453,7 +422,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     data = Field()
     static_metacall = Field()
 
-    metaTypes = Field()
     extradata = Field()
 
     #  Virtual Variables
@@ -489,16 +457,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       return self.uglySide.call(
           'ritual_get_11QMetaObject4Data15static_metacall',
       )
-
-    @metaTypes.GET
-    def _getMetaTypes(self) -> Optional[int]:
-      """
-      Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *const *
-      QMetaObject::Data::metaTypes'.
-      """
-      #  reads the data member const QtPrivate::QMetaTypeInterface *const *
-      #      QMetaObject::Data::metaTypes
-      return self.uglySide.call('ritual_get_11QMetaObject4Data9metaTypes')
 
     @extradata.GET
     def _getExtradata(self) -> Optional[int]:
@@ -602,7 +560,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QMetaObject::SuperData yet. It can be made from
+    Every function of Qt's QMetaObject::SuperData that Python can call so
+    far, 1 name in all: 'link', written by hand. It can be made from
     Python, in 4 ways; see '__init__'. The data members of Qt's
     QMetaObject::SuperData that Python can read are attributes, 1 in all:
     'direct'; see the section 'NAMESPACE'.
@@ -621,7 +580,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 9 functions Qt declares: 1 a template.
+    1 of the 9 functions Qt declares: 1 a template, 'link', written by
+    hand on the ritual of a constructor; see there.
 
     What to expect
     --------------
@@ -635,9 +595,12 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QMetaObject::SuperData back gives a copy the ritual
       made for Python, in a new cute QMetaObject::SuperData.
-    - Each name of Qt's QMetaObject::SuperData that has no cute function yet,
-      'link', holds a function that raises 'NotImplementedError', and its
-      docstring says why.
+    - Qt's template 'link<MO>()', which takes the meta-object in angle
+      brackets, is written by hand: the meta-object is the argument, as
+      'QMetaObject.SuperData.link(QTimer)' is
+      'SuperData::link<QTimer::staticMetaObject>()', on the ritual of Qt's
+      constructor 'SuperData(const QMetaObject *mo)', which makes what
+      each specialization of the template makes.
     - Qt's 'operator const QMetaObject *()', which C++ calls by itself
       wherever a 'const QMetaObject *' is taken, is written by hand, on a
       hand ritual, in the class it gives: a call taking a QMetaObject takes
@@ -855,15 +818,63 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def link(*__, **_) -> Never:
+    @overload(type)
+    @overload(ModuleType)
+    @overload(QMetaObject)
+    def link(mo: Any) -> QMetaObject.SuperData:
       """
-      Qt's 'QMetaObject::SuperData::link': a template: a pattern and no
-      single function.
+      Gives a SuperData standing for a meta-object, as Qt's template
+      'template <const QMetaObject &MO> static constexpr SuperData
+      QMetaObject::SuperData::link()' gives one for 'MO':
+      'SuperData::link<QTimer::staticMetaObject>()' is
+      'QMetaObject.SuperData.link(QTimer)'. Written by hand: the
+      meta-object C++ writes in angle brackets is the argument, as in
+      'QMetaObject.staticMetaObject'.
+
+      What it stands on
+      -----------------
+
+      What each specialization of the template gives,
+      'SuperData(QMetaObject::staticMetaObject<MO>())', is the SuperData
+      Qt's public constructor 'QMetaObject::SuperData::SuperData(const
+      QMetaObject *mo)' makes of '&MO': its ritual makes it here, at once.
+      Where Qt is built with QT_NO_DATA_RELOCATION, as on Windows, Qt's
+      own holds a function giving '&MO' instead, and 'direct' is None in
+      it; the meta-object it stands for is the same, and so is what every
+      call taking a SuperData reads of it.
+
+      Parameters
+      ----------
+
+      mo : Any
+        The meta-object: a class, or the package of a namespace, as
+        'QMetaObject.staticMetaObject' takes it, or a QMetaObject itself,
+        which is handed on as it is. The meta-object of a class lives as
+        long as the program.
+
+      Returns
+      -------
+
+      QMetaObject.SuperData
+        A new cute SuperData around the C++ one the ritual made. Python
+        owns it.
+
+      Raises
+      ------
+
+      TypeError
+        Qt has no meta-object of the class; see
+        'QMetaObject.staticMetaObject'.
       """
-      raise NotImplementedError(
-          "'QMetaObject.SuperData.link' has no cute function yet. Qt's "
-          "'QMetaObject::SuperData::link': a template: a pattern and no "
-          "single function.")
+      if not isinstance(mo, QMetaObject):
+        mo = QMetaObject.staticMetaObject(mo)
+      #  QMetaObject::SuperData::SuperData(const QMetaObject *mo), what
+      #      SuperData::link<MO>() is for 'MO'
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1EPKS_',
+          CuteMixin._addressOf(mo),
+      )
+      return QMetaObject.SuperData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2878,15 +2889,16 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       signals, slots or class infos of its own: the extra method list
       made for it, as moc's of a class of C++; else that of the nearest
       cute class.
-    - A class Qt marks 'Q_GADGET', as QLocale, and the namespace objects
-      of the namespaces Qt marks 'Q_NAMESPACE', as 'Qt': the ritual of
-      its meta-object; see MetaTypeExpert.
+    - A class Qt marks 'Q_GADGET', as QLocale: the ritual of its
+      meta-object; see MetaTypeExpert. A namespace Qt marks
+      'Q_NAMESPACE', as 'Qt', is a package and no class: it is taken by
+      the 'staticMetaObject' below this one.
 
     Parameters
     ----------
 
     cls : type
-      The class, or the namespace object.
+      The class.
 
     Returns
     -------
@@ -2911,11 +2923,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     qtName = vars(cls).get('__qt_class__', None)
     if isinstance(qtName, str):
       partName = cls._getPartName()
-    elif cls.__module__.startswith('cutienator.') and not hasattr(
-        cls, '__qt_class__'):
-      #  A namespace object, as 'Qt' of QtCore.
-      qtName = cls.__qualname__.replace('.', '::')
-      partName = cls.__module__.split('.')[1]
     else:
       infoSpec = """'%s' has no meta-object: it is no class of Qt."""
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
@@ -2931,9 +2938,11 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   def staticMetaObject(namespace: ModuleType) -> QMetaObject:
     """
     Gives the meta-object moc wrote for a namespace Qt marks
-    'Q_NAMESPACE', where cutienator makes the namespace a package
-    because it holds classes, as 'Qt' of QtCore: 'staticMetaObject(Qt)'.
-    Written by hand, as the one taking a class.
+    'Q_NAMESPACE', which cutienator makes a package, as 'Qt' of QtCore:
+    'staticMetaObject(Qt)'. The package says the namespace it stands
+    for in its '__qt_space__'; the package of a part stands for the
+    namespace of its own name, as 'cutienator.QtRemoteObjects' for
+    'QtRemoteObjects'. Written by hand, as the one taking a class.
 
     Raises
     ------
@@ -2942,10 +2951,11 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       The package is no namespace of Qt with a meta-object.
     """
     pieces = namespace.__name__.split('.')
-    if len(pieces) < 3 or pieces[0] != 'cutienator':
+    qtName = vars(namespace).get('__qt_space__', None)
+    if len(pieces) < 2 or pieces[0] != 'cutienator' or not qtName:
       infoSpec = """'%s' is no namespace of Qt."""
       raise TypeError(' '.join((infoSpec % namespace.__name__).split()))
-    partName, qtName = pieces[1], '::'.join(pieces[2:])
+    partName = pieces[1]
     ritualName = 'ritual_method_list_%s' % qtName.replace('::', '_')
     if ritualName not in Rituals.getSigils(partName):
       infoSpec = """Qt has no meta-object of '%s': it marks it no

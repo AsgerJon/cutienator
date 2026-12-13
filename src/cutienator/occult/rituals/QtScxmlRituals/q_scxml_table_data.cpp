@@ -1,7 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtScxml/qscxmltabledata.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
-//  by hand, rituals for functions the generator leaves out: 2. Kept as it is
-//  when the generator runs again.
+//  by hand, rituals for functions the generator leaves out: 2. Edited by
+//  hand on 2026-12-12: instructions and dataNames of CuteQScxmlTableData,
+//  with their typedefs CuteQScxmlTableDataCall8 and CuteQScxmlTableDataCall9
+//  and their places in take, and the constructor
+//  ritual_ZN15QScxmlTableDataC1Ev, as the Cute++ class now fills in every
+//  function Qt leaves open. Kept as it is when the generator runs again.
 #include <QtScxml/qscxmltabledata.h>
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlexecutablecontent.h>
@@ -18,10 +22,15 @@ typedef QScxmlExecutableContent::ContainerId (*CuteQScxmlTableDataCall4)(const v
 typedef QString * (*CuteQScxmlTableDataCall5)(const void *, int *);
 typedef void * (*CuteQScxmlTableDataCall6)(const void *, int *);
 typedef void * (*CuteQScxmlTableDataCall7)(const void *, int, int *);
+//  Written by hand on 2026-12-12: instructions gives Qt the address of the
+//  instructions Python keeps, dataNames as well, and the count of its
+//  string ids through the place Qt hands; see 'CuteMixin._writeReferences'.
+typedef void * (*CuteQScxmlTableDataCall8)(const void *, int *);
+typedef void * (*CuteQScxmlTableDataCall9)(const void *, int *, int *);
 class CuteQScxmlTableData : public QScxmlTableData {
 public:
   using QScxmlTableData::QScxmlTableData;
-  void *taken[8] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK15QScxmlTableData6stringEi")) {
@@ -54,6 +63,14 @@ public:
     }
     if (!std::strcmp(key, "_ZNK15QScxmlTableData14serviceFactoryEi")) {
       taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QScxmlTableData12instructionsEv")) {
+      taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QScxmlTableData9dataNamesEPi")) {
+      taken[9] = call;
       return true;
     }
     return false;
@@ -166,7 +183,47 @@ public:
     }
     return {};
   }
+
+  //  QScxmlExecutableContent::InstructionId *QScxmlTableData::instructions()
+  //      const
+  //  Written by hand on 2026-12-12. Qt has no function of its own here:
+  //  without an answer from Python, no instructions, a null address.
+  QScxmlExecutableContent::InstructionId *instructions() const override {
+    if (taken[8]) {
+      int handled = 0;
+      CuteQScxmlTableDataCall8 call = reinterpret_cast<CuteQScxmlTableDataCall8>(taken[8]);
+      void * given = call(this, &handled);
+      if (handled) return static_cast<QScxmlExecutableContent::InstructionId *>(given);
+    }
+    return nullptr;
+  }
+
+  //  QScxmlExecutableContent::StringId *QScxmlTableData::dataNames(int
+  //      *count) const
+  //  Written by hand on 2026-12-12. Python writes the count where Qt
+  //  says, as the table data Qt generates does. Qt has no function of its
+  //  own here: without an answer from Python, no data names, a null address
+  //  and a count of 0.
+  QScxmlExecutableContent::StringId *dataNames(int *count) const override {
+    if (taken[9]) {
+      int handled = 0;
+      CuteQScxmlTableDataCall9 call = reinterpret_cast<CuteQScxmlTableDataCall9>(taken[9]);
+      void * given = call(this, count, &handled);
+      if (handled) return static_cast<QScxmlExecutableContent::StringId *>(given);
+    }
+    if (count) *count = 0;
+    return nullptr;
+  }
 };
+
+//  QScxmlTableData::QScxmlTableData(), the constructor C++ writes itself
+//  Written by hand on 2026-12-12: the Cute++ class fills in every function
+//  Qt leaves open, so one is made, for a class of Python built on
+//  QScxmlTableData.
+extern "C" Q_DECL_EXPORT
+QScxmlTableData *ritual_ZN15QScxmlTableDataC1Ev() {
+  return new CuteQScxmlTableData();
+}
 
 //  QScxmlTableData::~QScxmlTableData()
 extern "C" Q_DECL_EXPORT

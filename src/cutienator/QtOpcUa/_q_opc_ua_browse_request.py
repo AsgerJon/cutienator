@@ -4,10 +4,10 @@ QOpcUaBrowseRequest binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuabrowserequest.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuabrowserequest.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setBrowseDirection', 'setNodeClassMask', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
-
-from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
@@ -16,9 +16,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QOpcUa
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
@@ -34,10 +31,10 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaBrowseRequest that has a ritual and that
-  Python can call so far, 6 names in all: 'browseDirection',
+  Python can call so far, 8 names in all: 'browseDirection',
   'referenceTypeId', 'setReferenceTypeId', 'includeSubtypes',
-  'setIncludeSubtypes', 'nodeClassMask'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setIncludeSubtypes', 'nodeClassMask', 'setBrowseDirection',
+  'setNodeClassMask'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,12 +45,6 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaBrowseRequest::~QOpcUaBrowseRequest()': the destructor:
     Python removes its C++ QOpcUaBrowseRequest by it, and has no other use
     for it.
-  - Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const
-    QOpcUaBrowseRequest::BrowseDirection &browseDirection)': names
-    'QOpcUaBrowseRequest::BrowseDirection', which has no cute class yet.
-  - Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const
-    QOpcUa::NodeClasses &nodeClassMask)': names 'QOpcUa::NodeClasses', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -67,9 +58,9 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaBrowseRequest back gives a copy the ritual made
     for Python, in a new cute QOpcUaBrowseRequest.
-  - Each name of Qt's QOpcUaBrowseRequest that has no cute function yet,
-    'setBrowseDirection', 'setNodeClassMask', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'setBrowseDirection' and 'setNodeClassMask' are written by hand: each
+    hands Qt the number of the member, or of the flags, by its address, as
+    the ritual RitualGenerator writes takes it.
   """
 
   #  The enums Qt writes inside QOpcUaBrowseRequest, each a class in here as
@@ -343,29 +334,65 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def setBrowseDirection(*__, **_) -> Never:
+  @overload(BrowseDirection)
+  def setBrowseDirection(self, browseDirection: BrowseDirection) -> None:
     """
-    Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const
-    QOpcUaBrowseRequest::BrowseDirection &browseDirection)': names
-    'QOpcUaBrowseRequest::BrowseDirection', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaBrowseRequest.setBrowseDirection' has no cute function yet. "
-        "Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const "
-        "QOpcUaBrowseRequest::BrowseDirection &browseDirection)': names "
-        "'QOpcUaBrowseRequest::BrowseDirection', which has no cute class "
-        "yet.")
+    Calls Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const
+    QOpcUaBrowseRequest::BrowseDirection &browseDirection)'. Written by hand
+    on 2026-12-12: Qt takes the member by reference, and the ritual
+    RitualGenerator writes takes it by its address. It is called here with
+    the address of a C 'uint32_t' holding the number of the member: Qt
+    declares BrowseDirection an 'enum class' of 'quint32', four bytes on
+    every system.
 
-  @staticmethod
-  def setNodeClassMask(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuabrowserequest.html#setBrowseDirection
+
+    Parameters
+    ----------
+
+    browseDirection : BrowseDirection
+      A member of QOpcUaBrowseRequest.BrowseDirection, passed on as its
+      number.
     """
-    Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const
-    QOpcUa::NodeClasses &nodeClassMask)': names 'QOpcUa::NodeClasses', which
-    has no cute class yet.
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_uint32(browseDirection.value)
+    #  void QOpcUaBrowseRequest::setBrowseDirection(const
+    #      QOpcUaBrowseRequest::BrowseDirection &browseDirection)
+    self.uglySide.call(
+        'ritual_ZN19QOpcUaBrowseRequest18setBrowseDirectionERKNS_15BrowseDi'
+        'rectionE',
+        ctypes.addressof(number),
+    )
+
+  @overload(QOpcUa.NodeClasses)
+  def setNodeClassMask(self, nodeClassMask: QOpcUa.NodeClasses) -> None:
     """
-    raise NotImplementedError(
-        "'QOpcUaBrowseRequest.setNodeClassMask' has no cute function yet. "
-        "Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const "
-        "QOpcUa::NodeClasses &nodeClassMask)': names 'QOpcUa::NodeClasses', "
-        "which has no cute class yet.")
+    Calls Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const
+    QOpcUa::NodeClasses &nodeClassMask)'. Written by hand on 2026-12-12: Qt
+    takes the flags by reference, and the ritual RitualGenerator writes takes
+    them by their address. It is called here with the address of a C 'int'
+    holding their number: a QFlags of QOpcUa::NodeClass, an 'enum class' of
+    no type of its own, holds it as an 'int' on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuabrowserequest.html#setNodeClassMask
+
+    Parameters
+    ----------
+
+    nodeClassMask : QOpcUa.NodeClasses
+      Passed on as its number: a member of QOpcUa.NodeClass, or a join of
+      members.
+    """
+    import ctypes
+    #  The flags as C++ keeps them, held here until the ritual has run.
+    number = ctypes.c_int(nodeClassMask.value)
+    #  void QOpcUaBrowseRequest::setNodeClassMask(const QOpcUa::NodeClasses
+    #      &nodeClassMask)
+    self.uglySide.call(
+        'ritual_ZN19QOpcUaBrowseRequest16setNodeClassMaskERK6QFlagsIN6QOpcU'
+        'a9NodeClassEE',
+        ctypes.addressof(number),
+    )

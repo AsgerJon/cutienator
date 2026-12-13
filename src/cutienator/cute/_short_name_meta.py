@@ -44,6 +44,36 @@ class ShortNameMeta:
   - 'scoped=True' on the class statement of a scoped enum:
     'class TimerId(CuteNum, scoped=True)'. An enum that does not say
     so gives its names to its owner.
+  - 'invented=True' on the class statement of an enum whose name is
+    cutienator's and not Qt's; see below.
+  - "inside='Qt'" on the class statement of an enum Qt writes in a
+    namespace and in no class: the namespace, as Qt writes it. Such an
+    enum has a file of its own in the package of its namespace, as
+    'cutienator/QtCore/Qt/_alignment_flag.py', so no class is around
+    it to say where Qt has it; see 'getQtName'.
+
+  An enum Qt gives no name
+  ------------------------
+
+  C++ lets a class hold an enum with no name of its own, as
+  'enum { Type = 1, UserType = 65536 };' in QGraphicsItem. Its names
+  are then names of the class alone, 'QGraphicsItem::UserType', and
+  the enum is no type of C++. PySide6 gives such a name as a plain
+  'int'. Here a name of an enum is never a plain number, so the enum
+  gets a class as every other does, and a class needs a name. Qt has
+  none to give, so cutienator invents one (decided 2026-12-13), and
+  says so three times: 'invented=True' on the class statement,
+  'isInvented()' on the class, and the comment over the class in its
+  class file, which also says why that name was chosen.
+
+    QGraphicsItem.Type is QGraphicsItem.ItemType.Type      # True
+    QGraphicsItem.ItemType.isInvented()                    # True
+    QListWidgetItem.ItemType.isInvented()                  # False: Qt's
+
+  Qt's documentation and every program of C++ write the short name,
+  'QGraphicsItem.UserType', which is the very same member. The
+  invented name is found in no documentation of Qt: do not look for
+  'QGraphicsItem::ItemType' there.
 
   What happens
   ------------
@@ -92,6 +122,66 @@ class ShortNameMeta:
     if not isinstance(scoped, bool):
       raise TypeException('scoped', scoped, bool)
     return scoped
+
+  def isInvented(cls) -> bool:
+    """
+    Says whether the name of the enum is cutienator's own: Qt writes
+    the enum without a name, and cutienator gave its class one; see
+    'An enum Qt gives no name' above.
+
+    Provided by you, as 'invented=True' on the class statement. Only
+    the class statement of the enum itself counts, not that of a class
+    it is built on.
+
+    Raises
+    ------
+
+    TypeException
+      'invented' is given and is no 'bool'.
+    """
+    keywords = cls.__dict__.get('__keyword_arguments__', None) or dict()
+    invented = keywords.get('invented', False)
+    if not isinstance(invented, bool):
+      raise TypeException('invented', invented, bool)
+    return invented
+
+  def getSpaceName(cls) -> str:
+    """
+    Gives the namespace Qt writes the enum in, as 'Qt' for
+    'Qt::AlignmentFlag' and 'QV4::Heap' for an enum of that namespace;
+    '' for an enum Qt writes in a class, or in no class and no
+    namespace.
+
+    Provided by you, as "inside='Qt'" on the class statement. Only the
+    class statement of the enum itself counts, not that of a class it
+    is built on.
+
+    Raises
+    ------
+
+    TypeException
+      'inside' is given and is no 'str'.
+    """
+    keywords = cls.__dict__.get('__keyword_arguments__', None) or dict()
+    space = keywords.get('inside', '')
+    if not isinstance(space, str):
+      raise TypeException('inside', space, str)
+    return space
+
+  def getQtName(cls) -> str:
+    """
+    Gives the name Qt has for the enum, with dots for '::': for an enum
+    of a namespace, its namespace and its own name, as
+    'Qt.AlignmentFlag'; for any other, its qualified name, as
+    'QEvent.Type', or 'QtMsgType' for one Qt writes in no class and no
+    namespace. A class names an enum this way where it says what it is
+    made of ('__implicit_from__'), and so does a map where it says
+    what it holds.
+    """
+    space = cls.getSpaceName()
+    if not space:
+      return cls.__qualname__
+    return '%s.%s' % (space.replace('::', '.'), cls.__name__)
 
   def getShortNames(cls) -> Dict[str, Any]:
     """

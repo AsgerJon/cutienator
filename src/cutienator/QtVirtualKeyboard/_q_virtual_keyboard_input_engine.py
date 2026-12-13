@@ -5,7 +5,8 @@ QVirtualKeyboardInputEngine binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtVirtualKeyboard/qvirtualkeyboardinputengine.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'reselect', written by hand on 2026-12-12 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QTimerEvent, QVariant
   from . import QVirtualKeyboardAbstractInputMethod
@@ -50,7 +51,7 @@ class QVirtualKeyboardInputEngine(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputEngine that has a ritual and
-  that Python can call so far, 32 names in all: 'metaObject', 'tr',
+  that Python can call so far, 33 names in all: 'metaObject', 'tr',
   'virtualKeyPress', 'virtualKeyCancel', 'virtualKeyRelease',
   'virtualKeyClick', 'inputContext', 'activeKey', 'previousKey',
   'inputMethod', 'setInputMethod', 'inputModes', 'inputMode', 'setInputMode',
@@ -60,8 +61,8 @@ class QVirtualKeyboardInputEngine(QObject):
   'inputMethodChanged', 'inputMethodReset', 'inputMethodUpdate',
   'inputModesChanged', 'inputModeChanged', 'patternRecognitionModesChanged',
   'wordCandidateListModelChanged', 'wordCandidateListVisibleHintChanged',
-  'timerEvent'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'timerEvent', 'reselect'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,10 +73,6 @@ class QVirtualKeyboardInputEngine(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QVirtualKeyboardInputEngine::~QVirtualKeyboardInputEngine()': the
     destructor: Python never removes a C++ QVirtualKeyboardInputEngine.
-  - Qt's 'bool QVirtualKeyboardInputEngine::reselect(int cursorPosition,
-    const ReselectFlags &reselectFlags)': names
-    'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -96,9 +93,8 @@ class QVirtualKeyboardInputEngine(QObject):
   - Qt tells when it has removed the C++ QVirtualKeyboardInputEngine. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QVirtualKeyboardInputEngine that has no cute function
-    yet, 'reselect', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'reselect' is written by hand: it hands Qt the number of the flags by its
+    address, as the ritual RitualGenerator writes takes it.
   """
 
   #  The enums Qt writes inside QVirtualKeyboardInputEngine, each a class in
@@ -1005,17 +1001,41 @@ class QVirtualKeyboardInputEngine(QObject):
           'Event')
     self.uglySide.call(ritual, self._addressOf(timerEvent))
 
-  @staticmethod
-  def reselect(*__, **_) -> Never:
+  @overload(int, ReselectFlags)
+  def reselect(
+      self,
+      cursorPosition: int,
+      reselectFlags: ReselectFlags,
+  ) -> bool:
     """
-    Qt's 'bool QVirtualKeyboardInputEngine::reselect(int cursorPosition,
-    const ReselectFlags &reselectFlags)': names
-    'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
-    yet.
+    Calls Qt's 'bool QVirtualKeyboardInputEngine::reselect(int
+    cursorPosition, const ReselectFlags &reselectFlags)'. Written by hand on
+    2026-12-12: Qt takes the flags by reference, and the ritual
+    RitualGenerator writes takes them by their address. It is called here
+    with the address of a C 'int' holding their number: a QFlags of
+    QVirtualKeyboardInputEngine::ReselectFlag, an 'enum class' of no type of
+    its own, holds it as an 'int' on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#reselect
+
+    Parameters
+    ----------
+
+    cursorPosition : int
+      Passed on as it is.
+
+    reselectFlags : ReselectFlags
+      Passed on as its number: a member of
+      QVirtualKeyboardInputEngine.ReselectFlag, or a join of members.
     """
-    raise NotImplementedError(
-        "'QVirtualKeyboardInputEngine.reselect' has no cute function yet. "
-        "Qt's 'bool QVirtualKeyboardInputEngine::reselect(int "
-        "cursorPosition, const ReselectFlags &reselectFlags)': names "
-        "'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute "
-        "class yet.")
+    import ctypes
+    #  The flags as C++ keeps them, held here until the ritual has run.
+    number = ctypes.c_int(reselectFlags.value)
+    #  bool QVirtualKeyboardInputEngine::reselect(int cursorPosition, const
+    #      ReselectFlags &reselectFlags)
+    return self.uglySide.call(
+        'ritual_ZN27QVirtualKeyboardInputEngine8reselectEiRK6QFlagsINS_12Res'
+        'electFlagEE',
+        cursorPosition, ctypes.addressof(number),
+    )

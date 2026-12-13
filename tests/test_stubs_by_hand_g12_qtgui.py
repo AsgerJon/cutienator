@@ -1,12 +1,15 @@
 """
 TestStubsByHandG12QtGui tests the stubs of QtGui written by hand on
-2026-12-06 (group g12-qtgui): the callbacks of QOpenGLContext, QRhi and
-QTextDocument, which take any function of Python, the pairs of
-QSurfaceFormat, QAccessible and QAccessibleInterface, which give tuples,
-and the colors of QColorDialogOptions, which give a ctypes array in
-place. They run against the real target files. Where a check stands on
-a ritual the target files here do not have yet (one written by hand on
-2026-12-06), it is skipped, saying so: the four horsemen build them.
+2026-12-06 (group g12-qtgui): the resource providers of QTextDocument,
+which take any function of Python, and the pairs of QSurfaceFormat,
+QAccessible and QAccessibleInterface, which give tuples. They run
+against the real target files. Where a check stands on a ritual the
+target files here do not have yet (one written by hand on 2026-12-06),
+it is skipped, saying so: the four horsemen build them. The tests of
+the callbacks of QRhi and of the colors of QColorDialogOptions stood on
+Qt's private API, out since 2026-12-08: they are in
+archive/tests/removed_20261212.py (and those of QOpenGLContext in
+archive/tests/removed_20261208.py).
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -96,35 +99,6 @@ class TestStubsByHandG12QtGui(BaseTest):
     with self.assertRaises(ValueError):
       helper(QTextCursor(), QAccessible.WordBoundary)
 
-  def test_color_dialog_colors(self) -> None:
-    """The colors of every color dialog in place: what is written
-    through the array is what Qt reads, and the other way."""
-    import ctypes
-    from cutienator.QtGui import QColorDialogOptions
-    custom = QColorDialogOptions.customColors()
-    self.assertEqual(len(custom), QColorDialogOptions.customColorCount())
-    self.assertEqual(len(custom), 16)
-    self.assertIsInstance(custom[0], int)
-    self.assertIs(custom._type_, ctypes.c_uint32)
-    before = (custom[3], QColorDialogOptions.customColor(15))
-    try:
-      custom[3] = 0xff123456
-      self.assertEqual(QColorDialogOptions.customColor(3), 0xff123456)
-      QColorDialogOptions.setCustomColor(15, 0x80abcdef)
-      self.assertEqual(custom[15], 0x80abcdef)
-      again = QColorDialogOptions.customColors()
-      self.assertEqual(ctypes.addressof(again), ctypes.addressof(custom))
-    finally:
-      custom[3] = before[0]
-      QColorDialogOptions.setCustomColor(15, before[1])
-    standard = QColorDialogOptions.standardColors()
-    self.assertEqual(len(standard), 48)
-    for index in range(48):
-      self.assertEqual(
-          standard[index], QColorDialogOptions.standardColor(index))
-    with self.assertRaises(IndexError):
-      standard[48]
-
   def test_accessible_relations(self) -> None:
     """The relations of an interface as a list of tuples: a line edit
     has the label whose buddy it is as its label, and the label labels
@@ -165,46 +139,6 @@ class TestStubsByHandG12QtGui(BaseTest):
         QAccessible.Label | QAccessible.Labelled)
     self.assertEqual(len(both), 1)
     self.assertEqual(labelInterface.relations(QAccessible.Label), [])
-
-  def test_rhi_cleanup_callbacks(self) -> None:
-    """Functions Qt calls with the QRhi as it is removed, with and
-    without a key, held exactly as long as Qt keeps them."""
-    from cutienator.occult import Rituals
-    from cutienator.QtGui import QRhi
-    from cutienator.QtGui import _q_rhi as module
-    rhi = QRhi.create(QRhi.Implementation.Null, None)
-    self.assertIsNotNone(rhi)
-    calls = []
-    self._orSkip(lambda: rhi.addCleanupCallback(
-        lambda given: calls.append(('plain', given))))
-    held = self._held(module, '__rhi_cleanup_callbacks__')
-    key = bytearray(1)
-    rhi.addCleanupCallback(key, lambda given: calls.append(('old', given)))
-    self.assertEqual(len(held), 2)
-    rhi.addCleanupCallback(key, lambda given: calls.append(('new', given)))
-    self.assertEqual(len(held), 2)
-    rhi.addCleanupCallback(77, lambda given: calls.append(('gone', given)))
-    self.assertEqual(len(held), 3)
-    rhi.removeCleanupCallback(77)
-    self.assertEqual(len(held), 2)
-    rhi.addCleanupCallback(None, lambda given: calls.append(('none', 0)))
-    self.assertEqual(len(held), 3)
-    self.assertEqual(calls, [])
-    with self.assertRaises(TypeError):
-      rhi.addCleanupCallback(memoryview(b'ab'), lambda given: None)
-    with self.assertRaises(TypeError):
-      rhi.addCleanupCallback(lambda: None)
-    with self.assertRaises(TypeException):
-      rhi.addCleanupCallback(5)
-    self.assertEqual(len(held), 3)
-    #  Python never removes a QRhi; C++ does, here by its destructor.
-    Rituals.callFrom('QtGui', 'ritual_ZN4QRhiD1Ev', rhi._addressOf(rhi))
-    names = sorted(name for name, _ in calls)
-    self.assertEqual(names, ['new', 'none', 'plain'])
-    for name, given in calls:
-      if name != 'none':
-        self.assertIs(given, rhi)
-    self.assertEqual(len(held), 0)
 
   def test_resource_provider(self) -> None:
     """A function of Python a document asks for resources, given back
@@ -320,22 +254,3 @@ class TestStubsByHandG12QtGui(BaseTest):
       document.size()
     self.assertEqual(len(asked), 1)
     document.setResourceProvider(None)
-
-  def test_cleanup_key_too_large(self) -> None:
-    """A key of a whole number no address of C++ can be is refused,
-    where 'ctypes' would cut it to another key."""
-    from cutienator.QtGui import QRhi
-    from cutienator.QtGui import _q_rhi as module
-    rhi = QRhi.create(QRhi.Implementation.Null, None)
-    self.assertIsNotNone(rhi)
-    self._orSkip(lambda: rhi.addCleanupCallback(0, lambda given: None))
-    rhi.removeCleanupCallback(0)
-    held = self._held(module, '__rhi_cleanup_callbacks__')
-    count = len(held)
-    for key in (-1, 2 ** 64, 2 ** 65 + 5):
-      with self.assertRaises(OverflowError):
-        rhi.addCleanupCallback(key, lambda given: None)
-    self.assertEqual(len(held), count)
-    rhi.addCleanupCallback(2 ** 64 - 1, lambda given: None)
-    rhi.removeCleanupCallback(2 ** 64 - 1)
-    self.assertEqual(len(held), count)

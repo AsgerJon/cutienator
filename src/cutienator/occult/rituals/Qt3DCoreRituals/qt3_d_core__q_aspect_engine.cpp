@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost, save
+//  the ritual of 'setRootEntity', rewritten by hand on 2026-12-12 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt. It takes the address of a
+//  QSharedPointer<QEntity>, or none, as the class file hands it over, and
+//  gives Qt a pointer to none for none (it read through the address, and
+//  None, no address, crashed Python).
 #include <Qt3DCore/qaspectengine.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -273,11 +278,15 @@ void ritual_ZN8Qt3DCore13QAspectEngineD1Ev(Qt3DCore::QAspectEngine *self) {
 }
 
 //  void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr root)
+//  Rewritten by hand on 2026-12-12: takes the address of the
+//  QSharedPointer<QEntity> copy the class file hands over, or none for
+//  None, and hands Qt a pointer to none for none, as SmartPointerExpert
+//  writes a shared pointer taken.
 extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore13QAspectEngine13setRootEntityE14QSharedPointerINS_7QEntityEE(
     Qt3DCore::QAspectEngine *self,
-    const Qt3DCore::QEntityPtr *root) {
-  self->setRootEntity(*root);
+    const QSharedPointer<Qt3DCore::QEntity> *root) {
+  self->setRootEntity(root ? *root : QSharedPointer<Qt3DCore::QEntity>());
 }
 
 //  QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const

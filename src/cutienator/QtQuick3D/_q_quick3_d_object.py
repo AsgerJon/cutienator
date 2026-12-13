@@ -4,7 +4,9 @@ QQuick3DObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick3D/qquick3dobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick3D/qquick3dobject.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', the class docstring, written by hand on 2026-12-12 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -83,6 +85,17 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuick3DObject. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QQuick3DObject cannot write
+    'updateSpatialNode' anew, and is refused when it does, as
+    '__virtual_left_out__' says: it takes and gives a QSSGRenderGraphObject,
+    whose cute class went to archive/ on 2026-12-08 with the classes Qt keeps
+    out of its public API (Qt's header qssgrendergraphobject.h calls itself
+    'part of the QtQuick3D API, with limited compatibility guarantees'). The
+    road: his ruling on that header; given it, the cute class
+    QSSGRenderGraphObject of QtQuick3DRuntimeRender back from archive/, and
+    'updateSpatialNode' into '__virtual_functions__', taking and giving
+    ('address', 'address', 'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
+    on the Cute++ class as it stands. Written by hand on 2026-12-12.
   """
 
   #  The enums Qt writes inside QQuick3DObject, each a class in here as in

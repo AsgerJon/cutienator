@@ -4,7 +4,8 @@ QWheelEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'DeltaStep', written by hand
+#  on 2026-12-13 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,8 +14,9 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
+from worktoy.keenum import Kee
 
-from ..cute import WAIT
+from ..cute import WAIT, CuteNum
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QSinglePointEvent
@@ -86,6 +88,33 @@ class QWheelEvent(QSinglePointEvent):
   - A function giving a QWheelEvent back gives a copy the ritual made for
     Python, in a new cute QWheelEvent.
   """
+
+  #  The enum Qt writes inside QWheelEvent without a name of its own, with
+  #  'DefaultDeltasPerStep = 120'. The name 'DeltaStep' is cutienator's, not
+  #  Qt's. C++ has no name for this enum: its name is a name of QWheelEvent
+  #  alone, 'QWheelEvent::DefaultDeltasPerStep'. PySide6 has no class for it
+  #  either: where it has such a name at all, as 'QGraphicsItem.UserType', it
+  #  is a plain number. Here a name of an enum is never a plain number, so
+  #  the enum has a class as every other, and a class needs a name (decided
+  #  2026-12-13). 'DeltaStep' says what the number is: the eighths of a
+  #  degree one step of most mouse wheels gives. As for every enum,
+  #  'QWheelEvent.DefaultDeltasPerStep' is
+  #  'QWheelEvent.DeltaStep.DefaultDeltasPerStep', the very same member; Qt's
+  #  documentation and C++ write only the first. The class statement says
+  #  'invented=True', and 'QWheelEvent.DeltaStep.isInvented()' gives True;
+  #  see ShortNameMeta. Written by hand on 2026-12-13; see
+  #  bin/dev_tooling/by_hand.txt.
+
+  class DeltaStep(CuteNum, invented=True):
+    """
+    The enum Qt writes in QWheelEvent without a name, with the one name Qt
+    gives in it. The name 'DeltaStep' is cutienator's own, not Qt's, and no
+    documentation of Qt has it; the comment over this class says why. As for
+    every enum, 'QWheelEvent.DefaultDeltasPerStep' is
+    'QWheelEvent.DeltaStep.DefaultDeltasPerStep', the very same member.
+    """
+
+    DefaultDeltasPerStep = Kee[int](120)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,6 +13,7 @@ from typing import Callable
 sys.dont_write_bytecode = True
 
 from worktoy.utilities import stringList  # noqa: E402
+from worktoy.waitaminute import TypeException  # noqa: E402
 
 
 def _repoRoot() -> str:
@@ -26,7 +27,18 @@ def _repoRoot() -> str:
 
 
 def _yolo(*args: Callable) -> None:
-  """The 'yolo' function receives any number of callables and runs them."""
+  """
+  The 'yolo' function receives any number of callables and runs them,
+  each whatever the one before did, and exits with the first return
+  code other than 0: what a callable gave, None counting as 0, or -1
+  for one that raised.
+
+  Raises
+  ------
+
+  TypeException
+    A callable gave something other than a whole number or None.
+  """
   tic = time.perf_counter_ns()
   startTime = time.ctime()
   majorPython = sys.version_info.major
@@ -42,7 +54,7 @@ def _yolo(*args: Callable) -> None:
   for callMeMaybe in args:
     print('\nRunning: %s\n' % callMeMaybe.__name__)
     try:
-      retCode = callMeMaybe()
+      given = callMeMaybe()
     except BaseException as exception:
       exceptionTypeName = exception.__class__.__name__
       exceptionMessage = str(exception)
@@ -71,8 +83,12 @@ def _yolo(*args: Callable) -> None:
         else:
           break
 
-      retCode = -1
-  retCode = 0 if retCode is None else retCode
+      given = -1
+    given = 0 if given is None else given
+    if not isinstance(given, int):
+      raise TypeException('given', given, int)
+    #  A failure is kept, whatever the callables after it give.
+    retCode = retCode or given
   print(77 * '-')
   print('Return Code: %s' % retCode)
   toc = int(time.perf_counter_ns() - tic)
@@ -82,7 +98,7 @@ def _yolo(*args: Callable) -> None:
     prefix = prefixes[n]
     msg = """Runtime: %d %s-seconds"""
     print(msg % (int(toc * 1e-03 ** n), prefix))
-    sys.exit(0)
+    sys.exit(retCode)
   toc *= 1e-09
   seconds = int(toc) % 60
   toc = int(toc - seconds)
@@ -98,6 +114,7 @@ def _yolo(*args: Callable) -> None:
   else:
     msg = """Runtime: %d seconds - Completed on %s"""
     print(msg % (seconds, time.ctime()))
+  sys.exit(retCode)
 
 
 def yolo(*args: Callable) -> None:
@@ -112,23 +129,16 @@ def yolo(*args: Callable) -> None:
       pass
 
 
-def runTests(verbosity: int = None) -> int:
-  """Runs the tests"""
-  results = []
+def runTests(verbosity: int = 0) -> int:
+  """Runs every test in the folder 'tests' of the repository, and gives
+  0 when every one passed, else 1."""
   loader = unittest.TestLoader()
-  res = None
-  here = _repoRoot()
-  testRoot = os.path.join(here, 'tests')
-  testRoot = os.path.normpath(testRoot)
+  testRoot = os.path.normpath(os.path.join(_repoRoot(), 'tests'))
   suite = loader.discover(start_dir=testRoot, )
-  runner = unittest.TextTestRunner(verbosity=0)
-  print(runner.run(suite))
-
-  for result in results:
-    print(result)
-  if res is None:
-    return -1
-  return 0
+  runner = unittest.TextTestRunner(verbosity=verbosity)
+  result = runner.run(suite)
+  print(result)
+  return 0 if result.wasSuccessful() else 1
 
 
 def runTest(testCase: type, verbosity: int = 0) -> int:

@@ -48,6 +48,49 @@ brings in `QPalette` for `setBackgroundRole`. And it brings in `QList`,
 the lists of Qt, when its class hands a list around. For `QWidget` that
 makes eight files in all.
 
+In a few classes Qt writes an enum without giving it a name, as
+`enum { Type = 1, UserType = 65536 };` in `QGraphicsItem`. C++ then has
+only `QGraphicsItem::UserType`, and PySide6 gives a plain number. Here a
+name of an enum is never a plain number, so such an enum has a class
+too, under a name cutienator invented: `QGraphicsItem.ItemType`. You go
+on writing what Qt's documentation writes, `QGraphicsItem.UserType`,
+which is the very same member:
+`QGraphicsItem.Type is QGraphicsItem.ItemType.Type`. An invented name is
+in no documentation of Qt; the enum says that its name is ours,
+`QGraphicsItem.ItemType.isInvented()`, and the comment over it in its
+class file says why that name. They are `ItemType` in the graphics item
+classes (Qt's own name for the same members in `QListWidgetItem`),
+`QCalendar.Year`, `QCoreApplication.CompiledVersion`,
+`QObjectData.Limit`, `QWheelEvent.DeltaStep` and
+`QtConcurrent.Median.Size`.
+
+A namespace of Qt is a package: a folder with an `__init__.py`, in the
+package of what Qt writes it in. `Qt` is `cutienator/QtCore/Qt/`. Each
+class of a namespace has a file of its own there, and so has each
+enumerating class, as `cutienator/QtCore/Qt/_alignment_flag.py`. A
+namespace that has the name of its part **is** the package of that part,
+so its classes are asked of the package directly:
+
+```python
+from cutienator.QtConcurrent import Median
+from cutienator.Qt3DCore import QEntity
+from cutienator.QtTaskTree import QTaskTree
+```
+
+There is no `cutienator.Qt3DCore.Qt3DCore`. Where PySide6 writes
+`from PySide6.Qt3DCore import Qt3DCore` to get at `Qt3DCore.QEntity`,
+here `from cutienator import Qt3DCore` gives the same spelling.
+
+In C++ a member of an enumerating class is a name of whatever the class
+is written in: `Qt::AlignLeft` is the `AlignLeft` of
+`Qt::AlignmentFlag`. So it is a name of the package:
+`Qt.AlignLeft is Qt.AlignmentFlag.AlignLeft`, and for the enumerating
+classes Qt writes in no class and no namespace,
+`from cutienator.QtCore import QtMsgType, QtDebugMsg`. The `__all__` of
+a package lists everything public in it: its classes, its enumerating
+classes, their members, and the namespaces inside it. Only the members
+of an `enum class` are left out, as C++ keeps those inside it.
+
 ## 3. Every other class waits
 
 `QWidget.setFont` takes a `QFont`, and `QWidget` is not built on

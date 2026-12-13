@@ -67,6 +67,12 @@ class Entry:
   __entry_color__ = (112, 162, 240)
   __entry_shown__ = True
   __entry_seeds__ = None
+  #  The syntax the text is read in, see 'LineReader'.
+  __entry_syntax__ = 'python'
+  #  The options of the look the line sets, by key; see 'StyleOption'.
+  __entry_style__ = None
+  #  Why the plot could not be drawn, the last time it was, or None.
+  __draw_error__ = None
 
   #  Public Variables
 
@@ -111,24 +117,68 @@ class Entry:
       self.__entry_seeds__ = []
     return self.__entry_seeds__
 
+  def getSyntax(self) -> str:
+    """Gives the syntax the text is read in."""
+    return self.__entry_syntax__
+
+  def getStyle(self) -> Dict[str, Any]:
+    """Gives the options of the look the line sets, by key."""
+    if self.__entry_style__ is None:
+      self.__entry_style__ = {}
+    return self.__entry_style__
+
+  def getDrawError(self) -> Optional[str]:
+    """Gives why the plot could not be drawn the last time it was, or
+    None where it could."""
+    return self.__draw_error__
+
   def getExtra(self) -> Tuple[Any, ...]:
     """Gives what a plot is drawn with besides the view and the values:
-    the color and the seeds, as 'Plot.getData' takes them."""
-    return self.getRgb(), tuple(self.getSeeds())
+    the color, the seeds and the style, as 'Plot.getData' takes them."""
+    return (self.getRgb(), tuple(self.getSeeds()),
+            tuple(sorted(self.getStyle().items())))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def setText(self, text: str) -> None:
-    """Sets the text, and reads it."""
+    """Sets the text, and reads it in the syntax of the line."""
     self.__entry_text__ = str(text)
+    self.__draw_error__ = None
     try:
-      self.__entry_plot__ = LineReader.read(self.__entry_text__)
+      self.__entry_plot__ = LineReader.read(self.__entry_text__,
+                                            self.__entry_syntax__)
       self.__entry_error__ = None
     except FormulaError as error:
       self.__entry_plot__ = None
       self.__entry_error__ = str(error)
+
+  def setSyntax(self, syntax: str) -> None:
+    """
+    Sets the syntax the text is read in, and reads it anew.
+
+    Raises
+    ------
+
+    ValueError
+      The syntax is none of 'LineReader.SYNTAXES'.
+    """
+    if syntax not in LineReader.SYNTAXES:
+      infoSpec = """A syntax is one of %s, not %r."""
+      raise ValueError(infoSpec % (', '.join(LineReader.SYNTAXES),
+                                   syntax))
+    self.__entry_syntax__ = syntax
+    self.setText(self.getText())
+
+  def setStyleValue(self, key: str, value: Any) -> None:
+    """Sets an option of the look."""
+    self.getStyle()[str(key)] = value
+
+  def setDrawError(self, text: Optional[str]) -> None:
+    """Notes why the plot could not be drawn, or None where it
+    could."""
+    self.__draw_error__ = text
 
   def setRgb(self, red: int, green: int, blue: int) -> None:
     """Sets the color."""
@@ -163,15 +213,25 @@ class Entry:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __init__(self, text: str = '',
-               color: Tuple[int, int, int] = (112, 162, 240)) -> None:
-    """A line of a text and a color."""
+               color: Tuple[int, int, int] = (112, 162, 240),
+               syntax: str = 'python') -> None:
+    """
+    A line of a text, a color, and the syntax the text is read in.
+
+    Raises
+    ------
+
+    ValueError
+      The syntax is none of 'LineReader.SYNTAXES'.
+    """
     self.setRgb(*color)
-    self.setText(text)
+    self.__entry_text__ = str(text)
+    self.setSyntax(syntax)
 
   @classmethod
-  def fromData(cls, data: Dict[str, Any]) -> Entry:
+  def fromData(cls, data: Dict[str, Any], syntax: str) -> Entry:
     """
-    Gives a line as 'toData' gave it.
+    Gives a line as 'toData' gave it, its text read in a syntax.
 
     Raises
     ------
@@ -180,8 +240,10 @@ class Entry:
       The color or a seed of the data is not allowed.
     """
     entry = cls(str(data.get('text', '')),
-                cls.parseColor(data.get('color', '#70a2f0')))
+                cls.parseColor(data.get('color', '#70a2f0')), syntax)
     entry.setShown(data.get('shown', True))
+    for key, value in dict(data.get('style', {})).items():
+      entry.setStyleValue(key, value)
     for seed in data.get('seeds', ()):
       x, y = seed
       entry.addSeed(x, y)
@@ -195,7 +257,8 @@ class Entry:
     """Gives the line as a '.rain' file keeps it."""
     return {'text': self.getText(), 'color': self.getColorText(),
             'shown': self.isShown(),
-            'seeds': [list(seed) for seed in self.getSeeds()]}
+            'seeds': [list(seed) for seed in self.getSeeds()],
+            'style': dict(self.getStyle())}
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

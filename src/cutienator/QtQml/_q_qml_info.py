@@ -4,7 +4,9 @@ QQmlInfo binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlinfo.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlinfo.h, Qt 6.12.0. Changes made here are lost, save
+#  '__lshift__', '__doc__', written by hand on 2026-12-12 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,10 +78,11 @@ class QQmlInfo(QDebug):
     'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(double t)': takes in Python what
     'QQmlInfo &QQmlInfo::operator<<(float t)' takes.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QString &t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(char t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(char t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(const QString &t)' takes (written by
+    hand on 2026-12-12: a str is text, as Qt writes a QString).
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(QStringView t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(char t)' takes.
+    what 'QQmlInfo &QQmlInfo::operator<<(const QString &t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)': takes in
     Python what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
 
@@ -205,7 +208,10 @@ class QQmlInfo(QDebug):
   @overload(str)
   def __lshift__(self, t: str) -> Optional[QQmlInfo]:
     """
-    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(char t)'.
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const QString &t)'. Written
+    by hand on 2026-12-12: a str is text, of any length, as Qt writes a
+    QString; it called Qt's 'operator<<(char t)', which takes one byte, and
+    text of more than one letter was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
 
@@ -213,8 +219,7 @@ class QQmlInfo(QDebug):
     ----------
 
     t : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      Passed on as it is: a QString is made of it for the call.
 
     Returns
     -------
@@ -223,10 +228,8 @@ class QQmlInfo(QDebug):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QQmlInfo &QQmlInfo::operator<<(char t)
-    address = self.uglySide.call(
-        'ritual_ZN8QQmlInfolsEc', t.encode('latin-1'),
-    )
+    #  QQmlInfo &QQmlInfo::operator<<(const QString &t)
+    address = self.uglySide.call('ritual_ZN8QQmlInfolsERK7QString', t)
     return QQmlInfo._cuteAt(address)
 
   @overload(int)

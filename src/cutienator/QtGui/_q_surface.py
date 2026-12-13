@@ -4,7 +4,9 @@ QSurface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qsurface.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qsurface.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
+#  written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -61,6 +63,21 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSurface.
+  - A class of a program built on QSurface cannot write 'surfaceHandle'
+    anew, and is refused where it does; see '__virtual_left_out__'. Qt's
+    'QPlatformSurface *QSurface::surfaceHandle() const' gives a class of
+    Qt's platform plugins, of the QPA API, which went out of cutienator
+    with Qt's private classes on 2026-12-08 (QWindow's Cute++ class no
+    longer takes it since that day). The Cute++ class gives Qt no platform
+    surface, so Qt makes no context current on such a surface:
+    'QOpenGLContext.makeCurrent' gives False. The road: a pointer to a
+    class of Qt's platform plugins let cross as an address, a whole
+    number, as 'interface_cast' of QAccessibleInterface gives its 'void *';
+    then an entry of '__virtual_functions__' giving 'memory', which the
+    Cute++ class takes already (the key '_ZNK8QSurface13surfaceHandleEv'),
+    and a ritual calling Qt's 'surfaceHandle' through a 'QSurface *' for
+    the cute function of the name, which a class of a program hands on
+    from the QWindow or QOffscreenSurface it draws through.
   """
 
   #  The enums Qt writes inside QSurface, each a class in here as in C++, and

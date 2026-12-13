@@ -74,7 +74,7 @@ class TestLedgerByHandMixed1Core(_OrSkip, BaseTest):
   def test_geometry_factory_stays(self) -> None:
     """The two stubs of QGeometryView raise, naming the line of Qt's
     header that declares what Qt defines nowhere."""
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     view = Qt3DCore.QGeometryView
     with self.assertRaises(NotImplementedError) as caught:
       view.geometryFactory()
@@ -86,7 +86,7 @@ class TestLedgerByHandMixed1Core(_OrSkip, BaseTest):
 
   def _hit(self, distance: float) -> Any:
     """Gives a new hit at the distance."""
-    from cutienator.Qt3DRender import Qt3DRender
+    from cutienator import Qt3DRender
     hit = Qt3DRender.RayCasting.QCollisionQueryResult.Hit()
     hit.m_distance = distance
     return hit
@@ -108,12 +108,17 @@ class TestLedgerByHandMixed1Core(_OrSkip, BaseTest):
     env = dict(os.environ, CUTIE_MIXED_1_CHILD='1',
                PYTHONPATH=os.pathsep.join(paths))
     env.setdefault('QT_QPA_PLATFORM', 'offscreen')
+    #  The folder this module is found in by its name, as 'tests' for
+    #  'test_ledger_by_hand_mixed_1', or the repository for
+    #  'tests.test_ledger_by_hand_mixed_1'.
+    folder = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(__name__.count('.')):
+      folder = os.path.dirname(folder)
     name = '%s.TestLedgerByHandMixed1XYCharts' % __name__
     done = subprocess.run(
         [sys.executable, '-B', '-m', 'unittest', '-v', name],
-        cwd=os.path.dirname(os.path.abspath(__file__)), env=env,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        universal_newlines=True, timeout=600)
+        cwd=folder, env=env, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, universal_newlines=True, timeout=600)
     self.assertEqual(done.returncode, 0, done.stdout[-4000:])
     self.assertIn('test_points_configuration_refused', done.stdout)
     self.assertIn('\nOK', done.stdout)

@@ -4,7 +4,9 @@ QBrush binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__',
+#  written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -88,8 +90,11 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     names 'Qt::BrushStyle', which has no cute class yet.
   - Qt's 'bool operator!=(const Qt::BrushStyle &lhs, const QBrush &rhs)':
     names 'Qt::BrushStyle', which has no cute class yet.
-  - Qt's 'DataPtr &QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData,
-    QBrushDataPointerDeleter>', which has no cute class yet.
+  - Qt's 'DataPtr &QBrush::data_ptr()', which Qt marks internal: gives
+    the brush's own 'std::unique_ptr<QBrushData,
+    QBrushDataPointerDeleter>', the inside of the class, which the ledger's
+    ruling (b) on Qt's pointers to their own data leaves to C++; see
+    'data_ptr'.
 
   What has no ritual
   ------------------
@@ -761,10 +766,37 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData,
-    QBrushDataPointerDeleter>', which has no cute class yet.
+    Qt's 'DataPtr &QBrush::data_ptr()': Qt marks it internal; it gives the
+    brush's own 'std::unique_ptr<QBrushData, QBrushDataPointerDeleter>',
+    the inside of the class. QBrushData is declared in Qt's public header
+    'qbrush.h', but a change made through it skips what QBrush does around
+    its data: Qt removes the data by the destructor its 'style' names, so
+    a new 'style' has Qt remove it as another struct, and the data of a
+    default QBrush is the one every default brush shares. What C++ reads
+    it for, Python has by Qt's public functions: 'isDetached()' tells of
+    the sharing of the data, and 'style()', 'color()', 'transform()',
+    'texture()' and 'gradient()' read every value the data holds. So it
+    stays a stub, as the ledger's ruling (b) on Qt's pointers to their
+    own data has it. The road: the cute QBrushData itself, read by a hand
+    ritual calling 'get()' of the pointer and holding a copy of the brush
+    that shares the data, which keeps it alive, as written on 2026-12-12
+    and taken back for ruling (b); it waits for a ruling that lets it in.
     """
     raise NotImplementedError(
-        "'QBrush.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData, "
-        "QBrushDataPointerDeleter>', which has no cute class yet.")
+        "'QBrush.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QBrush::data_ptr()', which Qt marks internal: gives the brush's "
+        "own 'std::unique_ptr<QBrushData, QBrushDataPointerDeleter>', the "
+        "inside of the class. QBrushData is declared in Qt's public header "
+        "'qbrush.h', but a change made through it skips what QBrush does "
+        "around its data: Qt removes the data by the destructor its "
+        "'style' names, so a new 'style' has Qt remove it as another "
+        "struct, and the data of a default QBrush is the one every default "
+        "brush shares. What C++ reads it for, Python has by Qt's public "
+        "functions: 'isDetached()' tells of the sharing of the data, and "
+        "'style()', 'color()', 'transform()', 'texture()' and 'gradient()' "
+        "read every value the data holds. So it stays a stub, as the "
+        "ledger's ruling (b) on Qt's pointers to their own data has it. The "
+        "road: the cute QBrushData itself, read by a hand ritual calling "
+        "'get()' of the pointer and holding a copy of the brush that shares "
+        "the data, which keeps it alive, as written on 2026-12-12 and taken "
+        "back for ruling (b); it waits for a ruling that lets it in.")

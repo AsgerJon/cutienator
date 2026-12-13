@@ -7,6 +7,7 @@ method list of their class, and called by Qt by their text or number.
 from __future__ import annotations
 
 import sys
+import unittest
 from typing import TYPE_CHECKING, List
 
 from worktoy.dispatch import overload
@@ -279,6 +280,108 @@ class TestCuteSlot(BaseTest):
       ClassInfo(a='b')(object)
     with self.assertRaises(TypeError):
       QObject.setClassInfo({'a': 'b'})
+
+  def test_class_info_one_line(self) -> None:
+    """A class info the extra method list cannot hold, a line break or
+    a NUL, or a tab in its name, raises ValueError at the class
+    statement, never telling Qt a part of it or another; a tab in its
+    value crosses (finding 81 of the review of 2026-12-12)."""
+    from cutienator.QtCore import QObject
+    xml = '<interface name="org.example.Hi">\n</interface>'
+    for info in ({'D-Bus Introspection': xml}, {'a\tb': 'c'},
+                 {'other': 'a\x00b'}):
+      with self.assertRaises(ValueError):
+        @ClassInfo(info)
+        class Refused(QObject):
+          """A class info its line cannot hold."""
+
+    @ClassInfo({'tabbed': 'a\tb'})
+    class Tabbed(QObject):
+      """A tab in a value."""
+
+    meta = Tabbed().metaObject()
+    index = meta.indexOfClassInfo('tabbed')
+    self.assertEqual(meta.classInfo(index).value(), 'a\tb')
+
+  def test_refused_class_info_leaves_the_class(self) -> None:
+    """A class info 'setClassInfo' refuses, or a method list it cannot
+    make again, leaves the class as it was: its class infos, its method
+    list, and the objects made of it (the review of 2026-12-12, the
+    verifier of group "signal")."""
+    from unittest import mock
+    from cutienator.QtCore import QObject
+    _makeApp()
+
+    @ClassInfo({'D-Bus Interface': 'org.example.Kept'})
+    class Kept(QObject):
+      """Its class infos and its method list stay."""
+      changed = Signal(int)
+
+    class Bare(QObject):
+      """No class info of its own: none after a refusal."""
+      changed = Signal(int)
+
+    kept = {'D-Bus Interface': 'org.example.Kept'}
+    lists = Signal.__class_lists__
+    held = lists[Kept]
+    with self.assertRaises(ValueError):
+      Kept.setClassInfo({'bad': 'a\nb'})
+    refusing = mock.patch.object(
+        Signal, '_findClassList', side_effect=RuntimeError('refused'))
+    with refusing, self.assertRaises(RuntimeError):
+      Kept.setClassInfo({'author': 'me'})
+    self.assertEqual(Kept.getClassInfo(), kept)
+    self.assertIs(lists[Kept], held)
+    meta = Kept().metaObject()
+    self.assertEqual(meta.className(), 'Kept')
+    index = meta.indexOfClassInfo('D-Bus Interface')
+    self.assertEqual(meta.classInfo(index).value(), 'org.example.Kept')
+    self.assertEqual(meta.indexOfClassInfo('author'), -1)
+    bareList = lists[Bare]
+    with self.assertRaises(ValueError):
+      Bare.setClassInfo({'nul': 'a\x00b'})
+    with refusing, self.assertRaises(RuntimeError):
+      Bare.setClassInfo({'author': 'me'})
+    self.assertNotIn('__class_info__', vars(Bare))
+    self.assertIs(lists[Bare], bareList)
+    seen = []  # type: List[Any]
+    bare = Bare()
+    bare.changed.connect(seen.append)
+    bare.changed.emit(3)
+    self.assertEqual(seen, [3])
+    Kept.setClassInfo({'author': 'me'})
+    self.assertEqual(Kept.getClassInfo(), dict(kept, author='me'))
+    meta = Kept().metaObject()
+    self.assertEqual(
+        meta.classInfo(meta.indexOfClassInfo('author')).value(), 'me')
+
+  @unittest.skipIf(sys.version_info < (3, 14), 'hints read on demand')
+  def test_hint_of_own_class(self) -> None:
+    """A slot hinting its own class, in a module reading its hints on
+    demand, from Python 3.14 on, is made with its class (finding 82)."""
+    from cutienator.QtCore import QObject
+    _makeApp()
+    source = ('class Peer(QObject):\n'
+              '  @Slot\n'
+              '  def meet(self, other: Peer) -> Peer:\n'
+              '    return other\n')
+    space = {'QObject': QObject, 'Slot': Slot}
+    exec(compile(source, '<peer>', 'exec', dont_inherit=True), space)
+    peer = space['Peer']
+    self.assertEqual(Slot.findSlots(peer), {'meet': [((peer,), peer)]})
+    meta = peer().metaObject()
+    self.assertGreaterEqual(meta.indexOfSlot('meet(QObject*)'), 0)
+
+  def test_hint_text(self) -> None:
+    """The text of a hint not read yet: written as text, or a
+    'ForwardRef'; None for one read."""
+    from typing import ForwardRef
+    self.assertEqual(Slot.hintText('Peer'), 'Peer')
+    self.assertEqual(Slot.hintText(ForwardRef('Peer')), 'Peer')
+    self.assertIsNone(Slot.hintText(int))
+    self.assertIs(Slot._evalHint(ForwardRef('int'), {}, 'here'), int)
+    with self.assertRaises(TypeError):
+      Slot._evalHint(ForwardRef('NothingNamedSo'), {}, 'here')
 
   def test_bad_type_refused_with_class(self) -> None:
     """A slot of a type Qt cannot be told of: TypeError at the class

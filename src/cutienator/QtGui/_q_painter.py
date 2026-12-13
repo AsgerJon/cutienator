@@ -4,7 +4,9 @@ QPainter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost, save 'begin',
+#  'end', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1952,29 +1954,42 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'bool QPainter::begin(QPaintDevice *a0)'.
 
+    Written by hand on 2026-12-12: Qt paints on the device until 'end',
+    and keeps it no longer, so it stays Python's own, and the painter holds
+    it until then ('_lentAddressOf'), or for as long as the painter lives.
+    It was handed on as Qt's to keep: a QImage made for painting on was
+    never removed.
+
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#begin
 
     Parameters
     ----------
 
     pd : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end': it stays Python's own, and the painter holds it until then.
+      None is passed on as no object.
     """
     #  bool QPainter::begin(QPaintDevice *a0)
     return self.uglySide.call(
         'ritual_ZN8QPainter5beginEP12QPaintDevice',
-        self._addressOf(pd, 'QPaintDevice'),
+        self._lentAddressOf(pd, 'QPaintDevice', self),
     )
 
   def end(self) -> bool:
     """
     Calls Qt's 'bool QPainter::end()'.
 
+    Written by hand on 2026-12-12: the painter then lets go of the device
+    'begin' was handed ('_endLending'), which Python removes when nothing
+    else holds it.
+
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#end
     """
     #  bool QPainter::end()
-    return self.uglySide.call('ritual_ZN8QPainter3endEv')
+    ended = self.uglySide.call('ritual_ZN8QPainter3endEv')
+    self._endLending()
+    return ended
 
   def save(self) -> None:
     """

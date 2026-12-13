@@ -25,6 +25,10 @@
     "ritual_cute_associative_iterator_from_meta_iterator": [
       "address", "address"
     ],
-    "ritual_meta_type_QAssociativeIterator": ["address"]
+    "ritual_meta_type_QAssociativeIterator": ["address"],
+    "ritual_cute_associative_iterator_value": ["address", "address"],
+    "ritual_cute_associative_iterator_read": ["address", "address"],
+    "ritual_cute_associative_iterator_step": ["nothing", "address"],
+    "ritual_cute_associative_iterator_equals": ["bool", "address", "address"]
   }
 }

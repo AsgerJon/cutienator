@@ -5,7 +5,8 @@ QCanvasCustomBrush binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__doc__', the class docstring, written by hand on 2026-12-12
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -61,8 +62,6 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QCanvasCustomBrush::~QCanvasCustomBrush()': the destructor: Python
     removes its C++ QCanvasCustomBrush by it, and has no other use for it.
-  - Qt's 'QCanvasBrush QCanvasCustomBrush::operator QCanvasBrush() const': an
-    operator Python has no name for.
   - Qt's 'QVariant QCanvasCustomBrush::operator QVariant() const': an
     operator Python has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasCustomBrush &a1)':
@@ -85,6 +84,11 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasCustomBrush back gives a copy the ritual made
     for Python, in a new cute QCanvasCustomBrush.
+  - Qt's 'QCanvasBrush QCanvasCustomBrush::operator QCanvasBrush() const' is
+    'QCanvasBrush(brush)', the brush made at once on the ritual of that
+    operator, and every function taking a QCanvasBrush takes a
+    QCanvasCustomBrush as well, as in C++; see 'QCanvasBrush.__init__',
+    written by hand on 2026-12-07. Said here by hand on 2026-12-12.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

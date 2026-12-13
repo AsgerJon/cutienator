@@ -6,7 +6,12 @@
 //  ritual_cute_associative_iterator_from_iterator and
 //  ritual_cute_associative_iterator_from_meta_iterator, for
 //  QAssociativeIterator.__init__. Kept as it is when the generator runs
-//  again.
+//  again. Edited by hand on 2026-12-12:
+//  ritual_cute_associative_iterator_value, for QAssociativeIterator.value,
+//  and ritual_cute_associative_iterator_read,
+//  ritual_cute_associative_iterator_step and
+//  ritual_cute_associative_iterator_equals, for
+//  QAssociativeIterator.__iter__.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
 #include <QtCore/qassociativeiterable.h>
@@ -97,6 +102,53 @@ QAssociativeIterator *ritual_cute_associative_iterator_from_meta_iterator(
     const QtMetaContainerPrivate::AssociativeIterator *it) {
   QIterator<QMetaAssociation> copy(*it);
   return new QAssociativeIterator(std::move(copy));
+}
+
+//  Added by hand on 2026-12-12, for QAssociativeIterator.value: Qt's
+//  public 'QVariantRef<QAssociativeIterator> QAssociativeIterator::value()
+//  const', taken as a QVariant at once, by the public 'operator QVariant()'
+//  Qt's header writes for it, as C++ takes it: the mapped value at the
+//  iterator, or an invalid QVariant where the container maps none, as Qt
+//  then hands its QVariantRef no iterator (qassociativeiterable.cpp). Only
+//  'operator*()', which the ritual below reads, gives the key there.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_associative_iterator_value(
+    const QAssociativeIterator *self) {
+  const QVariant value = self->value();
+  return new QVariant(value);
+}
+
+//  Added by hand on 2026-12-12, for QAssociativeIterator.__iter__: Qt's
+//  public 'QVariantRef<QAssociativeIterator>
+//  QAssociativeIterator::operator*() const', taken as a QVariant at once,
+//  as the ritual above takes 'value()': the mapped value, or the key where
+//  the container maps none, as Qt then hands its QVariantRef this iterator.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_associative_iterator_read(
+    const QAssociativeIterator *self) {
+  const QVariant value = self->operator*();
+  return new QVariant(value);
+}
+
+//  Added by hand on 2026-12-12, for QAssociativeIterator.__iter__: Qt's
+//  public 'QIterator<QMetaAssociation>
+//  &QIterator<QMetaAssociation>::operator++()', which the class has of the
+//  class template it is built on: the iterator steps to the next entry.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_associative_iterator_step(QAssociativeIterator *self) {
+  ++(*self);
+}
+
+//  Added by hand on 2026-12-12, for QAssociativeIterator.__iter__: Qt's
+//  public 'bool QIterator<QMetaAssociation>::operator==(const QIterator &o)
+//  const', which the class has of the class template it is built on.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_associative_iterator_equals(
+    const QAssociativeIterator *self,
+    const QAssociativeIterator *other) {
+  const QIterator<QMetaAssociation> &here = *self;
+  const QIterator<QMetaAssociation> &there = *other;
+  return here == there;
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

@@ -4,7 +4,9 @@ QSGGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsggeometry.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsggeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  'Attribute.__doc__', 'Attribute.createWithAttributeType', written by
+#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,13 +15,14 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.utilities import typeCast
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
 else:
@@ -166,8 +169,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QSGGeometry::Attribute that has a ritual and that
-    Python can call so far, 1 name in all: 'create'. It can be made from
-    Python, in 2 ways; see '__init__'. The data members of Qt's
+    Python can call so far, 2 names in all: 'create',
+    'createWithAttributeType'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's
     QSGGeometry::Attribute that Python can read are attributes, 5 in all:
     'position', 'tupleSize', 'type', 'isVertexCoordinate', 'reserved'; see
     the section 'NAMESPACE'.
@@ -175,10 +179,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'Attribute QSGGeometry::Attribute::createWithAttributeType(int
-      pos, int tupleSize, int primitiveType, AttributeType attributeType)':
-      names the enum 'QSGGeometry::AttributeType', whose class cannot be
-      named here.
     - Qt's 'QSGGeometry::Attribute::~Attribute()': the destructor: Python
       removes its C++ QSGGeometry::Attribute by it, and has no other use for
       it.
@@ -198,9 +198,12 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QSGGeometry::Attribute back gives a copy the ritual
       made for Python, in a new cute QSGGeometry::Attribute.
-    - Each name of Qt's QSGGeometry::Attribute that has no cute function yet,
-      'createWithAttributeType', holds a function that raises
-      'NotImplementedError', and its docstring says why.
+    - 'createWithAttributeType' is written by hand (2026-12-12): its
+      signature takes any object for the 'QSGGeometry.AttributeType', which
+      stands beside this class inside 'QSGGeometry' and cannot be named in
+      its body. The function casts it as worktoy's dispatch casts for every
+      enum, a member, its name or its number, and refuses anything else
+      with 'TypeException' before C++.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,20 +492,71 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def createWithAttributeType(*__, **_) -> Never:
+    @overload(int, int, int, object)
+    def createWithAttributeType(
+        pos: int,
+        tupleSize: int,
+        primitiveType: int,
+        attributeType: QSGGeometry.AttributeType,
+    ) -> QSGGeometry.Attribute:
       """
-      Qt's 'Attribute QSGGeometry::Attribute::createWithAttributeType(int
-      pos, int tupleSize, int primitiveType, AttributeType attributeType)':
-      names the enum 'QSGGeometry::AttributeType', whose class cannot be
-      named here.
+      Calls Qt's 'Attribute QSGGeometry::Attribute::createWithAttributeType(
+      int pos, int tupleSize, int primitiveType, AttributeType
+      attributeType)'. Written by hand on 2026-12-12: the enum
+      'QSGGeometry.AttributeType' stands beside this class inside
+      'QSGGeometry', where the body of this class cannot name it, so the
+      signature takes any object in its place and the function casts it
+      here, before C++, as worktoy's dispatch casts for every enum: a
+      member as it is, its name, or its number.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsggeometry-attribute.html
+
+      Parameters
+      ----------
+
+      pos : int
+        Passed on as it is.
+
+      tupleSize : int
+        Passed on as it is.
+
+      primitiveType : int
+        Passed on as it is.
+
+      attributeType : QSGGeometry.AttributeType
+        A member, or its name or number, which worktoy's 'typeCast' turns
+        into the member. Passed on as its number.
+
+      Returns
+      -------
+
+      QSGGeometry.Attribute
+        A new cute QSGGeometry::Attribute around the copy Qt gave back.
+        Python owns it.
+
+      Raises
+      ------
+
+      TypeException
+        'attributeType' is no member of 'QSGGeometry.AttributeType', nor
+        the name or the number of one.
       """
-      raise NotImplementedError(
-          "'QSGGeometry.Attribute.createWithAttributeType' has no cute "
-          "function yet. Qt's 'Attribute "
-          "QSGGeometry::Attribute::createWithAttributeType(int pos, int "
-          "tupleSize, int primitiveType, AttributeType attributeType)': "
-          "names the enum 'QSGGeometry::AttributeType', whose class cannot "
-          "be named here.")
+      try:
+        member = typeCast(QSGGeometry.AttributeType, attributeType)
+      except TypeError as cause:
+        raise TypeException(
+            'attributeType', attributeType, QSGGeometry.AttributeType,
+        ) from cause
+      #  Attribute QSGGeometry::Attribute::createWithAttributeType(int pos,
+      #      int tupleSize, int primitiveType, AttributeType attributeType)
+      address = Rituals.callFrom(
+          'QtQuick',
+          'ritual_ZN11QSGGeometry9Attribute23createWithAttributeTypeEiiiNS_'
+          '13AttributeTypeE',
+          pos, tupleSize, primitiveType, member.value,
+      )
+      return QSGGeometry.Attribute._cuteOwning(address)
 
   class AttributeSet(CuteMixin, metaclass=MetaCute):
     """

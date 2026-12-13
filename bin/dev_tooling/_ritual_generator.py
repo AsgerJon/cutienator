@@ -125,7 +125,9 @@ class RitualGenerator:
   - The texts a program was started with, 'char **'. The ritual takes
     the address of the first and hands it on. Giving such back is not
     written ('TextsAddressExpert').
-  - Enums, as 'Qt::TimerType' ('EnumExpert').
+  - Enums, as 'Qt::TimerType', also taken or given to be read only, as
+    'const QLocale::Language &'. The ritual takes and gives the enum
+    itself ('EnumExpert').
   - Flags: the type Qt names for the combinations of a flags enum, as
     'Qt::WindowFlags', which C++ reads as 'QFlags<Qt::WindowType>'. The
     ritual takes and gives the number of the combination as an 'int'
@@ -188,8 +190,12 @@ class RitualGenerator:
     one of them only.
   - The ritual file pulls in the header file of every value class its
     rituals copy, since a copy needs the whole class.
-  - The getters decide and write nothing. Only 'write' touches a file,
-    and it replaces the ritual file and the sigil file whole.
+  - The getters decide and write nothing. Two methods touch files:
+    'write' replaces the ritual file and the sigil file whole, and
+    'retake' brings those the repository ships up to what is written
+    now: it writes them whole where no hand has worked on them, and
+    else adds rituals, writes some anew and takes some out; see
+    'RetakeExpert'.
   - Whether what was written is right is not checked here. That is the
     job of 'RitualTester'.
   """
@@ -222,6 +228,67 @@ class RitualGenerator:
     as 'constructor' for 'CXXConstructorDecl', or None for a record
     that is no function of a class."""
     return RitualGenerator.__function_kinds__.get(recordKind)
+
+  @staticmethod
+  def findListedTakenOut(
+      listedPlans: List[Record],
+      written: List[Record],
+      added: List[Tuple[str, str]],
+  ) -> List[Tuple[str, str]]:
+    """
+    Gives the entries 'settle' of an expert added to 'unwritten' for the
+    rituals of a function once more with a list it took out: of each
+    plan of 'listedPlans' that is no longer in 'written', the first
+    entry of 'added' not given already that has its words. Where a
+    function of the header with the same words went as well, as
+    'drawLines(const QList<QLineF> &)' of 'QPainter', which of the two
+    entries is given does not matter: they read alike, and the count of
+    them is what 'getNotWrittenListed' is for.
+
+    Parameters
+    ----------
+
+    listedPlans : List[Record]
+      The plans of the rituals of a function once more with a list that
+      were written before the experts settled.
+
+    written : List[Record]
+      The plans written after they settled.
+
+    added : List[Tuple[str, str]]
+      The entries the experts added to 'unwritten' as they settled.
+
+    Raises
+    ------
+
+    TypeException
+      An argument is not a 'list'.
+
+    RuntimeError
+      A plan that was taken out has no entry: an expert took it out of
+      'written' without saying why, which no expert does.
+    """
+    for name, value in (('listedPlans', listedPlans),
+                        ('written', written), ('added', added)):
+      if not isinstance(value, list):
+        raise TypeException(name, value, list)
+    kept = {id(plan) for plan in written}
+    given = set()  # type: Set[int]
+    found = []  # type: List[Tuple[str, str]]
+    for plan in listedPlans:
+      if id(plan) in kept:
+        continue
+      for index, entry in enumerate(added):
+        if index not in given and entry[0] == plan['function']:
+          given.add(index)
+          found.append(entry)
+          break
+      else:
+        infoSpec = """The ritual '%s' of a function once more with a
+        list was taken out of the plan with no entry saying why."""
+        info = infoSpec % plan.get('ritualName', plan['function'])
+        raise RuntimeError(' '.join(info.split()))
+    return found
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,6 +386,9 @@ class RitualGenerator:
   __work_folder__ = None  # type: Optional[str]
   __written_rituals__ = None  # type: Optional[Rituals]
   __unwritten_functions__ = None  # type: Optional[Reasons]
+  #  The entries of '__unwritten_functions__' that are of a function
+  #  once more with a list; see 'getNotWrittenListed'.
+  __unwritten_listed__ = None  # type: Optional[Reasons]
   #  The rituals a function would have, which is no gap for being out of
   #  Qt's public API; see 'getClosedRituals'.
   __closed_rituals__ = None  # type: Optional[List[str]]
@@ -630,6 +700,22 @@ class RitualGenerator:
         *self.getExpert(CopyExpert).getNotWrittenExtras(),
     )
 
+  def getNotWrittenListed(self) -> Reasons:
+    """
+    Gives the entries of 'getNotWritten' that are of a function once
+    more with a list in the place of an address and a count, as
+    'drawPoints(const QList<QPointF> &)' of 'QPainter', which gets no
+    ritual: refused when planned, or taken out by 'settle' of an expert.
+    Each is the very entry 'getNotWritten' has. By its words alone such
+    an entry is not told from a function of the header, as
+    'drawLines(const QList<QLineF> &)' is both; 'RitualTester' counts
+    the functions of the header without these.
+
+    Decided for you, together with 'getWritten'.
+    """
+    self.getWritten()
+    return self.__unwritten_listed__
+
   def getRitualNames(self) -> Tuple[str, ...]:
     """Gives the name of every ritual of the class, in order."""
     return (*(ritual['ritualName'] for ritual in self.getWritten()),)
@@ -780,6 +866,7 @@ class RitualGenerator:
     """Forgets what was decided, and the experts that decided it."""
     self.__written_rituals__ = None
     self.__unwritten_functions__ = None
+    self.__unwritten_listed__ = None
     self.__closed_rituals__ = None
     self.__open_overrides__ = None
     self.__ritual_experts__ = None
@@ -1175,6 +1262,11 @@ class RitualGenerator:
     abstract = record.get('definitionData', dict()).get('isAbstract', False)
     barred = self._findBarred(record)
     written, unwritten = [], []  # type: List[Record], List[Tuple[str, str]]
+    #  The rituals of a function once more with a list that are written,
+    #  and the entries of 'unwritten' of those that are not; see
+    #  'getNotWrittenListed'.
+    listedPlans = []  # type: List[Record]
+    listedNot = []  # type: List[Tuple[str, str]]
     access = 'private' if record.get('tagUsed') == 'class' else 'public'
     #  The constructors the compiler writes itself, which it may or may
     #  not have noted among the members: the plain one and the copying
@@ -1255,9 +1347,12 @@ class RitualGenerator:
         plan = self._planFunction(other, counted=counted)
         reason = self._findReason(plan, other, access, abstract, barred)
         if reason:
-          unwritten.append((plan['function'], reason))
+          entry = (plan['function'], reason)
+          unwritten.append(entry)
+          listedNot.append(entry)
         else:
           written.append(plan)
+          listedPlans.append(plan)
     if className in self._getTypeTables()['copyable']:
       declared = [m.get('kind') for m in record.get('inner', ())
                   if not m.get('isImplicit')]
@@ -1292,6 +1387,9 @@ class RitualGenerator:
     #  a class some map of Qt has for its values those of that map.
     written.extend(self.getExpert(ListExpert).planLists())
     written.extend(self.getExpert(MapExpert).planMaps())
+    #  What 'settle' of an expert takes out is added to 'unwritten'
+    #  after the entries it has now, which stay as they are.
+    settled = len(unwritten)
     #  Each way a type crosses does what it still has to: a value no
     #  cute class stands for gets the ritual removing it, and the
     #  compiler is asked whether it can copy it here.
@@ -1305,8 +1403,11 @@ class RitualGenerator:
     #  gets its code from Qt's source, where that code can be taken.
     for reachExpert in self.getReachExperts():
       reachExpert.settle(written, unwritten)
+    listedNot.extend(self.findListedTakenOut(
+        listedPlans, written, unwritten[settled:]))
     self.__written_rituals__ = (*written,)
     self.__unwritten_functions__ = (*unwritten,)
+    self.__unwritten_listed__ = (*listedNot,)
 
   def _findBarred(self, record: Record) -> Set[str]:
     """
@@ -2104,9 +2205,14 @@ class RitualGenerator:
     """
     Brings the ritual file the repository ships for the class, in the
     folder of ritual files of its part, up to what this generator writes
-    now, without writing the file anew, so the hand edits in it stay;
-    see 'RetakeExpert' for what it brings in. Gives what was done:
-    'did' is 'new', 'changed', 'same', 'kept' or 'skipped'.
+    now: a file no hand has worked on is written whole, anew, and one a
+    hand has worked on keeps the hand edits in it; see 'RetakeExpert'
+    for what it brings in and takes out. Gives what was done, as
+    'RetakeExpert.retake' says: 'did' is 'new' (a file not shipped,
+    written whole), 'anew' (a shipped file written whole), 'changed',
+    'same', 'kept' or 'skipped'; and, where there are any, 'added',
+    'anew', 'closed', 'keys', 'keysLeft', 'copied', 'drifted', 'byHand'
+    and 'why'.
 
     Parameters
     ----------

@@ -5,6 +5,7 @@
     "ritual file."
   ],
   "sigils": {
+    "ritual_ZN15QScxmlTableDataC1Ev": ["address"],
     "ritual_ZN15QScxmlTableDataD1Ev": ["nothing", "address"],
     "ritual_ZNK15QScxmlTableData6stringEi": ["text", "address", "int"],
     "ritual_ZNK15QScxmlTableData13evaluatorInfoEi": [

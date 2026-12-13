@@ -4,7 +4,11 @@ QGrpcTrailingMetadataInterceptor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost, save
+#  'onTrailingMetadata', '__virtual_functions__', '__doc__', written by
+#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
+#  function onTrailingMetadata alone, now among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -57,6 +61,10 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcTrailingMetadataInterceptor.
+  - A class of a program built on it writes 'onTrailingMetadata', and Qt
+    calls that with the trailing metadata of a call, Qt's own map, which
+    the function changes in place, as C++ does through the reference; see
+    'onTrailingMetadata'. Written by hand on 2026-12-12.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -77,15 +85,23 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QGrpcTrailingMetadataInterceptor'
 
   #  The functions Qt calls itself that QGrpcTrailingMetadataInterceptor is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  the first to declare. A class of a program built on it can write one
+  #  anew, and Qt then calls that. For each name: the key C++ knows the
+  #  function by, what it gives, and what it takes. Written by hand on
+  #  2026-12-12: the metadata, Qt's 'QMultiHash<QByteArray, QByteArray> &',
+  #  is handed over as a map, the cute QMultiHash standing for Qt's own,
+  #  which the function changes in place, as C++ does through the
+  #  reference.
+  __virtual_functions__ = {
       'onTrailingMetadata': (
-          'void '
-          'QGrpcTrailingMetadataInterceptor::onTrailingMetadata(QGrpcInterc'
-          'eptionContext &, QMultiHash<QByteArray, QByteArray> &)',
+          ('_ZN32QGrpcTrailingMetadataInterceptor18onTrailingMetadataER24QGr'
+           'pcInterceptionContextR10QMultiHashI10QByteArrayS3_E',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGrpc:QGrpcInterceptionContext'),
+               ('address', 'map',
+                'QMultiHash|QtCore:QByteArray|QtCore:QByteArray'),
+           )),
       ),
   }
 
@@ -159,14 +175,16 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
       self,
       context: QGrpcInterceptionContext,
       metadata: QMultiHash[QByteArray, QByteArray],
-  ) -> QMultiHash[QByteArray, QByteArray]:
+  ) -> None:
     """
     Qt's 'void QGrpcTrailingMetadataInterceptor::onTrailingMetadata(
     QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
     &metadata)', an abstract method: a class built on
     QGrpcTrailingMetadataInterceptor writes it, and Qt calls what it wrote.
     worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    unwritten. Written by hand on 2026-12-12: Qt hands the function the
+    trailing metadata of the call by reference, to read and to change in
+    place, and Python hands it Qt's own map, as C++ does.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpctrailingmetadatainterceptor.html
@@ -179,12 +197,9 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     metadata : QMultiHash[QByteArray, QByteArray]
-      Passed on as the address of its C++ list, which Qt reads and may
-      change: the list as Qt left it is given back after the result.
-
-    Returns
-    -------
-
-    QMultiHash[QByteArray, QByteArray]
-      What 'metadata' are to hold, in that order.
+      Qt's own map, for the call alone: the cute QMultiHash standing for
+      it, which Qt keeps owning. What the function adds to it by 'insert'
+      is in Qt's map as the function returns, and Qt goes on with that.
+      Keep a copy, as 'QMultiHash[QByteArray, QByteArray](
+      metadata.items())', of what is to outlive the call.
     """

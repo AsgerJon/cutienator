@@ -195,6 +195,62 @@ class HeaderReader:
           HeaderReader._fillPlaces(value, lastPlace)
 
   @staticmethod
+  def _splitDependencies(text: str) -> List[str]:
+    """
+    Gives each word of the list of files the compiler writes when asked
+    with '-M', the target first, as 'make' reads them. The compiler
+    writes a space in a path as a backslash and the space, a '#' as a
+    backslash and the '#', and a '$' as '$$'; a backslash at the end of
+    a line goes on to the next one. So 'C:\\Program\\ Files\\x.h' is the
+    one file 'C:\\Program Files\\x.h', as on Windows, where Visual
+    Studio keeps the compiler's own header files under 'Program Files'.
+    Every other backslash is a letter of its path.
+    """
+    words, word, index = [], [], 0  # type: List[str], List[str], int
+    while index < len(text):
+      letter = text[index]
+      if letter == '\\':
+        #  The backslashes in a row from here, counted where they stand:
+        #  a copy of the rest of the text at each would take time that
+        #  grows with the square of the list.
+        end = index
+        while end < len(text) and text[end] == '\\':
+          end += 1
+        run = end - index
+        after = text[end:end + 1]
+        if after == ' ' and run % 2:
+          #  The compiler doubles the backslashes before a space of a
+          #  path and adds one: '2N+1' of them stand for 'N'.
+          word.append('\\' * (run // 2) + ' ')
+          index += run + 1
+          continue
+        if after == '#':
+          word.append('\\' * (run - 1) + '#')
+          index += run + 1
+          continue
+        if after in ('\n', '\r') and run == 1:
+          letter = ' '
+        else:
+          word.append('\\' * run)
+          index += run
+          continue
+      elif letter == '$' and text[index + 1:index + 2] == '$':
+        word.append('$')
+        index += 2
+        continue
+      if letter.isspace():
+        if word:
+          words.append(''.join(word))
+          word = []
+        index += 1
+        continue
+      word.append(letter)
+      index += 1
+    if word:
+      words.append(''.join(word))
+    return words
+
+  @staticmethod
   def _getPlace(record: Record) -> Place:
     """
     Gives the place a record stands on, once its places are filled in.
@@ -242,6 +298,14 @@ class HeaderReader:
   __own_order_parts__ = None  # type: Optional[FrozenSet[str]]
   #  How the compiler says that it cannot find a file pulled in.
   __not_found__ = re.compile(r"fatal error: '([^']+)' file not found")
+  #  How the compiler names the place of what it complains about: the
+  #  path of a file, its line and its column. A path written with '/'
+  #  is found anywhere in what it says, as '/usr/include/X11/X.h:179:9';
+  #  any path at the start of a line, where the compiler writes each
+  #  place it complains at, as 'C:\Program Files\x.h:12:3: error' on
+  #  Windows, whose paths hold backslashes, a drive and spaces.
+  __said_place__ = re.compile(r'(/[^\s:]+):\d+:\d+')
+  __said_line_place__ = re.compile(r'^(.+?):\d+:\d+: ', re.M)
 
   #  How the compiler lays out its report. A top-level thing opens with
   #  a line of four spaces and a bracket, and closes the same way. The
@@ -1787,8 +1851,12 @@ class HeaderReader:
     ------
 
     RuntimeError
-      The compiler refused the lines, or its list of files could not be
-      made sense of.
+      The compiler refused the lines.
+
+    ValueError
+      Its list of files could not be made sense of: it names no target,
+      or a file that is not there. Not a refusal of the lines, so
+      '_findOutside' does not take it for one.
     """
     if not feed:
       return set()
@@ -1798,12 +1866,18 @@ class HeaderReader:
       of the part '%s': %s"""
       info = infoSpec % (self.getPartName(), done.stderr.strip())
       raise RuntimeError(info)
+    words = self._splitDependencies(done.stdout)
+    if not words or not words[0].endswith(':'):
+      infoSpec = """The compiler's list of the files it read names no
+      target first: '%s'."""
+      info = infoSpec % done.stdout[:200]
+      raise ValueError(' '.join(info.split()))
     filesRead = set()
-    for word in done.stdout.replace('\\\n', ' ').split()[1:]:
+    for word in words[1:]:
       if not os.path.isfile(word):
         infoSpec = """The compiler listed '%s' among the files it read,
         and there is no such file."""
-        raise RuntimeError(' '.join((infoSpec % word).split()))
+        raise ValueError(' '.join((infoSpec % word).split()))
       filesRead.add(os.path.realpath(word))
     return filesRead
 
@@ -1891,8 +1965,14 @@ class HeaderReader:
 
     RuntimeError
       The compiler refused the lines so far, which it had taken one by
-      one, and no file from outside Qt is to blame. The message holds
-      what it said.
+      one, and no file from outside Qt is to blame; or it could not
+      follow the '#include' lines of the own list of the part. The
+      message holds what it said.
+
+    ValueError
+      The compiler's list of the files it read could not be made sense
+      of: it names no target, or a file that is not there; see
+      '_listFilesRead'.
     """
     partName = self.getPartName()
     feed = ''
@@ -1996,6 +2076,14 @@ class HeaderReader:
 
     known : Set[str]
       The real path of every file the own list of the part pulls in.
+
+    Raises
+    ------
+
+    ValueError
+      The compiler's list of the files it read could not be made sense
+      of; see '_listFilesRead'. Only its refusal of the header file
+      alone gives none.
     """
     try:
       opened = self._listFilesRead(self._getIncludeLine(headerPath))
@@ -2051,9 +2139,17 @@ class HeaderReader:
     RuntimeError
       No header file among the lines pulls in a file the compiler
       names: the refusal is no matter of a file from outside Qt.
+
+    ValueError
+      The compiler's list of the files a header file reads could not be
+      made sense of; see '_listFilesRead'.
     """
     named = set()  # type: Set[str]
-    for path in re.findall(r'(/[^\s:]+):\d+:\d+', said):
+    places = [
+        *self.__said_place__.findall(said),
+        *self.__said_line_place__.findall(said),
+    ]
+    for path in places:
       if os.path.isfile(path):
         named.add(os.path.realpath(path))
     byLine = {
@@ -2306,6 +2402,11 @@ class HeaderReader:
       The compiler refused the header files, a check did not pass, or
       the work folder holds a folder named as the part that this class
       did not make. The message says which.
+
+    ValueError
+      The compiler's list of the files it read could not be made sense
+      of: it names no target, or a file that is not there; see
+      '_listFilesRead'.
     """
     began = time.time()
     partName = self.getPartName()

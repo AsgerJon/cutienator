@@ -306,7 +306,8 @@ class CuteFlags(metaclass=MetaCuteFlags):
     """
     Gives the one value of a number, making it the first time. The name
     is taken only then, so the first name written for a number stays
-    its name.
+    its name. Two threads asking for a new number at once may each make
+    a value, but the one stored first is the one both are given.
     """
     number = cls._wrap(number)
     known = cls.__known_flags__
@@ -316,8 +317,7 @@ class CuteFlags(metaclass=MetaCuteFlags):
       self = object.__new__(cls)
       object.__setattr__(self, 'value', number)
       object.__setattr__(self, 'name', name)
-      known[number] = self
-      return self
+      return known.setdefault(number, self)
 
   def _getParts(self) -> List[str]:
     """

@@ -1,9 +1,90 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qrangemodel_impl.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qrangemodel_impl.h, Qt 6.12.0. Changes made here are lost,",
+    "save the 31 sigils of ritual_cute_range_model_impl_*, added by hand",
+    "on 2026-12-12."
   ],
   "sigils": {
+    "ritual_cute_range_model_impl_adjust_supported_drag_actions": [
+      "int", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_adjust_supported_drop_actions": [
+      "int", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_can_drop_mime_data": [
+      "bool", "address", "address", "int", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_clear_item_data": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_range_model_impl_column_count": ["int", "address", "address"],
+    "ritual_cute_range_model_impl_data": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_drop_mime_data": [
+      "bool", "address", "address", "int", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_flags": ["int", "address", "address"],
+    "ritual_cute_range_model_impl_header_data": [
+      "address", "address", "int", "int", "int"
+    ],
+    "ritual_cute_range_model_impl_index": [
+      "address", "address", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_insert_columns": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_insert_rows": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_interface_version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_range_model_impl_invalidate_caches": ["nothing", "address"],
+    "ritual_cute_range_model_impl_item_data": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_impl_match": [
+      "address", "address", "address", "int", "address", "int", "int"
+    ],
+    "ritual_cute_range_model_impl_mime_data": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_impl_mime_types": ["address", "address"],
+    "ritual_cute_range_model_impl_move_columns": [
+      "bool", "address", "address", "int", "int", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_move_rows": [
+      "bool", "address", "address", "int", "int", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_multi_data": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_range_model_impl_parent": ["address", "address", "address"],
+    "ritual_cute_range_model_impl_remove_columns": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_remove_rows": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_row_count": ["int", "address", "address"],
+    "ritual_cute_range_model_impl_set_auto_connect_policy": [
+      "nothing", "address"
+    ],
+    "ritual_cute_range_model_impl_set_data": [
+      "bool", "address", "address", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_set_header_data": [
+      "bool", "address", "int", "int", "address", "int"
+    ],
+    "ritual_cute_range_model_impl_set_item_data": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_range_model_impl_sibling": [
+      "address", "address", "int", "int", "address"
+    ],
+    "ritual_cute_range_model_impl_sort": ["nothing", "address", "int", "int"],
     "ritual_ZNK19QRangeModelImplBase9roleNamesEv": ["address", "address"],
     "ritual_ZN19QRangeModelImplBase17getImplementationEP11QRangeModel": [
       "address", "address"

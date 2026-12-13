@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGrpc/qgrpccalloptions.h, Qt 6.12.0. Changes made here are lost.
+//  Changed by hand on 2026-12-12 and kept by hand, see
+//  bin/dev_tooling/by_hand.txt: ritual_ZNKR16QGrpcCallOptions8metadataEv,
+//  ritual_ZNKR16QGrpcCallOptions8metadataEN6QtGrpc12MultiValue_tE, each
+//  giving a copy of the map.
 #include <QtGrpc/qgrpccalloptions.h>
 #include <QtCore/qvariant.h>
 #include <QtGrpc/qtgrpcnamespace.h>
@@ -95,10 +99,13 @@ QGrpcCallOptions *ritual_ZN16QGrpcCallOptions18setDeadlineTimeoutENSt6chrono8dur
 
 #if QT_DEPRECATED_SINCE(6, 13)
 //  const QHash<QByteArray, QByteArray> &QGrpcCallOptions::metadata() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QHash<QByteArray, QByteArray> *ritual_ZNKR16QGrpcCallOptions8metadataEv(
     const QGrpcCallOptions *self) {
-  return &(self->metadata());
+  return new QHash<QByteArray, QByteArray>(self->metadata());
 }
 #endif  // QT_DEPRECATED_SINCE(6, 13)
 
@@ -126,11 +133,14 @@ QGrpcCallOptions *ritual_ZN16QGrpcCallOptions11setMetadataEO5QHashI10QByteArrayS
 
 //  const QMultiHash<QByteArray, QByteArray>
 //      &QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QMultiHash<QByteArray, QByteArray> *ritual_ZNKR16QGrpcCallOptions8metadataEN6QtGrpc12MultiValue_tE(
     const QGrpcCallOptions *self,
     const QtGrpc::MultiValue_t *a0) {
-  return &(self->metadata(*a0));
+  return new QMultiHash<QByteArray, QByteArray>(self->metadata(*a0));
 }
 
 //  QGrpcCallOptions &QGrpcCallOptions::setMetadata(const

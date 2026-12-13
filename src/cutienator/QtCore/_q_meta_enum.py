@@ -594,6 +594,10 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     if not issubclass(cls, (CuteNum, CuteFlags)):
       raise TypeException('cls', cls, CuteNum, CuteFlags)
     owner = sys.modules[cls.__module__]
+    if cls.getSpaceName():
+      #  An enum of a namespace has a file of its own in the package of
+      #  that namespace, which stands for the namespace.
+      owner = sys.modules[cls.__module__.rpartition('.')[0]]
     for name in cls.__qualname__.split('.')[:-1]:
       owner = getattr(owner, name)
     metaObject = QMetaObject.staticMetaObject(owner)

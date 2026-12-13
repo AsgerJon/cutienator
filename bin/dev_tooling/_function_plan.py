@@ -70,7 +70,8 @@ class FunctionPlan:
     Gives a function its signatures: the full call first decided, then
     one for each call that leaves out what Qt fills in, and one more
     for each place None is taken. A signature naming a late class is
-    one of them as any other.
+    one of them as any other. Text whose None stands only for Qt's
+    null QString where it is left out, 'leftNull', takes no None.
     """
     parameters = [p for p in function['parameters'] if not p.get('hidden')]
     fewest = len(parameters)
@@ -88,7 +89,7 @@ class FunctionPlan:
         #  'THIS'. What a signature takes goes by the class itself.
         entry = parameter['entry']
         entries = [(entry, parameter.get('key', entry))]
-        if parameter['nullable']:
+        if parameter['nullable'] and not parameter.get('leftNull'):
           entries.append(('NoneType', 'NoneType'))
         built = [
             ((*shown, text), (*known, key))
@@ -113,6 +114,26 @@ class FunctionPlan:
   #  no type: memory a length after it measures in bytes; see
   #  'findHandedWords'.
   __byte_types__ = ('void', 'char', 'signed char', 'unsigned char')
+  #  The functions of Qt that keep where the bytes or the text they are
+  #  handed begin, not a copy, as 'QByteArray::setRawData': what Qt
+  #  made of them reads there for as long as it lives. See
+  #  '_keepHanded'.
+  __keeping_names__ = frozenset(('setRawData', 'fromRawData'))
+  #  What a function of OpenGL writes one number to through its
+  #  address, as the 'GLsizei *length' of 'glGetShaderInfoLog'. At any
+  #  other address of numbers it writes as many as the call asks for,
+  #  as at the 'GLint *params' of 'glGetIntegerv'. See
+  #  '_isNumbersWritten'.
+  __one_number_names__ = frozenset((
+      'length', 'size', 'type', 'count', 'binaryFormat', 'precision'))
+  #  Outside OpenGL, the addresses of numbers Qt reads or writes more
+  #  than one of, by their names: the 'float *values' of
+  #  'QMatrix4x4::copyDataTo', the 'int *types' of
+  #  'QMetaMethod::getParameterTypes', the 'int *tabarray' of
+  #  'QFontMetrics::boundingRect' and the 'quint32 *glyphIndexes' of
+  #  'QRawFont::glyphIndexesForChars'.
+  __numbers_names__ = frozenset((
+      'values', 'types', 'tabarray', 'glyphIndexes'))
 
   #  Private Variables
   __ritual_plan__ = None  # type: Optional[Record]
@@ -310,6 +331,10 @@ class FunctionPlan:
         return parameter
       parameter['argument'] = argument
       parameters.append(parameter)
+    if name in self.__keeping_names__ and kind != 'constructor':
+      kept = self._keepHanded(parameters, static)
+      if kept is not None:
+        return kept
     changed = [p for p in parameters
                if p['kind'] in ('changed', 'held', 'filled')]
     if changed and kind == 'constructor':
@@ -346,6 +371,12 @@ class FunctionPlan:
       if parameter['kind'] in ('address', 'chars') and not parameter.get(
           'reference'):
         parameter['nullable'] = True
+      elif (parameter['default'] or dict()).get('null'):
+        #  Text Qt fills in as a null QString: None stands for it, and
+        #  only where it is left out; no signature takes None for it.
+        #  See 'DefaultValue.findPython'.
+        parameter['nullable'] = True
+        parameter['leftNull'] = True
     return dict(
         pythonName=pythonName, plan=plan, kind=kind,
         parameters=parameters, gives=gives, operator=operator,
@@ -379,6 +410,55 @@ class FunctionPlan:
     name = argument['name']
     return name[:3] == 'max' and name[3:].lower() in (
         'len', 'size', 'length')
+
+  @staticmethod
+  def _keepHanded(parameters: List[Record], static: bool) -> Optional[str]:
+    """
+    Has the bytes and the text a function of Qt keeps the address of,
+    as 'QByteArray::setRawData', live as long as the cute object: each
+    call adds them to the object's '__kept_raw_data__', never removed,
+    as a copy of the C++ object may still read them. A function of no
+    object, as 'QByteArray::fromRawData', hands Qt the caller's own
+    bytes, which the caller keeps as long as what Qt made of them
+    lives, as in C++.
+
+    Returns
+    -------
+
+    Optional[str]
+      The reason, in words, when the function cannot be written: one of
+      no object that keeps the address of text, whose bytes Python makes
+      for the call alone. Else None.
+    """
+    for parameter in parameters:
+      kind, name = parameter['kind'], parameter['name']
+      if kind not in ('chars', 'bytes'):
+        continue
+      if static and kind == 'chars':
+        infoSpec = """keeps the address of text, whose bytes Python
+        makes for the call alone and frees after it"""
+        return ' '.join(infoSpec.split())
+      if static:
+        infoSpec = """%s Qt keeps where they begin, not a copy: keep the
+        bytes as long as what Qt made of them lives, as in C++."""
+        parameter['words'] = ' '.join(
+            (infoSpec % parameter['words']).split())
+        continue
+      made = 'self._bytesOf(%s)' % name if kind == 'chars' else name
+      #  'CuteMixin._createUglySide' sets '__kept_bytes__' when the
+      #  object is first used, which may be in this very call.
+      parameter['memory'] = (
+          "self.__kept_raw_data__ = (*self.__dict__.get("
+          "'__kept_raw_data__', ()), %s)" % made)
+      if kind == 'chars':
+        parameter['passed'] = '%s[-1]' % name
+      else:
+        parameter['passed'] = '%s[-1], len(%s[-1])' % (name, name)
+      infoSpec = """%s Qt keeps where they begin, not a copy: this
+      object keeps the bytes for as long as it lives."""
+      parameter['words'] = ' '.join(
+          (infoSpec % parameter['words']).split())
+    return None
 
   @classmethod
   def findHandedWords(
@@ -588,7 +668,8 @@ class FunctionPlan:
       number = passing['className']
       if number == 'char':
         infoSpec = """A single letter, a 'str' of one letter, passed on
-        as the one byte C has for it."""
+        as the one byte C has for it. Other text is refused with
+        ValueError."""
         return dict(
             record, kind='letter', entry='str', annotation='str',
             passed="%s.encode('latin-1')" % name,
@@ -734,7 +815,7 @@ class FunctionPlan:
           holder=found['holder'], key='class %s' % pointed,
       )
     if kind == 'number address':
-      return self._planChanged(argument, record)
+      return self._planChanged(argument, record, helper)
     if kind == 'reference':
       return self._planReference(argument, record, helper)
     return self._findHeldReason(passing, 'takes')
@@ -1038,7 +1119,12 @@ class FunctionPlan:
       held = held[:-5].strip()
     return dict(planned, otherwise=self._isHandedOtherwise(held))
 
-  def _planChanged(self, argument: Record, record: Record) -> Any:
+  def _planChanged(
+      self,
+      argument: Record,
+      record: Record,
+      helper: str,
+  ) -> Any:
     """
     Says how a number Qt may change looks in Python. The address of
     one, as 'int *x', is how Qt gives more than one thing back: Python
@@ -1046,13 +1132,23 @@ class FunctionPlan:
     after the result. A reference to one, as 'int &pos', is a number Qt
     reads and may change: Python takes it, and gives it back as Qt left
     it. Either way the number lives in a 'ctypes' number of its own for
-    the call, whose address the ritual is handed.
+    the call, whose address the ritual is handed. An address where Qt
+    reads or writes more than one number, as the 'GLint *params' of
+    'glGetIntegerv', is memory the caller sizes; see
+    '_isNumbersWritten' and '_planMemory'.
     """
     passing, name = argument['passing'], record['name']
     number = passing['className']
     held = argument['written'].strip()[:-1].strip()
     if held.startswith('const '):
       held = held[6:]
+    if passing['pointed'] and self._isNumbersWritten(argument['name']):
+      numbers = self._planNumbers(record, held, False, helper)
+      if numbers is None:
+        infoSpec = """writes numbers at the address of '%s', which is
+        no number"""
+        return ' '.join((infoSpec % held).split())
+      return numbers
     word = NumberExpert.findNumberWord(held, number)
     maker = CTYPES_NUMBERS.get(word)
     if maker is None:
@@ -1072,6 +1168,22 @@ class FunctionPlan:
         passed='ctypes.addressof(%s)' % name, hidden=pointed,
         maker='ctypes.%s' % maker, words=' '.join(infoSpec.split()),
     )
+
+  def _isNumbersWritten(self, name: str) -> bool:
+    """
+    Says whether the address of numbers that Qt may change, named
+    'name', is where Qt reads or writes more than one number, as the
+    'GLint *params' of 'glGetIntegerv' or the 'float *values' of
+    'QMatrix4x4::copyDataTo', and not one number it gives back. A
+    function of OpenGL writes as many numbers as the call asks for at
+    any such address but those named in '__one_number_names__'.
+    Elsewhere the names in '__numbers_names__' are such addresses.
+    """
+    if not isinstance(name, str):
+      raise TypeException('name', name, str)
+    if re.match(r'gl[A-Z]', self.getPlan()['name']):
+      return name not in self.__one_number_names__
+    return name in self.__numbers_names__
 
   def _planReference(self, argument: Record, record: Record,
                      helper: str) -> Any:

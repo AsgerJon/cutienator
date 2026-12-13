@@ -5,8 +5,9 @@ QXmlEntityResolver binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
-#  'resolveEntity', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'resolveEntity', written by hand on 2026-12-06, and '__init__', whose
+#  docstring and message were written by hand on 2026-12-12, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -159,14 +160,32 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QXmlEntityResolver::QXmlEntityResolver()': the class is abstract,
-    so C++ cannot make one, and the Cute++ class does not fill in every
-    function it leaves open.
+    and its Cute++ class does not fill in 'resolveEntity', which Qt leaves
+    open beside 'errorString'. Qt hands that function the place to write the
+    input source it makes into, 'QXmlInputSource *&ret', and 'CuteMixin' has
+    no kind yet that writes an object a function of Python gives back into
+    such a place.
+
+    The road, which needs a file this one is not: a kind 'address given back'
+    in 'CuteMixin._turnHanded' and 'CuteMixin._writeReferences'
+    (src/cutienator/cute/_cute_mixin.py), handed to no argument, which writes
+    the address of the cute object the function gives back after its result
+    into the pointer Qt hands, None as no address, and lets go of that object
+    as Python's own, as the reader of Qt removes the input source it was
+    given. Then, in files of this class alone: in its ritual file, by hand,
+    'resolveEntity' in CuteQXmlEntityResolver (its typedef, its place in
+    'take', the call handing Python the two texts and the place of 'ret') and
+    the constructor 'ritual_ZN18QXmlEntityResolverC1Ev' with its sigil; here,
+    'resolveEntity' into '__virtual_functions__' in the shape of the cute
+    function, '(done, source) = resolveEntity(publicId, systemId)', out of
+    '__virtual_left_out__', and this function. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QXmlEntityResolver.__init__' has no cute function yet. Qt's "
         "'QXmlEntityResolver::QXmlEntityResolver()': the class is abstract, "
-        "so C++ cannot make one, and the Cute++ class does not fill in "
-        "every function it leaves open.")
+        "and its Cute++ class does not fill in 'resolveEntity', whose "
+        "'QXmlInputSource *&ret' no kind of 'CuteMixin' writes back into "
+        "yet; see the docstring.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

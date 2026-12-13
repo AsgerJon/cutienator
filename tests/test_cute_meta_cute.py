@@ -8,7 +8,9 @@ later.
 from __future__ import annotations
 
 import sys
+import threading
 import types
+from typing import TYPE_CHECKING
 from unittest import mock
 
 from worktoy.dispatch import overload
@@ -18,6 +20,9 @@ from worktoy.waitaminute.meta import DuplicateLateClass
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteSpace, MetaCute, WAIT
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Dict
 
 
 class TestCuteMetaCute(BaseTest):
@@ -274,6 +279,54 @@ class QFakeNoted(metaclass=MetaCute):
       class QLater(metaclass=self.Meta):
         pass
 
+  def test_a_field_noted_while_another_thread_settles(self) -> None:
+    """A waiting field noted in one thread while its late class is made
+    in another is bound all the same. The pause in '_addField' stands
+    for a switch of threads between the look at the placeholder and the
+    noting of the field; the class made in the other thread waits for
+    the noting to end, and then binds the field."""
+    marks = {'placeholder': self.Meta.WAIT['QLaterRace']}
+    original = MetaCute.__dict__['_addField'].__func__
+    checked, go = threading.Event(), threading.Event()
+    made = {}  # type: Dict[str, type]
+    Meta = self.Meta
+
+    def pausing(mcls: type, waitingField: Any) -> None:
+      """Notes the field, after a pause in the thread noting it."""
+      if threading.current_thread().name == 'noting':
+        checked.set()
+        go.wait(5)
+      original(mcls, waitingField)
+
+    def noting() -> None:
+      """Makes a class with a waiting field."""
+
+      class QFielded(metaclass=MetaCute):
+        later = marks['placeholder']
+
+      made['QFielded'] = QFielded
+
+    def settling() -> None:
+      """Makes the late class."""
+
+      class QLaterRace(metaclass=Meta):
+        pass
+
+      made['QLaterRace'] = QLaterRace
+
+    with mock.patch.object(MetaCute, '_addField', classmethod(pausing)):
+      first = threading.Thread(target=noting, name='noting')
+      first.start()
+      self.assertTrue(checked.wait(5))
+      second = threading.Thread(target=settling, name='settling')
+      second.start()
+      second.join(0.3)
+      go.set()
+      first.join(5)
+      second.join(5)
+    self.assertIs(made['QFielded'].__dict__['later'], made['QLaterRace'])
+    self.assertNotIn('QLaterRace', MetaCute._getWaitingFields())
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PLACEHOLDERS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,3 +352,122 @@ class QFakeNoted(metaclass=MetaCute):
       pass
 
     self.assertIs(MetaCute.findLateClass(late), QLaterToo)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SIGNALS OF QT  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _signalling() -> type:
+    """A stand-in for a class of Qt with one signal, 'changed', whose
+    emitting function is an overload."""
+
+    class QSignalling(metaclass=MetaCute):
+      __qt_class__ = 'QSignalling'
+      __qt_signals__ = ('changed',)
+
+      @overload(int)
+      def changed(self, n: int) -> int:
+        return n
+
+    return QSignalling
+
+  def test_a_function_at_a_signal_of_qt_is_refused(self) -> None:
+    """A class of a program writing a function of any kind, or
+    overloads, at the name of a signal of Qt it inherits is refused,
+    naming the clash."""
+    QSignalling = self._signalling()
+    for kind in ('def', 'staticmethod', 'classmethod', 'overload'):
+      with self.subTest(kind=kind):
+        with self.assertRaises(TypeError) as caught:
+          if kind == 'def':
+            class Program(QSignalling):
+              def changed(self) -> str:
+                return 'mine'
+          elif kind == 'staticmethod':
+            class Program(QSignalling):
+              @staticmethod
+              def changed() -> str:
+                return 'mine'
+          elif kind == 'classmethod':
+            class Program(QSignalling):
+              @classmethod
+              def changed(cls) -> str:
+                return 'mine'
+          else:
+            class Program(QSignalling):
+              @overload(str)
+              def changed(self, s: str) -> str:
+                return 'mine'
+        text = str(caught.exception)
+        self.assertIn("'changed'", text)
+        self.assertIn("'QSignalling'", text)
+
+  def test_anything_at_a_signal_of_qt_is_refused(self) -> None:
+    """A class of a program writing anything but a 'Signal' at the name
+    of a signal of Qt it inherits, as a 'property', a
+    'functools.partial', a value or None, is refused, naming what it
+    wrote (the verifier of group "meta", review of 2026-12-12)."""
+    import functools
+    QSignalling = self._signalling()
+    written = {
+        'property': property(lambda self: 'mine'),
+        'partial': functools.partial(print, 'mine'),
+        'int': 5,
+        'NoneType': None,
+    }
+    for kind, value in written.items():
+      with self.subTest(kind=kind):
+        def body(space: Any, held: Any = value) -> None:
+          space['changed'] = held
+
+        with self.assertRaises(TypeError) as caught:
+          types.new_class('Program', (QSignalling,), exec_body=body)
+        text = str(caught.exception)
+        self.assertIn("'changed'", text)
+        self.assertIn("'%s'" % kind, text)
+        self.assertIn("'QSignalling'", text)
+
+  def test_what_passes_at_a_signal_of_qt(self) -> None:
+    """A class of a program holding nothing at the name of a signal of
+    Qt, or a 'Signal' of its own, passes; so does a class declaring the
+    signal in its own '__qt_signals__', and a function of overloads
+    worktoy built of what the class inherits."""
+    from cutienator.cute import Signal
+    QSignalling = self._signalling()
+
+    class Nothing(QSignalling):
+      def other(self) -> str:
+        return 'other'
+
+    class OwnSignal(QSignalling):
+      changed = Signal()
+
+    class Declares(QSignalling):
+      __qt_signals__ = ('changed',)
+
+      @overload(str)
+      def changed(self, s: str) -> str:
+        return s
+
+    self.assertNotIn('changed', Nothing.__dict__)
+    self.assertEqual(Nothing().other(), 'other')
+    self.assertIsInstance(OwnSignal.__dict__['changed'], Signal)
+    self.assertIsInstance(Declares.__dict__['changed'], Signal)
+
+    class QPinging(metaclass=MetaCute):
+      __qt_class__ = 'QPinging'
+
+      @overload(int)
+      def ping(self, n: int) -> int:
+        return n
+
+    class QPingSignal(metaclass=MetaCute):
+      __qt_class__ = 'QPingSignal'
+      __qt_signals__ = ('ping',)
+
+    class Both(QPinging, QPingSignal):
+      pass
+
+    self.assertFalse(Both.getNamespace().hasOverloads('ping'))
+    self.assertIsInstance(Both.__dict__['ping'], Signal)

@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
+//  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_qml_sa_methods_iterator_value,
+//  ritual_cute_qml_sa_methods_iterator_step and
+//  ritual_cute_qml_sa_methods_iterator_equal, written by hand on
+//  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtQmlCompiler/qqmlsa.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/QMultiHash>
@@ -72,4 +76,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQmlSA_Method_Methods__QMultiHash_QString_QQmlSA_Method_const_iterator(
     QMultiHash<QString, QQmlSA::Method>::const_iterator *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-12, for QQmlSA.Method.Methods, whose begin(),
+//  constBegin(), end() and constEnd() give a
+//  QMultiHash<QString, QQmlSA::Method>::const_iterator, which has no cute
+//  class: Python walks the iterator the ritual of begin() or constBegin()
+//  gave up to the one of constEnd(), by public functions of Qt's iterator
+//  alone, and removes both after, by the drop ritual above.
+
+//  the method a QMultiHash<QString, QQmlSA::Method>::const_iterator Python
+//      holds stands at, as its public 'value()' reads it, a copy made for
+//      Python to own; never asked of one standing at the end
+extern "C" Q_DECL_EXPORT
+QQmlSA::Method *ritual_cute_qml_sa_methods_iterator_value(
+    const QMultiHash<QString, QQmlSA::Method>::const_iterator *self) {
+  return new QQmlSA::Method(self->value());
+}
+
+//  the public 'operator++()' of a
+//      QMultiHash<QString, QQmlSA::Method>::const_iterator Python holds: it
+//      steps on to the next method
+extern "C" Q_DECL_EXPORT
+void ritual_cute_qml_sa_methods_iterator_step(
+    QMultiHash<QString, QQmlSA::Method>::const_iterator *self) {
+  ++(*self);
+}
+
+//  the public 'operator==' of two
+//      QMultiHash<QString, QQmlSA::Method>::const_iterator Python holds:
+//      whether they stand at the same place
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_qml_sa_methods_iterator_equal(
+    const QMultiHash<QString, QQmlSA::Method>::const_iterator *self,
+    const QMultiHash<QString, QQmlSA::Method>::const_iterator *other) {
+  return *self == *other;
 }

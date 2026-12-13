@@ -4,7 +4,9 @@ QCanDbcFileParser binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSerialBus/qcandbcfileparser.h, Qt 6.12.0. Changes made here are lost.
+#  QtSerialBus/qcandbcfileparser.h, Qt 6.12.0. Changes made here are lost,
+#  save 'messageValueDescriptions', whose docstring and message were written
+#  by hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -309,11 +311,30 @@ class QCanDbcFileParser(CuteMixin, metaclass=MetaCute):
   def messageValueDescriptions(*__, **_) -> Never:
     """
     Qt's 'MessageValueDescriptions
-    QCanDbcFileParser::messageValueDescriptions() const': gives a type Python
-    has no way to take yet.
+    QCanDbcFileParser::messageValueDescriptions() const': gives
+    'QHash<QtCanBus::UniqueId, SignalValueDescriptions>', whose values are
+    'QHash<QString, ValueDescriptions>' and theirs 'QHash<quint32, QString>':
+    maps of maps of maps, of which no specialization is made yet.
+
+    The road, which needs files this one is not: QHash<quint32, QString>, of
+    numbers and text, has its rituals in QtCore by 'CuteMap._getPartName', so
+    its 8 rituals of a map are written by hand in QtCore with its line
+    'QHash.createSpecialization('quint32', str, ...)'; so is QHash<QString,
+    QHash<quint32, QString>>, whose values are a map of QtCore. Then the enum
+    QtCanBus.UniqueId, Qt's 'enum class UniqueId : quint32 {}' of
+    qcancommondefinitions.h, which has no member and which the namespace
+    QtCanBus of QtSerialBus has no cute enum of yet
+    (QtSerialBus/QtCanBus/__init__.py); then QHash<QtCanBus::UniqueId,
+    SignalValueDescriptions>, its 8 rituals written by hand in this class's
+    ritual file and its line at the end of this file; then this function, on
+    the ritual RitualGenerator writes,
+    'ritual_ZNK17QCanDbcFileParser24messageValueDescriptionsEv', which is
+    built already. Written by hand on 2026-12-12.
     """
     raise NotImplementedError(
         "'QCanDbcFileParser.messageValueDescriptions' has no cute function "
         "yet. Qt's 'MessageValueDescriptions "
-        "QCanDbcFileParser::messageValueDescriptions() const': gives a type "
-        "Python has no way to take yet.")
+        "QCanDbcFileParser::messageValueDescriptions() const' gives maps of "
+        "maps of maps, 'QHash<QtCanBus::UniqueId, QHash<QString, "
+        "QHash<quint32, QString>>>', of which no specialization is made "
+        "yet; see the docstring.")

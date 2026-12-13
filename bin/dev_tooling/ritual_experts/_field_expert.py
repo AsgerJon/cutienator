@@ -44,6 +44,8 @@ class FieldExpert(RitualExpert):
   The writing ritual takes what a function taking the type takes, and
   assigns it to the member. A member C++ does not let be changed has
   none: one the class declares 'const', and one that is a reference.
+  A member of text as C has it, 'const char *', is assigned a copy of
+  the letters that lives as long as the program; see 'writeKeptText'.
 
   Every data member Qt declares 'public' or 'protected' is taken, the
   rituals being compiled with '-fno-access-control'; one it declares
@@ -103,6 +105,70 @@ class FieldExpert(RitualExpert):
         '  }(%s)' % reached,
     )
     return '\n'.join(lines)
+
+  @staticmethod
+  def writeKeptText(reached: str, handed: str) -> List[str]:
+    """
+    Gives the lines of the ritual writing a member of text as C has it,
+    'const char *', as 'QMessageLogContext::file', where 'reached' is
+    the member, as 'self->file', and 'handed' what the ritual takes, as
+    'value'.
+
+    Python hands over letters that live for the call alone (the cute
+    class makes them with '_bytesOf' and drops them when the call
+    returns), while the member keeps their address, as it keeps the
+    address of a literal in C++, which lives as long as the program.
+    So the member is given a copy of the letters that lives as long as
+    the program too, and is never freed: Qt may have handed the address
+    on, as 'QMessageLogContext::copyContextFrom' does. One copy is made
+    of each text, so that writing a text again takes no more memory.
+    The copies are kept in a list that only grows, joined without a
+    lock through 'QAtomicPointer', which 'qglobal.h', the first header
+    file of every ritual file, pulls in; nothing else is needed. No
+    address leaves the member with no address.
+    """
+    lines = (
+        '  //  The letters Python hands over live for this call alone,',
+        '  //  and the member keeps their address: it is given a copy',
+        '  //  that lives as long as the program, one for each text.',
+        '  struct Kept {',
+        '    const char *text;',
+        '    Kept *next;',
+        '  };',
+        '  static QAtomicPointer<Kept> keptFirst;',
+        '  const char *letters = %s;' % handed,
+        '  const char *kept = nullptr;',
+        '  if (letters != nullptr) {',
+        '    Kept *head = keptFirst.loadAcquire();',
+        '    for (Kept *one = head; one != nullptr && kept == nullptr;',
+        '         one = one->next) {',
+        '      const char *given = letters;',
+        '      const char *known = one->text;',
+        "      while (*given != '\\0' && *given == *known) {",
+        '        ++given;',
+        '        ++known;',
+        '      }',
+        '      if (*given == *known)',
+        '        kept = one->text;',
+        '    }',
+        '    if (kept == nullptr) {',
+        '      qsizetype size = 0;',
+        "      while (letters[size] != '\\0')",
+        '        ++size;',
+        '      char *copy = new char[size + 1];',
+        '      for (qsizetype index = 0; index <= size; ++index)',
+        '        copy[index] = letters[index];',
+        '      Kept *made = new Kept{copy, head};',
+        '      while (!keptFirst.testAndSetOrdered(head, made)) {',
+        '        head = keptFirst.loadAcquire();',
+        '        made->next = head;',
+        '      }',
+        '      kept = copy;',
+        '    }',
+        '  }',
+        '  %s = kept;' % reached,
+    )
+    return [*lines]
 
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -332,7 +398,12 @@ class FieldExpert(RitualExpert):
       #  'Qt3DCore::Vector3D_SSE' has one taking a 'QVector3D'.
       reached = 'self->%s' % field['name']
       handed = 'decltype(%s)(%s)' % (reached, handed)
-    body = ['  self->%s = %s;' % (field['name'], handed)]
+    if passing['kind'] == 'chars':
+      #  The letters Python hands over are freed when the call returns;
+      #  the member is given a copy that is not.
+      body = self.writeKeptText('self->%s' % field['name'], handed)
+    else:
+      body = ['  self->%s = %s;' % (field['name'], handed)]
     fileExpert = generator.getExpert(RitualFileExpert)
     plan['bare'] = fileExpert.writeRitual(plan, body)
     return plan

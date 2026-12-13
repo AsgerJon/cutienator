@@ -4,7 +4,9 @@ QHttpServerResponse binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtHttpServer/qhttpserverresponse.h, Qt 6.12.0. Changes made here are lost.
+#  QtHttpServer/qhttpserverresponse.h, Qt 6.12.0. Changes made here are lost,
+#  save 'fromFile', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from . import QHttpServerResponder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QJsonArray, QJsonObject
   from ..QtNetwork import QHttpHeaders
@@ -44,9 +46,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerResponse that has a ritual and that
-  Python can call so far, 6 names in all: 'swap', 'data', 'mimeType',
-  'statusCode', 'headers', 'setHeaders'. It can be made from Python, in 6
-  ways; see '__init__'.
+  Python can call so far, 7 names in all: 'swap', 'data', 'mimeType',
+  'statusCode', 'headers', 'setHeaders', 'fromFile'. It can be made from
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +69,6 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QHttpServerResponse::~QHttpServerResponse()': the destructor:
     Python never removes a C++ QHttpServerResponse.
-  - Qt's 'QHttpServerResponse QHttpServerResponse::fromFile(const QString
-    &fileName)': gives a type Python has no way to take yet.
   - Qt's 'void QHttpServerResponse::setHeaders(QHttpHeaders &&newHeaders)':
     takes a type Python has no way to hand over yet.
 
@@ -87,10 +87,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QHttpServerResponse.
-  - Each name of Qt's QHttpServerResponse that has no cute function yet,
-    'fromFile', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Python never removes a C++ QHttpServerResponse made by '__init__'. One
+    'fromFile' gives is Python's own, and removed when its cute object goes.
+    Written by hand on 2026-12-12.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,12 +478,41 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def fromFile(*__, **_) -> Never:
+  @overload(str)
+  def fromFile(fileName: str) -> QHttpServerResponse:
     """
-    Qt's 'QHttpServerResponse QHttpServerResponse::fromFile(const QString
-    &fileName)': gives a type Python has no way to take yet.
+    Calls Qt's 'QHttpServerResponse QHttpServerResponse::fromFile(const
+    QString &fileName)'. Written by hand on 2026-12-12: Qt gives a
+    QHttpServerResponse, which it moves and never copies, and the ritual
+    RitualGenerator writes moves it into one made on the heap for Python,
+    which Python owns and removes when the cute object goes.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponse.html#fromFile
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as text: the file Qt reads, whose type Qt finds by its
+      bytes. Qt answers 404 where it cannot open the file.
+
+    Returns
+    -------
+
+    QHttpServerResponse
+      A new cute QHttpServerResponse around the one Qt gave back. Python
+      owns it.
     """
-    raise NotImplementedError(
-        "'QHttpServerResponse.fromFile' has no cute function yet. Qt's "
-        "'QHttpServerResponse QHttpServerResponse::fromFile(const QString "
-        "&fileName)': gives a type Python has no way to take yet.")
+    #  QHttpServerResponse QHttpServerResponse::fromFile(const QString
+    #      &fileName)
+    address = Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN19QHttpServerResponse8fromFileERK7QString',
+        fileName,
+    )
+    #  A new cute object in any case: the C++ object is new. The class
+    #  names no '__delete_ritual__', so it is made Python's own here.
+    made = QHttpServerResponse._cuteAnew(address)
+    #  QHttpServerResponse::~QHttpServerResponse()
+    made.uglySide.setDeleteRitual('ritual_ZN19QHttpServerResponseD1Ev')
+    return made

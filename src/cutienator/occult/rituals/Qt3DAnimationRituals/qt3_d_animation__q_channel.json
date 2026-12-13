@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "Qt3DAnimation/qchannel.h, Qt 6.12.0. Changes made here are lost."
+    "Qt3DAnimation/qchannel.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN13Qt3DAnimation8QChannelC1Ev": ["address"],
@@ -51,6 +52,22 @@
     "ritual_drop_Qt3DAnimation_QChannel__Qt3DAnimation_QChannel_const_reverse_iterator": [
       "nothing", "address"
     ],
-    "ritual_meta_type_Qt3DAnimation_QChannel": ["address"]
+    "ritual_meta_type_Qt3DAnimation_QChannel": ["address"],
+    "ritual_cute_channel_component_at": ["address", "address", "int"],
+    "ritual_cute_channel_reverse_iterator_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_channel_reverse_iterator_minus": [
+      "long long", "address", "address"
+    ],
+    "ritual_cute_channel_reverse_iterator_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_channel_reverse_iterator_step": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_cute_channel_reverse_iterator_plus": [
+      "address", "address", "long long"
+    ]
   }
 }

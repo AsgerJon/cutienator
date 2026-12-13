@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qmetasequence.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qmetasequence.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN22QtMetaContainerPrivate18SequentialIteratorC1EO9QIteratorI13QMetaSequenceE": [
@@ -18,6 +19,11 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate18SequentialIteratorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_cute_meta_sequential_iterator_value": ["address", "address"],
+    "ritual_cute_meta_sequential_iterator_step": ["nothing", "address"],
+    "ritual_cute_meta_sequential_iterator_equals": [
+      "bool", "address", "address"
     ],
     "ritual_drop_QtMetaContainerPrivate_SequentialIterator__QtMetaContainerPrivate_SequentialIterator_reference": [
       "nothing", "address"

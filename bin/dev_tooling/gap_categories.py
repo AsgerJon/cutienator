@@ -2,11 +2,18 @@
 measure of bin/dev_tooling/missing_ledger.md.
 
   python gap_categories.py PACKAGE STUBS_TSV [UNSORTED_OUT]
+      [--work WORK QTBASE]
 
 PACKAGE is src/cutienator; STUBS_TSV what count_stubs.py, beside this
-file, writes as its DETAIL. Three kinds of items are counted, public
-and private apart (a class file whose heading says 'Qt means X to be
-private' is private):
+file, writes as its DETAIL. WORK is a work folder of the class run,
+holding the folders 'headers' and 'readings', and QTBASE the folder
+'qtbase' of Qt's source it was made from; with them the constants of
+enums with no name are counted (see 'countAnonymous'), which takes the
+DependencyTree of every part read there, about twenty seconds; without
+them their row says it was not measured. Run with 'src' on PYTHONPATH
+when WORK is given: the tooling imports cutienator. These kinds of
+items are counted, public and private apart (a class file whose
+heading says 'Qt means X to be private' is private):
 
 - a stubbed function (a staticmethod raising NotImplementedError), by
   the reason its docstring gives, and for a reason naming a type by the
@@ -28,7 +35,20 @@ private' is private):
   has no bound declaration: worktoy's dispatcher reaches the static ones
   only through the class, so a call C++ takes through an object
   ('info.exists(path)') is refused. A bound twin, which ClassText writes
-  for each such signature, declares it; see 'countStaticAndBound'.
+  for each such signature, declares it; see 'countStaticAndBound';
+- since 2026-12-12, a constant of an enum with no name that a cute
+  class has none of, as 'QGraphicsItem::UserType' of 'enum { UserType
+  = 65536 };': C++ makes each name of such an enum a constant of the
+  class; see 'countAnonymous'.
+
+Not a gap, and not in the total, since 2026-12-12: a function Qt calls
+itself, or a stub, that names a class Qt keeps out of its public API,
+which cutienator covers alone (his decision of 2026-12-08). A stub says
+so itself, in RitualGenerator's words, its reason starting 'not a gap';
+a function Qt calls itself is known by the classes the class files say
+Qt keeps out of its public API (see 'readClosedNames'), as the 'Dom'
+classes of Qt Designer's private header 'ui4_p.h'. Counted in a row of
+its own, so that it is seen.
 
 Prints one table; UNSORTED_OUT, when given, gets every item that fell
 into no gap category but 'other', to sort further.
@@ -97,9 +117,24 @@ ENUM_CATEGORY = (
     'to name')
 VIRTUAL_UNSORTED = (
     'Methods Qt calls that Python cannot take over: cause not recorded')
+#  Items that are no gap: they name a class Qt keeps out of its public
+#  API (his decision of 2026-12-08). Counted apart, never in the total.
+NOT_A_GAP = ("Not a gap: names a class Qt keeps out of its public API "
+             "(not in the total)")
+#  The words RitualGenerator gives a function naming such a class, as
+#  "not a gap: it takes or gives 'X', which Qt keeps out of its public
+#  API", which ClassText writes into the class docstring; see
+#  'readClosedNames'.
+CLOSED_WORDS = 'which Qt keeps out of its public API'
+#  A class named in quotes, as "'DomUI'": a name of C++, a word or words
+#  joined by '::', starting with a capital letter.
+QUOTED_CLASS = re.compile(r"'([A-Z]\w*(?:::\w+)*)'")
+ANONYMOUS_CATEGORY = ('Constants of enums with no name of cute classes '
+                      '(QGraphicsItem.UserType)')
 
 #  Reasons that say themselves what is missing.
 REASONS = (
+    (NOT_A_GAP, r'^not a gap'),
     ('Not exported by Qt\'s library, and no code of it can be copied',
      r'^cannot be called and cannot be called through the meta-object'),
     ('Leans on something Qt\'s library does not export and that has no '
@@ -349,6 +384,128 @@ def categoryOfStub(func: str, info: str) -> str:
   return 'Unsorted: ' + info[:60]
 
 
+def readClosedNames(package: str, cuteNames: set) -> set:
+  """
+  The classes the class files of the package say Qt keeps out of its
+  public API: each class named in quotes in the words leading up to
+  'which Qt keeps out of its public API' (RitualGenerator's words for a
+  function naming such a class, which ClassText writes into the class
+  docstring; a docstring written by hand says it in the same words), back
+  to the colon or full stop before them, as 'DomUI' in "not a gap:
+  names 'DomUI', which Qt keeps out of its public API". A name that is a
+  cute class, in 'cuteNames', is passed by: Qt keeps no class with a
+  cute class out of its public API. A file name, as 'ui4_p.h', is no
+  name of C++ and is passed by too.
+  """
+  closed = set()
+  for part in sorted(os.listdir(package)):
+    folder = os.path.join(package, part)
+    if not part.startswith('Qt') or not os.path.isdir(folder):
+      continue
+    for name in sorted(os.listdir(folder)):
+      if not name.endswith('.py') or name == '__init__.py':
+        continue
+      with open(os.path.join(folder, name)) as file:
+        flat = ' '.join(file.read().split())
+      start = 0
+      for found in re.finditer(re.escape(CLOSED_WORDS), flat):
+        words = flat[start:found.start()]
+        start = found.end()
+        cut = max(words.rfind(': '), words.rfind('. '))
+        for named in QUOTED_CLASS.findall(words[cut + 1:]):
+          if named.rpartition('::')[2] not in cuteNames:
+            closed.add(named.rpartition('::')[2])
+  return closed
+
+
+def namesClosed(written: str, closed: set) -> bool:
+  """Whether a function as Qt declares it names one of the classes Qt
+  keeps out of its public API, as 'readClosedNames' gives them."""
+  return any(re.search(r'(?<!\w)%s\b' % re.escape(name), written)
+             for name in closed)
+
+
+def countAnonymous(package: str, work: str, qtbase: str) -> list:
+  """
+  The constants of enums with no name that cute classes have none of,
+  each as (public or not, path of the class file, 'Class::Name'). C++
+  makes each name of an enum with no name in a class a constant of the
+  class, as 'QGraphicsItem::UserType' of 'enum { UserType = 65536 };'
+  in QGraphicsItem, and 'DependencyTree.getAnonymousRecords' gives them.
+  Counted: the public and protected ones of each class of a part read in
+  WORK that has a class file, where 'ClassGenerator.getClassFile' says
+  its file is, where the class body sets no class value of that
+  name and no enum in it of a name cutienator invented, written
+  'invented=True', has a member of that name (2026-12-13). A class Qt
+  keeps out of its public API has no class file, and
+  an enum in a namespace or in no class is no constant of a class.
+
+  Raises
+  ------
+
+  FileNotFoundError
+    WORK holds no folder 'readings', or no part was read there.
+  """
+  here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+  if here not in sys.path:
+    sys.path.insert(0, here)
+  from dev_tooling import (ClassGenerator, DependencyTree, HeaderFolder,
+                           HeaderReader)
+  readings = os.path.join(work, 'readings')
+  if not os.path.isdir(readings):
+    raise FileNotFoundError('no folder of readings: %s' % readings)
+  folder = HeaderFolder()
+  folder.setSourceFolder(qtbase)
+  folder.setFolder(os.path.join(work, 'headers'))
+  HeaderReader.setHeaderFolder(folder)
+  parts = []
+  for name in sorted(os.listdir(readings)):
+    part = HeaderReader()
+    part.setPartName(name)
+    part.setPrivate(True)
+    part.setWorkFolder(readings)
+    if part.isRead():
+      parts.append(part)
+  if not parts:
+    raise FileNotFoundError('no part was read in %s' % readings)
+  tree = DependencyTree()
+  tree.setHeaderReaders(*parts)
+  found = []
+  for partName, owner in tree.getAnonymousOwners():
+    records = [record for record in tree.getAnonymousRecords(
+        owner, partName) if record['insideClass']
+               and record.get('access') != 'private']
+    if not records:
+      continue
+    generator = ClassGenerator()
+    generator.setDependencyTree(tree)
+    generator.setPartName(partName)
+    generator.setClassName(owner)
+    generator.setWorkFolder(package)
+    path = generator.getClassFile()
+    if not os.path.isfile(path):
+      continue
+    with open(path) as file:
+      text = file.read()
+    #  The enum itself, written by hand in the class body under a name
+    #  cutienator invented, 'class ItemType(CuteNum, invented=True)',
+    #  whose names the class then has; see 'ShortNameMeta'.
+    inside = ''.join(body for _, body in re.findall(
+        r'^( +)class \w+\([^)\n]*\binvented=True\).*\n((?:\1 .*\n|\n)*)',
+        text, re.M))
+    for record in records:
+      for name, _ in record['members']:
+        if re.search(r'^  %s\b\s*(?::[^=\n]*)?=' % re.escape(name), text,
+                     re.M):
+          continue
+        if re.search(r'^ +%s\b\s*=' % re.escape(name), inside, re.M):
+          continue
+        found.append((not isPrivate(text), path, '%s::%s' % (owner, name)))
+  print('constants of enums with no name: %d parts read in %s' % (
+      len(parts), readings))
+  return found
+
+
 def categoryOfVirtual(written: str) -> str:
   """The gap category of one function Qt calls itself that Python cannot
   take over, by the first of its types that has a kind."""
@@ -400,18 +557,45 @@ def isPrivate(text: str) -> bool:
   return re.search(r'^#  Qt means .* to be private', text, re.M) is not None
 
 
+def readArguments(args: list) -> tuple:
+  """
+  PACKAGE, STUBS_TSV, UNSORTED_OUT or None, and WORK and QTBASE or
+  None, from the words after the name of the script.
+
+  Raises
+  ------
+
+  SystemExit
+    The words are not as the docstring of the module says.
+  """
+  work = qtbase = None
+  if '--work' in args:
+    at = args.index('--work')
+    if len(args) < at + 3:
+      raise SystemExit('--work takes two folders: WORK and QTBASE')
+    work, qtbase = args[at + 1:at + 3]
+    args = args[:at] + args[at + 3:]
+  if len(args) not in (2, 3):
+    raise SystemExit(__doc__)
+  unsortedPath = args[2] if len(args) > 2 else None
+  return args[0], args[1], unsortedPath, work, qtbase
+
+
 def main() -> None:
-  package, stubsPath = sys.argv[1:3]
-  unsortedPath = sys.argv[3] if len(sys.argv) > 3 else None
+  package, stubsPath, unsortedPath, work, qtbase = readArguments(
+      sys.argv[1:])
   counts = collections.defaultdict(lambda: [0, 0])
   unsorted = []
-  for line in open(stubsPath):
-    pub, _, path, func, info = line.rstrip('\n').split('\t')
+  with open(stubsPath) as file:
+    lines = file.read().splitlines()
+  for line in lines:
+    pub, _, path, func, info = line.split('\t')
     category = categoryOfStub(func, info)
     counts[category][0 if pub == 'pub' else 1] += 1
     if category.endswith(OTHER_CLASS) or 'Unsorted' in category:
       unsorted.append('%s\t%s\t%s\t%s' % (category, path, func, info))
   ancestors = readAncestors(package)
+  closed = readClosedNames(package, set(ancestors))
   for part in sorted(os.listdir(package)):
     folder = os.path.join(package, part)
     if not part.startswith('Qt') or not os.path.isdir(folder):
@@ -437,19 +621,32 @@ def main() -> None:
           r'^( *)__virtual_left_out__ = (\{.*?\n\1\})', text, re.M | re.S):
         for written in ast.literal_eval(block.group(2)).values():
           for one in written:
-            category = categoryOfVirtual(one)
+            if namesClosed(one, closed):
+              category = NOT_A_GAP
+            else:
+              category = categoryOfVirtual(one)
             counts[category][side] += 1
             if category == VIRTUAL_UNSORTED:
               unsorted.append('%s\t%s\t%s' % (category, path, one))
+  if work is not None:
+    #  The row is made before the count, so that a measured 0 is printed.
+    anonymous = counts[ANONYMOUS_CATEGORY]
+    for public, _, _ in countAnonymous(package, work, qtbase):
+      anonymous[0 if public else 1] += 1
   rows = sorted(counts.items(), key=lambda item: -sum(item[1]))
   width = max(len(name) for name, _ in rows)
+  width = max(width, len(ANONYMOUS_CATEGORY))
   print('%-*s %8s %8s %8s' % (width, 'Missing', 'Public', 'Private',
                               'Total'))
   for name, (public, private) in rows:
     print('%-*s %8d %8d %8d' % (width, name, public, private,
                                 public + private))
-  public = sum(one[0] for one in counts.values())
-  private = sum(one[1] for one in counts.values())
+  if work is None:
+    print('%-*s %8s %8s %8s  not measured: give --work WORK QTBASE' % (
+        width, ANONYMOUS_CATEGORY, '-', '-', '-'))
+  public = sum(one[0] for name, one in counts.items() if name != NOT_A_GAP)
+  private = sum(one[1] for name, one in counts.items()
+                if name != NOT_A_GAP)
   print('%-*s %8d %8d %8d' % (width, 'Total', public, private,
                               public + private))
   if unsortedPath:

@@ -165,9 +165,10 @@ class DefaultValue:
 
     Optional[Record]
       None when it cannot be said in Python. Else 'text': the default
-      of the Python argument, as 'None' or '-1'; and for a value that
-      has to be made anew for each call, 'made': what makes it, as
-      'QPoint()'.
+      of the Python argument, as 'None' or '-1'; for a value that has
+      to be made anew for each call, 'made': what makes it, as
+      'QPoint()'; and for text made of nothing, Qt's null QString,
+      'null': True, with the text 'None'.
     """
     argument, parameter = self.getArgument(), self.getParameter()
     node = self._unwrap(argument['default'])
@@ -256,7 +257,11 @@ class DefaultValue:
           for name in names))
     if kind in ('text', 'chars'):
       if nodeKind in making and not self._findGiven(node):
-        return dict(text="''")
+        #  Qt's 'QString()' or '{}': a null QString, which Qt may tell
+        #  from an empty one, as 'QTranslator::load' does. '' would
+        #  reach C++ as an empty QString; None reaches it as a null one,
+        #  see 'Rituals._makeText'. The function takes no None itself.
+        return dict(text='None', null=True)
       given = self._findGiven(node) if nodeKind in making else [node]
       literal = self._unwrap(given[0]) if len(given) == 1 else None
       if literal is not None and literal.get('kind') == 'StringLiteral':

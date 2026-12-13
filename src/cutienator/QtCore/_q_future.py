@@ -5,7 +5,9 @@ QFuture stands for the futures of Qt, of every type of result.
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by hand on 2026-12-07, whole, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt. Qt's QFuture is a class template, a
-#  pattern for classes, which ClassGenerator does not read.
+#  pattern for classes, which ClassGenerator does not read. 'takeResult'
+#  written by hand on 2026-12-12, and the docstrings of the functions that
+#  stay stubs made to say the road to each.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,14 +51,14 @@ class QFuture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  Every function of Qt's QFuture that Python can call so far, 27 names in
-  all: 'cancel', 'isCanceled', 'cancelChain', 'setPaused', 'isPaused',
-  'togglePaused', 'pause', 'isSuspending', 'isSuspended', 'setSuspended',
-  'suspend', 'resume', 'toggleSuspended', 'isStarted', 'isFinished',
-  'isRunning', 'resultCount', 'progressValue', 'progressMinimum',
-  'progressMaximum', 'progressText', 'waitForFinished', 'result',
-  'resultAt', 'isResultReadyAt', 'results', 'isValid'. It can be made
-  from Python, in 2 ways; see '__init__'. 'QFutureInterfaceBase.get'
+  Every function of Qt's QFuture that Python can call so far, 28 names in
+  all: 'takeResult', 'cancel', 'isCanceled', 'cancelChain', 'setPaused',
+  'isPaused', 'togglePaused', 'pause', 'isSuspending', 'isSuspended',
+  'setSuspended', 'suspend', 'resume', 'toggleSuspended', 'isStarted',
+  'isFinished', 'isRunning', 'resultCount', 'progressValue',
+  'progressMinimum', 'progressMaximum', 'progressText', 'waitForFinished',
+  'result', 'resultAt', 'isResultReadyAt', 'results', 'isValid'. It can be
+  made from Python, in 2 ways; see '__init__'. 'QFutureInterfaceBase.get'
   takes a QFuture of any type.
 
   What has no cute function, and why
@@ -65,14 +67,13 @@ class QFuture(CuteMixin, metaclass=MetaCute):
   - Qt's 'then', 'onFailed' and 'onCanceled': function templates taking
     a function of C++, whose QFuture is of the type that function gives.
     A function of Python has no type of C++, and a QFuture of a type no
-    function of Qt gives has no compiled code.
+    function of Qt gives has no compiled code. The road to each is in
+    its docstring.
   - Qt's 'unwrap': only for a QFuture of a QFuture, which no function of
     Qt gives.
-  - Qt's 'takeResult': not written yet. It needs one more ritual for each
-    type of result.
   - Qt's 'begin', 'end', 'constBegin', 'constEnd' and its class
     'const_iterator', the iterator of C++ over the results: Python reads
-    them by 'resultAt' and 'results'.
+    them by 'resultAt' and 'results'. The road is in their docstrings.
   - Qt's copy and move constructors, its 'operator=' and its destructor:
     Python holds one C++ QFuture for each cute one and removes it when
     the cute object goes; 'QFuture(other)' gives a QFuture<void> sharing
@@ -99,10 +100,15 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     raises 'IndexError', where Qt's would read past its results; a
     negative index raises 'IndexError' and one outside what an 'int' of
     C++ holds 'OverflowError'.
+  - 'takeResult', written by hand on 2026-12-12, calls, in the ritual
+    file of the function that gave the future,
+    'ritual_cute_future_take_result_<tag>', one more ritual for each type
+    of result; it raises 'NotImplementedError' where that ritual file does
+    not have it yet.
   - Where the work ended with an exception of C++, Qt throws it again
-    from 'waitForFinished', 'result', 'resultAt' and 'results'. An
-    exception of C++ cannot cross into Python: those raise
-    'RuntimeError' instead.
+    from 'waitForFinished', 'result', 'resultAt', 'results' and
+    'takeResult'. An exception of C++ cannot cross into Python: those
+    raise 'RuntimeError' instead.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -757,107 +763,240 @@ class QFuture(CuteMixin, metaclass=MetaCute):
       self._futureRaiseThrown('results')
     return self.__future_read_list__(address)
 
-  @staticmethod
-  def takeResult(*__, **_) -> Never:
+  def takeResult(self) -> Any:
     """
-    Qt's 'T QFuture<T>::takeResult()': not written yet. It moves the
-    first result out of the future and leaves the future without
-    results, and needs one more ritual for each type of result.
+    Calls Qt's 'T QFuture<T>::takeResult()': waits for the work to end,
+    and moves the first result out of the future, which then holds no
+    results and is no longer valid, as 'isValid' tells. The result is
+    given as the function that gave the future gives a T, as 'result'
+    gives it. Written by hand on 2026-12-12, on the ritual
+    'ritual_cute_future_take_result_<tag>' in the ritual file of the
+    function that gave the future, as 'result' is on
+    'ritual_cute_future_result_at_<tag>'.
+
+    Qt asserts that the future is valid, holds no exception and has a
+    result, and reads past its results where it has none; the ritual
+    takes nothing then, and Python raises instead.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#takeResult
+
+    Raises
+    ------
+
+    TypeError
+      The future is a QFuture<void>, for which C++ declares no
+      'takeResult'.
+
+    NotImplementedError
+      The ritual file of the function that gave the future has no
+      'ritual_cute_future_take_result_<tag>' yet.
+
+    RuntimeError
+      The work ended with an exception of C++, which Qt throws again; or
+      the result was taken already, and the future is not valid.
+
+    IndexError
+      The work ended with no result, as where it was canceled.
     """
-    raise NotImplementedError(
-        "'QFuture.takeResult' has no cute function yet. Qt's 'T "
-        "QFuture<T>::takeResult()' moves the first result out of the "
-        "future and needs one more ritual for each type of result, "
-        "which is not written yet. 'result' gives a copy of it.")
+    #  template<typename U = T, typename = QtPrivate::EnableForNonVoid<U>>
+    #      T QFuture<T>::takeResult() { return d.takeResult(); }
+    self._futureRefuseVoid('takeResult')
+    address = Rituals.callFrom(
+        self.__future_part__,
+        'ritual_cute_future_take_result_%s' % self.__future_tag__,
+        self.uglySide.getAddress(),
+    )
+    if address is not None:
+      return self.__future_read__(address)
+    state = self._futureState()
+    if state.hasException():
+      self._futureRaiseThrown('takeResult')
+    if not state.isValid():
+      infoSpec = """This QFuture<%s> is not valid: its result was taken
+      already, and Qt's 'takeResult' asserts that there is one to
+      take."""
+      info = infoSpec % self.__future_type__
+      raise RuntimeError(' '.join(info.split()))
+    infoSpec = """The work of this QFuture<%s> ended with no result, and
+    Qt's 'takeResult' would read one past its results."""
+    info = infoSpec % self.__future_type__
+    raise IndexError(' '.join(info.split()))
 
   @staticmethod
   def then(*__, **_) -> Never:
     """
-    Qt's 'QFuture<ResultType<Function>> QFuture<T>::then(...)': a
-    function template taking a function of C++, whose QFuture is of the
-    type that function gives. A function of Python has no type of C++,
-    and a QFuture of a type no function of Qt gives has no compiled code.
+    Qt's 'QFuture<ResultType<Function>> QFuture<T>::then(...)': with its
+    overloads taking a QtFuture::Launch or a QObject context first, function
+    templates taking a function of C++, whose QFuture is of the type that
+    function gives. A function of Python has no type of C++, and a QFuture of
+    a type no function of Qt gives has no compiled code.
+
+    The road, in this file and 'q_future.cpp' alone, for the owner to say yes
+    to its shape: 'then' written by hand on a ritual that runs
+    'QFuture<void>(state).then([call, key] { call(key); })' on the state of
+    the future ('QFutureInterfaceBase', which every QFuture<T> shares with
+    its copies), where 'call' is a function of C made of the function of
+    Python, as 'QMetaType.registerConverter' makes one, and held until Qt
+    calls it; Python calls the function with this cute QFuture, as Qt lets a
+    continuation take 'QFuture<T>' in the place of the result, and what it
+    raises is kept by 'Rituals.keepException'. It gives a QFuture<void>, so
+    the function gives nothing; the overloads with a QObject context and with
+    a QtFuture::Launch are one ritual each, on Qt's 'then(QObject *context,
+    Function &&)' and 'then(QtFuture::Launch policy, Function &&)'.
     """
     raise NotImplementedError(
-        "'QFuture.then' has no cute function yet. Qt's 'then' is a "
-        "function template taking a function of C++, and its QFuture is "
-        "of the type that function gives: a function of Python has no "
-        "type of C++.")
+        "'QFuture.then' has no cute function yet. Qt's 'then' is a function "
+        "template taking a function of C++; the road is in the docstring.")
 
   @staticmethod
   def onFailed(*__, **_) -> Never:
     """
-    Qt's 'QFuture<T> QFuture<T>::onFailed(...)': a function template
-    taking a function of C++ that handles an exception of C++, which
-    cannot cross into Python.
+    Qt's 'QFuture<T> QFuture<T>::onFailed(...)', with its overload taking a
+    QObject context first: function templates taking a function of C++ that
+    handles the exception of C++ the work ended with, which cannot cross into
+    Python, and gives a T in the place of the result.
+
+    The road, in this file and 'q_future.cpp' alone, as for 'then': a ritual
+    running 'QFuture<void>(state).onFailed([call, key] { call(key); })' on
+    the state of the future, calling the function of Python with nothing
+    where the work ended with an exception, which is not handed over (Python
+    sees it as the 'RuntimeError' 'result' raises); it gives a QFuture<void>.
     """
     raise NotImplementedError(
-        "'QFuture.onFailed' has no cute function yet. Qt's 'onFailed' is "
-        "a function template taking a function of C++ that handles an "
-        "exception of C++, which cannot cross into Python.")
+        "'QFuture.onFailed' has no cute function yet. Qt's 'onFailed' is a "
+        "function template taking a function of C++; the road is in the "
+        "docstring.")
 
   @staticmethod
   def onCanceled(*__, **_) -> Never:
     """
-    Qt's 'QFuture<T> QFuture<T>::onCanceled(...)': a function template
-    taking a function of C++ that gives a T in the place of the results,
-    compiled for that T and that function.
+    Qt's 'QFuture<T> QFuture<T>::onCanceled(...)', with its overload taking a
+    QObject context first: function templates taking a function of C++ that
+    gives a T in the place of the results, compiled for that T and that
+    function.
+
+    The road, in this file and 'q_future.cpp' alone, as for 'then': a ritual
+    running 'QFuture<void>(state).onCanceled([call, key] { call(key); })' on
+    the state of the future, calling the function of Python with nothing
+    where the work was canceled; it gives a QFuture<void>.
     """
     raise NotImplementedError(
-        "'QFuture.onCanceled' has no cute function yet. Qt's "
-        "'onCanceled' is a function template taking a function of C++ "
-        "that gives a T, compiled for that T and that function.")
+        "'QFuture.onCanceled' has no cute function yet. Qt's 'onCanceled' "
+        "is a function template taking a function of C++; the road is in "
+        "the docstring.")
 
   @staticmethod
   def unwrap(*__, **_) -> Never:
     """
     Qt's 'auto QFuture<T>::unwrap()': only for a QFuture of a QFuture,
-    which no function of Qt gives.
+    'QFuture<QFuture<U>>', which no function of Qt gives, so there is no
+    QFuture to call it on.
+
+    The road, once a function of Qt gives a QFuture<QFuture<U>>: the ritual
+    'ritual_cute_future_unwrap_<tag>' in the ritual file of that function,
+    under its tag, giving the QFuture<U> with the rituals of its own tag, as
+    'result' is on 'ritual_cute_future_result_at_<tag>'.
     """
     raise NotImplementedError(
-        "'QFuture.unwrap' has no cute function. Qt's 'unwrap' is only "
-        "for a QFuture of a QFuture, which no function of Qt gives.")
+        "'QFuture.unwrap' has no cute function yet. Qt's 'unwrap' is only "
+        "for a QFuture of a QFuture; the road is in the docstring.")
 
   @staticmethod
   def begin(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QFuture<T>::begin() const': the iterator of C++
-    over the results. Python reads them by 'resultAt' and 'results'.
+    Qt's 'const_iterator QFuture<T>::begin() const': the iterator of C++ over
+    the results, a class of each QFuture<T>, which has no cute class. Python
+    reads them by 'resultAt' and 'results'.
+
+    The road, which needs files this one is not: a cute class
+    'QFuture.const_iterator', written inside QFuture as
+    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
+    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
+    without which the class cannot be made; and, as Qt's
+    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
+    each type in the ritual file of the function that gives the future, under
+    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
+    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
+    and the 'operator*', 'operator++', 'operator==' and removal of the
+    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
+    does.
     """
     raise NotImplementedError(
-        "'QFuture.begin' has no cute function. Qt's 'begin' gives the "
+        "'QFuture.begin' has no cute function yet. Qt's 'begin' gives the "
         "iterator of C++ over the results: read them by 'resultAt' and "
-        "'results'.")
+        "'results'. The road is in the docstring.")
 
   @staticmethod
   def constBegin(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QFuture<T>::constBegin() const': the iterator of
-    C++ over the results. Python reads them by 'resultAt' and 'results'.
+    Qt's 'const_iterator QFuture<T>::constBegin() const': the iterator of C++
+    over the results, a class of each QFuture<T>, which has no cute class.
+    Python reads them by 'resultAt' and 'results'.
+
+    The road, which needs files this one is not: a cute class
+    'QFuture.const_iterator', written inside QFuture as
+    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
+    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
+    without which the class cannot be made; and, as Qt's
+    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
+    each type in the ritual file of the function that gives the future, under
+    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
+    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
+    and the 'operator*', 'operator++', 'operator==' and removal of the
+    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
+    does.
     """
     raise NotImplementedError(
-        "'QFuture.constBegin' has no cute function. Qt's 'constBegin' "
+        "'QFuture.constBegin' has no cute function yet. Qt's 'constBegin' "
         "gives the iterator of C++ over the results: read them by "
-        "'resultAt' and 'results'.")
+        "'resultAt' and 'results'. The road is in the docstring.")
 
   @staticmethod
   def end(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QFuture<T>::end() const': the iterator of C++
-    past the results. Python reads them by 'resultAt' and 'results'.
+    Qt's 'const_iterator QFuture<T>::end() const': the iterator of C++ past
+    the results, a class of each QFuture<T>, which has no cute class. Python
+    reads them by 'resultAt' and 'results'.
+
+    The road, which needs files this one is not: a cute class
+    'QFuture.const_iterator', written inside QFuture as
+    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
+    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
+    without which the class cannot be made; and, as Qt's
+    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
+    each type in the ritual file of the function that gives the future, under
+    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
+    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
+    and the 'operator*', 'operator++', 'operator==' and removal of the
+    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
+    does.
     """
     raise NotImplementedError(
-        "'QFuture.end' has no cute function. Qt's 'end' gives the "
+        "'QFuture.end' has no cute function yet. Qt's 'end' gives the "
         "iterator of C++ past the results: read them by 'resultAt' and "
-        "'results'.")
+        "'results'. The road is in the docstring.")
 
   @staticmethod
   def constEnd(*__, **_) -> Never:
     """
-    Qt's 'const_iterator QFuture<T>::constEnd() const': the iterator of
-    C++ past the results. Python reads them by 'resultAt' and 'results'.
+    Qt's 'const_iterator QFuture<T>::constEnd() const': the iterator of C++
+    past the results, a class of each QFuture<T>, which has no cute class.
+    Python reads them by 'resultAt' and 'results'.
+
+    The road, which needs files this one is not: a cute class
+    'QFuture.const_iterator', written inside QFuture as
+    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
+    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
+    without which the class cannot be made; and, as Qt's
+    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
+    each type in the ritual file of the function that gives the future, under
+    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
+    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
+    and the 'operator*', 'operator++', 'operator==' and removal of the
+    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
+    does.
     """
     raise NotImplementedError(
-        "'QFuture.constEnd' has no cute function. Qt's 'constEnd' gives "
-        "the iterator of C++ past the results: read them by 'resultAt' "
-        "and 'results'.")
+        "'QFuture.constEnd' has no cute function yet. Qt's 'constEnd' gives "
+        "the iterator of C++ past the results: read them by 'resultAt' and "
+        "'results'. The road is in the docstring.")

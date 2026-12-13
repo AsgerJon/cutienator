@@ -1,6 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qcbormap.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/private/qglobal_p.h>
+//  QtCore/qcbormap.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_cbor_map_key_value_iterator_base and _equal, and
+//  ritual_cute_cbor_map_const_key_value_iterator_base and _equal, written
+//  by hand on 2026-12-12, after the rituals removing a key_value_iterator,
+//  for QCborMap.key_value_iterator and QCborMap.const_key_value_iterator,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt. Edited by hand on
+//  2026-12-12 (Qt's public API alone): Qt's private constructor
+//  'QCborMap(QCborContainerPrivate &dd)', taken from Qt's source, which no
+//  ritual calls since its ritual went on 2026-12-08, went, with the
+//  private header files it pulled in.
 #include <QtCore/qcbormap.h>
 #include <QtCore/qcborvalue.h>
 #include <QtCore/qlatin1stringview.h>
@@ -16,43 +24,6 @@
 #include <QtCore/QLatin1String>
 #include <QtCore/QString>
 #include <QtCore/QCborValue>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/qcborvalue.h>
-#include <QtCore/private/qcborvalue_p.h>
-#include <QtCore/qdatastream.h>
-#include <QtCore/qcborarray.h>
-#include <QtCore/qcbormap.h>
-#if QT_CONFIG(cborstreamreader)
-#include <QtCore/qcborstreamreader.h>
-#endif
-#if QT_CONFIG(cborstreamwriter)
-#include <QtCore/qcborstreamwriter.h>
-#endif
-#include <QtCore/qdebug.h>
-#include <QtCore/qendian.h>
-#include <QtCore/qlocale.h>
-#include <QtCore/qdatetime.h>
-#include <QtCore/qtimezone.h>
-#include <QtCore/private/qnumeric_p.h>
-#include <QtCore/private/qsimd_p.h>
-#include <new>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from src/corelib/serialization/qcborvalue.cpp, line 3228, as _ZN8QCborMapC1ER21QCborContainerPrivate
-inline QCborMap::QCborMap(QCborContainerPrivate &dd) noexcept
-    : d(&dd)
-{
-}
-//  -----------------------------------------------------------------------
 
 //  QCborMap::QCborMap()
 extern "C" Q_DECL_EXPORT
@@ -948,6 +919,54 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QCborMap__QCborMap_const_key_value_iterator(
     QCborMap::const_key_value_iterator *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-12, for the cute classes
+//  QCborMap.key_value_iterator and QCborMap.const_key_value_iterator,
+//  Python's side of Qt's 'QCborMap::key_value_iterator' and
+//  'QCborMap::const_key_value_iterator', which keyValueBegin, keyValueEnd,
+//  constKeyValueBegin and constKeyValueEnd give: specializations of Qt's
+//  public class template QKeyValueIterator, on QCborMap::Iterator and
+//  QCborMap::ConstIterator. Each ritual is one public member of
+//  QKeyValueIterator, on one the rituals above made with 'new'.
+
+//  Iterator QKeyValueIterator::base() const, of
+//      QCborMap::key_value_iterator: a copy of the QCborMap::Iterator it
+//  walks by, made with 'new' for Python, which removes it by the ritual of
+//  QCborMap::Iterator's destructor.
+extern "C" Q_DECL_EXPORT
+QCborMap::Iterator *ritual_cute_cbor_map_key_value_iterator_base(
+    const QCborMap::key_value_iterator *self) {
+  return new QCborMap::Iterator(self->base());
+}
+
+//  bool operator==(QKeyValueIterator lhs, QKeyValueIterator rhs), of
+//      QCborMap::key_value_iterator: whether both stand at the same pair.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_cbor_map_key_value_iterator_equal(
+    const QCborMap::key_value_iterator *lhs,
+    const QCborMap::key_value_iterator *rhs) {
+  return *lhs == *rhs;
+}
+
+//  Iterator QKeyValueIterator::base() const, of
+//      QCborMap::const_key_value_iterator: a copy of the
+//  QCborMap::ConstIterator it walks by, made with 'new' for Python, which
+//  removes it by the ritual of QCborMap::ConstIterator's destructor.
+extern "C" Q_DECL_EXPORT
+QCborMap::ConstIterator *ritual_cute_cbor_map_const_key_value_iterator_base(
+    const QCborMap::const_key_value_iterator *self) {
+  return new QCborMap::ConstIterator(self->base());
+}
+
+//  bool operator==(QKeyValueIterator lhs, QKeyValueIterator rhs), of
+//      QCborMap::const_key_value_iterator: whether both stand at the same
+//  pair.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_cbor_map_const_key_value_iterator_equal(
+    const QCborMap::const_key_value_iterator *lhs,
+    const QCborMap::const_key_value_iterator *rhs) {
+  return *lhs == *rhs;
 }
 
 //  a QtPrivate::QKeyValueRange<QCborMap &> a ritual of QCborMap gave

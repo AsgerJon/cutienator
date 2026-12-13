@@ -314,20 +314,122 @@ class TestCuteCuteSpace(BaseTest):
           call()
 
   def test_a_door_is_not_passed_twice(self) -> None:
-    """A door reached again while it passes a call is refused."""
+    """A try no signature takes comes back to its door, which takes it
+    as not taken and refuses the call; a call reaching the door while
+    the door swaps passes it as any other."""
     QCutie = self._cutie()
     space = QCutie.getNamespace()
     door, _ = space._getDoors('size')[0]
     cutie = QCutie()
-
-    class Again:
-      def __index__(self) -> int:
-        return door(cutie, 1)
-
     with mock.patch.object(DoorNumber, '__new__',
                            side_effect=lambda cls, n: door(cutie, 1)):
-      with self.assertRaises(DispatchException):
+      with self.assertRaises(DispatchException) as caught:
         door(cutie, _Mode.Fast)
+    self.assertEqual(caught.exception.posArgs, (_Mode.Fast,))
+    self.assertEqual(CuteSpace._getTries(), [])
+
+  def test_a_nested_call_on_the_same_object_passes(self) -> None:
+    """A call of the name on the same object, made inside the function a
+    try of the door went to, passes the door as any other call does:
+    Qt calls back into Python inside a call, as 'event' inside
+    'setProperty'."""
+    ran = []
+
+    class QCutie(metaclass=MetaCute):
+      @overload(str, int)
+      def setData(self, key: str, role: int) -> bool:
+        ran.append((key, type(role).__name__))
+        if key == 'outer':
+          self.setData('inner', _Mode.Fast)
+        return True
+
+    cutie = QCutie()
+    self.assertTrue(cutie.setData('outer', _Mode.Fast))
+    self.assertEqual(ran, [('outer', 'DoorNumber'),
+                           ('inner', 'DoorNumber')])
+    self.assertEqual(CuteSpace._getTries(), [])
+
+  def test_a_refusal_inside_a_try_is_raised_as_it_is(self) -> None:
+    """A refusal of the name raised inside the function a try of the
+    door went to is no refusal of the try: it comes out as it is, and no
+    other signature is tried."""
+    ran = []
+
+    class Box:
+      """A class C++ makes of text unasked."""
+      __implicit_from__ = ('str',)
+
+      def __init__(self, text: str) -> None:
+        self.text = text
+
+    class QCutie(metaclass=MetaCute):
+      @overload(Box, _Mode)
+      def setData(self, box: Box, mode: _Mode) -> bool:
+        ran.append('Box, _Mode')
+        return True
+
+      @overload(str, int)
+      def setData(self, key: str, role: int) -> bool:
+        ran.append('str, int')
+        QCutie().setData(2.5)
+        return False
+
+    with self.assertRaises(DispatchException) as caught:
+      QCutie().setData('key', _Mode.Fast)
+    self.assertEqual(caught.exception.posArgs, (2.5,))
+    self.assertEqual(ran, ['str, int'])
+
+  def test_a_refusal_on_the_same_object_inside_a_try(self) -> None:
+    """A refused call of the name on the same object inside the function
+    a try went to comes out as it is too, and the function runs once."""
+    ran = []
+
+    class QCutie(metaclass=MetaCute):
+      @overload(int)
+      def size(self, n: int) -> str:
+        ran.append(n)
+        return self.size('not a number')
+
+    with self.assertRaises(DispatchException) as caught:
+      QCutie().size(_Mode.Fast)
+    self.assertEqual(caught.exception.posArgs, ('not a number',))
+    self.assertEqual(ran, [1])
+
+  def test_a_function_refusing_its_own_call_runs_once(self) -> None:
+    """A function that refuses the very call it got, by a refusal of its
+    own name, runs once: what 'findImplicit' gives is that same call,
+    and the door does not try it again."""
+    ran = []
+
+    class QCutie(metaclass=MetaCute):
+      @overload(int)
+      def size(self, n: int) -> str:
+        ran.append(n)
+        raise DispatchException(QCutie.__dict__['size'], (n,))
+
+      @overload(float)
+      def size(self, n: float) -> str:
+        ran.append('float')
+        return 'float'
+
+    with self.assertRaises(DispatchException) as caught:
+      QCutie().size(_Mode.Fast)
+    self.assertEqual(caught.exception.posArgs, (_Mode.Fast,))
+    self.assertEqual(ran, [1])
+    self.assertEqual(CuteSpace._getTries(), [])
+
+  def test_the_same_call_by_equal_arguments(self) -> None:
+    """Two lists of arguments are the same call where they are as many,
+    and each is the very object of the other, or of its type and equal
+    to it; else they are not."""
+    shade = _Shade()
+    same = CuteSpace._isEqualCall
+    self.assertTrue(same((DoorNumber(1), shade), [DoorNumber(1), shade]))
+    self.assertTrue(same((), []))
+    self.assertFalse(same((DoorNumber(1),), (1,)))
+    self.assertFalse(same((DoorNumber(1),), (DoorNumber(2),)))
+    self.assertFalse(same((shade,), (_Shade(),)))
+    self.assertFalse(same((DoorNumber(1),), (DoorNumber(1), shade)))
 
   def test_a_dispatch_of_another_name_is_raised_as_it_is(self) -> None:
     """A refused call of another name inside the function is not taken
@@ -419,7 +521,9 @@ class TestCuteCuteSpace(BaseTest):
     door = space._createDoor('take', staticmethod)
     onClass = object()
 
-    def refuse(*args: object) -> None:
+    def refuse(receiver: object, *args: object) -> None:
+      """Refuses the call it is handed, as worktoy's dispatch function
+      does, which names the call without what it is handed first."""
       raise DispatchException(onClass, args)
 
     class Dispatcher:

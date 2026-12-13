@@ -5,8 +5,9 @@ QUuid binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/quuid.h,
 #  Qt 6.12.0. Changes made here are lost, save 'Id128Bytes.__doc__', the
-#  docstring of the class Id128Bytes, written by hand on 2026-12-07 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  docstring of the class Id128Bytes, written by hand on 2026-12-07, and
+#  'fromUInt128', 'toUInt128', written by hand on 2026-12-12, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -45,10 +46,11 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUuid that has a ritual and that Python can call so
-  far, 20 names in all: 'fromString', 'toString', 'toByteArray', 'toBytes',
+  far, 22 names in all: 'fromString', 'toString', 'toByteArray', 'toBytes',
   'toRfc4122', 'fromBytes', 'fromRfc4122', 'isNull', '__eq__', '__ne__',
   '__lt__', '__gt__', '__le__', '__ge__', 'createUuid', 'createUuidV5',
-  'createUuidV3', 'createUuidV7', 'variant', 'version'. It can be made from
+  'createUuidV3', 'createUuidV7', 'variant', 'version', 'fromUInt128',
+  'toUInt128'. It can be made from
   Python, in 6 ways; see '__init__'. The data members of Qt's QUuid that
   Python can read are attributes, 3 in all: 'data1', 'data2', 'data3'; see
   the section 'NAMESPACE'.
@@ -56,10 +58,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QUuid QUuid::fromUInt128(quint128 uuid, QSysInfo::Endian order)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'quint128 QUuid::toUInt128(QSysInfo::Endian order) const': gives a
-    type Python has no way to take yet.
   - Qt's 'QUuid::~QUuid()': the destructor: Python removes its C++ QUuid by
     it, and has no other use for it.
 
@@ -79,9 +77,12 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QUuid back gives a copy the ritual made for Python,
     in a new cute QUuid.
-  - Each name of Qt's QUuid that has no cute function yet, 'fromUInt128',
-    'toUInt128', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'fromUInt128' and 'toUInt128' are written by hand: C++'s
+    quint128 is an 'int' of Python, from 0 up to 2 ** 128 - 1, handed over
+    and read as its 16 bytes, as 'QUuid.fromUInt128(n)' and
+    'uuid.toUInt128()'. Qt has them only where the compiler has a whole
+    number of 128 bits: on Linux and macOS, not with Visual Studio on
+    Windows, where the call raises 'NotImplementedError'.
   """
 
   #  The enums Qt writes inside QUuid, each a class in here as in C++, and
@@ -1099,23 +1100,121 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def fromUInt128(*__, **_) -> Never:
+  @overload(int)
+  @overload(int, QSysInfo.Endian)
+  def fromUInt128(
+      uuid: int,
+      order: QSysInfo.Endian = QSysInfo.Endian.BigEndian,
+  ) -> QUuid:
     """
-    Qt's 'QUuid QUuid::fromUInt128(quint128 uuid, QSysInfo::Endian order)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUuid.fromUInt128' has no cute function yet. Qt's 'QUuid "
-        "QUuid::fromUInt128(quint128 uuid, QSysInfo::Endian order)': takes "
-        "a type Python has no way to hand over yet.")
+    Calls Qt's 'QUuid QUuid::fromUInt128(quint128 uuid, QSysInfo::Endian
+    order)': C++'s quint128, a whole number of 128 bits with no sign, is an
+    'int' in Python, as 'fromUInt128(0x1234, QSysInfo.Endian.LittleEndian)'.
+    Written by hand: the number goes to the ritual of Qt's function as its
+    16 bytes, in the order this machine keeps a quint128 in, at an address
+    a quint128 may stand at.
 
-  @staticmethod
-  def toUInt128(*__, **_) -> Never:
+    Qt has quint128 only where the compiler has a whole number of 128
+    bits, and this function with it: on Linux and macOS, not with Visual
+    Studio on Windows. Where Qt has none, the ritual is not there and the
+    call raises 'NotImplementedError'.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid.html#fromUInt128
+
+    Parameters
+    ----------
+
+    uuid : int
+      The number, from 0 up to 2 ** 128 - 1. Qt reads it in the byte
+      order 'order'.
+
+    order : QSysInfo.Endian
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSysInfo.Endian.BigEndian.
+
+    Returns
+    -------
+
+    QUuid
+      A new cute QUuid around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'uuid' is below 0 or needs more than 128 bits: a quint128 cannot
+      hold it. Nothing reaches C++ then.
     """
-    Qt's 'quint128 QUuid::toUInt128(QSysInfo::Endian order) const': gives a
-    type Python has no way to take yet.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing this in.
+    import ctypes
+    import sys
+    if uuid < 0 or uuid >> 128:
+      infoSpec = """A quint128 holds a whole number from 0 up to 2 ** 128
+      - 1, not %d."""
+      raise OverflowError(' '.join((infoSpec % uuid).split()))
+    #  32 bytes, of which the 16 from the first address a multiple of 16
+    #  bytes hold the number: C++ may read a quint128 only where one may
+    #  stand. They live until the ritual has run.
+    room = (ctypes.c_ubyte * 32)()
+    start = (ctypes.addressof(room) + 15) & ~15
+    ctypes.memmove(start, uuid.to_bytes(16, sys.byteorder), 16)
+    #  QUuid QUuid::fromUInt128(quint128 uuid, QSysInfo::Endian order)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid11fromUInt128EoN8QSysInfo6EndianE',
+        start, order.value,
+    )
+    return QUuid._cuteOwning(address)
+
+  @overload()
+  @overload(QSysInfo.Endian)
+  def toUInt128(
+      self,
+      order: QSysInfo.Endian = QSysInfo.Endian.BigEndian,
+  ) -> int:
     """
-    raise NotImplementedError(
-        "'QUuid.toUInt128' has no cute function yet. Qt's 'quint128 "
-        "QUuid::toUInt128(QSysInfo::Endian order) const': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'quint128 QUuid::toUInt128(QSysInfo::Endian order) const':
+    C++'s quint128, a whole number of 128 bits with no sign, is an 'int' in
+    Python. Written by hand: the ritual of Qt's function gives a copy of the
+    quint128, Python reads its 16 bytes, in the order this machine keeps a
+    quint128 in, and the copy is removed again.
+
+    With QSysInfo.Endian.BigEndian the 16 bytes of the number as this
+    machine keeps them are those 'toRfc4122' gives, as Qt says; on a
+    machine keeping the lowest byte first, as every one Qt builds for
+    does, QSysInfo.Endian.LittleEndian gives the number the text of the
+    QUuid writes in hexadecimal, as Python's 'uuid.UUID(text).int'.
+
+    Qt has quint128 only where the compiler has a whole number of 128
+    bits, and this function with it: on Linux and macOS, not with Visual
+    Studio on Windows. Where Qt has none, the ritual is not there and the
+    call raises 'NotImplementedError'.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid.html#toUInt128
+
+    Parameters
+    ----------
+
+    order : QSysInfo.Endian
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSysInfo.Endian.BigEndian.
+
+    Returns
+    -------
+
+    int
+      The number, from 0 up to 2 ** 128 - 1.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing this in.
+    import ctypes
+    import sys
+    #  quint128 QUuid::toUInt128(QSysInfo::Endian order) const
+    address = self.uglySide.call(
+        'ritual_ZNK5QUuid9toUInt128EN8QSysInfo6EndianE', order.value,
+    )
+    try:
+      held = ctypes.string_at(address, 16)
+    finally:
+      Rituals.callFrom('QtCore', 'ritual_drop_QUuid__quint128', address)
+    return int.from_bytes(held, sys.byteorder)

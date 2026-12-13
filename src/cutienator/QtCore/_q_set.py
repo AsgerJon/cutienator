@@ -5,12 +5,11 @@ QSet stands for the sets of Qt.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-import importlib
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, CuteSpace, MetaCute, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -167,6 +166,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
       if isinstance(qtPart, str):
         return '%s:%s' % (qtPart, qtClass.replace('::', '.'))
       return qtClass.replace('::', '.')
+    if isinstance(element, ShortNameMeta):
+      return element.getQtName()
     if element.__module__ != 'builtins':
       return element.__qualname__
     return element.__name__
@@ -213,12 +214,9 @@ class QSet(CuteMixin, metaclass=MetaCute):
     kind = cls._getSpecialization()
     if kind.__element_class__ is None:
       partName, _, name = kind.__element_name__.rpartition(':')
-      words = name.split('.')
       for partName in (partName,) if partName else Rituals.getComponents():
-        found = importlib.import_module('..%s' % partName, __package__)
         try:
-          for word in words:
-            found = getattr(found, word)
+          CuteSpace.findInPart(partName, name)
         except AttributeError:
           continue
         break

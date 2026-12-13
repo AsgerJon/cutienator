@@ -4,7 +4,9 @@ QOpcUaAddNodeItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuaaddnodeitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuaaddnodeitem.h, Qt 6.12.0. Changes made here are lost, save
+#  'setNodeClass', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QOpcUaExpandedNodeId, QOpcUaNodeCreationAttributes
   from . import QOpcUaQualifiedName
@@ -43,12 +45,12 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaAddNodeItem that has a ritual and that Python
-  can call so far, 14 names in all: 'parentNodeId', 'setParentNodeId',
+  can call so far, 15 names in all: 'parentNodeId', 'setParentNodeId',
   'referenceTypeId', 'setReferenceTypeId', 'requestedNewNodeId',
   'setRequestedNewNodeId', 'browseName', 'setBrowseName', 'nodeClass',
   'nodeAttributes', 'nodeAttributesRef', 'setNodeAttributes',
-  'typeDefinition', 'setTypeDefinition'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'typeDefinition', 'setTypeDefinition', 'setNodeClass'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +60,6 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QOpcUaAddNodeItem::~QOpcUaAddNodeItem()': the destructor: Python
     removes its C++ QOpcUaAddNodeItem by it, and has no other use for it.
-  - Qt's 'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass
-    &nodeClass)': names 'QOpcUa::NodeClass', which has no cute class yet.
 
   What to expect
   --------------
@@ -73,9 +73,8 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaAddNodeItem back gives a copy the ritual made
     for Python, in a new cute QOpcUaAddNodeItem.
-  - Each name of Qt's QOpcUaAddNodeItem that has no cute function yet,
-    'setNodeClass', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'setNodeClass' is written by hand: it hands Qt the number of the member
+    by its address, as the ritual RitualGenerator writes takes it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,14 +506,31 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
     from . import QOpcUaNodeCreationAttributes
     return QOpcUaNodeCreationAttributes._cuteAt(address)
 
-  @staticmethod
-  def setNodeClass(*__, **_) -> Never:
+  @overload(QOpcUa.NodeClass)
+  def setNodeClass(self, nodeClass: QOpcUa.NodeClass) -> None:
     """
-    Qt's 'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass
-    &nodeClass)': names 'QOpcUa::NodeClass', which has no cute class yet.
+    Calls Qt's 'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass
+    &nodeClass)'. Written by hand on 2026-12-12: Qt takes the member by
+    reference, and the ritual RitualGenerator writes takes it by its address.
+    It is called here with the address of a C 'int' holding the number of the
+    member: Qt declares QOpcUa::NodeClass an 'enum class' of no type of its
+    own, which C++ keeps as an 'int' on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaaddnodeitem.html#setNodeClass
+
+    Parameters
+    ----------
+
+    nodeClass : QOpcUa.NodeClass
+      A member of QOpcUa.NodeClass, passed on as its number.
     """
-    raise NotImplementedError(
-        "'QOpcUaAddNodeItem.setNodeClass' has no cute function yet. Qt's "
-        "'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass "
-        "&nodeClass)': names 'QOpcUa::NodeClass', which has no cute class "
-        "yet.")
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(nodeClass.value)
+    #  void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass
+    #      &nodeClass)
+    self.uglySide.call(
+        'ritual_ZN17QOpcUaAddNodeItem12setNodeClassERKN6QOpcUa9NodeClassE',
+        ctypes.addressof(number),
+    )

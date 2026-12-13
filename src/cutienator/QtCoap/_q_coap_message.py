@@ -4,7 +4,9 @@ QCoapMessage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCoap/qcoapmessage.h, Qt 6.12.0. Changes made here are lost.
+#  QtCoap/qcoapmessage.h, Qt 6.12.0. Changes made here are lost, save
+#  'setType', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QList
 from . import QCoapOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
 else:
@@ -42,11 +44,12 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapMessage that has a ritual and that Python can
-  call so far, 20 names in all: 'swap', 'version', 'type', 'token',
+  call so far, 21 names in all: 'swap', 'version', 'type', 'token',
   'tokenLength', 'messageId', 'payload', 'setVersion', 'setToken',
   'setMessageId', 'setPayload', 'setOptions', 'optionAt', 'option',
   'hasOption', 'options', 'optionCount', 'addOption', 'removeOption',
-  'clearOptions'. It can be made from Python, in 2 ways; see '__init__'.
+  'clearOptions', 'setType'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +60,6 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCoapMessage &QCoapMessage::operator=(QCoapMessage &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCoapMessage::setType(const Type &type)': names
-    'QCoapMessage::Type', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -77,9 +78,9 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCoapMessage back gives a copy the ritual made for
     Python, in a new cute QCoapMessage.
-  - Each name of Qt's QCoapMessage that has no cute function yet, 'setType',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'setType' is written by hand: it takes a member of QCoapMessage.Type and
+    hands Qt its number by its address, as the ritual RitualGenerator writes
+    takes it.
   """
 
   #  The enums Qt writes inside QCoapMessage, each a class in here as in C++,
@@ -626,13 +627,29 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     #  void QCoapMessage::clearOptions()
     self.uglySide.call('ritual_ZN12QCoapMessage12clearOptionsEv')
 
-  @staticmethod
-  def setType(*__, **_) -> Never:
+  @overload(Type)
+  def setType(self, type: Type) -> None:
     """
-    Qt's 'void QCoapMessage::setType(const Type &type)': names
-    'QCoapMessage::Type', which has no cute class yet.
+    Calls Qt's 'void QCoapMessage::setType(const Type &type)'. Written by
+    hand on 2026-12-12: Qt takes the member by reference, and the ritual
+    RitualGenerator writes takes it by its address, 'const
+    QCoapMessage::Type *'. It is called here with the address of a C
+    'uint8_t' holding the number of the member: Qt declares Type an 'enum
+    class' of 'quint8', one byte on every system.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapmessage.html#setType
+
+    Parameters
+    ----------
+
+    type : Type
+      A member of QCoapMessage.Type, passed on as its number.
     """
-    raise NotImplementedError(
-        "'QCoapMessage.setType' has no cute function yet. Qt's 'void "
-        "QCoapMessage::setType(const Type &type)': names "
-        "'QCoapMessage::Type', which has no cute class yet.")
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_uint8(type.value)
+    #  void QCoapMessage::setType(const Type &type)
+    self.uglySide.call(
+        'ritual_ZN12QCoapMessage7setTypeERKNS_4TypeE',
+        ctypes.addressof(number),
+    )

@@ -6,8 +6,10 @@ QOpcUaMonitoringParameters binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuamonitoringparameters.h, Qt 6.12.0. Changes made here are
 #  lost, save '_createUaStatusCodeHash', 'failedTriggeredItemsStatus',
-#  'setFailedTriggeredItemsStatus', written by hand on 2026-12-07 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  'setFailedTriggeredItemsStatus', written by hand on 2026-12-07, and
+#  'EventFilter.selectClausesRef', 'EventFilter.whereClauseRef' and
+#  'EventFilter.__doc__', written by hand on 2026-12-12, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,7 +24,7 @@ from ..QtCore import QList, QSet
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QVariant
   from . import QOpcUaContentFilterElement, QOpcUaEventFilterResult
@@ -587,9 +589,10 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QOpcUaMonitoringParameters::EventFilter that has a
-    ritual and that Python can call so far, 6 names in all: '__eq__',
+    ritual and that Python can call so far, 8 names in all: '__eq__',
     '__lshift__', 'selectClauses', 'setSelectClauses', 'whereClause',
-    'setWhereClause'. It can be made from Python, in 2 ways; see '__init__'.
+    'setWhereClause', 'selectClausesRef', 'whereClauseRef'. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -601,12 +604,6 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QOpcUaMonitoringParameters::EventFilter by it, and has no other use for
       it.
-    - Qt's 'QList<QOpcUaSimpleAttributeOperand>
-      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': gives
-      'QList<QOpcUaSimpleAttributeOperand>', which has no cute class yet.
-    - Qt's 'QList<QOpcUaContentFilterElement>
-      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': gives
-      'QList<QOpcUaContentFilterElement>', which has no cute class yet.
 
     What has no ritual
     ------------------
@@ -627,9 +624,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     - A function giving a QOpcUaMonitoringParameters::EventFilter back gives
       a copy the ritual made for Python, in a new cute
       QOpcUaMonitoringParameters::EventFilter.
-    - Each name of Qt's QOpcUaMonitoringParameters::EventFilter that has no
-      cute function yet, 'selectClausesRef', 'whereClauseRef', holds a
-      function that raises 'NotImplementedError', and its docstring says why.
+    - 'selectClausesRef' and 'whereClauseRef' are written by hand: each gives
+      the cute list standing for the list the EventFilter holds, as Qt gives
+      a reference to it.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -981,33 +978,63 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def selectClausesRef(*__, **_) -> Never:
+    def selectClausesRef(self) -> QList[QOpcUaSimpleAttributeOperand]:
       """
-      Qt's 'QList<QOpcUaSimpleAttributeOperand>
-      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': gives
-      'QList<QOpcUaSimpleAttributeOperand>', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QOpcUaMonitoringParameters.EventFilter.selectClausesRef' has no "
-          "cute function yet. Qt's 'QList<QOpcUaSimpleAttributeOperand> "
-          "&QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': "
-          "gives 'QList<QOpcUaSimpleAttributeOperand>', which has no cute "
-          "class yet.")
+      Calls Qt's 'QList<QOpcUaSimpleAttributeOperand>
+      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()'.
+      Written by hand on 2026-12-12: Qt gives the list this object holds, not
+      a copy, and so does this function, as
+      'QOpcUaEventFilterResult.whereClauseResultsRef' does.
 
-    @staticmethod
-    def whereClauseRef(*__, **_) -> Never:
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopcuamonitoringparameters-eventfilter.html
+
+      Returns
+      -------
+
+      QList[QOpcUaSimpleAttributeOperand]
+        The cute list standing for the list this EventFilter holds itself: a
+        change made through it, as 'append', changes this EventFilter, as in
+        C++. It keeps this object alive while it is held, and Python never
+        removes the C++ list.
       """
-      Qt's 'QList<QOpcUaContentFilterElement>
-      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': gives
-      'QList<QOpcUaContentFilterElement>', which has no cute class yet.
+      #  QList<QOpcUaSimpleAttributeOperand>
+      #      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()
+      address = self.uglySide.call(
+          'ritual_ZN26QOpcUaMonitoringParameters11EventFilter16selectClause'
+          'sRefEv',
+      )
+      from . import QOpcUaSimpleAttributeOperand
+      return QList[QOpcUaSimpleAttributeOperand]._cuteInside(address, self)
+
+    def whereClauseRef(self) -> QList[QOpcUaContentFilterElement]:
       """
-      raise NotImplementedError(
-          "'QOpcUaMonitoringParameters.EventFilter.whereClauseRef' has no "
-          "cute function yet. Qt's 'QList<QOpcUaContentFilterElement> "
-          "&QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': "
-          "gives 'QList<QOpcUaContentFilterElement>', which has no cute "
-          "class yet.")
+      Calls Qt's 'QList<QOpcUaContentFilterElement>
+      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()'.
+      Written by hand on 2026-12-12: Qt gives the list this object holds, not
+      a copy, and so does this function, as
+      'QOpcUaEventFilterResult.whereClauseResultsRef' does.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopcuamonitoringparameters-eventfilter.html
+
+      Returns
+      -------
+
+      QList[QOpcUaContentFilterElement]
+        The cute list standing for the list this EventFilter holds itself: a
+        change made through it, as 'append', changes this EventFilter, as in
+        C++. It keeps this object alive while it is held, and Python never
+        removes the C++ list.
+      """
+      #  QList<QOpcUaContentFilterElement>
+      #      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()
+      address = self.uglySide.call(
+          'ritual_ZN26QOpcUaMonitoringParameters11EventFilter14whereClauseR'
+          'efEv',
+      )
+      from . import QOpcUaContentFilterElement
+      return QList[QOpcUaContentFilterElement]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

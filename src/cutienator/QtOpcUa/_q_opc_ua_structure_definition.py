@@ -5,7 +5,8 @@ QOpcUaStructureDefinition binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuastructuredefinition.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setStructureType', written by hand on 2026-12-12 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
   from . import QOpcUaStructureField
 else:
@@ -42,10 +42,10 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaStructureDefinition that has a ritual and that
-  Python can call so far, 10 names in all: 'swap', 'defaultEncodingId',
+  Python can call so far, 11 names in all: 'swap', 'defaultEncodingId',
   'setDefaultEncodingId', 'baseDataType', 'setBaseDataType', 'structureType',
-  'fields', 'setFields', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'fields', 'setFields', '__eq__', '__ne__', 'setStructureType'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +64,6 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaStructureDefinition::~QOpcUaStructureDefinition()': the
     destructor: Python removes its C++ QOpcUaStructureDefinition by it, and
     has no other use for it.
-  - Qt's 'void QOpcUaStructureDefinition::setStructureType(const
-    QOpcUaStructureDefinition::StructureType &structureType)': names
-    'QOpcUaStructureDefinition::StructureType', which has no cute class yet.
 
   What to expect
   --------------
@@ -80,9 +77,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaStructureDefinition back gives a copy the
     ritual made for Python, in a new cute QOpcUaStructureDefinition.
-  - Each name of Qt's QOpcUaStructureDefinition that has no cute function
-    yet, 'setStructureType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'setStructureType' is written by hand: it hands Qt the number of the
+    member by its address, as the ritual RitualGenerator writes takes it.
   """
 
   #  The enums Qt writes inside QOpcUaStructureDefinition, each a class in
@@ -452,16 +448,34 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  @staticmethod
-  def setStructureType(*__, **_) -> Never:
+  @overload(StructureType)
+  def setStructureType(self, structureType: StructureType) -> None:
     """
-    Qt's 'void QOpcUaStructureDefinition::setStructureType(const
-    QOpcUaStructureDefinition::StructureType &structureType)': names
-    'QOpcUaStructureDefinition::StructureType', which has no cute class yet.
+    Calls Qt's 'void QOpcUaStructureDefinition::setStructureType(const
+    QOpcUaStructureDefinition::StructureType &structureType)'. Written by
+    hand on 2026-12-12: Qt takes the member by reference, and the ritual
+    RitualGenerator writes takes it by its address. It is called here with
+    the address of a C 'int' holding the number of the member: Qt declares
+    StructureType an 'enum class' of no type of its own, which C++ keeps as
+    an 'int' on every system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuastructuredefinition.html#setStructureType
+
+    Parameters
+    ----------
+
+    structureType : StructureType
+      A member of QOpcUaStructureDefinition.StructureType, passed on as its
+      number.
     """
-    raise NotImplementedError(
-        "'QOpcUaStructureDefinition.setStructureType' has no cute function "
-        "yet. Qt's 'void QOpcUaStructureDefinition::setStructureType(const "
-        "QOpcUaStructureDefinition::StructureType &structureType)': names "
-        "'QOpcUaStructureDefinition::StructureType', which has no cute "
-        "class yet.")
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(structureType.value)
+    #  void QOpcUaStructureDefinition::setStructureType(const
+    #      QOpcUaStructureDefinition::StructureType &structureType)
+    self.uglySide.call(
+        'ritual_ZN25QOpcUaStructureDefinition16setStructureTypeERKNS_13Stru'
+        'ctureTypeE',
+        ctypes.addressof(number),
+    )

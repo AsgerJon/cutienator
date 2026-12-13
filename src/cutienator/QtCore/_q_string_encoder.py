@@ -5,20 +5,21 @@ QStringEncoder binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost, save
-#  'encode', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'encode', written by hand on 2026-12-06, and 'finalize', written by hand
+#  on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QStringConverter, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
   from . import QByteArray
 
 #  The class of None, for a signature that takes None in the place of an
@@ -38,16 +39,16 @@ class QStringEncoder(QStringConverter):
   -----------
 
   Every function of Qt's QStringEncoder that has a ritual and that Python can
-  call so far, 2 names in all: 'requiredSpace', 'appendToBuffer'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  call so far, 4 names in all: 'requiredSpace', 'appendToBuffer', 'encode',
+  'finalize'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'FinalizeResult QStringEncoder::finalize(char *out, qsizetype
-    maxlen)': gives a type Python has no way to take yet.
-  - Qt's 'FinalizeResult QStringEncoder::finalize()': gives a type Python has
-    no way to take yet.
+    maxlen)' and 'FinalizeResult QStringEncoder::finalize()': give a struct
+    template, 'QStringConverter::FinalizeResultChar<char>', that has no cute
+    class: 'finalize' is written by hand, on a ritual written by hand.
 
   What has no ritual
   ------------------
@@ -66,9 +67,9 @@ class QStringEncoder(QStringConverter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStringEncoder.
-  - Each name of Qt's QStringEncoder that has no cute function yet,
-    'finalize', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'finalize', both, are written by hand: the struct Qt gives, which
+    has no cute class, comes back as a tuple of its three members in Qt's
+    order, '(next, invalidChars, error)'; see 'finalize'.
   - Qt's 'encode', which gives a struct template, 'DecodedData', that has
     no cute class, is written by hand: 'encoder.encode(text)' takes a str
     and gives the bytes, a QByteArray, as C++ gets them by taking Qt's
@@ -347,17 +348,124 @@ class QStringEncoder(QStringConverter):
     '%s', which holds bytes already."""
     raise TypeError(' '.join((infoSpec % type(in_).__name__).split()))
 
-  @staticmethod
-  def finalize(*__, **_) -> Never:
+  @overload()
+  def finalize(
+      self,
+  ) -> Tuple[Optional[int], int, QStringConverter.FinalizeResultError]:
     """
-    - Qt's 'FinalizeResult QStringEncoder::finalize(char *out, qsizetype
-      maxlen)': gives a type Python has no way to take yet.
-    - Qt's 'FinalizeResult QStringEncoder::finalize()': gives a type Python
-      has no way to take yet.
+    Calls Qt's 'FinalizeResult QStringEncoder::finalize()', which is Qt's
+    'finalize(nullptr, 0)': tells the encoder that no more text comes, and
+    sets it back to where it began, dropping what half a letter at the end
+    it kept. Written by hand on 2026-12-12; see the other 'finalize'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringencoder.html#finalize
+
+    Returns
+    -------
+
+    Tuple[Optional[int], int, QStringConverter.FinalizeResultError]
+      Qt's FinalizeResult as '(next, invalidChars, error)': 'next' is
+      None, as no memory was given; 'invalidChars' counts the letters Qt
+      could not encode, those it kept included; 'error' is
+      'InvalidCharacters' where that count is not 0, else 'NoError'.
     """
-    raise NotImplementedError(
-        "'QStringEncoder.finalize' has no cute function yet. Qt's "
-        "'FinalizeResult QStringEncoder::finalize(char *out, qsizetype "
-        "maxlen)': gives a type Python has no way to take yet. Qt's "
-        "'FinalizeResult QStringEncoder::finalize()': gives a type Python "
-        "has no way to take yet.")
+    #  FinalizeResult QStringEncoder::finalize()
+    #      { return finalize(nullptr, 0); }
+    return self._finalizeInto(None, 0)
+
+  @overload(object, int)
+  def finalize(
+      self,
+      out: object,
+      maxlen: int,
+  ) -> Tuple[Optional[int], int, QStringConverter.FinalizeResultError]:
+    """
+    Calls Qt's 'FinalizeResult QStringEncoder::finalize(char *out,
+    qsizetype maxlen)': tells the encoder that no more text comes, and has
+    Qt write into 'out', at most 'maxlen' bytes, what it kept of the text
+    so far: a replacement for each letter it could not finish, or what a
+    stateful encoding needs to end. Written by hand on 2026-12-12, on the
+    ritual written by hand 'ritual_cute_string_encoder_finalize', which
+    hands back the three members of what Qt gives one by one.
+
+    Where all that was written, where 'out' is None, or where there was
+    nothing to write, Qt sets the encoder back to where it began. Where
+    'maxlen' is too small, Qt writes nothing, says 'NotEnoughSpace', and
+    keeps what it holds for another 'finalize'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringencoder.html#finalize
+
+    Parameters
+    ----------
+
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxlen' bytes. An int is taken as an address and passed on as it
+      is, and None as no address.
+
+    maxlen : int
+      The most bytes Qt may write at 'out'.
+
+    Returns
+    -------
+
+    Tuple[Optional[int], int, QStringConverter.FinalizeResultError]
+      Qt's FinalizeResult, 'QStringConverter::FinalizeResultChar<char>', a
+      struct template that has no cute class, as its three members in
+      Qt's order, '(next, invalidChars, error)': 'next' is the address
+      after the last byte Qt wrote, as a number, None where 'out' was
+      None; 'invalidChars' counts the letters Qt could not encode;
+      'error' is 'NoError', 'InvalidCharacters' or 'NotEnoughSpace'.
+
+    Raises
+    ------
+
+    ValueError
+      'maxlen' is negative, or larger than the memory 'out' is. Nothing
+      reaches C++ then.
+
+    TypeException
+      'maxlen' is a bool, which is no number of bytes, though Python takes
+      it as an int.
+
+    TypeError
+      'out' is no memory Qt can write; see '_memoryOf'.
+    """
+    #  FinalizeResult QStringEncoder::finalize(char *out, qsizetype maxlen)
+    return self._finalizeInto(out, maxlen)
+
+  def _finalizeInto(
+      self,
+      out: object,
+      maxlen: int,
+  ) -> Tuple[Optional[int], int, QStringConverter.FinalizeResultError]:
+    """Calls Qt's 'finalize(out, maxlen)' through the ritual written by
+    hand, after refusing what would have Qt write past the memory, and
+    gives the three members of what Qt gives. A bool for 'maxlen' is
+    refused, though Python takes it as an int. Written by hand on
+    2026-12-12."""
+    if isinstance(maxlen, bool):
+      raise TypeException('maxlen', maxlen, int)
+    if maxlen < 0:
+      infoSpec = """Qt's 'QStringEncoder::finalize' writes at most
+      'maxlen' bytes, and %d is no number of bytes."""
+      raise ValueError(' '.join((infoSpec % maxlen).split()))
+    memory = self._memoryOf(out, ctypes.c_char, True)
+    if memory[1] is not None and maxlen > ctypes.sizeof(memory[1]):
+      infoSpec = """Qt's 'QStringEncoder::finalize' may write 'maxlen',
+      %d bytes, and the memory given holds %d."""
+      info = infoSpec % (maxlen, ctypes.sizeof(memory[1]))
+      raise ValueError(' '.join(info.split()))
+    invalidChars = ctypes.c_int16(0)
+    error = ctypes.c_uint8(0)
+    #  QStringEncoder::FinalizeResult QStringEncoder::finalize(char *out,
+    #      qsizetype maxlen), by a ritual written by hand
+    after = self.uglySide.call(
+        'ritual_cute_string_encoder_finalize',
+        memory[0], maxlen, ctypes.addressof(invalidChars),
+        ctypes.addressof(error),
+    )
+    return (
+        after, invalidChars.value,
+        QStringConverter.FinalizeResultError(error.value))

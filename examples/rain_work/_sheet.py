@@ -4,6 +4,7 @@ and the place of the plane in view."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import difflib
 import math
 import os
 from typing import TYPE_CHECKING
@@ -11,7 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import TypeException
 
 from ._entry import Entry
+from ._formula_error import FormulaError
 from ._parameter import Parameter
+from ._plane_look import PlaneLook
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -39,6 +42,11 @@ class Sheet:
   - 'ranges': which parameters there are, or their ranges, changed.
   - 'place': the place of the plane in view was set from outside, as
     by opening a file.
+  - 'notes': why a plot could not be drawn changed; the notes under
+    the lines follow.
+  - 'syntax': the syntax the lines are read in changed.
+  - 'look': an option of the look of the plane changed; see
+    'PlaneLook'.
 
   Parameters
   ----------
@@ -57,7 +65,8 @@ class Sheet:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  CHANGES = ('rows', 'lines', 'values', 'ranges', 'place')
+  CHANGES = ('rows', 'lines', 'values', 'ranges', 'place', 'notes',
+             'syntax', 'look')
   #  The colors new lines get, in turn.
   COLORS = ((112, 162, 240), (238, 98, 98), (136, 200, 120),
             (236, 162, 86), (178, 136, 232), (98, 198, 212),
@@ -78,6 +87,10 @@ class Sheet:
   __sheet_listeners__ = None
   __file_path__ = None
   __sheet_modified__ = False
+  #  The syntax the lines are read in, see 'LineReader'.
+  __sheet_syntax__ = 'python'
+  #  The options of the look of the plane it sets, by key.
+  __sheet_look__ = None
 
   #  Public Variables
 
@@ -143,6 +156,51 @@ class Sheet:
     if self.__file_path__ is None:
       return self.UNTITLED
     return os.path.basename(self.__file_path__)
+
+  def getLook(self) -> Dict[str, Any]:
+    """Gives every option of the look of the plane: as the sheet sets
+    it, or its default, which is another where the plane shows a
+    picture of colors; see 'PlaneLook'."""
+    return PlaneLook.fill(self.__sheet_look__ or {}, self.isPictured())
+
+  def isPictured(self) -> bool:
+    """Tells whether a line shown draws a picture of colors: a complex
+    map or a fractal."""
+    for entry in self.getEntries():
+      plot = entry.getPlot()
+      if entry.isShown() and plot is not None and (
+          plot.getLegendMark() == 'colors'):
+        return True
+    return False
+
+  def clearLook(self) -> None:
+    """Drops every option of the look the sheet sets, so the plane
+    looks as by default."""
+    self.__sheet_look__ = {}
+    self._change('look')
+
+  def setLookValue(self, key: str, value: Any) -> None:
+    """
+    Sets an option of the look of the plane.
+
+    Raises
+    ------
+
+    KeyError
+      The plane has no option of that key.
+    FormulaError
+      The option does not allow the value.
+    """
+    checked = PlaneLook.findOption(key).check(value)
+    if self.__sheet_look__ is None:
+      self.__sheet_look__ = {}
+    self.__sheet_look__[key] = checked
+    self._change('look')
+
+  def getSyntax(self) -> str:
+    """Gives the syntax the lines are read in: 'python' or
+    'mathematics'."""
+    return self.__sheet_syntax__
 
   def isModified(self) -> bool:
     """Tells whether the sheet changed since it was opened or saved."""
@@ -282,7 +340,7 @@ class Sheet:
     color."""
     entries = self.getEntries()
     color = self.COLORS[len(entries) % len(self.COLORS)]
-    entry = Entry(text, color)
+    entry = Entry(text, color, self.getSyntax())
     if after is None:
       entries.append(entry)
     else:
@@ -292,6 +350,49 @@ class Sheet:
     ranges = self._syncParameters()
     self._change('rows', 'lines', *(('ranges',) if ranges else ()))
     return entry
+
+  def _pickColor(self, taken: List[Entry]) -> Tuple[int, int, int]:
+    """Gives the first color of 'COLORS' no line taken has, or the next
+    in turn where all are taken."""
+    used = {entry.getRgb() for entry in taken}
+    for color in self.COLORS:
+      if color not in used:
+        return color
+    return self.COLORS[len(taken) % len(self.COLORS)]
+
+  def setLines(self, texts: List[str]) -> None:
+    """
+    Makes the lines of the sheet the texts given, one line a text, as
+    the field of the lines holds them. A line whose text stayed is kept,
+    with its color, look and seeds, where lines were added or removed
+    around it; a line typed over keeps them too, its text read anew; a
+    new line gets the first color free.
+    """
+    entries = self.getEntries()
+    old = [entry.getText() for entry in entries]
+    texts = [str(text) for text in texts]
+    if texts == old:
+      return
+    made = []
+    matcher = difflib.SequenceMatcher(a=old, b=texts, autojunk=False)
+    for tag, first, last, start, stop in matcher.get_opcodes():
+      if tag == 'equal':
+        made.extend(entries[first:last])
+        continue
+      for step in range(stop - start):
+        text = texts[start + step]
+        if tag == 'replace' and first + step < last:
+          entry = entries[first + step]
+          entry.setText(text)
+        else:
+          entry = Entry(text, self._pickColor(made + entries),
+                        self.getSyntax())
+        made.append(entry)
+    grown = [id(entry) for entry in made] != [id(e) for e in entries]
+    self.__sheet_entries__ = made
+    ranges = self._syncParameters()
+    changes = (('rows',) if grown else ()) + ('lines',)
+    self._change(*changes, *(('ranges',) if ranges else ()))
 
   def removeEntry(self, entry: Entry) -> None:
     """Removes a line."""
@@ -316,6 +417,53 @@ class Sheet:
     self._checkEntry(entry)
     entry.setRgb(red, green, blue)
     self._change('lines')
+
+  def setEntryStyle(self, entry: Entry, key: str, value: Any) -> None:
+    """
+    Sets an option of the look of a line.
+
+    Raises
+    ------
+
+    KeyError
+      The plot of the line has no option of that key.
+    FormulaError
+      The option does not allow the value.
+    """
+    self._checkEntry(entry)
+    plot = entry.getPlot()
+    options = {} if plot is None else {
+        option.getKey(): option for option in plot.getStyleOptions()}
+    if key not in options:
+      infoSpec = """The line %r has no option '%s'."""
+      raise KeyError(infoSpec % (entry.getText(), key))
+    entry.setStyleValue(key, options[key].check(value))
+    self._change('lines')
+
+  def noteDrawError(self, entry: Entry, text: Optional[str]) -> None:
+    """Notes why the plot of a line could not be drawn, or None where
+    it could; tells of it where it changed."""
+    if entry.getDrawError() != text:
+      entry.setDrawError(text)
+      self._tell('notes')
+
+  def setSyntax(self, syntax: str) -> None:
+    """
+    Sets the syntax the lines are read in, and reads them all anew.
+
+    Raises
+    ------
+
+    ValueError
+      The syntax is none of 'LineReader.SYNTAXES'.
+    """
+    if syntax == self.__sheet_syntax__:
+      return
+    for entry in self.getEntries():
+      entry.setSyntax(syntax)
+    self.__sheet_syntax__ = syntax
+    ranges = self._syncParameters()
+    self._change('syntax', 'lines', *(('ranges',) if ranges else ()))
 
   def setEntryShown(self, entry: Entry, shown: bool) -> None:
     """Sets whether a line is drawn."""
@@ -383,7 +531,9 @@ class Sheet:
   def toData(self) -> Dict[str, Any]:
     """Gives the sheet as a '.rain' file keeps it."""
     x, y, unit = self.getPlace()
-    return {'lines': [entry.toData() for entry in self.getEntries()],
+    return {'syntax': self.getSyntax(),
+            'look': dict(self.__sheet_look__ or {}),
+            'lines': [entry.toData() for entry in self.getEntries()],
             'parameters': [p.toData() for p in self.getParameters()],
             'view': {'x': x, 'y': y, 'unit': unit}}
 
@@ -397,7 +547,14 @@ class Sheet:
     KeyError, ValueError, TypeError
       The data is not as 'toData' gives it.
     """
-    entries = [Entry.fromData(line) for line in data.get('lines', ())]
+    syntax = str(data.get('syntax', 'python'))
+    look = dict(data.get('look', {}))
+    try:
+      PlaneLook.fill(look)
+    except (FormulaError, KeyError) as error:
+      raise ValueError(str(error)) from None
+    entries = [Entry.fromData(line, syntax)
+               for line in data.get('lines', ())]
     made = {}
     for item in data.get('parameters', ()):
       parameter = Parameter.fromData(item)
@@ -406,6 +563,8 @@ class Sheet:
     place = (float(view.get('x', self.HOME[0])),
              float(view.get('y', self.HOME[1])),
              float(view.get('unit', self.HOME[2])))
+    self.__sheet_syntax__ = syntax
+    self.__sheet_look__ = look
     self.__sheet_entries__ = entries
     self.__sheet_parameters__ = made
     self.__used_names__ = []

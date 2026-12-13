@@ -5,7 +5,8 @@ QDesignerFormWindowToolInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformwindowtool.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__doc__', written by hand on 2026-12-12 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -88,6 +89,18 @@ class QDesignerFormWindowToolInterface(QObject):
   - Qt tells when it has removed the C++ QDesignerFormWindowToolInterface.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QDesignerFormWindowToolInterface cannot
+    write 'saveToDom' or 'loadFromDom' anew, and is refused when it does,
+    as '__virtual_left_out__' says: each takes a 'DomUI', the XML of a .ui
+    file, a class of Qt's private header 'ui4_p.h', which Qt keeps out of
+    its public API, and cutienator covers that alone, since 2026-12-08.
+    On an object Python made, Qt runs its own, which does nothing. The
+    Cute++ class takes a Python function for each, handing the DomUI as
+    its address, and a ritual runs Qt's own of each ('ritual_own_...').
+    Two roads would cover them, neither taken: the DomUI as its address, a
+    whole number, as a Vulkan handle is one, 'memory' in
+    '__virtual_functions__', which a Python function could only hand on;
+    or a cute DomUI on 'ui4_p.h', which Qt's public API alone rules out.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

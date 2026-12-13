@@ -5,11 +5,12 @@ where an inequality in 'x' and 'y' holds."""
 from __future__ import annotations
 
 import operator
+import time
 from typing import TYPE_CHECKING
 
 import numpy as np
 
-from cutienator.QtCore import QRectF, Qt
+from cutienator.QtCore import Qt
 
 from worktoy.waitaminute import TypeException
 
@@ -123,6 +124,10 @@ class RegionPlot(Plot):
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getLegendMark(self) -> str:
+    """A region is a filled box in the legend."""
+    return 'area'
+
   def describe(self, values: Dict[str, float]) -> str:
     """Names the region by its sign."""
     return 'Region F(x, y) %s 0' % self.__region_sign__
@@ -131,8 +136,7 @@ class RegionPlot(Plot):
                 color: QColor) -> None:
     """Draws the shading."""
     image, gap = data[0], data[1]
-    target = QRectF(0.0, 0.0, image.width() * gap, image.height() * gap)
-    painter.drawImage(target, image)
+    self.drawPicture(painter, image, gap)
 
   def drawOver(self, painter: QPainter, view: View, data: Any,
                color: QColor) -> None:
@@ -147,7 +151,8 @@ class RegionPlot(Plot):
               extra: Tuple[Any, ...]) -> Any:
     """Gives the shading as a picture, the side of its pixels, and the
     path of the border."""
-    gap = self.FAST_GAP if fast else self.GAP
+    gap = self.choosePixel(view, fast)
+    began = time.perf_counter()
     xs, ys = view.createGrid(gap)
     border = self.__region_border__
     found = border.computeDifference(values, xs, ys)
@@ -157,6 +162,7 @@ class RegionPlot(Plot):
     red, green, blue = (part / 255.0 for part in extra[0])
     image = self.createImage(red, green, blue,
                              np.where(inside, self.OPACITY, 0.0))
+    self.notePixelCost(time.perf_counter() - began, xs.size)
     lines = self.createSegmentsPath(
         border.findSegments(view, values, 2.0 * gap))
     return image, gap, lines

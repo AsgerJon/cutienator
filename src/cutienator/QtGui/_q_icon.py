@@ -4,7 +4,8 @@ QIcon binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qicon.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written
+#  by hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -75,8 +76,9 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QIcon &a1)': an operator
     between other classes, written inside this one.
-  - Qt's 'DataPtr &QIcon::data_ptr()': gives 'QIconPrivate *', which has no
-    cute class yet.
+  - Qt's 'DataPtr &QIcon::data_ptr()', which Qt marks internal: gives
+    'QIconPrivate *', of Qt's private header 'qicon_p.h', outside Qt's public
+    API, which cutienator binds alone; see 'data_ptr'.
 
   What has no ritual
   ------------------
@@ -1457,10 +1459,34 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QIcon::data_ptr()': gives 'QIconPrivate *', which has no
-    cute class yet.
+    Qt's 'DataPtr &QIcon::data_ptr()': Qt marks it internal; it gives the
+    icon's own 'QIconPrivate *', the inside of the class. QIconPrivate is
+    declared in Qt's private header 'qicon_p.h' alone, outside Qt's public
+    API, which cutienator binds alone since 2026-12-08, so no cute class
+    stands for it. What C++ reads it for, Python has by Qt's public
+    functions: 'isDetached()' and 'detach()' tell of and end the sharing of
+    the data, and 'cacheKey()' names the data. So it stays a stub, as the
+    ledger's ruling (b) on Qt's pointers to their own data has it. The road:
+    the address of the data given as a number, which tells whether two icons
+    share their data, as QUrl.data_ptr gives it since 2026-12-12, read where
+    RitualGenerator's ritual 'ritual_ZN5QIcon8data_ptrEv' gives the pointer
+    is; or a cute class of QIconPrivate, which needs an exception for Qt's
+    private header 'qicon_p.h', as the one Signal/Slot has.
     """
     raise NotImplementedError(
-        "'QIcon.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QIcon::data_ptr()': gives 'QIconPrivate *', which has no cute "
-        "class yet.")
+        "'QIcon.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QIcon::data_ptr()', which Qt marks internal: gives the icon's own "
+        "'QIconPrivate *', the inside of the class. QIconPrivate is "
+        "declared in Qt's private header 'qicon_p.h' alone, outside Qt's "
+        "public API, which cutienator binds alone since 2026-12-08, so no "
+        "cute class stands for it. What C++ reads it for, Python has by "
+        "Qt's public functions: 'isDetached()' and 'detach()' tell of and "
+        "end the sharing of the data, and 'cacheKey()' names the data. So "
+        "it stays a stub, as the ledger's ruling (b) on Qt's pointers to "
+        "their own data has it. The road: the address of the data given as "
+        "a number, which tells whether two icons share their data, as "
+        "QUrl.data_ptr gives it since 2026-12-12, read where "
+        "RitualGenerator's ritual 'ritual_ZN5QIcon8data_ptrEv' gives the "
+        "pointer is; or a cute class of QIconPrivate, which needs an "
+        "exception for Qt's private header 'qicon_p.h', as the one "
+        "Signal/Slot has.")

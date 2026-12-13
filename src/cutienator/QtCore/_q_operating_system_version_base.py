@@ -5,8 +5,9 @@ QOperatingSystemVersionBase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qoperatingsystemversion.h, Qt 6.12.0. Changes made here are lost,
-#  save '_osTypeNumber', 'isAnyOfType', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save '_osTypeNumber', 'isAnyOfType', written by hand on 2026-12-06, and
+#  the bound twin of the static 'isAnyOfType', written by hand on
+#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -84,6 +85,9 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     Qt's static function of a list of each member in turn. A member of
     another type is refused with 'TypeException', a number that does not
     fit in C++'s 'int' with 'OverflowError'; neither reaches C++.
+  - The static 'isAnyOfType(types, type)' is called through an object as
+    well, 'version.isAnyOfType([OSType.IOS], OSType.IOS)', as C++ lets
+    it be: a bound twin written by hand hands it on.
   """
 
   #  The enums Qt writes inside QOperatingSystemVersionBase, each a class in
@@ -750,3 +754,17 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      std::initializer_list<OSType> types) const
     #  { return QOperatingSystemVersionBase::isAnyOfType(types, type()); }
     return QOperatingSystemVersionBase.isAnyOfType(types, self.type())
+
+  @overload(object, OSType)
+  def isAnyOfType(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as
+    through the class. This is the same call as
+    'QOperatingSystemVersionBase.isAnyOfType(types, type)', which says
+    whether 'type' is any of 'types', as Qt's 'static bool
+    QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSType>
+    types, OSType type)': 'version.isAnyOfType([OSType.IOS],
+    OSType.IOS)'. The object itself is not asked. Written by hand on
+    2026-12-12, as ClassText writes the bound twin of a static function.
+    """
+    return QOperatingSystemVersionBase.isAnyOfType(*args, **kwargs)

@@ -286,6 +286,12 @@ __all__ = (
     'QCborKnownTags',
     'QCborSimpleType',
     'QtMsgType',
+    'QtDebugMsg',
+    'QtWarningMsg',
+    'QtCriticalMsg',
+    'QtFatalMsg',
+    'QtInfoMsg',
+    'QtSystemMsg',
     'QRangeModelDetails',
     'QTest',
     'Qt',
@@ -348,10 +354,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_operating_system_version_base import QOperatingSystemVersionBase
   from ._q_plugin_meta_data import QPluginMetaData
   from ._q_point import QPoint
-  from ._q_property_binding_source_location import QPropertyBindingSourceLocation
+  from ._q_property_binding_source_location import (
+      QPropertyBindingSourceLocation)
   from ._q_property_observer_base import QPropertyObserverBase
   from ._q_random_generator import QRandomGenerator
-  from ._q_regular_expression_match_iterator import QRegularExpressionMatchIterator
+  from ._q_regular_expression_match_iterator import (
+      QRegularExpressionMatchIterator)
   from ._q_runnable import QRunnable
   from ._q_scoped_pointer_pod_deleter import QScopedPointerPodDeleter
   from ._q_scoped_property_update_group import QScopedPropertyUpdateGroup
@@ -366,7 +374,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_type_revision import QTypeRevision
   from ._q_v_l_a_base_base import QVLABaseBase
   from ._q_xml_stream_entity_declaration import QXmlStreamEntityDeclaration
-  from ._q_xml_stream_notation_declaration import QXmlStreamNotationDeclaration
+  from ._q_xml_stream_notation_declaration import (
+      QXmlStreamNotationDeclaration)
   from ._qfloat16 import qfloat16
   from ._q_abstract_concatenable import QAbstractConcatenable
   from ._q_basic_mutex import QBasicMutex
@@ -378,7 +387,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_margins_f import QMarginsF
   from ._q_meta_container import QMetaContainer
   from ._q_model_role_data_span import QModelRoleDataSpan
-  from ._q_operating_system_version_unexported import QOperatingSystemVersionUnexported
+  from ._q_operating_system_version_unexported import (
+      QOperatingSystemVersionUnexported)
   from ._q_partial_ordering import QPartialOrdering
   from ._q_point_f import QPointF
   from ._q_random_generator64 import QRandomGenerator64
@@ -428,7 +438,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_xml_stream_attribute import QXmlStreamAttribute
   from ._q_xml_stream_attributes import QXmlStreamAttributes
   from ._q_xml_stream_entity_resolver import QXmlStreamEntityResolver
-  from ._q_xml_stream_namespace_declaration import QXmlStreamNamespaceDeclaration
+  from ._q_xml_stream_namespace_declaration import (
+      QXmlStreamNamespaceDeclaration)
   from ._q_meta_object import QMetaObject
   from ._q_object import QObject
   from ._q_i_o_device import QIODevice
@@ -559,19 +570,21 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_file_info import QFileInfo
   from ._q_mime_database import QMimeDatabase
   from ._q_xml_stream_entity_declaration import QXmlStreamEntityDeclarations
-  from ._q_xml_stream_notation_declaration import QXmlStreamNotationDeclarations
+  from ._q_xml_stream_notation_declaration import (
+      QXmlStreamNotationDeclarations)
   from ._q_byte_array import QByteArrayList
   from ._q_byte_array import QIntHash
-  from ._q_xml_stream_namespace_declaration import QXmlStreamNamespaceDeclarations
+  from ._q_xml_stream_namespace_declaration import (
+      QXmlStreamNamespaceDeclarations)
   from ._q_object import QObjectList
   from ._q_model_index import QModelIndexList
   from ._q_variant import QVariantList
   from ._q_variant import QVariantHash
   from ._q_variant import QVariantMap
   from ._q_file_info import QFileInfoList
-  from ._top_enums import QCborKnownTags
-  from ._top_enums import QCborSimpleType
-  from ._top_enums import QtMsgType
+  from ._q_cbor_known_tags import QCborKnownTags
+  from ._q_cbor_simple_type import QCborSimpleType
+  from ._qt_msg_type import QtMsgType
   from . import QRangeModelDetails
   from . import QTest
   from . import Qt
@@ -583,9 +596,19 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QtSharedPointer
   from . import q20
   from . import qxp
+
+  QtDebugMsg = QtMsgType.QtDebugMsg
+  QtWarningMsg = QtMsgType.QtWarningMsg
+  QtCriticalMsg = QtMsgType.QtCriticalMsg
+  QtFatalMsg = QtMsgType.QtFatalMsg
+  QtInfoMsg = QtMsgType.QtInfoMsg
+  QtSystemMsg = QtMsgType.QtSystemMsg
 else:
-  #  Where each class is: the file that is brought in the first
-  #  time the class is asked for.
+  #  The namespace of Qt this package stands for, as Qt writes it; '' for a
+  #  part of Qt that has no namespace of its own name.
+  __qt_space__ = ''
+  #  Where each class is: the file that is brought in the first time the
+  #  class is asked for.
   __class_files__ = {
       'QList': '_q_list',
       'QStringList': '_q_string_list',
@@ -633,10 +656,12 @@ else:
       'QOperatingSystemVersionBase': '_q_operating_system_version_base',
       'QPluginMetaData': '_q_plugin_meta_data',
       'QPoint': '_q_point',
-      'QPropertyBindingSourceLocation': '_q_property_binding_source_location',
+      'QPropertyBindingSourceLocation':
+          '_q_property_binding_source_location',
       'QPropertyObserverBase': '_q_property_observer_base',
       'QRandomGenerator': '_q_random_generator',
-      'QRegularExpressionMatchIterator': '_q_regular_expression_match_iterator',
+      'QRegularExpressionMatchIterator':
+          '_q_regular_expression_match_iterator',
       'QRunnable': '_q_runnable',
       'QScopedPointerPodDeleter': '_q_scoped_pointer_pod_deleter',
       'QScopedPropertyUpdateGroup': '_q_scoped_property_update_group',
@@ -663,7 +688,8 @@ else:
       'QMarginsF': '_q_margins_f',
       'QMetaContainer': '_q_meta_container',
       'QModelRoleDataSpan': '_q_model_role_data_span',
-      'QOperatingSystemVersionUnexported': '_q_operating_system_version_unexported',
+      'QOperatingSystemVersionUnexported':
+          '_q_operating_system_version_unexported',
       'QPartialOrdering': '_q_partial_ordering',
       'QPointF': '_q_point_f',
       'QRandomGenerator64': '_q_random_generator64',
@@ -713,7 +739,8 @@ else:
       'QXmlStreamAttribute': '_q_xml_stream_attribute',
       'QXmlStreamAttributes': '_q_xml_stream_attributes',
       'QXmlStreamEntityResolver': '_q_xml_stream_entity_resolver',
-      'QXmlStreamNamespaceDeclaration': '_q_xml_stream_namespace_declaration',
+      'QXmlStreamNamespaceDeclaration':
+          '_q_xml_stream_namespace_declaration',
       'QMetaObject': '_q_meta_object',
       'QObject': '_q_object',
       'QIODevice': '_q_i_o_device',
@@ -847,27 +874,54 @@ else:
       'QXmlStreamNotationDeclarations': '_q_xml_stream_notation_declaration',
       'QByteArrayList': '_q_byte_array',
       'QIntHash': '_q_byte_array',
-      'QXmlStreamNamespaceDeclarations': '_q_xml_stream_namespace_declaration',
+      'QXmlStreamNamespaceDeclarations':
+          '_q_xml_stream_namespace_declaration',
       'QObjectList': '_q_object',
       'QModelIndexList': '_q_model_index',
       'QVariantList': '_q_variant',
       'QVariantHash': '_q_variant',
       'QVariantMap': '_q_variant',
       'QFileInfoList': '_q_file_info',
-      'QCborKnownTags': '_top_enums',
-      'QCborSimpleType': '_top_enums',
-      'QtMsgType': '_top_enums',
   }
-  #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QRangeModelDetails', 'QTest', 'Qt', 'QtFuture', 'QtGlobalStatic', 'QtMetaContainerPrivate', 'QtMocConstants', 'QtMocHelpers', 'QtSharedPointer', 'q20', 'qxp',)
-  #  The name each class of the part goes by where it is not the
-  #  name of its class statement, by its file and its qualified
-  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  #  Where each enumerating class is, the same way, and each name Qt has for
+  #  the combinations of one.
+  __enumerating_files__ = {
+      'QCborKnownTags': '_q_cbor_known_tags',
+      'QCborSimpleType': '_q_cbor_simple_type',
+      'QtMsgType': '_qt_msg_type',
+  }
+  #  The enumerating class of each member that C++ has as a name of this
+  #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
+  #  'Qt::AlignmentFlag'.
+  __member_classes__ = {
+      'QtDebugMsg': 'QtMsgType',
+      'QtWarningMsg': 'QtMsgType',
+      'QtCriticalMsg': 'QtMsgType',
+      'QtFatalMsg': 'QtMsgType',
+      'QtInfoMsg': 'QtMsgType',
+      'QtSystemMsg': 'QtMsgType',
+  }
+  #  The namespaces right inside this package, each a package of its own.
+  __space_packages__ = (
+      'QRangeModelDetails',
+      'QTest',
+      'Qt',
+      'QtFuture',
+      'QtGlobalStatic',
+      'QtMetaContainerPrivate',
+      'QtMocConstants',
+      'QtMocHelpers',
+      'QtSharedPointer',
+      'q20',
+      'qxp',
+  )
+  #  The same namespace in the other parts of Qt that write in it: a name
+  #  this package does not hold is asked of theirs.
+  __also_in__ = ()
+  #  The name each class of the package goes by where it is not the name of
+  #  its class statement, by its file and its qualified name, as a 'WAIT'
+  #  names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q20__identity', 'identity'): 'q20.identity',
-      ('_q20__identity',
-       'identity.is_transparent'):
-          'q20.identity.is_transparent',
       ('_q_abstract_event_dispatcher',
        'QAbstractEventDispatcher.TimerInfo'):
           'QAbstractEventDispatcher.TimerInfo',
@@ -919,21 +973,6 @@ else:
       ('_q_process',
        'QProcess.UnixProcessParameters'):
           'QProcess.UnixProcessParameters',
-      ('_q_range_model_details__auto_connect_context',
-       'AutoConnectContext'):
-          'QRangeModelDetails.AutoConnectContext',
-      ('_q_range_model_details__connection_storage',
-       'ConnectionStorage'):
-          'QRangeModelDetails.ConnectionStorage',
-      ('_q_range_model_details__connection_storage',
-       'ConnectionStorage.Connection'):
-          'QRangeModelDetails.ConnectionStorage.Connection',
-      ('_q_range_model_details__dropped_entry_cell',
-       'DroppedEntryCell'):
-          'QRangeModelDetails.DroppedEntryCell',
-      ('_q_range_model_details__property_cache',
-       'PropertyCache'):
-          'QRangeModelDetails.PropertyCache',
       ('_q_string_converter',
        'QStringConverter.Interface'):
           'QStringConverter.Interface',
@@ -950,68 +989,51 @@ else:
           'QVLABaseBase.free_deleter',
       ('_q_variant', 'QVariant.Private'): 'QVariant.Private',
       ('_q_variant', 'QVariant.PrivateShared'): 'QVariant.PrivateShared',
-      ('_qt__disambiguated_t', 'Disambiguated_t'): 'Qt.Disambiguated_t',
-      ('_qt__partial_ordering', 'partial_ordering'): 'Qt.partial_ordering',
-      ('_qt__strong_ordering', 'strong_ordering'): 'Qt.strong_ordering',
-      ('_qt__weak_ordering', 'weak_ordering'): 'Qt.weak_ordering',
-      ('_qt_meta_container_private__association',
-       'Association'):
-          'QtMetaContainerPrivate.Association',
-      ('_qt_meta_container_private__associative_const_iterator',
-       'AssociativeConstIterator'):
-          'QtMetaContainerPrivate.AssociativeConstIterator',
-      ('_qt_meta_container_private__associative_iterator',
-       'AssociativeIterator'):
-          'QtMetaContainerPrivate.AssociativeIterator',
-      ('_qt_meta_container_private__sequence',
-       'Sequence'):
-          'QtMetaContainerPrivate.Sequence',
-      ('_qt_meta_container_private__sequential_const_iterator',
-       'SequentialConstIterator'):
-          'QtMetaContainerPrivate.SequentialConstIterator',
-      ('_qt_meta_container_private__sequential_iterator',
-       'SequentialIterator'):
-          'QtMetaContainerPrivate.SequentialIterator',
-      ('_qt_moc_helpers__no_type', 'NoType'): 'QtMocHelpers.NoType',
-      ('_qt_shared_pointer__external_ref_count_data',
-       'ExternalRefCountData'):
-          'QtSharedPointer.ExternalRefCountData',
-      ('_qt_shared_pointer__normal_deleter',
-       'NormalDeleter'):
-          'QtSharedPointer.NormalDeleter',
-      ('_qxp__nonesuch', 'nonesuch'): 'qxp.nonesuch',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
-    Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtCore import QtMsgType'. Python calls
-    this for a name the package does not hold yet. The file of the
-    class is brought in, which brings in the files that class needs
-    and no others, and the class is kept here for the next time.
+    Brings in a name of this package the first time it is asked for, as by
+    'from cutienator.QtCore import QList'. Python calls this for a name the
+    package does not hold yet. A class is brought in with its file, which
+    brings in the files that class needs and no others. A namespace is a
+    package of its own. A member of an enumerating class is taken from that
+    class: C++ has it as a name of the package itself. What this gives is
+    kept here for the next time.
 
     Raises
     ------
 
     AttributeError
-      The part has no class of that name.
+      The package has nothing of that name.
     """
     if name in __space_packages__:
       value = importlib.import_module('.%s' % name, __name__)
-      globals()[name] = value
-      return value
-    try:
+    elif name in __class_files__:
       fileName = __class_files__[name]
-    except KeyError:
-      infoSpec = """module '%s' has no attribute '%s'"""
-      raise AttributeError(infoSpec % (__name__, name)) from None
-    module = importlib.import_module('.%s' % fileName, __name__)
-    value = getattr(module, name)
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __enumerating_files__:
+      fileName = __enumerating_files__[name]
+      module = importlib.import_module('.%s' % fileName, __name__)
+      value = getattr(module, name)
+    elif name in __member_classes__:
+      value = getattr(__getattr__(__member_classes__[name]), name)
+    else:
+      #  The same namespace in another part may hold it.
+      for other in __also_in__:
+        space = importlib.import_module(other, __name__)
+        if name in space.__dir__():
+          value = getattr(space, name)
+          break
+      else:
+        infoSpec = """module '%s' has no attribute '%s'"""
+        raise AttributeError(infoSpec % (__name__, name)) from None
     globals()[name] = value
     return value
 
 
   def __dir__() -> List[str]:
-    """Names every class of the part, brought in or not."""
+    """Names everything of the package, brought in or not."""
     return [*__all__]

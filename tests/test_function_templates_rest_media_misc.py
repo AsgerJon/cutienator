@@ -5,13 +5,15 @@ and QtScxml: 'asKeyValueRange' of QMediaMetaData, whose range is a list
 of pairs; 'findVoices', its helper '_voiceMatches' (Qt's private
 'voiceMatches'), and 'synthesize' of QTextToSpeech;
 'onEntry' and 'onExit' of QScxmlStateMachine, whose 'std::function' is a
-function of Python; 'grabCanvas' of the three classes of QtCanvasPainter
-that have it; and 'start' of QAudioSink and QAudioSource with a function
-(until 2026-12-08 named 'startImpl'). They run
-against the real target files. Where a check stands on a ritual the
+function of Python; what 'grabCanvas' of the three classes of
+QtCanvasPainter that have it refuses; and 'start' of QAudioSink and
+QAudioSource with a function (until 2026-12-08 named 'startImpl'). They
+run against the real target files. Where a check stands on a ritual the
 target files here do not have yet (one written by hand on 2026-12-06),
 or on a part of Qt this machine does not have, it is skipped, saying so:
-the four horsemen build them.
+the four horsemen build them. The test of a canvas grabbed on a QRhi
+stood on Qt's QRhi, out of its public API since 2026-12-08: it is in
+archive/tests/removed_20261212.py.
 
 What no machine without a sound device can do is said where it is: Qt
 never calls the function of 'start' there, so the functions of C Qt
@@ -538,90 +540,6 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  grabCanvas   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def _painting(self) -> Any:
-    """Gives a painter factory with its painter made, on Qt's graphics
-    backend that draws nothing ('Null'), which every machine has, with
-    the QRhi it stands on; skips the test where that cannot be had."""
-    from cutienator.QtGui import QGuiApplication
-    if not isinstance(self.app, QGuiApplication):
-      self.skipTest('needs a QGuiApplication, and a QCoreApplication was '
-                    'made before these tests')
-    from cutienator.QtCanvasPainter import QCanvasPainterFactory
-    from cutienator.QtGui import QRhi, QRhiNullInitParams
-    rhi = self._orSkip(lambda: QRhi.create(
-        QRhi.Implementation.Null, QRhiNullInitParams()))
-    if rhi is None:
-      self.skipTest("Qt made no QRhi of its backend 'Null' here")
-    factory = self._orSkip(QCanvasPainterFactory)
-    if self._orSkip(lambda: factory.create(rhi)) is None:
-      self.skipTest('Qt made no canvas painter here')
-    return factory, rhi
-
-  def test_grab_canvas_of_the_driver(self) -> None:
-    """Qt hands the function the picture of the canvas, a QImage of
-    Python's own; a function taking nothing is called with nothing; and
-    Python holds the function exactly as long as Qt does."""
-    from cutienator.QtCanvasPainter import QCanvasOffscreenCanvas
-    from cutienator.QtCanvasPainter import QCanvasRhiPaintDriver
-    from cutienator.QtCore import QObject, QSize
-    from cutienator.QtGui import QColor, QImage
-    factory, rhi = self._painting()
-    driver = factory.paintDriver()
-    self.assertIsInstance(driver, QCanvasRhiPaintDriver)
-    canvas = factory.painter().createCanvas(QSize(16, 8))
-    self.assertFalse(canvas.isNull())
-    held = QCanvasRhiPaintDriver._getGrabHold()[2]
-    before = len(held)
-    pictures = []
-    self._orSkip(lambda: driver.grabCanvas(canvas, None, pictures.append))
-    #  Outside a frame Qt reads the texture back before it returns.
-    self.assertEqual(len(pictures), 1)
-    self.assertEqual(len(held), before)
-    picture = pictures[0]
-    self.assertIsInstance(picture, QImage)
-    self.assertTrue(picture.uglySide.isOwned())
-    self.assertEqual((picture.width(), picture.height()), (16, 8))
-    self.assertFalse(picture.isNull())
-    #  Its pixels are its own: they are written and read after the call.
-    picture.fill(QColor(10, 20, 30))
-    self.assertEqual(picture.pixelColor(3, 3).green(), 20)
-    #  With a context, and a function taking nothing.
-    context = QObject()
-    sizes, calls = [], []
-    driver.grabCanvas(
-        canvas, context, lambda image: sizes.append(image.width()))
-    driver.grabCanvas(canvas, None, lambda: calls.append(None))
-    self.assertEqual(sizes, [16])
-    self.assertEqual(calls, [None])
-    #  A null canvas: Qt says so on the console, calls nothing and lets
-    #  go of the function.
-    driver.grabCanvas(QCanvasOffscreenCanvas(), None, pictures.append)
-    self.assertEqual(len(pictures), 1)
-    self.assertEqual(len(held), before)
-
-    #  What the function raises is raised where Python was.
-    def fail(image: Any) -> None:
-      """Raises with the picture."""
-      raise KeyError('from the function')
-
-    with self.assertRaises(KeyError):
-      driver.grabCanvas(canvas, None, fail)
-    self.assertEqual(len(held), before)
-    #  After 'destroy' the renderer is no longer valid: C++ ends the
-    #  program there, Python refuses, until 'create' again.
-    factory.destroy()
-    self.assertFalse(factory.isValid())
-    with self.assertRaises(RuntimeError) as caught:
-      driver.grabCanvas(canvas, None, pictures.append)
-    self.assertIn('destroy', str(caught.exception))
-    self.assertEqual(len(held), before)
-    self.assertEqual(len(pictures), 1)
-    factory.create(rhi)
-    canvas = factory.painter().createCanvas(QSize(16, 8))
-    driver.grabCanvas(canvas, None, pictures.append)
-    self.assertEqual(len(pictures), 2)
-    self.assertEqual(len(held), before)
 
   def test_grab_canvas_refused(self) -> None:
     """What cannot be called with the picture or with nothing never

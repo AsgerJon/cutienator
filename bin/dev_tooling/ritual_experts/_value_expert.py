@@ -147,11 +147,14 @@ class ValueExpert(TypeExpert):
     Python gives the address of an object, and the function gives a
     copy of it. Python makes a text of Qt for what it gives, and the
     Cute++ class copies it and removes it. A function that gives
-    the text it keeps, as 'const QString &', cannot give one made for
-    the call; a look at text is not taken back yet.
+    the text or the value it keeps, as 'const QString &' or 'const
+    QSize &', cannot give one made for the call: Qt would read it after
+    it is gone. A look at text is not taken back yet.
     """
+    if '&' in written:
+      return None
     className = giving['className']
-    if giving['kind'] == 'text' and '&' not in written:
+    if giving['kind'] == 'text':
       return '%s *' % className, ('address', 'text', ''), '*cuteGiven'
     if giving['kind'] == 'value':
       given = 'const %s *' % className

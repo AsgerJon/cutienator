@@ -15,6 +15,8 @@ the target files here do not have yet (one written by hand on
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import unittest
+
 import socket
 import sys
 import threading
@@ -196,6 +198,9 @@ class TestStubsByHandG17QtHelpMore(BaseTest):
     copied = QHttpServerConfiguration(one)
     self.assertEqual(copied.whitelist()[0][1], 16)
 
+  @unittest.skip(
+      "HTTP, deferred (his word of 2026-12-13, the ledger's P60): "
+      "QHttpServer answers through 'sendResponse', which has no ritual")
   def test_subnets_refuse_server(self) -> None:
     """A server with a blacklist holding this machine answers it 403
     first, as Qt's configuration says; one whose whitelist holds it, 200.
@@ -272,6 +277,9 @@ class TestStubsByHandG17QtHelpMore(BaseTest):
       with self.assertRaises(error):
         rule.createPathRegexp(*bad)
 
+  @unittest.skip(
+      "HTTP, deferred (his word of 2026-12-13, the ledger's P60): "
+      "QHttpServer answers through 'sendResponse', which has no ritual")
   def test_add_rule_impl(self) -> None:
     """A rule handed to the router with the types of its handler, the
     request answered; a rule Qt refuses gives None; what Python refuses

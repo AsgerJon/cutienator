@@ -4,7 +4,9 @@ QTextStream binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost, save
+#  '__lshift__', '__doc__', written by hand on 2026-12-12 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -113,10 +115,12 @@ class QTextStream(QIODeviceBase):
     Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(double f)': takes in Python
     what 'QTextStream &QTextStream::operator<<(float f)' takes.
-  - Qt's 'QTextStream &QTextStream::operator<<(const QString &s)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(char ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(char ch)': takes in Python
+    what 'QTextStream &QTextStream::operator<<(const QString &s)' takes
+    (written by hand on 2026-12-12: a str is text, as Qt writes a QString).
   - Qt's 'QTextStream &QTextStream::operator<<(QStringView s)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(char ch)' takes.
+    Python what 'QTextStream &QTextStream::operator<<(const QString &s)'
+    takes.
 
   What has no ritual
   ------------------
@@ -850,18 +854,20 @@ class QTextStream(QIODeviceBase):
     return QTextStream._cuteAt(address)
 
   @overload(str)
-  def __lshift__(self, ch: str) -> Optional[QTextStream]:
+  def __lshift__(self, s: str) -> Optional[QTextStream]:
     """
-    Calls Qt's 'QTextStream &QTextStream::operator<<(char ch)'.
+    Calls Qt's 'QTextStream &QTextStream::operator<<(const QString &s)'.
+    Written by hand on 2026-12-12: a str is text, of any length, as Qt
+    writes a QString; it called Qt's 'operator<<(char ch)', which takes one
+    byte, and text of more than one letter was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
 
     Parameters
     ----------
 
-    ch : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+    s : str
+      Passed on as it is: a QString is made of it for the call.
 
     Returns
     -------
@@ -870,10 +876,8 @@ class QTextStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QTextStream &QTextStream::operator<<(char ch)
-    address = self.uglySide.call(
-        'ritual_ZN11QTextStreamlsEc', ch.encode('latin-1'),
-    )
+    #  QTextStream &QTextStream::operator<<(const QString &s)
+    address = self.uglySide.call('ritual_ZN11QTextStreamlsERK7QString', s)
     return QTextStream._cuteAt(address)
 
   @overload(int)

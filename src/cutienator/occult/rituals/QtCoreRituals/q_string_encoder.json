@@ -39,6 +39,9 @@
       "address", "address", "address"
     ],
     "ritual_meta_type_QStringEncoder": ["address"],
-    "ritual_cute_string_encoder_encode": ["address", "address", "text"]
+    "ritual_cute_string_encoder_encode": ["address", "address", "text"],
+    "ritual_cute_string_encoder_finalize": [
+      "address", "address", "address", "long long", "address", "address"
+    ]
   }
 }

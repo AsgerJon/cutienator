@@ -4,7 +4,9 @@ QKeySequence binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qkeysequence.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qkeysequence.h, Qt 6.12.0. Changes made here are lost, save
+#  'data_ptr', '__doc__', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -61,8 +63,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QKeySequence &ks)': an
     operator between other classes, written inside this one.
-  - Qt's 'DataPtr &QKeySequence::data_ptr()': gives 'QKeySequencePrivate *',
-    which has no cute class yet.
+  - Qt's 'DataPtr &QKeySequence::data_ptr()', which Qt marks internal: gives
+    'QKeySequencePrivate *', of Qt's private header 'qkeysequence_p.h',
+    outside Qt's public API, which cutienator binds alone; see 'data_ptr'.
 
   What has no ritual
   ------------------
@@ -956,13 +959,39 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QKeySequence::data_ptr()': gives 'QKeySequencePrivate *',
-    which has no cute class yet.
+    Qt's 'DataPtr &QKeySequence::data_ptr()': Qt marks it internal; it gives
+    the key sequence's own 'QKeySequencePrivate *', the inside of the class.
+    QKeySequencePrivate is declared in Qt's private header 'qkeysequence_p.h'
+    alone, outside Qt's public API, which cutienator binds alone since
+    2026-12-08, so no cute class stands for it. What C++ reads it for, Python
+    has by Qt's public functions: 'isDetached()' tells of the sharing of the
+    data, and 'count()' and 'operator[]' give the keys. So it stays a stub,
+    as the ledger's ruling (b) on Qt's pointers to their own data has it. The
+    road: the address of the data given as a number, which tells whether two
+    key sequences share their data, as QUrl.data_ptr gives it since
+    2026-12-12, read where RitualGenerator's ritual
+    'ritual_ZN12QKeySequence8data_ptrEv' gives the pointer is; or a cute
+    class of QKeySequencePrivate, which needs an exception for Qt's private
+    header 'qkeysequence_p.h', as the one Signal/Slot has.
     """
     raise NotImplementedError(
-        "'QKeySequence.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QKeySequence::data_ptr()': gives 'QKeySequencePrivate *', which "
-        "has no cute class yet.")
+        "'QKeySequence.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QKeySequence::data_ptr()', which Qt marks internal: gives the key "
+        "sequence's own 'QKeySequencePrivate *', the inside of the class. "
+        "QKeySequencePrivate is declared in Qt's private header "
+        "'qkeysequence_p.h' alone, outside Qt's public API, which "
+        "cutienator binds alone since 2026-12-08, so no cute class stands "
+        "for it. What C++ reads it for, Python has by Qt's public "
+        "functions: 'isDetached()' tells of the sharing of the data, and "
+        "'count()' and 'operator[]' give the keys. So it stays a stub, as "
+        "the ledger's ruling (b) on Qt's pointers to their own data has it. "
+        "The road: the address of the data given as a number, which tells "
+        "whether two key sequences share their data, as QUrl.data_ptr gives "
+        "it since 2026-12-12, read where RitualGenerator's ritual "
+        "'ritual_ZN12QKeySequence8data_ptrEv' gives the pointer is; or a "
+        "cute class of QKeySequencePrivate, which needs an exception for "
+        "Qt's private header 'qkeysequence_p.h', as the one Signal/Slot "
+        "has.")
 
 
 #  Qt's 'QList<QKeySequence>': the list of QKeySequence, which

@@ -4,8 +4,9 @@ QPixmap binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qpixmap.h,
-#  Qt 6.12.0. Changes made here are lost, save '__bool__', written by hand
-#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Qt 6.12.0. Changes made here are lost, save '__bool__', written by hand on
+#  2026-12-07, and 'data_ptr', '__doc__', written by hand on 2026-12-12, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -90,9 +91,11 @@ class QPixmap(QPaintDevice):
     flags)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPixmap &a1)': an operator
     between other classes, written inside this one.
-  - Qt's 'DataPtr &QPixmap::data_ptr()': gives
-    'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute class
-    yet.
+  - Qt's 'DataPtr &QPixmap::data_ptr()', which Qt marks internal: gives
+    'QExplicitlySharedDataPointer<QPlatformPixmap>', of 'qplatformpixmap.h',
+    a header of the QPA API of Qt's platform plugins, which Qt says is not
+    meant for applications, outside Qt's public API, which cutienator binds
+    alone; see 'data_ptr'.
 
   What has no ritual
   ------------------
@@ -1511,12 +1514,39 @@ class QPixmap(QPaintDevice):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QPixmap::data_ptr()': gives
-    'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute class
-    yet.
+    Qt's 'DataPtr &QPixmap::data_ptr()': Qt marks it internal; it gives the
+    pixmap's own 'QExplicitlySharedDataPointer<QPlatformPixmap>', the inside
+    of the class. QPlatformPixmap is a class of Qt's platform plugins,
+    declared in 'qplatformpixmap.h', a header of the QPA API of Qt's platform
+    plugins, which Qt says is not meant for applications; cutienator binds
+    Qt's public API alone since 2026-12-08, and the classes of Qt's platform
+    plugins went out with the private ones that day, so no cute class stands
+    for it. What C++ reads it for, Python has by Qt's public functions:
+    'isDetached()' and 'detach()' tell of and end the sharing of the data,
+    and 'cacheKey()' names the data. So it stays a stub, as the ledger's
+    ruling (b) on Qt's pointers to their own data has it. The road: the
+    address of the data given as a number, which tells whether two pixmaps
+    share their data, as QUrl.data_ptr gives it since 2026-12-12, read by a
+    hand ritual calling Qt's public 'data()' of the
+    QExplicitlySharedDataPointer; or a cute class of QPlatformPixmap, which
+    needs the classes of Qt's platform plugins let in again.
     """
     raise NotImplementedError(
-        "'QPixmap.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QPixmap::data_ptr()': gives "
-        "'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute "
-        "class yet.")
+        "'QPixmap.data_ptr' has no cute function. Qt's 'DataPtr "
+        "&QPixmap::data_ptr()', which Qt marks internal: gives the pixmap's "
+        "own 'QExplicitlySharedDataPointer<QPlatformPixmap>', the inside of "
+        "the class. QPlatformPixmap is a class of Qt's platform plugins, "
+        "declared in 'qplatformpixmap.h', a header of the QPA API of Qt's "
+        "platform plugins, which Qt says is not meant for applications; "
+        "cutienator binds Qt's public API alone since 2026-12-08, and the "
+        "classes of Qt's platform plugins went out with the private ones "
+        "that day, so no cute class stands for it. What C++ reads it for, "
+        "Python has by Qt's public functions: 'isDetached()' and 'detach()' "
+        "tell of and end the sharing of the data, and 'cacheKey()' names "
+        "the data. So it stays a stub, as the ledger's ruling (b) on Qt's "
+        "pointers to their own data has it. The road: the address of the "
+        "data given as a number, which tells whether two pixmaps share "
+        "their data, as QUrl.data_ptr gives it since 2026-12-12, read by a "
+        "hand ritual calling Qt's public 'data()' of the "
+        "QExplicitlySharedDataPointer; or a cute class of QPlatformPixmap, "
+        "which needs the classes of Qt's platform plugins let in again.")

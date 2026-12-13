@@ -129,6 +129,11 @@ class ClassText:
       'memory': 'Optional[int]', 'chars': 'Optional[str]',
       'bytes': 'bytes', 'buffer': 'Optional[memoryview]',
   }
+  #  How what a ritual is handed for a cute object, a list or a map
+  #  begins, as 'FunctionPlan' plans it: such a thing Python may change
+  #  after the call. See '_readsAtCreation'.
+  __read_object_words__ = (
+      '._valueOf(', '._addressOf(', '._lentAddressOf(', '._sharedOf(')
 
   #  Private Variables
   __class_generator__ = None  # type: Any
@@ -220,10 +225,14 @@ class ClassText:
         'CuteMixin', 'CuteFlags', 'CuteNum', 'MetaCute', 'WAIT',
     ) if name in top]
     ours = []
+    #  The dots that lead from the file up to the package 'cutienator':
+    #  two from the folder of a part, and one more for each folder of a
+    #  namespace the file lies in; see 'ClassGenerator.getSpaceFolders'.
+    up = self._getUp()
     if cute:
-      ours.append('from ..cute import %s' % ', '.join(cute))
+      ours.append('from %scute import %s' % (up, ', '.join(cute)))
     if 'Rituals' in top:
-      ours.append('from ..occult import Rituals')
+      ours.append('from %soccult import Rituals' % up)
     classes = [n for n in needed['classes'] if n != className]
     #  The namespace 'Qt', the classes this one is built on, and each
     #  class that holds an enum or a class this file names, are asked of
@@ -312,14 +321,27 @@ class ClassText:
     stand on a line as fit, and the import is written again for the
     rest. No name gives no line.
 
+    A file in the package of a namespace lies one folder deeper for
+    each namespace, and writes one dot more for each: 'from ...QtGui
+    import QFont' and 'from .. import QEvent' in
+    'cutienator/QtQmlCompiler/QQmlSA/_binding.py'. The namespace that
+    has the name of its part is the package of that part, and is asked
+    of the package 'cutienator' itself, on a line of its own: 'from ..
+    import Qt3DCore' (his rule of 2026-12-13; see
+    'CuteName.getSpaceFolders').
+
     Asking the package is as cheap as asking the file: the package
     brings in the one file a class is in, the first time the class is
     asked for.
     """
-    viewer = self.getViewer()
-    module = '.' if partName == viewer.getPartName() else '..%s' % partName
-    opening, line = '%sfrom %s import ' % (indent, module), ''
+    viewer, up = self.getViewer(), self._getUp()
     lines = []  # type: List[str]
+    if partName in names:
+      lines.append('%sfrom %s import %s' % (indent, up, partName))
+      names = [name for name in names if name != partName]
+    module = up[:-1] if partName == viewer.getPartName() else (
+        '%s%s' % (up, partName))
+    opening, line = '%sfrom %s import ' % (indent, module), ''
     for name in names:
       longer = '%s, %s' % (line, name) if line else name
       if line and len(opening) + len(longer) > _width():
@@ -329,6 +351,12 @@ class ClassText:
     if line:
       lines.append('%s%s' % (opening, line))
     return lines
+
+  def _getUp(self) -> str:
+    """Gives the dots that lead from the file of the class up to the
+    package 'cutienator': two from the folder of a part, and one more
+    for each folder of a namespace the file lies in."""
+    return '.' * (len(self.getViewer().getSpaceFolders()) + 2)
 
   def _writeBringing(self, otherName: str, indent: str) -> str:
     """
@@ -448,9 +476,26 @@ class ClassText:
     paragraphs.append(('What to expect', None))
     infoSpec = """The C++ %s is created at the first use, not by
     '%s(...)'."""
+    atOnce = [f for f in makers if self._isMadeAtOnce(f)]
     if viewer.isApplication():
       infoSpec = """The C++ %s is created by '%s(...)' at once, since
       nearly every other object of Qt can only be made after it."""
+    elif self._isWatched():
+      infoSpec = """The C++ %s is created by '%s(...)' at once, as Qt
+      watches it from then on."""
+    elif atOnce and len(atOnce) == len(makers):
+      infoSpec = """The C++ %s is created by '%s(...)' at once, as C++
+      creates it: Qt reads what it is handed as it is then."""
+    elif atOnce:
+      infoSpec = """The C++ %s is created by '%s(...)' at once where it
+      is handed a cute object, a list, a map or memory, which Qt reads
+      as it is then, as C++ does; else at the first use."""
+    elif any(self._readsAtCreation(f) for f in makers):
+      #  Python never removes it; see '_isMadeAtOnce'.
+      infoSpec = """The C++ %s is created at the first use, not by
+      '%s(...)': Python never removes it, and what its destructor
+      undoes would last for good. Qt reads what it was handed as that
+      is at the first use."""
     expected = [infoSpec % (className, className)]
     infoSpec = """A wrong argument is refused in Python, with
     'DispatchException', and never reaches C++."""
@@ -880,7 +925,7 @@ class ClassText:
       default = parameter['default'] if stacked else None
       if place in handed:
         annotation = handed[place]
-      elif parameter['nullable'] or (default and 'made' in default):
+      elif self._takesNone(parameter, default):
         annotation = 'Optional[%s]' % annotation
       text = '%s: %s' % (parameter['name'], annotation)
       if default is not None:
@@ -920,6 +965,12 @@ class ClassText:
       if viewer.isApplication():
         infoSpec = """Calls Qt's '%s' at once: nearly every other
         object of Qt can only be made after the application."""
+      elif self._isWatched():
+        infoSpec = """Calls Qt's '%s' at once: Qt watches the object
+        from then on."""
+      elif self._isMadeAtOnce(function):
+        infoSpec = """Calls Qt's '%s' at once, as C++ does: Qt reads
+        what it is handed as it is now."""
       anchor = viewer.getPythonName()
     elif self._isAbstract(function):
       infoSpec = """Qt's '%%s', an abstract method: a class built on
@@ -977,8 +1028,10 @@ class ClassText:
           words = """What Qt holds when it calls the method. The method
           gives back what it is to hold, after its result."""
           words = ' '.join(words.split())
-        if parameter['nullable']:
+        default = parameter['default'] if stacked else None
+        if self._takesNone(parameter, default):
           annotation = 'Optional[%s]' % annotation
+        if parameter['nullable'] and not parameter.get('leftNull'):
           if parameter['kind'] == 'chars':
             words = '%s None is passed on as no text.' % words
           elif parameter['kind'] == 'handle':
@@ -987,14 +1040,20 @@ class ClassText:
             words = '%s None is passed on as no value.' % words
           else:
             words = '%s None is passed on as no object.' % words
-        default = parameter['default'] if stacked else None
         if default is not None:
-          if 'left' in default:
+          if default.get('null') and parameter['kind'] == 'text':
+            #  Qt's null QString, which None stands for; see
+            #  'DefaultValue.findPython'. Text as C has it, 'chars', made
+            #  of nothing is no text at all, as the sentence below says.
+            infoSpec = """%s May be left out, as in Qt: it is then None,
+            passed on as a null QString, as Qt's 'QString()' is, which
+            Qt may tell from an empty one."""
+            words = infoSpec % words
+          elif 'left' in default:
             infoSpec = """%s May be left out, as in Qt: what '%s'
             gives is then passed on."""
             words = infoSpec % (words, default['made'])
           elif 'made' in default:
-            annotation = 'Optional[%s]' % annotation
             infoSpec = """%s May be left out, as in Qt: a new '%s' is
             then passed on."""
             words = infoSpec % (words, default['made'])
@@ -1077,6 +1136,21 @@ class ClassText:
       lines[-1] = '%s"""' % lines[-1]
       lines.append('      info = infoSpec % type(self).__name__')
       lines.append("      raise NotImplementedError(' '.join(info.split()))")
+    for parameter in function['parameters']:
+      if parameter['kind'] != 'letter':
+        continue
+      #  C's 'char' is one byte, and a signature takes any 'str' for it:
+      #  other text is refused here, before it reaches the ritual, whose
+      #  'ctypes' would refuse it less plainly. A constructor refuses it
+      #  in '__init__', not at the first use.
+      name = parameter['name']
+      lines.append('    if len(%s) != 1:' % name)
+      said = "\"'%s' takes a 'str' of one letter.\"" % name
+      line = '      raise ValueError(%s)' % said
+      if len(line) > _width():
+        lines.append('      raise ValueError(')
+        line = '          %s)' % said
+      lines.append(line)
     stacked = self._leavesOut(function)
     passed = []
     for parameter in function['parameters']:
@@ -1139,6 +1213,11 @@ class ClassText:
           opening, called, ritualName, passed, '))', leading))
       if viewer.isApplication():
         #  Reading the ugly side is the first use.
+        lines.append('    self._getUglySide()')
+      elif not self._isWatched() and self._isMadeAtOnce(function):
+        #  Made now, as C++ makes it, with what it was handed as that is
+        #  now; see '_isMadeAtOnce'. A class Qt watches is made at once
+        #  by '_noteCreation' itself.
         lines.append('    self._getUglySide()')
       return lines
     if kind not in ('static method', 'friend'):
@@ -1297,6 +1376,82 @@ class ClassText:
     which the function gives back after its result, in order."""
     return [p for p in function['parameters']
             if p['kind'] in ('changed', 'held', 'filled')]
+
+  @staticmethod
+  def _takesNone(parameter: Record, default: Optional[Record]) -> bool:
+    """
+    Says whether a parameter is annotated 'Optional[...]': where None
+    is taken for it, as for an object Qt takes by its address, or where
+    it may be left out and is then None, as for a value made anew for
+    the call, or text Qt fills in as a null QString, 'leftNull', which
+    takes no None of the caller; see 'FunctionPlan._planFunction'.
+
+    Parameters
+    ----------
+
+    parameter : Record
+      The parameter, as 'FunctionPlan' plans it.
+
+    default : Optional[Record]
+      Its default, where the function may leave it out; else None.
+    """
+    if parameter['nullable'] and not parameter.get('leftNull'):
+      return True
+    if default is None:
+      return False
+    return True if 'made' in default or default.get('null') else False
+
+  @classmethod
+  def _readsAtCreation(cls, function: Record) -> bool:
+    """
+    Says whether a constructor is handed what Python may change after
+    the call: a cute object, by value or by its address, a list, a map,
+    or memory. C++ reads or copies such a thing when the object is
+    made, as 'QRect(p, size)' copies 'p', and may do more with it, as a
+    'QTreeWidgetItem' joins its tree. One handed numbers, text and
+    enums alone, which do not change, reads nothing Python may change.
+    Whether the object is then made at once is for '_isMadeAtOnce' to
+    say.
+    """
+    for parameter in function['parameters']:
+      if parameter.get('memory'):
+        return True
+      passed = parameter['passed']
+      if any(word in passed for word in cls.__read_object_words__):
+        return True
+    return False
+
+  def _isMadeAtOnce(self, function: Record) -> bool:
+    """
+    Says whether a constructor makes the C++ object in '__init__': in
+    Qt's application, or a class built on it, and in a class Qt
+    watches, as 'CuteMixin._noteCreation' makes the object of each at
+    once; else where '_readsAtCreation' says so, in a class whose C++
+    objects Python removes, by the ritual 'getDeleteRitual' names.
+
+    Python never removes a C++ object of any other class. What its
+    destructor undoes would then last for good: the block of a
+    'QSignalBlocker', the lock of a 'QReadLocker', the saved state of
+    a 'QPainterStateGuard'. So such an object waits for the first use,
+    and is not made at all where it is never used.
+    """
+    viewer = self.getViewer()
+    if viewer.isApplication() or self._isWatched():
+      return True
+    if viewer.getDeleteRitual() is None:
+      return False
+    return self._readsAtCreation(function)
+
+  def _isWatched(self) -> bool:
+    """Says whether the class is Qt's QObject or built on it, so that Qt
+    watches its C++ objects."""
+    viewer = self.getViewer()
+    className = viewer.getClassName()
+    if className == WATCHED_NAME:
+      return True
+    ancestors = viewer.getDependencyTree().getAncestors(
+        className, viewer.getPartName())
+    return WATCHED_NAME in [name for _, name in ancestors]
 
   def _findGivenAnnotation(self, function: Record) -> str:
     """Gives the annotation of what a function gives back: its result,
@@ -2188,8 +2343,8 @@ class ClassText:
           top = holds if crossing != 'enum' else holds.rpartition('::')[0]
           if top != className:
             #  'getImportName' finds what to bring in for the whole name:
-            #  the outer class of a nested one, the namespace object of
-            #  one inside a namespace, as 'QtPrivate' for
+            #  the outer class of a nested one, the package of the
+            #  namespace of one inside a namespace, as 'QtPrivate' for
             #  'QtPrivate::QSlotObjectBase'. Its first word alone may be
             #  a namespace, which the tree has no class of.
             line = self._writeBringing(top, '')
@@ -2544,7 +2699,7 @@ class ClassText:
         *self._getHeading(),
         'from __future__ import annotations',
         '',
-        'from ..cute import UnsupportedMeta',
+        'from %scute import UnsupportedMeta' % self._getUp(),
         '',
         '',
         'class %s(metaclass=UnsupportedMeta):' % pythonName,

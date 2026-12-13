@@ -4,7 +4,9 @@ QPaintEngineState binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
+#  '__eldritch_class__', written by hand on 2026-12-13 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -78,6 +80,13 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintEngineState'
+  #  An eldritch class (written by hand on 2026-12-13, the ledger's P4): a
+  #  program may use a QPaintEngineState and may not make one. Qt's QPainter
+  #  alone makes them, and hands them to a paint engine. Qt reads one a
+  #  program made past its end, which ends the program in 'clipPath()',
+  #  'backgroundBrush()' and 'pen()'. So calling the class raises
+  #  'EldritchError'; see 'MetaCute.isEldritch'.
+  __eldritch_class__ = True
 
   #  Qt's '~QPaintEngineState()'. Naming it makes this a value class: Python
   #  owns every C++ QPaintEngineState behind a cute one, and removes it by

@@ -29,9 +29,10 @@ class StartWindow(QWidget):
   The first window of CutiePy, before a project is open: at the left
   its name, New Project..., Open... and whether to show this window at
   start; at the right the projects opened before, the last first, with
-  a field to find one by its name or folder. Return or a click opens
-  the project chosen; one whose folder is gone is offered to be taken
-  off the list, as Remove from List does for any.
+  a field to find one by its name or folder. A click marks a project;
+  Open Project, a double click or Return opens the one marked; one whose
+  folder is gone is offered to be taken off the list, as Remove from
+  List does for any.
 
   It reads the recent projects of a 'Session', and keeps the session's
   setting 'startWindow' and its list of projects there. The function of
@@ -141,6 +142,13 @@ class StartWindow(QWidget):
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _noteCurrent(self) -> None:
+    """Lets Open Project and Remove from List be pressed only while a
+    project is marked."""
+    marked = self.__project_list__.getCurrent() is not None
+    for button in self.__start_buttons__[2:]:
+      button.setEnabled(marked)
+
   def _noteStartCheck(self, checked: bool) -> None:
     """Keeps whether to show this window at start."""
     session = self.__start_session__
@@ -173,9 +181,11 @@ class StartWindow(QWidget):
     tagline.setStyleSheet('color: %s' % Theme.getColor('muted').name())
     new, opened, removed = (Button('New Project...'), Button('Open...'),
                             Button('Remove from List'))
+    chosen = Button('Open Project')
     new.setAction(self.newProject)
     opened.setAction(self.openOther)
     removed.setAction(self.removeCurrent)
+    chosen.setAction(self._chooseCurrent)
     check = CheckBox('Show this window at start')
     check.setAction(self._noteStartCheck)
     left = QVBoxLayout(side)
@@ -198,10 +208,11 @@ class StartWindow(QWidget):
     projects.setEmptyText('No projects yet: make one with New '
                           'Project..., or open a folder with Open....')
     projects.setChooseAction(self._choose)
-    projects.setSingleClick(True)
+    projects.setCurrentAction(lambda row: self._noteCurrent())
     under = QHBoxLayout()
-    under.addStretch(1)
     under.addWidget(removed)
+    under.addStretch(1)
+    under.addWidget(chosen)
     right = QVBoxLayout()
     right.setContentsMargins(16, 16, 16, 12)
     right.addWidget(search)
@@ -214,7 +225,7 @@ class StartWindow(QWidget):
     layout.addLayout(right, 1)
     self.__project_list__, self.__search_field__ = projects, search
     self.__start_check__ = check
-    self.__start_buttons__ = (new, opened, removed)
+    self.__start_buttons__ = (new, opened, removed, chosen)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +274,7 @@ class StartWindow(QWidget):
     self.__project_list__.setRows(rows)
     if rows:
       self.__project_list__.setCurrentIndex(0, False)
+    self._noteCurrent()
 
   def openFolder(self, folder: str) -> None:
     """Gives the folder of a project to the function of opening."""

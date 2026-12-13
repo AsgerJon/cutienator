@@ -4,7 +4,9 @@ QSensor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost.
+#  QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost, save
+#  'availableDataRates' and the class docstring, written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import List, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QSensorBackend, QSensorFilter, QSensorReading, qoutputrange
@@ -45,7 +47,7 @@ class QSensor(QObject):
   -----------
 
   Every function of Qt's QSensor that has a ritual and that Python can call
-  so far, 59 names in all: 'metaObject', 'tr', 'identifier', 'setIdentifier',
+  so far, 60 names in all: 'metaObject', 'tr', 'identifier', 'setIdentifier',
   'type', 'connectToBackend', 'isConnectedToBackend', 'isBusy', 'setActive',
   'isActive', 'isAlwaysOn', 'setAlwaysOn', 'skipDuplicates',
   'setSkipDuplicates', 'dataRate', 'setDataRate', 'outputRanges',
@@ -61,8 +63,8 @@ class QSensor(QObject):
   'skipDuplicatesChanged', 'axesOrientationModeChanged',
   'currentOrientationChanged', 'userOrientationChanged',
   'maxBufferSizeChanged', 'efficientBufferSizeChanged', 'bufferSizeChanged',
-  'identifierChanged', 'backend'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'identifierChanged', 'backend', 'availableDataRates'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +75,6 @@ class QSensor(QObject):
     one of Qt's own inner workings.
   - Qt's 'QSensor::~QSensor()': the destructor: Python never removes a C++
     QSensor.
-  - Qt's 'qrangelist QSensor::availableDataRates() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -94,9 +94,8 @@ class QSensor(QObject):
   - Qt tells when it has removed the C++ QSensor. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSensor that has no cute function yet,
-    'availableDataRates', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - 'availableDataRates', giving Qt's list of pairs, is written by hand:
+    a list of Python of tuples, '[(1, 100), (200, 200)]'.
   """
 
   #  The enums Qt writes inside QSensor, each a class in here as in C++, and
@@ -1150,13 +1149,41 @@ class QSensor(QObject):
     #  void QSensor::identifierChanged()
     self.uglySide.call('ritual_ZN7QSensor17identifierChangedEv')
 
-  @staticmethod
-  def availableDataRates(*__, **_) -> Never:
+  def availableDataRates(self) -> List[Tuple[int, int]]:
     """
-    Qt's 'qrangelist QSensor::availableDataRates() const': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'qrangelist QSensor::availableDataRates() const': the data
+    rates the sensor offers, in Hertz, as a list of tuples of two whole
+    numbers: 'for low, high in sensor.availableDataRates(): ...'. Written by
+    hand on 2026-12-12: Python reads the list Qt gave back range by range,
+    by two rituals written by hand, and removes it. A list of Python, as no
+    cute QList holds a QPair.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensor.html#availableDataRates
+
+    Returns
+    -------
+
+    List[Tuple[int, int]]
+      For each 'qrange' Qt gave, in its order, its two rates: a range of
+      rates, or one rate, given twice. An empty list where the sensor has
+      no rates, as one with no backend yet.
     """
-    raise NotImplementedError(
-        "'QSensor.availableDataRates' has no cute function yet. Qt's "
-        "'qrangelist QSensor::availableDataRates() const': gives a type "
-        "Python has no way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    #  qrangelist QSensor::availableDataRates() const
+    address = self.uglySide.call('ritual_ZNK7QSensor18availableDataRatesEv')
+    found = []  # type: List[Tuple[int, int]]
+    try:
+      count = Rituals.callFrom(
+          'QtSensors', 'ritual_cute_sensor_rates_size', address)
+      bounds = (ctypes.c_int * 2)()
+      for index in range(count):
+        Rituals.callFrom(
+            'QtSensors', 'ritual_cute_sensor_rate_at', address, index,
+            ctypes.addressof(bounds))
+        found.append((bounds[0], bounds[1]))
+    finally:
+      Rituals.callFrom(
+          'QtSensors', 'ritual_drop_QSensor__qrangelist', address)
+    return found

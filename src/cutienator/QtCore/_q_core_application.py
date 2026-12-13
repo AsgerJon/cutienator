@@ -5,7 +5,8 @@ QCoreApplication binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', 'requestPermission', written by hand on 2026-12-06 and
+#  'nativeInterface', 'requestPermission', 'aboutToQuit', written by hand on
+#  2026-12-06, and 'CompiledVersion', written by hand on 2026-12-13, and
 #  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -14,8 +15,9 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QEventLoop, QObject, QStringList
 
@@ -114,6 +116,36 @@ class QCoreApplication(QObject):
     'requestPermission(permission, context, functor)'. Python holds the
     function until Qt lets go of the request.
   """
+
+  #  The enum Qt writes inside QCoreApplication without a name of its own,
+  #  with 'ApplicationFlags = 396288'. The name 'CompiledVersion' is
+  #  cutienator's, not Qt's. C++ has no name for this enum: its name is a
+  #  name of QCoreApplication alone, 'QCoreApplication::ApplicationFlags'.
+  #  PySide6 has no class for it either: where it has such a name at all, as
+  #  'QGraphicsItem.UserType', it is a plain number. Here a name of an enum
+  #  is never a plain number, so the enum has a class as every other, and a
+  #  class needs a name (decided 2026-12-13). 'CompiledVersion' says what the
+  #  number is: the version of Qt, 6.12.0 as 0x060c00, that Qt's constructor
+  #  takes as its last argument to know which Qt the program was written for.
+  #  As for every enum, 'QCoreApplication.ApplicationFlags' is
+  #  'QCoreApplication.CompiledVersion.ApplicationFlags', the very same
+  #  member; Qt's documentation and C++ write only the first. The class
+  #  statement says 'invented=True', and
+  #  'QCoreApplication.CompiledVersion.isInvented()' gives True; see
+  #  ShortNameMeta. Written by hand on 2026-12-13; see
+  #  bin/dev_tooling/by_hand.txt.
+
+  class CompiledVersion(CuteNum, invented=True):
+    """
+    The enum Qt writes in QCoreApplication without a name, with the one name
+    Qt gives in it. The name 'CompiledVersion' is cutienator's own, not Qt's,
+    and no documentation of Qt has it; the comment over this class says why.
+    As for every enum, 'QCoreApplication.ApplicationFlags' is
+    'QCoreApplication.CompiledVersion.ApplicationFlags', the very same
+    member.
+    """
+
+    ApplicationFlags = Kee[int](396288)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1416,14 +1448,14 @@ class QCoreApplication(QObject):
 
   def aboutToQuit(self) -> None:
     """
-    Calls Qt's 'void QCoreApplication::aboutToQuit(QPrivateSignal a0)'.
+    Qt's 'void QCoreApplication::aboutToQuit(QPrivateSignal a0)': an eldritch
+    signal. C++ lets the class alone emit it, so no ritual does; emitting it
+    from Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'.
+    A program connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#aboutToQuit
     """
-    #  void QCoreApplication::aboutToQuit(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN16QCoreApplication11aboutToQuitENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'aboutToQuit')
 
   def organizationNameChanged(self) -> None:
     """

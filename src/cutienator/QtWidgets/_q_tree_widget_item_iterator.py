@@ -5,7 +5,9 @@ QTreeWidgetItemIterator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtreewidgetitemiterator.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', '__iter__', '__next__', '__reversed__',
+#  '__doc__', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, Optional
 
   from . import QTreeWidget, QTreeWidgetItem
 else:
@@ -45,8 +47,9 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTreeWidgetItemIterator that has a ritual and that
-  Python can call so far, 2 names in all: '__iadd__', '__isub__'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 5 names in all: '__iadd__', '__isub__',
+  '__iter__', '__next__', '__reversed__'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,18 +60,14 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator=(const
     QTreeWidgetItemIterator &it)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator++()': an
-    operator Python has no name for.
   - Qt's 'const QTreeWidgetItemIterator
-    QTreeWidgetItemIterator::operator++(int a0)': an operator Python has no
-    name for.
-  - Qt's 'QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator--()': an
-    operator Python has no name for.
+    QTreeWidgetItemIterator::operator++(int a0)': the step of 'operator++()',
+    which '__next__' takes, giving a copy of the iterator from before it,
+    which Python has no use for.
   - Qt's 'const QTreeWidgetItemIterator
-    QTreeWidgetItemIterator::operator--(int a0)': an operator Python has no
-    name for.
-  - Qt's 'QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const': an
-    operator Python has no name for.
+    QTreeWidgetItemIterator::operator--(int a0)': the step of 'operator--()',
+    which '__reversed__' takes, giving a copy of the iterator from before
+    it, which Python has no use for.
 
   What has no ritual
   ------------------
@@ -87,6 +86,21 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTreeWidgetItemIterator back gives a copy the ritual
     made for Python, in a new cute QTreeWidgetItemIterator.
+  - The iterator is an iterator of Python, written by hand: 'next(it)'
+    gives the item it stands at, as Qt's 'operator*()' reads it, and steps
+    it on to the next item its flags let through by Qt's 'operator++()';
+    at the end, where 'operator*()' gives no item, it raises
+    'StopIteration'. So 'for item in QTreeWidgetItemIterator(tree)' goes
+    through the items as C++ writes 'while (*it) { ...; ++it; }'.
+    'reversed(it)' goes back from the item it stands at to the first, by
+    Qt's 'operator--()' on a copy, and leaves 'it' where it stands. Python
+    has no operator of its own for either step, nor for 'operator*()';
+    'it += n' and 'it -= n' are Qt's 'operator+=' and 'operator-='.
+  - An iterator holds the tree it goes through, written by hand in each
+    form of '__init__': Qt's iterator reads the model of the tree as long
+    as it lives, its removal included, so a tree Python owns is removed
+    only after every iterator of it. A tree Qt owns, Qt removes when it
+    sees fit: let every iterator of it go before that.
   """
 
   #  The enums Qt writes inside QTreeWidgetItemIterator, each a class in here
@@ -175,6 +189,97 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QTreeWidgetItemIterator whole."""
     return QTreeWidgetItemIterator(self)
 
+  def __iter__(self) -> QTreeWidgetItemIterator:
+    """
+    Gives the iterator itself, as every iterator of Python does, so that
+    'for item in QTreeWidgetItemIterator(tree): ...' goes through the items
+    from where it stands; see '__next__'. Written by hand.
+    """
+    return self
+
+  def __next__(self) -> QTreeWidgetItem:
+    """
+    Gives the item the iterator stands at, as Qt's 'QTreeWidgetItem
+    *QTreeWidgetItemIterator::operator*() const' reads it, and steps it on
+    to the next item its flags let through by Qt's 'QTreeWidgetItemIterator
+    &QTreeWidgetItemIterator::operator++()', as C++ reads '*it' and then
+    writes '++it'. Where 'operator*()' gives no item, the iterator stands
+    past the last, and it raises 'StopIteration' and does not step, as
+    Qt's operator does not either. Written by hand, on the rituals
+    RitualGenerator writes of Qt's operators. Qt's 'operator++(int)' is the
+    same step, giving a copy of the iterator from before it, which Python
+    has no use for: what 'next(it)' gives is the item of that place.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreewidgetitemiterator.html#operator-2b-2b
+
+    Returns
+    -------
+
+    QTreeWidgetItem
+      The cute object standing for the item, which the tree owns, as the
+      functions of QTreeWidget give an item.
+
+    Raises
+    ------
+
+    StopIteration
+      The iterator stands past the last item.
+    """
+    #  QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const
+    address = self.uglySide.call('ritual_ZNK23QTreeWidgetItemIteratordeEv')
+    if address is None:
+      raise StopIteration
+    from . import QTreeWidgetItem
+    item = QTreeWidgetItem._cuteAt(address)
+    #  QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator++(), which
+    #  gives the address of this very iterator back.
+    self.uglySide.call('ritual_ZN23QTreeWidgetItemIteratorppEv')
+    return item
+
+  def __reversed__(self) -> Iterator[QTreeWidgetItem]:
+    """
+    Gives the items from the one the iterator stands at back to the first
+    its flags let through, as C++ reads '*it' and then writes '--it' until
+    '*it' is no item. A copy of the iterator, made here by Qt's copy
+    constructor of where it stands now, takes the steps, by Qt's
+    'QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator--()', one
+    for each item asked for; the iterator itself stays where it stands.
+    Nothing for an iterator standing past the last item: Qt's operator
+    does not step back from there. Qt's 'operator--(int)' is the same step,
+    giving a copy of the iterator from before it, which Python has no use
+    for. Written by hand, on the rituals RitualGenerator writes of Qt's
+    operators.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreewidgetitemiterator.html#operator--
+
+    Returns
+    -------
+
+    Iterator[QTreeWidgetItem]
+      Each item, the cute object standing for it, which the tree owns.
+    """
+    walker = QTreeWidgetItemIterator(self)
+    #  The copy is made now, of where this iterator stands at the call, and
+    #  not where it stands at the first step back.
+    walker.uglySide.getAddress()
+    from . import QTreeWidgetItem
+
+    def walkBack() -> Iterator[QTreeWidgetItem]:
+      """Reads the item the copy stands at and steps it back."""
+      while True:
+        #  QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const
+        address = walker.uglySide.call(
+            'ritual_ZNK23QTreeWidgetItemIteratordeEv')
+        if address is None:
+          return
+        yield QTreeWidgetItem._cuteAt(address)
+        #  QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator--()
+        walker.uglySide.call('ritual_ZN23QTreeWidgetItemIteratormmEv')
+
+    return walkBack()
+
   @overload(int)
   def __iadd__(self, n: int) -> QTreeWidgetItemIterator:
     """
@@ -242,6 +347,10 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     'QTreeWidgetItemIterator::QTreeWidgetItemIterator(const
     QTreeWidgetItemIterator &it)', which is called at the first use.
 
+    The copy stands on the tree 'it' stands on, as Qt's copy reads its
+    model as long as it lives, its removal included; see
+    'CuteMixin._standOn'. Written by hand on 2026-12-12.
+
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitemiterator.html
 
@@ -258,6 +367,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN23QTreeWidgetItemIteratorC1ERKS_',
         self._valueOf(it),
     ))
+    self._standOn(*(it.__stands_on__ or ()))
 
   @overload(QTreeWidget)
   @overload(NoneType)
@@ -273,6 +383,13 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     'QTreeWidgetItemIterator::QTreeWidgetItemIterator(QTreeWidget *widget,
     IteratorFlags flags)', which is called at the first use.
 
+    The iterator stands on 'widget': Qt's iterator reads the model of the
+    tree as long as it lives, its removal included (Qt's destructor takes
+    the iterator off the model's list), so the tree is held, and where
+    Python owns it, removed only after the iterator; see
+    'CuteMixin._standOn'. A tree Qt owns, Qt removes when it sees fit.
+    Written by hand on 2026-12-12.
+
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitemiterator.html
 
@@ -280,13 +397,25 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     ----------
 
     widget : Optional[QTreeWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the model of the tree as the iterator is made.
 
     flags : IteratorFlags
       Passed on as its number. May be left out, as in Qt: it is then
       IteratorFlags.All.
+
+    Raises
+    ------
+
+    ValueError
+      'widget' is None: Qt would read the model of no tree, and end the
+      program. Raised at once, before anything reaches C++.
     """
+    if widget is None:
+      infoSpec = """A QTreeWidgetItemIterator goes over the items of a
+      QTreeWidget, and None is no tree: Qt would read the model of no
+      object, and end the program."""
+      raise ValueError(' '.join(infoSpec.split()))
     #  QTreeWidgetItemIterator::QTreeWidgetItemIterator(QTreeWidget *widget,
     #      IteratorFlags flags)
     self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
@@ -295,6 +424,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
         'eratorFlagEE',
         self._addressOf(widget), flags.value,
     ))
+    self._standOn(widget)
 
   @overload(QTreeWidgetItem)
   @overload(QTreeWidgetItem, IteratorFlags)
@@ -308,6 +438,11 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     'QTreeWidgetItemIterator::QTreeWidgetItemIterator(QTreeWidgetItem *item,
     IteratorFlags flags)', which is called at the first use.
 
+    The iterator stands on the tree of 'item', 'item.treeWidget()', as on
+    the tree it is made of in the form taking a QTreeWidget: Qt's iterator
+    reads the model of that tree as long as it lives, its removal
+    included; see 'CuteMixin._standOn'. Written by hand on 2026-12-12.
+
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidgetitemiterator.html
 
@@ -315,13 +450,28 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     ----------
 
     item : Optional[QTreeWidgetItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. It has to be in a tree:
+      Qt reads the model of its tree as the iterator is made.
 
     flags : IteratorFlags
       Passed on as its number. May be left out, as in Qt: it is then
       IteratorFlags.All.
+
+    Raises
+    ------
+
+    ValueError
+      'item' is in no tree, its 'treeWidget()' is None: Qt would read the
+      model of no tree, and end the program. Raised at once, before
+      anything reaches C++.
     """
+    tree = item.treeWidget()
+    if tree is None:
+      infoSpec = """The QTreeWidgetItem is in no QTreeWidget, and a
+      QTreeWidgetItemIterator goes over the items of one: Qt would read
+      the model of no tree, and end the program. Add the item to a tree
+      first."""
+      raise ValueError(' '.join(infoSpec.split()))
     #  QTreeWidgetItemIterator::QTreeWidgetItemIterator(QTreeWidgetItem
     #      *item, IteratorFlags flags)
     self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
@@ -330,6 +480,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
         '12IteratorFlagEE',
         self._addressOf(item), flags.value,
     ))
+    self._standOn(tree)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

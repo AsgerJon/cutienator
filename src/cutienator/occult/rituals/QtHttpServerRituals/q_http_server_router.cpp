@@ -2,6 +2,10 @@
 //  QtHttpServer/qhttpserverrouter.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: ritual_cute_http_router_add_rule, for
 //  QHttpServerRouter.addRuleHelper and QHttpServerRouter.addRuleImpl.
+//  Changed by hand on 2026-12-12 and kept by hand, see
+//  bin/dev_tooling/by_hand.txt:
+//  ritual_ZNKR17QHttpServerRouter10convertersEv, each giving a copy of the
+//  map.
 #include <QtHttpServer/qhttpserverrouter.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qanystringview.h>
@@ -53,10 +57,13 @@ void ritual_ZN17QHttpServerRouter15clearConvertersEv(
 }
 
 //  const QHash<QMetaType, QString> &QHttpServerRouter::converters() const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QHash<QMetaType, QString> *ritual_ZNKR17QHttpServerRouter10convertersEv(
     const QHttpServerRouter *self) {
-  return &(self->converters());
+  return new QHash<QMetaType, QString>(self->converters());
 }
 
 //  bool QHttpServerRouter::handleRequest(const QHttpServerRequest &request,

@@ -100,6 +100,30 @@ class TestCuteShortNameMeta(BaseTest):
       with self.subTest(word=word):
         self.assertIn(word, said)
 
+  def test_an_enum_of_a_namespace_says_its_namespace(self) -> None:
+    """An enum of a namespace has a file of its own, so its class
+    statement says the namespace, and 'getQtName' gives the name Qt has
+    for it with dots; any other enum goes by its qualified name."""
+
+    class Direction(CuteNum, inside='QtFake::Inner'):
+      Forward = Kee[int](0)
+
+    class QHolder:
+
+      class Kind(CuteNum):
+        Plain = Kee[int](0)
+
+    self.assertEqual(Direction.getSpaceName(), 'QtFake::Inner')
+    self.assertEqual(Direction.getQtName(), 'QtFake.Inner.Direction')
+    self.assertEqual(QHolder.Kind.getSpaceName(), '')
+    self.assertTrue(QHolder.Kind.getQtName().endswith('QHolder.Kind'))
+    with self.assertRaises(TypeError):
+
+      class Wrong(CuteNum, inside=7):
+        Forward = Kee[int](0)
+
+      Wrong.getSpaceName()
+
   def test_the_names_are_asked_of_a_subclass(self) -> None:
     """'ShortNameMeta' itself has no names to give."""
     with self.assertRaises(NotImplementedError):

@@ -5,8 +5,10 @@ QProcess binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost, save
-#  'setChildProcessModifier', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setChildProcessModifier', 'started', 'stateChanged',
+#  'readyReadStandardOutput', 'readyReadStandardError', written by hand on
+#  2026-12-06, and 'childProcessModifier', written by hand on 2026-12-12,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,6 +21,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import Signal
 from ..occult import Rituals
 from . import QIODevice, QIODeviceBase, QObject, QStringList
 
@@ -49,7 +52,7 @@ class QProcess(QIODevice):
   -----------
 
   Every function of Qt's QProcess that has a ritual and that Python can call
-  so far, 61 names in all: 'metaObject', 'tr', 'start', 'startCommand',
+  so far, 62 names in all: 'metaObject', 'tr', 'start', 'startCommand',
   'startDetached', 'open', 'program', 'setProgram', 'arguments',
   'setArguments', 'processChannelMode', 'setProcessChannelMode',
   'inputChannelMode', 'setInputChannelMode', 'readChannel', 'setReadChannel',
@@ -65,8 +68,9 @@ class QProcess(QIODevice):
   'bytesToWrite', 'isSequential', 'close', 'execute', 'systemEnvironment',
   'nullDevice', 'splitCommand', 'terminate', 'kill', 'started', 'finished',
   'errorOccurred', 'stateChanged', 'readyReadStandardOutput',
-  'readyReadStandardError', 'setProcessState', 'readData', 'writeData'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'readyReadStandardError', 'setProcessState', 'readData', 'writeData',
+  'childProcessModifier'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +81,6 @@ class QProcess(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QProcess::~QProcess()': the destructor: Python never removes a C++
     QProcess.
-  - Qt's 'std::function<void ()> QProcess::childProcessModifier() const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -102,9 +104,17 @@ class QProcess(QIODevice):
     by hand, on a ritual written by hand: any callable of Python, called
     in the child process; what it raises fails the start, with its text in
     'errorString'.
-  - Each name of Qt's QProcess that has no cute function yet,
-    'childProcessModifier', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'childProcessModifier' is written by hand, on rituals written by
+    hand: it gives the function of Python 'setChildProcessModifier' set,
+    itself, None where Qt holds none, and for a function of C++ Qt holds,
+    a function of Python that runs it here. Like the setter, it is there
+    on Linux and macOS only.
+  - Qt's 'setupChildProcess', which a class of Qt 5 wrote anew to run
+    code in the child, is in Qt 6 a private trap: it gives a private type,
+    'Use_setChildProcessModifier_Instead', so that such code no longer
+    builds, and Qt never calls it (its body is Q_UNREACHABLE). A class of
+    a program that writes 'setupChildProcess' is refused, as Qt would
+    never call it; 'setChildProcessModifier' is Qt's way.
   """
 
   #  The enums Qt writes inside QProcess, each a class in here as in C++, and
@@ -1648,12 +1658,14 @@ class QProcess(QIODevice):
 
   def started(self) -> None:
     """
-    Calls Qt's 'void QProcess::started(QPrivateSignal a0)'.
+    Qt's 'void QProcess::started(QPrivateSignal a0)': an eldritch signal. C++
+    lets the class alone emit it, so no ritual does; emitting it from Python
+    goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qprocess.html#started
     """
-    #  void QProcess::started(QPrivateSignal a0)
-    self.uglySide.call('ritual_ZN8QProcess7startedENS_14QPrivateSignalE')
+    Signal.emitThroughMeta(self, 'started')
 
   @overload(int)
   @overload(int, ExitStatus)
@@ -1705,48 +1717,33 @@ class QProcess(QIODevice):
   @overload(ProcessState)
   def stateChanged(self, state: ProcessState) -> None:
     """
-    Calls Qt's 'void QProcess::stateChanged(QProcess::ProcessState state,
-    QPrivateSignal a1)'.
+    Qt's 'void QProcess::stateChanged(QProcess::ProcessState state,
+    QPrivateSignal a1)': an eldritch signal. C++ lets the class alone emit
+    it, so no ritual does; emitting it from Python goes through Qt's
+    meta-object, see 'Signal.emitThroughMeta'. A program connects to it as to
+    any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qprocess.html#stateChanged
-
-    Parameters
-    ----------
-
-    state : ProcessState
-      Passed on as its number.
     """
-    #  void QProcess::stateChanged(QProcess::ProcessState state,
-    #      QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN8QProcess12stateChangedENS_12ProcessStateENS_14QPrivateSi'
-        'gnalE',
-        state.value,
-    )
+    Signal.emitThroughMeta(self, 'stateChanged', state)
 
   def readyReadStandardOutput(self) -> None:
     """
-    Calls Qt's 'void QProcess::readyReadStandardOutput(QPrivateSignal a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprocess.html#readyReadStandardOutput
+    Qt's 'void QProcess::readyReadStandardOutput(QPrivateSignal a0)': an
+    eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
     """
-    #  void QProcess::readyReadStandardOutput(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN8QProcess23readyReadStandardOutputENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'readyReadStandardOutput')
 
   def readyReadStandardError(self) -> None:
     """
-    Calls Qt's 'void QProcess::readyReadStandardError(QPrivateSignal a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprocess.html#readyReadStandardError
+    Qt's 'void QProcess::readyReadStandardError(QPrivateSignal a0)': an
+    eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
     """
-    #  void QProcess::readyReadStandardError(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN8QProcess22readyReadStandardErrorENS_14QPrivateSignalE',
-    )
+    Signal.emitThroughMeta(self, 'readyReadStandardError')
 
   @overload(object, int)
   def readData(self, data: object, maxlen: int) -> int:
@@ -1795,16 +1792,88 @@ class QProcess(QIODevice):
       ritual = 'ritual_own_ZN8QProcess9writeDataEPKcx'
     return self.uglySide.call(ritual, data, len(data))
 
-  @staticmethod
-  def childProcessModifier(*__, **_) -> Never:
+  def childProcessModifier(self) -> Optional[Callable[[], Any]]:
     """
-    Qt's 'std::function<void ()> QProcess::childProcessModifier() const':
-    gives a type Python has no way to take yet.
+    Gives the function Qt runs in the child process before the program
+    starts, as Qt's 'std::function<void ()> QProcess::childProcessModifier()
+    const' gives its std::function: the very function of Python
+    'setChildProcessModifier' set, as 'process.childProcessModifier() is
+    f'; None where Qt holds none, C++'s empty std::function. Written by
+    hand: the ritual of Qt's function gives a copy of the std::function,
+    and rituals written by hand tell whether it is a function at all, and
+    whether it is the functor 'setChildProcessModifier' hands Qt, under
+    the key Python holds the function of Python by.
+
+    A function of C++ that C++ set, which Python did not, comes as a
+    function of Python taking nothing that runs it here, in this process,
+    as C++ calling what 'childProcessModifier()' gives does; what it does
+    is the C++ function's affair, as in C++, and the copy of it lives as
+    long as that function of Python.
+
+    Qt has this on Linux and macOS only; elsewhere the call raises
+    'NotImplementedError', as the rituals are not there.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprocess.html#childProcessModifier
+
+    Returns
+    -------
+
+    Optional[Callable[[], Any]]
+      The function, or None for none.
+
+    Raises
+    ------
+
+    LookupError
+      Qt holds the functor 'setChildProcessModifier' made, and Python no
+      longer holds its function. It cannot be: Python lets go of it only
+      when Qt does.
     """
-    raise NotImplementedError(
-        "'QProcess.childProcessModifier' has no cute function yet. Qt's "
-        "'std::function<void ()> QProcess::childProcessModifier() const': "
-        "gives a type Python has no way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import weakref
+    dropRitual = 'ritual_drop_QProcess__std_function_void'
+    #  std::function<void ()> QProcess::childProcessModifier() const
+    held = self.uglySide.call('ritual_ZNK8QProcess20childProcessModifierEv')
+    try:
+      isSet = Rituals.callFrom(
+          'QtCore', 'ritual_cute_process_child_process_modifier_is_set',
+          held,
+      )
+      key = None
+      if isSet:
+        key = Rituals.callFrom(
+            'QtCore', 'ritual_cute_process_child_process_modifier_key',
+            held,
+        )
+    except BaseException:
+      Rituals.callFrom('QtCore', dropRitual, held)
+      raise
+    if not isSet or key is not None:
+      Rituals.callFrom('QtCore', dropRitual, held)
+    if not isSet:
+      return None
+    if key is not None:
+      state = globals().get('__child_process_modifiers__', None)
+      waiting = dict() if state is None else state[0]
+      if key not in waiting:
+        infoSpec = """Qt holds the modifier 'setChildProcessModifier'
+        set under the key %d, and Python holds no function under it."""
+        raise LookupError(' '.join((infoSpec % key).split()))
+      return waiting[key]
+
+    def runModifier() -> None:
+      """Runs the modifier of C++ Qt held, here, in this process."""
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_process_child_process_modifier_call', held)
+
+    #  The copy of the std::function lives as long as the function of
+    #  Python running it.
+    dropping = weakref.finalize(
+        runModifier, Rituals.callFrom, 'QtCore', dropRitual, held)
+    dropping.atexit = False
+    return runModifier
 
   @overload(object)
   def setChildProcessModifier(

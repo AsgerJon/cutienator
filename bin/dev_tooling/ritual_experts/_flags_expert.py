@@ -120,7 +120,12 @@ class FlagsExpert(TypeExpert):
     return 'int', handed, ('int', 'flags', enumName)
 
   def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
-    """The number Python gives is made the combination again."""
+    """The number Python gives is made the combination again. A function
+    giving a reference to the combination it keeps, as 'const
+    QFlags<Qt::WindowType> &', cannot give one made for the call: Qt
+    would read it after it is gone."""
+    if '&' in written:
+      return None
     if not giving['word']:
       return None
     enumName = giving['className'][len('QFlags<'):-1]

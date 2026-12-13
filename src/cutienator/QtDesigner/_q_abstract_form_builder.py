@@ -4,7 +4,9 @@ QAbstractFormBuilder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are lost,
+#  save '__doc__', 'applyProperties', written by hand on 2026-12-12 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -79,8 +81,9 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     *ui_action_group, QObject *parent)': not a gap: names 'DomActionGroup',
     which Qt keeps out of its public API, and cutienator covers that alone.
   - Qt's 'void QAbstractFormBuilder::applyProperties(QObject *o, const
-    QList<DomProperty *> &properties)': names 'QList<DomProperty *>', which
-    has no cute class yet.
+    QList<DomProperty *> &properties)': not a gap: takes a list of
+    'DomProperty', which Qt keeps out of its public API, and cutienator
+    covers that alone; its stub says so.
   - Qt's 'void QAbstractFormBuilder::applyTabStops(QWidget *widget,
     DomTabStops *tabStops)': not a gap: names 'DomTabStops', which Qt keeps
     out of its public API, and cutienator covers that alone.
@@ -166,9 +169,26 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAbstractFormBuilder.
-  - Each name of Qt's QAbstractFormBuilder that has no cute function yet,
-    'applyProperties', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - 'applyProperties' holds a function that raises 'NotImplementedError',
+    and its docstring says why: it is no gap, taking a list of
+    'DomProperty', which Qt keeps out of its public API, as the next point
+    says.
+  - A class of a program built on QAbstractFormBuilder cannot write anew a
+    function of '__virtual_left_out__', and is refused when it does. Each
+    takes or gives a class of the XML of a .ui file, 'DomUI', 'DomWidget',
+    'DomLayout', 'DomProperty' and the like, of Qt's private header
+    'ui4_p.h', which Qt keeps out of its public API, and cutienator covers
+    that alone, since 2026-12-08; 'layoutInfo' and 'applyProperties' among
+    them. The ritual file is ready for them, as Qt's public header declares
+    the Dom classes without what is in them: the Cute++ class takes a
+    Python function for each, handing a Dom object as its address, and a
+    ritual runs Qt's own of each ('ritual_own_...'). Two roads would cover
+    them, neither taken: each Dom object as its address, a whole number,
+    as a Vulkan handle is one, 'memory' in '__virtual_functions__', with a
+    cute function at each name running Qt's own, so that a Python function
+    could do more around Qt's own and hand the address on, never reading
+    it; or cute classes of the Dom classes on 'ui4_p.h', which Qt's public
+    API alone rules out.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -869,11 +889,23 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   def applyProperties(*__, **_) -> Never:
     """
     Qt's 'void QAbstractFormBuilder::applyProperties(QObject *o, const
-    QList<DomProperty *> &properties)': names 'QList<DomProperty *>', which
-    has no cute class yet.
+    QList<DomProperty *> &properties)': not a gap: takes a list of
+    'DomProperty', a class of Qt's private header 'ui4_p.h' (a property of
+    a widget as a .ui file writes it), which Qt keeps out of its public
+    API, and cutienator covers that alone, since 2026-12-08, as every
+    other function of QAbstractFormBuilder naming a Dom class. Written by
+    hand on 2026-12-12: ClassGenerator wrote it as a list with no cute
+    class, looking no further than 'QList<DomProperty *>'.
+
+    Two roads would cover it, neither taken: the list as one of
+    addresses, each DomProperty a whole number, which a program could only
+    hand on to Qt's own function (its ritual, 'ritual_own_...', is in the
+    ritual file; a list of such addresses is not); or cute classes of the
+    Dom classes on 'ui4_p.h', which Qt's public API alone rules out.
     """
     raise NotImplementedError(
-        "'QAbstractFormBuilder.applyProperties' has no cute function yet. "
-        "Qt's 'void QAbstractFormBuilder::applyProperties(QObject *o, const "
-        "QList<DomProperty *> &properties)': names 'QList<DomProperty *>', "
-        "which has no cute class yet.")
+        "'QAbstractFormBuilder.applyProperties' has no cute function, and "
+        "is no gap. Qt's 'void QAbstractFormBuilder::applyProperties("
+        "QObject *o, const QList<DomProperty *> &properties)' takes a list "
+        "of 'DomProperty', a class of Qt's private header 'ui4_p.h', which "
+        "Qt keeps out of its public API, and cutienator covers that alone.")

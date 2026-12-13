@@ -5,8 +5,8 @@ QAudioBuffer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qaudiobuffer.h, Qt 6.12.0. Changes made here are lost,
-#  save 'data', written by hand on 2026-11-28 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'data', written by hand on 2026-11-28, and 'constData', written by
+#  hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,7 +19,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from . import QAudioFormat
@@ -79,6 +79,9 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QAudioBuffer back gives a copy the ritual made for
     Python, in a new cute QAudioBuffer.
+  - 'constData' is written by hand, on Qt's template 'constData<T>()' for
+    'unsigned char': it gives a copy of the bytes of the sound, where 'data'
+    gives a view to write through.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,16 +364,37 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     #  void QAudioBuffer::detach()
     self.uglySide.call('ritual_ZN12QAudioBuffer6detachEv')
 
-  @staticmethod
-  def constData(*__, **_) -> Never:
+  def constData(self) -> bytes:
     """
-    Qt's 'QAudioBuffer::constData': a template: a pattern and no single
-    function.
+    Calls Qt's template 'const T *QAudioBuffer::constData<T>() const' for
+    'unsigned char', and gives a copy of the bytes of the sound it points
+    at, as 'bytes'. Written by hand on 2026-12-12, on the instance of the
+    template written by hand on 2026-11-25,
+    'ritual_ZNK12QAudioBuffer9constDataIhEEPKT_v'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#constData
+
+    Qt's pointer is to bytes no one may write, which the buffer may share
+    with other QAudioBuffers, and the buffer is not made to have bytes of
+    its own first, as 'data' makes it: so the bytes are copied, which no one
+    can write, where 'data' gives a view to write through. The copy is
+    'byteCount' long: 'frameCount' frames, each of 'channelCount' samples of
+    the 'sampleFormat' of its 'format', one after the other.
+
+    Returns
+    -------
+
+    bytes
+      The bytes of the sound. Empty for a buffer that is not valid, which
+      has no bytes and for which Qt gives no pointer.
     """
-    raise NotImplementedError(
-        "'QAudioBuffer.constData' has no cute function yet. Qt's "
-        "'QAudioBuffer::constData': a template: a pattern and no single "
-        "function.")
+    #  const T *QAudioBuffer::constData<unsigned char>() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QAudioBuffer9constDataIhEEPKT_v')
+    size = self.byteCount()
+    if not address or not size:
+      return b''
+    return ctypes.string_at(address, size)
 
   def data(self) -> memoryview:
     """

@@ -4,18 +4,28 @@ QPropertyObserver binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '__change_handler__' and 'setSource', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QPropertyObserverBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from . import QUntypedBindable
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QUntypedBindable = WAIT['QUntypedBindable']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -33,8 +43,9 @@ class QPropertyObserver(QPropertyObserverBase):
   What exists
   -----------
 
-  No function of Qt's QPropertyObserver yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  Every function of Qt's QPropertyObserver that Python can call so far, 1
+  name in all: 'setSource', written by hand. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +60,8 @@ class QPropertyObserver(QPropertyObserverBase):
   What has no ritual
   ------------------
 
-  6 of the 11 functions Qt declares: 3 not a gap; 2 forbidden; 1 a template.
+  6 of the 11 functions Qt declares: 3 not a gap; 2 forbidden; 1 a template,
+  'setSource', written by hand on the ritual of 'QUntypedBindable.observe'.
 
   What to expect
   --------------
@@ -62,9 +74,15 @@ class QPropertyObserver(QPropertyObserverBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPropertyObserver.
-  - Each name of Qt's QPropertyObserver that has no cute function yet,
-    'setSource', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template 'setSource<Property>(const Property &property)', which
+    takes a property of any class of Qt's properties, is written by hand:
+    Python reaches a property through the QBindable standing for it, as
+    'observer.setSource(timer.bindableInterval())', on the ritual of Qt's
+    public 'QUntypedBindable::observe', which runs the specialization for
+    the property's own class.
+  - 'setSource' refuses an observer made with no change handler, as
+    'QPropertyObserver()': in C++, a change of the property it watches
+    would end the program.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,6 +100,10 @@ class QPropertyObserver(QPropertyObserverBase):
   #  Fallback Variables
 
   #  Private Variables
+  #  The address of the change handler 'QPropertyObserver(changeHandler)'
+  #  was given, None for an observer made with none; 'setSource' refuses
+  #  an observer without one. Written by hand on 2026-12-12.
+  __change_handler__ = None
 
   #  Public Variables
 
@@ -141,6 +163,7 @@ class QPropertyObserver(QPropertyObserverBase):
       it is. None is passed on as no address.
     """
     #  QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)
+    self.__change_handler__ = changeHandler or None
     self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QPropertyObserverC1EPFvPS_P20QUntypedPropertyDataE',
@@ -167,13 +190,68 @@ class QPropertyObserver(QPropertyObserverBase):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def setSource(*__, **_) -> Never:
+  @overload(QUntypedBindable)
+  def setSource(self, property: QUntypedBindable) -> None:
     """
-    Qt's 'QPropertyObserver::setSource': a template: a pattern and no single
-    function.
+    Has this observer watch a property, as Qt's template 'template
+    <typename Property, QtPrivate::IsUntypedPropertyData<Property> = true>
+    void QPropertyObserver::setSource(const Property &property)': Qt then
+    tells the observer of each change of the property, and of nothing it
+    watched before. Python reaches a property of Qt only through the
+    QBindable standing for it, so the property is given as one:
+    'observer.setSource(timer.bindableInterval())'. Written by hand, on
+    the ritual of Qt's public 'QUntypedBindable::observe'.
+
+    What it stands on
+    -----------------
+
+    C++'s template takes the property of any class of Qt's properties and
+    calls 'setSource(property.bindingData())'. This hands the observer to
+    'property.observe', Qt's public 'void
+    QUntypedBindable::observe(QPropertyObserver *observer) const', and the
+    QBindable's interface, which Qt wrote for the property's own class,
+    runs exactly that: the specialization of the template for that class.
+
+    As in C++, Qt keeps the observer's address with the property, and
+    Python never removes a C++ QPropertyObserver, so none is gone while Qt
+    holds it. To call a function of Python as the property changes, use
+    'QBindable.onValueChanged' instead.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserver.html#setSource
+
+    Parameters
+    ----------
+
+    property : QUntypedBindable
+      The QBindable, or QUntypedBindable, standing for the property.
+
+    Raises
+    ------
+
+    ValueError
+      The observer was made with no change handler, as
+      'QPropertyObserver()', 'QPropertyObserver(None)' or
+      'QPropertyObserver(0)'. Qt reads such an observer as one of its own
+      bindings watching, or calls the handler at address 0, so the next
+      change of the property would end the program; nothing reaches C++.
+    ValueError
+      The QBindable stands for no property ('isValid' is False). Qt would
+      do nothing, and say so only in a build made for debugging; nothing
+      reaches C++ here.
     """
-    raise NotImplementedError(
-        "'QPropertyObserver.setSource' has no cute function yet. Qt's "
-        "'QPropertyObserver::setSource': a template: a pattern and no "
-        "single function.")
+    if not self.__change_handler__:
+      infoSpec = """The observer was made with no change handler: Qt
+      would read it as one of its own bindings, or call the handler at
+      address 0, as the property changes, and so end the program. Make
+      it as 'QPropertyObserver(changeHandler)', or use
+      'QBindable.onValueChanged'."""
+      raise ValueError(' '.join(infoSpec.split()))
+    if not property.isValid():
+      infoSpec = """The QBindable stands for no property, so there is
+      nothing for the observer to watch."""
+      raise ValueError(' '.join(infoSpec.split()))
+    #  void QPropertyObserver::setSource<Property>(const Property
+    #      &property), through Qt's public
+    #  void QUntypedBindable::observe(QPropertyObserver *observer) const
+    property.observe(self)

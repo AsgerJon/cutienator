@@ -16,7 +16,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QIODevice
-from . import QtCoap
+from .. import QtCoap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional

@@ -5,8 +5,14 @@ QScxmlDataModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtScxml/qscxmldatamodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableStateMachine', written by hand on 2026-12-04 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'bindableStateMachine', written by hand on 2026-12-04, and '__doc__',
+#  'ForeachLoopBody.__doc__', 'ForeachLoopBody.__init__',
+#  'ForeachLoopBody.run', written by hand on 2026-12-12, kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__' and 'ForeachLoopBody.__virtual_left_out__', which
+#  held the seven functions evaluating an id and 'run', each among the
+#  virtual functions already: the 'bool *ok' Qt hands each is a number
+#  given back, which 'CuteMixin' writes where Qt says.
 from __future__ import annotations
 
 import ctypes
@@ -53,9 +59,10 @@ class QScxmlDataModel(QObject):
   'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
   'evaluateToVoid', 'evaluateAssignment', 'evaluateInitialization',
   'evaluateForeach', 'setScxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
-  'setScxmlProperty', 'stateMachineChanged', 'bindableStateMachine'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setScxmlProperty', 'stateMachineChanged', 'bindableStateMachine'. It can
+  be made from Python, in 1 way; see '__init__'. Qt's QScxmlDataModel is
+  abstract: as in C++, only an object of a class of a program built on it,
+  which writes every abstract method, is made.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +75,10 @@ class QScxmlDataModel(QObject):
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 27 functions Qt declares: 2 not a gap. Qt's
+  'QScxmlDataModel::QScxmlDataModel(QObject *parent)', with and without its
+  argument, has its ritual: the Cute++ class fills in every function Qt
+  leaves open.
 
   What to expect
   --------------
@@ -86,9 +94,17 @@ class QScxmlDataModel(QObject):
   - Qt tells when it has removed the C++ QScxmlDataModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScxmlDataModel that has no cute function yet,
-    '__init__', 'bindableStateMachine', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'bindableStateMachine' is written by hand (2026-12-04): it gives the
+    cute 'QBindable' of the property 'stateMachine'.
+  - A class of a program built on QScxmlDataModel writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Each function evaluating an id, as 'evaluateToBool(self, id)', is
+    handed the id alone: Qt's 'bool *ok' is a number it gives back after
+    its result, '(result, ok)', or alone where Qt's function gives
+    nothing, as 'evaluateToVoid' does. It is written where Qt handed a
+    place for it, and nowhere where Qt handed none. See
+    'CuteMixin._writeReferences'. (By hand, 2026-12-12: these were left
+    out before, though the Cute++ class hands Qt's 'bool *ok' over.)
   """
 
   #  The classes Qt writes inside QScxmlDataModel, each a class in here as in
@@ -136,6 +152,13 @@ class QScxmlDataModel(QObject):
       or memory to fill as a memoryview for the call alone; a number Qt takes
       back through its address it gives back after its result. See
       'CuteMixin._turnHanded'.
+    - 'run' runs the body Qt hands a data model's 'evaluateForeach' once,
+      and gives back 'ok' (by hand, 2026-12-12), so a data model of Python
+      runs Qt's loop body for each item, as one of C++ does.
+    - Qt's QScxmlDataModel::ForeachLoopBody is abstract, and so is this
+      class: '__init__' makes no object of a class that leaves 'run'
+      unwritten, this one included, with 'MissingImplementation' (by hand,
+      2026-12-12), as C++ makes none.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,17 +172,6 @@ class QScxmlDataModel(QObject):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QScxmlDataModel::ForeachLoopBody'
-
-    #  The functions Qt calls itself that QScxmlDataModel::ForeachLoopBody is
-    #  the first to declare and that cannot be handed to Python yet, each as
-    #  Qt declares it. A class of a program that writes one of them anew is
-    #  refused, since Qt would never call what it wrote; see
-    #  'CuteMixin._refuseLeftOut'.
-    __virtual_left_out__ = {
-        'run': (
-            'void QScxmlDataModel::ForeachLoopBody::run(bool *)',
-        ),
-    }
 
     #  A C++ QScxmlDataModel::ForeachLoopBody Python makes is of a Cute++
     #  class, in which Python can take functions over. This ritual hands one
@@ -215,9 +227,26 @@ class QScxmlDataModel(QObject):
       'QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()', which is called
       at the first use.
 
+      The class is abstract: only a class of a program built on it, which
+      writes 'run', is made. 'run' is no worktoy '@abstract' (see its
+      docstring), so a class leaving it unwritten, this one included, is
+      refused here, as worktoy refuses one leaving an abstract method
+      unwritten. Written by hand on 2026-12-12.
+
       Qt's own words:
       https://doc.qt.io/qt-6/qscxmldatamodel-foreachloopbody.html
+
+      Raises
+      ------
+
+      MissingImplementation
+        The class leaves 'run' unwritten. C++ makes no object of an
+        abstract class, and Qt would run nothing for the body.
       """
+      from worktoy.waitaminute.meta import MissingImplementation
+      written, _ = self._findWritten()
+      if not any(self._wroteItself(one, 'run') for one in written):
+        raise MissingImplementation(type(self), 'run')
       #  QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()
       self._noteCreation(
           QScxmlDataModel.ForeachLoopBody, lambda: Rituals.callFrom(
@@ -244,13 +273,21 @@ class QScxmlDataModel(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @abstract
     def run(self) -> bool:
       """
-      Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)', an
-      abstract method: a class built on QScxmlDataModel.ForeachLoopBody
-      writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-      object of a class that leaves it unwritten.
+      Calls Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)': runs
+      the body of the loop once, for the item the data model set, and gives
+      back 'ok', which the body writes, as Qt's own does: whether every
+      instruction of it ran. Written by hand on 2026-12-12, on the ritual
+      RitualGenerator writes: a data model of Python calls it from its
+      'evaluateForeach', once for each item, as one of C++ does.
+
+      In Qt it is an abstract method: a class of a program built on
+      QScxmlDataModel.ForeachLoopBody writes it, and Qt calls what it
+      wrote, in this shape, 'run(self)' giving back 'ok'. It is no worktoy
+      '@abstract', which would run nothing for the body Qt hands a data
+      model; '__init__' refuses a class that leaves it unwritten all the
+      same, with 'MissingImplementation'.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qscxmldatamodel-foreachloopbody.html#run
@@ -259,9 +296,30 @@ class QScxmlDataModel(QObject):
       -------
 
       bool
-        The number Qt takes back for 'ok', written nowhere where Qt hands no
-        place for it.
+        What the body wrote into 'ok'; True where it wrote nothing, as Qt's
+        own body starts from True.
+
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QScxmlDataModel.ForeachLoopBody, as 'super().run()': Qt has no 'run'
+        of its own to run.
       """
+      #  void QScxmlDataModel::ForeachLoopBody::run(bool *ok)
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QScxmlDataModel::ForeachLoopBody has no 'run' of
+        its own: it is an abstract method, which '%s' writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      #  The body writes 'ok' here, while 'ok' is here.
+      ok = ctypes.c_bool(True)
+      self.uglySide.call(
+          'ritual_ZN15QScxmlDataModel15ForeachLoopBody3runEPb',
+          ctypes.addressof(ok),
+      )
+      return ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,48 +415,6 @@ class QScxmlDataModel(QObject):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlDataModel'
-
-  #  The functions Qt calls itself that QScxmlDataModel is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'evaluateToString': (
-          'QString '
-          'QScxmlDataModel::evaluateToString(QScxmlExecutableContent::Evalu'
-          'atorId, bool *)',
-      ),
-      'evaluateToBool': (
-          'bool '
-          'QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::Evaluat'
-          'orId, bool *)',
-      ),
-      'evaluateToVariant': (
-          'QVariant '
-          'QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::Eval'
-          'uatorId, bool *)',
-      ),
-      'evaluateToVoid': (
-          'void '
-          'QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::Evaluat'
-          'orId, bool *)',
-      ),
-      'evaluateAssignment': (
-          'void '
-          'QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::Eva'
-          'luatorId, bool *)',
-      ),
-      'evaluateInitialization': (
-          'void '
-          'QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent:'
-          ':EvaluatorId, bool *)',
-      ),
-      'evaluateForeach': (
-          'void '
-          'QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::Evalua'
-          'torId, bool *, ForeachLoopBody *)',
-      ),
-  }
 
   #  The functions Qt calls itself that QScxmlDataModel is the first to
   #  declare. A class of a program built on it can write one anew, and Qt

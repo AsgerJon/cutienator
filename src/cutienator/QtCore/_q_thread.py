@@ -5,8 +5,9 @@ QThread binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save 'wait',
-#  written by hand on 2026-12-03, and 'create', written by hand on 2026-12-06
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'started', 'finished', written by hand on 2026-12-03, and 'create',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -16,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from . import QObject
 
@@ -760,21 +761,25 @@ class QThread(QObject):
 
   def started(self) -> None:
     """
-    Calls Qt's 'void QThread::started(QPrivateSignal a0)'.
+    Qt's 'void QThread::started(QPrivateSignal a0)': an eldritch signal. C++
+    lets the class alone emit it, so no ritual does; emitting it from Python
+    goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#started
     """
-    #  void QThread::started(QPrivateSignal a0)
-    self.uglySide.call('ritual_ZN7QThread7startedENS_14QPrivateSignalE')
+    Signal.emitThroughMeta(self, 'started')
 
   def finished(self) -> None:
     """
-    Calls Qt's 'void QThread::finished(QPrivateSignal a0)'.
+    Qt's 'void QThread::finished(QPrivateSignal a0)': an eldritch signal. C++
+    lets the class alone emit it, so no ritual does; emitting it from Python
+    goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
 
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#finished
     """
-    #  void QThread::finished(QPrivateSignal a0)
-    self.uglySide.call('ritual_ZN7QThread8finishedENS_14QPrivateSignalE')
+    Signal.emitThroughMeta(self, 'finished')
 
   def run(self) -> None:
     """

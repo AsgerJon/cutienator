@@ -3,10 +3,12 @@
   python count_stubs.py OUT [DETAIL]
 
 OUT is the folder holding the parts (QtCore, QtGui, ...). Each stub is
-a staticmethod whose body raises NotImplementedError; each function of
-Qt its docstring names counts once, by the reason after its colon.
-Public and private go by the class heading ('Qt means X to be private').
-Names: each 'def' that is not a dunder helper counts, as the earlier
+a staticmethod whose body raises NotImplementedError, in a class of the
+file or in a class inside one, however deep, as
+'QMetaObject.SuperData.link'; each function of Qt its docstring names
+counts once, by the reason after its colon. Public and private go by
+the class heading ('Qt means X to be private'). Names: each name a
+'def' at any indent gives, once in a file, counts, as the earlier
 counting did roughly. DETAIL, when given, is a file to write each
 stubbed function line into, as 'pub|priv<TAB>reason group<TAB>
 part/file<TAB>info'.
@@ -17,11 +19,15 @@ import collections
 import os
 import re
 import sys
+from typing import Optional, TextIO
 
-DEF = re.compile(r'^  def (\w+)\(', re.M)
+DEF = re.compile(r'^ +def (\w+)\(', re.M)
+#  A stub at the indent of any class, the 'def' at that of its decorator:
+#  one of a class inside another is indented further.
 STUB = re.compile(
-    r'^  @staticmethod\n  def (\w+)\(\*__, \*\*_\) -> Never:\n'
-    r'    """(.*?)"""', re.M | re.S)
+    r'^(?P<indent> +)@staticmethod\n'
+    r'(?P=indent)def (?P<name>\w+)\(\*__, \*\*_\) -> Never:\n'
+    r' +"""(?P<doc>.*?)"""', re.M | re.S)
 ITEM = re.compile(r"Qt's '(.*?)': (.*?)\.(?=\s*(?:- )?Qt's '|\s*$)", re.S)
 
 REASON_GROUPS = [
@@ -49,8 +55,18 @@ def reasonGroupOf(reason: str) -> str:
 
 
 def main() -> None:
-  out = sys.argv[1]
+  """Counts the stubs of OUT, and writes DETAIL where it is given."""
   detail = open(sys.argv[2], 'w') if len(sys.argv) > 2 else None
+  try:
+    _count(sys.argv[1], detail)
+  finally:
+    if detail is not None:
+      detail.close()
+
+
+def _count(out: str, detail: Optional[TextIO]) -> None:
+  """Counts the stubs of the parts in 'out', and writes the line of
+  each stubbed function into 'detail' where it is given."""
   names = collections.Counter()
   stubs = {'pub': collections.Counter(), 'priv': collections.Counter()}
   for part in sorted(os.listdir(out)):
@@ -64,15 +80,19 @@ def main() -> None:
         text = file.read()
       side = 'priv' if 'Qt means ' in text[:1500] else 'pub'
       names[side] += len(set(DEF.findall(text)))
-      for name, doc in STUB.findall(text):
-        doc = ' '.join(doc.split())
+      for stub in STUB.finditer(text):
+        doc = ' '.join(stub.group('doc').split())
         if doc.startswith('- '):
           doc = doc[2:]
         items = re.split(r" - (?=Qt's ')", doc)
         for item in items:
           found = re.match(r"Qt's '(.*?)': (.*)$", item)
           if found is None:
-            continue
+            #  A stub said otherwise would not be counted at all.
+            infoSpec = """The stub '%s' of '%s/%s' names no function of
+            Qt as "Qt's 'function': reason": %s"""
+            info = infoSpec % (stub.group('name'), part, stem, item[:300])
+            raise ValueError(' '.join(info.split()))
           reason = found.group(2)
           group = reasonGroupOf(reason)
           stubs[side][group] += 1

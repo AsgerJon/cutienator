@@ -170,6 +170,10 @@ class NumberExpert(TypeExpert):
     return taken, name, (passing['word'], 'number', '')
 
   def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
-    """The number Python gives is what goes back."""
+    """The number Python gives is what goes back. A function giving a
+    reference to the number it keeps, as 'const int &', cannot give one
+    made for the call: Qt would read it after it is gone."""
+    if '&' in written:
+      return None
     given = self._findOwnType(written, giving)
     return given, (giving['word'], 'number', ''), 'cuteGiven'

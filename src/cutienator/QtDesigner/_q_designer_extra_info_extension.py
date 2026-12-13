@@ -4,7 +4,9 @@ QDesignerExtraInfoExtension binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', written by hand on 2026-12-12 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -56,6 +58,19 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerExtraInfoExtension.
+  - A class of a program built on QDesignerExtraInfoExtension cannot write
+    anew 'saveUiExtraInfo', 'loadUiExtraInfo', 'saveWidgetExtraInfo' or
+    'loadWidgetExtraInfo', and is refused when it does, as
+    '__virtual_left_out__' says: each takes a 'DomUI' or a 'DomWidget',
+    the XML of a .ui file, classes of Qt's private header 'ui4_p.h', which
+    Qt keeps out of its public API, and cutienator covers that alone,
+    since 2026-12-08. On an object Python made, each gives Qt 'False': no
+    extra information saved or loaded. The Cute++ class takes a Python
+    function for each, handing the Dom object as its address. Two roads
+    would cover them, neither taken: the Dom object as its address, a
+    whole number, as a Vulkan handle is one, 'memory' in
+    '__virtual_functions__', which a Python function could not read; or
+    cute Dom classes on 'ui4_p.h', which Qt's public API alone rules out.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

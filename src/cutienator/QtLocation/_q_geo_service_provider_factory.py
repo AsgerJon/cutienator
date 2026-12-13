@@ -5,7 +5,10 @@ QGeoServiceProviderFactory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtLocation/qgeoserviceproviderfactory.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__virtual_functions__', '__virtual_left_out__', written by
+#  hand on 2026-12-12 (the creating functions of the geocoding, routing and
+#  place engines among the virtual functions, and the one of the mapping
+#  engine alone left out) and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -85,6 +88,24 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoServiceProviderFactory back gives a copy the
     ritual made for Python, in a new cute QGeoServiceProviderFactory.
+  - A class of a program built on QGeoServiceProviderFactory may write
+    'createGeocodingManagerEngine', 'createRoutingManagerEngine' and
+    'createPlaceManagerEngine' anew, in the shape of the cute function of
+    each name: 'parameters', a QMap[str, QVariant] standing at Qt's own map,
+    read for the call alone; 'error', the address of Qt's
+    'QGeoServiceProvider::Error' as an int, None for none; 'errorString',
+    the QString standing at Qt's own, None for none. Qt calls what it
+    wrote, and takes the engine it gives back, a new one or None: Python
+    lets go of it for good, as of any QObject handed to Qt by its address,
+    and its cute object lives as long as Qt has not removed it, so the
+    program need not hold it. Qt's QGeoServiceProvider hands it to the
+    manager it makes, QGeoCodingManager, QGeoRoutingManager or
+    QPlaceManager, which makes itself the parent of the engine and removes
+    it with itself. Written by hand on 2026-12-12.
+  - Such a class cannot write 'createMappingManagerEngine' anew, and is
+    refused when it does, as '__virtual_left_out__' says: it gives a
+    QGeoMappingManagerEngine, a class Qt keeps out of its public API, which
+    no cute class stands for. No road in Qt's public API covers it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,26 +129,12 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   #  first to declare and that cannot be handed to Python yet, each as Qt
   #  declares it. A class of a program that writes one of them anew is
   #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
+  #  'CuteMixin._refuseLeftOut'. Written by hand on 2026-12-12: what is left
+  #  gives a QGeoMappingManagerEngine, which Qt keeps out of its public API.
   __virtual_left_out__ = {
-      'createGeocodingManagerEngine': (
-          'QGeoCodingManagerEngine '
-          '*QGeoServiceProviderFactory::createGeocodingManagerEngine(const '
-          'QVariantMap &, QGeoServiceProvider::Error *, QString *) const',
-      ),
       'createMappingManagerEngine': (
           'QGeoMappingManagerEngine '
           '*QGeoServiceProviderFactory::createMappingManagerEngine(const '
-          'QVariantMap &, QGeoServiceProvider::Error *, QString *) const',
-      ),
-      'createRoutingManagerEngine': (
-          'QGeoRoutingManagerEngine '
-          '*QGeoServiceProviderFactory::createRoutingManagerEngine(const '
-          'QVariantMap &, QGeoServiceProvider::Error *, QString *) const',
-      ),
-      'createPlaceManagerEngine': (
-          'QPlaceManagerEngine '
-          '*QGeoServiceProviderFactory::createPlaceManagerEngine(const '
           'QVariantMap &, QGeoServiceProvider::Error *, QString *) const',
       ),
   }
@@ -135,8 +142,40 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   #  The functions Qt calls itself that QGeoServiceProviderFactory is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
-  #  by, what it gives, and what it takes.
+  #  by, what it gives, and what it takes. The three creating functions
+  #  written by hand on 2026-12-12, each in the shape of its cute function:
+  #  the error by its address, as an int.
   __virtual_functions__ = {
+      'createGeocodingManagerEngine': (
+          ('_ZNK26QGeoServiceProviderFactory28createGeocodingManagerEngine'
+           'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+           ('address', 'address', 'QtLocation:QGeoCodingManagerEngine'),
+           (
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtCore:QString'),
+           )),
+      ),
+      'createRoutingManagerEngine': (
+          ('_ZNK26QGeoServiceProviderFactory26createRoutingManagerEngineER'
+           'K4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+           ('address', 'address', 'QtLocation:QGeoRoutingManagerEngine'),
+           (
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtCore:QString'),
+           )),
+      ),
+      'createPlaceManagerEngine': (
+          ('_ZNK26QGeoServiceProviderFactory24createPlaceManagerEngineERK4'
+           'QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+           ('address', 'address', 'QtLocation:QPlaceManagerEngine'),
+           (
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtCore:QString'),
+           )),
+      ),
       'setQmlEngine': (
           ('_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine',
            ('nothing', 'nothing', ''),

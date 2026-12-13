@@ -97,6 +97,36 @@
     "ritual_list_meta_type_QVersionNumber": ["address"],
     "ritual_list_meta_sequence_QVersionNumber": ["address"],
     "ritual_map_meta_type_QMap_QString_QVersionNumber": ["address"],
-    "ritual_map_meta_association_QMap_QString_QVersionNumber": ["address"]
+    "ritual_map_meta_association_QMap_QString_QVersionNumber": ["address"],
+    "ritual_cute_version_number_reverse_iterator_at": [
+      "int", "address", "long long"
+    ],
+    "ritual_cute_version_number_reverse_iterator_minus": [
+      "long long", "address", "address"
+    ],
+    "ritual_cute_version_number_reverse_iterator_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_version_number_reverse_iterator_step": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_cute_version_number_reverse_iterator_plus": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_version_number_iterator_at": [
+      "int", "address", "long long"
+    ],
+    "ritual_cute_version_number_iterator_minus": [
+      "long long", "address", "address"
+    ],
+    "ritual_cute_version_number_iterator_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_version_number_iterator_step": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_cute_version_number_iterator_plus": [
+      "address", "address", "long long"
+    ]
   }
 }

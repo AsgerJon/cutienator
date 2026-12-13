@@ -4,7 +4,9 @@ QAccessibleObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qaccessibleobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qaccessibleobject.h, Qt 6.12.0. Changes made here are lost, save
+#  '__virtual_left_out__', '__doc__', written by hand on 2026-12-12 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -67,6 +69,12 @@ class QAccessibleObject(QAccessibleInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleObject.
+  - A class of a program built on QAccessibleObject, or on
+    QAccessibleApplication, QAccessibleWidget or QAccessibleWidgetV2, that
+    writes 'relations' anew is refused with 'NotImplementedError' before its
+    C++ object is made: their Cute++ classes do not take the function, which
+    QAccessibleInterface hands to Python, so Qt would never call what it
+    wrote; see '__virtual_left_out__'. Written by hand on 2026-12-12.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,6 +93,22 @@ class QAccessibleObject(QAccessibleInterface):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleObject'
+
+  #  The functions Qt calls itself that a class built on QAccessibleObject
+  #  cannot hand to Python yet, each as Qt declares it. A class of a program
+  #  that writes one of them anew is refused, since Qt would never call what
+  #  it wrote; see 'CuteMixin._refuseLeftOut', which reads this table along
+  #  the classes the program's is built on, so for QAccessibleApplication,
+  #  QAccessibleWidget and QAccessibleWidgetV2 too. Written by hand on
+  #  2026-12-12: QAccessibleInterface hands 'relations' to Python, and the
+  #  Cute++ classes of these four do not take it.
+  __virtual_left_out__ = {
+      'relations': (
+          'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> '
+          'QAccessibleInterface::relations(QAccessible::Relation match) '
+          'const',
+      ),
+  }
 
   #  Fallback Variables
 

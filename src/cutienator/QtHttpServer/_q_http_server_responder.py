@@ -5,7 +5,8 @@ QHttpServerResponder binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtHttpServer/qhttpserverresponder.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', '__doc__', written by hand on 2026-12-12 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,6 +16,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..QtNetwork import QHttpHeaders
 
@@ -48,19 +50,18 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHttpServerResponder that has a ritual and that
   Python can call so far, 7 names in all: 'swap', 'write', 'sendResponse',
   'writeBeginChunked', 'writeChunk', 'writeEndChunked', 'isResponseCanceled'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way, from a responder Qt handed a handler;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder
-    &&other)': takes a type Python has no way to hand over yet.
   - Qt's 'QHttpServerResponder
     &QHttpServerResponder::operator=(QHttpServerResponder &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHttpServerResponder::~QHttpServerResponder()': the destructor:
-    Python never removes a C++ QHttpServerResponder.
+    Python removes by it a QHttpServerResponder it made, and has no other use
+    for it.
 
   What has no ritual
   ------------------
@@ -70,17 +71,22 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QHttpServerResponder is created at the first use, not by
-    'QHttpServerResponder(...)'.
+  - The C++ QHttpServerResponder is created at once by
+    'QHttpServerResponder(other)', as the answer is taken over from 'other'
+    then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QHttpServerResponder.
-  - Each name of Qt's QHttpServerResponder that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Python never removes a C++ QHttpServerResponder Qt hands out. One Python
+    made by '__init__', taking over the answer of another, is Python's own,
+    and removed when its cute object goes. Written by hand on 2026-12-12.
+  - The responder '__init__' took the answer from holds nothing from then
+    on, and Qt would read through nothing in every function of it. So a call
+    on it, and handing it to a function, raises 'RuntimeError', and nothing
+    reaches C++. That holds for 'swap' too, on either side of it, though Qt
+    only swaps two pointers there. Written by hand on 2026-12-12.
   """
 
   #  The enums Qt writes inside QHttpServerResponder, each a class in here as
@@ -207,16 +213,57 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QHttpServerResponder) -> None:
     """
-    Qt's 'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder
-    &&other)': takes a type Python has no way to hand over yet.
+    Makes a QHttpServerResponder by Qt's
+    'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder
+    &&other)': the new one takes over the answer 'other' was to give, as
+    'std::move(responder)' does in C++, so that a handler can answer after
+    it has returned. Written by hand on 2026-12-12, on the ritual
+    RitualGenerator writes, which makes the new one on the heap.
+
+    The C++ object is made at once, and 'other' is left as C++ leaves a
+    QHttpServerResponder moved from: it holds nothing, and Qt would read
+    through nothing in every function of it. So from then on a call on
+    'other', and handing it to a function, 'swap' among them, raises
+    RuntimeError before anything reaches C++; see 'Ugly.setEmptied'. Its
+    empty C++ object stays whose it was, and is removed where Python owned
+    it. The new one is Python's own, removed by Qt's destructor when the cute
+    object goes, which tells Qt the answer is done: write the answer before
+    letting go of it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponder.html#QHttpServerResponder
+
+    Parameters
+    ----------
+
+    other : QHttpServerResponder
+      The responder Qt handed a handler, passed on as the address of its
+      C++ object, which Qt empties and does not keep.
+
+    Raises
+    ------
+
+    RuntimeError
+      'other' holds nothing any more: another responder took its answer
+      over before.
     """
-    raise NotImplementedError(
-        "'QHttpServerResponder.__init__' has no cute function yet. Qt's "
-        "'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder "
-        "&&other)': takes a type Python has no way to hand over yet.")
+    #  QHttpServerResponder::QHttpServerResponder(QHttpServerResponder
+    #      &&other)
+    self._noteCreation(QHttpServerResponder, lambda: Rituals.callFrom(
+        'QtHttpServer', 'ritual_ZN20QHttpServerResponderC1EOS_',
+        self._valueOf(other),
+    ))
+    #  Made at once, as the move takes the answer from 'other' now, and
+    #  made Python's own here: the class names no '__delete_ritual__', since
+    #  a responder Qt hands a handler is Qt's.
+    #  QHttpServerResponder::~QHttpServerResponder()
+    self.uglySide.setDeleteRitual('ritual_ZN20QHttpServerResponderD1Ev')
+    other.uglySide.setEmptied(
+        "it was moved from by 'QHttpServerResponder(other)', and the one "
+        "made then gives the answer")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

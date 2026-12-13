@@ -4,7 +4,12 @@ QScxmlCompiler binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlcompiler.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlcompiler.h, Qt 6.12.0. Changes made here are lost, save
+#  'Loader.__doc__', 'Loader.__virtual_functions__', 'Loader.load', written
+#  by hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Taken out by hand on 2026-12-12: 'Loader.__virtual_left_out__', which
+#  held 'load' alone, now among the virtual functions: the 'QStringList
+#  *errors' Qt hands it is a cute QList[str] standing on Qt's own list.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -101,6 +106,15 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QScxmlCompiler::Loader.
+    - A class of a program built on QScxmlCompiler::Loader writes 'load' in
+      the shape of the cute function of the name, 'load(self, name,
+      baseDir, errors)', and Qt calls it for each file a document names,
+      as the 'src' of an '<invoke>' or a '<script>'. 'errors' is a cute
+      'QList[str]' standing on the list Qt hands the function, None where
+      Qt hands none: what the function appends to it Qt reads as errors
+      once the function returns. It is Qt's for the call alone, so a
+      program keeps a copy of it, never the list itself. (By hand,
+      2026-12-12: 'load' was left out before.)
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,14 +135,20 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     __take_ritual__ = 'ritual_take_QScxmlCompiler_Loader'
 
     #  The functions Qt calls itself that QScxmlCompiler::Loader is the first
-    #  to declare and that cannot be handed to Python yet, each as Qt
-    #  declares it. A class of a program that writes one of them anew is
-    #  refused, since Qt would never call what it wrote; see
-    #  'CuteMixin._refuseLeftOut'.
-    __virtual_left_out__ = {
+    #  to declare. A class of a program built on it can write one anew, and
+    #  Qt then calls that. For each name: the key C++ knows the function by,
+    #  what it gives, and what it takes. Written by hand on 2026-12-12: the
+    #  'QStringList *errors' of 'load' is handed as the cute QList[str]
+    #  standing on Qt's own list, which the function appends its errors to.
+    __virtual_functions__ = {
         'load': (
-            'QByteArray QScxmlCompiler::Loader::load(const QString &, '
-            'const QString &, QStringList *)',
+            ('_ZN14QScxmlCompiler6Loader4loadERK7QStringS3_P5QListIS1_E',
+             ('address', 'value', 'QtCore:QByteArray'),
+             (
+                 ('address', 'text', ''),
+                 ('address', 'text', ''),
+                 ('address', 'list', 'QList|text'),
+             )),
         ),
     }
 
@@ -194,21 +214,22 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(str, str, int)
+    @overload(str, str, QList[str])
     @overload(str, str, NoneType)
     @abstract
     def load(
         self,
         name: str,
         baseDir: str,
-        errors: Optional[int],
+        errors: Optional[QList[str]],
     ) -> QByteArray:
       """
       Qt's 'QByteArray QScxmlCompiler::Loader::load(const QString &name,
       const QString &baseDir, QStringList *errors)', an abstract method: a
       class built on QScxmlCompiler.Loader writes it, and Qt calls what it
       wrote. worktoy's '@abstract' makes no object of a class that leaves it
-      unwritten.
+      unwritten. Written by hand on 2026-12-12: 'errors' is the cute
+      QList[str] standing on the list Qt hands, see '__virtual_functions__'.
 
       Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler-loader.html#load
 
@@ -216,20 +237,25 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
       ----------
 
       name : str
-        Passed on as it is: a QString is made of it for the call.
+        The name of the file the document names, as its 'src' has it.
 
       baseDir : str
-        Passed on as it is: a QString is made of it for the call.
+        The folder of the document being compiled, '' where it has no file
+        name.
 
-      errors : Optional[int]
-        The address of a 'QStringList', which no cute class stands for, as a
-        number: an int, passed on as it is. None is passed on as no address.
+      errors : Optional[QList[str]]
+        The cute QList[str] standing on the 'QStringList' Qt hands the
+        function, for the call alone: each text appended to it is an error
+        Qt reports for the file, and the file counts as not loaded when
+        any is there. None where Qt hands no list.
 
       Returns
       -------
 
       QByteArray
-        A new cute QByteArray around the copy Qt gave back. Python owns it.
+        What the file holds, which Qt compiles, as a QByteArray: anything
+        else, 'bytes' among it, is refused with TypeError where Python
+        called Qt, so 'QByteArray(data)' is given in its place.
       """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

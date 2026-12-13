@@ -335,7 +335,7 @@ class TestLedgerByHandMatrix3x3(BaseTest):
     """A new QTextureMaterial has the identity as its texture
     transform."""
     from cutienator.QtGui import QMatrix3x3
-    from cutienator.Qt3DExtras import Qt3DExtras
+    from cutienator import Qt3DExtras
     material = self._orSkip(Qt3DExtras.QTextureMaterial)
     transform = material.textureTransform()
     self.assertIsInstance(transform, QMatrix3x3)
@@ -345,7 +345,7 @@ class TestLedgerByHandMatrix3x3(BaseTest):
     """The texture transform set is the one read back; anything but a
     QMatrix3x3 refused."""
     from cutienator.QtGui import QMatrix3x3
-    from cutienator.Qt3DExtras import Qt3DExtras
+    from cutienator import Qt3DExtras
     material = self._orSkip(Qt3DExtras.QTextureMaterial)
     wanted = self._orSkip(lambda: QMatrix3x3(ROWS).transposed())
     material.setTextureTransform(wanted)
@@ -358,7 +358,7 @@ class TestLedgerByHandMatrix3x3(BaseTest):
     """The signal hands a function connected to it a QMatrix3x3 of its
     own, when the transform is set and when it is emitted."""
     from cutienator.QtGui import QMatrix3x3
-    from cutienator.Qt3DExtras import Qt3DExtras
+    from cutienator import Qt3DExtras
     material = self._orSkip(Qt3DExtras.QTextureMaterial)
     seen = []
     material.textureTransformChanged.connect(
@@ -376,7 +376,7 @@ class TestLedgerByHandMatrix3x3(BaseTest):
     """A sprite grid with no texture has the identity as its texture
     transform."""
     from cutienator.QtGui import QMatrix3x3
-    from cutienator.Qt3DExtras import Qt3DExtras
+    from cutienator import Qt3DExtras
     grid = self._orSkip(Qt3DExtras.QSpriteGrid)
     transform = grid.textureTransform()
     self.assertIsInstance(transform, QMatrix3x3)
@@ -386,7 +386,7 @@ class TestLedgerByHandMatrix3x3(BaseTest):
     """The signal of QAbstractSpriteSheet hands a QMatrix3x3, when
     emitted from Python too; anything else is refused."""
     from cutienator.QtGui import QMatrix3x3
-    from cutienator.Qt3DExtras import Qt3DExtras
+    from cutienator import Qt3DExtras
     grid = self._orSkip(Qt3DExtras.QSpriteGrid)
     seen = []
     grid.textureTransformChanged.connect(lambda given: seen.append(given))

@@ -1,12 +1,14 @@
 """
 TestStubsByHandG01Qt3dcoreMore tests the stubs of Qt3DCore, Qt3DInput and
 Qt3DRender written by hand on 2026-12-06: the smart pointers of
-QAbstractAspect, QAspectJob, QTextureData and QTextureDataUpdate, the
-constructors of the events of Qt3DInput, and the std::vector of
-AbstractCollisionGathererFunctor.computeHits. They run against the real
+QAbstractAspect, QAspectJob, QTextureData and QTextureDataUpdate, and
+the constructors of the events of Qt3DInput. They run against the real
 target files. Where a check stands on a ritual the target files here do
 not have (one written by hand on 2026-12-06, or a part not installed
-here), it is skipped, saying so: the four horsemen build them.
+here), it is skipped, saying so: the four horsemen build them. The test
+of the std::vector of AbstractCollisionGathererFunctor.computeHits stood
+on Qt's private namespace Qt3DRender::Render, out since 2026-12-08: it
+is in archive/tests/removed_20261212.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -59,7 +61,7 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
   def test_single_shot_job_runs(self) -> None:
     """A job Python made runs once with the next frame, and Python holds
     it exactly as long as Qt does."""
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     ran = []
 
     class Job(Qt3DCore.QAspectJob):
@@ -100,7 +102,7 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
   def test_many_single_shot_jobs(self) -> None:
     """Many jobs over many frames, one of them scheduled twice: each
     runs as often as it was scheduled, and Python holds none after."""
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
     ran = []
 
     class Job(Qt3DCore.QAspectJob):
@@ -138,7 +140,7 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
 
   def test_dependencies_of_a_new_job(self) -> None:
     """A job Python made waits for nothing: an empty list."""
-    from cutienator.Qt3DCore import Qt3DCore
+    from cutienator import Qt3DCore
 
     class Job(Qt3DCore.QAspectJob):
       """A job of the program."""
@@ -154,7 +156,7 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
     copies."""
     from cutienator.QtCore import QEvent, QPoint, QPointF, Qt
     from cutienator.QtGui import QMouseEvent, QWheelEvent
-    from cutienator.Qt3DInput import Qt3DInput
+    from cutienator import Qt3DInput
     press = QMouseEvent(
         QEvent.Type.MouseButtonPress, QPointF(3.5, 4.5),
         Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton,
@@ -181,7 +183,7 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
   def test_texture_data_images(self) -> None:
     """Image data added is shared with Qt: 'imageData' gives the very
     cute objects, None for a pointer to none."""
-    from cutienator.Qt3DRender import Qt3DRender
+    from cutienator import Qt3DRender
     data = self._orSkip(lambda: Qt3DRender.QTextureData())
     self.assertEqual(self._orSkip(lambda: data.imageData()), [])
     image = Qt3DRender.QTextureImageData()
@@ -199,7 +201,7 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
 
   def test_texture_data_update_data(self) -> None:
     """'setData' shares the image data with Qt, as 'data' gives it."""
-    from cutienator.Qt3DRender import Qt3DRender
+    from cutienator import Qt3DRender
     update = Qt3DRender.QTextureDataUpdate()
     self.assertIsNone(self._orSkip(lambda: update.data()))
     image = Qt3DRender.QTextureImageData()
@@ -210,23 +212,3 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
     update.setData(Qt3DRender.QTextureImageData())
     gc.collect()
     self.assertEqual(update.data().width(), -1)
-
-  def test_compute_hits(self) -> None:
-    """Any iterable of entities; the hits are a list. What Qt refuses is
-    refused before C++."""
-    from cutienator.Qt3DRender import Qt3DRender
-    utils = Qt3DRender.Render.PickingUtils
-    mode = Qt3DRender.QPickingSettings.PickResultMode
-    gatherer = self._orSkip(lambda: utils.EntityCollisionGathererFunctor())
-    hits = self._orSkip(lambda: gatherer.computeHits([], mode.AllPicks))
-    self.assertEqual(hits, [])
-    self.assertEqual(gatherer.computeHits(iter(()), mode.NearestPick), [])
-    triangles = utils.TriangleCollisionGathererFunctor()
-    self.assertEqual(
-        triangles.computeHits((), mode.NearestPriorityPick), [])
-    with self.assertRaises(TypeException):
-      gatherer.computeHits(5, mode.AllPicks)
-    with self.assertRaises(TypeException):
-      gatherer.computeHits([1], mode.AllPicks)
-    with self.assertRaises(TypeException):
-      gatherer.computeHits([], 1)

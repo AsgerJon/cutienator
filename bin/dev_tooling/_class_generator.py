@@ -145,7 +145,10 @@ class ClassGenerator:
   - Each constructor of Qt is one '__init__', which notes what it was
     given. The C++ object is made at the first use. Qt's application,
     'QCoreApplication' and every class built on it, is made at once:
-    nearly every other object of Qt can only be made after it.
+    nearly every other object of Qt can only be made after it. So is
+    a QObject, which Qt watches, and an object Python removes that is
+    handed a cute object, a list, a map or memory, which C++ reads as
+    it is then; see 'ClassText._isMadeAtOnce'.
 
   What gets no function, though it has a ritual
   ---------------------------------------------
@@ -519,20 +522,51 @@ class ClassGenerator:
     """
     className = className or self.getClassName()
     #  A class written inside another has no file of its own: it stands
-    #  in the file of the outermost class around it.
-    return '_%s' % self.getStem(
-        self.getCuteName(className).getTopClassName())
+    #  in the file of the outermost class around it. A class Qt writes
+    #  inside a namespace is named without it: its file lies in the
+    #  package of that namespace, as '_q_entity' for
+    #  'Qt3DCore::QEntity'; see 'getSpaceFolders'.
+    topName = self.getCuteName(className).getTopClassName()
+    return '_%s' % self.getStem(topName.rpartition('::')[2])
+
+  def getSpaceFolders(self, className: Optional[str] = None) -> Tuple[
+      str, ...]:
+    """
+    Gives the folders of the package the file of a cute class lies in,
+    inside the folder of its part: those of the namespace Qt writes
+    the class in, as ('QQmlSA',) for 'QQmlSA::Binding' of
+    QtQmlCompiler, and none for a class of no namespace, or of the
+    namespace that has the name of its part, as 'Qt3DCore::QEntity';
+    see 'CuteName.getSpaceFolders'. Of the class being written when
+    none is named.
+    """
+    className = className or self.getClassName()
+    return CuteName.getSpaceFolders(
+        self.getPartName(className),
+        self.getCuteName(className).getSpaceName())
 
   def getClassFile(self) -> str:
     """
     Gives the full path of the file, as
-    '/some/folder/cutienator/QtCore/_q_size.py'.
+    '/some/folder/cutienator/QtCore/_q_size.py', or
+    '/some/folder/cutienator/QtQmlCompiler/QQmlSA/_binding.py' for a
+    class of a namespace.
 
     Found for you. Having the path does not mean the file is there;
     'write' makes it.
     """
     name = '%s.py' % self.getFileStem()
-    return os.path.join(self.getWorkFolder(), self.getPartName(), name)
+    return os.path.join(
+        self.getWorkFolder(), self.getPartName(), *self.getSpaceFolders(),
+        name)
+
+  def getModuleName(self, packageName: str = 'cutienator') -> str:
+    """Gives the file of the cute class as Python names it, as
+    'cutienator.QtCore._q_size' or
+    'cutienator.QtQmlCompiler.QQmlSA._binding'."""
+    return '.'.join((
+        packageName, self.getPartName(), *self.getSpaceFolders(),
+        self.getFileStem()))
 
   def getRitualGenerator(self, className: Optional[str] = None) -> Any:
     """
@@ -2188,6 +2222,7 @@ class ClassGenerator:
     """
     classFile = self.getClassFile()
     text = self.getWrittenText()
+    os.makedirs(os.path.dirname(classFile), exist_ok=True)
     with open(classFile, 'w') as file:
       file.write(text)
     return classFile
@@ -2231,6 +2266,7 @@ class ClassGenerator:
       self.__kept_meetings__ = (info[:300],)
     else:
       text = self.getStandInText(reason)
+    os.makedirs(os.path.dirname(classFile), exist_ok=True)
     with open(classFile, 'w') as file:
       file.write(text)
     return classFile
@@ -2348,7 +2384,8 @@ class ClassGenerator:
       return None
     #  The file of the class around a class Qt writes inside another.
     path = os.path.join(
-        folder, self.getPartName(), '%s.py' % self.getFileStem())
+        folder, self.getPartName(), *self.getSpaceFolders(),
+        '%s.py' % self.getFileStem())
     if not os.path.isfile(path):
       return None
     with open(path) as file:

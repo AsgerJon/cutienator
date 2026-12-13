@@ -35,6 +35,8 @@ class ParameterPanel(QScrollArea):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  The least height of the panel: room for two parameters.
+  LEAST_HEIGHT = 190
   EMPTY = ("A name in a line that is no variable and no function, as "
            "'a' in 'y = a*sin(x)', is a parameter: it gets a slider "
            "here, and can play.")
@@ -125,6 +127,7 @@ class ParameterPanel(QScrollArea):
     """An empty panel, with the buttons playing and stopping all."""
     super().__init__(parent)
     self.setWidgetResizable(True)
+    self.setMinimumHeight(self.LEAST_HEIGHT)
     self.setHorizontalScrollBarPolicy(
         Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
     holder = QWidget()

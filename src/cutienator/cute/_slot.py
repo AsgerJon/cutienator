@@ -4,7 +4,8 @@
 from __future__ import annotations
 
 import inspect
-from typing import TYPE_CHECKING
+import sys
+from typing import TYPE_CHECKING, ForwardRef
 
 from worktoy.core.sentinels import THIS
 from worktoy.waitaminute import TypeException
@@ -149,9 +150,44 @@ class Slot:
     raise TypeError(' '.join((infoSpec % (method,)).split()))
 
   @staticmethod
+  def readSignature(function: Callable) -> inspect.Signature:
+    """
+    Gives the signature of a function, its hints as they can be read
+    now. From Python 3.14 on, a module without 'from __future__ import
+    annotations' has its hints read when they are asked for, and
+    'inspect.signature' reads them all, raising NameError for a name not
+    made yet, as the class of a method while its class statement runs.
+    Such a hint is given as a 'ForwardRef' instead, which '_evalHint'
+    reads, as it reads a hint written as text.
+
+    Raises
+    ------
+
+    TypeError, ValueError
+      Python has no signature of the function, as 'inspect.signature'.
+    """
+    if sys.version_info >= (3, 14):
+      import annotationlib
+      return inspect.signature(
+          function, annotation_format=annotationlib.Format.FORWARDREF)
+    return inspect.signature(function)
+
+  @staticmethod
+  def hintText(hint: Any) -> Optional[str]:
+    """Gives the text of a hint not read yet, written as text or
+    given as a 'ForwardRef' of a name not made yet, see
+    'readSignature'; None for a hint read already."""
+    if isinstance(hint, str):
+      return hint
+    if isinstance(hint, ForwardRef):
+      return hint.__forward_arg__
+    return None
+
+  @staticmethod
   def _evalHint(hint: Any, space: dict, where: str) -> Any:
     """
-    Gives what a hint names, a hint written as text read in 'space'.
+    Gives what a hint names, a hint not read yet read in 'space'; see
+    'hintText'.
 
     Raises
     ------
@@ -159,13 +195,14 @@ class Slot:
     TypeError
       The hint cannot be read.
     """
-    if not isinstance(hint, str):
+    text = Slot.hintText(hint)
+    if text is None:
       return hint
     try:
-      return eval(hint, space)
+      return eval(text, space)
     except Exception as exception:
       infoSpec = """The hint '%s' of %s cannot be read: %s"""
-      info = infoSpec % (hint, where, exception)
+      info = infoSpec % (text, where, exception)
       raise TypeError(' '.join(info.split())) from exception
 
   @staticmethod
@@ -182,7 +219,7 @@ class Slot:
     """
     space = dict(getattr(function, '__globals__', {}))
     space.setdefault(owner.__name__, owner)
-    hint = inspect.signature(function).return_annotation
+    hint = Slot.readSignature(function).return_annotation
     if hint is inspect.Signature.empty:
       return None
     where = "what the slot '%s' gives back" % (function.__qualname__,)
@@ -203,7 +240,7 @@ class Slot:
     """
     space = dict(getattr(function, '__globals__', {}))
     space.setdefault(owner.__name__, owner)
-    parameters = [*inspect.signature(function).parameters.values()][1:]
+    parameters = [*Slot.readSignature(function).parameters.values()][1:]
     found = []  # type: List[Optional[type]]
     for parameter in parameters:
       if parameter.kind not in (parameter.POSITIONAL_ONLY,

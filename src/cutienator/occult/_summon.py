@@ -174,6 +174,13 @@ class Summon:
     as they are, so whatever runs in the place of 'clang++' there
     sees every word.
 
+    The program says what it says in English, whatever language the
+    machine is set to: 'LC_ALL' is 'C', 'LANGUAGE' is not set, and on
+    Windows 'VSLANG' is 1033, which Microsoft's 'link.exe' takes for
+    English. GNU's 'ld' says 'undefinierter Verweis auf' on a German
+    machine, and 'Exorcist.readLinkerRefusal' reads the English words
+    alone.
+
     Parameters
     ----------
 
@@ -213,9 +220,14 @@ class Summon:
           word = word.replace('\\', '\\\\').replace('"', '\\"')
           file.write('"%s"\n' % word)
       command = (command[0], '--rsp-quoting=posix', '@%s' % told)
+    environment = dict(os.environ, LC_ALL='C')
+    environment.pop('LANGUAGE', None)
+    if os.name == 'nt':
+      environment['VSLANG'] = '1033'
     try:
       with Summon.__program_slots__:
-        done = subprocess.run(command, capture_output=True, text=True)
+        done = subprocess.run(
+            command, capture_output=True, text=True, env=environment)
     except OSError as osError:
       infoSpec = """The system did not start the program '%s': %s"""
       raise RuntimeError(infoSpec % (command[0], osError)) from osError
@@ -246,6 +258,15 @@ class Summon:
   #  before what still fails is left out whole, or the join refused.
   __exorcism_rounds__ = 12
   __link_rounds__ = 12
+  #  What the left-out file of a build says it is, under 'about'; see
+  #  'getRecord'.
+  __left_out_about__ = (
+      "What 'Summon' left out of the target file beside this file,",
+      'because the compiler or the linker refused it on this',
+      'machine, and why. Each ritual left out raises',
+      'NotImplementedError when it is called; every other ritual is',
+      'in the target file.',
+  )
   __qt_header_folder__: Optional[str] = None
   __qt_shared_object_folder__: Optional[str] = None
   __qt_program_folder__: Optional[str] = None
@@ -568,20 +589,21 @@ class Summon:
       raise MissingVariable(self, '__target_file__', str)
     return self.__target_file__
 
-  def getQtSharedObjects(self, **kwargs) -> Paths:
+  def getQtSharedObjects(self) -> Paths:
     """
     Gives the Qt shared objects the target file will call into.
 
     Provided by you, through 'setQtSharedObjects'. Nothing fills it in
     for you: the build does not work out which of Qt's files your C++
-    files use.
+    files use, and does not take none for an answer you did not give.
 
     Returns
     -------
 
     Paths
       A 'Tuple[str, ...]' of full paths, in the order you gave them. It
-      is empty when you said the rituals call into nothing of Qt.
+      is empty when you said the rituals call into nothing of Qt, by
+      calling 'setQtSharedObjects' with no arguments.
 
     Raises
     ------
@@ -590,10 +612,7 @@ class Summon:
       'setQtSharedObjects' has not been called on this build.
     """
     if self.__qt_shared_objects__ is None:
-      if kwargs.get('_recursion', False):
-        raise RecursionError
-      self.setQtSharedObjects()
-      return self.getQtSharedObjects(_recursion=True)
+      raise MissingVariable(self, '__qt_shared_objects__', tuple)
     return self.__qt_shared_objects__
 
   def getStaticDependencies(self) -> Paths:
@@ -883,13 +902,7 @@ class Summon:
       it calls and why.
     """
     record = {
-        'about': [
-            "What 'Summon' left out of the target file beside this file,",
-            'because the compiler or the linker refused it on this',
-            'machine, and why. Each ritual left out raises',
-            'NotImplementedError when it is called; every other ritual is',
-            'in the target file.',
-        ],
+        'about': [*self.__left_out_about__],
         'common header': None,
         'ritual files': dict(),
     }
@@ -942,7 +955,29 @@ class Summon:
     raises 'NotImplementedError' with that reason when called, in this
     Python and in any later one, until a build of the part succeeds and
     writes the left-out file anew.
+
+    The target file an earlier build left is removed first, and so is
+    every other file beside the left-out file that it is the left-out
+    file of, as 'getLeftOutFileOf' names it, as the '.lib' a linker of
+    Windows writes beside a target file: 'Rituals' opens a target file
+    that is there, made of the ritual files as they were, and reads
+    'not built' only when there is none.
+
+    Raises
+    ------
+
+    OSError
+      A target file there could not be removed, as one open in this
+      Python on Windows. Nothing is written then.
     """
+    folder, ownName = os.path.split(os.path.abspath(leftOutFile))
+    if os.path.isdir(folder):
+      for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if name == ownName or not os.path.isfile(path):
+          continue
+        if os.path.basename(Summon.getLeftOutFileOf(path)) == ownName:
+          os.remove(path)
     record = dict()  # type: Dict[str, Any]
     if os.path.isfile(leftOutFile):
       with open(leftOutFile, encoding='utf-8') as file:
@@ -1631,6 +1666,28 @@ class Summon:
         exorcist.setRitualFile(ritualFile)
     return exorcist
 
+  @staticmethod
+  def _refuseUnplaced(ritualFile: str, compiledFile: str, said: str) -> None:
+    """
+    Raises when 'clang++' refused a file without naming a line of it,
+    as when a flag it is told is wrong, it was stopped, or it crashed:
+    nothing then says which ritual it comes from, and leaving one out
+    would blame one at random.
+
+    Raises
+    ------
+
+    RuntimeError
+      No error of what 'clang++' said names a line. What it said is
+      included, all of it.
+    """
+    if Exorcist.readCompilerErrors(said):
+      return
+    infoSpec = """'clang++' refused '%s', of the ritual file '%s', and
+    named no line of it, so no ritual of it can be left out for it."""
+    info = ' '.join((infoSpec % (compiledFile, ritualFile)).split())
+    raise RuntimeError('%s %s' % (info, said.strip()))
+
   def _findByTrial(
       self,
       ritualFile: str,
@@ -1651,6 +1708,13 @@ class Summon:
     Optional[Tuple[str, str, int, int]]
       The item, as 'Exorcist.getItems' gives it; None when leaving out
       all of them does not help either.
+
+    Raises
+    ------
+
+    RuntimeError
+      'clang++' refused a copy without naming a line of it; see
+      '_refuseUnplaced'.
     """
     copyFile = self.getExorcisedFile(ritualFile)
 
@@ -1660,6 +1724,8 @@ class Summon:
       said = self._compileCopy(ritualFile, copyFile)
       if said is None:
         return True
+      #  A refusal naming no line says nothing of what was left out.
+      self._refuseUnplaced(ritualFile, copyFile, said)
       return not exorcist.readBlame(said, copyFile, *items)[1]
 
     for wide in (False, True):
@@ -1715,44 +1781,60 @@ class Summon:
 
     RuntimeError
       'clang++' refused even the empty copy, as when a flag it is told
-      is wrong. What it said is included.
+      is wrong. Or it refused the file or a copy of it without naming a
+      line of it, as when it was stopped; see '_refuseUnplaced'. What
+      it said is included. The object file of the ritual file is then
+      removed.
     """
     copyFile = self.getExorcisedFile(ritualFile)
+    objectFile = self.getObjectFile(ritualFile)
     rounds = 0
-    while True:
-      if said is not None:
-        rounds += 1
-        if exorcist.getWholeReason() is not None:
-          infoSpec = """'clang++' refused the empty copy '%s' of the
-          ritual file '%s'."""
-          info = ' '.join((infoSpec % (copyFile, ritualFile)).split())
-          raise RuntimeError('%s %s' % (info, said))
-        blamed, unblamed = exorcist.readBlame(said, compiledFile)
-        errors = Exorcist.readCompilerErrors(said)
-        first = errors[0]['text'] if errors else said.strip()[-500:]
-        if rounds > self.__exorcism_rounds__:
-          exorcist.dropWhole(
-              'the compiler still refused the file on this machine after '
-              '%d rounds: %s' % (self.__exorcism_rounds__, first))
-        elif blamed:
-          for item, reason in blamed:
-            exorcist.drop(item, reason)
-        else:
-          found = self._findByTrial(ritualFile, exorcist)
-          if found is None:
+    try:
+      while True:
+        if said is not None:
+          rounds += 1
+          if exorcist.getWholeReason() is not None:
+            infoSpec = """'clang++' refused the empty copy '%s' of the
+            ritual file '%s'."""
+            info = ' '.join((infoSpec % (copyFile, ritualFile)).split())
+            raise RuntimeError('%s %s' % (info, said))
+          self._refuseUnplaced(ritualFile, compiledFile, said)
+          blamed, unblamed = exorcist.readBlame(said, compiledFile)
+          first = Exorcist.readCompilerErrors(said)[0]['text']
+          if rounds > self.__exorcism_rounds__:
             exorcist.dropWhole(
-                'the compiler refused the file on this machine at what '
-                'no ritual of it holds alone: %s' % first)
-          else:
-            exorcist.drop(found, (
-                'the compiler refused it on this machine, as compiling '
-                'the file without it showed: %s' % unblamed[0]))
-      with open(copyFile, 'w', encoding='utf-8') as file:
-        file.write(exorcist.getCopyText())
-      compiledFile = copyFile
-      said = self._compileCopy(ritualFile, copyFile)
-      if said is None:
-        return
+                'the compiler still refused the file on this machine after '
+                '%d rounds: %s' % (self.__exorcism_rounds__, first))
+          elif blamed:
+            for item, reason in blamed:
+              exorcist.drop(item, reason)
+          elif unblamed:
+            found = self._findByTrial(ritualFile, exorcist)
+            if found is None:
+              exorcist.dropWhole(
+                  'the compiler refused the file on this machine at what '
+                  'no ritual of it holds alone: %s' % first)
+            else:
+              exorcist.drop(found, (
+                  'the compiler refused it on this machine, as compiling '
+                  'the file without it showed: %s' % unblamed[0]))
+          #  Else each error lies in what is dropped already, of the
+          #  ritual file itself, which the copy leaves out: the copy is
+          #  compiled as it is.
+        with open(copyFile, 'w', encoding='utf-8') as file:
+          file.write(exorcist.getCopyText())
+        compiledFile = copyFile
+        said = self._compileCopy(ritualFile, copyFile)
+        if said is None:
+          return
+    except BaseException:
+      #  A trial compiled may have made the object file of a copy
+      #  without items no record drops, or the object file is of what
+      #  the Exorcist had before: it is no object file of the ritual
+      #  file, and the next build compiles it.
+      if os.path.isfile(objectFile):
+        os.remove(objectFile)
+      raise
 
   def _link(
       self,
@@ -1849,9 +1931,10 @@ class Summon:
       'clang++' or 'qmake6' is not installed.
 
     RuntimeError
-      'clang++' refused even an empty copy of a ritual file, or could
-      not join the object files for what no ritual file holds, as a Qt
-      shared object that is not there. Its own message is included.
+      'clang++' refused even an empty copy of a ritual file, or refused
+      a copy without naming a line of it, or could not join the object
+      files for what no ritual file holds, as a Qt shared object that
+      is not there. Its own message is included.
       Every ritual file it did compile keeps its object file.
     """
     ritualFiles = self.getRitualFiles()
@@ -1869,8 +1952,10 @@ class Summon:
     stale = self.getStaleRitualFiles()
     record = self.getRecord()
     #  The placeholder of an earlier build that failed as a whole says
-    #  nothing of this one; see 'writeNotBuilt'.
+    #  nothing of this one, nor what it said the file is; see
+    #  'writeNotBuilt'.
     record.pop('not built', None)
+    record['about'] = [*self.__left_out_about__]
     if len(stale) == len(ritualFiles):
       #  Every object file is made anew. Until all of them are, nothing
       #  says what the ones lying there were made with, and nothing of
@@ -1878,9 +1963,12 @@ class Summon:
       if os.path.isfile(toldFile):
         os.remove(toldFile)
       record['ritual files'] = dict()
-      record['common header'] = None
     for ritualFile in stale:
       record['ritual files'].pop(self._getRecordKey(ritualFile), None)
+    if stale:
+      #  The common header is precompiled anew: what 'clang++' said of
+      #  it before is of the common header of an earlier build.
+      record['common header'] = None
     exorcists = dict()  # type: Dict[str, Exorcist]
     self.__without_precompiled__ = False
     try:

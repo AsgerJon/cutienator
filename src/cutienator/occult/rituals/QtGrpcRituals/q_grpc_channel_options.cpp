@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGrpc/qgrpcchanneloptions.h, Qt 6.12.0. Changes made here are lost.
+//  Changed by hand on 2026-12-12 and kept by hand, see
+//  bin/dev_tooling/by_hand.txt: ritual_ZNKR19QGrpcChannelOptions8metadataEv,
+//  ritual_ZNKR19QGrpcChannelOptions8metadataEN6QtGrpc12MultiValue_tE, each
+//  giving a copy of the map.
 #include <QtNetwork/qtnetworkglobal.h>
 #include <QtGrpc/qgrpcchanneloptions.h>
 #include <QtCore/qvariant.h>
@@ -102,10 +106,13 @@ QGrpcChannelOptions *ritual_ZN19QGrpcChannelOptions18setDeadlineTimeoutENSt6chro
 #if QT_DEPRECATED_SINCE(6, 13)
 //  const QHash<QByteArray, QByteArray> &QGrpcChannelOptions::metadata()
 //      const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QHash<QByteArray, QByteArray> *ritual_ZNKR19QGrpcChannelOptions8metadataEv(
     const QGrpcChannelOptions *self) {
-  return &(self->metadata());
+  return new QHash<QByteArray, QByteArray>(self->metadata());
 }
 #endif  // QT_DEPRECATED_SINCE(6, 13)
 
@@ -133,11 +140,14 @@ QGrpcChannelOptions *ritual_ZN19QGrpcChannelOptions11setMetadataEO5QHashI10QByte
 
 //  const QMultiHash<QByteArray, QByteArray>
 //      &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const
+//  By hand on 2026-12-12: a copy for Python, as the cute function takes
+//  what it is given as its own. The address of Qt's own map was given
+//  before, and Python freed it.
 extern "C" Q_DECL_EXPORT
 const QMultiHash<QByteArray, QByteArray> *ritual_ZNKR19QGrpcChannelOptions8metadataEN6QtGrpc12MultiValue_tE(
     const QGrpcChannelOptions *self,
     const QtGrpc::MultiValue_t *a0) {
-  return &(self->metadata(*a0));
+  return new QMultiHash<QByteArray, QByteArray>(self->metadata(*a0));
 }
 
 //  QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const

@@ -4,7 +4,9 @@ QColorSpace binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qcolorspace.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qcolorspace.h, Qt 6.12.0. Changes made here are lost, save
+#  'PrimaryPoints.fromPrimaries', 'PrimaryPoints.__doc__', written by hand
+#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,8 +22,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QDebug, QPointF
   from . import QColorTransform
 else:
@@ -176,18 +176,15 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QColorSpace::PrimaryPoints that has a ritual and
-    that Python can call so far, 1 name in all: 'isValid'. It can be made
-    from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QColorSpace::PrimaryPoints that Python can read are attributes, 4 in all:
-    'whitePoint', 'redPoint', 'greenPoint', 'bluePoint'; see the section
-    'NAMESPACE'.
+    that Python can call so far, 2 names in all: 'isValid', 'fromPrimaries'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QColorSpace::PrimaryPoints that Python can read are attributes, 4
+    in all: 'whitePoint', 'redPoint', 'greenPoint', 'bluePoint'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'PrimaryPoints QColorSpace::PrimaryPoints::fromPrimaries(Primaries
-      primaries)': names the enum 'QColorSpace::Primaries', whose class
-      cannot be named here.
     - Qt's 'QColorSpace::PrimaryPoints::~PrimaryPoints()': the destructor:
       Python removes its C++ QColorSpace::PrimaryPoints by it, and has no
       other use for it.
@@ -204,9 +201,12 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QColorSpace::PrimaryPoints back gives a copy the
       ritual made for Python, in a new cute QColorSpace::PrimaryPoints.
-    - Each name of Qt's QColorSpace::PrimaryPoints that has no cute function
-      yet, 'fromPrimaries', holds a function that raises
-      'NotImplementedError', and its docstring says why.
+    - Qt's 'fromPrimaries', which takes the enum 'QColorSpace.Primaries' of
+      the class this one is written inside, is written by hand: no signature
+      in here can name that enum while the class is being made, so the
+      function checks what it is handed itself, and refuses anything else
+      with 'TypeException', and 'Custom', which names no points, with
+      'ValueError'.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,18 +473,63 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
-    def fromPrimaries(*__, **_) -> Never:
+    def fromPrimaries(
+        primaries: QColorSpace.Primaries,
+    ) -> QColorSpace.PrimaryPoints:
       """
-      Qt's 'PrimaryPoints QColorSpace::PrimaryPoints::fromPrimaries(Primaries
-      primaries)': names the enum 'QColorSpace::Primaries', whose class
-      cannot be named here.
+      Calls Qt's 'PrimaryPoints QColorSpace::PrimaryPoints::fromPrimaries(
+      Primaries primaries)': the four points of a set of primaries Qt
+      knows by its name, as 'QColorSpace.PrimaryPoints.fromPrimaries(
+      QColorSpace.Primaries.SRgb)'. Written by hand: the enum is
+      'QColorSpace.Primaries', of the class this one is written inside,
+      which no signature in here can name while that class is being made,
+      so the function checks what it is handed itself, at the call.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcolorspace-primarypoints.html#fromPrimaries
+
+      Parameters
+      ----------
+
+      primaries : QColorSpace.Primaries
+        Passed on as its number. 'QColorSpace.Primaries.Custom' names no
+        points, and Qt's function has none to give for it (C++ marks the
+        place unreachable), so it is refused before C++.
+
+      Returns
+      -------
+
+      QColorSpace.PrimaryPoints
+        A new cute QColorSpace.PrimaryPoints around the copy Qt gave back.
+        Python owns it.
+
+      Raises
+      ------
+
+      TypeException
+        'primaries' is no member of 'QColorSpace.Primaries'.
+
+      ValueError
+        'primaries' is 'QColorSpace.Primaries.Custom'.
       """
-      raise NotImplementedError(
-          "'QColorSpace.PrimaryPoints.fromPrimaries' has no cute function "
-          "yet. Qt's 'PrimaryPoints "
-          "QColorSpace::PrimaryPoints::fromPrimaries(Primaries primaries)': "
-          "names the enum 'QColorSpace::Primaries', whose class cannot be "
-          "named here.")
+      if not isinstance(primaries, QColorSpace.Primaries):
+        raise TypeException('primaries', primaries, QColorSpace.Primaries)
+      if primaries is QColorSpace.Primaries.Custom:
+        infoSpec = """'QColorSpace.Primaries.Custom' names no points: Qt's
+        'fromPrimaries' gives the points of the primaries it knows by name
+        alone, and C++ marks the place of 'Custom' unreachable. Make the
+        points of custom primaries with 'QColorSpace.PrimaryPoints()' and
+        set them."""
+        raise ValueError(' '.join(infoSpec.split()))
+      #  PrimaryPoints QColorSpace::PrimaryPoints::fromPrimaries(Primaries
+      #      primaries)
+      address = Rituals.callFrom(
+          'QtGui',
+          'ritual_ZN11QColorSpace13PrimaryPoints13fromPrimariesENS_9Prima'
+          'riesE',
+          primaries.value,
+      )
+      return QColorSpace.PrimaryPoints._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

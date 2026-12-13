@@ -7,11 +7,15 @@ is no flags enum.
 from __future__ import annotations
 
 import pickle
+from typing import TYPE_CHECKING
 
 from worktoy.keenum import Kee
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteFlags, CuteJoin, CuteNum, DoorNumber
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class _Direction(CuteNum):
@@ -59,7 +63,8 @@ class TestCuteCuteNum(BaseTest):
     value of flags, give a join, never a plain number."""
     for other in (_Direction.Backward, _Rotation.Clockwise, _Option.Wide):
       with self.subTest(other=other):
-        for given in (_Direction.Forward | other, _Direction.Backward & other,
+        for given in (_Direction.Forward | other,
+                      _Direction.Backward & other,
                       _Direction.Backward ^ other):
           self.assertIs(type(given), CuteJoin)
         self.assertEqual((_Direction.Forward | other).value, 1)
@@ -91,6 +96,34 @@ class TestCuteCuteNum(BaseTest):
     for member in (_Direction.Backward, _Direction(7)):
       with self.subTest(member=member):
         self.assertIs(pickle.loads(pickle.dumps(member)), member)
+
+  def test_one_member_when_two_threads_make_it(self) -> None:
+    """Where a second thread asks for a new number between the first
+    thread's look in the record and its storing there, both are given
+    the member stored first: one number is still one member, owned by
+    its enum once."""
+
+    class _Race(CuteNum):
+      """An enum whose record of nameless members is swapped below."""
+      Only = Kee[int](1)
+
+    class Missed(dict):
+      """A record in which each look misses, as the look of a thread
+      does that runs before another stores the member."""
+
+      def __getitem__(self, number: int) -> Any:
+        raise KeyError(number)
+
+    type.__setattr__(_Race, '__nameless_members__',
+                     Missed(_Race.__nameless_members__))
+    first = _Race(40)
+    self.assertIs(_Race(40), first)
+    self.assertIs(_Race[40], first)
+    self.assertTrue(_Race.isNameless(first))
+    self.assertEqual(first.value, 40)
+    self.assertEqual(first.owners, (_Race,))
+    self.assertEqual(list(_Race), [_Race.Only])
+    self.assertIs(_Race(1), _Race.Only)
 
   def test_what_a_signature_takes_in_place_of_a_member(self) -> None:
     """A number of a member, or its name, is taken as the member; a door

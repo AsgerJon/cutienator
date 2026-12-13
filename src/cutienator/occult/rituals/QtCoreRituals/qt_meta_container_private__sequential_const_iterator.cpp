@@ -2,8 +2,11 @@
 //  QtCore/qmetasequence.h, Qt 6.12.0. Edited by hand on 2026-11-30: gives
 //  the move constructors of QIterator<QMetaSequence> and
 //  QConstIterator<QMetaSequence> on Windows, which Qt's library there does
-//  not export (see the block after the includes). Kept as it is when the
-//  generator runs again.
+//  not export (see the block after the includes). Edited by hand on
+//  2026-12-12: ritual_cute_meta_sequential_const_iterator_step and
+//  ritual_cute_meta_sequential_const_iterator_equal, for
+//  QtMetaContainerPrivate.SequentialConstIterator.__iter__. Kept as it is
+//  when the generator runs again.
 #include <QtCore/qmetasequence.h>
 #include <QtCore/qvariant.h>
 
@@ -89,6 +92,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QtMetaContainerPrivate_SequentialConstIterator__QtMetaContainerPrivate_SequentialConstIterator_pointer(
     QtMetaContainerPrivate::SequentialConstIterator::pointer *self) {
   delete self;
+}
+
+//  QConstIterator<QMetaSequence>
+//      &QConstIterator<QMetaSequence>::operator++(), written by hand on
+//  2026-12-12, for
+//  QtMetaContainerPrivate.SequentialConstIterator.__iter__: steps the
+//  iterator to the next element, by the public step of Qt's class it is
+//  built on, which asks the container's QMetaSequence.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_meta_sequential_const_iterator_step(
+    QtMetaContainerPrivate::SequentialConstIterator *self) {
+  ++*self;
+}
+
+//  bool QConstIterator<QMetaSequence>::operator==(const QConstIterator &o)
+//      const, written by hand on 2026-12-12, for
+//  QtMetaContainerPrivate.SequentialConstIterator.__iter__: whether the
+//  iterator stands where 'other' stands, the end its iterable gives, a
+//  QtMetaContainerPrivate::SequentialConstIterator or a
+//  QSequentialConstIterator: both are built on
+//  QConstIterator<QMetaSequence>, which compares them by the container's
+//  QMetaSequence.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_meta_sequential_const_iterator_equal(
+    const QtMetaContainerPrivate::SequentialConstIterator *self,
+    const QConstIterator<QMetaSequence> *other) {
+  return *self == *other;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

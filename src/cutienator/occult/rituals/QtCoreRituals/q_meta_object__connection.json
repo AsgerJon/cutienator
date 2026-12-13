@@ -2,7 +2,13 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCore/qobjectdefs.h, Qt 6.12.0. Edited by hand: see the ritual",
-    "file."
+    "file. The sigil of ritual_ZNK11QMetaObject10ConnectioncvMS0_PvEv,",
+    "Qt's 'operator RestrictedBool()', taken out by hand on 2026-12-12",
+    "and kept by hand: it gives a pointer to a member, an offset, where",
+    "the sigil said an address, so a connection to nothing read true;",
+    "Python asks ritual_cute_connection_is_connected instead. The ritual",
+    "itself was taken out of the ritual file the same day. See",
+    "bin/dev_tooling/by_hand.txt."
   ],
   "sigils": {
     "ritual_ZN11QMetaObject10ConnectionD1Ev": ["nothing", "address"],
@@ -11,7 +17,6 @@
     "ritual_ZN11QMetaObject10ConnectionaSERKS0_": [
       "address", "address", "address"
     ],
-    "ritual_ZNK11QMetaObject10ConnectioncvMS0_PvEv": ["address", "address"],
     "ritual_ZN11QMetaObject10ConnectionC1EOS0_": ["address", "address"],
     "ritual_ZN11QMetaObject10ConnectionaSEOS0_": [
       "address", "address", "address"

@@ -6,6 +6,7 @@ MetaCute provides the general 'metaclass' for the 'cutienator' library.
 from __future__ import annotations
 
 import sys
+import threading
 from types import FunctionType
 from typing import TYPE_CHECKING
 
@@ -13,7 +14,7 @@ from worktoy.dispatch import Dispatcher
 from worktoy.mcls import ABCMeta
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import CuteSpace
+from . import CuteSpace, EldritchError
 from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -133,8 +134,16 @@ class MetaCute(ABCMeta):
     cute class must not go by the name of a class of Qt.
   - A stand-in, which 'UnsupportedMeta' makes, is no cute class: a
     'WAIT' for its class waits on.
+  - A class of a program that writes anything but a 'Signal' of its own
+    at the name of a signal of Qt it inherits, as 'def finished(self)'
+    or a 'property' in a class built on 'QThread', is refused with
+    'TypeError', on the line of its class statement: it would stand in
+    the place of the signal.
   - One record of waiting fields serves every cute class in the
-    program, also the classes of a metaclass based on this one.
+    program, also the classes of a metaclass based on this one. It is
+    read and changed under one lock, so a waiting field noted in one
+    thread while its late class is made in another is bound all the
+    same.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,12 +187,16 @@ class MetaCute(ABCMeta):
 
   @staticmethod
   def _findPartPackage(module: str) -> Any:
-    """Gives the package of the part of Qt a module is a file of, as
-    'cutienator.QtCore' for 'cutienator.QtCore._q_object', once it is
-    brought in; None for a module of no part."""
+    """Gives the package a module of a part of Qt is a file of, once it
+    is brought in: the package of the part, as 'cutienator.QtCore' for
+    'cutienator.QtCore._q_object', or the package of a namespace inside
+    it, as 'cutienator.QtQmlCompiler.QQmlSA' for
+    'cutienator.QtQmlCompiler.QQmlSA._binding'. None for a module of no
+    part."""
     package = module.rpartition('.')[0]
-    root, _, partName = package.rpartition('.')
-    if root != 'cutienator' or not partName.startswith('Qt'):
+    words = package.split('.')
+    if len(words) < 2 or words[0] != 'cutienator' or (
+        not words[1].startswith('Qt')):
       return None
     return sys.modules.get(package, None)
 
@@ -199,6 +212,9 @@ class MetaCute(ABCMeta):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  'MetaCute.__call__' hands on to worktoy's, which calls the
+  #  '__class_call__' of a class that has one.
+  __chained_hooks__: tuple = ('__class_call__',)
 
   #  Fallback Variables
 
@@ -210,6 +226,11 @@ class MetaCute(ABCMeta):
   #  Every cute class made so far, by its late name; see
   #  '_getMadeClasses'.
   __made_classes__: Optional[Dict[str, type]] = None
+  #  Held while the record of waiting fields, or the table of the
+  #  classes made, is made, read or changed. A field noted after its
+  #  late class settled its fields would wait for good; see
+  #  '_noteFields' and '_settleFields'.
+  __fields_lock__ = threading.RLock()
 
   #  Public Variables
 
@@ -222,9 +243,10 @@ class MetaCute(ABCMeta):
   @classmethod
   def _getWaitingFields(mcls) -> Dict[str, List[WaitingField]]:
     """Gives the one record of waiting fields, making it if need be."""
-    if MetaCute.__waiting_fields__ is None:
-      MetaCute.__waiting_fields__ = dict()
-    return MetaCute.__waiting_fields__
+    with MetaCute.__fields_lock__:
+      if MetaCute.__waiting_fields__ is None:
+        MetaCute.__waiting_fields__ = dict()
+      return MetaCute.__waiting_fields__
 
   @classmethod
   def _getMadeClasses(mcls) -> Dict[str, type]:
@@ -236,9 +258,10 @@ class MetaCute(ABCMeta):
     placeholder for a name no class has, and wait for it from then on,
     and worktoy gives no lookup that does not wait.
     """
-    if MetaCute.__made_classes__ is None:
-      MetaCute.__made_classes__ = dict()
-    return MetaCute.__made_classes__
+    with MetaCute.__fields_lock__:
+      if MetaCute.__made_classes__ is None:
+        MetaCute.__made_classes__ = dict()
+      return MetaCute.__made_classes__
 
   @classmethod
   def getLateName(
@@ -253,7 +276,10 @@ class MetaCute(ABCMeta):
     names it by: for a class of the package of a part of Qt, as
     'cutienator.Qt3DCore', what the table of that package,
     '__late_names__', says for its file and its qualified name, as
-    'Qt3DCore.QEntity' for 'QEntity' of '_qt3_d_core__q_entity'; for
+    'Qt3DCore.QEntity' for 'QEntity' of '_q_entity'; for a class of the
+    package of a namespace inside a part, as
+    'cutienator.QtQmlCompiler.QQmlSA', what the table of that package
+    says, as 'QQmlSA.Binding' for 'Binding' of '_binding'; for
     any other class, and a class the table does not name, the name of
     its class statement.
 
@@ -273,7 +299,7 @@ class MetaCute(ABCMeta):
 
     module : str
       The module of the class, as
-      'cutienator.Qt3DCore._qt3_d_core__q_entity'.
+      'cutienator.Qt3DCore._q_entity'.
 
     qualname : str
       The qualified name of the class, as 'QEntity', or 'QFont.Tag' for a
@@ -304,6 +330,33 @@ class MetaCute(ABCMeta):
       raise MissingVariable(holder, '__late_names__', dict)
     return table.get((module.rpartition('.')[2], qualname), name)
 
+  def isEldritch(cls) -> bool:
+    """
+    Says whether the class is an eldritch class: a class of Qt's public
+    API that a program may use and may not make, since Qt alone makes
+    its objects and hands them out, as 'QPaintEngineState' and
+    'QTextItem', which QPainter makes for a paint engine. Calling such
+    a class raises 'EldritchError'; see '__call__'.
+
+    Provided by the class, as '__eldritch_class__ = True' in its body. A
+    class built on an eldritch class is one too, unless its own body
+    says '__eldritch_class__ = False'.
+
+    Raises
+    ------
+
+    TypeException
+      '__eldritch_class__' is no 'bool'.
+    """
+    eldritch = False
+    for holder in cls.__mro__:
+      if '__eldritch_class__' in holder.__dict__:
+        eldritch = holder.__dict__['__eldritch_class__']
+        break
+    if not isinstance(eldritch, bool):
+      raise TypeException('__eldritch_class__', eldritch, bool)
+    return eldritch
+
   def getClassInfo(cls) -> Dict[str, str]:
     """
     Gives the class infos of a class, by name, as Qt's 'Q_CLASSINFO'
@@ -333,6 +386,9 @@ class MetaCute(ABCMeta):
     list: QtDBus reads 'D-Bus Interface' as the name of the interface an
     object of the class offers on the bus.
 
+    A call that raises leaves the class as it was: its class infos and
+    its method list.
+
     Raises
     ------
 
@@ -341,6 +397,10 @@ class MetaCute(ABCMeta):
 
     TypeError
       The class is one of Qt.
+
+    ValueError
+      A class info its line of the method list cannot hold; see
+      'Signal.writeInfoLines'.
     """
     if '__qt_class__' in vars(cls):
       infoSpec = """'%s' is a class of Qt, whose class infos moc
@@ -351,11 +411,25 @@ class MetaCute(ABCMeta):
         raise TypeException('name', key, str)
       if not isinstance(value, str):
         raise TypeException(key, value, str)
-    own = dict(vars(cls).get('__class_info__', None) or {})
+    had = '__class_info__' in vars(cls)
+    old = vars(cls).get('__class_info__', None)
+    own = dict(old or {})
     own.update(info)
+    Signal.writeInfoLines(cls.__name__, own)
+    held = Signal.__class_lists__.pop(cls, None)
     type.__setattr__(cls, '__class_info__', own)
-    Signal.__class_lists__.pop(cls, None)
-    Signal.settleClass(cls)
+    try:
+      Signal.settleClass(cls)
+    except BaseException:
+      #  Refused: the class infos and the method list it had, back.
+      if had:
+        type.__setattr__(cls, '__class_info__', old)
+      else:
+        type.__delattr__(cls, '__class_info__')
+      Signal.__class_lists__.pop(cls, None)
+      if held is not None:
+        Signal.__class_lists__[cls] = held
+      raise
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,6 +449,26 @@ class MetaCute(ABCMeta):
     the body runs. You never call it.
     """
     return CuteSpace(mcls, name, bases, **kwargs)
+
+  def __call__(cls, *args, **kwargs) -> Any:
+    """
+    Makes an object of a cute class, as calling any class does, and
+    refuses for an eldritch class; see 'isEldritch'. No keyword of the
+    call overrides the refusal.
+
+    An object Qt hands to a program is given its cute object by
+    'CuteMixin._cuteAt', which makes it by 'cls.__new__(cls)' and calls
+    no class, so it is never refused.
+
+    Raises
+    ------
+
+    EldritchError
+      The class is eldritch.
+    """
+    if cls.isEldritch():
+      raise EldritchError(cls)
+    return super().__call__(*args, **kwargs)
 
   def __new__(mcls, name: str, bases: tuple, space: Any, **kwargs) -> Any:
     """
@@ -480,20 +574,28 @@ class MetaCute(ABCMeta):
     class it is built on names, around the function emitting that signal
     of Qt that stands at the name in the class itself: worktoy gives
     each class a function of overloads of its own at every name it
-    inherits one, so each class gets its own 'Signal' too. A signal
-    with no cute function yet, as a private signal of Qt, gets one as
-    well, which connects and refuses to emit; see 'Signal'. A name the
+    inherits one, so each class gets its own 'Signal' too. An eldritch
+    signal, which Qt alone can emit in C++, gets one as well, around a
+    function that emits through Qt's meta-object; see
+    'Signal.emitThroughMeta'. A name the
     class only inherits a plain function or a 'Signal' at is left as it
     is.
+
+    Raises
+    ------
+
+    TypeError
+      A class of a program writes anything but a 'Signal' at the name of
+      a signal of Qt it inherits; see '_checkSignalName'.
     """
-    names = []
+    declaring = {}  # type: Dict[str, type]
     for holder in cls.__mro__:
       for name in type.__getattribute__(holder, '__dict__').get(
           '__qt_signals__', ()):
-        if name not in names:
-          names.append(name)
-    for name in names:
+        declaring.setdefault(name, holder)
+    for name, holder in declaring.items():
       emitting = type.__getattribute__(cls, '__dict__').get(name, None)
+      MetaCute._checkSignalName(cls, name, holder)
       if not isinstance(emitting, (Dispatcher, staticmethod,
                                    FunctionType)):
         continue
@@ -501,6 +603,67 @@ class MetaCute(ABCMeta):
       signal.setEmitFunction(emitting)
       type.__setattr__(cls, name, signal)
       signal.__set_name__(cls, name)
+
+  @staticmethod
+  def _checkSignalName(cls: type, name: str, declaring: type) -> None:
+    """
+    Refuses a class of a program whose body writes anything but a
+    'Signal' at the name of a signal of Qt it inherits, as 'finished' in
+    a class built on 'QThread'. A function or overloads there, 'Signal'
+    would emit through in the place of Qt's own, and the class could
+    neither call it nor emit Qt's signal by it; anything else there, as
+    a 'property', a 'functools.partial' or a value, stands in the place
+    of the signal: both without a word.
+
+    Passed are: a class of Qt, which names its class of Qt in its own
+    '__qt_class__'; a class naming the signal in its own
+    '__qt_signals__', which declares it as a class of Qt does; a class
+    whose body holds nothing at the name; a function of overloads
+    worktoy built for the class of what it inherits, its body declaring
+    none at the name; and a 'Signal' of the class's own.
+
+    Parameters
+    ----------
+
+    cls : type
+      The class just made.
+
+    name : str
+      The name of the signal, as 'finished'.
+
+    declaring : type
+      The class whose own '__qt_signals__' names the signal first along
+      the classes 'cls' is built on, as 'QThread'.
+
+    Raises
+    ------
+
+    TypeError
+      The class writes anything but a 'Signal' at the name.
+    """
+    held = type.__getattribute__(cls, '__dict__')
+    if '__qt_class__' in held or name in held.get('__qt_signals__', ()):
+      return
+    if name not in held:
+      return
+    value = held[name]
+    if isinstance(value, Signal):
+      return
+    if isinstance(value, Dispatcher):
+      if not cls.getNamespace().hasOverloads(name):
+        return
+    infoSpec = """The class '%s' writes %s at '%s', the name of a signal
+    of Qt it inherits from '%s'. A signal of Qt is connected to and
+    emitted, never written: give it another name."""
+    if isinstance(value, (Dispatcher, staticmethod, classmethod,
+                          FunctionType)):
+      what = 'a function'
+    else:
+      what = "a '%s'" % type(value).__name__
+    qtName = type.__getattribute__(declaring, '__dict__').get(
+        '__qt_class__', declaring.__qualname__)
+    info = infoSpec % (cls.__qualname__, what, name, qtName)
+    raise TypeError(' '.join(info.split()))
 
   @staticmethod
   def _getKnownName(name: str, space: Any) -> str:
@@ -560,6 +723,11 @@ class MetaCute(ABCMeta):
     Notes the waiting fields of a class just made: each name of its
     body and of its module bound to a placeholder. A placeholder whose
     class is made by now is replaced at its name at once.
+
+    The look at whether the late class is made, and the noting of the
+    field, happen under the lock '_settleFields' holds. worktoy settles
+    a placeholder before the thread making its late class comes to
+    '_settleFields', so the field is either bound here or found there.
     """
     holders = [cls]
     module = sys.modules.get(cls.__module__, None)
@@ -569,22 +737,24 @@ class MetaCute(ABCMeta):
       for fieldName, value in [*vars(holder).items()]:
         if mcls.findPlaceholderName(value) is None:
           continue
-        late = mcls.findLateClass(value)
-        if late is not value:
-          mcls._bindField((value, holder, fieldName), late)
-          continue
-        mcls._addField((value, holder, fieldName))
+        with MetaCute.__fields_lock__:
+          late = mcls.findLateClass(value)
+          if late is not value:
+            mcls._bindField((value, holder, fieldName), late)
+            continue
+          mcls._addField((value, holder, fieldName))
 
   @classmethod
   def _addField(mcls, waitingField: WaitingField) -> None:
     """Adds a waiting field to the record, once."""
     placeholder, holder, fieldName = waitingField
     lastName = mcls._lastOf(mcls.findPlaceholderName(placeholder))
-    held = mcls._getWaitingFields().setdefault(lastName, [])
-    for one, other, name in held:
-      if one is placeholder and other is holder and name == fieldName:
-        return
-    held.append(waitingField)
+    with MetaCute.__fields_lock__:
+      held = mcls._getWaitingFields().setdefault(lastName, [])
+      for one, other, name in held:
+        if one is placeholder and other is holder and name == fieldName:
+          return
+      held.append(waitingField)
 
   @classmethod
   def _settleFields(mcls, lateName: str) -> None:
@@ -593,23 +763,27 @@ class MetaCute(ABCMeta):
     placeholder whose name ends as a late name does, and takes those
     fields off the record. worktoy has put the class in the place of
     the placeholder in the signatures by then.
+
+    The record is read and changed under one lock, which '_noteFields'
+    holds as well; see there.
     """
-    waitingFields = mcls._getWaitingFields()
     lastName = mcls._lastOf(lateName)
-    held = waitingFields.get(lastName, None)
-    if not held:
-      return
-    waiting = []  # type: List[WaitingField]
-    for waitingField in held:
-      late = mcls.findLateClass(waitingField[0])
-      if late is waitingField[0]:
-        waiting.append(waitingField)
-        continue
-      mcls._bindField(waitingField, late)
-    if waiting:
-      waitingFields[lastName] = waiting
-    else:
-      waitingFields.pop(lastName, None)
+    with MetaCute.__fields_lock__:
+      waitingFields = mcls._getWaitingFields()
+      held = waitingFields.get(lastName, None)
+      if not held:
+        return
+      waiting = []  # type: List[WaitingField]
+      for waitingField in held:
+        late = mcls.findLateClass(waitingField[0])
+        if late is waitingField[0]:
+          waiting.append(waitingField)
+          continue
+        mcls._bindField(waitingField, late)
+      if waiting:
+        waitingFields[lastName] = waiting
+      else:
+        waitingFields.pop(lastName, None)
 
   @staticmethod
   def _bindField(waitingField: WaitingField, late: type) -> None:

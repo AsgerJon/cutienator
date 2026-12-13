@@ -4,6 +4,12 @@
 //  ritual_cute_aspect_job_dependency_count and
 //  ritual_cute_aspect_job_dependency_at, written by hand on 2026-12-06 and
 //  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-12: the rituals of 'addDependency' and
+//  'removeDependency' take the address of a QSharedPointer<QAspectJob>,
+//  or none, as the class file hands it over, and give Qt a QWeakPointer
+//  made of it (a QWeakPointer read at that address took the job for its
+//  count of references); written by hand and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DCore/qaspectjob.h>
 #include <cstring>
 #include <vector>
@@ -84,20 +90,29 @@ void ritual_ZN8Qt3DCore10QAspectJobD1Ev(Qt3DCore::QAspectJob *self) {
 
 //  void Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob>
 //      dependency)
+//  Rewritten by hand on 2026-12-12: takes the address of the
+//  QSharedPointer<QAspectJob> copy the class file hands over, or none for
+//  None, and hands Qt a QWeakPointer made of it, as SmartPointerExpert
+//  writes a weak pointer taken.
 extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore10QAspectJob13addDependencyE12QWeakPointerIS0_E(
     Qt3DCore::QAspectJob *self,
-    const QWeakPointer<Qt3DCore::QAspectJob> *dependency) {
-  self->addDependency(*dependency);
+    const QSharedPointer<Qt3DCore::QAspectJob> *dependency) {
+  self->addDependency(
+      dependency ? QWeakPointer<Qt3DCore::QAspectJob>(*dependency)
+                 : QWeakPointer<Qt3DCore::QAspectJob>());
 }
 
 //  void Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
 //      dependency)
+//  Rewritten by hand on 2026-12-12, as the ritual of 'addDependency'.
 extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore10QAspectJob16removeDependencyE12QWeakPointerIS0_E(
     Qt3DCore::QAspectJob *self,
-    const QWeakPointer<Qt3DCore::QAspectJob> *dependency) {
-  self->removeDependency(*dependency);
+    const QSharedPointer<Qt3DCore::QAspectJob> *dependency) {
+  self->removeDependency(
+      dependency ? QWeakPointer<Qt3DCore::QAspectJob>(*dependency)
+                 : QWeakPointer<Qt3DCore::QAspectJob>());
 }
 
 //  const std::vector<QWeakPointer<QAspectJob>>

@@ -11,7 +11,8 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import MissingVariable, TypeException
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import (
+      Any, Dict, FrozenSet, List, Optional, Set, Tuple)
 
   #  An item of a ritual file: its kind, its name, its first and its
   #  last line, the lines counted from 1.
@@ -40,14 +41,20 @@ class Exorcist:
 
   - An item is a part of a ritual file that can go without breaking the
     rest of the text: a ritual; one piece of code taken from Qt's
-    source, from its line '//  from ...' to the next such line; the
+    source, from its line '//  from ...' to the next such line, where
+    that line begins a comment: a line of a comment going on, as the
+    heading of a file written by hand may have, is no such line, and
+    one right after a line of dashes ('//  ----') is one; the
     Cute class, from 'class Cute...' to its '};'; one function of the
     Cute class, from its comment to its closing brace; one 'typedef' of
     a function the Cute class takes from Python; one '#include' line.
   - To drop an item is to blank its lines in the copy. The lines of
-    '#if', '#ifdef', '#ifndef', '#elif', '#else' and '#endif' stay, and
-    so do 'QT_BEGIN_NAMESPACE' and 'QT_END_NAMESPACE', so the copy has
-    the same conditions and namespaces as the file whatever is dropped.
+    '#if', '#ifdef', '#ifndef', '#elif', '#else' and '#endif' stay,
+    each line they go on to after a backslash with them, and so do
+    'QT_BEGIN_NAMESPACE' and 'QT_END_NAMESPACE', so the copy has the
+    same conditions and namespaces as the file whatever is dropped. An
+    '#include' line that is never dropped stays as well, in whatever
+    item it lies.
   - The copy keeps the line numbers of the ritual file: a dropped line
     is an empty line. What the compiler says of the copy is read against
     the items of the ritual file directly.
@@ -102,10 +109,33 @@ class Exorcist:
   @staticmethod
   def _isKept(line: str) -> bool:
     """Says whether a line stays in the copy when its item is dropped:
-    a line of a condition, or of Qt's namespace."""
+    a line of a condition, or of Qt's namespace. The lines a condition
+    goes on to, and the '#include' lines never dropped, stay too; see
+    '_readKeptLines'."""
     if re.match(r'^\s*#\s*(?:if|ifdef|ifndef|elif|else|endif)\b', line):
       return True
     return line.strip() in ('QT_BEGIN_NAMESPACE', 'QT_END_NAMESPACE')
+
+  @staticmethod
+  def _readEnclosingRitual(said: str) -> Optional[str]:
+    """
+    Gives the name of the ritual a linker names something inside of, as
+    a lambda a ritual makes: 'ritual_x' of 'ritual_x::$_0::operator()()'
+    as 'ld.lld' says it, of 'ritual_x::{lambda()#1}::operator()()' as
+    GNU's 'ld' says it, of the same inside the name of another, as
+    'std::_Function_handler<void (), ritual_x::$_0>::_M_invoke', of
+    "`ritual_x'::`2'::<lambda_1>::operator()" as Microsoft's 'link.exe'
+    says it, or of the mangled '_ZZ8ritual_xENK3$_0clEv'. None when it
+    names nothing inside a ritual.
+    """
+    named = (re.search(r'(?:^|[^\w:])_?(ritual_\w+)::', said)
+             or re.search(r"`_?(ritual_\w+)'::", said))
+    if named:
+      return named.group(1)
+    mangled = re.search(r'(?:^|\.)_{0,2}ZZ(\d+)(ritual_\w+)', said)
+    if mangled:
+      return mangled.group(2)[:int(mangled.group(1))]
+    return None
 
   @staticmethod
   def readCompilerErrors(said: str) -> List[Dict[str, Any]]:
@@ -349,6 +379,9 @@ class Exorcist:
   __dropped_items__ = None
   #  The '#include' items that are never dropped; see 'What to expect'.
   __fixed_items__ = None
+  #  The numbers of the lines that stay in the copy whatever item they
+  #  are in is dropped, counted from 1; see '_readKeptLines'.
+  __kept_lines__ = None
   #  Why the whole file is dropped, once it is.
   __whole_reason__ = None
 
@@ -428,17 +461,17 @@ class Exorcist:
   def getCopyText(self, *trial: Item) -> str:
     """
     Gives the text of the ritual file without what is dropped: each line
-    of a dropped item empty, but for the lines '_isKept' keeps. With the
-    whole file dropped, every line is empty, and the copy compiles to
-    nothing. The items given are left out as well, for a trial, and are
-    not dropped by it.
+    of a dropped item empty, but for the lines '_readKeptLines' keeps.
+    With the whole file dropped, every line is empty, and the copy
+    compiles to nothing. The items given are left out as well, for a
+    trial, and are not dropped by it.
     """
     lines = list(self.__file_lines__)
     if self.__whole_reason__ is not None:
       return '\n' * (len(lines) - 1)
     for kind, name, first, last in (*self.getDropped(), *trial):
       for number in range(first, last + 1):
-        if not self._isKept(lines[number - 1]):
+        if number not in self.__kept_lines__:
           lines[number - 1] = ''
     return '\n'.join(lines)
 
@@ -594,9 +627,15 @@ class Exorcist:
             n = end
         n += 1
     #  The pieces of Qt's code: from each '//  from' line to the next
-    #  mark of where something else begins.
+    #  mark of where something else begins. Only a line that begins a
+    #  comment marks one: a line of prose going on, as 'from Qt's
+    #  source.' in the heading of a file written by hand, marks none.
+    #  A line of dashes ('//  ----') ends the comment before it, so a
+    #  '//  from' line right after one begins a comment.
     fromLines = [at for at, line in enumerate(lines, 1)
-                 if line.startswith('//  from ')]
+                 if line.startswith('//  from ') and not (
+                     at > 1 and lines[at - 2].startswith('//')
+                     and not re.match(r'^//  -{20,}', lines[at - 2]))]
     dashes = [at for at, line in enumerate(lines, 1)
               if re.match(r'^//  -{20,}\s*$', line)]
     marks = sorted({*fromLines, *dashes, *ritualStarts, *cuteStarts,
@@ -635,6 +674,31 @@ class Exorcist:
     self.__line_items__ = lineItems
     self.__ritual_functions__ = functions
     self.__fixed_items__ = fixed
+    self.__kept_lines__ = self._readKeptLines(lines, fixed)
+
+  @classmethod
+  def _readKeptLines(
+      cls,
+      lines: Tuple[str, ...],
+      fixed: Set[Item],
+  ) -> FrozenSet[int]:
+    """
+    Gives the numbers of the lines that stay in the copy whatever item
+    they are in is dropped, counted from 1: each line '_isKept' keeps,
+    each line such a line goes on to after a backslash, as the
+    'defined(Q_QDOC)' of '#if QT_CONFIG(vulkan) || \\', which the
+    condition is broken without, and the line of each '#include' that is
+    never dropped.
+    """
+    kept = {item[2] for item in fixed}
+    goesOn = False
+    for at, line in enumerate(lines, 1):
+      if goesOn or cls._isKept(line):
+        kept.add(at)
+        goesOn = line.rstrip().endswith('\\')
+      else:
+        goesOn = False
+    return frozenset(kept)
 
   def _isDropped(self, item: Item) -> bool:
     """Says whether an item is dropped, by itself or in an item that
@@ -706,10 +770,18 @@ class Exorcist:
     Tuple[List[Tuple[Item, str]], List[str]]
       Each item an error points at that is not dropped, with why, once;
       and the text of each error that points at no item that may be
-      dropped.
+      dropped. An error of the copy at an item dropped or tried is of
+      the second, since leaving out more does not clear it; one of the
+      ritual file at an item dropped is passed by.
     """
     compiledName = self._getBaseName(compiledFile)
     ritualName = self._getBaseName(self.getRitualFile())
+    #  The ritual file holds every item, and an error at one dropped
+    #  already is gone from the copy. The copy holds of an item dropped
+    #  or tried only the lines '_readKeptLines' keeps, as an '#if' or an
+    #  '#include' never dropped: an error there is one that leaving out
+    #  more does not clear.
+    ofCopy = compiledName != ritualName
     blamed, unblamed = dict(), []
     for error in self.readCompilerErrors(said):
       #  The copy has the lines of the ritual file: the error is told as
@@ -719,7 +791,13 @@ class Exorcist:
       if item is None or item in self.__fixed_items__:
         unblamed.append(text)
         continue
-      if self._isDropped(item) or item in trial or item in blamed:
+      if item in blamed:
+        continue
+      if self._isDropped(item) or any(
+          first <= item[2] and item[3] <= last
+          for kind, name, first, last in trial):
+        if ofCopy:
+          unblamed.append(text)
         continue
       blamed[item] = 'the compiler refused it on this machine: %s' % text
     return list(blamed.items()), unblamed
@@ -807,16 +885,18 @@ class Exorcist:
 
   def _findReferrer(self, referrer: str) -> Optional[Item]:
     """Gives the item a linker names as needing a symbol: a ritual by
-    its name, a class by its table of virtual functions or its type
-    information, a function by its name or its mangled name."""
+    its name, or by what lies inside it, as a lambda it makes; see
+    '_readEnclosingRitual'; a class by its table of virtual functions or
+    its type information, a function by its name or its mangled name."""
     said = referrer.strip()
     quoted = re.match(r'^"([^"]+)"', said)
     if quoted:
       said = quoted.group(1).strip()
     ritual = re.match(r'^_?(ritual_\w+)$', said)
-    if ritual:
+    name = ritual.group(1) if ritual else self._readEnclosingRitual(said)
+    if name is not None:
       for item in self.getItems():
-        if item[0] == 'ritual' and item[1] == ritual.group(1):
+        if item[0] == 'ritual' and item[1] == name:
           return item
       return None
     table = (re.search(r'(?:vtable|typeinfo|typeinfo name|VTT) for (\S+)',

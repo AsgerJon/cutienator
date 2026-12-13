@@ -6,7 +6,10 @@ reads as a sequence of Python, calls the struct's own function pointers,
 refuses what the property does not offer, and holds its object alive.
 They run against the real target files. Where a check stands on a ritual
 the target files here do not have yet (one written by hand on
-2026-12-07), it is skipped, saying so: the four horsemen build them.
+2026-12-07), it is skipped, saying so: the four horsemen build them. The
+list QQuickItem.transform holds is given objects of a class of Python
+built on QQuickTransform: Qt's own QQuickRotation and QQuickScale are in
+a private header, out since 2026-12-08.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -58,6 +61,21 @@ class TestLedgerByHandQmlListProperty(BaseTest):
       self.skipTest('needs the target files of the next four horsemen '
                     'run: %s' % str(missing)[:120])
 
+  @staticmethod
+  def _createTransform() -> Any:
+    """Gives a QQuickTransform of a class of Python, which writes the
+    one function Qt leaves to a class built on it."""
+    from cutienator.QtGui import QMatrix4x4
+    from cutienator.QtQuick import QQuickTransform
+
+    class Transform(QQuickTransform):
+      """A transform that leaves the item where it is."""
+
+      def applyTo(self, matrix: QMatrix4x4) -> None:
+        """Leaves the matrix of the item as it is."""
+
+    return Transform()
+
   def _checkChildren(self, owner: Any, prop: Any) -> None:
     """A list of QObject offering append, count, at and clear, as Qt's
     six-function constructor fills in replace and removeLast from them:
@@ -100,34 +118,49 @@ class TestLedgerByHandQmlListProperty(BaseTest):
     with self.assertRaises(TypeError):
       QQmlListProperty()
 
+  def test_equality(self) -> None:
+    """Qt's operator==: the same object and the same functions."""
+    from cutienator.QtQuick import QQuickItem
+    item, other = QQuickItem(), QQuickItem()
+    first = item.transform()
+    self.assertTrue(self._orSkip(lambda: first == item.transform()))
+    self.assertFalse(first != item.transform())
+    self.assertFalse(first == other.transform())
+    self.assertTrue(first != other.transform())
+    self.assertFalse(first == 5)
+    with self.assertRaises(TypeError):
+      hash(first)
+
   def test_transform_of_quick_item(self) -> None:
     """QQuickItem.transform: a list of QQuickTransform, all six
     functions offered, each through Qt's own."""
-    from cutienator.QtQuick import QQuickItem, QQuickRotation, QQuickScale
+    from cutienator.QtQuick import QQuickItem
     from cutienator.QtQml import QQmlListProperty
     item = QQuickItem()
     transforms = item.transform()
     self.assertIsInstance(transforms, QQmlListProperty)
     self.assertEqual(self._orSkip(lambda: len(transforms)), 0)
     self.assertIs(transforms.object(), item)
-    rotation, scale = QQuickRotation(), QQuickScale()
-    transforms.append(rotation)
-    transforms.append(scale)
+    first, second = self._createTransform(), self._createTransform()
+    transforms.append(first)
+    transforms.append(second)
     self.assertEqual(len(transforms), 2)
-    self.assertIs(transforms[0], rotation)
-    self.assertIs(transforms[-1], scale)
-    self.assertEqual(list(transforms), [rotation, scale])
-    transforms.replace(1, QQuickRotation())
-    self.assertIsInstance(transforms[1], QQuickRotation)
+    self.assertIs(transforms[0], first)
+    self.assertIs(transforms[-1], second)
+    self.assertEqual(list(transforms), [first, second])
+    third = self._createTransform()
+    transforms.replace(1, third)
+    self.assertIs(transforms[1], third)
+    self.assertEqual(list(transforms), [first, third])
     transforms.removeLast()
-    self.assertEqual(list(transforms), [rotation])
+    self.assertEqual(list(transforms), [first])
     transforms.clear()
     self.assertEqual(len(transforms), 0)
 
   def test_refusals(self) -> None:
     """What C++ would take wrongly never reaches it."""
     from cutienator.QtCore import QObject
-    from cutienator.QtQuick import QQuickItem, QQuickRotation
+    from cutienator.QtQuick import QQuickItem
     item = QQuickItem()
     transforms = item.transform()
     self._orSkip(lambda: len(transforms))
@@ -137,12 +170,13 @@ class TestLedgerByHandQmlListProperty(BaseTest):
     self.assertFalse(plain.uglySide.isKept())
     with self.assertRaises(TypeException):
       transforms.append(5)
-    transforms.append(QQuickRotation())
+    first, other = self._createTransform(), self._createTransform()
+    transforms.append(first)
     for place in (1, 2, -1, 2 ** 70):
       with self.assertRaises(IndexError):
         transforms.at(place)
       with self.assertRaises(IndexError):
-        transforms.replace(place, QQuickRotation())
+        transforms.replace(place, other)
     with self.assertRaises(IndexError):
       transforms[-2]
     with self.assertRaises(TypeError):
@@ -157,23 +191,10 @@ class TestLedgerByHandQmlListProperty(BaseTest):
       with self.assertRaises(TypeException):
         transforms[place]
       with self.assertRaises(TypeException):
-        transforms[place] = QQuickRotation()
+        transforms[place] = other
       with self.assertRaises(TypeException):
-        transforms.replace(place, QQuickRotation())
-    self.assertEqual(len(transforms), 1)
-
-  def test_equality(self) -> None:
-    """Qt's operator==: the same object and the same functions."""
-    from cutienator.QtQuick import QQuickItem
-    item, other = QQuickItem(), QQuickItem()
-    first = item.transform()
-    self.assertTrue(self._orSkip(lambda: first == item.transform()))
-    self.assertFalse(first != item.transform())
-    self.assertFalse(first == other.transform())
-    self.assertTrue(first != other.transform())
-    self.assertFalse(first == 5)
-    with self.assertRaises(TypeError):
-      hash(first)
+        transforms.replace(place, other)
+    self.assertEqual(list(transforms), [first])
 
   def test_owner_kept_alive(self) -> None:
     """The QQmlListProperty holds the object it belongs to."""

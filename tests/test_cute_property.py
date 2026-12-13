@@ -5,6 +5,8 @@ TestCuteProperty tests 'Property': a property of Python with a type.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import sys
+import unittest
 from typing import TYPE_CHECKING
 
 from worktoy.work_test import BaseTest
@@ -135,3 +137,24 @@ class TestCuteProperty(BaseTest):
     self.assertIsNone(held())
     with self.assertRaises(TypeException):
       Property(str, notify='statusChanged')
+
+  @unittest.skipIf(sys.version_info < (3, 14), 'hints read on demand')
+  def test_hint_read_on_demand(self) -> None:
+    """From Python 3.14 on, in a module reading its hints on demand, a
+    return hint naming the class of the property is read, and one naming
+    nothing made raises TypeError, not NameError (finding 82 of the
+    review of 2026-12-12)."""
+    source = ('class Holder:\n'
+              '  @Property\n'
+              '  def me(self) -> Holder:\n'
+              '    return self\n'
+              '  @Property\n'
+              '  def lost(self) -> NothingNamedSo:\n'
+              '    return None\n')
+    space = {'Property': Property}
+    exec(compile(source, '<holder>', 'exec', dont_inherit=True), space)
+    holder = space['Holder']
+    props = Property.findProperties(holder)
+    self.assertIs(props['me'].getPropertyType(holder), holder)
+    with self.assertRaises(TypeError):
+      props['lost'].getPropertyType(holder)

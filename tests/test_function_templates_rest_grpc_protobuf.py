@@ -169,7 +169,8 @@ class TestFunctionTemplatesRestGrpcProtobuf(BaseTest):
     """Qt reads off each interceptor added the capabilities of the
     interceptor classes its class is built on, and of no other, as of a
     class of C++ (on Qt's public template 'add', since 2026-12-08)."""
-    from cutienator.QtGrpc import QGrpcInterceptorChain, QtGrpc
+    from cutienator import QtGrpc
+    from cutienator.QtGrpc import QGrpcInterceptorChain
     capability = QtGrpc.InterceptorCapability
     guard, tap, _ = self._createInterceptors()
     self.assertEqual(QGrpcInterceptorChain._findInterceptorMask(guard),
@@ -197,8 +198,9 @@ class TestFunctionTemplatesRestGrpcProtobuf(BaseTest):
     Qt is handed calls it, reaches the function the program wrote, with
     cute objects; a change made is seen."""
     from cutienator.QtCore import QByteArray
+    from cutienator import QtGrpc
     from cutienator.QtGrpc import (
-        QGrpcCallOptions, QGrpcInterceptionContext, QGrpcStatus, QtGrpc)
+        QGrpcCallOptions, QGrpcInterceptionContext, QGrpcStatus)
     from cutienator.QtProtobuf import QProtobufMessage
     guard, tap, seen = self._createInterceptors()
     #  Memory standing in for the context and the message of Qt, which
@@ -265,7 +267,8 @@ class TestFunctionTemplatesRestGrpcProtobuf(BaseTest):
   def test_chain_adds_interceptors(self) -> None:
     """'add': the chain grows, and has a handler for
     each capability of what was added; None adds nothing."""
-    from cutienator.QtGrpc import QGrpcInterceptorChain, QtGrpc
+    from cutienator import QtGrpc
+    from cutienator.QtGrpc import QGrpcInterceptorChain
     capability = QtGrpc.InterceptorCapability
     guard, tap, _ = self._createInterceptors()
     chain = QGrpcInterceptorChain()
@@ -323,7 +326,8 @@ class TestFunctionTemplatesRestGrpcProtobuf(BaseTest):
     """'set' puts any number of interceptors in the
     place of what the chain held, which it lets go of; with a None among
     them the chain stays as it was."""
-    from cutienator.QtGrpc import QGrpcInterceptorChain, QtGrpc
+    from cutienator import QtGrpc
+    from cutienator.QtGrpc import QGrpcInterceptorChain
     capability = QtGrpc.InterceptorCapability
     guard, tap, _ = self._createInterceptors()
     before = self._countKept()

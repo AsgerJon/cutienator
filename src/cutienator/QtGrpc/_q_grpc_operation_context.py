@@ -6,8 +6,8 @@ QGrpcOperationContext binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are lost,
 #  save 'serializer', 'setServerInitialMetadata',
-#  'setServerTrailingMetadata', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setServerTrailingMetadata', 'serverInitialMetadataReceived', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,10 +15,10 @@ from worktoy.core.sentinels import THIS
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QMultiHash, QObject
-from . import QtGrpc
+from .. import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -565,28 +565,13 @@ class QGrpcOperationContext(QObject):
       metadata: QMultiHash[QByteArray, QByteArray],
   ) -> None:
     """
-    Calls Qt's 'void
-    QGrpcOperationContext::serverInitialMetadataReceived(const
-    QMultiHash<QByteArray, QByteArray> &metadata, QPrivateSignal a1)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgrpcoperationcontext.html
-
-    Parameters
-    ----------
-
-    metadata : QMultiHash[QByteArray, QByteArray]
-      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
-      own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
+    Qt's 'void QGrpcOperationContext::serverInitialMetadataReceived(const
+    QMultiHash<QByteArray, QByteArray> &metadata, QPrivateSignal a1)': an
+    eldritch signal. C++ lets the class alone emit it, so no ritual does;
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
     """
-    #  void QGrpcOperationContext::serverInitialMetadataReceived(const
-    #      QMultiHash<QByteArray, QByteArray> &metadata, QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN21QGrpcOperationContext29serverInitialMetadataReceivedERK'
-        '10QMultiHashI10QByteArrayS1_ENS_14QPrivateSignalE',
-        self._valueOf(metadata),
-    )
+    Signal.emitThroughMeta(self, 'serverInitialMetadataReceived', metadata)
 
   @overload(QEvent)
   @overload(NoneType)

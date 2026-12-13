@@ -14,7 +14,8 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QtCoap, QCoapMessage
+from .. import QtCoap
+from . import QCoapMessage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional

@@ -4,7 +4,9 @@ QBitArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromBits', 'bits', and the docstring of the stub 'data_ptr', written by
+#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -122,11 +124,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(bytes)
-  def fromBits(data: bytes) -> QBitArray:
+  @overload(bytes, int)
+  def fromBits(data: bytes, size: int) -> QBitArray:
     """
     Calls Qt's 'QBitArray QBitArray::fromBits(const char *data, qsizetype
-    len)'.
+    len)': a QBitArray of 'size' bits, read dense from 'data', eight to a
+    byte, counted upwards from the least significant bit of each byte, as
+    'bits' gives them. Written by hand on 2026-12-12: Qt's 'len' is the
+    number of bits, not of bytes, and Qt copies '(len + 7) // 8' bytes
+    from 'data', so 'QBitArray.fromBits(ba.bits(), ba.size())' is a copy
+    of 'ba'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#fromBits
 
@@ -134,18 +141,37 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     data : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
+      The bits, passed on as where the bytes begin.
+
+    size : int
+      How many bits the QBitArray has, passed on as it is.
 
     Returns
     -------
 
     QBitArray
       A new cute QBitArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'size' is below 0, which Qt asserts against, or 'data' holds fewer
+      than '(size + 7) // 8' bytes, where C++ would read memory beyond
+      them.
     """
     #  QBitArray QBitArray::fromBits(const char *data, qsizetype len)
+    if size < 0:
+      infoSpec = """'QBitArray.fromBits' takes a number of bits of 0 or
+      more, not %d."""
+      raise ValueError(' '.join((infoSpec % size).split()))
+    if len(data) < (size + 7) // 8:
+      infoSpec = """'QBitArray.fromBits' reads %d bytes for %d bits, and
+      'data' holds %d."""
+      info = infoSpec % ((size + 7) // 8, size, len(data))
+      raise ValueError(' '.join(info.split()))
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QBitArray8fromBitsEPKcx', data, len(data),
+        'QtCore', 'ritual_ZN9QBitArray8fromBitsEPKcx', data, size,
     )
     return QBitArray._cuteOwning(address)
 
@@ -267,21 +293,33 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     #  bool QBitArray::at(qsizetype i) const
     return self.uglySide.call('ritual_ZNK9QBitArray2atEx', i)
 
-  def bits(self) -> Optional[str]:
+  def bits(self) -> Optional[bytes]:
     """
-    Calls Qt's 'const char *QBitArray::bits() const'.
+    Calls Qt's 'const char *QBitArray::bits() const', and gives the bits as
+    bytes, as 'fromBits' takes them. Written by hand on 2026-12-12.
+
+    Qt gives where the bits begin, dense, eight to a byte, counted upwards
+    from the least significant bit of each byte, and no length: the bytes
+    are no text and may hold a zero anywhere. The array has 'size()' bits,
+    so Qt's memory there holds '(size() + 7) // 8' bytes, as many as
+    'fromBits' copies in; those are read, and the bits of the last byte
+    beyond 'size() % 8' are 0, as Qt keeps them. 'QBitArray.fromBits(
+    ba.bits(), ba.size())' is a copy of 'ba'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#bits
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    Optional[bytes]
+      A copy of the bytes of the bits. None for an empty array, where Qt
+      gives no address.
     """
     #  const char *QBitArray::bits() const
     chars = self.uglySide.call('ritual_ZNK9QBitArray4bitsEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return None
+    return ctypes.string_at(chars, (self.size() + 7) // 8)
 
   @overload(QSysInfo.Endian)
   def toUInt32(self, endianness: QSysInfo.Endian) -> Tuple[int, bool]:
@@ -932,6 +970,17 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       which has no cute class yet.
     - Qt's 'const DataPtr &QBitArray::data_ptr() const': gives
       'QArrayDataPointer<char>', which has no cute class yet.
+
+    Edited by hand on 2026-12-12: what would cover it. 'DataPtr' is
+    'QByteArray::DataPointer', the specialization QArrayDataPointer<char>
+    of Qt's class template QArrayDataPointer (qarraydatapointer.h): the
+    bytes of the bits, inside the QBitArray. A cute class of that
+    specialization, in a class file and a ritual file of its own and a
+    line in the package of QtCore, would give both forms: the cute object
+    standing for the member inside the QBitArray, which Qt keeps owning,
+    read in place and holding the QBitArray as long as it lives, as
+    '_cuteInside' does; the rituals give its address,
+    '&self->data_ptr()'. The same class gives 'QByteArray.data_ptr'.
     """
     raise NotImplementedError(
         "'QBitArray.data_ptr' has no cute function yet. Qt's 'DataPtr "

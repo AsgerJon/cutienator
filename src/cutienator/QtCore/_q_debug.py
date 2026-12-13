@@ -6,8 +6,9 @@ QDebug binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdebug.h,
 #  Qt 6.12.0. Changes made here are lost, save '_refuseWide', '_streamBy',
 #  'toBytes', 'toString', '_findErased', written by hand on 2026-12-06, and
-#  '__lshift__', its form taking a tuple written by hand on 2026-12-08, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', its form taking a tuple written by hand on 2026-12-08 and
+#  its form taking a str on 2026-12-12, and 'maybeQuote', '__doc__', written
+#  by hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -99,10 +100,11 @@ class QDebug(QIODeviceBase):
     'QDebug &QDebug::operator<<(short t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(double t)': takes in Python what 'QDebug
     &QDebug::operator<<(float t)' takes.
-  - Qt's 'QDebug &QDebug::operator<<(const QString &t)': takes in Python what
-    'QDebug &QDebug::operator<<(char t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(char t)': takes in Python what 'QDebug
+    &QDebug::operator<<(const QString &t)' takes (written by hand on
+    2026-12-12: a str is text, as Qt writes a QString, quoted).
   - Qt's 'QDebug &QDebug::operator<<(QStringView s)': takes in Python what
-    'QDebug &QDebug::operator<<(char t)' takes.
+    'QDebug &QDebug::operator<<(const QString &t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(QUtf8StringView s)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QDebug &QDebug::operator<<(const void *t)': takes in Python what
@@ -335,7 +337,11 @@ class QDebug(QIODeviceBase):
   @overload(str)
   def __lshift__(self, t: str) -> Optional[QDebug]:
     """
-    Calls Qt's 'QDebug &QDebug::operator<<(char t)'.
+    Calls Qt's 'QDebug &QDebug::operator<<(const QString &t)'. Written by
+    hand on 2026-12-12: a str is text, of any length, as Qt writes a
+    QString, quoted while 'quoteStrings' holds; it called Qt's
+    'operator<<(char t)', which takes one byte, and text of more than one
+    letter was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
 
@@ -343,8 +349,7 @@ class QDebug(QIODeviceBase):
     ----------
 
     t : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      Passed on as it is: a QString is made of it for the call.
 
     Returns
     -------
@@ -353,8 +358,8 @@ class QDebug(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QDebug &QDebug::operator<<(char t)
-    address = self.uglySide.call('ritual_ZN6QDebuglsEc', t.encode('latin-1'))
+    #  QDebug &QDebug::operator<<(const QString &t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsERK7QString', t)
     return QDebug._cuteAt(address)
 
   @overload(int)
@@ -940,10 +945,13 @@ class QDebug(QIODeviceBase):
     address = self.uglySide.call('ritual_ZN6QDebug7noquoteEv')
     return QDebug._cuteAt(address)
 
+  @overload()
   @overload(str)
-  def maybeQuote(self, c: str) -> Optional[QDebug]:
+  def maybeQuote(self, c: str = '"') -> Optional[QDebug]:
     """
-    Calls Qt's 'QDebug &QDebug::maybeQuote(char c)'.
+    Calls Qt's 'QDebug &QDebug::maybeQuote(char c)'. Written by hand on
+    2026-12-12: Qt's default of 'c', the letter '"', which ClassGenerator
+    left out.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#maybeQuote
 
@@ -952,7 +960,8 @@ class QDebug(QIODeviceBase):
 
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then '"'.
 
     Returns
     -------
@@ -962,6 +971,8 @@ class QDebug(QIODeviceBase):
       None when Qt gave back no object.
     """
     #  QDebug &QDebug::maybeQuote(char c)
+    if len(c) != 1:
+      raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
         'ritual_ZN6QDebug10maybeQuoteEc', c.encode('latin-1'),
     )

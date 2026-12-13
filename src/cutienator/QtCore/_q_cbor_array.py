@@ -206,82 +206,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       ritual made for Python, in a new cute QCborArray::ConstIterator.
     """
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QCborArray.ConstIterator,
-        rhs: QCborArray.ConstIterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QCborArray::ConstIterator::comparesEqual_helper(const
-      ConstIterator &lhs, const ConstIterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcborarray-constiterator.html
-
-      Parameters
-      ----------
-
-      lhs : QCborArray.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborArray::ConstIterator,
-        which stays Python's own.
-
-      rhs : QCborArray.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborArray::ConstIterator,
-        which stays Python's own.
-      """
-      #  bool QCborArray::ConstIterator::comparesEqual_helper(const
-      #      ConstIterator &lhs, const ConstIterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QCborArray13ConstIterator20comparesEqual_helperERKS0_'
-          'S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QCborArray.ConstIterator,
-        rhs: QCborArray.ConstIterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QCborArray::ConstIterator::compareThreeWay_helper(const ConstIterator
-      &lhs, const ConstIterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcborarray-constiterator.html
-
-      Parameters
-      ----------
-
-      lhs : QCborArray.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborArray::ConstIterator,
-        which stays Python's own.
-
-      rhs : QCborArray.ConstIterator
-        Passed on as a value: Qt reads the C++ QCborArray::ConstIterator,
-        which stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QCborArray::ConstIterator::compareThreeWay_helper(const
-      #      ConstIterator &lhs, const ConstIterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QCborArray13ConstIterator22compareThreeWay_helperERKS'
-          '0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,30 +222,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  class: Python owns every C++ QCborArray::ConstIterator behind a cute
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN10QCborArray13ConstIteratorD1Ev'
-
-    #  The data members of Qt's QCborArray::ConstIterator, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    item = Field()
-
-    @item.GET
-    def _getItem(self) -> QCborValueConstRef:
-      """
-      Reads Qt's data member 'QCborValueConstRef
-      QCborArray::ConstIterator::item' in place: what it gives stands for the
-      member itself, and a change made through it changes this
-      QCborArray::ConstIterator. It keeps this object alive while it is held.
-      """
-      #  reads the data member QCborValueConstRef
-      #      QCborArray::ConstIterator::item
-      address = self.uglySide.call(
-          'ritual_get_10QCborArray13ConstIterator4item',
-      )
-      from . import QCborValueConstRef
-      return QCborValueConstRef._cuteInside(address, self)
 
     #  Fallback Variables
 
@@ -887,80 +787,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       made for Python, in a new cute QCborArray::Iterator.
     """
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QCborArray.Iterator,
-        rhs: QCborArray.Iterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QCborArray::Iterator::comparesEqual_helper(const
-      Iterator &lhs, const Iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcborarray-iterator.html#comparesEqual_helper
-
-      Parameters
-      ----------
-
-      lhs : QCborArray.Iterator
-        Passed on as a value: Qt reads the C++ QCborArray::Iterator, which
-        stays Python's own.
-
-      rhs : QCborArray.Iterator
-        Passed on as a value: Qt reads the C++ QCborArray::Iterator, which
-        stays Python's own.
-      """
-      #  bool QCborArray::Iterator::comparesEqual_helper(const Iterator &lhs,
-      #      const Iterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QCborArray8Iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QCborArray.Iterator,
-        rhs: QCborArray.Iterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QCborArray::Iterator::compareThreeWay_helper(const Iterator &lhs, const
-      Iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcborarray-iterator.html#compareThreeWay_helper
-
-      Parameters
-      ----------
-
-      lhs : QCborArray.Iterator
-        Passed on as a value: Qt reads the C++ QCborArray::Iterator, which
-        stays Python's own.
-
-      rhs : QCborArray.Iterator
-        Passed on as a value: Qt reads the C++ QCborArray::Iterator, which
-        stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QCborArray::Iterator::compareThreeWay_helper(const Iterator
-      #      &lhs, const Iterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QCborArray8Iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -977,40 +803,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  Python owns every C++ QCborArray::Iterator behind a cute one, and
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN10QCborArray8IteratorD1Ev'
-
-    #  The data members of Qt's QCborArray::Iterator, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    item = Field()
-
-    @item.GET
-    def _getItem(self) -> QCborValueRef:
-      """
-      Reads Qt's data member 'QCborValueRef QCborArray::Iterator::item' in
-      place: what it gives stands for the member itself, and a change made
-      through it changes this QCborArray::Iterator. It keeps this object
-      alive while it is held.
-      """
-      #  reads the data member QCborValueRef QCborArray::Iterator::item
-      address = self.uglySide.call('ritual_get_10QCborArray8Iterator4item')
-      from . import QCborValueRef
-      return QCborValueRef._cuteInside(address, self)
-
-    @item.SET
-    def _setItem(self, value: QCborValueRef) -> None:
-      """
-      Writes Qt's data member 'QCborValueRef QCborArray::Iterator::item'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      from . import QCborValueRef
-      if not isinstance(value, QCborValueRef):
-        raise TypeException('item', value, QCborValueRef)
-      #  writes the data member QCborValueRef QCborArray::Iterator::item
-      self.uglySide.call(
-          'ritual_set_10QCborArray8Iterator4item', self._valueOf(value),
-      )
 
     #  Fallback Variables
 

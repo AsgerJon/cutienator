@@ -1,0 +1,37 @@
+{
+  "about": [
+    "Written by hand on 2026-12-12 from",
+    "Qt3DQuickRender/qt3dquick3drenderplugin.h and",
+    "qt3dquick3drenderplugin.cpp, Qt 6.12.0, from Qt's source, in the",
+    "place of the stand-in ClassGenerator wrote, and kept by hand; see",
+    "bin/dev_tooling/by_hand.txt. Kept as it is when RitualGenerator runs",
+    "again."
+  ],
+  "sigils": {
+    "ritual_ZNK23Qt3DQuick3DRenderPlugin10metaObjectEv": [
+      "address", "address"
+    ],
+    "ritual_ZN23Qt3DQuick3DRenderPlugin11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN23Qt3DQuick3DRenderPlugin11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN23Qt3DQuick3DRenderPlugin2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN23Qt3DQuick3DRenderPluginC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_ZN23Qt3DQuick3DRenderPlugin13registerTypesEPKc": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_take_Qt3DQuick3DRenderPlugin": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DQuick3DRenderPlugin": ["address"],
+    "ritual_own_ZN23Qt3DQuick3DRenderPlugin13registerTypesEPKc": [
+      "nothing", "address", "chars"
+    ]
+  }
+}

@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from ._formula_error import FormulaError
+from ._gpu import Gpu
+from ._zeta import Zeta
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet
@@ -25,10 +27,14 @@ class Formula:
   What may be written
   -------------------
 
-  Numbers, names, the operators '+', '-', '*', '/', '**' and '%', and
-  calls of the functions of 'FUNCTIONS'. Nothing else passes: no
-  attributes, no indexing, no strings, no keywords. So a line typed in
-  RainWork can only ever compute numbers; it never runs other code.
+  Numbers, names, the operators of Python's arithmetic ('+', '-', '*',
+  '/', '//', '%', '**') and of its bits ('^', '&', '|', '<<', '>>',
+  '~'), and calls of the functions of 'FUNCTIONS'. Nothing else
+  passes: no attributes, no indexing, no strings, no keywords. So a
+  line typed in RainWork can only ever compute numbers; it never runs
+  other code. The operators mean what they mean in Python: '^' is XOR,
+  of whole numbers, and a power is written '**'; 'LineReader' writes
+  '^' as '**' only where a sheet asks for the syntax of mathematics.
 
   Names
   -----
@@ -39,8 +45,15 @@ class Formula:
   Every other name is a parameter, set by a slider; 'getParameters'
   gives them.
 
-  Numbers are numpy's, so '1/0' gives infinity and 'sqrt(-1)' gives
-  not-a-number, as for arrays, instead of raising.
+  Numbers
+  -------
+
+  A whole number written out stays Python's, so '3 ^ 5' is 6 as in
+  Python. A number with a point, or an imaginary one, becomes numpy's,
+  so it computes as the arrays do: '1.0/0' gives infinity and
+  'sqrt(-1.0)' gives not-a-number, instead of raising. Where Python
+  raises all the same, as for '1/0' of whole numbers, the formula
+  raises 'FormulaError' saying so.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -74,9 +87,16 @@ class Formula:
     return np.cos(value) / np.sin(value)
 
   @staticmethod
+  def _keepNumber(value: Any) -> Any:
+    """Gives a number written out as it is, for torch; see 'Gpu'."""
+    return value
+
+  @staticmethod
   def _toNumber(value: Any) -> Any:
-    """Gives a number written out as numpy's number, so it computes as
-    the arrays do."""
+    """Gives a number written out as it computes: a whole number as
+    Python's, any other as numpy's, so it computes as the arrays do."""
+    if isinstance(value, int):
+      return value
     if isinstance(value, complex):
       return np.complex128(value)
     return np.float64(value)
@@ -102,6 +122,7 @@ class Formula:
       'ceil': np.ceil, 'round': np.round, 'hypot': np.hypot,
       'min': np.minimum, 'max': np.maximum,
       're': np.real, 'im': np.imag, 'conj': np.conj, 'arg': np.angle,
+      'zeta': Zeta.compute,
   }
   #  The names of fixed values.
   CONSTANTS = {
@@ -111,8 +132,10 @@ class Formula:
   #  The names a plot fills in; every other free name is a parameter.
   VARIABLES = frozenset(('x', 'y', 's', 'z', 'dydx'))
   #  The operators that may join two values, and stand before one.
-  BINARY = (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.Mod)
-  UNARY = (ast.UAdd, ast.USub)
+  BINARY = (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod,
+            ast.Pow, ast.BitXor, ast.BitAnd, ast.BitOr, ast.LShift,
+            ast.RShift)
+  UNARY = (ast.UAdd, ast.USub, ast.Invert)
   #  The name numbers written out are handed to, see '_toNumber'.
   NUMBER_NAME = '__rain_number__'
 
@@ -328,6 +351,18 @@ class Formula:
     }
     return words.get(type(node).__name__, type(node).__name__)
 
+  def _explainError(self, error: Exception) -> str:
+    """Gives what to tell the user of an error computing the formula:
+    where the formula has '^' and the error is of the kind of the
+    values, that '^' is XOR."""
+    if isinstance(error, TypeError) and any(
+        isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitXor)
+        for node in ast.walk(self.__formula_node__)):
+      return ("In Python, '^' is XOR, of whole numbers only; a power is "
+              "written '**', or choose the syntax of mathematics in the "
+              "menu Syntax.")
+    return '%s: %s' % (type(error).__name__, error)
+
   def _wrapNumbers(self, node: ast.expr) -> ast.expr:
     """Gives the expression with each number written out handed to
     numpy, see '_toNumber'."""
@@ -364,31 +399,46 @@ class Formula:
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def evaluate(self, values: Dict[str, Any]) -> Any:
+  def evaluate(self, values: Dict[str, Any], gpu: bool = False) -> Any:
     """
     Computes the formula, the names given their values: numbers or
     numpy arrays, which numpy broadcasts together. A formula of no
     variable gives a single number.
 
+    Where 'gpu' is true, the values are tensors of torch on the
+    graphics card, the parameters tensors of one element, and the
+    functions and constants are torch's, as 'Gpu.getSpace' gives them;
+    numbers written out stay plain numbers, see 'Gpu'.
+
     Raises
     ------
 
     FormulaError
-      A name used has no value.
+      A name used has no value, or the formula cannot be computed of
+      the values, as '^' of numbers that are not whole.
     """
     missing = self.__formula_names__ - set(values)
     if missing:
       infoSpec = """No value for %s."""
       raise FormulaError(infoSpec % ', '.join(sorted(missing)))
-    space = {'__builtins__': {}, self.NUMBER_NAME: self._toNumber}
-    space.update(self.FUNCTIONS)
-    space.update(self.CONSTANTS)
+    if gpu:
+      space = {'__builtins__': {}, self.NUMBER_NAME: self._keepNumber}
+      space.update(Gpu.getSpace())
+      failures = (TypeError, ValueError, ArithmeticError, RuntimeError)
+    else:
+      space = {'__builtins__': {}, self.NUMBER_NAME: self._toNumber}
+      space.update(self.FUNCTIONS)
+      space.update(self.CONSTANTS)
+      failures = (TypeError, ValueError, ArithmeticError)
     used = {name: values[name] for name in self.__formula_names__}
     with np.errstate(all='ignore'):
       try:
         return eval(self.__formula_code__, space, used)
-      except (TypeError, ValueError) as error:
-        raise FormulaError(str(error)) from None
+      except failures as error:
+        explained = self._explainError(error)
+        if gpu:
+          explained += ' (on the graphics card)'
+        raise FormulaError(explained) from None
 
   def evaluateReal(self, values: Dict[str, Any]) -> Any:
     """

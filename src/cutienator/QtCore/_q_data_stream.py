@@ -5,7 +5,8 @@ QDataStream binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost, save
-#  'readBytes', written by hand on 2026-12-06 and kept by hand; see
+#  'readBytes', written by hand on 2026-12-06, and '__lshift__', '__doc__',
+#  written by hand on 2026-12-12, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -94,6 +95,10 @@ class QDataStream(QIODeviceBase):
     taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(char32_t &c)': an operator
     taking a number, text or list to change.
+  - Qt's 'QDataStream &QDataStream::operator<<(char i)': takes in Python
+    what 'QDataStream &QDataStream::operator<<(const char *str)' takes
+    (written by hand on 2026-12-12: a str is text, written as Qt writes
+    one, its bytes in UTF-8 and the length before them).
   - Qt's 'QDataStream &QDataStream::operator<<(quint8 i)': takes in Python
     what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(qint16 i)': takes in Python
@@ -478,18 +483,21 @@ class QDataStream(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def __lshift__(self, i: str) -> Optional[QDataStream]:
+  def __lshift__(self, str: str) -> Optional[QDataStream]:
     """
-    Calls Qt's 'QDataStream &QDataStream::operator<<(char i)'.
+    Calls Qt's 'QDataStream &QDataStream::operator<<(const char *str)'.
+    Written by hand on 2026-12-12: a str is text, of any length, which Qt
+    writes as the length and the bytes with the zero ending them; it called
+    Qt's 'operator<<(char i)', which takes one byte, and text of more than
+    one letter was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator<<
 
     Parameters
     ----------
 
-    i : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+    str : str
+      Passed on as the bytes of the text, in UTF-8.
 
     Returns
     -------
@@ -498,9 +506,9 @@ class QDataStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QDataStream &QDataStream::operator<<(char i)
+    #  QDataStream &QDataStream::operator<<(const char *str)
     address = self.uglySide.call(
-        'ritual_ZN11QDataStreamlsEc', i.encode('latin-1'),
+        'ritual_ZN11QDataStreamlsEPKc', self._bytesOf(str),
     )
     return QDataStream._cuteAt(address)
 

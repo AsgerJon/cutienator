@@ -626,6 +626,21 @@
     "ritual_map_meta_type_QHash_QByteArray_int": ["address"],
     "ritual_map_meta_association_QHash_QByteArray_int": ["address"],
     "ritual_map_meta_type_QMultiMap_QString_QByteArray": ["address"],
-    "ritual_map_meta_association_QMultiMap_QString_QByteArray": ["address"]
+    "ritual_map_meta_association_QMultiMap_QString_QByteArray": ["address"],
+    "ritual_cute_byte_array_reverse_iterator_at": [
+      "char", "address", "long long"
+    ],
+    "ritual_cute_byte_array_reverse_iterator_minus": [
+      "long long", "address", "address"
+    ],
+    "ritual_cute_byte_array_reverse_iterator_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_byte_array_reverse_iterator_step": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_cute_byte_array_reverse_iterator_plus": [
+      "address", "address", "long long"
+    ]
   }
 }

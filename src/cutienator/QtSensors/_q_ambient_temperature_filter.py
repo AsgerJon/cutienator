@@ -5,7 +5,8 @@ QAmbientTemperatureFilter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensors/qambienttemperaturesensor.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', '__take_ritual__' and the class docstring, written
+#  by hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,10 +14,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSensorFilter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAmbientTemperatureReading, QSensorReading
 else:
@@ -43,15 +45,8 @@ class QAmbientTemperatureFilter(QSensorFilter):
   -----------
 
   Every function of Qt's QAmbientTemperatureFilter that has a ritual and that
-  Python can call so far, 1 name in all: 'filter'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
+  Python can call so far, 1 name in all: 'filter'. It can be made from
+  Python; see '__init__'.
 
   What to expect
   --------------
@@ -64,9 +59,13 @@ class QAmbientTemperatureFilter(QSensorFilter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAmbientTemperatureFilter.
-  - Each name of Qt's QAmbientTemperatureFilter that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A class of a program built on QAmbientTemperatureFilter writes 'filter',
+    worktoy's abstract method, taking a QAmbientTemperatureReading, and Qt
+    calls what it wrote for each reading of a sensor the filter is added to
+    with 'addFilter': it gives back whether the reading goes on to the next
+    filter and to the program. It may write 'setSensor' as well, which Qt
+    calls as the filter is added to a sensor and taken from it. Keep the
+    object for as long as a sensor has it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,6 +79,11 @@ class QAmbientTemperatureFilter(QSensorFilter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAmbientTemperatureFilter'
+
+  #  A C++ QAmbientTemperatureFilter Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'. Written by hand on 2026-12-12.
+  __take_ritual__ = 'ritual_take_QAmbientTemperatureFilter'
 
   #  The functions Qt calls itself that QAmbientTemperatureFilter is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -125,18 +129,24 @@ class QAmbientTemperatureFilter(QSensorFilter):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAmbientTemperatureFilter::QAmbientTemperatureFilter()': the class
-    is abstract, so C++ cannot make one, and the Cute++ class does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAmbientTemperatureFilter::QAmbientTemperatureFilter()', which is called
+    at the first use. Written by hand on 2026-12-12.
+
+    Qt's own words: https://doc.qt.io/qt-6/qambienttemperaturefilter.html
+
+    QAmbientTemperatureFilter has an abstract method, 'filter', so worktoy
+    refuses 'QAmbientTemperatureFilter()' itself with
+    'MissingImplementation': only an object of a class built on it that
+    writes 'filter' is made, and the C++ object, of a Cute++ class, calls
+    that 'filter'.
     """
-    raise NotImplementedError(
-        "'QAmbientTemperatureFilter.__init__' has no cute function yet. "
-        "Qt's 'QAmbientTemperatureFilter::QAmbientTemperatureFilter()': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open.")
+    #  QAmbientTemperatureFilter::QAmbientTemperatureFilter()
+    self._noteCreation(QAmbientTemperatureFilter, lambda: Rituals.callFrom(
+        'QtSensors', 'ritual_ZN25QAmbientTemperatureFilterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtVirtualKeyboard/qvirtualkeyboardabstractinputmethod.h, Qt 6.12.0.
-//  Changes made here are lost.
+//  Changes made here are lost, save reselect of
+//  CuteQVirtualKeyboardAbstractInputMethod with its typedef
+//  CuteQVirtualKeyboardAbstractInputMethodCall12, written by hand on
+//  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #include <QtVirtualKeyboard/qvirtualkeyboardabstractinputmethod.h>
 #include <QtCore/qstring.h>
@@ -30,7 +33,9 @@ typedef bool (*CuteQVirtualKeyboardAbstractInputMethodCall8)(const void *, int, 
 typedef const QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> * (*CuteQVirtualKeyboardAbstractInputMethodCall9)(const void *, int *);
 typedef void * (*CuteQVirtualKeyboardAbstractInputMethodCall10)(const void *, int, int, const QMap<QString, QVariant> *, const QMap<QString, QVariant> *, int *);
 typedef bool (*CuteQVirtualKeyboardAbstractInputMethodCall11)(const void *, QVirtualKeyboardTrace *, int *);
-typedef bool (*CuteQVirtualKeyboardAbstractInputMethodCall12)(const void *, int, const QVirtualKeyboardInputEngine::ReselectFlags *, int *);
+//  Written by hand on 2026-12-12: the flags go to Python as their number,
+//  which 'CuteMixin' reads as flags, and not by their address.
+typedef bool (*CuteQVirtualKeyboardAbstractInputMethodCall12)(const void *, int, int, int *);
 typedef bool (*CuteQVirtualKeyboardAbstractInputMethodCall13)(const void *, int, int *);
 typedef void (*CuteQVirtualKeyboardAbstractInputMethodCall14)(const void *, int *);
 typedef void (*CuteQVirtualKeyboardAbstractInputMethodCall15)(const void *, int *);
@@ -353,7 +358,7 @@ public:
     if (taken[12]) {
       int cuteHandled = 0;
       CuteQVirtualKeyboardAbstractInputMethodCall12 cuteCall = reinterpret_cast<CuteQVirtualKeyboardAbstractInputMethodCall12>(taken[12]);
-      bool cuteGiven = cuteCall(this, cursorPosition, &reselectFlags, &cuteHandled);
+      bool cuteGiven = cuteCall(this, cursorPosition, reselectFlags.toInt(), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
     return QVirtualKeyboardAbstractInputMethod::reselect(cursorPosition, reselectFlags);

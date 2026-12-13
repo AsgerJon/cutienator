@@ -5,7 +5,8 @@ QSequentialIterator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qsequentialiterable.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-06 and kept by hand; see
+#  save '__init__', written by hand on 2026-12-06, and '__iter__',
+#  '_walkEnd', written by hand on 2026-12-12, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -14,7 +15,10 @@ from typing import TYPE_CHECKING
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Iterator, Never, Union
+
+  from . import QSequentialIterable, QVariant
+  from .QtMetaContainerPrivate import SequentialIterator
 
 
 class QSequentialIterator(CuteMixin, metaclass=MetaCute):
@@ -25,17 +29,20 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSequentialIterator yet. It can be made from Python, in
+  Every function of Qt's QSequentialIterator that Python can call so far, 1
+  name in all, written by hand: '__iter__'. It can be made from Python, in
   1 way, written by hand; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVariantRef<QSequentialIterator> QSequentialIterator::operator*()
-    const': an operator Python has no name for.
+    const': an operator Python has no name for. Python reads through the
+    iterator by walking it, '__iter__', which gives what it gives at each
+    element, taken as a QVariant.
   - Qt's 'QVariantPointer<QSequentialIterator>
-    QSequentialIterator::operator->() const': an operator Python has no name
-    for.
+    QSequentialIterator::operator->() const': the same; Python has no '->',
+    and '__iter__' gives the QVariant it points to.
 
   What to expect
   --------------
@@ -57,6 +64,10 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   - Python never removes a C++ QSequentialIterator a function of another
     class hands it by its address. One 'QSequentialIterator(it)' makes is
     Python's own, removed by Qt's destructor when the cute object goes.
+  - 'for value in it:' walks from where 'it' stands to the end of the
+    QSequentialIterable or QtMetaContainerPrivate.Sequence it came from, as
+    C++ reads '*it' and steps '++it' until the end, on a copy, so 'it'
+    stays where it is; see '__iter__'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +105,55 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __iter__(self) -> Iterator[QVariant]:
+    """
+    Walks the container this iterator stands in, from where it stands to
+    its end, and gives at each element what Qt's
+    'QVariantRef<QSequentialIterator> QSequentialIterator::operator*()
+    const' gives there, taken as a QVariant, as C++ takes it: the element,
+    each a new cute QVariant Python owns. Qt's 'operator->()' reads the
+    same element. Python has neither '*' nor '->' for an iterator, nor
+    C++'s '++': this is how it reads through one, as C++ does
+
+      for (; it != end; ++it) use(*it);
+
+    on a copy of this iterator, which stays where it is. The end is that
+    of the QSequentialIterable or QtMetaContainerPrivate.Sequence this
+    iterator came from. As in C++, the container is not to change while
+    the walk goes on; write an element with the iterable's 'set' or
+    'setAt', as Python cannot assign to what '*it' gives. Written by hand
+    on 2026-12-12, on rituals written by hand for Qt's 'operator*', taken
+    as a QVariant, and for 'operator++' and 'operator==', which the class
+    has of the class template it is built on.
+
+    Raises
+    ------
+
+    RuntimeError
+      This iterator came from no QSequentialIterable and no
+      QtMetaContainerPrivate.Sequence Python made, so its end is not
+      known. Raised at once, before the walk.
+    """
+    end = self._walkEnd()
+    if isinstance(end, QSequentialIterator):
+      equals = 'ritual_cute_sequential_iterator_equals_iterator'
+    else:
+      equals = 'ritual_cute_sequential_iterator_equals_meta_iterator'
+    here = QSequentialIterator(self)
+    from . import QVariant
+
+    def walk() -> Iterator[QVariant]:
+      """Reads and steps the copy until it stands at the end."""
+      while not here.uglySide.call(equals, self._valueOf(end)):
+        #  QVariantRef<QSequentialIterator> QSequentialIterator::operator*()
+        #      const, taken as a QVariant
+        address = here.uglySide.call('ritual_cute_sequential_iterator_value')
+        yield QVariant._cuteOwning(address)
+        #  QIterator<QMetaSequence> &operator++()
+        here.uglySide.call('ritual_cute_sequential_iterator_step')
+
+    return walk()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +225,30 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _walkEnd(
+      self,
+  ) -> Union[QSequentialIterator, SequentialIterator]:
+    """
+    Gives an iterator at the end of the QSequentialIterable or the
+    QtMetaContainerPrivate.Sequence this one stands on, its 'mutableEnd',
+    for '__iter__'. Written by hand on 2026-12-12.
+
+    Raises
+    ------
+
+    RuntimeError
+      This iterator stands on neither: its end is not known.
+    """
+    from . import QSequentialIterable
+    from .QtMetaContainerPrivate import Sequence
+    for iterable in self.__stands_on__ or ():
+      if isinstance(iterable, (QSequentialIterable, Sequence)):
+        return iterable.mutableEnd()
+    infoSpec = """This QSequentialIterator came from no QSequentialIterable
+    and no QtMetaContainerPrivate.Sequence Python made, so the end of its
+    walk is not known."""
+    raise RuntimeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

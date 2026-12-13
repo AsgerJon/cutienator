@@ -7,9 +7,11 @@ QByteArray binding of the Qt C++
 #  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost,
 #  save '__bytes__', written by hand on 2026-11-29 and again on
 #  2026-12-07, '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend',
-#  written by hand on 2026-12-05, and 'fromStdString', 'removeIf',
-#  'toStdString', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-05 (the last four again on 2026-12-12),
+#  'fromStdString', 'removeIf', 'toStdString', written by hand on
+#  2026-12-06, and 'fromRawData', 'setRawData', 'const_reverse_iterator'
+#  and 'data_ptr' (its docstring and message), written by hand on
+#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -54,7 +56,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArray that has a ritual and that Python can
-  call so far, 105 names in all: 'swap', 'isEmpty', 'resize',
+  call so far, 109 names in all: 'swap', 'isEmpty', 'resize',
   'resizeForOverwrite', 'fill', 'capacity', 'reserve', 'squeeze', 'data',
   'constData', 'detach', 'isDetached', 'isSharedWith', 'clear', 'at',
   '__getitem__', 'front', 'back', 'indexOf', 'lastIndexOf', 'contains',
@@ -71,8 +73,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   'constEnd', 'push_back', 'push_front', 'shrink_to_fit', 'erase',
   'max_size', 'fromStdString', 'toStdString', 'maxSize', 'size', 'length',
   'isNull', 'nullTerminated', 'nullTerminate', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__', 'removeIf', '__bytes__'. It can be made from
-  Python, in 6 ways; see '__init__'.
+  '__gt__', '__le__', '__ge__', 'removeIf', '__bytes__', 'rbegin', 'rend',
+  'crbegin', 'crend'. It can be made from Python, in 6 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,28 +141,14 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     QByteArray::begin() const' takes.
   - Qt's 'iterator QByteArray::end()': takes in Python what 'const_iterator
     QByteArray::end() const' takes.
-  - Qt's 'reverse_iterator QByteArray::rbegin()': gives an iterator of C++,
-    'QByteArray::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-  - Qt's 'reverse_iterator QByteArray::rend()': gives an iterator of C++,
-    'QByteArray::reverse_iterator', which has no cute class: Python goes
-    through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QByteArray::rbegin() const': gives an
-    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
-    class: Python goes through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QByteArray::rend() const': gives an iterator
-    of C++, 'QByteArray::const_reverse_iterator', which has no cute class:
-    Python goes through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QByteArray::crbegin() const': gives an
-    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
-    class: Python goes through it backwards with reversed(x).
-  - Qt's 'const_reverse_iterator QByteArray::crend() const': gives an
-    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
-    class: Python goes through it backwards with reversed(x).
-  - Qt's 'const DataPointer &QByteArray::data_ptr() const': gives
-    'QArrayDataPointer<char>', which has no cute class yet.
-  - Qt's 'DataPointer &QByteArray::data_ptr()': gives
-    'QArrayDataPointer<char>', which has no cute class yet.
+  - Qt's 'reverse_iterator QByteArray::rbegin()': takes in Python what
+    'const_reverse_iterator QByteArray::rbegin() const' takes.
+  - Qt's 'reverse_iterator QByteArray::rend()': takes in Python what
+    'const_reverse_iterator QByteArray::rend() const' takes.
+  - Qt's 'const DataPointer &QByteArray::data_ptr() const' and 'DataPointer
+    &QByteArray::data_ptr()': give the QArrayDataPointer<char> inside the
+    QByteArray, a specialization of Qt's class template QArrayDataPointer,
+    which has no cute class yet; see 'data_ptr' for what would cover it.
   - Qt's 'QByteArray::QByteArray(const DataPointer &dd)': names
     'QByteArray::DataPointer', which has no cute class yet.
   - Qt's 'QByteArray::QByteArray(DataPointer &&dd)': takes a type Python has
@@ -283,9 +272,14 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QByteArray back gives a copy the ritual made for
     Python, in a new cute QByteArray.
-  - Each name of Qt's QByteArray that has no cute function yet, 'crbegin',
-    'crend', 'data_ptr', 'rbegin', 'rend', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QByteArray that has no cute function yet,
+    'data_ptr', holds a function that raises 'NotImplementedError', and
+    its docstring says why and what would cover it.
+  - Qt's 'rbegin', 'rend', 'crbegin' and 'crend' are written by hand: each
+    gives a cute 'QByteArray.const_reverse_iterator', C++'s
+    'std::reverse_iterator<const char *>', with C++'s operators on rituals
+    written by hand: 'it[n]', 'it + n', 'it - other', 'it += 1' as C++'s
+    '++it', the comparisons, and 'for byte in it'. It holds the array.
   - Qt's template taking a function, 'removeIf', is written by hand: any
     callable of Python is taken, as 'removeIf(lambda c: c == " ")'. Qt
     calls it with each byte, a str of one letter as 'at' gives it, while
@@ -647,6 +641,469 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
           self._addressOf(other),
       )
 
+  class const_reverse_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QByteArray::const_reverse_iterator, C++'s
+    'std::reverse_iterator<const char *>': a plain Python object standing in
+    front of one, which stands at a byte of a QByteArray and goes from the
+    last byte to the first. 'rbegin', 'crbegin', 'rend' and 'crend' give it.
+    Written by hand on 2026-12-12, on rituals written by hand, each one
+    operator C++ writes on such an iterator; no class run writes it.
+
+    A C++ QByteArray::const_reverse_iterator behind a cute one is Python's
+    own, made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes. It holds the QByteArray
+    that gave it, which so lives at least as long.
+
+    What exists
+    -----------
+
+    - 'it[n]', C++'s 'it[n]': the byte 'n' steps on, towards the first;
+      'it[0]' is C++'s '*it', the byte it stands at. A str of the one
+      letter C has for the byte, as 'QByteArray.at' gives it.
+    - 'it + n', 'n + it' and 'it - n': a new iterator 'n' steps on, or
+      back; 'it += n' and 'it -= n' step this one, so C++'s '++it' is
+      'it += 1' and '--it' is 'it -= 1'.
+    - 'it - other': how many steps 'other' takes to stand where 'it'
+      stands, so 'x.crend() - x.crbegin()' is the size.
+    - 'it == other', 'it != other', 'it < other', 'it > other', 'it <=
+      other' and 'it >= other', as C++ compares them: 'it < other' where
+      'it' stands before 'other' on the way from the last byte to the
+      first.
+    - 'for byte in it': each byte from the one it stands at to the first,
+      as C++'s 'for (; it != x.crend(); ++it)' reads them; the iterator
+      itself stays where it stands.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QByteArray gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - As in C++, the iterator reads the bytes where the QByteArray kept
+      them when it was made: a change of the array that moves them, as one
+      making it longer, leaves it reading memory that is gone, and no step
+      past the bytes of the array is checked. Walk it before changing the
+      array.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for is
+    #  'QByteArray::const_reverse_iterator'. Its '__qt_class__' says so once
+    #  the table of late names of QtCore, '__late_names__', holds
+    #  'QByteArray.const_reverse_iterator': MetaCute refuses a class whose
+    #  body names a class of Qt the table does not know.
+
+    #  The ritual removing a C++ QByteArray::const_reverse_iterator a ritual
+    #  made for Python. Naming it makes Python own every one behind a cute
+    #  one.
+    __delete_ritual__ = (
+        'ritual_drop_QByteArray__QByteArray_const_reverse_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __getitem__(self, n: int) -> str:
+      """
+      Calls C++'s 'reference reverse_iterator::operator[](difference_type n)
+      const' of 'QByteArray::const_reverse_iterator', by a ritual written by
+      hand: the byte 'n' steps on from where the iterator stands, towards the
+      first; 'it[0]' is the one it stands at, C++'s '*it'. As in C++, no step
+      past the bytes of the QByteArray is checked.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      str
+        The letter C has for the byte, a str of one letter, as
+        'QByteArray.at' gives it.
+      """
+      #  reference reverse_iterator::operator[](difference_type n) const
+      letter = self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_at', n,
+      )
+      return letter.decode('latin-1')
+
+    @overload(THIS)
+    def __eq__(self, other: QByteArray.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator==(const reverse_iterator &x, const
+      reverse_iterator &y)', by a ritual written by hand: whether both
+      stand at the same byte.
+
+      Parameters
+      ----------
+
+      other : QByteArray.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator==(const reverse_iterator &x, const reverse_iterator
+      #      &y)
+      return self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QByteArray.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator!=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s '!(x == y)': on the ritual of
+      '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QByteArray.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator!=(const reverse_iterator &x, const reverse_iterator
+      #      &y), as !(x == y)
+      return not self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __lt__(self, other: QByteArray.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator<(const reverse_iterator &x, const
+      reverse_iterator &y)': whether this iterator stands before 'other'
+      on the way from the last byte to the first, which is C++'s 'x - y <
+      0': on the ritual of '__sub__'.
+      """
+      return self - other < 0
+
+    @overload.fallback
+    def __lt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __gt__(self, other: QByteArray.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator>(const reverse_iterator &x, const
+      reverse_iterator &y)': whether this iterator stands after 'other'
+      on the way from the last byte to the first, which is C++'s 'x - y >
+      0': on the ritual of '__sub__'.
+      """
+      return self - other > 0
+
+    @overload.fallback
+    def __gt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __le__(self, other: QByteArray.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator<=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s 'x - y <= 0': on the ritual of
+      '__sub__'.
+      """
+      return self - other <= 0
+
+    @overload.fallback
+    def __le__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ge__(self, other: QByteArray.const_reverse_iterator) -> bool:
+      """
+      Calls C++'s 'bool operator>=(const reverse_iterator &x, const
+      reverse_iterator &y)', which is C++'s 'x - y >= 0': on the ritual of
+      '__sub__'.
+      """
+      return self - other >= 0
+
+    @overload.fallback
+    def __ge__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __add__(self, n: int) -> QByteArray.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator reverse_iterator::operator+(
+      difference_type n) const', by a ritual written by hand: a new
+      iterator 'n' steps on, towards the first byte, back with 'n' below
+      0. It holds the QByteArray this one holds.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QByteArray.const_reverse_iterator
+        A new cute QByteArray::const_reverse_iterator around the one the
+        ritual made. Python owns it.
+      """
+      #  reverse_iterator reverse_iterator::operator+(difference_type n)
+      #      const
+      address = self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_plus', n,
+      )
+      made = QByteArray.const_reverse_iterator._cuteOwning(address)
+      made._standOn(*(self.__stands_on__ or ()))
+      return made
+
+    @overload.fallback
+    def __add__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __radd__(self, n: int) -> QByteArray.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator operator+(difference_type n, const
+      reverse_iterator &x)', which is C++'s 'x + n': as '__add__'.
+      """
+      return self + n
+
+    @overload.fallback
+    def __radd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __sub__(self, other: QByteArray.const_reverse_iterator) -> int:
+      """
+      Calls C++'s 'difference_type operator-(const reverse_iterator &x,
+      const reverse_iterator &y)', by a ritual written by hand: how many
+      steps 'other' takes to stand where this iterator stands, below 0
+      where this one stands before it.
+
+      Parameters
+      ----------
+
+      other : QByteArray.const_reverse_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  difference_type operator-(const reverse_iterator &x, const
+      #      reverse_iterator &y)
+      return self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_minus',
+          self._valueOf(other),
+      )
+
+    @overload(int)
+    def __sub__(self, n: int) -> QByteArray.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator reverse_iterator::operator-(
+      difference_type n) const', which is C++'s 'x + -n': as '__add__'.
+      """
+      return self + -n
+
+    @overload.fallback
+    def __sub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __iadd__(self, n: int) -> QByteArray.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator &reverse_iterator::operator+=(
+      difference_type n)', by a ritual written by hand: this iterator
+      steps 'n' on, towards the first byte, back with 'n' below 0; C++'s
+      '++it' is 'it += 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+      """
+      #  reverse_iterator &reverse_iterator::operator+=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_step', n,
+      )
+      return self
+
+    @overload.fallback
+    def __iadd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __isub__(self, n: int) -> QByteArray.const_reverse_iterator:
+      """
+      Calls C++'s 'reverse_iterator &reverse_iterator::operator-=(
+      difference_type n)', which is C++'s 'x += -n': on the ritual of
+      '__iadd__'; C++'s '--it' is 'it -= 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as its negative.
+      """
+      #  reverse_iterator &reverse_iterator::operator-=(difference_type n)
+      self.uglySide.call(
+          'ritual_cute_byte_array_reverse_iterator_step', -n,
+      )
+      return self
+
+    @overload.fallback
+    def __isub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(self) -> Iterator[str]:
+      """
+      Gives each byte from the one this iterator stands at to the first of
+      the QByteArray, as C++'s 'for (; it != x.crend(); ++it)' reads them, as
+      'for byte in x.rbegin()'. Written by hand: '__sub__' counts the steps
+      to 'crend()' of the QByteArray the iterator holds, once, and
+      '__getitem__' reads each; the iterator itself stays where it stands. As
+      in C++, the QByteArray must not change while the walk goes on.
+
+      Returns
+      -------
+
+      Iterator[str]
+        Each byte, as '__getitem__' gives it.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QByteArray: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QByteArray):
+          break
+      else:
+        infoSpec = """This const_reverse_iterator holds no %s, so
+        where it ends is not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'QByteArray').split()))
+      count = owner.crend() - self
+
+      def walk() -> Iterator[str]:
+        """Reads each, from where the iterator stands."""
+        for n in range(count):
+          yield self[n]
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -731,19 +1188,26 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
+      are. Qt keeps where they begin, not a copy: the QByteArray given
+      back keeps the bytes for as long as it lives. A copy C++ makes of
+      it reads them too, and has to live no longer, as in C++.
 
     Returns
     -------
 
     QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      A new cute QByteArray around the one Qt gave back, which reads the
+      bytes where they are. Python owns it.
     """
     #  QByteArray QByteArray::fromRawData(const char *data, qsizetype size)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QByteArray11fromRawDataEPKcx', data, len(data),
     )
-    return QByteArray._cuteOwning(address)
+    made = QByteArray._cuteOwning(address)
+    #  By hand on 2026-12-12: the bytes live as long as the QByteArray
+    #  reading them; see 'CuteMixin.__kept_bytes__'.
+    made.__kept_bytes__ = (*(made.__kept_bytes__ or ()), data)
+    return made
 
   @staticmethod
   @overload(THIS)
@@ -2422,7 +2886,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     a : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text. None is passed on as no text. Qt
+      keeps where they begin, not a copy: this object keeps the bytes for
+      as long as it lives.
 
     n : int
       Passed on as it is.
@@ -2435,8 +2901,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QByteArray &QByteArray::setRawData(const char *a, qsizetype n)
+    a = self.__kept_raw_data__ = (
+        *self.__dict__.get('__kept_raw_data__', ()), self._bytesOf(a))
     address = self.uglySide.call(
-        'ritual_ZN10QByteArray10setRawDataEPKcx', self._bytesOf(a), n,
+        'ritual_ZN10QByteArray10setRawDataEPKcx', a[-1], n,
     )
     return QByteArray._cuteAt(address)
 
@@ -2498,8 +2966,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   def __reversed__(self) -> Iterator[str]:
     """
     Gives each element in turn, as 'at' gives it, from the last down to the
-    first. Qt goes through them backwards by 'rbegin()' and 'rend()', whose
-    iterators have no cute class: this stands in for them.
+    first. Qt goes through them backwards by 'rbegin()' and 'rend()', and
+    so does 'for byte in x.rbegin()'; this is Python's word for it.
     """
     for index in range(self.size() - 1, -1, -1):
       yield self.at(index)
@@ -4625,33 +5093,54 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN10QByteArray13nullTerminateEv')
     return QByteArray._cuteAt(address)
 
-  @staticmethod
-  def crbegin(*__, **_) -> Never:
+  def crbegin(self) -> const_reverse_iterator:
     """
-    Qt's 'const_reverse_iterator QByteArray::crbegin() const': gives an
-    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
-    class: Python goes through it backwards with reversed(x).
-    """
-    raise NotImplementedError(
-        "'QByteArray.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArray::crbegin() const': gives an "
-        "iterator of C++, 'QByteArray::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with "
-        "reversed(x).")
+    Calls Qt's 'const_reverse_iterator QByteArray::crbegin() const': an
+    iterator standing at the last byte, going towards the first, which
+    'for byte in x.crbegin()' walks. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<const char *>', is the cute
+    QByteArray.const_reverse_iterator.
 
-  @staticmethod
-  def crend(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#crbegin
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QByteArray::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QByteArray.
     """
-    Qt's 'const_reverse_iterator QByteArray::crend() const': gives an
-    iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
-    class: Python goes through it backwards with reversed(x).
+    #  const_reverse_iterator QByteArray::crbegin() const
+    address = self.uglySide.call('ritual_ZNK10QByteArray7crbeginEv')
+    iterator = QByteArray.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QByteArray as long as it lives.
+    iterator._standOn(self)
+    return iterator
+
+  def crend(self) -> const_reverse_iterator:
     """
-    raise NotImplementedError(
-        "'QByteArray.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QByteArray::crend() const': gives an "
-        "iterator of C++, 'QByteArray::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with "
-        "reversed(x).")
+    Calls Qt's 'const_reverse_iterator QByteArray::crend() const': an
+    iterator standing past the first byte, where an iterator going from
+    the last byte to the first ends: nothing to walk, and what 'it ==
+    x.crend()' compares with. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<const char *>', is the cute
+    QByteArray.const_reverse_iterator.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#crend
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QByteArray::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QByteArray.
+    """
+    #  const_reverse_iterator QByteArray::crend() const
+    address = self.uglySide.call('ritual_ZNK10QByteArray5crendEv')
+    iterator = QByteArray.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QByteArray as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -4660,13 +5149,32 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       'QArrayDataPointer<char>', which has no cute class yet.
     - Qt's 'DataPointer &QByteArray::data_ptr()': gives
       'QArrayDataPointer<char>', which has no cute class yet.
+
+    Edited by hand on 2026-12-12: why, and what would cover it. Both give
+    a reference to the 'QByteArray::DataPointer' inside the QByteArray,
+    Qt's QArrayDataPointer<char>, the specialization for 'char' of Qt's
+    class template QArrayDataPointer (qarraydatapointer.h, a public
+    header), of which no cute class exists yet. Qt's QBitArray::data_ptr
+    gives the same specialization, and QString::data_ptr that for
+    'char16_t'. What would cover it: a cute class template
+    'QArrayDataPointer' in a class file of its own,
+    'QtCore/_q_array_data_pointer.py', whose specializations
+    'QArrayDataPointer[...]' are made as those of 'QList' are, for 'char'
+    and 'char16_t', on rituals of its public members ('data', 'size',
+    'd_ptr', 'isShared', 'isMutable', 'needsDetach', 'allocatedCapacity',
+    'freeSpaceAtBegin', 'freeSpaceAtEnd', 'detach', ...) in a ritual file
+    of its own, and its name in the package of QtCore. 'data_ptr' then
+    gives one standing for the member inside this QByteArray, read in
+    place as '_cuteInside' reads a member, for both forms.
     """
     raise NotImplementedError(
-        "'QByteArray.data_ptr' has no cute function yet. Qt's 'const "
-        "DataPointer &QByteArray::data_ptr() const': gives "
-        "'QArrayDataPointer<char>', which has no cute class yet. Qt's "
-        "'DataPointer &QByteArray::data_ptr()': gives "
-        "'QArrayDataPointer<char>', which has no cute class yet.")
+        "'QByteArray.data_ptr' has no cute function yet. Qt's "
+        "'DataPointer &QByteArray::data_ptr()' and 'const DataPointer "
+        "&QByteArray::data_ptr() const' give the QArrayDataPointer<char> "
+        "inside the QByteArray, a specialization of Qt's class template "
+        "QArrayDataPointer, of which no cute class exists yet: one in a "
+        "class file of its own, with its specializations for char and "
+        "char16_t, would cover it.")
 
   @staticmethod
   @overload(bytes)
@@ -4708,25 +5216,32 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_drop_QByteArray__std_string', string)
     return QByteArray._cuteOwning(address)
 
-  @staticmethod
-  def rbegin(*__, **_) -> Never:
+  def rbegin(self) -> const_reverse_iterator:
     """
-    - Qt's 'reverse_iterator QByteArray::rbegin()': gives an iterator of C++,
-      'QByteArray::reverse_iterator', which has no cute class: Python goes
-      through it backwards with reversed(x).
-    - Qt's 'const_reverse_iterator QByteArray::rbegin() const': gives an
-      iterator of C++, 'QByteArray::const_reverse_iterator', which has no
-      cute class: Python goes through it backwards with reversed(x).
+    Calls Qt's 'const_reverse_iterator QByteArray::rbegin() const': an
+    iterator standing at the last byte, going towards the first, which
+    'for byte in x.rbegin()' walks. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<const char *>', is the cute
+    QByteArray.const_reverse_iterator. Qt's 'reverse_iterator
+    QByteArray::rbegin()', its form for an array that may change, takes
+    in Python what this one takes: Python has no const, and changes the
+    bytes by the functions of the QByteArray.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#rbegin
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QByteArray::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QByteArray.
     """
-    raise NotImplementedError(
-        "'QByteArray.rbegin' has no cute function yet. Qt's "
-        "'reverse_iterator QByteArray::rbegin()': gives an iterator of C++, "
-        "'QByteArray::reverse_iterator', which has no cute class: Python "
-        "goes through it backwards with reversed(x). Qt's "
-        "'const_reverse_iterator QByteArray::rbegin() const': gives an "
-        "iterator of C++, 'QByteArray::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with "
-        "reversed(x).")
+    #  const_reverse_iterator QByteArray::rbegin() const
+    address = self.uglySide.call('ritual_ZNK10QByteArray6rbeginEv')
+    iterator = QByteArray.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QByteArray as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def removeIf(self, pred: Any) -> QByteArray:
     """
@@ -4793,25 +5308,33 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       raise raised[0]
     return self
 
-  @staticmethod
-  def rend(*__, **_) -> Never:
+  def rend(self) -> const_reverse_iterator:
     """
-    - Qt's 'reverse_iterator QByteArray::rend()': gives an iterator of C++,
-      'QByteArray::reverse_iterator', which has no cute class: Python goes
-      through it backwards with reversed(x).
-    - Qt's 'const_reverse_iterator QByteArray::rend() const': gives an
-      iterator of C++, 'QByteArray::const_reverse_iterator', which has no
-      cute class: Python goes through it backwards with reversed(x).
+    Calls Qt's 'const_reverse_iterator QByteArray::rend() const': an
+    iterator standing past the first byte, where an iterator going from
+    the last byte to the first ends: nothing to walk, and what 'it ==
+    x.rend()' compares with. Written by hand: the iterator, C++'s
+    'std::reverse_iterator<const char *>', is the cute
+    QByteArray.const_reverse_iterator. Qt's 'reverse_iterator
+    QByteArray::rend()', its form for an array that may change, takes in
+    Python what this one takes: Python has no const, and changes the
+    bytes by the functions of the QByteArray.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#rend
+
+    Returns
+    -------
+
+    const_reverse_iterator
+      A new cute QByteArray::const_reverse_iterator around the copy Qt gave
+      back. Python owns it, and it holds this QByteArray.
     """
-    raise NotImplementedError(
-        "'QByteArray.rend' has no cute function yet. Qt's "
-        "'reverse_iterator QByteArray::rend()': gives an iterator of C++, "
-        "'QByteArray::reverse_iterator', which has no cute class: Python "
-        "goes through it backwards with reversed(x). Qt's "
-        "'const_reverse_iterator QByteArray::rend() const': gives an "
-        "iterator of C++, 'QByteArray::const_reverse_iterator', which has "
-        "no cute class: Python goes through it backwards with "
-        "reversed(x).")
+    #  const_reverse_iterator QByteArray::rend() const
+    address = self.uglySide.call('ritual_ZNK10QByteArray4rendEv')
+    iterator = QByteArray.const_reverse_iterator._cuteOwning(address)
+    #  The iterator reads this QByteArray as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   def toStdString(self) -> bytes:
     """

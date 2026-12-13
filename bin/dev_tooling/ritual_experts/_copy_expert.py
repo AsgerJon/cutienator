@@ -145,6 +145,12 @@ class CopyExpert(ReachExpert):
   #  the compiler has for the table, with the names of the functions
   #  copied for it; see '_findTableMakers'.
   __table_members__ = None  # type: Optional[Dict[str, Tuple[str, ...]]]
+  #  What the compiler said of the file 'settle' compiled last, where it
+  #  left a text the compiler refuses; '' where the compiler took it,
+  #  and None where 'settle' compiled nothing; see 'getRefusedAsWritten'.
+  __refused_as_written__ = None  # type: Optional[str]
+  #  The most rounds 'settle' compiles the ritual file in.
+  __settle_rounds__ = 60
   #  A line before a thing of a '.cpp' file that belongs to no thing,
   #  as 'QT_BEGIN_NAMESPACE' or 'QT_WARNING_DISABLE_GCC("-Wfoo")'; see
   #  '_readFileItems'.
@@ -172,6 +178,22 @@ class CopyExpert(ReachExpert):
     if self.__source_text__ is None:
       self.getGenerator().getWritten()
     return self.__source_text__ or ''
+
+  def getRefusedAsWritten(self) -> str:
+    """
+    Gives what the compiler said of the ritual file as RitualGenerator
+    writes it, where it refuses that text; '' where it takes it. Where
+    'settle' compiled the file, what it found last: the compiler refused
+    it for no code taken from Qt's source and no ritual, in a class
+    compiled only for what the compiler writes itself, and the rituals
+    stayed as they were. Else what 'ProbeExpert.settle' found.
+    """
+    from . import ProbeExpert
+    generator = self.getGenerator()
+    generator.getWritten()
+    if self.__refused_as_written__ is None:
+      return generator.getExpert(ProbeExpert).getRefusedAsWritten()
+    return self.__refused_as_written__
 
   def getSourceIncludes(self) -> Tuple[str, ...]:
     """Gives the lines that pull in what the code of 'getSourceText'
@@ -320,6 +342,11 @@ class CopyExpert(ReachExpert):
       The compiler refuses the file for something that is no code
       taken from Qt's source and no line pulling a file in for it: a
       ritual itself does not compile. The message holds what it said.
+      Or '__settle_rounds__' rounds ran out with the file still
+      refused, or with code still to take along. A class compiled only
+      for what the compiler writes of it, which Qt marks, raises
+      nothing for the first: its rituals stay as they were, and
+      'getRefusedAsWritten' says what the compiler said.
     """
     from . import (CallExpert, ConditionExpert, ProbeExpert,
                    RitualFileExpert)
@@ -328,6 +355,7 @@ class CopyExpert(ReachExpert):
     self.__file_locals__ = []
     self.__table_members__ = dict()
     self.__pulled_first__ = ()
+    self.__refused_as_written__ = None
     generator = self.getGenerator()
     callExpert = generator.getExpert(CallExpert)
     probeExpert = generator.getExpert(ProbeExpert)
@@ -404,7 +432,7 @@ class CopyExpert(ReachExpert):
       else:
         unwritten.append((plan['function'], reason))
 
-    for _ in range(60):
+    for rounds in range(self.__settle_rounds__ + 1):
       self.__round_taken__ = set()
       #  One round: write the file as it would be, compile it, look at
       #  what each ritual leans on. A round that changes nothing is
@@ -420,6 +448,15 @@ class CopyExpert(ReachExpert):
       refused, leans, wanted = probeExpert.probeText(text)
       lines = text.split('\n')
       changed = False
+      if refused and rounds == self.__settle_rounds__:
+        #  The rounds ran out, each changing what the compiler refused.
+        shown = '; '.join(
+            'line %d: %s' % pair for pair in sorted(refused.items()))
+        infoSpec = """The compiler still refuses the ritual file of '%s'
+        after %d rounds of settling the code taken from Qt's source:
+        %s"""
+        info = infoSpec % (className, rounds, shown[:600])
+        raise RuntimeError(' '.join(info.split()))
       if refused:
         #  Which line belongs to what: a line pulling a file in, a
         #  definition taken from Qt's source, or a ritual.
@@ -504,9 +541,14 @@ class CopyExpert(ReachExpert):
             continue
         if not changed:
           #  A ritual the compiler refuses goes, with what it said: one
-          #  ritual never costs the class the others.
+          #  ritual never costs the class the others. So does one whose
+          #  constructor the Cute++ class hands on for it alone, where
+          #  the compiler refuses that line; see 'findForwarded'.
           for lineNumber, said in sorted(refused.items()):
             owner = RitualFileExpert.findRitualAt(lines, lineNumber)
+            if not owner and 0 < lineNumber <= len(lines):
+              owner = ProbeExpert.findForwarded(
+                  lines[lineNumber - 1], written)
             if not owner:
               continue
             for plan in [*written]:
@@ -545,6 +587,8 @@ class CopyExpert(ReachExpert):
             self.__file_locals__ = []
             self.__table_members__ = dict()
             self.__pulled_first__ = ()
+            #  Kept as it is, and said so: see 'getRefusedAsWritten'.
+            self.__refused_as_written__ = ' '.join(shown.split())[:600]
             return
           raise RuntimeError(' '.join(info.split()))
         continue
@@ -631,7 +675,14 @@ class CopyExpert(ReachExpert):
           changed = True
           break
       if not changed:
+        self.__refused_as_written__ = ''
         break
+      if rounds == self.__settle_rounds__:
+        #  The rounds ran out with code still to take along.
+        infoSpec = """The rituals of '%s' still lean on code to take
+        from Qt's source after %d rounds of settling it."""
+        info = infoSpec % (className, rounds)
+        raise RuntimeError(' '.join(info.split()))
     #  Code taken for a ritual that went since is taken out again, and
     #  the things of its '.cpp' file with it once no code of that file
     #  stays: a copy of a virtual function makes the compiler write the
@@ -750,12 +801,14 @@ class CopyExpert(ReachExpert):
     locals_.sort(key=lambda pair: (pair[1]['path'], pair[1]['line']))
     kept, seen = [], set()  # type: List[str], Set[str]
     #  A definition taken under two names, as a destructor under each
-    #  name the compiler has for it, is written once.
-    written = set()  # type: Set[Tuple[str, int]]
+    #  name the compiler has for it, is written once. Kept in the order
+    #  they are written, which the notice of licenses follows: a 'set'
+    #  would give another order in each process.
+    written = dict()  # type: Dict[Tuple[str, int], None]
     for name, definition in [*locals_, *taken]:
       if (definition['path'], definition['line']) in written:
         continue
-      written.add((definition['path'], definition['line']))
+      written[(definition['path'], definition['line'])] = None
       where = os.path.relpath(definition['path'], folder)
       lines.append('')
       lines.append('//  from %s, line %d, as %s' % (

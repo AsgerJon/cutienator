@@ -5,7 +5,8 @@ QtROClientFactory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save the docstring of the stub 'registerType', written by hand on
+#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -258,10 +259,42 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def registerType(*__, **_) -> Never:
     """
-    Qt's 'QtROClientFactory::registerType': a template: a pattern and no
-    single function.
+    Qt's 'template <typename T> void QtROClientFactory::registerType(const
+    QString &id)': a function template that keeps, under the scheme 'id', a
+    function of C++ making a 'new T(parent)', T a class of C++ built on
+    QtROClientIoDevice. Every such class of Qt is private (the ones of the
+    schemes 'local', 'localabstract', 'tcp' and 'qnx', which Qt registers
+    itself), and a class of Python is no class of C++ a template can name.
+    Written by hand on 2026-12-06 on QtROClientFactory's table
+    'm_creatorFuncs', which Qt declares private, it was taken out on
+    2026-12-08: cutienator covers Qt's public API alone. From Python, a
+    connection of a scheme of one's own is made with
+    QRemoteObjectNode.registerExternalSchema and 'addClientSideConnection'.
+    The road: a few Cute++ classes built on QtROClientIoDevice in the ritual
+    file of QtROClientFactory, each its own T, so that 'registerType' of each
+    is one function of the template, and a way for CuteMixin to stand an
+    object of the class of Python registered for the scheme in front of the
+    C++ object Qt made of one, which it has not yet; or an exception to the
+    rule of Qt's public API for 'm_creatorFuncs', as Signal and Slot have
+    one.
     """
     raise NotImplementedError(
         "'QtROClientFactory.registerType' has no cute function yet. Qt's "
-        "'QtROClientFactory::registerType': a template: a pattern and no "
-        "single function.")
+        "'template <typename T> void QtROClientFactory::registerType(const "
+        "QString &id)': a function template that keeps, under the scheme "
+        "'id', a function of C++ making a 'new T(parent)', T a class of C++ "
+        "built on QtROClientIoDevice. Every such class of Qt is private "
+        "(the ones of the schemes 'local', 'localabstract', 'tcp' and "
+        "'qnx', which Qt registers itself), and a class of Python is no "
+        "class of C++ a template can name. Written by hand on 2026-12-06 on "
+        "QtROClientFactory's table 'm_creatorFuncs', which Qt declares "
+        "private, it was taken out on 2026-12-08: cutienator covers Qt's "
+        "public API alone. From Python, a connection of a scheme of one's "
+        "own is made with QRemoteObjectNode.registerExternalSchema and "
+        "'addClientSideConnection'. The road: a few Cute++ classes built on "
+        "QtROClientIoDevice in the ritual file of QtROClientFactory, each "
+        "its own T, so that 'registerType' of each is one function of the "
+        "template, and a way for CuteMixin to stand an object of the class "
+        "of Python registered for the scheme in front of the C++ object Qt "
+        "made of one, which it has not yet; or an exception to the rule of "
+        "Qt's public API for 'm_creatorFuncs', as Signal and Slot have one.")

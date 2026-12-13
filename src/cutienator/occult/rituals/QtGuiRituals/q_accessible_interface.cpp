@@ -1,8 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_accessible_relations_size and
-//  ritual_cute_accessible_relation_at, written by hand on 2026-12-06 and
-//  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  ritual_cute_accessible_relation_at, written by hand on 2026-12-06, and
+//  CuteQAccessibleInterface (its 'relations', taken[18]),
+//  ritual_cute_accessible_relations_make,
+//  ritual_cute_accessible_relations_add and
+//  ritual_cute_accessible_relations_own, written by hand on 2026-12-12,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
@@ -74,10 +78,13 @@ typedef void (*CuteQAccessibleInterfaceCall16)(const void *, int, void *, int *)
 #if QT_CONFIG(accessibility)
 typedef void * (*CuteQAccessibleInterfaceCall17)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void * (*CuteQAccessibleInterfaceCall18)(const void *, unsigned int, int *);
+#endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleInterface : public QAccessibleInterface {
 public:
   using QAccessibleInterface::QAccessibleInterface;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -185,6 +192,12 @@ public:
 #if QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZN20QAccessibleInterface14interface_castEN11QAccessible13InterfaceTypeE")) {
       taken[17] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface9relationsE6QFlagsIN11QAccessible12RelationFlagEE")) {
+      taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -429,6 +442,33 @@ public:
       if (handled) return static_cast<void *>(given);
     }
     return QAccessibleInterface::interface_cast(a0);
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
+  //      QAccessibleInterface::relations(QAccessible::Relation match) const
+  //  Written by hand on 2026-12-12: Python hands back the address of a
+  //  new list it made by ritual_cute_accessible_relations_make and filled
+  //  by ritual_cute_accessible_relations_add, which this takes over and
+  //  removes; see QAccessibleInterface._createTakenCall. The flags cross
+  //  as Qt's 'unsigned int' of them, as 'AllRelations' is 0xffffffff.
+  QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> relations(
+      QAccessible::Relation match) const override {
+    if (taken[18]) {
+      int handled = 0;
+      CuteQAccessibleInterfaceCall18 call = reinterpret_cast<CuteQAccessibleInterfaceCall18>(taken[18]);
+      void * given = call(this, static_cast<unsigned int>(match.toInt()), &handled);
+      if (handled && given) {
+        QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *made =
+            static_cast<QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *>(given);
+        QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> back(
+            std::move(*made));
+        delete made;
+        return back;
+      }
+    }
+    return QAccessibleInterface::relations(match);
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -797,6 +837,47 @@ QAccessibleInterface *ritual_cute_accessible_relation_at(
       list->at(index);
   *relation = static_cast<unsigned int>(pair.second.toInt());
   return pair.first;
+}
+
+//  Written by hand on 2026-12-12, for a class of a program that writes
+//  QAccessibleInterface.relations anew: a new empty list of pairs, which
+//  Python fills by ritual_cute_accessible_relations_add and hands back to
+//  the Cute++ class, which takes it over and removes it.
+extern "C" Q_DECL_EXPORT
+QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *ritual_cute_accessible_relations_make() {
+  return new QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>();
+}
+
+//  Written by hand on 2026-12-12, for a class of a program that writes
+//  QAccessibleInterface.relations anew: one pair put at the end of the
+//  list, the interface and the relation, the flags as Qt's 'unsigned int'
+//  of them.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_accessible_relations_add(
+    QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *list,
+    QAccessibleInterface *other,
+    unsigned int relation) {
+  list->append(std::make_pair(
+      other, QFlags<QAccessible::RelationFlag>::fromInt(relation)));
+}
+
+//  QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
+//      QAccessibleInterface::relations(QAccessible::Relation match) const
+//  Written by hand on 2026-12-12: Qt's own 'relations', past the Cute++
+//  class, for the cute function of an interface of a class of a program
+//  built on QAccessibleInterface itself, whose Cute++ class may hand the
+//  call on to Python; read and removed as the list of
+//  ritual_ZNK20QAccessibleInterface9relationsE6QFlagsIN11QAccessible12RelationFlagEE.
+//  Named as a hand's, not 'ritual_own_...': RitualGenerator writes no
+//  Cute++ function for 'relations', and RetakeExpert takes out each
+//  'ritual_own_...' it does not write.
+extern "C" Q_DECL_EXPORT
+QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *ritual_cute_accessible_relations_own(
+    const QAccessibleInterface *self,
+    int match) {
+  return new QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>(
+      self->QAccessibleInterface::relations(
+          QFlags<QAccessible::RelationFlag>::fromInt(match)));
 }
 
 #endif  // QT_CONFIG(accessibility)

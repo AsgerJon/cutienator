@@ -32,6 +32,10 @@ class MainThread:
     for any function a signal calls.
   - Nothing runs until Qt's loop runs: a program with no QCoreApplication
     running its loop waits for ever.
+  - The calls go to the QCoreApplication there is at the time of each
+    call. A call waiting when its application is removed never runs, as
+    Qt removes what was queued for it with it; a program making a new
+    application has its later calls run by that one.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -39,11 +43,13 @@ class MainThread:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Private Variables
-  #  The QObject in the thread of Qt's loop whose signal, queued, runs the
-  #  calls; the calls waiting, by their key; the next key; and the lock
-  #  guarding them, as any thread may call.
+  #  The QObject whose signal, queued, runs the calls in the thread of Qt's
+  #  loop; the method of the QCoreApplication its signal is connected to;
+  #  that application; the calls waiting, by their key; the next key; and
+  #  the lock guarding them, as any thread may call.
   __relay_object__ = None
   __relay_runner__ = None
+  __relay_application__ = None
   __waiting_calls__ = dict()  # type: Dict[int, Tuple[Callable, tuple]]
   __next_keys__ = itertools.count(1)
   __call_lock__ = threading.Lock()
@@ -79,22 +85,29 @@ class MainThread:
     connection runs in the thread of the object of its method, as in
     Qt, so the calls run there.
 
+    Qt drops that connection when it removes the application. So the
+    QObject is made anew at the first call that finds another
+    QCoreApplication than the one it was made for, and the calls
+    waiting for the one removed are let go: Qt removed their events.
+
     Raises
     ------
 
     RuntimeError
       There is no QCoreApplication.
     """
+    from ..QtCore import QCoreApplication, QObject, Qt
+    from ..cute import Signal
     with cls.__call_lock__:
-      if cls.__relay_object__ is not None:
-        return cls.__relay_object__
-      from ..QtCore import QCoreApplication, QObject, Qt
-      from ..cute import Signal
       application = QCoreApplication.instance()
       if application is None:
         infoSpec = """'MainThread.call' needs a QCoreApplication, whose
         loop runs the calls."""
         raise RuntimeError(' '.join(infoSpec.split()))
+      if application is cls.__relay_application__:
+        return cls.__relay_object__
+      if cls.__relay_application__ is not None:
+        cls.__waiting_calls__.clear()
 
       class CallRelay(QObject):
         """Its signal, queued, runs the calls."""
@@ -107,6 +120,7 @@ class MainThread:
       cls.__relay_runner__ = runner
       relay.called.connect(runner, Qt.ConnectionType.QueuedConnection)
       cls.__relay_object__ = relay
+      cls.__relay_application__ = application
       return relay
 
   @staticmethod

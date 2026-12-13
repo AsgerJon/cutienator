@@ -4,12 +4,17 @@ QFutureWatcherBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfuturewatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qfuturewatcher.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'futureInterface', '__take_ritual__',
+#  '__virtual_functions__', written by hand on 2026-12-12 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held the function futureInterface alone,
+#  now among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -18,7 +23,7 @@ from . import QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QEvent, QMetaMethod, QMetaObject
+  from . import QEvent, QFutureInterfaceBase, QMetaMethod, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,7 +48,7 @@ class QFutureWatcherBase(QObject):
   -----------
 
   Every function of Qt's QFutureWatcherBase that has a ritual and that Python
-  can call so far, 40 names in all: 'metaObject', 'tr', 'progressValue',
+  can call so far, 41 names in all: 'metaObject', 'tr', 'progressValue',
   'progressMinimum', 'progressMaximum', 'progressText', 'isStarted',
   'isFinished', 'isRunning', 'isCanceled', 'isPaused', 'isSuspending',
   'isSuspended', 'waitForFinished', 'setPendingResultsLimit', 'event',
@@ -52,9 +57,9 @@ class QFutureWatcherBase(QObject):
   'progressValueChanged', 'progressTextChanged', 'cancel', 'setSuspended',
   'suspend', 'resume', 'toggleSuspended', 'setPaused', 'pause',
   'togglePaused', 'connectNotify', 'disconnectNotify',
-  'connectOutputInterface', 'disconnectOutputInterface'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'connectOutputInterface', 'disconnectOutputInterface', 'futureInterface'.
+  It can be made from Python, in 1 way, written by hand: as an object of a
+  class built on it that writes 'futureInterface'; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +72,9 @@ class QFutureWatcherBase(QObject):
   What has no ritual
   ------------------
 
-  7 of the 49 functions Qt declares: 6 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  6 of the 49 functions Qt declares: 6 not a gap. The constructor, which C++
+  cannot call for the class itself, abstract as it is, has a ritual written
+  by hand, on a Cute++ class.
 
   What to expect
   --------------
@@ -85,9 +90,11 @@ class QFutureWatcherBase(QObject):
   - Qt tells when it has removed the C++ QFutureWatcherBase. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QFutureWatcherBase that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QFutureWatcherBase writes
+    'futureInterface', worktoy's abstract method, as Qt's class template
+    QFutureWatcher<T> does in C++: it gives the QFutureInterfaceBase of the
+    future watched, and Qt's functions of the class read that one. Written
+    by hand; see 'futureInterface'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,15 +159,26 @@ class QFutureWatcherBase(QObject):
       'progressValueChanged', 'progressTextChanged',
   )
 
+  #  A C++ QFutureWatcherBase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'. Written by hand on 2026-12-12.
+  __take_ritual__ = 'ritual_take_QFutureWatcherBase'
+
   #  The functions Qt calls itself that QFutureWatcherBase is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes. Written by hand on 2026-12-12, in the
+  #  place of '__virtual_left_out__': both forms of 'futureInterface', the
+  #  'const' one and the other, are one function of Python, which gives a
+  #  QFutureInterfaceBase, 'value'; the Cute++ class keeps a copy of it.
+  __virtual_functions__ = {
       'futureInterface': (
-          'const QFutureInterfaceBase '
-          '&QFutureWatcherBase::futureInterface() const',
-          'QFutureInterfaceBase &QFutureWatcherBase::futureInterface()',
+          ('_ZNK18QFutureWatcherBase15futureInterfaceEv',
+           ('address', 'value', 'QtCore:QFutureInterfaceBase'),
+           ()),
+          ('_ZN18QFutureWatcherBase15futureInterfaceEv',
+           ('address', 'value', 'QtCore:QFutureInterfaceBase'),
+           ()),
       ),
   }
 
@@ -389,18 +407,37 @@ class QFutureWatcherBase(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QFutureWatcherBase::QFutureWatcherBase(QObject *parent)': the class
-    is abstract, so C++ cannot make one, and the Cute++ class does not fill
-    in every function it leaves open.
+    Calls Qt's 'QFutureWatcherBase::QFutureWatcherBase(QObject *parent)' at
+    once, as for every QObject. Written by hand on 2026-12-12, on the ritual
+    'ritual_ZN18QFutureWatcherBaseC1EP7QObject', which makes an object of
+    the Cute++ class CuteQFutureWatcherBase.
+
+    QFutureWatcherBase has an abstract method, 'futureInterface', so
+    worktoy refuses 'QFutureWatcherBase()' itself with
+    'MissingImplementation': only an object of a class built on it that
+    writes 'futureInterface' is made, and the C++ object asks that
+    'futureInterface' for the future it watches.
+
+    Qt's own words: Qt keeps the class out of its documentation; its
+    functions are those of https://doc.qt.io/qt-6/qfuturewatcher.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QFutureWatcherBase.__init__' has no cute function yet. Qt's "
-        "'QFutureWatcherBase::QFutureWatcherBase(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open.")
+    #  QFutureWatcherBase::QFutureWatcherBase(QObject *parent)
+    self._noteCreation(QFutureWatcherBase, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN18QFutureWatcherBaseC1EP7QObject',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,6 +458,46 @@ class QFutureWatcherBase(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @abstract
+  def futureInterface(self) -> QFutureInterfaceBase:
+    """
+    Qt's 'const QFutureInterfaceBase &QFutureWatcherBase::futureInterface()
+    const' and 'QFutureInterfaceBase &QFutureWatcherBase::futureInterface()',
+    an abstract method: every class built on QFutureWatcherBase writes it,
+    and only an object of such a class is made, as worktoy's '@abstract'
+    and 'ABCMeta' hold it. Written by hand on 2026-12-12.
+
+    Qt declares both forms private and leaves them open; its class
+    template QFutureWatcher<T> fills them in, in each specialization, with
+    the future it holds. A class of Python does the same: it gives the
+    QFutureInterfaceBase of the future watched, as
+    'QFutureInterfaceBase.get(future)' gives it of a QFuture, and Qt's
+    functions of the class, as 'isFinished', 'progressValue' or 'cancel',
+    read that one. One function of Python serves both forms.
+
+    Qt asks again at each call, from the thread that reports results as
+    well, and the C++ object keeps a copy of what was given, sharing the
+    state of the future, as QFutureWatcher<T> keeps its QFuture<T>: keep
+    the future on the object and give that one. To watch another future,
+    do as Qt's 'QFutureWatcher<T>::setFuture' does: call
+    'disconnectOutputInterface(True)', give the new one from then on, and
+    call 'connectOutputInterface()'. Until the function first gives a
+    QFutureInterfaceBase, Qt reads a future started, finished and
+    canceled, as that of Qt's 'QFuture<T>()'. Where it gives anything
+    else, or raises, the C++ object keeps the future it holds, the one
+    given last, or that one before any was given; what it raised is
+    raised where Python next comes back from Qt. As the object goes, it
+    disconnects from the future it holds, as 'QFutureWatcher<T>' does.
+
+    Qt's own words: Qt keeps the function out of its documentation.
+
+    Returns
+    -------
+
+    QFutureInterfaceBase
+      The future watched.
+    """
 
   def waitForFinished(self) -> None:
     """

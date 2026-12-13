@@ -26,9 +26,12 @@ class EventClasses:
   'QKeyEvent' here, and the keys pressed can be read off it.
 
   'CLASSES' holds, by the part of Qt, the class of each type Qt always
-  makes of that class; an event of any other type, as 'LayoutRequest'
-  or a type of the program's own, stays of the class the function
-  names. A part whose cute classes are not there is passed over.
+  makes of that class, as the source of Qt 6.12 makes it: a type is
+  there when every event of it Qt makes is of the class, as
+  'WindowStateChange', which Qt makes as a 'QWindowStateChangeEvent'
+  alone. An event of any other type, as 'LayoutRequest' or a type of the
+  program's own, stays of the class the function names. A part whose
+  cute classes are not there is passed over.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -74,7 +77,7 @@ class EventClasses:
           'QDragLeaveEvent': ('DragLeave',),
           'QDropEvent': ('Drop',),
           'QHoverEvent': ('HoverEnter', 'HoverLeave', 'HoverMove'),
-          'QHelpEvent': ('ToolTip', 'WhatsThis'),
+          'QHelpEvent': ('ToolTip', 'WhatsThis', 'QueryWhatsThis'),
           'QStatusTipEvent': ('StatusTip',),
           'QWhatsThisClickedEvent': ('WhatsThisClicked',),
           'QActionEvent': ('ActionAdded', 'ActionChanged', 'ActionRemoved'),
@@ -82,6 +85,16 @@ class EventClasses:
           'QShortcutEvent': ('Shortcut',),
           'QTouchEvent': ('TouchBegin', 'TouchUpdate', 'TouchEnd',
                           'TouchCancel'),
+          'QWindowStateChangeEvent': ('WindowStateChange',),
+          'QNativeGestureEvent': ('NativeGesture',),
+          'QScrollEvent': ('Scroll',),
+          'QScrollPrepareEvent': ('ScrollPrepare',),
+          'QScreenOrientationChangeEvent': ('OrientationChange',),
+          'QPlatformSurfaceEvent': ('PlatformSurface',),
+          'QApplicationStateChangeEvent': ('ApplicationStateChange',),
+          'QChildWindowEvent': ('ChildWindowAdded', 'ChildWindowRemoved'),
+          'QIconDragEvent': ('IconDrag',),
+          'QToolBarChangeEvent': ('ToolBarChange',),
       },
       'QtWidgets': {
           'QGestureEvent': ('Gesture', 'GestureOverride'),
@@ -97,6 +110,8 @@ class EventClasses:
           'QGraphicsSceneDragDropEvent': (
               'GraphicsSceneDragEnter', 'GraphicsSceneDragMove',
               'GraphicsSceneDragLeave', 'GraphicsSceneDrop'),
+          'QGraphicsSceneMoveEvent': ('GraphicsSceneMove',),
+          'QGraphicsSceneResizeEvent': ('GraphicsSceneResize',),
       },
   }
 
