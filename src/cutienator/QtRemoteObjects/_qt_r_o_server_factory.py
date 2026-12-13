@@ -158,9 +158,8 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QtROServerFactory) -> None:
     """
-    Notes what was given, for Qt's
-    'QtROServerFactory::QtROServerFactory(const QtROServerFactory &other)',
-    which is called at the first use.
+    Calls Qt's 'QtROServerFactory::QtROServerFactory(const QtROServerFactory
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroserverfactory.html#QtROServerFactory
@@ -177,6 +176,7 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
         'QtRemoteObjects', 'ritual_ZN17QtROServerFactoryC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

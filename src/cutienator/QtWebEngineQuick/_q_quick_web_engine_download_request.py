@@ -62,8 +62,9 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   What to expect
   --------------
 
-  - The C++ QQuickWebEngineDownloadRequest is created at the first use, not
-    by 'QQuickWebEngineDownloadRequest(...)'.
+  - The C++ QQuickWebEngineDownloadRequest is created by
+    'QQuickWebEngineDownloadRequest(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -145,6 +146,11 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineDownloadRequest'
+
+  #  A C++ QQuickWebEngineDownloadRequest Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQuickWebEngineDownloadRequest'
 
   #  Fallback Variables
 

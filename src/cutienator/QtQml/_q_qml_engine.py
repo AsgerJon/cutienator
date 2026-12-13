@@ -795,8 +795,8 @@ class QQmlEngine(QJSEngine):
   @overload(NoneType)
   def __init__(self, p: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQmlEngine::QQmlEngine(QObject *p)',
-    which is called at the first use.
+    Calls Qt's 'QQmlEngine::QQmlEngine(QObject *p)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlengine.html#QQmlEngine
 

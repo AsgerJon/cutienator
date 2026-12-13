@@ -51,8 +51,9 @@ class QDomNotation(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomNotation is created at the first use, not by
-    'QDomNotation(...)'.
+  - The C++ QDomNotation is created by 'QDomNotation(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -182,8 +183,8 @@ class QDomNotation(QDomNode):
   @overload(THIS)
   def __init__(self, notation: QDomNotation) -> None:
     """
-    Notes what was given, for Qt's 'QDomNotation::QDomNotation(const
-    QDomNotation &notation)', which is called at the first use.
+    Calls Qt's 'QDomNotation::QDomNotation(const QDomNotation &notation)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnotation.html#QDomNotation
 
@@ -198,6 +199,7 @@ class QDomNotation(QDomNode):
     self._noteCreation(QDomNotation, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomNotationC1ERKS_', self._valueOf(notation),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

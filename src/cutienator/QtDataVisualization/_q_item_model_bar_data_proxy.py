@@ -88,8 +88,8 @@ class QItemModelBarDataProxy(QBarDataProxy):
   What to expect
   --------------
 
-  - The C++ QItemModelBarDataProxy is created at the first use, not by
-    'QItemModelBarDataProxy(...)'.
+  - The C++ QItemModelBarDataProxy is created by
+    'QItemModelBarDataProxy(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1026,9 +1026,10 @@ class QItemModelBarDataProxy(QBarDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QItemModelBarDataProxy::QItemModelBarDataProxy(QAbstractItemModel
-    *itemModel, QObject *parent)', which is called at the first use.
+    *itemModel, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy
@@ -1057,9 +1058,8 @@ class QItemModelBarDataProxy(QBarDataProxy):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelBarDataProxy::QItemModelBarDataProxy(QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QItemModelBarDataProxy::QItemModelBarDataProxy(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy
@@ -1091,10 +1091,10 @@ class QItemModelBarDataProxy(QBarDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QItemModelBarDataProxy::QItemModelBarDataProxy(QAbstractItemModel
-    *itemModel, const QString &valueRole, QObject *parent)', which is called
-    at the first use.
+    *itemModel, const QString &valueRole, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy
@@ -1137,10 +1137,11 @@ class QItemModelBarDataProxy(QBarDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QItemModelBarDataProxy::QItemModelBarDataProxy(QAbstractItemModel
     *itemModel, const QString &rowRole, const QString &columnRole, const
-    QString &valueRole, QObject *parent)', which is called at the first use.
+    QString &valueRole, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy
@@ -1192,11 +1193,11 @@ class QItemModelBarDataProxy(QBarDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QItemModelBarDataProxy::QItemModelBarDataProxy(QAbstractItemModel
     *itemModel, const QString &rowRole, const QString &columnRole, const
-    QString &valueRole, const QString &rotationRole, QObject *parent)', which
-    is called at the first use.
+    QString &valueRole, const QString &rotationRole, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy
@@ -1257,11 +1258,12 @@ class QItemModelBarDataProxy(QBarDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QItemModelBarDataProxy::QItemModelBarDataProxy(QAbstractItemModel
     *itemModel, const QString &rowRole, const QString &columnRole, const
     QString &valueRole, const QStringList &rowCategories, const QStringList
-    &columnCategories, QObject *parent)', which is called at the first use.
+    &columnCategories, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy
@@ -1333,12 +1335,12 @@ class QItemModelBarDataProxy(QBarDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QItemModelBarDataProxy::QItemModelBarDataProxy(QAbstractItemModel
     *itemModel, const QString &rowRole, const QString &columnRole, const
     QString &valueRole, const QString &rotationRole, const QStringList
-    &rowCategories, const QStringList &columnCategories, QObject *parent)',
-    which is called at the first use.
+    &rowCategories, const QStringList &columnCategories, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#QItemModelBarDataProxy

@@ -65,8 +65,9 @@ class QModbusResponse(QModbusPdu):
   What to expect
   --------------
 
-  - The C++ QModbusResponse is created at the first use, not by
-    'QModbusResponse(...)'.
+  - The C++ QModbusResponse is created by 'QModbusResponse(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -241,8 +242,8 @@ class QModbusResponse(QModbusPdu):
   @overload(THIS)
   def __init__(self, other: QModbusResponse) -> None:
     """
-    Notes what was given, for Qt's 'QModbusResponse::QModbusResponse(const
-    QModbusResponse &other)', which is called at the first use.
+    Calls Qt's 'QModbusResponse::QModbusResponse(const QModbusResponse
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusresponse.html#QModbusResponse
@@ -259,12 +260,13 @@ class QModbusResponse(QModbusPdu):
         'QtSerialBus', 'ritual_ZN15QModbusResponseC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QModbusPdu)
   def __init__(self, pdu: QModbusPdu) -> None:
     """
-    Notes what was given, for Qt's 'QModbusResponse::QModbusResponse(const
-    QModbusPdu &pdu)', which is called at the first use.
+    Calls Qt's 'QModbusResponse::QModbusResponse(const QModbusPdu &pdu)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusresponse.html#QModbusResponse
@@ -281,6 +283,7 @@ class QModbusResponse(QModbusPdu):
         'QtSerialBus', 'ritual_ZN15QModbusResponseC1ERK10QModbusPdu',
         self._valueOf(pdu),
     ))
+    self._getUglySide()
 
   @overload(QModbusPdu.FunctionCode)
   @overload(QModbusPdu.FunctionCode, QByteArray)
@@ -290,9 +293,9 @@ class QModbusResponse(QModbusPdu):
       newData: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QModbusResponse::QModbusResponse(FunctionCode code, const QByteArray
-    &newData)', which is called at the first use.
+    Calls Qt's 'QModbusResponse::QModbusResponse(FunctionCode code, const
+    QByteArray &newData)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusresponse.html#QModbusResponse
@@ -318,6 +321,7 @@ class QModbusResponse(QModbusPdu):
         'Array',
         code.value, self._valueOf(newData),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

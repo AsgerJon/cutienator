@@ -11,7 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -81,13 +80,13 @@ class QMediaCaptureSession(QObject):
   What has no ritual
   ------------------
 
-  5 of the 49 functions Qt declares: 2 not a gap; 2 forbidden; 1 a template.
+  8 of the 49 functions Qt declares: 5 not a gap; 2 forbidden; 1 a template.
 
   What to expect
   --------------
 
-  - The C++ QMediaCaptureSession is created at the first use, not by
-    'QMediaCaptureSession(...)'.
+  - The C++ QMediaCaptureSession is created by 'QMediaCaptureSession(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -97,6 +96,9 @@ class QMediaCaptureSession(QObject):
   - Qt tells when it has removed the C++ QMediaCaptureSession. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QMediaCaptureSession that has no cute function yet,
+    'setObject', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,9 +676,8 @@ class QMediaCaptureSession(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QMediaCaptureSession::QMediaCaptureSession(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QMediaCaptureSession::QMediaCaptureSession(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediacapturesession.html#QMediaCaptureSession
@@ -924,3 +925,14 @@ class QMediaCaptureSession(QObject):
     self.uglySide.call(
         'ritual_ZN20QMediaCaptureSession18audioOutputChangedEv',
     )
+
+  @staticmethod
+  def setObject(*__, **_) -> Never:
+    """
+    Qt's 'QMediaCaptureSession::setObject': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QMediaCaptureSession.setObject' has no cute function yet. Qt's "
+        "'QMediaCaptureSession::setObject': a template: a pattern and no "
+        "single function.")

@@ -64,7 +64,9 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSslKey is created at the first use, not by 'QSslKey(...)'.
+  - The C++ QSslKey is created by 'QSslKey(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -348,10 +350,10 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
       passPhrase: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSslKey::QSslKey(const QByteArray
-    &encoded, QSsl::KeyAlgorithm algorithm, QSsl::EncodingFormat format,
-    QSsl::KeyType type, const QByteArray &passPhrase)', which is called at
-    the first use.
+    Calls Qt's 'QSslKey::QSslKey(const QByteArray &encoded,
+    QSsl::KeyAlgorithm algorithm, QSsl::EncodingFormat format, QSsl::KeyType
+    type, const QByteArray &passPhrase)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#QSslKey
 
@@ -390,6 +392,7 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
         self._valueOf(encoded), algorithm.value, format.value, type.value,
         self._valueOf(passPhrase),
     ))
+    self._getUglySide()
 
   @overload(QIODevice, QSsl.KeyAlgorithm)
   @overload(NoneType, QSsl.KeyAlgorithm)
@@ -414,9 +417,10 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
       passPhrase: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSslKey::QSslKey(QIODevice *device,
-    QSsl::KeyAlgorithm algorithm, QSsl::EncodingFormat format, QSsl::KeyType
-    type, const QByteArray &passPhrase)', which is called at the first use.
+    Calls Qt's 'QSslKey::QSslKey(QIODevice *device, QSsl::KeyAlgorithm
+    algorithm, QSsl::EncodingFormat format, QSsl::KeyType type, const
+    QByteArray &passPhrase)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#QSslKey
 
@@ -455,12 +459,13 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
         self._addressOf(device), algorithm.value, format.value, type.value,
         self._valueOf(passPhrase),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QSslKey) -> None:
     """
-    Notes what was given, for Qt's 'QSslKey::QSslKey(const QSslKey &other)',
-    which is called at the first use.
+    Calls Qt's 'QSslKey::QSslKey(const QSslKey &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#QSslKey
 
@@ -475,6 +480,7 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslKey, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN7QSslKeyC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(object)
   @overload(object, QSsl.KeyType)
@@ -484,8 +490,8 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
       type: QSsl.KeyType = QSsl.KeyType.PrivateKey,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSslKey::QSslKey(Qt::HANDLE handle,
-    QSsl::KeyType type)', which is called at the first use.
+    Calls Qt's 'QSslKey::QSslKey(Qt::HANDLE handle, QSsl::KeyType type)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#QSslKey
 
@@ -509,6 +515,7 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN7QSslKeyC1EPvN4QSsl7KeyTypeE',
         handle[0], type.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

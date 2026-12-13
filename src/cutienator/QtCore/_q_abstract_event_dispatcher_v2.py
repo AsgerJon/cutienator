@@ -207,6 +207,7 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
            )),
       ),
   }
+
   #  Qt's four new abstract methods, each by its name, as worktoy names an
   #  abstract method it holds a class to, for '_requireWritten'.
   __abstract_anew__ = (
@@ -468,10 +469,6 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
         self._addressOf(parent),
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _requireWritten(self) -> None:
     """
     Refuses to make an object of a class of a program that leaves one of
@@ -511,6 +508,10 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     own takes."""
     info = infoSpec % (name, type(self).__name__)
     raise NotImplementedError(' '.join(info.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

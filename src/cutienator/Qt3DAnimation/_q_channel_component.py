@@ -937,9 +937,9 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QChannelComponent) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QChannelComponent::QChannelComponent(const
-    QChannelComponent &a0)', which is called at the first use.
+    Calls Qt's 'Qt3DAnimation::QChannelComponent::QChannelComponent(const
+    QChannelComponent &a0)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qchannelcomponent.html
@@ -958,6 +958,7 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation17QChannelComponentC1ERKS0_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -449,9 +449,9 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, p: QCanvasCustomBrush) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasCustomBrush::QCanvasCustomBrush(const QCanvasCustomBrush &a0)',
-    which is called at the first use.
+    Calls Qt's 'QCanvasCustomBrush::QCanvasCustomBrush(const
+    QCanvasCustomBrush &a0)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvascustombrush.html#QCanvasCustomBrush
@@ -468,6 +468,7 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN18QCanvasCustomBrushC1ERKS_',
         self._valueOf(p),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

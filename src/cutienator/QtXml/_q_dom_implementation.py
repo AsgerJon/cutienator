@@ -60,8 +60,9 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDomImplementation is created at the first use, not by
-    'QDomImplementation(...)'.
+  - The C++ QDomImplementation is created by 'QDomImplementation(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -289,9 +290,9 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, implementation: QDomImplementation) -> None:
     """
-    Notes what was given, for Qt's
-    'QDomImplementation::QDomImplementation(const QDomImplementation
-    &implementation)', which is called at the first use.
+    Calls Qt's 'QDomImplementation::QDomImplementation(const
+    QDomImplementation &implementation)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdomimplementation.html#QDomImplementation
@@ -309,6 +310,7 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
         'QtXml', 'ritual_ZN18QDomImplementationC1ERKS_',
         self._valueOf(implementation),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

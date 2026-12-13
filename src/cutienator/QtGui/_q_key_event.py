@@ -79,7 +79,9 @@ class QKeyEvent(QInputEvent):
   What to expect
   --------------
 
-  - The C++ QKeyEvent is created at the first use, not by 'QKeyEvent(...)'.
+  - The C++ QKeyEvent is created by 'QKeyEvent(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -441,8 +443,8 @@ class QKeyEvent(QInputEvent):
   @overload(THIS)
   def __init__(self, a0: QKeyEvent) -> None:
     """
-    Notes what was given, for Qt's 'QKeyEvent::QKeyEvent(const QKeyEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QKeyEvent::QKeyEvent(const QKeyEvent &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qkeyevent.html#QKeyEvent
 
@@ -457,6 +459,7 @@ class QKeyEvent(QInputEvent):
     self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QKeyEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, int, Qt.KeyboardModifiers)
   @overload(QEvent.Type, int, Qt.KeyboardModifiers, str)
@@ -467,7 +470,7 @@ class QKeyEvent(QInputEvent):
       type: QEvent.Type,
       key: int,
       modifiers: Qt.KeyboardModifiers,
-      text: str = '',
+      text: Optional[str] = None,
       autorep: bool = False,
       count: int = 1,
   ) -> None:
@@ -490,9 +493,10 @@ class QKeyEvent(QInputEvent):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
 
-    text : str
+    text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     autorep : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
@@ -531,17 +535,17 @@ class QKeyEvent(QInputEvent):
       nativeScanCode: int,
       nativeVirtualKey: int,
       nativeModifiers: int,
-      text: str = '',
+      text: Optional[str] = None,
       autorep: bool = False,
       count: int = 1,
       device: Optional[QInputDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QKeyEvent::QKeyEvent(Type type, int key,
+    Calls Qt's 'QKeyEvent::QKeyEvent(Type type, int key,
     Qt::KeyboardModifiers modifiers, quint32 nativeScanCode, quint32
     nativeVirtualKey, quint32 nativeModifiers, const QString &text, bool
-    autorep, quint16 count, const QInputDevice *device)', which is called at
-    the first use.
+    autorep, quint16 count, const QInputDevice *device)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qkeyevent.html#QKeyEvent
 
@@ -566,9 +570,10 @@ class QKeyEvent(QInputEvent):
     nativeModifiers : int
       Passed on as it is.
 
-    text : str
+    text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     autorep : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
@@ -595,6 +600,7 @@ class QKeyEvent(QInputEvent):
         type.value, key, modifiers.value, nativeScanCode, nativeVirtualKey,
         nativeModifiers, text, autorep, count, self._addressOf(device),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

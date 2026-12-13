@@ -62,8 +62,9 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaLocalizedText is created at the first use, not by
-    'QOpcUaLocalizedText(...)'.
+  - The C++ QOpcUaLocalizedText is created by 'QOpcUaLocalizedText(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -284,9 +285,9 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaLocalizedText) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaLocalizedText::QOpcUaLocalizedText(const QOpcUaLocalizedText
-    &a0)', which is called at the first use.
+    Calls Qt's 'QOpcUaLocalizedText::QOpcUaLocalizedText(const
+    QOpcUaLocalizedText &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcualocalizedtext.html#QOpcUaLocalizedText
@@ -304,6 +305,7 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   @overload(str, str)
   def __init__(self, locale: str, text: str) -> None:

@@ -53,8 +53,10 @@ class QStyleOptionTabBarBase(QStyleOption):
   What to expect
   --------------
 
-  - The C++ QStyleOptionTabBarBase is created at the first use, not by
-    'QStyleOptionTabBarBase(...)'.
+  - The C++ QStyleOptionTabBarBase is created by
+    'QStyleOptionTabBarBase(...)' at once where it is handed a cute object, a
+    list, a map or memory, which Qt reads as it is then, as C++ does; else at
+    the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -279,9 +281,9 @@ class QStyleOptionTabBarBase(QStyleOption):
   @overload(THIS)
   def __init__(self, other: QStyleOptionTabBarBase) -> None:
     """
-    Notes what was given, for Qt's
-    'QStyleOptionTabBarBase::QStyleOptionTabBarBase(const
-    QStyleOptionTabBarBase &other)', which is called at the first use.
+    Calls Qt's 'QStyleOptionTabBarBase::QStyleOptionTabBarBase(const
+    QStyleOptionTabBarBase &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstyleoptiontabbarbase.html#QStyleOptionTabBarBase
@@ -299,6 +301,7 @@ class QStyleOptionTabBarBase(QStyleOption):
         'QtWidgets', 'ritual_ZN22QStyleOptionTabBarBaseC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, version: int) -> None:

@@ -60,8 +60,9 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSerialPortInfo is created at the first use, not by
-    'QSerialPortInfo(...)'.
+  - The C++ QSerialPortInfo is created by 'QSerialPortInfo(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -320,8 +321,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   @overload(QSerialPort)
   def __init__(self, port: QSerialPort) -> None:
     """
-    Notes what was given, for Qt's 'QSerialPortInfo::QSerialPortInfo(const
-    QSerialPort &port)', which is called at the first use.
+    Calls Qt's 'QSerialPortInfo::QSerialPortInfo(const QSerialPort &port)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qserialportinfo.html#QSerialPortInfo
@@ -338,6 +339,7 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
         'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1ERK11QSerialPort',
         self._addressOf(port),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -362,8 +364,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QSerialPortInfo) -> None:
     """
-    Notes what was given, for Qt's 'QSerialPortInfo::QSerialPortInfo(const
-    QSerialPortInfo &other)', which is called at the first use.
+    Calls Qt's 'QSerialPortInfo::QSerialPortInfo(const QSerialPortInfo
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qserialportinfo.html#QSerialPortInfo
@@ -380,6 +382,7 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
         'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

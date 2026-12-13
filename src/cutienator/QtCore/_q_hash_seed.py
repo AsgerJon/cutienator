@@ -206,8 +206,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHashSeed) -> None:
     """
-    Notes what was given, for Qt's 'QHashSeed::QHashSeed(const QHashSeed
-    &other)', which is called at the first use.
+    Calls Qt's 'QHashSeed::QHashSeed(const QHashSeed &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhashseed.html#QHashSeed
 
@@ -222,6 +222,7 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHashSeed, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QHashSeedC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

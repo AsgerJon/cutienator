@@ -60,7 +60,8 @@ class Q3DLight(Q3DObject):
   What to expect
   --------------
 
-  - The C++ Q3DLight is created at the first use, not by 'Q3DLight(...)'.
+  - The C++ Q3DLight is created by 'Q3DLight(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -201,8 +202,8 @@ class Q3DLight(Q3DObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'Q3DLight::Q3DLight(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'Q3DLight::Q3DLight(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/q3dlight.html#Q3DLight
 

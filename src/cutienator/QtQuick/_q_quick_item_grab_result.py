@@ -64,8 +64,8 @@ class QQuickItemGrabResult(QObject):
   What to expect
   --------------
 
-  - The C++ QQuickItemGrabResult is created at the first use, not by
-    'QQuickItemGrabResult(...)'.
+  - The C++ QQuickItemGrabResult is created by 'QQuickItemGrabResult(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -134,6 +134,11 @@ class QQuickItemGrabResult(QObject):
   #  The signals Qt declares in QQuickItemGrabResult, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('ready',)
+
+  #  A C++ QQuickItemGrabResult Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQuickItemGrabResult'
 
   #  Fallback Variables
 

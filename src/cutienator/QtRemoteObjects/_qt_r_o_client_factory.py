@@ -158,9 +158,8 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QtROClientFactory) -> None:
     """
-    Notes what was given, for Qt's
-    'QtROClientFactory::QtROClientFactory(const QtROClientFactory &other)',
-    which is called at the first use.
+    Calls Qt's 'QtROClientFactory::QtROClientFactory(const QtROClientFactory
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientfactory.html#QtROClientFactory
@@ -177,6 +176,7 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
         'QtRemoteObjects', 'ritual_ZN17QtROClientFactoryC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

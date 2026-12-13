@@ -54,8 +54,10 @@ class QGraphsThemeDirtyBitField(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGraphsThemeDirtyBitField is created at the first use, not by
-    'QGraphsThemeDirtyBitField(...)'.
+  - The C++ QGraphsThemeDirtyBitField is created by
+    'QGraphsThemeDirtyBitField(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -811,9 +813,9 @@ class QGraphsThemeDirtyBitField(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGraphsThemeDirtyBitField) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphsThemeDirtyBitField::QGraphsThemeDirtyBitField(const
-    QGraphsThemeDirtyBitField &other)', which is called at the first use.
+    Calls Qt's 'QGraphsThemeDirtyBitField::QGraphsThemeDirtyBitField(const
+    QGraphsThemeDirtyBitField &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphsthemedirtybitfield.html
@@ -831,6 +833,7 @@ class QGraphsThemeDirtyBitField(CuteMixin, metaclass=MetaCute):
         'QtGraphs', 'ritual_ZN25QGraphsThemeDirtyBitFieldC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

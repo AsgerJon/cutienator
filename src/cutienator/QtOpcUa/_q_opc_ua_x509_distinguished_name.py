@@ -48,8 +48,10 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaX509DistinguishedName is created at the first use, not by
-    'QOpcUaX509DistinguishedName(...)'.
+  - The C++ QOpcUaX509DistinguishedName is created by
+    'QOpcUaX509DistinguishedName(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -262,9 +264,10 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509DistinguishedName) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaX509DistinguishedName::QOpcUaX509DistinguishedName(const
-    QOpcUaX509DistinguishedName &a0)', which is called at the first use.
+    QOpcUaX509DistinguishedName &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuax509distinguishedname.html
@@ -282,6 +285,7 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN27QOpcUaX509DistinguishedNameC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

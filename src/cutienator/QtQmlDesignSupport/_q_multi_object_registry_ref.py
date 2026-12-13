@@ -212,9 +212,8 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QMultiObjectRegistryRef::QMultiObjectRegistryRef(QQmlEngine *engine,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QMultiObjectRegistryRef::QMultiObjectRegistryRef(QQmlEngine
+    *engine, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmultiobjectregistryref.html
@@ -243,9 +242,8 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QMultiObjectRegistryRef::QMultiObjectRegistryRef(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QMultiObjectRegistryRef::QMultiObjectRegistryRef(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmultiobjectregistryref.html
@@ -277,9 +275,9 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QMultiObjectRegistryRef::QMultiObjectRegistryRef(QQmlEngine *engine,
-    const QString &key, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QMultiObjectRegistryRef::QMultiObjectRegistryRef(QQmlEngine
+    *engine, const QString &key, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmultiobjectregistryref.html

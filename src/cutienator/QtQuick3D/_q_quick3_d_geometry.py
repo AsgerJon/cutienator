@@ -88,8 +88,8 @@ class QQuick3DGeometry(QQuick3DObject):
   What to expect
   --------------
 
-  - The C++ QQuick3DGeometry is created at the first use, not by
-    'QQuick3DGeometry(...)'.
+  - The C++ QQuick3DGeometry is created by 'QQuick3DGeometry(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -149,8 +149,10 @@ class QQuick3DGeometry(QQuick3DObject):
     What to expect
     --------------
 
-    - The C++ QQuick3DGeometry::Attribute is created at the first use, not by
-      'QQuick3DGeometry::Attribute(...)'.
+    - The C++ QQuick3DGeometry::Attribute is created by
+      'QQuick3DGeometry::Attribute(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -361,9 +363,9 @@ class QQuick3DGeometry(QQuick3DObject):
     @overload(THIS)
     def __init__(self, other: QQuick3DGeometry.Attribute) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuick3DGeometry::Attribute::Attribute(const
-      QQuick3DGeometry::Attribute &other)', which is called at the first use.
+      Calls Qt's 'QQuick3DGeometry::Attribute::Attribute(const
+      QQuick3DGeometry::Attribute &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquick3dgeometry-attribute.html#Attribute
@@ -382,6 +384,7 @@ class QQuick3DGeometry(QQuick3DObject):
               'QtQuick3D', 'ritual_ZN16QQuick3DGeometry9AttributeC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,8 +438,10 @@ class QQuick3DGeometry(QQuick3DObject):
     What to expect
     --------------
 
-    - The C++ QQuick3DGeometry::TargetAttribute is created at the first use,
-      not by 'QQuick3DGeometry::TargetAttribute(...)'.
+    - The C++ QQuick3DGeometry::TargetAttribute is created by
+      'QQuick3DGeometry::TargetAttribute(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -583,10 +588,9 @@ class QQuick3DGeometry(QQuick3DObject):
     @overload(THIS)
     def __init__(self, other: QQuick3DGeometry.TargetAttribute) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuick3DGeometry::TargetAttribute::TargetAttribute(const
-      QQuick3DGeometry::TargetAttribute &other)', which is called at the
-      first use.
+      Calls Qt's 'QQuick3DGeometry::TargetAttribute::TargetAttribute(const
+      QQuick3DGeometry::TargetAttribute &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquick3dgeometry-targetattribute.html
@@ -606,6 +610,7 @@ class QQuick3DGeometry(QQuick3DObject):
               'ritual_ZN16QQuick3DGeometry15TargetAttributeC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1268,9 +1273,8 @@ class QQuick3DGeometry(QQuick3DObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuick3DObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuick3DGeometry::QQuick3DGeometry(QQuick3DObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QQuick3DGeometry::QQuick3DGeometry(QQuick3DObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dgeometry.html#QQuick3DGeometry
@@ -1336,7 +1340,7 @@ class QQuick3DGeometry(QQuick3DObject):
       count: int,
       boundsMin: QVector3D,
       boundsMax: QVector3D,
-      name: str = '',
+      name: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DGeometry::addSubset(int offset, int count, const
@@ -1361,9 +1365,10 @@ class QQuick3DGeometry(QQuick3DObject):
       Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
       own.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QQuick3DGeometry::addSubset(int offset, int count, const
     #      QVector3D &boundsMin, const QVector3D &boundsMax, const QString

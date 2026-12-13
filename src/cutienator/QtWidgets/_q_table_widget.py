@@ -92,8 +92,8 @@ class QTableWidget(QTableView):
   What to expect
   --------------
 
-  - The C++ QTableWidget is created at the first use, not by
-    'QTableWidget(...)'.
+  - The C++ QTableWidget is created by 'QTableWidget(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1319,8 +1319,8 @@ class QTableWidget(QTableView):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTableWidget::QTableWidget(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QTableWidget::QTableWidget(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtablewidget.html#QTableWidget
 
@@ -1347,8 +1347,8 @@ class QTableWidget(QTableView):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTableWidget::QTableWidget(int rows, int
-    columns, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QTableWidget::QTableWidget(int rows, int columns, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtablewidget.html#QTableWidget
 

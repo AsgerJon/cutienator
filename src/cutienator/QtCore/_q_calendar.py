@@ -153,8 +153,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCalendar::SystemId is created at the first use, not by
-      'QCalendar::SystemId(...)'.
+    - The C++ QCalendar::SystemId is created by 'QCalendar::SystemId(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -255,8 +256,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QCalendar.SystemId) -> None:
       """
-      Notes what was given, for Qt's 'QCalendar::SystemId::SystemId(const
-      QCalendar::SystemId &other)', which is called at the first use.
+      Calls Qt's 'QCalendar::SystemId::SystemId(const QCalendar::SystemId
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qcalendar-systemid.html#SystemId
 
@@ -272,6 +273,7 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN9QCalendar8SystemIdC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,8 +323,10 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCalendar::YearMonthDay is created at the first use, not by
-      'QCalendar::YearMonthDay(...)'.
+    - The C++ QCalendar::YearMonthDay is created by
+      'QCalendar::YearMonthDay(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -520,9 +524,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QCalendar.YearMonthDay) -> None:
       """
-      Notes what was given, for Qt's
-      'QCalendar::YearMonthDay::YearMonthDay(const QCalendar::YearMonthDay
-      &other)', which is called at the first use.
+      Calls Qt's 'QCalendar::YearMonthDay::YearMonthDay(const
+      QCalendar::YearMonthDay &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcalendar-yearmonthday.html#YearMonthDay
@@ -540,6 +544,7 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1258,8 +1263,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   @overload(SystemId)
   def __init__(self, id: SystemId) -> None:
     """
-    Notes what was given, for Qt's 'QCalendar::QCalendar(SystemId id)', which
-    is called at the first use.
+    Calls Qt's 'QCalendar::QCalendar(SystemId id)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendar.html#QCalendar
 
@@ -1274,12 +1279,13 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QCalendarC1ENS_8SystemIdE', self._valueOf(id),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QCalendar) -> None:
     """
-    Notes what was given, for Qt's 'QCalendar::QCalendar(const QCalendar
-    &other)', which is called at the first use.
+    Calls Qt's 'QCalendar::QCalendar(const QCalendar &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcalendar.html#QCalendar
 
@@ -1294,6 +1300,7 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QCalendarC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

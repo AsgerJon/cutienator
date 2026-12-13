@@ -112,6 +112,7 @@
     "ritual_drop_QOAuth1__std_pair_QString_QString": ["nothing", "address"],
     "ritual_cute_o_auth1_pair_first": ["text", "address"],
     "ritual_cute_o_auth1_pair_second": ["text", "address"],
-    "ritual_cute_o_auth1_pair_make": ["address", "text", "text"]
+    "ritual_cute_o_auth1_pair_make": ["address", "text", "text"],
+    "ritual_method_list_QOAuth1": ["address"]
   }
 }

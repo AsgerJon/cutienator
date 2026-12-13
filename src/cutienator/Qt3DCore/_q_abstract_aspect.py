@@ -318,9 +318,8 @@ class QAbstractAspect(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DCore::QAbstractAspect::QAbstractAspect(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'Qt3DCore::QAbstractAspect::QAbstractAspect(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#QAbstractAspect
@@ -358,11 +357,27 @@ class QAbstractAspect(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QMetaObject)
-  def unregisterBackendType(self, obj: QMetaObject) -> None:
+  @overload(WAIT['Qt3DCore.QAspectJob'])
+  @overload(NoneType)
+  def scheduleSingleShotJob(
+      self,
+      job: Optional[Qt3DCore.QAspectJob],
+  ) -> None:
     """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::unregisterBackendType(const
-    QMetaObject &a0)'.
+    Has the aspect run a job once, with the jobs of its next frame, Qt's
+    'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
+    Qt3DCore::QAspectJobPtr &job)'. Written by hand: Qt's QAspectJobPtr,
+    a QSharedPointer<QAspectJob>, is the cute job itself.
+
+    A job Python made, of a class of the program built on
+    Qt3DCore.QAspectJob, is held by Python for as long as Qt holds it:
+    Qt calls its 'run' on a thread of its own, and 'postFrame' after, and
+    lets go of it once the frame is done; then Python lets go of it as
+    well. So the program need not hold the job itself. Python never
+    removes the C++ job, as with any QAspectJob Python made. A job Qt
+    gave, as Qt3DCore.QCoreAspect's 'calculateBoundingVolumeJob' gives,
+    is handed over by the shared pointer it holds. See
+    'QAspectJob._shareAspectJob'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html
@@ -370,17 +385,32 @@ class QAbstractAspect(QObject):
     Parameters
     ----------
 
-    obj : QMetaObject
-      Passed on as a value: Qt reads the C++ QMetaObject, which stays
-      Python's own.
+    job : Optional[Qt3DCore.QAspectJob]
+      The job. None is passed on as a pointer to none, as C++ may pass
+      one. Qt takes it, and its scheduler calls the job without asking
+      whether there is one, so the program ends at the next frame, as it
+      does in C++.
+
+    Raises
+    ------
+
+    TypeError
+      The job is one Qt made and handed out by its address alone, which
+      Qt removes itself.
     """
-    #  void Qt3DCore::QAbstractAspect::unregisterBackendType(const
-    #      QMetaObject &a0)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore15QAbstractAspect21unregisterBackendTypeERK11QMe'
-        'taObject',
-        self._valueOf(obj),
-    )
+    held = Qt3DCore.QAspectJob._shareAspectJob(job)
+    try:
+      #  void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
+      #      Qt3DCore::QAspectJobPtr &job)
+      self.uglySide.call(
+          'ritual_ZN8Qt3DCore15QAbstractAspect21scheduleSingleShotJobERK14Q'
+          'SharedPointerINS_10QAspectJobEE',
+          held)
+    finally:
+      #  Qt holds its own copy now, or none where the call raised.
+      Rituals.callFrom(
+          'Qt3DCore',
+          'ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob', held)
 
   @overload(WAIT['Qt3DCore.QBackendNodeMapper'], type)
   @overload(NoneType, type)
@@ -563,27 +593,11 @@ class QAbstractAspect(QObject):
     except BaseException as exception:
       Rituals.keepException(exception)
 
-  @overload(WAIT['Qt3DCore.QAspectJob'])
-  @overload(NoneType)
-  def scheduleSingleShotJob(
-      self,
-      job: Optional[Qt3DCore.QAspectJob],
-  ) -> None:
+  @overload(QMetaObject)
+  def unregisterBackendType(self, obj: QMetaObject) -> None:
     """
-    Has the aspect run a job once, with the jobs of its next frame, Qt's
-    'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
-    Qt3DCore::QAspectJobPtr &job)'. Written by hand: Qt's QAspectJobPtr,
-    a QSharedPointer<QAspectJob>, is the cute job itself.
-
-    A job Python made, of a class of the program built on
-    Qt3DCore.QAspectJob, is held by Python for as long as Qt holds it:
-    Qt calls its 'run' on a thread of its own, and 'postFrame' after, and
-    lets go of it once the frame is done; then Python lets go of it as
-    well. So the program need not hold the job itself. Python never
-    removes the C++ job, as with any QAspectJob Python made. A job Qt
-    gave, as Qt3DCore.QCoreAspect's 'calculateBoundingVolumeJob' gives,
-    is handed over by the shared pointer it holds. See
-    'QAspectJob._shareAspectJob'.
+    Calls Qt's 'void Qt3DCore::QAbstractAspect::unregisterBackendType(const
+    QMetaObject &a0)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html
@@ -591,32 +605,17 @@ class QAbstractAspect(QObject):
     Parameters
     ----------
 
-    job : Optional[Qt3DCore.QAspectJob]
-      The job. None is passed on as a pointer to none, as C++ may pass
-      one. Qt takes it, and its scheduler calls the job without asking
-      whether there is one, so the program ends at the next frame, as it
-      does in C++.
-
-    Raises
-    ------
-
-    TypeError
-      The job is one Qt made and handed out by its address alone, which
-      Qt removes itself.
+    obj : QMetaObject
+      Passed on as a value: Qt reads the C++ QMetaObject, which stays
+      Python's own.
     """
-    held = Qt3DCore.QAspectJob._shareAspectJob(job)
-    try:
-      #  void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
-      #      Qt3DCore::QAspectJobPtr &job)
-      self.uglySide.call(
-          'ritual_ZN8Qt3DCore15QAbstractAspect21scheduleSingleShotJobERK14Q'
-          'SharedPointerINS_10QAspectJobEE',
-          held)
-    finally:
-      #  Qt holds its own copy now, or none where the call raised.
-      Rituals.callFrom(
-          'Qt3DCore',
-          'ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob', held)
+    #  void Qt3DCore::QAbstractAspect::unregisterBackendType(const
+    #      QMetaObject &a0)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore15QAbstractAspect21unregisterBackendTypeERK11QMe'
+        'taObject',
+        self._valueOf(obj),
+    )
 
 
 #  Qt's 'QList<Qt3DCore::QAbstractAspect *>': the list of

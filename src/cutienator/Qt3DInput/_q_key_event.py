@@ -62,8 +62,8 @@ class QKeyEvent(QObject):
   What to expect
   --------------
 
-  - The C++ Qt3DInput::QKeyEvent is created at the first use, not by
-    'Qt3DInput::QKeyEvent(...)'.
+  - The C++ Qt3DInput::QKeyEvent is created by 'Qt3DInput::QKeyEvent(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -329,15 +329,14 @@ class QKeyEvent(QObject):
       type: QEvent.Type,
       key: int,
       modifiers: Qt.KeyboardModifiers,
-      text: str = '',
+      text: Optional[str] = None,
       autorep: bool = False,
       count: int = 1,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DInput::QKeyEvent::QKeyEvent(QEvent::Type type, int key,
+    Calls Qt's 'Qt3DInput::QKeyEvent::QKeyEvent(QEvent::Type type, int key,
     Qt::KeyboardModifiers modifiers, const QString &text, bool autorep,
-    ushort count)', which is called at the first use.
+    ushort count)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qkeyevent.html#QKeyEvent
 
@@ -353,9 +352,10 @@ class QKeyEvent(QObject):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
 
-    text : str
+    text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     autorep : bool
       Passed on as it is. May be left out, as in Qt: it is then False.

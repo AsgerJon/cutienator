@@ -566,8 +566,8 @@ class QPdfSearchModel(QAbstractListModel):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QPdfSearchModel::QPdfSearchModel()',
-    which is called at the first use.
+    Calls Qt's 'QPdfSearchModel::QPdfSearchModel()' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpdfsearchmodel.html#QPdfSearchModel
@@ -581,8 +581,8 @@ class QPdfSearchModel(QAbstractListModel):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QPdfSearchModel::QPdfSearchModel(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QPdfSearchModel::QPdfSearchModel(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpdfsearchmodel.html#QPdfSearchModel

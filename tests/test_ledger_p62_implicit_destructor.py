@@ -93,6 +93,35 @@ class TestLedgerP62ImplicitDestructor(TestCase):
     """A record with no destructor at all gets a Cute++ class."""
     self.assertTrue(OneExpert(record('QFoo')).hasCuteClass())
 
+  def test_qt_calls_what_a_program_writes_anew(self) -> None:
+    """QStringListModel is one of the 35 classes: its ritual file has a
+    Cute++ class since 2026-12-13, so a class of a program built on it
+    writes 'data' anew, and Qt calls that, here through a proxy model."""
+    from cutienator.QtCore import (QCoreApplication, QModelIndex,
+                                   QSortFilterProxyModel, QStringListModel)
+    app = QCoreApplication.instance() or QCoreApplication(sys.argv[:1])
+    rows = []  # type: List[int]
+
+    class Model(QStringListModel):
+      """Answers for every cell itself."""
+
+      def data(self, index: Any, role: int = 0) -> Any:
+        """Notes the row asked for."""
+        rows.append(index.row())
+        return 'row %d' % index.row()
+
+    try:
+      model = Model()
+      model.setStringList(['a', 'b'])
+      proxy = QSortFilterProxyModel()
+      proxy.setSourceModel(model)
+      given = proxy.data(proxy.index(1, 0, QModelIndex()), 0)
+    except NotImplementedError as exception:
+      self.skipTest(str(exception))
+    self.assertEqual(rows, [1])
+    self.assertEqual(given.toString(), 'row 1')
+    self.assertIsNotNone(app)
+
 
 if __name__ == '__main__':
   main()

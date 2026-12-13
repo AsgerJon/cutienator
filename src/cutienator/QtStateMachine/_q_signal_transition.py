@@ -290,9 +290,8 @@ class QSignalTransition(QAbstractTransition):
   @overload(NoneType)
   def __init__(self, sourceState: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QSignalTransition::QSignalTransition(QState *sourceState)', which is
-    called at the first use.
+    Calls Qt's 'QSignalTransition::QSignalTransition(QState *sourceState)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsignaltransition.html#QSignalTransition
@@ -329,9 +328,9 @@ class QSignalTransition(QAbstractTransition):
       sourceState: Optional[QState] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QSignalTransition::QSignalTransition(const QObject *sender, const char
-    *signal, QState *sourceState)', which is called at the first use.
+    Calls Qt's 'QSignalTransition::QSignalTransition(const QObject *sender,
+    const char *signal, QState *sourceState)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsignaltransition.html#QSignalTransition

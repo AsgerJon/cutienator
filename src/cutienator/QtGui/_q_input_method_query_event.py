@@ -64,8 +64,10 @@ class QInputMethodQueryEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QInputMethodQueryEvent is created at the first use, not by
-    'QInputMethodQueryEvent(...)'.
+  - The C++ QInputMethodQueryEvent is created by
+    'QInputMethodQueryEvent(...)' at once where it is handed a cute object, a
+    list, a map or memory, which Qt reads as it is then, as C++ does; else at
+    the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -236,9 +238,9 @@ class QInputMethodQueryEvent(QEvent):
   @overload(THIS)
   def __init__(self, queries: QInputMethodQueryEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QInputMethodQueryEvent::QInputMethodQueryEvent(const
-    QInputMethodQueryEvent &a0)', which is called at the first use.
+    Calls Qt's 'QInputMethodQueryEvent::QInputMethodQueryEvent(const
+    QInputMethodQueryEvent &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qinputmethodqueryevent.html#QInputMethodQueryEvent
@@ -256,6 +258,7 @@ class QInputMethodQueryEvent(QEvent):
         'QtGui', 'ritual_ZN22QInputMethodQueryEventC1ERKS_',
         self._valueOf(queries),
     ))
+    self._getUglySide()
 
   @overload(Qt.InputMethodQueries)
   def __init__(self, queries: Qt.InputMethodQueries) -> None:

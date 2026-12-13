@@ -58,8 +58,9 @@ class QSpacerItem(QLayoutItem):
   What to expect
   --------------
 
-  - The C++ QSpacerItem is created at the first use, not by
-    'QSpacerItem(...)'.
+  - The C++ QSpacerItem is created by 'QSpacerItem(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -319,8 +320,8 @@ class QSpacerItem(QLayoutItem):
   @overload(THIS)
   def __init__(self, other: QSpacerItem) -> None:
     """
-    Notes what was given, for Qt's 'QSpacerItem::QSpacerItem(const
-    QSpacerItem &other)', which is called at the first use.
+    Calls Qt's 'QSpacerItem::QSpacerItem(const QSpacerItem &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qspaceritem.html#QSpacerItem
 
@@ -335,6 +336,7 @@ class QSpacerItem(QLayoutItem):
     self._noteCreation(QSpacerItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QSpacerItemC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

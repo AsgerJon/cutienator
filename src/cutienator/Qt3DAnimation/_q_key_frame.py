@@ -53,8 +53,10 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ Qt3DAnimation::QKeyFrame is created at the first use, not by
-    'Qt3DAnimation::QKeyFrame(...)'.
+  - The C++ Qt3DAnimation::QKeyFrame is created by
+    'Qt3DAnimation::QKeyFrame(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -386,9 +388,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
   @overload(QVector2D)
   def __init__(self, coords: QVector2D) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QKeyFrame::QKeyFrame(QVector2D coords)', which is called
-    at the first use.
+    Calls Qt's 'Qt3DAnimation::QKeyFrame::QKeyFrame(QVector2D coords)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qkeyframe.html#QKeyFrame
@@ -405,6 +406,7 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9QKeyFrameC1E9QVector2D',
         self._valueOf(coords),
     ))
+    self._getUglySide()
 
   @overload(QVector2D, QVector2D, QVector2D)
   def __init__(
@@ -414,9 +416,9 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
       rh: QVector2D,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QKeyFrame::QKeyFrame(QVector2D coords, QVector2D lh,
-    QVector2D rh)', which is called at the first use.
+    Calls Qt's 'Qt3DAnimation::QKeyFrame::QKeyFrame(QVector2D coords,
+    QVector2D lh, QVector2D rh)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qkeyframe.html#QKeyFrame
@@ -443,12 +445,14 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation9QKeyFrameC1E9QVector2DS1_S1_',
         self._valueOf(coords), self._valueOf(lh), self._valueOf(rh),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QKeyFrame) -> None:
     """
-    Notes what was given, for Qt's 'Qt3DAnimation::QKeyFrame::QKeyFrame(const
-    Qt3DAnimation::QKeyFrame &other)', which is called at the first use.
+    Calls Qt's 'Qt3DAnimation::QKeyFrame::QKeyFrame(const
+    Qt3DAnimation::QKeyFrame &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qkeyframe.html#QKeyFrame
@@ -466,6 +470,7 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9QKeyFrameC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

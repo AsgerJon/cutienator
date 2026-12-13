@@ -48,8 +48,9 @@ class UntilIterator(QtTaskTree.Iterator):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::UntilIterator is created at the first use, not by
-    'QtTaskTree::UntilIterator(...)'.
+  - The C++ QtTaskTree::UntilIterator is created by
+    'QtTaskTree::UntilIterator(...)' at once, as C++ creates it: Qt reads
+    what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -119,9 +120,9 @@ class UntilIterator(QtTaskTree.Iterator):
   @overload(THIS)
   def __init__(self, other: UntilIterator) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::UntilIterator::UntilIterator(const QtTaskTree::UntilIterator
-    &other)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::UntilIterator::UntilIterator(const
+    QtTaskTree::UntilIterator &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-untiliterator.html#UntilIterator
@@ -139,6 +140,7 @@ class UntilIterator(QtTaskTree.Iterator):
         'QtTaskTree', 'ritual_ZN10QtTaskTree13UntilIteratorC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

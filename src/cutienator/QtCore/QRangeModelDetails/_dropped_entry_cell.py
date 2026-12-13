@@ -47,8 +47,10 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRangeModelDetails::DroppedEntryCell is created at the first use,
-    not by 'QRangeModelDetails::DroppedEntryCell(...)'.
+  - The C++ QRangeModelDetails::DroppedEntryCell is created by
+    'QRangeModelDetails::DroppedEntryCell(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -292,10 +294,9 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: DroppedEntryCell) -> None:
     """
-    Notes what was given, for Qt's
-    'QRangeModelDetails::DroppedEntryCell::DroppedEntryCell(const
-    QRangeModelDetails::DroppedEntryCell &other)', which is called at the
-    first use.
+    Calls Qt's 'QRangeModelDetails::DroppedEntryCell::DroppedEntryCell(const
+    QRangeModelDetails::DroppedEntryCell &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrangemodeldetails-droppedentrycell.html
@@ -313,6 +314,7 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

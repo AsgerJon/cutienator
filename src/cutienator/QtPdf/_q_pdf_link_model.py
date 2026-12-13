@@ -491,8 +491,8 @@ class QPdfLinkModel(QAbstractListModel):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QPdfLinkModel::QPdfLinkModel(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QPdfLinkModel::QPdfLinkModel(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdflinkmodel.html#QPdfLinkModel
 

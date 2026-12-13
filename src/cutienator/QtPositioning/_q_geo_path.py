@@ -71,7 +71,9 @@ class QGeoPath(QGeoShape):
   What to expect
   --------------
 
-  - The C++ QGeoPath is created at the first use, not by 'QGeoPath(...)'.
+  - The C++ QGeoPath is created by 'QGeoPath(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -435,9 +437,9 @@ class QGeoPath(QGeoShape):
       width: float = 0.0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGeoPath::QGeoPath(const
-    QList<QGeoCoordinate> &path, const qreal &width)', which is called at the
-    first use.
+    Calls Qt's 'QGeoPath::QGeoPath(const QList<QGeoCoordinate> &path, const
+    qreal &width)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopath.html#QGeoPath
 
@@ -459,12 +461,13 @@ class QGeoPath(QGeoShape):
         'ritual_ZN8QGeoPathC1ERK5QListI14QGeoCoordinateERKd',
         self._valueOf(path), width,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QGeoPath) -> None:
     """
-    Notes what was given, for Qt's 'QGeoPath::QGeoPath(const QGeoPath
-    &other)', which is called at the first use.
+    Calls Qt's 'QGeoPath::QGeoPath(const QGeoPath &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopath.html#QGeoPath
 
@@ -479,12 +482,13 @@ class QGeoPath(QGeoShape):
     self._noteCreation(QGeoPath, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN8QGeoPathC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
     """
-    Notes what was given, for Qt's 'QGeoPath::QGeoPath(const QGeoShape
-    &other)', which is called at the first use.
+    Calls Qt's 'QGeoPath::QGeoPath(const QGeoShape &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopath.html#QGeoPath
 
@@ -500,6 +504,7 @@ class QGeoPath(QGeoShape):
         'QtPositioning', 'ritual_ZN8QGeoPathC1ERK9QGeoShape',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

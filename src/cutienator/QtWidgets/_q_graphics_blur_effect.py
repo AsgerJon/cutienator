@@ -68,8 +68,8 @@ class QGraphicsBlurEffect(QGraphicsEffect):
   What to expect
   --------------
 
-  - The C++ QGraphicsBlurEffect is created at the first use, not by
-    'QGraphicsBlurEffect(...)'.
+  - The C++ QGraphicsBlurEffect is created by 'QGraphicsBlurEffect(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -320,9 +320,8 @@ class QGraphicsBlurEffect(QGraphicsEffect):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsBlurEffect::QGraphicsBlurEffect(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QGraphicsBlurEffect::QGraphicsBlurEffect(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsblureffect.html#QGraphicsBlurEffect

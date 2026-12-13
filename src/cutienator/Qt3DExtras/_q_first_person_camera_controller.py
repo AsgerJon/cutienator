@@ -199,9 +199,9 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DExtras::QFirstPersonCameraController::QFirstPersonCameraController(
-    Qt3DCore::QNode *parent)', which is called at the first use.
+    Qt3DCore::QNode *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qfirstpersoncameracontroller.html
@@ -222,26 +222,6 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
             'ore5QNodeE',
             self._addressOf(parent),
         ))
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt3DExtras.QAbstractCameraController.InputState, float)
   def moveCamera(
@@ -287,3 +267,23 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
     QAbstractCameraController::InputState &state, float dt)' private: Qt
     calls its own for each frame, and no call from Python reaches it."""
     raise NotImplementedError(' '.join(infoSpec.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

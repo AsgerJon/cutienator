@@ -291,8 +291,8 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QUntypedBindable) -> None:
     """
-    Notes what was given, for Qt's 'QUntypedBindable::QUntypedBindable(const
-    QUntypedBindable &other)', which is called at the first use.
+    Calls Qt's 'QUntypedBindable::QUntypedBindable(const QUntypedBindable
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/quntypedbindable.html#QUntypedBindable
@@ -308,6 +308,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QUntypedBindableC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

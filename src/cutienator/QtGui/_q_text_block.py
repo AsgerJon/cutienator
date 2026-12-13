@@ -355,8 +355,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QTextBlock.iterator) -> None:
       """
-      Notes what was given, for Qt's 'QTextBlock::iterator::iterator(const
-      QTextBlock::iterator &other)', which is called at the first use.
+      Calls Qt's 'QTextBlock::iterator::iterator(const QTextBlock::iterator
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qtextblock-iterator.html#iterator
@@ -373,6 +373,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN10QTextBlock8iteratorC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1029,8 +1030,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, o: QTextBlock) -> None:
     """
-    Notes what was given, for Qt's 'QTextBlock::QTextBlock(const QTextBlock
-    &o)', which is called at the first use.
+    Calls Qt's 'QTextBlock::QTextBlock(const QTextBlock &o)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextblock.html#QTextBlock
 
@@ -1045,6 +1046,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QTextBlockC1ERKS_', self._valueOf(o),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

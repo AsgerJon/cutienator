@@ -16,7 +16,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 from . import QGraphicsItem, QGraphicsLayoutItem, QGraphicsObject
@@ -1326,9 +1326,8 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
       wFlags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsWidget::QGraphicsWidget(QGraphicsItem *parent, Qt::WindowFlags
-    wFlags)', which is called at the first use.
+    Calls Qt's 'QGraphicsWidget::QGraphicsWidget(QGraphicsItem *parent,
+    Qt::WindowFlags wFlags)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicswidget.html#QGraphicsWidget

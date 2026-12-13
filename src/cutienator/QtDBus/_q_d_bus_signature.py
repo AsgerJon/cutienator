@@ -65,8 +65,9 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDBusSignature is created at the first use, not by
-    'QDBusSignature(...)'.
+  - The C++ QDBusSignature is created by 'QDBusSignature(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -203,9 +204,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   @overload(QLatin1String)
   def __init__(self, signature: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's
-    'QDBusSignature::QDBusSignature(QLatin1StringView signature)', which is
-    called at the first use.
+    Calls Qt's 'QDBusSignature::QDBusSignature(QLatin1StringView signature)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbussignature.html#QDBusSignature
 
@@ -221,12 +221,13 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
         'QtDBus', 'ritual_ZN14QDBusSignatureC1E13QLatin1String',
         self._valueOf(signature),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QDBusSignature) -> None:
     """
-    Notes what was given, for Qt's 'QDBusSignature::QDBusSignature(const
-    QDBusSignature &other)', which is called at the first use.
+    Calls Qt's 'QDBusSignature::QDBusSignature(const QDBusSignature &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbussignature.html#QDBusSignature
 
@@ -241,6 +242,7 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusSignature, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN14QDBusSignatureC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

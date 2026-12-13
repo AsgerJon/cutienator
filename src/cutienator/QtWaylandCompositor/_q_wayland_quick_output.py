@@ -282,6 +282,11 @@ class QWaylandQuickOutput(QWaylandOutput):
   #  makes each a 'Signal'.
   __qt_signals__ = ('automaticFrameCallbackChanged',)
 
+  #  A C++ QWaylandQuickOutput Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandQuickOutput'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -367,9 +372,8 @@ class QWaylandQuickOutput(QWaylandOutput):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQuickOutput::QWaylandQuickOutput()', which is called at the
-    first use.
+    Calls Qt's 'QWaylandQuickOutput::QWaylandQuickOutput()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandquickoutput.html#QWaylandQuickOutput
@@ -389,9 +393,9 @@ class QWaylandQuickOutput(QWaylandOutput):
       window: Optional[QWindow],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQuickOutput::QWaylandQuickOutput(QWaylandCompositor *compositor,
-    QWindow *window)', which is called at the first use.
+    Calls Qt's 'QWaylandQuickOutput::QWaylandQuickOutput(QWaylandCompositor
+    *compositor, QWindow *window)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandquickoutput.html#QWaylandQuickOutput

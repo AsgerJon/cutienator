@@ -59,8 +59,9 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandOutputMode is created at the first use, not by
-    'QWaylandOutputMode(...)'.
+  - The C++ QWaylandOutputMode is created by 'QWaylandOutputMode(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -243,9 +244,9 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   @overload(QSize, int)
   def __init__(self, size: QSize, refreshRate: int) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandOutputMode::QWaylandOutputMode(const QSize &size, int
-    refreshRate)', which is called at the first use.
+    Calls Qt's 'QWaylandOutputMode::QWaylandOutputMode(const QSize &size, int
+    refreshRate)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandoutputmode.html#QWaylandOutputMode
@@ -265,13 +266,14 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor', 'ritual_ZN18QWaylandOutputModeC1ERK5QSizei',
         self._valueOf(size), refreshRate,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QWaylandOutputMode) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandOutputMode::QWaylandOutputMode(const QWaylandOutputMode
-    &other)', which is called at the first use.
+    Calls Qt's 'QWaylandOutputMode::QWaylandOutputMode(const
+    QWaylandOutputMode &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandoutputmode.html#QWaylandOutputMode
@@ -289,6 +291,7 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor', 'ritual_ZN18QWaylandOutputModeC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

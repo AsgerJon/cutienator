@@ -1027,7 +1027,7 @@ class QWebEnginePage(QObject):
   def setContent(
       self,
       data: QByteArray,
-      mimeType: str = '',
+      mimeType: Optional[str] = None,
       baseUrl: Optional[QUrl] = None,
   ) -> None:
     """
@@ -1043,9 +1043,10 @@ class QWebEnginePage(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    mimeType : str
+    mimeType : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     baseUrl : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -1298,9 +1299,8 @@ class QWebEnginePage(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEnginePage::QWebEnginePage(QWebEngineProfile *profile, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWebEnginePage::QWebEnginePage(QWebEngineProfile *profile,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#QWebEnginePage
 
@@ -1328,8 +1328,8 @@ class QWebEnginePage(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QWebEnginePage::QWebEnginePage(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWebEnginePage::QWebEnginePage(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#QWebEnginePage
 
@@ -1473,7 +1473,7 @@ class QWebEnginePage(QObject):
 
   @overload(QUrl)
   @overload(QUrl, str)
-  def download(self, url: QUrl, filename: str = '') -> None:
+  def download(self, url: QUrl, filename: Optional[str] = None) -> None:
     """
     Calls Qt's 'void QWebEnginePage::download(const QUrl &url, const QString
     &filename)'.
@@ -1486,9 +1486,10 @@ class QWebEnginePage(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    filename : str
+    filename : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QWebEnginePage::download(const QUrl &url, const QString
     #      &filename)

@@ -65,8 +65,9 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QColorTransform is created at the first use, not by
-    'QColorTransform(...)'.
+  - The C++ QColorTransform is created by 'QColorTransform(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -291,8 +292,9 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, colorTransform: QColorTransform) -> None:
     """
-    Notes what was given, for Qt's 'QColorTransform::QColorTransform(const
-    QColorTransform &colorTransform)', which is called at the first use.
+    Calls Qt's 'QColorTransform::QColorTransform(const QColorTransform
+    &colorTransform)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcolortransform.html#QColorTransform
@@ -310,6 +312,7 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN15QColorTransformC1ERKS_',
         self._valueOf(colorTransform),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

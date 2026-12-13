@@ -64,8 +64,9 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlListReference is created at the first use, not by
-    'QQmlListReference(...)'.
+  - The C++ QQmlListReference is created by 'QQmlListReference(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -418,9 +419,9 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
       engine: Optional[QQmlEngine],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlListReference::QQmlListReference(const QVariant &variant, QQmlEngine
-    *engine)', which is called at the first use.
+    Calls Qt's 'QQmlListReference::QQmlListReference(const QVariant &variant,
+    QQmlEngine *engine)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmllistreference.html#QQmlListReference
@@ -442,6 +443,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QQmlListReferenceC1ERK8QVariantP10QQmlEngine',
         self._valueOf(variant), self._addressOf(engine),
     ))
+    self._getUglySide()
 
   @overload(QObject, str, QQmlEngine)
   @overload(QObject, str, NoneType)
@@ -458,9 +460,9 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
       engine: Optional[QQmlEngine],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlListReference::QQmlListReference(QObject *o, const char *property,
-    QQmlEngine *engine)', which is called at the first use.
+    Calls Qt's 'QQmlListReference::QQmlListReference(QObject *o, const char
+    *property, QQmlEngine *engine)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmllistreference.html#QQmlListReference
@@ -485,13 +487,13 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QQmlListReferenceC1EP7QObjectPKcP10QQmlEngine',
         self._addressOf(o), self._bytesOf(property), self._addressOf(engine),
     ))
+    self._getUglySide()
 
   @overload(QVariant)
   def __init__(self, variant: QVariant) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlListReference::QQmlListReference(const QVariant &variant)', which is
-    called at the first use.
+    Calls Qt's 'QQmlListReference::QQmlListReference(const QVariant
+    &variant)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmllistreference.html#QQmlListReference
@@ -508,6 +510,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QQmlListReferenceC1ERK8QVariant',
         self._valueOf(variant),
     ))
+    self._getUglySide()
 
   @overload(QObject, str)
   @overload(QObject, NoneType)
@@ -515,9 +518,9 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def __init__(self, o: Optional[QObject], property: Optional[str]) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlListReference::QQmlListReference(QObject *o, const char *property)',
-    which is called at the first use.
+    Calls Qt's 'QQmlListReference::QQmlListReference(QObject *o, const char
+    *property)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmllistreference.html#QQmlListReference
@@ -537,13 +540,13 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QQmlListReferenceC1EP7QObjectPKc',
         self._addressOf(o), self._bytesOf(property),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QQmlListReference) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlListReference::QQmlListReference(const QQmlListReference &a0)',
-    which is called at the first use.
+    Calls Qt's 'QQmlListReference::QQmlListReference(const QQmlListReference
+    &a0)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmllistreference.html#QQmlListReference
@@ -559,6 +562,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

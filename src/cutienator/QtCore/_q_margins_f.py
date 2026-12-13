@@ -57,7 +57,9 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMarginsF is created at the first use, not by 'QMarginsF(...)'.
+  - The C++ QMarginsF is created by 'QMarginsF(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -542,8 +544,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
   @overload(QMargins)
   def __init__(self, margins: QMargins) -> None:
     """
-    Notes what was given, for Qt's 'QMarginsF::QMarginsF(const QMargins
-    &margins)', which is called at the first use.
+    Calls Qt's 'QMarginsF::QMarginsF(const QMargins &margins)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#QMarginsF
 
@@ -559,12 +561,13 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMarginsFC1ERK8QMargins',
         self._valueOf(margins),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QMarginsF) -> None:
     """
-    Notes what was given, for Qt's 'QMarginsF::QMarginsF(const QMarginsF
-    &other)', which is called at the first use.
+    Calls Qt's 'QMarginsF::QMarginsF(const QMarginsF &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#QMarginsF
 
@@ -579,6 +582,7 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMarginsF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMarginsFC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

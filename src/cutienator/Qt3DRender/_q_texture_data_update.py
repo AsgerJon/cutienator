@@ -22,6 +22,10 @@ from .. import Qt3DRender
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   """
@@ -326,6 +330,48 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
         face.value,
     )
 
+  @overload(Qt3DRender.QTextureImageData)
+  @overload(type(None))
+  def setData(self, data: Optional[Qt3DRender.QTextureImageData]) -> None:
+    """
+    Sets the image data of the update, Qt's 'void
+    Qt3DRender::QTextureDataUpdate::setData(const QTextureImageDataPtr
+    &data)'. Written by hand: Qt's QTextureImageDataPtr, a
+    QSharedPointer<QTextureImageData>, is the cute image data itself, as
+    'data()' gives it back.
+
+    Qt keeps the pointer, so the image data is shared with Qt, not
+    copied: 'data()' then gives the very cute object, and a change made
+    through it is seen by Qt. Image data Python made is handed over to
+    that pointer the first time, and from then on lives as long as Python
+    or Qt holds it; see 'CuteMixin._sharedOf'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html#setData
+
+    Parameters
+    ----------
+
+    data : Optional[Qt3DRender.QTextureImageData]
+      The image data. None is passed on as a pointer to none, as C++ may
+      pass one: the update then has none, as a new one has. Qt's renderers
+      read the data of an update without asking whether it is there, as
+      in C++.
+
+    Raises
+    ------
+
+    TypeError
+      The image data is not Python's alone: Qt holds it by its address,
+      and a shared pointer would remove it a second time.
+    """
+    held = self._sharedOf(
+        data, 'Qt3DRender',
+        'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData')
+    #  void Qt3DRender::QTextureDataUpdate::setData(const
+    #      QTextureImageDataPtr &data)
+    self.uglySide.call('ritual_cute_texture_data_update_set_data', held)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,9 +447,9 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QTextureDataUpdate) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QTextureDataUpdate::QTextureDataUpdate(const
-    QTextureDataUpdate &other)', which is called at the first use.
+    Calls Qt's 'Qt3DRender::QTextureDataUpdate::QTextureDataUpdate(const
+    QTextureDataUpdate &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html
@@ -421,6 +467,7 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QTextureDataUpdateC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,45 +510,3 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10Qt3DRender18QTextureDataUpdate4swapERS0_',
         self._addressOf(other),
     )
-
-  @overload(Qt3DRender.QTextureImageData)
-  @overload(type(None))
-  def setData(self, data: Optional[Qt3DRender.QTextureImageData]) -> None:
-    """
-    Sets the image data of the update, Qt's 'void
-    Qt3DRender::QTextureDataUpdate::setData(const QTextureImageDataPtr
-    &data)'. Written by hand: Qt's QTextureImageDataPtr, a
-    QSharedPointer<QTextureImageData>, is the cute image data itself, as
-    'data()' gives it back.
-
-    Qt keeps the pointer, so the image data is shared with Qt, not
-    copied: 'data()' then gives the very cute object, and a change made
-    through it is seen by Qt. Image data Python made is handed over to
-    that pointer the first time, and from then on lives as long as Python
-    or Qt holds it; see 'CuteMixin._sharedOf'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html#setData
-
-    Parameters
-    ----------
-
-    data : Optional[Qt3DRender.QTextureImageData]
-      The image data. None is passed on as a pointer to none, as C++ may
-      pass one: the update then has none, as a new one has. Qt's renderers
-      read the data of an update without asking whether it is there, as
-      in C++.
-
-    Raises
-    ------
-
-    TypeError
-      The image data is not Python's alone: Qt holds it by its address,
-      and a shared pointer would remove it a second time.
-    """
-    held = self._sharedOf(
-        data, 'Qt3DRender',
-        'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData')
-    #  void Qt3DRender::QTextureDataUpdate::setData(const
-    #      QTextureImageDataPtr &data)
-    self.uglySide.call('ritual_cute_texture_data_update_set_data', held)

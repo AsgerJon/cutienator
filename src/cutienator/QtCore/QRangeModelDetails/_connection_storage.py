@@ -54,8 +54,10 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRangeModelDetails::ConnectionStorage is created at the first
-    use, not by 'QRangeModelDetails::ConnectionStorage(...)'.
+  - The C++ QRangeModelDetails::ConnectionStorage is created by
+    'QRangeModelDetails::ConnectionStorage(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -102,9 +104,10 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QRangeModelDetails::ConnectionStorage::Connection is created at
-      the first use, not by
-      'QRangeModelDetails::ConnectionStorage::Connection(...)'.
+    - The C++ QRangeModelDetails::ConnectionStorage::Connection is created by
+      'QRangeModelDetails::ConnectionStorage::Connection(...)' at once where
+      it is handed a cute object, a list, a map or memory, which Qt reads as
+      it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -302,10 +305,10 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: ConnectionStorage.Connection) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QRangeModelDetails::ConnectionStorage::Connection::Connection(const
-      QRangeModelDetails::ConnectionStorage::Connection &other)', which is
-      called at the first use.
+      QRangeModelDetails::ConnectionStorage::Connection &other)' at once, as
+      C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qrangemodeldetails-connectionstorage-connection.html
@@ -327,6 +330,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
               'C1ERKS1_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,10 +518,10 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: ConnectionStorage) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QRangeModelDetails::ConnectionStorage::ConnectionStorage(const
-    QRangeModelDetails::ConnectionStorage &other)', which is called at the
-    first use.
+    QRangeModelDetails::ConnectionStorage &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrangemodeldetails-connectionstorage.html
@@ -535,6 +539,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QRangeModelDetails17ConnectionStorageC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

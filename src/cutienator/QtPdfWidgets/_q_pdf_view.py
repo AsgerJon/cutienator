@@ -81,7 +81,8 @@ class QPdfView(QAbstractScrollArea):
   What to expect
   --------------
 
-  - The C++ QPdfView is created at the first use, not by 'QPdfView(...)'.
+  - The C++ QPdfView is created by 'QPdfView(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -519,8 +520,8 @@ class QPdfView(QAbstractScrollArea):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QPdfView::QPdfView()', which is called at
-    the first use.
+    Calls Qt's 'QPdfView::QPdfView()' at once: Qt watches the object from
+    then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdfview.html#QPdfView
     """
@@ -533,8 +534,8 @@ class QPdfView(QAbstractScrollArea):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget]) -> None:
     """
-    Notes what was given, for Qt's 'QPdfView::QPdfView(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QPdfView::QPdfView(QWidget *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdfview.html#QPdfView
 

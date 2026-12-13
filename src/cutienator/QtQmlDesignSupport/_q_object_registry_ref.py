@@ -68,8 +68,8 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
   What to expect
   --------------
 
-  - The C++ QObjectRegistryRef is created at the first use, not by
-    'QObjectRegistryRef(...)'.
+  - The C++ QObjectRegistryRef is created by 'QObjectRegistryRef(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -220,9 +220,8 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QObjectRegistryRef::QObjectRegistryRef(QQmlEngine *engine, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QObjectRegistryRef::QObjectRegistryRef(QQmlEngine *engine,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qobjectregistryref.html#QObjectRegistryRef
@@ -251,9 +250,8 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QObjectRegistryRef::QObjectRegistryRef(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QObjectRegistryRef::QObjectRegistryRef(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qobjectregistryref.html#QObjectRegistryRef
@@ -284,9 +282,9 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QObjectRegistryRef::QObjectRegistryRef(QQmlEngine *engine, const QString
-    &key, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QObjectRegistryRef::QObjectRegistryRef(QQmlEngine *engine,
+    const QString &key, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qobjectregistryref.html#QObjectRegistryRef

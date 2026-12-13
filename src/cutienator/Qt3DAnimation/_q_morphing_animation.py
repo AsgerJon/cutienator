@@ -72,8 +72,9 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   What to expect
   --------------
 
-  - The C++ Qt3DAnimation::QMorphingAnimation is created at the first use,
-    not by 'Qt3DAnimation::QMorphingAnimation(...)'.
+  - The C++ Qt3DAnimation::QMorphingAnimation is created by
+    'Qt3DAnimation::QMorphingAnimation(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -161,6 +162,11 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
       'targetPositionsChanged', 'interpolatorChanged', 'targetChanged',
       'targetNameChanged', 'methodChanged', 'easingChanged',
   )
+
+  #  A C++ Qt3DAnimation::QMorphingAnimation Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DAnimation_QMorphingAnimation'
 
   #  Fallback Variables
 
@@ -517,9 +523,8 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QMorphingAnimation::QMorphingAnimation(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'Qt3DAnimation::QMorphingAnimation::QMorphingAnimation(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html

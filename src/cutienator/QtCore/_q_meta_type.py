@@ -31,7 +31,7 @@ from ..occult import Rituals
 from . import QHash, QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Optional, Tuple
+  from typing import Any, Dict, Never, Optional, Tuple
 
   from . import QByteArrayView, QDataStream, QDebug, QMetaObject
   from . import QPartialOrdering
@@ -1860,8 +1860,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMetaType) -> None:
     """
-    Notes what was given, for Qt's 'QMetaType::QMetaType(const QMetaType
-    &other)', which is called at the first use.
+    Calls Qt's 'QMetaType::QMetaType(const QMetaType &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#QMetaType
 
@@ -1876,6 +1876,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaType, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaTypeC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2292,6 +2293,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         QMetaType.__converter_functions__, number, source, target)
 
   @staticmethod
+  def registerConverterImpl(*__, **_) -> Never:
+    """
+    Qt's 'QMetaType::registerConverterImpl': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QMetaType.registerConverterImpl' has no cute function yet. Qt's "
+        "'QMetaType::registerConverterImpl': a template: a pattern and no "
+        "single function.")
+
+  @staticmethod
   @overload(builtins.type, builtins.type, object)
   def registerMutableView(
       fromClass: type,
@@ -2561,6 +2573,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     '_heldFunctionFor'. Written by hand on 2026-12-12."""
     return QMetaType._heldFunctionFor(
         QMetaType.__mutable_view_functions__, number, source, target)
+
+  @staticmethod
+  def registerMutableViewImpl(*__, **_) -> Never:
+    """
+    Qt's 'QMetaType::registerMutableViewImpl': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QMetaType.registerMutableViewImpl' has no cute function yet. Qt's "
+        "'QMetaType::registerMutableViewImpl': a template: a pattern and no "
+        "single function.")
 
   @staticmethod
   @overload(object, THIS)

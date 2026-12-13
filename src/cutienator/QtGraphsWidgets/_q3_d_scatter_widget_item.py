@@ -72,8 +72,8 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
   What to expect
   --------------
 
-  - The C++ Q3DScatterWidgetItem is created at the first use, not by
-    'Q3DScatterWidgetItem(...)'.
+  - The C++ Q3DScatterWidgetItem is created by 'Q3DScatterWidgetItem(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -382,9 +382,8 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Q3DScatterWidgetItem::Q3DScatterWidgetItem(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'Q3DScatterWidgetItem::Q3DScatterWidgetItem(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/q3dscatterwidgetitem.html#Q3DScatterWidgetItem

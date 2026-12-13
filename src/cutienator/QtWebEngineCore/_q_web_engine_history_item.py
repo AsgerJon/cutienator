@@ -61,8 +61,8 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWebEngineHistoryItem is created at the first use, not by
-    'QWebEngineHistoryItem(...)'.
+  - The C++ QWebEngineHistoryItem is created by 'QWebEngineHistoryItem(...)'
+    at once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -232,9 +232,9 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QWebEngineHistoryItem) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineHistoryItem::QWebEngineHistoryItem(const QWebEngineHistoryItem
-    &other)', which is called at the first use.
+    Calls Qt's 'QWebEngineHistoryItem::QWebEngineHistoryItem(const
+    QWebEngineHistoryItem &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginehistoryitem.html#QWebEngineHistoryItem
@@ -252,6 +252,7 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
         'QtWebEngineCore', 'ritual_ZN21QWebEngineHistoryItemC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

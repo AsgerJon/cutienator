@@ -56,8 +56,9 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QVLABaseBase is created at the first use, not by
-    'QVLABaseBase(...)'.
+  - The C++ QVLABaseBase is created by 'QVLABaseBase(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -97,8 +98,10 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QVLABaseBase::free_deleter is created at the first use, not by
-      'QVLABaseBase::free_deleter(...)'.
+    - The C++ QVLABaseBase::free_deleter is created by
+      'QVLABaseBase::free_deleter(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -206,9 +209,9 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QVLABaseBase.free_deleter) -> None:
       """
-      Notes what was given, for Qt's
-      'QVLABaseBase::free_deleter::free_deleter(const
-      QVLABaseBase::free_deleter &other)', which is called at the first use.
+      Calls Qt's 'QVLABaseBase::free_deleter::free_deleter(const
+      QVLABaseBase::free_deleter &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qvlabasebase-free_deleter.html#free_deleter
@@ -226,6 +229,7 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN12QVLABaseBase12free_deleterC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,8 +403,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QVLABaseBase) -> None:
     """
-    Notes what was given, for Qt's 'QVLABaseBase::QVLABaseBase(const
-    QVLABaseBase &a0)', which is called at the first use.
+    Calls Qt's 'QVLABaseBase::QVLABaseBase(const QVLABaseBase &a0)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvlabasebase.html#QVLABaseBase
 
@@ -415,6 +419,7 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVLABaseBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QVLABaseBaseC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

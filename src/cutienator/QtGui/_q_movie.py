@@ -644,8 +644,8 @@ class QMovie(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMovie::QMovie(QIODevice *device, const
-    QByteArray &format, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QMovie::QMovie(QIODevice *device, const QByteArray &format,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmovie.html#QMovie
 
@@ -680,8 +680,8 @@ class QMovie(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QMovie::QMovie(QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QMovie::QMovie(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmovie.html#QMovie
 
@@ -708,9 +708,8 @@ class QMovie(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMovie::QMovie(const QString &fileName,
-    const QByteArray &format, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QMovie::QMovie(const QString &fileName, const QByteArray
+    &format, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmovie.html#QMovie
 

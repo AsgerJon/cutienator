@@ -54,8 +54,9 @@ class QFocusEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QFocusEvent is created at the first use, not by
-    'QFocusEvent(...)'.
+  - The C++ QFocusEvent is created by 'QFocusEvent(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -185,8 +186,8 @@ class QFocusEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QFocusEvent) -> None:
     """
-    Notes what was given, for Qt's 'QFocusEvent::QFocusEvent(const
-    QFocusEvent &a0)', which is called at the first use.
+    Calls Qt's 'QFocusEvent::QFocusEvent(const QFocusEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfocusevent.html#QFocusEvent
 
@@ -201,6 +202,7 @@ class QFocusEvent(QEvent):
     self._noteCreation(QFocusEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QFocusEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type)
   @overload(QEvent.Type, Qt.FocusReason)

@@ -277,9 +277,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QMetaObject.Connection) -> None:
       """
-      Notes what was given, for Qt's
-      'QMetaObject::Connection::Connection(const Connection &other)', which
-      is called at the first use.
+      Calls Qt's 'QMetaObject::Connection::Connection(const Connection
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qmetaobject-connection.html#Connection
@@ -296,6 +295,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QMetaObject10ConnectionC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,8 +380,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QMetaObject::Data is created at the first use, not by
-      'QMetaObject::Data(...)'.
+    - The C++ QMetaObject::Data is created by 'QMetaObject::Data(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -421,7 +422,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     stringdata = Field()
     data = Field()
     static_metacall = Field()
-
     extradata = Field()
 
     #  Virtual Variables
@@ -510,8 +510,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QMetaObject.Data) -> None:
       """
-      Notes what was given, for Qt's 'QMetaObject::Data::Data(const
-      QMetaObject::Data &other)', which is called at the first use.
+      Calls Qt's 'QMetaObject::Data::Data(const QMetaObject::Data &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qmetaobject-data.html#Data
 
@@ -527,6 +527,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QMetaObject4DataC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -732,8 +733,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     @overload(NoneType)
     def __init__(self, mo: Optional[QMetaObject]) -> None:
       """
-      Notes what was given, for Qt's 'QMetaObject::SuperData::SuperData(const
-      QMetaObject *mo)', which is called at the first use.
+      Calls Qt's 'QMetaObject::SuperData::SuperData(const QMetaObject *mo)'
+      at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qmetaobject-superdata.html#SuperData
@@ -750,12 +751,14 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1EPKS_',
           self._addressOf(mo),
       ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QMetaObject.SuperData) -> None:
       """
-      Notes what was given, for Qt's 'QMetaObject::SuperData::SuperData(const
-      QMetaObject::SuperData &other)', which is called at the first use.
+      Calls Qt's 'QMetaObject::SuperData::SuperData(const
+      QMetaObject::SuperData &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qmetaobject-superdata.html#SuperData
@@ -773,6 +776,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     @overload(int)
     def __init__(self, g: Optional[int]) -> None:
@@ -1005,13 +1009,18 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   @overload(QObject, int, NoneType, int, int)
   @overload(NoneType, int, QObject, int, int)
   @overload(NoneType, int, NoneType, int, int)
+  @overload(QObject, int, QObject, int, int, object)
+  @overload(QObject, int, NoneType, int, int, object)
+  @overload(NoneType, int, QObject, int, int, object)
+  @overload(NoneType, int, NoneType, int, int, object)
   def connect(
       sender: Optional[QObject],
       signal_index: int,
       receiver: Optional[QObject],
       method_index: int,
       type: int = 0,
-  ) -> Tuple[Connection, int]:
+      types: object = None,
+  ) -> Connection:
     """
     Calls Qt's 'Connection QMetaObject::connect(const QObject *sender, int
     signal_index, const QObject *receiver, int method_index, int type, int
@@ -1039,25 +1048,30 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     type : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
+    types : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
     Returns
     -------
 
-    Tuple[Connection, int]
+    Connection
       A new cute QMetaObject::Connection around the copy Qt gave back. Python
-      owns it. Then what Qt left in 'types'.
+      owns it.
     """
     #  Connection QMetaObject::connect(const QObject *sender, int
     #      signal_index, const QObject *receiver, int method_index, int type,
     #      int *types)
-    types = ctypes.c_int()
+    types = CuteMixin._memoryOf(types, ctypes.c_int, True)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject7connectEPK7QObjectiS2_iiPi',
         CuteMixin._addressOf(sender), signal_index,
-        CuteMixin._addressOf(receiver), method_index, type,
-        ctypes.addressof(types),
+        CuteMixin._addressOf(receiver), method_index, type, types[0],
     )
-    given = QMetaObject.Connection._cuteOwning(address)
-    return given, types.value
+    return QMetaObject.Connection._cuteOwning(address)
 
   @staticmethod
   @overload(QObject, int, QObject, int)
@@ -2834,8 +2848,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMetaObject) -> None:
     """
-    Notes what was given, for Qt's 'QMetaObject::QMetaObject(const
-    QMetaObject &other)', which is called at the first use.
+    Calls Qt's 'QMetaObject::QMetaObject(const QMetaObject &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#QMetaObject
 
@@ -2850,6 +2864,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaObject, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObjectC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2870,6 +2885,17 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def invokeMethodCallableHelper(*__, **_) -> Never:
+    """
+    Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a pattern and
+    no single function.
+    """
+    raise NotImplementedError(
+        "'QMetaObject.invokeMethodCallableHelper' has no cute function yet. "
+        "Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a "
+        "pattern and no single function.")
 
   @staticmethod
   @overload(type)

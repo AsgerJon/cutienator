@@ -67,7 +67,9 @@ class QGeoCircle(QGeoShape):
   What to expect
   --------------
 
-  - The C++ QGeoCircle is created at the first use, not by 'QGeoCircle(...)'.
+  - The C++ QGeoCircle is created by 'QGeoCircle(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -306,8 +308,8 @@ class QGeoCircle(QGeoShape):
   @overload(QGeoCoordinate, float)
   def __init__(self, center: QGeoCoordinate, radius: float = -1.0) -> None:
     """
-    Notes what was given, for Qt's 'QGeoCircle::QGeoCircle(const
-    QGeoCoordinate &center, qreal radius)', which is called at the first use.
+    Calls Qt's 'QGeoCircle::QGeoCircle(const QGeoCoordinate &center, qreal
+    radius)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeocircle.html#QGeoCircle
 
@@ -326,12 +328,13 @@ class QGeoCircle(QGeoShape):
         'QtPositioning', 'ritual_ZN10QGeoCircleC1ERK14QGeoCoordinated',
         self._valueOf(center), radius,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QGeoCircle) -> None:
     """
-    Notes what was given, for Qt's 'QGeoCircle::QGeoCircle(const QGeoCircle
-    &other)', which is called at the first use.
+    Calls Qt's 'QGeoCircle::QGeoCircle(const QGeoCircle &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeocircle.html#QGeoCircle
 
@@ -347,12 +350,13 @@ class QGeoCircle(QGeoShape):
         'QtPositioning', 'ritual_ZN10QGeoCircleC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
     """
-    Notes what was given, for Qt's 'QGeoCircle::QGeoCircle(const QGeoShape
-    &other)', which is called at the first use.
+    Calls Qt's 'QGeoCircle::QGeoCircle(const QGeoShape &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeocircle.html#QGeoCircle
 
@@ -368,6 +372,7 @@ class QGeoCircle(QGeoShape):
         'QtPositioning', 'ritual_ZN10QGeoCircleC1ERK9QGeoShape',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

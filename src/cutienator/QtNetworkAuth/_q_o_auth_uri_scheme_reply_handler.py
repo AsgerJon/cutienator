@@ -68,8 +68,9 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
   What to expect
   --------------
 
-  - The C++ QOAuthUriSchemeReplyHandler is created at the first use, not by
-    'QOAuthUriSchemeReplyHandler(...)'.
+  - The C++ QOAuthUriSchemeReplyHandler is created by
+    'QOAuthUriSchemeReplyHandler(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -271,9 +272,8 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QOAuthUriSchemeReplyHandler::QOAuthUriSchemeReplyHandler()', which is
-    called at the first use.
+    Calls Qt's 'QOAuthUriSchemeReplyHandler::QOAuthUriSchemeReplyHandler()'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauthurischemereplyhandler.html
@@ -287,9 +287,9 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuthUriSchemeReplyHandler::QOAuthUriSchemeReplyHandler(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauthurischemereplyhandler.html
@@ -318,9 +318,10 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuthUriSchemeReplyHandler::QOAuthUriSchemeReplyHandler(const QUrl
-    &redirectUrl, QObject *parent)', which is called at the first use.
+    &redirectUrl, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauthurischemereplyhandler.html

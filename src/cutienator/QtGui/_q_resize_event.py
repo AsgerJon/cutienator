@@ -66,8 +66,8 @@ class QResizeEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QResizeEvent is created at the first use, not by
-    'QResizeEvent(...)'.
+  - The C++ QResizeEvent is created by 'QResizeEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -253,8 +253,8 @@ class QResizeEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QResizeEvent) -> None:
     """
-    Notes what was given, for Qt's 'QResizeEvent::QResizeEvent(const
-    QResizeEvent &a0)', which is called at the first use.
+    Calls Qt's 'QResizeEvent::QResizeEvent(const QResizeEvent &a0)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qresizeevent.html#QResizeEvent
 
@@ -269,12 +269,13 @@ class QResizeEvent(QEvent):
     self._noteCreation(QResizeEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QResizeEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QSize, QSize)
   def __init__(self, size: QSize, oldSize: QSize) -> None:
     """
-    Notes what was given, for Qt's 'QResizeEvent::QResizeEvent(const QSize
-    &size, const QSize &oldSize)', which is called at the first use.
+    Calls Qt's 'QResizeEvent::QResizeEvent(const QSize &size, const QSize
+    &oldSize)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qresizeevent.html#QResizeEvent
 
@@ -292,6 +293,7 @@ class QResizeEvent(QEvent):
         'QtGui', 'ritual_ZN12QResizeEventC1ERK5QSizeS2_',
         self._valueOf(size), self._valueOf(oldSize),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

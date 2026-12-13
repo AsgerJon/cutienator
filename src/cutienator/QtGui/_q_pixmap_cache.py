@@ -56,8 +56,9 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPixmapCache is created at the first use, not by
-    'QPixmapCache(...)'.
+  - The C++ QPixmapCache is created by 'QPixmapCache(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -106,8 +107,9 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QPixmapCache::Key is created at the first use, not by
-      'QPixmapCache::Key(...)'.
+    - The C++ QPixmapCache::Key is created by 'QPixmapCache::Key(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -255,8 +257,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QPixmapCache.Key) -> None:
       """
-      Notes what was given, for Qt's 'QPixmapCache::Key::Key(const Key
-      &other)', which is called at the first use.
+      Calls Qt's 'QPixmapCache::Key::Key(const Key &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qpixmapcache-key.html#Key
 
@@ -272,6 +274,7 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN12QPixmapCache3KeyC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,8 +595,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPixmapCache) -> None:
     """
-    Notes what was given, for Qt's 'QPixmapCache::QPixmapCache(const
-    QPixmapCache &other)', which is called at the first use.
+    Calls Qt's 'QPixmapCache::QPixmapCache(const QPixmapCache &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpixmapcache.html#QPixmapCache
 
@@ -608,6 +611,7 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPixmapCache, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixmapCacheC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

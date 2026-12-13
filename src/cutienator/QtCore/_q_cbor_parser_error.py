@@ -45,8 +45,9 @@ class QCborParserError(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCborParserError is created at the first use, not by
-    'QCborParserError(...)'.
+  - The C++ QCborParserError is created by 'QCborParserError(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -198,8 +199,8 @@ class QCborParserError(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCborParserError) -> None:
     """
-    Notes what was given, for Qt's 'QCborParserError::QCborParserError(const
-    QCborParserError &other)', which is called at the first use.
+    Calls Qt's 'QCborParserError::QCborParserError(const QCborParserError
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcborparsererror.html#QCborParserError
@@ -215,6 +216,7 @@ class QCborParserError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborParserError, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCborParserErrorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

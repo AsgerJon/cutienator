@@ -470,13 +470,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core11glIsEnabledEj', cap,
     )
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetTexLevelParameteriv(
       self,
       target: int,
       level: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTexLevelParameteriv(GLenum target, GLint
@@ -497,29 +498,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTexLevelParameteriv(GLenum
     #      target, GLint level, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glGetTexLevelParameterivEjij'
         'Pi',
-        target, level, pname, ctypes.addressof(params),
+        target, level, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetTexLevelParameterfv(
       self,
       target: int,
       level: int,
       pname: int,
-  ) -> float:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTexLevelParameterfv(GLenum target, GLint
@@ -540,24 +542,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTexLevelParameterfv(GLenum
     #      target, GLint level, GLenum pname, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glGetTexLevelParameterfvEjij'
         'Pf',
-        target, level, pname, ctypes.addressof(params),
+        target, level, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetTexParameteriv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTexParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetTexParameteriv(GLenum
     target, GLenum pname, GLint *params)'.
@@ -574,23 +581,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTexParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetTexParameterivEjjPi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetTexParameterfv(self, target: int, pname: int) -> float:
+  @overload(int, int, object)
+  def glGetTexParameterfv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetTexParameterfv(GLenum
     target, GLenum pname, GLfloat *params)'.
@@ -607,20 +619,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTexParameterfv(GLenum target,
     #      GLenum pname, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetTexParameterfvEjjPf',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int, object)
   def glGetTexImage(
@@ -695,8 +707,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core11glGetStringEj', name,
     )
 
-  @overload(int)
-  def glGetIntegerv(self, pname: int) -> int:
+  @overload(int, object)
+  def glGetIntegerv(self, pname: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetIntegerv(GLenum pname,
     GLint *data)'.
@@ -710,23 +722,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetIntegerv(GLenum pname, GLint
     #      *data)
-    data = ctypes.c_int()
+    data = self._memoryOf(data, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glGetIntegervEjPi',
-        pname, ctypes.addressof(data),
+        pname, data[0],
     )
-    return data.value
 
-  @overload(int)
-  def glGetFloatv(self, pname: int) -> float:
+  @overload(int, object)
+  def glGetFloatv(self, pname: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetFloatv(GLenum pname,
     GLfloat *data)'.
@@ -740,20 +752,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetFloatv(GLenum pname, GLfloat
     #      *data)
-    data = ctypes.c_float()
+    data = self._memoryOf(data, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core11glGetFloatvEjPf',
-        pname, ctypes.addressof(data),
+        pname, data[0],
     )
-    return data.value
 
   def glGetError(self) -> int:
     """
@@ -767,8 +779,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core10glGetErrorEv',
     )
 
-  @overload(int)
-  def glGetDoublev(self, pname: int) -> float:
+  @overload(int, object)
+  def glGetDoublev(self, pname: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetDoublev(GLenum pname,
     GLdouble *data)'.
@@ -782,23 +794,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetDoublev(GLenum pname, GLdouble
     #      *data)
-    data = ctypes.c_double()
+    data = self._memoryOf(data, ctypes.c_double, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core12glGetDoublevEjPd',
-        pname, ctypes.addressof(data),
+        pname, data[0],
     )
-    return data.value
 
-  @overload(int)
-  def glGetBooleanv(self, pname: int) -> int:
+  @overload(int, object)
+  def glGetBooleanv(self, pname: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetBooleanv(GLenum pname,
     GLboolean *data)'.
@@ -812,20 +824,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetBooleanv(GLenum pname, GLboolean
     #      *data)
-    data = ctypes.c_ubyte()
+    data = self._memoryOf(data, ctypes.c_ubyte, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glGetBooleanvEjPh',
-        pname, ctypes.addressof(data),
+        pname, data[0],
     )
-    return data.value
 
   @overload(int, int, int, int, int, int, object)
   def glReadPixels(
@@ -1741,8 +1753,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core11glIsTextureEj', texture,
     )
 
-  @overload(int)
-  def glGenTextures(self, n: int) -> int:
+  @overload(int, object)
+  def glGenTextures(self, n: int, textures: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenTextures(GLsizei n,
     GLuint *textures)'.
@@ -1756,20 +1768,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'textures', in that order.
+    textures : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenTextures(GLsizei n, GLuint
     #      *textures)
-    textures = ctypes.c_uint()
+    textures = self._memoryOf(textures, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glGenTexturesEiPj',
-        n, ctypes.addressof(textures),
+        n, textures[0],
     )
-    return textures.value
 
   @overload(int, object)
   def glDeleteTextures(self, n: int, textures: object) -> None:
@@ -3311,8 +3323,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         target, pname, params[0],
     )
 
-  @overload(int, int)
-  def glGetBufferParameteriv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetBufferParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetBufferParameteriv(GLenum
     target, GLenum pname, GLint *params)'.
@@ -3329,20 +3346,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetBufferParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core22glGetBufferParameterivEjjPi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
   @overload(int)
   def glUnmapBuffer(self, target: int) -> int:
@@ -3540,8 +3557,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core10glIsBufferEj', buffer,
     )
 
-  @overload(int)
-  def glGenBuffers(self, n: int) -> int:
+  @overload(int, object)
+  def glGenBuffers(self, n: int, buffers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenBuffers(GLsizei n,
     GLuint *buffers)'.
@@ -3555,20 +3572,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'buffers', in that order.
+    buffers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenBuffers(GLsizei n, GLuint
     #      *buffers)
-    buffers = ctypes.c_uint()
+    buffers = self._memoryOf(buffers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core12glGenBuffersEiPj',
-        n, ctypes.addressof(buffers),
+        n, buffers[0],
     )
-    return buffers.value
 
   @overload(int, object)
   def glDeleteBuffers(self, n: int, buffers: object) -> None:
@@ -3625,8 +3642,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         target, buffer,
     )
 
-  @overload(int, int)
-  def glGetQueryObjectuiv(self, id: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetQueryObjectuiv(self, id: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetQueryObjectuiv(GLuint
     id, GLenum pname, GLuint *params)'.
@@ -3643,23 +3660,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetQueryObjectuiv(GLuint id, GLenum
     #      pname, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetQueryObjectuivEjjPj',
-        id, pname, ctypes.addressof(params),
+        id, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetQueryObjectiv(self, id: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetQueryObjectiv(self, id: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetQueryObjectiv(GLuint id,
     GLenum pname, GLint *params)'.
@@ -3676,23 +3693,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetQueryObjectiv(GLuint id, GLenum
     #      pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core18glGetQueryObjectivEjjPi',
-        id, pname, ctypes.addressof(params),
+        id, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetQueryiv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetQueryiv(self, target: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetQueryiv(GLenum target,
     GLenum pname, GLint *params)'.
@@ -3709,20 +3726,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetQueryiv(GLenum target, GLenum
     #      pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core12glGetQueryivEjjPi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
   @overload(int)
   def glEndQuery(self, target: int) -> None:
@@ -3815,8 +3832,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         n, ids[0],
     )
 
-  @overload(int)
-  def glGenQueries(self, n: int) -> int:
+  @overload(int, object)
+  def glGenQueries(self, n: int, ids: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenQueries(GLsizei n,
     GLuint *ids)'.
@@ -3830,19 +3847,18 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'ids', in that order.
+    ids : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenQueries(GLsizei n, GLuint *ids)
-    ids = ctypes.c_uint()
+    ids = self._memoryOf(ids, ctypes.c_uint, True)
     self.uglySide.call(
-        'ritual_ZN25QOpenGLFunctions_4_5_Core12glGenQueriesEiPj',
-        n, ctypes.addressof(ids),
+        'ritual_ZN25QOpenGLFunctions_4_5_Core12glGenQueriesEiPj', n, ids[0],
     )
-    return ids.value
 
   @overload(int, int, int, int, int, object)
   def glVertexAttribPointer(
@@ -5845,8 +5861,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         index, pname, pointer[0],
     )
 
-  @overload(int, int)
-  def glGetVertexAttribiv(self, index: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetVertexAttribiv(
+      self,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexAttribiv(GLuint
     index, GLenum pname, GLint *params)'.
@@ -5863,23 +5884,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexAttribiv(GLuint index,
     #      GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetVertexAttribivEjjPi',
-        index, pname, ctypes.addressof(params),
+        index, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetVertexAttribfv(self, index: int, pname: int) -> float:
+  @overload(int, int, object)
+  def glGetVertexAttribfv(
+      self,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexAttribfv(GLuint
     index, GLenum pname, GLfloat *params)'.
@@ -5896,23 +5922,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexAttribfv(GLuint index,
     #      GLenum pname, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetVertexAttribfvEjjPf',
-        index, pname, ctypes.addressof(params),
+        index, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetVertexAttribdv(self, index: int, pname: int) -> float:
+  @overload(int, int, object)
+  def glGetVertexAttribdv(
+      self,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexAttribdv(GLuint
     index, GLenum pname, GLdouble *params)'.
@@ -5929,23 +5960,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexAttribdv(GLuint index,
     #      GLenum pname, GLdouble *params)
-    params = ctypes.c_double()
+    params = self._memoryOf(params, ctypes.c_double, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetVertexAttribdvEjjPd',
-        index, pname, ctypes.addressof(params),
+        index, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetUniformiv(self, program: int, location: int) -> int:
+  @overload(int, int, object)
+  def glGetUniformiv(
+      self,
+      program: int,
+      location: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetUniformiv(GLuint
     program, GLint location, GLint *params)'.
@@ -5962,23 +5998,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     location : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetUniformiv(GLuint program, GLint
     #      location, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core14glGetUniformivEjiPi',
-        program, location, ctypes.addressof(params),
+        program, location, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetUniformfv(self, program: int, location: int) -> float:
+  @overload(int, int, object)
+  def glGetUniformfv(
+      self,
+      program: int,
+      location: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetUniformfv(GLuint
     program, GLint location, GLfloat *params)'.
@@ -5995,20 +6036,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     location : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetUniformfv(GLuint program, GLint
     #      location, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core14glGetUniformfvEjiPf',
-        program, location, ctypes.addressof(params),
+        program, location, params[0],
     )
-    return params.value
 
   @overload(int, object)
   def glGetUniformLocation(self, program: int, name: object) -> int:
@@ -6132,8 +6173,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     )
     return length.value
 
-  @overload(int, int)
-  def glGetShaderiv(self, shader: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetShaderiv(self, shader: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetShaderiv(GLuint shader,
     GLenum pname, GLint *params)'.
@@ -6150,20 +6191,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetShaderiv(GLuint shader, GLenum
     #      pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glGetShaderivEjjPi',
-        shader, pname, ctypes.addressof(params),
+        shader, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, object)
   def glGetProgramInfoLog(
@@ -6211,8 +6252,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     )
     return length.value
 
-  @overload(int, int)
-  def glGetProgramiv(self, program: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetProgramiv(self, program: int, pname: int, params: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetProgramiv(GLuint
     program, GLenum pname, GLint *params)'.
@@ -6229,20 +6270,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetProgramiv(GLuint program, GLenum
     #      pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core14glGetProgramivEjjPi',
-        program, pname, ctypes.addressof(params),
+        program, pname, params[0],
     )
-    return params.value
 
   @overload(int, object)
   def glGetAttribLocation(self, program: int, name: object) -> int:
@@ -6274,12 +6315,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, name[0],
     )
 
-  @overload(int, int)
+  @overload(int, int, object)
   def glGetAttachedShaders(
       self,
       program: int,
       maxCount: int,
-  ) -> Tuple[int, int]:
+      shaders: object,
+  ) -> int:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetAttachedShaders(GLuint
     program, GLsizei maxCount, GLsizei *count, GLuint *shaders)'.
@@ -6296,22 +6338,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     maxCount : int
       Passed on as it is.
 
+    shaders : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
     Returns
     -------
 
-    Tuple[int, int]
-      What Qt left in 'count' and 'shaders', in that order.
+    int
+      What Qt left in 'count', in that order.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetAttachedShaders(GLuint program,
     #      GLsizei maxCount, GLsizei *count, GLuint *shaders)
+    shaders = self._memoryOf(shaders, ctypes.c_uint, True)
     count = ctypes.c_int()
-    shaders = ctypes.c_uint()
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glGetAttachedShadersEjiPiPj',
-        program, maxCount, ctypes.addressof(count),
-        ctypes.addressof(shaders),
+        program, maxCount, ctypes.addressof(count), shaders[0],
     )
-    return count.value, shaders.value
+    return count.value
 
   @overload(int, int, int, object)
   def glGetActiveUniform(
@@ -7076,8 +7124,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glIsVertexArrayEj', array,
     )
 
-  @overload(int)
-  def glGenVertexArrays(self, n: int) -> int:
+  @overload(int, object)
+  def glGenVertexArrays(self, n: int, arrays: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenVertexArrays(GLsizei n,
     GLuint *arrays)'.
@@ -7091,20 +7139,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'arrays', in that order.
+    arrays : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenVertexArrays(GLsizei n, GLuint
     #      *arrays)
-    arrays = ctypes.c_uint()
+    arrays = self._memoryOf(arrays, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core17glGenVertexArraysEiPj',
-        n, ctypes.addressof(arrays),
+        n, arrays[0],
     )
-    return arrays.value
 
   @overload(int, object)
   def glDeleteVertexArrays(self, n: int, arrays: object) -> None:
@@ -7407,13 +7455,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core16glGenerateMipmapEj', target,
     )
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetFramebufferAttachmentParameteriv(
       self,
       target: int,
       attachment: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetFramebufferAttachmentParameteriv(GLenum
@@ -7434,21 +7483,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetFramebufferAttachmentParameteriv(
     #      GLenum target, GLenum attachment, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core37glGetFramebufferAttachmentPa'
         'rameterivEjjjPi',
-        target, attachment, pname, ctypes.addressof(params),
+        target, attachment, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int)
   def glFramebufferRenderbuffer(
@@ -7644,8 +7693,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         target,
     )
 
-  @overload(int)
-  def glGenFramebuffers(self, n: int) -> int:
+  @overload(int, object)
+  def glGenFramebuffers(self, n: int, framebuffers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenFramebuffers(GLsizei n,
     GLuint *framebuffers)'.
@@ -7659,20 +7708,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'framebuffers', in that order.
+    framebuffers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenFramebuffers(GLsizei n, GLuint
     #      *framebuffers)
-    framebuffers = ctypes.c_uint()
+    framebuffers = self._memoryOf(framebuffers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core17glGenFramebuffersEiPj',
-        n, ctypes.addressof(framebuffers),
+        n, framebuffers[0],
     )
-    return framebuffers.value
 
   @overload(int, object)
   def glDeleteFramebuffers(self, n: int, framebuffers: object) -> None:
@@ -7751,8 +7800,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         framebuffer,
     )
 
-  @overload(int, int)
-  def glGetRenderbufferParameteriv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetRenderbufferParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetRenderbufferParameteriv(GLenum target,
@@ -7770,21 +7824,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetRenderbufferParameteriv(GLenum
     #      target, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core28glGetRenderbufferParameteriv'
         'EjjPi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int)
   def glRenderbufferStorage(
@@ -7823,8 +7877,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         target, internalformat, width, height,
     )
 
-  @overload(int)
-  def glGenRenderbuffers(self, n: int) -> int:
+  @overload(int, object)
+  def glGenRenderbuffers(self, n: int, renderbuffers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenRenderbuffers(GLsizei n,
     GLuint *renderbuffers)'.
@@ -7838,20 +7892,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'renderbuffers', in that order.
+    renderbuffers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenRenderbuffers(GLsizei n, GLuint
     #      *renderbuffers)
-    renderbuffers = ctypes.c_uint()
+    renderbuffers = self._memoryOf(renderbuffers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core18glGenRenderbuffersEiPj',
-        n, ctypes.addressof(renderbuffers),
+        n, renderbuffers[0],
     )
-    return renderbuffers.value
 
   @overload(int, object)
   def glDeleteRenderbuffers(self, n: int, renderbuffers: object) -> None:
@@ -8112,8 +8166,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         buffer, drawbuffer, value[0],
     )
 
-  @overload(int, int)
-  def glGetTexParameterIuiv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTexParameterIuiv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetTexParameterIuiv(GLenum
     target, GLenum pname, GLuint *params)'.
@@ -8130,23 +8189,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTexParameterIuiv(GLenum target,
     #      GLenum pname, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glGetTexParameterIuivEjjPj',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetTexParameterIiv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTexParameterIiv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetTexParameterIiv(GLenum
     target, GLenum pname, GLint *params)'.
@@ -8163,20 +8227,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTexParameterIiv(GLenum target,
     #      GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glGetTexParameterIivEjjPi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, object)
   def glTexParameterIuiv(
@@ -8579,8 +8643,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, color, name[0],
     )
 
-  @overload(int, int)
-  def glGetUniformuiv(self, program: int, location: int) -> int:
+  @overload(int, int, object)
+  def glGetUniformuiv(
+      self,
+      program: int,
+      location: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetUniformuiv(GLuint
     program, GLint location, GLuint *params)'.
@@ -8597,20 +8666,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     location : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetUniformuiv(GLuint program, GLint
     #      location, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetUniformuivEjiPj',
-        program, location, ctypes.addressof(params),
+        program, location, params[0],
     )
-    return params.value
 
   @overload(int, object)
   def glVertexAttribI4usv(self, index: int, v: object) -> None:
@@ -9222,8 +9291,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         index, x,
     )
 
-  @overload(int, int)
-  def glGetVertexAttribIuiv(self, index: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetVertexAttribIuiv(
+      self,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexAttribIuiv(GLuint
     index, GLenum pname, GLuint *params)'.
@@ -9240,23 +9314,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexAttribIuiv(GLuint index,
     #      GLenum pname, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glGetVertexAttribIuivEjjPj',
-        index, pname, ctypes.addressof(params),
+        index, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetVertexAttribIiv(self, index: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetVertexAttribIiv(
+      self,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexAttribIiv(GLuint
     index, GLenum pname, GLint *params)'.
@@ -9273,20 +9352,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexAttribIiv(GLuint index,
     #      GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glGetVertexAttribIivEjjPi',
-        index, pname, ctypes.addressof(params),
+        index, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int, object)
   def glVertexAttribIPointer(
@@ -9676,8 +9755,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core9glEnableiEjj', target, index,
     )
 
-  @overload(int, int)
-  def glGetIntegeri_v(self, target: int, index: int) -> int:
+  @overload(int, int, object)
+  def glGetIntegeri_v(self, target: int, index: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetIntegeri_v(GLenum
     target, GLuint index, GLint *data)'.
@@ -9694,23 +9773,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetIntegeri_v(GLenum target, GLuint
     #      index, GLint *data)
-    data = ctypes.c_int()
+    data = self._memoryOf(data, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetIntegeri_vEjjPi',
-        target, index, ctypes.addressof(data),
+        target, index, data[0],
     )
-    return data.value
 
-  @overload(int, int)
-  def glGetBooleani_v(self, target: int, index: int) -> int:
+  @overload(int, int, object)
+  def glGetBooleani_v(self, target: int, index: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetBooleani_v(GLenum
     target, GLuint index, GLboolean *data)'.
@@ -9727,20 +9806,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetBooleani_v(GLenum target, GLuint
     #      index, GLboolean *data)
-    data = ctypes.c_ubyte()
+    data = self._memoryOf(data, ctypes.c_ubyte, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetBooleani_vEjjPh',
-        target, index, ctypes.addressof(data),
+        target, index, data[0],
     )
-    return data.value
 
   @overload(int, int, int, int, int)
   def glColorMaski(self, index: int, r: int, g: int, b: int, a: int) -> None:
@@ -9864,13 +9943,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     )
     return length.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetActiveUniformBlockiv(
       self,
       program: int,
       uniformBlockIndex: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetActiveUniformBlockiv(GLuint program,
@@ -9891,21 +9971,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetActiveUniformBlockiv(GLuint
     #      program, GLuint uniformBlockIndex, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core25glGetActiveUniformBlockivEjj'
         'jPi',
-        program, uniformBlockIndex, pname, ctypes.addressof(params),
+        program, uniformBlockIndex, pname, params[0],
     )
-    return params.value
 
   @overload(int, object)
   def glGetUniformBlockIndex(
@@ -9996,14 +10076,15 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     )
     return length.value
 
-  @overload(int, int, object, int)
+  @overload(int, int, object, int, object)
   def glGetActiveUniformsiv(
       self,
       program: int,
       uniformCount: int,
       uniformIndices: object,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetActiveUniformsiv(GLuint
     program, GLsizei uniformCount, const GLuint *uniformIndices, GLenum
@@ -10031,32 +10112,32 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetActiveUniformsiv(GLuint program,
     #      GLsizei uniformCount, const GLuint *uniformIndices, GLenum pname,
     #      GLint *params)
     uniformIndices = self._memoryOf(uniformIndices, ctypes.c_uint, False)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glGetActiveUniformsivEjiPKjj'
         'Pi',
-        program, uniformCount, uniformIndices[0], pname,
-        ctypes.addressof(params),
+        program, uniformCount, uniformIndices[0], pname, params[0],
     )
-    return params.value
 
-  @overload(int, int, object)
+  @overload(int, int, object, object)
   def glGetUniformIndices(
       self,
       program: int,
       uniformCount: int,
       uniformNames: object,
-  ) -> int:
+      uniformIndices: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetUniformIndices(GLuint
     program, GLsizei uniformCount, const GLchar *const *uniformNames, GLuint
@@ -10082,24 +10163,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
       ending in a zero byte. An int is taken as an address and passed on as
       it is, and None as no address.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'uniformIndices', in that order.
+    uniformIndices : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetUniformIndices(GLuint program,
     #      GLsizei uniformCount, const GLchar *const *uniformNames, GLuint
     #      *uniformIndices)
     uniformNames = self._memoryOf(uniformNames, ctypes.c_char_p, False)
-    uniformIndices = ctypes.c_uint()
+    uniformIndices = self._memoryOf(uniformIndices, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetUniformIndicesEjiPKPKcP'
         'j',
-        program, uniformCount, uniformNames[0],
-        ctypes.addressof(uniformIndices),
+        program, uniformCount, uniformNames[0], uniformIndices[0],
     )
-    return uniformIndices.value
 
   @overload(int, int, int, int, int)
   def glCopyBufferSubData(
@@ -10308,8 +10388,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         maskNumber, mask,
     )
 
-  @overload(int, int)
-  def glGetMultisamplefv(self, pname: int, index: int) -> float:
+  @overload(int, int, object)
+  def glGetMultisamplefv(self, pname: int, index: int, val: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetMultisamplefv(GLenum
     pname, GLuint index, GLfloat *val)'.
@@ -10326,20 +10406,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'val', in that order.
+    val : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetMultisamplefv(GLenum pname,
     #      GLuint index, GLfloat *val)
-    val = ctypes.c_float()
+    val = self._memoryOf(val, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core18glGetMultisamplefvEjjPf',
-        pname, index, ctypes.addressof(val),
+        pname, index, val[0],
     )
-    return val.value
 
   @overload(int, int, int, int, int, int, int)
   def glTexImage3DMultisample(
@@ -10481,8 +10561,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         target, attachment, texture, level,
     )
 
-  @overload(int, int)
-  def glGetBufferParameteri64v(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetBufferParameteri64v(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetBufferParameteri64v(GLenum target, GLenum
@@ -10500,24 +10585,24 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetBufferParameteri64v(GLenum
     #      target, GLenum pname, GLint64 *params)
-    params = ctypes.c_longlong()
+    params = self._memoryOf(params, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glGetBufferParameteri64vEjjP'
         'l',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetInteger64i_v(self, target: int, index: int) -> int:
+  @overload(int, int, object)
+  def glGetInteger64i_v(self, target: int, index: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetInteger64i_v(GLenum
     target, GLuint index, GLint64 *data)'.
@@ -10534,29 +10619,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetInteger64i_v(GLenum target,
     #      GLuint index, GLint64 *data)
-    data = ctypes.c_longlong()
+    data = self._memoryOf(data, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core17glGetInteger64i_vEjjPl',
-        target, index, ctypes.addressof(data),
+        target, index, data[0],
     )
-    return data.value
 
-  @overload(int, int, int)
-  @overload(NoneType, int, int)
+  @overload(int, int, int, object)
+  @overload(NoneType, int, int, object)
   def glGetSynciv(
       self,
       sync: Optional[int],
       pname: int,
       bufSize: int,
-  ) -> Tuple[int, int]:
+      values: object,
+  ) -> int:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetSynciv(GLsync sync,
     GLenum pname, GLsizei bufSize, GLsizei *length, GLint *values)'.
@@ -10577,26 +10663,32 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
+    values : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
     Returns
     -------
 
-    Tuple[int, int]
-      What Qt left in 'length' and 'values', in that order.
+    int
+      What Qt left in 'length', in that order.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetSynciv(GLsync sync, GLenum pname,
     #      GLsizei bufSize, GLsizei *length, GLint *values)
+    values = self._memoryOf(values, ctypes.c_int, True)
     length = ctypes.c_int()
-    values = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core11glGetSyncivEP8__GLsyncjiPiS2'
         '_',
-        sync, pname, bufSize, ctypes.addressof(length),
-        ctypes.addressof(values),
+        sync, pname, bufSize, ctypes.addressof(length), values[0],
     )
-    return length.value, values.value
+    return length.value
 
-  @overload(int)
-  def glGetInteger64v(self, pname: int) -> int:
+  @overload(int, object)
+  def glGetInteger64v(self, pname: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetInteger64v(GLenum pname,
     GLint64 *data)'.
@@ -10610,20 +10702,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetInteger64v(GLenum pname, GLint64
     #      *data)
-    data = ctypes.c_longlong()
+    data = self._memoryOf(data, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetInteger64vEjPl',
-        pname, ctypes.addressof(data),
+        pname, data[0],
     )
-    return data.value
 
   @overload(int, int, int)
   @overload(NoneType, int, int)
@@ -11353,8 +11445,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         index, divisor,
     )
 
-  @overload(int, int)
-  def glGetQueryObjectui64v(self, id: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetQueryObjectui64v(
+      self,
+      id: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetQueryObjectui64v(GLuint
     id, GLenum pname, GLuint64 *params)'.
@@ -11371,23 +11468,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetQueryObjectui64v(GLuint id,
     #      GLenum pname, GLuint64 *params)
-    params = ctypes.c_ulonglong()
+    params = self._memoryOf(params, ctypes.c_ulonglong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glGetQueryObjectui64vEjjPm',
-        id, pname, ctypes.addressof(params),
+        id, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetQueryObjecti64v(self, id: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetQueryObjecti64v(
+      self,
+      id: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetQueryObjecti64v(GLuint
     id, GLenum pname, GLint64 *params)'.
@@ -11404,20 +11506,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetQueryObjecti64v(GLuint id, GLenum
     #      pname, GLint64 *params)
-    params = ctypes.c_longlong()
+    params = self._memoryOf(params, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glGetQueryObjecti64vEjjPl',
-        id, pname, ctypes.addressof(params),
+        id, pname, params[0],
     )
-    return params.value
 
   @overload(int, int)
   def glQueryCounter(self, id: int, target: int) -> None:
@@ -11444,8 +11546,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         id, target,
     )
 
-  @overload(int, int)
-  def glGetSamplerParameterIuiv(self, sampler: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetSamplerParameterIuiv(
+      self,
+      sampler: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetSamplerParameterIuiv(GLuint sampler,
@@ -11463,24 +11570,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetSamplerParameterIuiv(GLuint
     #      sampler, GLenum pname, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core25glGetSamplerParameterIuivEjj'
         'Pj',
-        sampler, pname, ctypes.addressof(params),
+        sampler, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetSamplerParameterfv(self, sampler: int, pname: int) -> float:
+  @overload(int, int, object)
+  def glGetSamplerParameterfv(
+      self,
+      sampler: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetSamplerParameterfv(GLuint sampler, GLenum
@@ -11498,23 +11610,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetSamplerParameterfv(GLuint
     #      sampler, GLenum pname, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGetSamplerParameterfvEjjPf',
-        sampler, pname, ctypes.addressof(params),
+        sampler, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetSamplerParameterIiv(self, sampler: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetSamplerParameterIiv(
+      self,
+      sampler: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetSamplerParameterIiv(GLuint sampler,
@@ -11532,24 +11649,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetSamplerParameterIiv(GLuint
     #      sampler, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glGetSamplerParameterIivEjjP'
         'i',
-        sampler, pname, ctypes.addressof(params),
+        sampler, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetSamplerParameteriv(self, sampler: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetSamplerParameteriv(
+      self,
+      sampler: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetSamplerParameteriv(GLuint sampler, GLenum
@@ -11567,20 +11689,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetSamplerParameteriv(GLuint
     #      sampler, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGetSamplerParameterivEjjPi',
-        sampler, pname, ctypes.addressof(params),
+        sampler, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, object)
   def glSamplerParameterIuiv(
@@ -11875,8 +11997,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         count, samplers[0],
     )
 
-  @overload(int)
-  def glGenSamplers(self, count: int) -> int:
+  @overload(int, object)
+  def glGenSamplers(self, count: int, samplers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenSamplers(GLsizei count,
     GLuint *samplers)'.
@@ -11890,20 +12012,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     count : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'samplers', in that order.
+    samplers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenSamplers(GLsizei count, GLuint
     #      *samplers)
-    samplers = ctypes.c_uint()
+    samplers = self._memoryOf(samplers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glGenSamplersEiPj',
-        count, ctypes.addressof(samplers),
+        count, samplers[0],
     )
-    return samplers.value
 
   @overload(int, object)
   def glGetFragDataIndex(self, program: int, name: object) -> int:
@@ -11979,8 +12101,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, colorNumber, index, name[0],
     )
 
-  @overload(int, int, int)
-  def glGetQueryIndexediv(self, target: int, index: int, pname: int) -> int:
+  @overload(int, int, int, object)
+  def glGetQueryIndexediv(
+      self,
+      target: int,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetQueryIndexediv(GLenum
     target, GLuint index, GLenum pname, GLint *params)'.
@@ -12000,20 +12128,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetQueryIndexediv(GLenum target,
     #      GLuint index, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetQueryIndexedivEjjjPi',
-        target, index, pname, ctypes.addressof(params),
+        target, index, pname, params[0],
     )
-    return params.value
 
   @overload(int, int)
   def glEndQueryIndexed(self, target: int, index: int) -> None:
@@ -12173,8 +12301,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glIsTransformFeedbackEj', id,
     )
 
-  @overload(int)
-  def glGenTransformFeedbacks(self, n: int) -> int:
+  @overload(int, object)
+  def glGenTransformFeedbacks(self, n: int, ids: object) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGenTransformFeedbacks(GLsizei n, GLuint
@@ -12189,20 +12317,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'ids', in that order.
+    ids : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenTransformFeedbacks(GLsizei n,
     #      GLuint *ids)
-    ids = ctypes.c_uint()
+    ids = self._memoryOf(ids, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGenTransformFeedbacksEiPj',
-        n, ctypes.addressof(ids),
+        n, ids[0],
     )
-    return ids.value
 
   @overload(int, object)
   def glDeleteTransformFeedbacks(self, n: int, ids: object) -> None:
@@ -12317,13 +12445,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         pname, value,
     )
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetProgramStageiv(
       self,
       program: int,
       shadertype: int,
       pname: int,
-  ) -> int:
+      values: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetProgramStageiv(GLuint
     program, GLenum shadertype, GLenum pname, GLint *values)'.
@@ -12343,23 +12472,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'values', in that order.
+    values : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetProgramStageiv(GLuint program,
     #      GLenum shadertype, GLenum pname, GLint *values)
-    values = ctypes.c_int()
+    values = self._memoryOf(values, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core19glGetProgramStageivEjjjPi',
-        program, shadertype, pname, ctypes.addressof(values),
+        program, shadertype, pname, values[0],
     )
-    return values.value
 
-  @overload(int, int)
-  def glGetUniformSubroutineuiv(self, shadertype: int, location: int) -> int:
+  @overload(int, int, object)
+  def glGetUniformSubroutineuiv(
+      self,
+      shadertype: int,
+      location: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetUniformSubroutineuiv(GLenum shadertype,
@@ -12377,21 +12511,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     location : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetUniformSubroutineuiv(GLenum
     #      shadertype, GLint location, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core25glGetUniformSubroutineuivEji'
         'Pj',
-        shadertype, location, ctypes.addressof(params),
+        shadertype, location, params[0],
     )
-    return params.value
 
   @overload(int, int, object)
   def glUniformSubroutinesuiv(
@@ -12552,14 +12686,15 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     )
     return length.value
 
-  @overload(int, int, int, int)
+  @overload(int, int, int, int, object)
   def glGetActiveSubroutineUniformiv(
       self,
       program: int,
       shadertype: int,
       index: int,
       pname: int,
-  ) -> int:
+      values: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetActiveSubroutineUniformiv(GLuint program,
@@ -12583,22 +12718,22 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'values', in that order.
+    values : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetActiveSubroutineUniformiv(GLuint
     #      program, GLenum shadertype, GLuint index, GLenum pname, GLint
     #      *values)
-    values = ctypes.c_int()
+    values = self._memoryOf(values, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core30glGetActiveSubroutineUniform'
         'ivEjjjjPi',
-        program, shadertype, index, pname, ctypes.addressof(values),
+        program, shadertype, index, pname, values[0],
     )
-    return values.value
 
   @overload(int, int, object)
   def glGetSubroutineIndex(
@@ -12678,8 +12813,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, shadertype, name[0],
     )
 
-  @overload(int, int)
-  def glGetUniformdv(self, program: int, location: int) -> float:
+  @overload(int, int, object)
+  def glGetUniformdv(
+      self,
+      program: int,
+      location: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetUniformdv(GLuint
     program, GLint location, GLdouble *params)'.
@@ -12696,20 +12836,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     location : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetUniformdv(GLuint program, GLint
     #      location, GLdouble *params)
-    params = ctypes.c_double()
+    params = self._memoryOf(params, ctypes.c_double, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core14glGetUniformdvEjiPd',
-        program, location, ctypes.addressof(params),
+        program, location, params[0],
     )
-    return params.value
 
   @overload(int, int, int, object)
   def glUniformMatrix4x3dv(
@@ -13559,8 +13699,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core18glMinSampleShadingEf', value,
     )
 
-  @overload(int, int)
-  def glGetDoublei_v(self, target: int, index: int) -> float:
+  @overload(int, int, object)
+  def glGetDoublei_v(self, target: int, index: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetDoublei_v(GLenum target,
     GLuint index, GLdouble *data)'.
@@ -13577,23 +13717,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetDoublei_v(GLenum target, GLuint
     #      index, GLdouble *data)
-    data = ctypes.c_double()
+    data = self._memoryOf(data, ctypes.c_double, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core14glGetDoublei_vEjjPd',
-        target, index, ctypes.addressof(data),
+        target, index, data[0],
     )
-    return data.value
 
-  @overload(int, int)
-  def glGetFloati_v(self, target: int, index: int) -> float:
+  @overload(int, int, object)
+  def glGetFloati_v(self, target: int, index: int, data: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetFloati_v(GLenum target,
     GLuint index, GLfloat *data)'.
@@ -13610,20 +13750,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'data', in that order.
+    data : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetFloati_v(GLenum target, GLuint
     #      index, GLfloat *data)
-    data = ctypes.c_float()
+    data = self._memoryOf(data, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glGetFloati_vEjjPf',
-        target, index, ctypes.addressof(data),
+        target, index, data[0],
     )
-    return data.value
 
   @overload(int, float, float)
   def glDepthRangeIndexed(self, index: int, n: float, f: float) -> None:
@@ -13894,8 +14034,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         first, count, v[0],
     )
 
-  @overload(int, int)
-  def glGetVertexAttribLdv(self, index: int, pname: int) -> float:
+  @overload(int, int, object)
+  def glGetVertexAttribLdv(
+      self,
+      index: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexAttribLdv(GLuint
     index, GLenum pname, GLdouble *params)'.
@@ -13912,20 +14057,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexAttribLdv(GLuint index,
     #      GLenum pname, GLdouble *params)
-    params = ctypes.c_double()
+    params = self._memoryOf(params, ctypes.c_double, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glGetVertexAttribLdvEjjPd',
-        index, pname, ctypes.addressof(params),
+        index, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int, object)
   def glVertexAttribLPointer(
@@ -16488,8 +16633,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, location, v0,
     )
 
-  @overload(int, int)
-  def glGetProgramPipelineiv(self, pipeline: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetProgramPipelineiv(
+      self,
+      pipeline: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetProgramPipelineiv(GLuint
     pipeline, GLenum pname, GLint *params)'.
@@ -16506,20 +16656,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetProgramPipelineiv(GLuint
     #      pipeline, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core22glGetProgramPipelineivEjjPi',
-        pipeline, pname, ctypes.addressof(params),
+        pipeline, pname, params[0],
     )
-    return params.value
 
   @overload(int)
   def glIsProgramPipeline(self, pipeline: int) -> int:
@@ -16543,8 +16693,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         pipeline,
     )
 
-  @overload(int)
-  def glGenProgramPipelines(self, n: int) -> int:
+  @overload(int, object)
+  def glGenProgramPipelines(self, n: int, pipelines: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGenProgramPipelines(GLsizei
     n, GLuint *pipelines)'.
@@ -16558,20 +16708,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'pipelines', in that order.
+    pipelines : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGenProgramPipelines(GLsizei n,
     #      GLuint *pipelines)
-    pipelines = ctypes.c_uint()
+    pipelines = self._memoryOf(pipelines, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glGenProgramPipelinesEiPj',
-        n, ctypes.addressof(pipelines),
+        n, pipelines[0],
     )
-    return pipelines.value
 
   @overload(int, object)
   def glDeleteProgramPipelines(self, n: int, pipelines: object) -> None:
@@ -16891,12 +17041,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_5_Core13glDepthRangefEff', n, f,
     )
 
-  @overload(int, int)
+  @overload(int, int, object)
   def glGetShaderPrecisionFormat(
       self,
       shadertype: int,
       precisiontype: int,
-  ) -> Tuple[int, int]:
+      range: object,
+  ) -> int:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetShaderPrecisionFormat(GLenum shadertype,
@@ -16914,23 +17065,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     precisiontype : int
       Passed on as it is.
 
+    range : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
     Returns
     -------
 
-    Tuple[int, int]
-      What Qt left in 'range' and 'precision', in that order.
+    int
+      What Qt left in 'precision', in that order.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetShaderPrecisionFormat(GLenum
     #      shadertype, GLenum precisiontype, GLint *range, GLint *precision)
-    range = ctypes.c_int()
+    range = self._memoryOf(range, ctypes.c_int, True)
     precision = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core26glGetShaderPrecisionFormatEj'
         'jPiS0_',
-        shadertype, precisiontype, ctypes.addressof(range),
-        ctypes.addressof(precision),
+        shadertype, precisiontype, range[0], ctypes.addressof(precision),
     )
-    return range.value, precision.value
+    return precision.value
 
   @overload(int, object, int, object, int)
   def glShaderBinary(
@@ -17268,13 +17425,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         unit, texture, level, layered, layer, access, format,
     )
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetActiveAtomicCounterBufferiv(
       self,
       program: int,
       bufferIndex: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetActiveAtomicCounterBufferiv(GLuint
@@ -17295,31 +17453,32 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void
     #      QOpenGLFunctions_4_5_Core::glGetActiveAtomicCounterBufferiv(GLuint
     #      program, GLuint bufferIndex, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core32glGetActiveAtomicCounterBuff'
         'erivEjjjPi',
-        program, bufferIndex, pname, ctypes.addressof(params),
+        program, bufferIndex, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int, int, int)
+  @overload(int, int, int, int, object)
   def glGetInternalformativ(
       self,
       target: int,
       internalformat: int,
       pname: int,
       bufSize: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetInternalformativ(GLenum
     target, GLenum internalformat, GLenum pname, GLsizei bufSize, GLint
@@ -17343,21 +17502,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetInternalformativ(GLenum target,
     #      GLenum internalformat, GLenum pname, GLsizei bufSize, GLint
     #      *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glGetInternalformativEjjjiPi',
-        target, internalformat, pname, bufSize, ctypes.addressof(params),
+        target, internalformat, pname, bufSize, params[0],
     )
-    return params.value
 
   @overload(int, int, int, object, int, int, int)
   def glDrawElementsInstancedBaseVertexBaseInstance(
@@ -17754,13 +17913,18 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         source, id, length, message[0],
     )
 
-  @overload(int, int, object)
+  @overload(int, int, object, object, object, object, object, object)
   def glGetDebugMessageLog(
       self,
       count: int,
       bufSize: int,
+      sources: object,
+      types: object,
+      ids: object,
+      severities: object,
+      lengths: object,
       messageLog: object,
-  ) -> Tuple[int, int, int, int, int, int]:
+  ) -> int:
     """
     Calls Qt's 'GLuint QOpenGLFunctions_4_5_Core::glGetDebugMessageLog(GLuint
     count, GLsizei bufSize, GLenum *sources, GLenum *types, GLuint *ids,
@@ -17778,39 +17942,62 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    messageLog : object
+    sources : object
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, as large as Qt
       needs: Python cannot know how much Qt writes there. Qt is handed where
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
 
-    Returns
-    -------
+    types : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
 
-    Tuple[int, int, int, int, int, int]
-      What Qt gave back. Then what Qt left in 'sources', 'types', 'ids',
-      'severities' and 'lengths'.
+    ids : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    severities : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    lengths : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    messageLog : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  GLuint QOpenGLFunctions_4_5_Core::glGetDebugMessageLog(GLuint count,
     #      GLsizei bufSize, GLenum *sources, GLenum *types, GLuint *ids,
     #      GLenum *severities, GLsizei *lengths, GLchar *messageLog)
+    sources = self._memoryOf(sources, ctypes.c_uint, True)
+    types = self._memoryOf(types, ctypes.c_uint, True)
+    ids = self._memoryOf(ids, ctypes.c_uint, True)
+    severities = self._memoryOf(severities, ctypes.c_uint, True)
+    lengths = self._memoryOf(lengths, ctypes.c_int, True)
     messageLog = self._memoryOf(messageLog, ctypes.c_char, True)
-    sources = ctypes.c_uint()
-    types = ctypes.c_uint()
-    ids = ctypes.c_uint()
-    severities = ctypes.c_uint()
-    lengths = ctypes.c_int()
-    given = self.uglySide.call(
+    return self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glGetDebugMessageLogEjiPjS0_'
         'S0_S0_PiPc',
-        count, bufSize, ctypes.addressof(sources), ctypes.addressof(types),
-        ctypes.addressof(ids), ctypes.addressof(severities),
-        ctypes.addressof(lengths), messageLog[0],
-    )
-    return (
-        given, sources.value, types.value, ids.value, severities.value,
-        lengths.value
+        count, bufSize, sources[0], types[0], ids[0], severities[0],
+        lengths[0], messageLog[0],
     )
 
   @overload(int, object)
@@ -18481,7 +18668,7 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, programInterface, name[0],
     )
 
-  @overload(int, int, int, int, object, int)
+  @overload(int, int, int, int, object, int, object)
   def glGetProgramResourceiv(
       self,
       program: int,
@@ -18490,7 +18677,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
       propCount: int,
       props: object,
       bufSize: int,
-  ) -> Tuple[int, int]:
+      params: object,
+  ) -> int:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetProgramResourceiv(GLuint
     program, GLenum programInterface, GLuint index, GLsizei propCount, const
@@ -18524,25 +18712,32 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
     Returns
     -------
 
-    Tuple[int, int]
-      What Qt left in 'length' and 'params', in that order.
+    int
+      What Qt left in 'length', in that order.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetProgramResourceiv(GLuint program,
     #      GLenum programInterface, GLuint index, GLsizei propCount, const
     #      GLenum *props, GLsizei bufSize, GLsizei *length, GLint *params)
     props = self._memoryOf(props, ctypes.c_uint, False)
+    params = self._memoryOf(params, ctypes.c_int, True)
     length = ctypes.c_int()
-    params = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core22glGetProgramResourceivEjjjiP'
         'KjiPiS2_',
         program, programInterface, index, propCount, props[0], bufSize,
-        ctypes.addressof(length), ctypes.addressof(params),
+        ctypes.addressof(length), params[0],
     )
-    return length.value, params.value
+    return length.value
 
   @overload(int, int, int, int, object)
   def glGetProgramResourceName(
@@ -18643,13 +18838,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         program, programInterface, name[0],
     )
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetProgramInterfaceiv(
       self,
       program: int,
       programInterface: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetProgramInterfaceiv(GLuint program, GLenum
@@ -18670,21 +18866,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetProgramInterfaceiv(GLuint
     #      program, GLenum programInterface, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGetProgramInterfaceivEjjjP'
         'i',
-        program, programInterface, pname, ctypes.addressof(params),
+        program, programInterface, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, object, int, int)
   def glMultiDrawElementsIndirect(
@@ -19013,14 +19209,15 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         texture, level, xoffset, yoffset, zoffset, width, height, depth,
     )
 
-  @overload(int, int, int, int)
+  @overload(int, int, int, int, object)
   def glGetInternalformati64v(
       self,
       target: int,
       internalformat: int,
       pname: int,
       bufSize: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetInternalformati64v(GLenum target, GLenum
@@ -19044,25 +19241,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetInternalformati64v(GLenum target,
     #      GLenum internalformat, GLenum pname, GLsizei bufSize, GLint64
     #      *params)
-    params = ctypes.c_longlong()
+    params = self._memoryOf(params, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGetInternalformati64vEjjji'
         'Pl',
-        target, internalformat, pname, bufSize, ctypes.addressof(params),
+        target, internalformat, pname, bufSize, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetFramebufferParameteriv(self, target: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetFramebufferParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetFramebufferParameteriv(GLenum target,
@@ -19080,21 +19282,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetFramebufferParameteriv(GLenum
     #      target, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core27glGetFramebufferParameterivE'
         'jjPi',
-        target, pname, ctypes.addressof(params),
+        target, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int)
   def glFramebufferParameteri(
@@ -19878,13 +20080,14 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         x, y, width, height, format, type, bufSize, data[0],
     )
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetnUniformuiv(
       self,
       program: int,
       location: int,
       bufSize: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetnUniformuiv(GLuint
     program, GLint location, GLsizei bufSize, GLuint *params)'.
@@ -19904,28 +20107,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetnUniformuiv(GLuint program, GLint
     #      location, GLsizei bufSize, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core16glGetnUniformuivEjiiPj',
-        program, location, bufSize, ctypes.addressof(params),
+        program, location, bufSize, params[0],
     )
-    return params.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetnUniformiv(
       self,
       program: int,
       location: int,
       bufSize: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetnUniformiv(GLuint
     program, GLint location, GLsizei bufSize, GLint *params)'.
@@ -19945,28 +20149,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetnUniformiv(GLuint program, GLint
     #      location, GLsizei bufSize, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetnUniformivEjiiPi',
-        program, location, bufSize, ctypes.addressof(params),
+        program, location, bufSize, params[0],
     )
-    return params.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetnUniformfv(
       self,
       program: int,
       location: int,
       bufSize: int,
-  ) -> float:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetnUniformfv(GLuint
     program, GLint location, GLsizei bufSize, GLfloat *params)'.
@@ -19986,28 +20191,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetnUniformfv(GLuint program, GLint
     #      location, GLsizei bufSize, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetnUniformfvEjiiPf',
-        program, location, bufSize, ctypes.addressof(params),
+        program, location, bufSize, params[0],
     )
-    return params.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetnUniformdv(
       self,
       program: int,
       location: int,
       bufSize: int,
-  ) -> float:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetnUniformdv(GLuint
     program, GLint location, GLsizei bufSize, GLdouble *params)'.
@@ -20027,20 +20233,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     bufSize : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetnUniformdv(GLuint program, GLint
     #      location, GLsizei bufSize, GLdouble *params)
-    params = ctypes.c_double()
+    params = self._memoryOf(params, ctypes.c_double, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glGetnUniformdvEjiiPd',
-        program, location, bufSize, ctypes.addressof(params),
+        program, location, bufSize, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int, int, object)
   def glGetnTexImage(
@@ -20323,8 +20529,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         barriers,
     )
 
-  @overload(int, int)
-  def glCreateQueries(self, target: int, n: int) -> int:
+  @overload(int, int, object)
+  def glCreateQueries(self, target: int, n: int, ids: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateQueries(GLenum
     target, GLsizei n, GLuint *ids)'.
@@ -20341,23 +20547,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'ids', in that order.
+    ids : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateQueries(GLenum target, GLsizei
     #      n, GLuint *ids)
-    ids = ctypes.c_uint()
+    ids = self._memoryOf(ids, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glCreateQueriesEjiPj',
-        target, n, ctypes.addressof(ids),
+        target, n, ids[0],
     )
-    return ids.value
 
-  @overload(int)
-  def glCreateProgramPipelines(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateProgramPipelines(self, n: int, pipelines: object) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glCreateProgramPipelines(GLsizei n, GLuint
@@ -20372,23 +20578,23 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'pipelines', in that order.
+    pipelines : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateProgramPipelines(GLsizei n,
     #      GLuint *pipelines)
-    pipelines = ctypes.c_uint()
+    pipelines = self._memoryOf(pipelines, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glCreateProgramPipelinesEiPj',
-        n, ctypes.addressof(pipelines),
+        n, pipelines[0],
     )
-    return pipelines.value
 
-  @overload(int)
-  def glCreateSamplers(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateSamplers(self, n: int, samplers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateSamplers(GLsizei n,
     GLuint *samplers)'.
@@ -20402,28 +20608,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'samplers', in that order.
+    samplers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateSamplers(GLsizei n, GLuint
     #      *samplers)
-    samplers = ctypes.c_uint()
+    samplers = self._memoryOf(samplers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core16glCreateSamplersEiPj',
-        n, ctypes.addressof(samplers),
+        n, samplers[0],
     )
-    return samplers.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetVertexArrayIndexed64iv(
       self,
       vaobj: int,
       index: int,
       pname: int,
-  ) -> int:
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetVertexArrayIndexed64iv(GLuint vaobj,
@@ -20444,29 +20651,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexArrayIndexed64iv(GLuint
     #      vaobj, GLuint index, GLenum pname, GLint64 *param)
-    param = ctypes.c_longlong()
+    param = self._memoryOf(param, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core27glGetVertexArrayIndexed64ivE'
         'jjjPl',
-        vaobj, index, pname, ctypes.addressof(param),
+        vaobj, index, pname, param[0],
     )
-    return param.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetVertexArrayIndexediv(
       self,
       vaobj: int,
       index: int,
       pname: int,
-  ) -> int:
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetVertexArrayIndexediv(GLuint vaobj, GLuint
@@ -20487,24 +20695,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexArrayIndexediv(GLuint
     #      vaobj, GLuint index, GLenum pname, GLint *param)
-    param = ctypes.c_int()
+    param = self._memoryOf(param, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core25glGetVertexArrayIndexedivEjj'
         'jPi',
-        vaobj, index, pname, ctypes.addressof(param),
+        vaobj, index, pname, param[0],
     )
-    return param.value
 
-  @overload(int, int)
-  def glGetVertexArrayiv(self, vaobj: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetVertexArrayiv(
+      self,
+      vaobj: int,
+      pname: int,
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glGetVertexArrayiv(GLuint
     vaobj, GLenum pname, GLint *param)'.
@@ -20521,20 +20734,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetVertexArrayiv(GLuint vaobj,
     #      GLenum pname, GLint *param)
-    param = ctypes.c_int()
+    param = self._memoryOf(param, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core18glGetVertexArrayivEjjPi',
-        vaobj, pname, ctypes.addressof(param),
+        vaobj, pname, param[0],
     )
-    return param.value
 
   @overload(int, int, int)
   def glVertexArrayBindingDivisor(
@@ -20930,8 +21143,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         vaobj, index,
     )
 
-  @overload(int)
-  def glCreateVertexArrays(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateVertexArrays(self, n: int, arrays: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateVertexArrays(GLsizei
     n, GLuint *arrays)'.
@@ -20945,23 +21158,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'arrays', in that order.
+    arrays : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateVertexArrays(GLsizei n, GLuint
     #      *arrays)
-    arrays = ctypes.c_uint()
+    arrays = self._memoryOf(arrays, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glCreateVertexArraysEiPj',
-        n, ctypes.addressof(arrays),
+        n, arrays[0],
     )
-    return arrays.value
 
-  @overload(int, int)
-  def glGetTextureParameteriv(self, texture: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTextureParameteriv(
+      self,
+      texture: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTextureParameteriv(GLuint texture, GLenum
@@ -20979,23 +21197,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTextureParameteriv(GLuint
     #      texture, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGetTextureParameterivEjjPi',
-        texture, pname, ctypes.addressof(params),
+        texture, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetTextureParameterIuiv(self, texture: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTextureParameterIuiv(
+      self,
+      texture: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTextureParameterIuiv(GLuint texture,
@@ -21013,24 +21236,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTextureParameterIuiv(GLuint
     #      texture, GLenum pname, GLuint *params)
-    params = ctypes.c_uint()
+    params = self._memoryOf(params, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core25glGetTextureParameterIuivEjj'
         'Pj',
-        texture, pname, ctypes.addressof(params),
+        texture, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetTextureParameterIiv(self, texture: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTextureParameterIiv(
+      self,
+      texture: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTextureParameterIiv(GLuint texture,
@@ -21048,24 +21276,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTextureParameterIiv(GLuint
     #      texture, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glGetTextureParameterIivEjjP'
         'i',
-        texture, pname, ctypes.addressof(params),
+        texture, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetTextureParameterfv(self, texture: int, pname: int) -> float:
+  @overload(int, int, object)
+  def glGetTextureParameterfv(
+      self,
+      texture: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTextureParameterfv(GLuint texture, GLenum
@@ -21083,28 +21316,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTextureParameterfv(GLuint
     #      texture, GLenum pname, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core23glGetTextureParameterfvEjjPf',
-        texture, pname, ctypes.addressof(params),
+        texture, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetTextureLevelParameteriv(
       self,
       texture: int,
       level: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTextureLevelParameteriv(GLuint texture,
@@ -21125,29 +21359,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTextureLevelParameteriv(GLuint
     #      texture, GLint level, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core28glGetTextureLevelParameteriv'
         'EjijPi',
-        texture, level, pname, ctypes.addressof(params),
+        texture, level, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetTextureLevelParameterfv(
       self,
       texture: int,
       level: int,
       pname: int,
-  ) -> float:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTextureLevelParameterfv(GLuint texture,
@@ -21168,21 +21403,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    float
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTextureLevelParameterfv(GLuint
     #      texture, GLint level, GLenum pname, GLfloat *params)
-    params = ctypes.c_float()
+    params = self._memoryOf(params, ctypes.c_float, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core28glGetTextureLevelParameterfv'
         'EjijPf',
-        texture, level, pname, ctypes.addressof(params),
+        texture, level, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, object)
   def glGetCompressedTextureImage(
@@ -22414,8 +22649,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         texture, internalformat, buffer,
     )
 
-  @overload(int, int)
-  def glCreateTextures(self, target: int, n: int) -> int:
+  @overload(int, int, object)
+  def glCreateTextures(self, target: int, n: int, textures: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateTextures(GLenum
     target, GLsizei n, GLuint *textures)'.
@@ -22432,27 +22667,28 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'textures', in that order.
+    textures : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateTextures(GLenum target,
     #      GLsizei n, GLuint *textures)
-    textures = ctypes.c_uint()
+    textures = self._memoryOf(textures, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core16glCreateTexturesEjiPj',
-        target, n, ctypes.addressof(textures),
+        target, n, textures[0],
     )
-    return textures.value
 
-  @overload(int, int)
+  @overload(int, int, object)
   def glGetNamedRenderbufferParameteriv(
       self,
       renderbuffer: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetNamedRenderbufferParameteriv(GLuint
@@ -22470,21 +22706,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetNamedRenderbufferParameteriv(
     #      GLuint renderbuffer, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core33glGetNamedRenderbufferParame'
         'terivEjjPi',
-        renderbuffer, pname, ctypes.addressof(params),
+        renderbuffer, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int, int, int)
   def glNamedRenderbufferStorageMultisample(
@@ -22571,8 +22807,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         renderbuffer, internalformat, width, height,
     )
 
-  @overload(int)
-  def glCreateRenderbuffers(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateRenderbuffers(self, n: int, renderbuffers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateRenderbuffers(GLsizei
     n, GLuint *renderbuffers)'.
@@ -22586,28 +22822,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'renderbuffers', in that order.
+    renderbuffers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateRenderbuffers(GLsizei n,
     #      GLuint *renderbuffers)
-    renderbuffers = ctypes.c_uint()
+    renderbuffers = self._memoryOf(renderbuffers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core21glCreateRenderbuffersEiPj',
-        n, ctypes.addressof(renderbuffers),
+        n, renderbuffers[0],
     )
-    return renderbuffers.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetNamedFramebufferAttachmentParameteriv(
       self,
       framebuffer: int,
       attachment: int,
       pname: int,
-  ) -> int:
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetNamedFramebufferAttachmentParameteriv(
@@ -22628,29 +22865,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::
     #      glGetNamedFramebufferAttachmentParameteriv(GLuint framebuffer,
     #      GLenum attachment, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core42glGetNamedFramebufferAttachm'
         'entParameterivEjjjPi',
-        framebuffer, attachment, pname, ctypes.addressof(params),
+        framebuffer, attachment, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
+  @overload(int, int, object)
   def glGetNamedFramebufferParameteriv(
       self,
       framebuffer: int,
       pname: int,
-  ) -> int:
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetNamedFramebufferParameteriv(GLuint
@@ -22668,22 +22906,22 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void
     #      QOpenGLFunctions_4_5_Core::glGetNamedFramebufferParameteriv(GLuint
     #      framebuffer, GLenum pname, GLint *param)
-    param = ctypes.c_int()
+    param = self._memoryOf(param, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core32glGetNamedFramebufferParamet'
         'erivEjjPi',
-        framebuffer, pname, ctypes.addressof(param),
+        framebuffer, pname, param[0],
     )
-    return param.value
 
   @overload(int, int)
   def glCheckNamedFramebufferStatus(
@@ -23316,8 +23554,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         framebuffer, attachment, renderbuffertarget, renderbuffer,
     )
 
-  @overload(int)
-  def glCreateFramebuffers(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateFramebuffers(self, n: int, framebuffers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateFramebuffers(GLsizei
     n, GLuint *framebuffers)'.
@@ -23331,20 +23569,20 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'framebuffers', in that order.
+    framebuffers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateFramebuffers(GLsizei n, GLuint
     #      *framebuffers)
-    framebuffers = ctypes.c_uint()
+    framebuffers = self._memoryOf(framebuffers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core20glCreateFramebuffersEiPj',
-        n, ctypes.addressof(framebuffers),
+        n, framebuffers[0],
     )
-    return framebuffers.value
 
   @overload(int, int, int, object)
   def glGetNamedBufferSubData(
@@ -23430,8 +23668,13 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         buffer, pname, params[0],
     )
 
-  @overload(int, int)
-  def glGetNamedBufferParameteri64v(self, buffer: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetNamedBufferParameteri64v(
+      self,
+      buffer: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetNamedBufferParameteri64v(GLuint buffer,
@@ -23449,24 +23692,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetNamedBufferParameteri64v(GLuint
     #      buffer, GLenum pname, GLint64 *params)
-    params = ctypes.c_longlong()
+    params = self._memoryOf(params, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core29glGetNamedBufferParameteri64'
         'vEjjPl',
-        buffer, pname, ctypes.addressof(params),
+        buffer, pname, params[0],
     )
-    return params.value
 
-  @overload(int, int)
-  def glGetNamedBufferParameteriv(self, buffer: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetNamedBufferParameteriv(
+      self,
+      buffer: int,
+      pname: int,
+      params: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetNamedBufferParameteriv(GLuint buffer,
@@ -23484,21 +23732,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'params', in that order.
+    params : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetNamedBufferParameteriv(GLuint
     #      buffer, GLenum pname, GLint *params)
-    params = ctypes.c_int()
+    params = self._memoryOf(params, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core27glGetNamedBufferParameterivE'
         'jjPi',
-        buffer, pname, ctypes.addressof(params),
+        buffer, pname, params[0],
     )
-    return params.value
 
   @overload(int, int, int)
   def glFlushMappedNamedBufferRange(
@@ -23904,8 +24152,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         buffer, size, data[0], flags,
     )
 
-  @overload(int)
-  def glCreateBuffers(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateBuffers(self, n: int, buffers: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_5_Core::glCreateBuffers(GLsizei n,
     GLuint *buffers)'.
@@ -23919,28 +24167,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'buffers', in that order.
+    buffers : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateBuffers(GLsizei n, GLuint
     #      *buffers)
-    buffers = ctypes.c_uint()
+    buffers = self._memoryOf(buffers, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core15glCreateBuffersEiPj',
-        n, ctypes.addressof(buffers),
+        n, buffers[0],
     )
-    return buffers.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetTransformFeedbacki64_v(
       self,
       xfb: int,
       pname: int,
       index: int,
-  ) -> int:
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTransformFeedbacki64_v(GLuint xfb, GLenum
@@ -23961,29 +24210,30 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTransformFeedbacki64_v(GLuint
     #      xfb, GLenum pname, GLuint index, GLint64 *param)
-    param = ctypes.c_longlong()
+    param = self._memoryOf(param, ctypes.c_longlong, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core27glGetTransformFeedbacki64_vE'
         'jjjPl',
-        xfb, pname, index, ctypes.addressof(param),
+        xfb, pname, index, param[0],
     )
-    return param.value
 
-  @overload(int, int, int)
+  @overload(int, int, int, object)
   def glGetTransformFeedbacki_v(
       self,
       xfb: int,
       pname: int,
       index: int,
-  ) -> int:
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTransformFeedbacki_v(GLuint xfb, GLenum
@@ -24004,24 +24254,29 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     index : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTransformFeedbacki_v(GLuint xfb,
     #      GLenum pname, GLuint index, GLint *param)
-    param = ctypes.c_int()
+    param = self._memoryOf(param, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core25glGetTransformFeedbacki_vEjj'
         'jPi',
-        xfb, pname, index, ctypes.addressof(param),
+        xfb, pname, index, param[0],
     )
-    return param.value
 
-  @overload(int, int)
-  def glGetTransformFeedbackiv(self, xfb: int, pname: int) -> int:
+  @overload(int, int, object)
+  def glGetTransformFeedbackiv(
+      self,
+      xfb: int,
+      pname: int,
+      param: object,
+  ) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glGetTransformFeedbackiv(GLuint xfb, GLenum
@@ -24039,21 +24294,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     pname : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'param', in that order.
+    param : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glGetTransformFeedbackiv(GLuint xfb,
     #      GLenum pname, GLint *param)
-    param = ctypes.c_int()
+    param = self._memoryOf(param, ctypes.c_int, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core24glGetTransformFeedbackivEjjP'
         'i',
-        xfb, pname, ctypes.addressof(param),
+        xfb, pname, param[0],
     )
-    return param.value
 
   @overload(int, int, int, int, int)
   def glTransformFeedbackBufferRange(
@@ -24134,8 +24389,8 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
         xfb, index, buffer,
     )
 
-  @overload(int)
-  def glCreateTransformFeedbacks(self, n: int) -> int:
+  @overload(int, object)
+  def glCreateTransformFeedbacks(self, n: int, ids: object) -> None:
     """
     Calls Qt's 'void
     QOpenGLFunctions_4_5_Core::glCreateTransformFeedbacks(GLsizei n, GLuint
@@ -24150,21 +24405,21 @@ class QOpenGLFunctions_4_5_Core(QAbstractOpenGLFunctions):
     n : int
       Passed on as it is.
 
-    Returns
-    -------
-
-    int
-      What Qt left in 'ids', in that order.
+    ids : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QOpenGLFunctions_4_5_Core::glCreateTransformFeedbacks(GLsizei n,
     #      GLuint *ids)
-    ids = ctypes.c_uint()
+    ids = self._memoryOf(ids, ctypes.c_uint, True)
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_5_Core26glCreateTransformFeedbacksEi'
         'Pj',
-        n, ctypes.addressof(ids),
+        n, ids[0],
     )
-    return ids.value
 
   @overload(int, int)
   def glClipControl(self, origin: int, depth: int) -> None:

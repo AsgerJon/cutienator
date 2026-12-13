@@ -876,8 +876,8 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QDBusMessage) -> None:
     """
-    Notes what was given, for Qt's 'QDBusMessage::QDBusMessage(const
-    QDBusMessage &other)', which is called at the first use.
+    Calls Qt's 'QDBusMessage::QDBusMessage(const QDBusMessage &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusmessage.html#QDBusMessage
 
@@ -892,6 +892,7 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusMessage, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN12QDBusMessageC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

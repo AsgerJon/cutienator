@@ -27,6 +27,10 @@
       "bool", "address", "address"
     ],
     "ritual_ZN20QQuickItemGrabResult5readyEv": ["nothing", "address"],
+    "ritual_take_QQuickItemGrabResult": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QQuickItemGrabResult": ["address"],
     "ritual_own_ZN20QQuickItemGrabResult5eventEP6QEvent": [
       "bool", "address", "address"
     ]

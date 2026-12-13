@@ -53,6 +53,9 @@
       "nothing", "address"
     ],
     "ritual_ZN18QWaylandIviSurface12iviIdChangedEv": ["nothing", "address"],
+    "ritual_take_QWaylandIviSurface": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_meta_type_QWaylandIviSurface": ["address"],
     "ritual_method_list_QWaylandIviSurface": ["address"],
     "ritual_own_ZN18QWaylandIviSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [

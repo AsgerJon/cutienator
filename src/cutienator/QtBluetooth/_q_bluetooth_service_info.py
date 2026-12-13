@@ -76,8 +76,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QBluetoothServiceInfo is created at the first use, not by
-    'QBluetoothServiceInfo(...)'.
+  - The C++ QBluetoothServiceInfo is created by 'QBluetoothServiceInfo(...)'
+    at once where it is handed a cute object, a list, a map or memory, which
+    Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -154,8 +155,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QBluetoothServiceInfo::Alternative is created at the first use,
-      not by 'QBluetoothServiceInfo::Alternative(...)'.
+    - The C++ QBluetoothServiceInfo::Alternative is created by
+      'QBluetoothServiceInfo::Alternative(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -249,9 +252,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     @overload(QList[QVariant])
     def __init__(self, list: QList[QVariant]) -> None:
       """
-      Notes what was given, for Qt's
-      'QBluetoothServiceInfo::Alternative::Alternative(const QList<QVariant>
-      &list)', which is called at the first use.
+      Calls Qt's 'QBluetoothServiceInfo::Alternative::Alternative(const
+      QList<QVariant> &list)' at once, as C++ does: Qt reads what it is
+      handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qbluetoothserviceinfo-alternative.html
@@ -273,14 +276,14 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
               'ariantE',
               self._valueOf(list),
           ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QBluetoothServiceInfo.Alternative) -> None:
       """
-      Notes what was given, for Qt's
-      'QBluetoothServiceInfo::Alternative::Alternative(const
-      QBluetoothServiceInfo::Alternative &other)', which is called at the
-      first use.
+      Calls Qt's 'QBluetoothServiceInfo::Alternative::Alternative(const
+      QBluetoothServiceInfo::Alternative &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qbluetoothserviceinfo-alternative.html
@@ -300,6 +303,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
               'ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,8 +351,10 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QBluetoothServiceInfo::Sequence is created at the first use,
-      not by 'QBluetoothServiceInfo::Sequence(...)'.
+    - The C++ QBluetoothServiceInfo::Sequence is created by
+      'QBluetoothServiceInfo::Sequence(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -441,9 +447,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     @overload(QList[QVariant])
     def __init__(self, list: QList[QVariant]) -> None:
       """
-      Notes what was given, for Qt's
-      'QBluetoothServiceInfo::Sequence::Sequence(const QList<QVariant>
-      &list)', which is called at the first use.
+      Calls Qt's 'QBluetoothServiceInfo::Sequence::Sequence(const
+      QList<QVariant> &list)' at once, as C++ does: Qt reads what it is
+      handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qbluetoothserviceinfo-sequence.html#Sequence
@@ -465,14 +471,14 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
               'ntE',
               self._valueOf(list),
           ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QBluetoothServiceInfo.Sequence) -> None:
       """
-      Notes what was given, for Qt's
-      'QBluetoothServiceInfo::Sequence::Sequence(const
-      QBluetoothServiceInfo::Sequence &other)', which is called at the first
-      use.
+      Calls Qt's 'QBluetoothServiceInfo::Sequence::Sequence(const
+      QBluetoothServiceInfo::Sequence &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qbluetoothserviceinfo-sequence.html#Sequence
@@ -492,6 +498,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
               'ritual_ZN21QBluetoothServiceInfo8SequenceC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1171,9 +1178,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QBluetoothServiceInfo) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothServiceInfo::QBluetoothServiceInfo(const QBluetoothServiceInfo
-    &other)', which is called at the first use.
+    Calls Qt's 'QBluetoothServiceInfo::QBluetoothServiceInfo(const
+    QBluetoothServiceInfo &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothserviceinfo.html#QBluetoothServiceInfo
@@ -1191,6 +1198,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
         'QtBluetooth', 'ritual_ZN21QBluetoothServiceInfoC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -59,6 +59,8 @@
     "ritual_ZN15QWaylandPointer20buttonPressedChangedEv": [
       "nothing", "address"
     ],
+    "ritual_take_QWaylandPointer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandPointer": ["address"],
     "ritual_own_ZN15QWaylandPointer19sendMousePressEventEN2Qt11MouseButtonE": [
       "unsigned int", "address", "int"
     ],

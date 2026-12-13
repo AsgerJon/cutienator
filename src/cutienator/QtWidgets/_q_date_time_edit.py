@@ -99,8 +99,8 @@ class QDateTimeEdit(QAbstractSpinBox):
   What to expect
   --------------
 
-  - The C++ QDateTimeEdit is created at the first use, not by
-    'QDateTimeEdit(...)'.
+  - The C++ QDateTimeEdit is created by 'QDateTimeEdit(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1194,8 +1194,8 @@ class QDateTimeEdit(QAbstractSpinBox):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QDateTimeEdit::QDateTimeEdit(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QDateTimeEdit::QDateTimeEdit(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#QDateTimeEdit
 
@@ -1221,8 +1221,8 @@ class QDateTimeEdit(QAbstractSpinBox):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDateTimeEdit::QDateTimeEdit(const
-    QDateTime &dt, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QDateTimeEdit::QDateTimeEdit(const QDateTime &dt, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#QDateTimeEdit
 
@@ -1248,8 +1248,8 @@ class QDateTimeEdit(QAbstractSpinBox):
   @overload(QDate, NoneType)
   def __init__(self, d: QDate, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QDateTimeEdit::QDateTimeEdit(QDate d,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QDateTimeEdit::QDateTimeEdit(QDate d, QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#QDateTimeEdit
 
@@ -1274,8 +1274,8 @@ class QDateTimeEdit(QAbstractSpinBox):
   @overload(QTime, NoneType)
   def __init__(self, t: QTime, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QDateTimeEdit::QDateTimeEdit(QTime t,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QDateTimeEdit::QDateTimeEdit(QTime t, QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#QDateTimeEdit
 
@@ -1305,9 +1305,9 @@ class QDateTimeEdit(QAbstractSpinBox):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDateTimeEdit::QDateTimeEdit(const
-    QVariant &val, QMetaType::Type parserType, QWidget *parent)', which is
-    called at the first use.
+    Calls Qt's 'QDateTimeEdit::QDateTimeEdit(const QVariant &val,
+    QMetaType::Type parserType, QWidget *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#QDateTimeEdit
 

@@ -760,8 +760,8 @@ class QPieSlice(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QPieSlice::QPieSlice(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QPieSlice::QPieSlice(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpieslice.html#QPieSlice
 
@@ -788,8 +788,8 @@ class QPieSlice(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPieSlice::QPieSlice(const QString
-    &label, qreal value, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QPieSlice::QPieSlice(const QString &label, qreal value,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpieslice.html#QPieSlice
 

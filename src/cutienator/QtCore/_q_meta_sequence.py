@@ -480,8 +480,8 @@ class QMetaSequence(QMetaContainer):
   @overload(THIS)
   def __init__(self, other: QMetaSequence) -> None:
     """
-    Notes what was given, for Qt's 'QMetaSequence::QMetaSequence(const
-    QMetaSequence &other)', which is called at the first use.
+    Calls Qt's 'QMetaSequence::QMetaSequence(const QMetaSequence &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#QMetaSequence
 
@@ -496,6 +496,7 @@ class QMetaSequence(QMetaContainer):
     self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QMetaSequenceC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

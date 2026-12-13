@@ -65,8 +65,8 @@ class QSocketNotifier(QObject):
   What to expect
   --------------
 
-  - The C++ QSocketNotifier is created at the first use, not by
-    'QSocketNotifier(...)'.
+  - The C++ QSocketNotifier is created by 'QSocketNotifier(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -281,8 +281,8 @@ class QSocketNotifier(QObject):
   @overload(Type, NoneType)
   def __init__(self, type: Type, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSocketNotifier::QSocketNotifier(Type a0,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QSocketNotifier::QSocketNotifier(Type a0, QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsocketnotifier.html#QSocketNotifier
@@ -313,8 +313,8 @@ class QSocketNotifier(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSocketNotifier::QSocketNotifier(qintptr
-    socket, Type a1, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QSocketNotifier::QSocketNotifier(qintptr socket, Type a1,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsocketnotifier.html#QSocketNotifier

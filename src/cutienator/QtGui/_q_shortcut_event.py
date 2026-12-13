@@ -71,8 +71,8 @@ class QShortcutEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QShortcutEvent is created at the first use, not by
-    'QShortcutEvent(...)'.
+  - The C++ QShortcutEvent is created by 'QShortcutEvent(...)' at once, as
+    C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -281,8 +281,8 @@ class QShortcutEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QShortcutEvent) -> None:
     """
-    Notes what was given, for Qt's 'QShortcutEvent::QShortcutEvent(const
-    QShortcutEvent &a0)', which is called at the first use.
+    Calls Qt's 'QShortcutEvent::QShortcutEvent(const QShortcutEvent &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qshortcutevent.html#QShortcutEvent
 
@@ -297,6 +297,7 @@ class QShortcutEvent(QEvent):
     self._noteCreation(QShortcutEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QShortcutEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QKeySequence, int)
   @overload(QKeySequence, int, bool)
@@ -307,9 +308,9 @@ class QShortcutEvent(QEvent):
       ambiguous: bool = False,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QShortcutEvent::QShortcutEvent(const
-    QKeySequence &key, int id, bool ambiguous)', which is called at the first
-    use.
+    Calls Qt's 'QShortcutEvent::QShortcutEvent(const QKeySequence &key, int
+    id, bool ambiguous)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qshortcutevent.html#QShortcutEvent
 
@@ -332,6 +333,7 @@ class QShortcutEvent(QEvent):
         'QtGui', 'ritual_ZN14QShortcutEventC1ERK12QKeySequenceib',
         self._valueOf(key), id, ambiguous,
     ))
+    self._getUglySide()
 
   @overload(QKeySequence)
   @overload(QKeySequence, QShortcut)
@@ -345,9 +347,9 @@ class QShortcutEvent(QEvent):
       ambiguous: bool = False,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QShortcutEvent::QShortcutEvent(const
-    QKeySequence &key, const QShortcut *shortcut, bool ambiguous)', which is
-    called at the first use.
+    Calls Qt's 'QShortcutEvent::QShortcutEvent(const QKeySequence &key, const
+    QShortcut *shortcut, bool ambiguous)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qshortcutevent.html#QShortcutEvent
 
@@ -371,6 +373,7 @@ class QShortcutEvent(QEvent):
         'QtGui', 'ritual_ZN14QShortcutEventC1ERK12QKeySequencePK9QShortcutb',
         self._valueOf(key), self._addressOf(shortcut), ambiguous,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

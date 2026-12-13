@@ -59,8 +59,10 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWebSocketCorsAuthenticator is created at the first use, not by
-    'QWebSocketCorsAuthenticator(...)'.
+  - The C++ QWebSocketCorsAuthenticator is created by
+    'QWebSocketCorsAuthenticator(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -203,9 +205,10 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QWebSocketCorsAuthenticator) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QWebSocketCorsAuthenticator::QWebSocketCorsAuthenticator(const
-    QWebSocketCorsAuthenticator &other)', which is called at the first use.
+    QWebSocketCorsAuthenticator &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebsocketcorsauthenticator.html
@@ -223,6 +226,7 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
         'QtWebSockets', 'ritual_ZN27QWebSocketCorsAuthenticatorC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

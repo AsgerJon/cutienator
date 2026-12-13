@@ -71,8 +71,9 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QStringMatcher is created at the first use, not by
-    'QStringMatcher(...)'.
+  - The C++ QStringMatcher is created by 'QStringMatcher(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -345,9 +346,9 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
       cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QStringMatcher::QStringMatcher(const
-    QChar *uc, qsizetype len, Qt::CaseSensitivity cs)', which is called at
-    the first use.
+    Calls Qt's 'QStringMatcher::QStringMatcher(const QChar *uc, qsizetype
+    len, Qt::CaseSensitivity cs)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringmatcher.html#QStringMatcher
 
@@ -372,12 +373,13 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QStringMatcherC1EPK5QCharxN2Qt15CaseSensitivityE',
         self._addressOf(uc), len, cs.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QStringMatcher) -> None:
     """
-    Notes what was given, for Qt's 'QStringMatcher::QStringMatcher(const
-    QStringMatcher &other)', which is called at the first use.
+    Calls Qt's 'QStringMatcher::QStringMatcher(const QStringMatcher &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringmatcher.html#QStringMatcher
 
@@ -392,6 +394,7 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QStringMatcherC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

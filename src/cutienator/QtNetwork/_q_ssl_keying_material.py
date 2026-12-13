@@ -60,8 +60,9 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSslKeyingMaterial is created at the first use, not by
-    'QSslKeyingMaterial(...)'.
+  - The C++ QSslKeyingMaterial is created by 'QSslKeyingMaterial(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -335,9 +336,9 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray, int)
   def __init__(self, label: QByteArray, size: int) -> None:
     """
-    Notes what was given, for Qt's
-    'QSslKeyingMaterial::QSslKeyingMaterial(const QByteArray &label,
-    qsizetype size)', which is called at the first use.
+    Calls Qt's 'QSslKeyingMaterial::QSslKeyingMaterial(const QByteArray
+    &label, qsizetype size)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslkeyingmaterial.html#QSslKeyingMaterial
@@ -358,6 +359,7 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1ERK10QByteArrayx',
         self._valueOf(label), size,
     ))
+    self._getUglySide()
 
   @overload(QByteArray, int, QByteArray)
   def __init__(
@@ -367,10 +369,9 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
       context: QByteArray,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QSslKeyingMaterial::QSslKeyingMaterial(const QByteArray &label,
-    qsizetype size, const QByteArray &context)', which is called at the first
-    use.
+    Calls Qt's 'QSslKeyingMaterial::QSslKeyingMaterial(const QByteArray
+    &label, qsizetype size, const QByteArray &context)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslkeyingmaterial.html#QSslKeyingMaterial
@@ -395,13 +396,14 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1ERK10QByteArrayxS2_',
         self._valueOf(label), size, self._valueOf(context),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QSslKeyingMaterial) -> None:
     """
-    Notes what was given, for Qt's
-    'QSslKeyingMaterial::QSslKeyingMaterial(const QSslKeyingMaterial
-    &other)', which is called at the first use.
+    Calls Qt's 'QSslKeyingMaterial::QSslKeyingMaterial(const
+    QSslKeyingMaterial &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslkeyingmaterial.html#QSslKeyingMaterial
@@ -419,6 +421,7 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

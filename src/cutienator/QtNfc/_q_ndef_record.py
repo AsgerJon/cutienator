@@ -382,8 +382,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QNdefRecord) -> None:
     """
-    Notes what was given, for Qt's 'QNdefRecord::QNdefRecord(const
-    QNdefRecord &other)', which is called at the first use.
+    Calls Qt's 'QNdefRecord::QNdefRecord(const QNdefRecord &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefrecord.html#QNdefRecord
 
@@ -398,6 +398,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(THIS, TypeNameFormat, QByteArray)
   def __init__(
@@ -407,9 +408,9 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
       type: QByteArray,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QNdefRecord::QNdefRecord(const
-    QNdefRecord &other, TypeNameFormat typeNameFormat, const QByteArray
-    &type)', which is called at the first use.
+    Calls Qt's 'QNdefRecord::QNdefRecord(const QNdefRecord &other,
+    TypeNameFormat typeNameFormat, const QByteArray &type)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefrecord.html#QNdefRecord
 
@@ -434,6 +435,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatERK10QByteArray',
         self._valueOf(other), typeNameFormat.value, self._valueOf(type),
     ))
+    self._getUglySide()
 
   @overload(THIS, TypeNameFormat)
   def __init__(
@@ -442,9 +444,9 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
       typeNameFormat: TypeNameFormat,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QNdefRecord::QNdefRecord(const
-    QNdefRecord &other, TypeNameFormat typeNameFormat)', which is called at
-    the first use.
+    Calls Qt's 'QNdefRecord::QNdefRecord(const QNdefRecord &other,
+    TypeNameFormat typeNameFormat)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefrecord.html#QNdefRecord
 
@@ -464,6 +466,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
         'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatE',
         self._valueOf(other), typeNameFormat.value,
     ))
+    self._getUglySide()
 
   @overload(TypeNameFormat, QByteArray)
   def __init__(
@@ -472,9 +475,9 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
       type: QByteArray,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QNdefRecord::QNdefRecord(TypeNameFormat
-    typeNameFormat, const QByteArray &type)', which is called at the first
-    use.
+    Calls Qt's 'QNdefRecord::QNdefRecord(TypeNameFormat typeNameFormat, const
+    QByteArray &type)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefrecord.html#QNdefRecord
 
@@ -495,6 +498,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QNdefRecordC1ENS_14TypeNameFormatERK10QByteArray',
         typeNameFormat.value, self._valueOf(type),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

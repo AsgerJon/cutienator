@@ -45,8 +45,10 @@ class QModbusExceptionResponse(QModbusResponse):
   What to expect
   --------------
 
-  - The C++ QModbusExceptionResponse is created at the first use, not by
-    'QModbusExceptionResponse(...)'.
+  - The C++ QModbusExceptionResponse is created by
+    'QModbusExceptionResponse(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -189,9 +191,9 @@ class QModbusExceptionResponse(QModbusResponse):
   @overload(THIS)
   def __init__(self, other: QModbusExceptionResponse) -> None:
     """
-    Notes what was given, for Qt's
-    'QModbusExceptionResponse::QModbusExceptionResponse(const
-    QModbusExceptionResponse &other)', which is called at the first use.
+    Calls Qt's 'QModbusExceptionResponse::QModbusExceptionResponse(const
+    QModbusExceptionResponse &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusexceptionresponse.html
@@ -209,13 +211,14 @@ class QModbusExceptionResponse(QModbusResponse):
         'QtSerialBus', 'ritual_ZN24QModbusExceptionResponseC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QModbusPdu)
   def __init__(self, pdu: QModbusPdu) -> None:
     """
-    Notes what was given, for Qt's
-    'QModbusExceptionResponse::QModbusExceptionResponse(const QModbusPdu
-    &pdu)', which is called at the first use.
+    Calls Qt's 'QModbusExceptionResponse::QModbusExceptionResponse(const
+    QModbusPdu &pdu)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusexceptionresponse.html
@@ -234,6 +237,7 @@ class QModbusExceptionResponse(QModbusResponse):
         'ritual_ZN24QModbusExceptionResponseC1ERK10QModbusPdu',
         self._valueOf(pdu),
     ))
+    self._getUglySide()
 
   @overload(QModbusPdu.FunctionCode, QModbusPdu.ExceptionCode)
   def __init__(

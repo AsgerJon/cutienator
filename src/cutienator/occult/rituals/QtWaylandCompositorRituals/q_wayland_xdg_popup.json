@@ -40,6 +40,8 @@
     "ritual_ZN16QWaylandXdgPopup4roleEv": ["address"],
     "ritual_ZN16QWaylandXdgPopup25configuredGeometryChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QWaylandXdgPopup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandXdgPopup": ["address"]
   }
 }

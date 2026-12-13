@@ -9,6 +9,8 @@ QOpcUaBrowseRequest binding of the Qt C++
 #  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
@@ -16,6 +18,9 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QOpcUa
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
 class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
@@ -293,9 +298,9 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaBrowseRequest) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaBrowseRequest::QOpcUaBrowseRequest(const QOpcUaBrowseRequest
-    &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaBrowseRequest::QOpcUaBrowseRequest(const
+    QOpcUaBrowseRequest &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuabrowserequest.html#QOpcUaBrowseRequest
@@ -313,6 +318,7 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN19QOpcUaBrowseRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

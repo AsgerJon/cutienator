@@ -395,7 +395,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   def enableRemoting(
       self,
       object: Optional[QObject],
-      name: str = '',
+      name: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QRemoteObjectHostBase::enableRemoting(QObject *object,
@@ -411,9 +411,10 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QRemoteObjectHostBase::enableRemoting(QObject *object, const
     #      QString &name)

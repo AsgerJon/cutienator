@@ -73,8 +73,8 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   What to expect
   --------------
 
-  - The C++ QPlainTextDocumentLayout is created at the first use, not by
-    'QPlainTextDocumentLayout(...)'.
+  - The C++ QPlainTextDocumentLayout is created by
+    'QPlainTextDocumentLayout(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -375,9 +375,9 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   @overload(NoneType)
   def __init__(self, document: Optional[QTextDocument]) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QPlainTextDocumentLayout::QPlainTextDocumentLayout(QTextDocument
-    *document)', which is called at the first use.
+    *document)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplaintextdocumentlayout.html

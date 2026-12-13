@@ -59,8 +59,9 @@ class QOpenGLFunctions_4_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   What to expect
   --------------
 
-  - The C++ QOpenGLFunctions_4_0_CoreBackend is created at the first use, not
-    by 'QOpenGLFunctions_4_0_CoreBackend(...)'.
+  - The C++ QOpenGLFunctions_4_0_CoreBackend is created by
+    'QOpenGLFunctions_4_0_CoreBackend(...)' at once, as C++ creates it: Qt
+    reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -273,8 +274,10 @@ class QOpenGLFunctions_4_0_CoreBackend(QOpenGLVersionFunctionsBackend):
     What to expect
     --------------
 
-    - The C++ QOpenGLFunctions_4_0_CoreBackend::Functions is created at the
-      first use, not by 'QOpenGLFunctions_4_0_CoreBackend::Functions(...)'.
+    - The C++ QOpenGLFunctions_4_0_CoreBackend::Functions is created by
+      'QOpenGLFunctions_4_0_CoreBackend::Functions(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1058,10 +1061,10 @@ class QOpenGLFunctions_4_0_CoreBackend(QOpenGLVersionFunctionsBackend):
         other: QOpenGLFunctions_4_0_CoreBackend.Functions,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QOpenGLFunctions_4_0_CoreBackend::Functions::Functions(const
-      QOpenGLFunctions_4_0_CoreBackend::Functions &other)', which is called
-      at the first use.
+      QOpenGLFunctions_4_0_CoreBackend::Functions &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qopenglfunctions_4_0_corebackend-functions.html
@@ -1084,6 +1087,7 @@ class QOpenGLFunctions_4_0_CoreBackend(QOpenGLVersionFunctionsBackend):
               '_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1187,10 +1191,10 @@ class QOpenGLFunctions_4_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   @overload(THIS)
   def __init__(self, other: QOpenGLFunctions_4_0_CoreBackend) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpenGLFunctions_4_0_CoreBackend::QOpenGLFunctions_4_0_CoreBackend(const
-    QOpenGLFunctions_4_0_CoreBackend &other)', which is called at the first
-    use.
+    QOpenGLFunctions_4_0_CoreBackend &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglfunctions_4_0_corebackend.html
@@ -1210,6 +1214,7 @@ class QOpenGLFunctions_4_0_CoreBackend(QOpenGLVersionFunctionsBackend):
             'QtOpenGL', 'ritual_ZN32QOpenGLFunctions_4_0_CoreBackendC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

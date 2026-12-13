@@ -240,9 +240,8 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QSocketDescriptor) -> None:
     """
-    Notes what was given, for Qt's
-    'QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)',
-    which is called at the first use.
+    Calls Qt's 'QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsocketdescriptor.html#QSocketDescriptor
@@ -259,6 +258,7 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QSocketDescriptorC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

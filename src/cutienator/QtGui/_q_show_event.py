@@ -54,7 +54,9 @@ class QShowEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QShowEvent is created at the first use, not by 'QShowEvent(...)'.
+  - The C++ QShowEvent is created by 'QShowEvent(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -147,8 +149,8 @@ class QShowEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QShowEvent) -> None:
     """
-    Notes what was given, for Qt's 'QShowEvent::QShowEvent(const QShowEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QShowEvent::QShowEvent(const QShowEvent &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qshowevent.html#QShowEvent
 
@@ -163,6 +165,7 @@ class QShowEvent(QEvent):
     self._noteCreation(QShowEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QShowEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   def __init__(self) -> None:

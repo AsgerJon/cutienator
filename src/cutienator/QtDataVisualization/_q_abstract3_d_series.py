@@ -86,8 +86,8 @@ class QAbstract3DSeries(QObject):
   What to expect
   --------------
 
-  - The C++ QAbstract3DSeries is created at the first use, not by
-    'QAbstract3DSeries(...)'.
+  - The C++ QAbstract3DSeries is created by 'QAbstract3DSeries(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C

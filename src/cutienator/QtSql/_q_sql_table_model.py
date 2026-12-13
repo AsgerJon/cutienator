@@ -939,8 +939,8 @@ class QSqlTableModel(QSqlQueryModel):
       db: Optional[QSqlDatabase] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSqlTableModel::QSqlTableModel(QObject
-    *parent, const QSqlDatabase &db)', which is called at the first use.
+    Calls Qt's 'QSqlTableModel::QSqlTableModel(QObject *parent, const
+    QSqlDatabase &db)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#QSqlTableModel
 

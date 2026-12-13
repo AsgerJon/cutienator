@@ -65,8 +65,9 @@ class QModbusRequest(QModbusPdu):
   What to expect
   --------------
 
-  - The C++ QModbusRequest is created at the first use, not by
-    'QModbusRequest(...)'.
+  - The C++ QModbusRequest is created by 'QModbusRequest(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -240,8 +241,8 @@ class QModbusRequest(QModbusPdu):
   @overload(THIS)
   def __init__(self, other: QModbusRequest) -> None:
     """
-    Notes what was given, for Qt's 'QModbusRequest::QModbusRequest(const
-    QModbusRequest &other)', which is called at the first use.
+    Calls Qt's 'QModbusRequest::QModbusRequest(const QModbusRequest &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusrequest.html#QModbusRequest
 
@@ -257,12 +258,13 @@ class QModbusRequest(QModbusPdu):
         'QtSerialBus', 'ritual_ZN14QModbusRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QModbusPdu)
   def __init__(self, pdu: QModbusPdu) -> None:
     """
-    Notes what was given, for Qt's 'QModbusRequest::QModbusRequest(const
-    QModbusPdu &pdu)', which is called at the first use.
+    Calls Qt's 'QModbusRequest::QModbusRequest(const QModbusPdu &pdu)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusrequest.html#QModbusRequest
 
@@ -278,6 +280,7 @@ class QModbusRequest(QModbusPdu):
         'QtSerialBus', 'ritual_ZN14QModbusRequestC1ERK10QModbusPdu',
         self._valueOf(pdu),
     ))
+    self._getUglySide()
 
   @overload(QModbusPdu.FunctionCode)
   @overload(QModbusPdu.FunctionCode, QByteArray)
@@ -287,9 +290,9 @@ class QModbusRequest(QModbusPdu):
       newData: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QModbusRequest::QModbusRequest(FunctionCode code, const QByteArray
-    &newData)', which is called at the first use.
+    Calls Qt's 'QModbusRequest::QModbusRequest(FunctionCode code, const
+    QByteArray &newData)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusrequest.html#QModbusRequest
 
@@ -314,6 +317,7 @@ class QModbusRequest(QModbusPdu):
         'rray',
         code.value, self._valueOf(newData),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

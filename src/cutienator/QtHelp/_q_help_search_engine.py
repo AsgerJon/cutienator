@@ -310,9 +310,9 @@ class QHelpSearchEngine(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpSearchEngine::QHelpSearchEngine(QHelpEngineCore *helpEngine,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QHelpSearchEngine::QHelpSearchEngine(QHelpEngineCore
+    *helpEngine, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpsearchengine.html#QHelpSearchEngine

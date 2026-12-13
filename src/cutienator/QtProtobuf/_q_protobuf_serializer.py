@@ -12,14 +12,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-
 from ..cute import WAIT
+
 from ..occult import Rituals
 from . import QAbstractProtobufSerializer
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
   from ..QtCore import QByteArray, QByteArrayView
   from . import QProtobufMessage
 else:
@@ -29,10 +31,6 @@ else:
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QProtobufMessage = WAIT['QProtobufMessage']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QProtobufSerializer(QAbstractProtobufSerializer):

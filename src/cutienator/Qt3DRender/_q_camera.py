@@ -83,8 +83,8 @@ class QCamera(Qt3DCore.QEntity):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QCamera is created at the first use, not by
-    'Qt3DRender::QCamera(...)'.
+  - The C++ Qt3DRender::QCamera is created by 'Qt3DRender::QCamera(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -881,8 +881,8 @@ class QCamera(Qt3DCore.QEntity):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's 'Qt3DRender::QCamera::QCamera(QNode
-    *parent)', which is called at the first use.
+    Calls Qt's 'Qt3DRender::QCamera::QCamera(QNode *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3drender-qcamera.html#QCamera
 

@@ -75,8 +75,8 @@ class QKeySequenceEdit(QWidget):
   What to expect
   --------------
 
-  - The C++ QKeySequenceEdit is created at the first use, not by
-    'QKeySequenceEdit(...)'.
+  - The C++ QKeySequenceEdit is created by 'QKeySequenceEdit(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -358,9 +358,8 @@ class QKeySequenceEdit(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QKeySequenceEdit::QKeySequenceEdit(QWidget *parent)', which is called at
-    the first use.
+    Calls Qt's 'QKeySequenceEdit::QKeySequenceEdit(QWidget *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qkeysequenceedit.html#QKeySequenceEdit
@@ -387,9 +386,9 @@ class QKeySequenceEdit(QWidget):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QKeySequenceEdit::QKeySequenceEdit(const
-    QKeySequence &keySequence, QWidget *parent)', which is called at the
-    first use.
+    Calls Qt's 'QKeySequenceEdit::QKeySequenceEdit(const QKeySequence
+    &keySequence, QWidget *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qkeysequenceedit.html#QKeySequenceEdit

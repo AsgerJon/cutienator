@@ -147,6 +147,8 @@
     ],
     "ritual_ZN11QStyleHints31toolTipWakeUpDelayAsMSecChangedEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QStyleHints": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStyleHints": ["address"]
   }
 }

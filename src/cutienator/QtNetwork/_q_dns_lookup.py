@@ -776,8 +776,8 @@ class QDnsLookup(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QDnsLookup::QDnsLookup(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QDnsLookup::QDnsLookup(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdnslookup.html#QDnsLookup
 
@@ -804,8 +804,8 @@ class QDnsLookup(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDnsLookup::QDnsLookup(Type type, const
-    QString &name, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QDnsLookup::QDnsLookup(Type type, const QString &name,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdnslookup.html#QDnsLookup
 
@@ -840,9 +840,9 @@ class QDnsLookup(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDnsLookup::QDnsLookup(Type type, const
-    QString &name, const QHostAddress &nameserver, QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QDnsLookup::QDnsLookup(Type type, const QString &name, const
+    QHostAddress &nameserver, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdnslookup.html#QDnsLookup
 
@@ -884,9 +884,9 @@ class QDnsLookup(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDnsLookup::QDnsLookup(Type type, const
-    QString &name, const QHostAddress &nameserver, quint16 port, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QDnsLookup::QDnsLookup(Type type, const QString &name, const
+    QHostAddress &nameserver, quint16 port, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdnslookup.html#QDnsLookup
 
@@ -934,9 +934,9 @@ class QDnsLookup(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDnsLookup::QDnsLookup(Type type, const
-    QString &name, Protocol protocol, const QHostAddress &nameserver, quint16
-    port, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QDnsLookup::QDnsLookup(Type type, const QString &name,
+    Protocol protocol, const QHostAddress &nameserver, quint16 port, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdnslookup.html#QDnsLookup
 

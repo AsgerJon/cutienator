@@ -55,8 +55,10 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWebEngineRegisterProtocolHandlerRequest is created at the first
-    use, not by 'QWebEngineRegisterProtocolHandlerRequest(...)'.
+  - The C++ QWebEngineRegisterProtocolHandlerRequest is created by
+    'QWebEngineRegisterProtocolHandlerRequest(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -257,11 +259,10 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
       other: QWebEngineRegisterProtocolHandlerRequest,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineRegisterProtocolHandlerRequest::
+    Calls Qt's 'QWebEngineRegisterProtocolHandlerRequest::
     QWebEngineRegisterProtocolHandlerRequest(const
-    QWebEngineRegisterProtocolHandlerRequest &other)', which is called at the
-    first use.
+    QWebEngineRegisterProtocolHandlerRequest &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineregisterprotocolhandlerrequest.html
@@ -282,6 +283,7 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
             'ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

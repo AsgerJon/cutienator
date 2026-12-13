@@ -23,6 +23,10 @@
     "ritual_ZN24QVirtualKeyboardObserver6layoutEv": ["address", "address"],
     "ritual_ZN24QVirtualKeyboardObserver13layoutChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QVirtualKeyboardObserver": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QVirtualKeyboardObserver": ["address"]
   }
 }

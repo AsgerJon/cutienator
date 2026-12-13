@@ -595,8 +595,8 @@ class QMetaAssociation(QMetaContainer):
   @overload(THIS)
   def __init__(self, other: QMetaAssociation) -> None:
     """
-    Notes what was given, for Qt's 'QMetaAssociation::QMetaAssociation(const
-    QMetaAssociation &other)', which is called at the first use.
+    Calls Qt's 'QMetaAssociation::QMetaAssociation(const QMetaAssociation
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmetaassociation.html#QMetaAssociation
@@ -612,6 +612,7 @@ class QMetaAssociation(QMetaContainer):
     self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QMetaAssociationC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -583,9 +583,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
   @overload(QPointF, QSizeF)
   def __init__(self, startPosition: QPointF, cellSize: QSizeF) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasGridPattern::QCanvasGridPattern(QPointF startPosition, QSizeF
-    cellSize)', which is called at the first use.
+    Calls Qt's 'QCanvasGridPattern::QCanvasGridPattern(QPointF startPosition,
+    QSizeF cellSize)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasgridpattern.html#QCanvasGridPattern
@@ -607,6 +607,7 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1E7QPointF6QSizeF',
         self._valueOf(startPosition), self._valueOf(cellSize),
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float)
   def __init__(
@@ -649,9 +650,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, p: QCanvasGridPattern) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasGridPattern::QCanvasGridPattern(const QCanvasGridPattern &a0)',
-    which is called at the first use.
+    Calls Qt's 'QCanvasGridPattern::QCanvasGridPattern(const
+    QCanvasGridPattern &a0)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasgridpattern.html#QCanvasGridPattern
@@ -668,6 +669,7 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1ERKS_',
         self._valueOf(p),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

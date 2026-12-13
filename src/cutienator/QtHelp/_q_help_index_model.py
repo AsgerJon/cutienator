@@ -59,8 +59,8 @@ class QHelpIndexModel(QStringListModel):
   What to expect
   --------------
 
-  - The C++ QHelpIndexModel is created at the first use, not by
-    'QHelpIndexModel(...)'.
+  - The C++ QHelpIndexModel is created by 'QHelpIndexModel(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -260,7 +260,11 @@ class QHelpIndexModel(QStringListModel):
 
   @overload(str)
   @overload(str, str)
-  def filter(self, filter: str, wildcard: str = '') -> QModelIndex:
+  def filter(
+      self,
+      filter: str,
+      wildcard: Optional[str] = None,
+  ) -> QModelIndex:
     """
     Calls Qt's 'QModelIndex QHelpIndexModel::filter(const QString &filter,
     const QString &wildcard)'.
@@ -273,9 +277,10 @@ class QHelpIndexModel(QStringListModel):
     filter : str
       Passed on as it is: a QString is made of it for the call.
 
-    wildcard : str
+    wildcard : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------

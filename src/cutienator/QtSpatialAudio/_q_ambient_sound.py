@@ -69,8 +69,8 @@ class QAmbientSound(QObject):
   What to expect
   --------------
 
-  - The C++ QAmbientSound is created at the first use, not by
-    'QAmbientSound(...)'.
+  - The C++ QAmbientSound is created by 'QAmbientSound(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -336,8 +336,8 @@ class QAmbientSound(QObject):
   @overload(NoneType)
   def __init__(self, engine: Optional[QAudioEngine]) -> None:
     """
-    Notes what was given, for Qt's 'QAmbientSound::QAmbientSound(QAudioEngine
-    *engine)', which is called at the first use.
+    Calls Qt's 'QAmbientSound::QAmbientSound(QAudioEngine *engine)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qambientsound.html#QAmbientSound
 

@@ -268,8 +268,8 @@ class QChartView(QGraphicsView):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QChartView::QChartView(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QChartView::QChartView(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qchartview.html#QChartView
 
@@ -297,8 +297,8 @@ class QChartView(QGraphicsView):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QChartView::QChartView(QChart *chart,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QChartView::QChartView(QChart *chart, QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qchartview.html#QChartView
 

@@ -68,8 +68,9 @@ class QCanvasBoxGradient(QCanvasGradient):
   What to expect
   --------------
 
-  - The C++ QCanvasBoxGradient is created at the first use, not by
-    'QCanvasBoxGradient(...)'.
+  - The C++ QCanvasBoxGradient is created by 'QCanvasBoxGradient(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -316,9 +317,8 @@ class QCanvasBoxGradient(QCanvasGradient):
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasBoxGradient::QCanvasBoxGradient(const QRectF &rect)', which is
-    called at the first use.
+    Calls Qt's 'QCanvasBoxGradient::QCanvasBoxGradient(const QRectF &rect)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasboxgradient.html#QCanvasBoxGradient
@@ -335,13 +335,14 @@ class QCanvasBoxGradient(QCanvasGradient):
         'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1ERK6QRectF',
         self._valueOf(rect),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QCanvasBoxGradient) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasBoxGradient::QCanvasBoxGradient(const QCanvasBoxGradient &a0)',
-    which is called at the first use.
+    Calls Qt's 'QCanvasBoxGradient::QCanvasBoxGradient(const
+    QCanvasBoxGradient &a0)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasboxgradient.html#QCanvasBoxGradient
@@ -358,6 +359,7 @@ class QCanvasBoxGradient(QCanvasGradient):
         'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -68,8 +68,8 @@ class QScrollPrepareEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QScrollPrepareEvent is created at the first use, not by
-    'QScrollPrepareEvent(...)'.
+  - The C++ QScrollPrepareEvent is created by 'QScrollPrepareEvent(...)' at
+    once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -308,9 +308,9 @@ class QScrollPrepareEvent(QEvent):
   @overload(THIS)
   def __init__(self, startPos: QScrollPrepareEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QScrollPrepareEvent::QScrollPrepareEvent(const QScrollPrepareEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QScrollPrepareEvent::QScrollPrepareEvent(const
+    QScrollPrepareEvent &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscrollprepareevent.html#QScrollPrepareEvent
@@ -328,13 +328,14 @@ class QScrollPrepareEvent(QEvent):
         'QtGui', 'ritual_ZN19QScrollPrepareEventC1ERKS_',
         self._valueOf(startPos),
     ))
+    self._getUglySide()
 
   @overload(QPointF)
   def __init__(self, startPos: QPointF) -> None:
     """
-    Notes what was given, for Qt's
-    'QScrollPrepareEvent::QScrollPrepareEvent(const QPointF &startPos)',
-    which is called at the first use.
+    Calls Qt's 'QScrollPrepareEvent::QScrollPrepareEvent(const QPointF
+    &startPos)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscrollprepareevent.html#QScrollPrepareEvent
@@ -351,6 +352,7 @@ class QScrollPrepareEvent(QEvent):
         'QtGui', 'ritual_ZN19QScrollPrepareEventC1ERK7QPointF',
         self._valueOf(startPos),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

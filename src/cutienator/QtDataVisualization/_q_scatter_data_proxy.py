@@ -71,8 +71,8 @@ class QScatterDataProxy(QAbstractDataProxy):
   What to expect
   --------------
 
-  - The C++ QScatterDataProxy is created at the first use, not by
-    'QScatterDataProxy(...)'.
+  - The C++ QScatterDataProxy is created by 'QScatterDataProxy(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -328,9 +328,8 @@ class QScatterDataProxy(QAbstractDataProxy):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QScatterDataProxy::QScatterDataProxy(QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QScatterDataProxy::QScatterDataProxy(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscatterdataproxy.html#QScatterDataProxy

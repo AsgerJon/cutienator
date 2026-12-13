@@ -55,8 +55,10 @@ class QStyleOptionProgressBar(QStyleOption):
   What to expect
   --------------
 
-  - The C++ QStyleOptionProgressBar is created at the first use, not by
-    'QStyleOptionProgressBar(...)'.
+  - The C++ QStyleOptionProgressBar is created by
+    'QStyleOptionProgressBar(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -358,9 +360,9 @@ class QStyleOptionProgressBar(QStyleOption):
   @overload(THIS)
   def __init__(self, other: QStyleOptionProgressBar) -> None:
     """
-    Notes what was given, for Qt's
-    'QStyleOptionProgressBar::QStyleOptionProgressBar(const
-    QStyleOptionProgressBar &other)', which is called at the first use.
+    Calls Qt's 'QStyleOptionProgressBar::QStyleOptionProgressBar(const
+    QStyleOptionProgressBar &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstyleoptionprogressbar.html
@@ -378,6 +380,7 @@ class QStyleOptionProgressBar(QStyleOption):
         'QtWidgets', 'ritual_ZN23QStyleOptionProgressBarC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, version: int) -> None:

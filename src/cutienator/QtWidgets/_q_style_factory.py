@@ -47,8 +47,9 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QStyleFactory is created at the first use, not by
-    'QStyleFactory(...)'.
+  - The C++ QStyleFactory is created by 'QStyleFactory(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -177,8 +178,8 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QStyleFactory) -> None:
     """
-    Notes what was given, for Qt's 'QStyleFactory::QStyleFactory(const
-    QStyleFactory &other)', which is called at the first use.
+    Calls Qt's 'QStyleFactory::QStyleFactory(const QStyleFactory &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstylefactory.html#QStyleFactory
 
@@ -193,6 +194,7 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStyleFactory, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStyleFactoryC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

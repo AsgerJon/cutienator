@@ -66,8 +66,8 @@ class QXYLegendMarker(QLegendMarker):
   What to expect
   --------------
 
-  - The C++ QXYLegendMarker is created at the first use, not by
-    'QXYLegendMarker(...)'.
+  - The C++ QXYLegendMarker is created by 'QXYLegendMarker(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -204,9 +204,8 @@ class QXYLegendMarker(QLegendMarker):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QXYLegendMarker::QXYLegendMarker(QXYSeries *series, QLegend *legend,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QXYLegendMarker::QXYLegendMarker(QXYSeries *series, QLegend
+    *legend, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxylegendmarker.html#QXYLegendMarker

@@ -30,6 +30,8 @@
     "ritual_cast_QExtensionFactory_QAbstractExtensionFactory": [
       "address", "address"
     ],
+    "ritual_take_QExtensionFactory": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QExtensionFactory": ["address"],
     "ritual_own_ZNK17QExtensionFactory9extensionEP7QObjectRK7QString": [
       "address", "address", "address", "text"
     ],

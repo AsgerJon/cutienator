@@ -50,8 +50,10 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDBusUnixFileDescriptor is created at the first use, not by
-    'QDBusUnixFileDescriptor(...)'.
+  - The C++ QDBusUnixFileDescriptor is created by
+    'QDBusUnixFileDescriptor(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -215,9 +217,9 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QDBusUnixFileDescriptor) -> None:
     """
-    Notes what was given, for Qt's
-    'QDBusUnixFileDescriptor::QDBusUnixFileDescriptor(const
-    QDBusUnixFileDescriptor &other)', which is called at the first use.
+    Calls Qt's 'QDBusUnixFileDescriptor::QDBusUnixFileDescriptor(const
+    QDBusUnixFileDescriptor &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusunixfiledescriptor.html
@@ -235,6 +237,7 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
         'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

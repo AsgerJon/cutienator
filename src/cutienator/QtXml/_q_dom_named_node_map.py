@@ -59,8 +59,9 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDomNamedNodeMap is created at the first use, not by
-    'QDomNamedNodeMap(...)'.
+  - The C++ QDomNamedNodeMap is created by 'QDomNamedNodeMap(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -400,8 +401,9 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, namedNodeMap: QDomNamedNodeMap) -> None:
     """
-    Notes what was given, for Qt's 'QDomNamedNodeMap::QDomNamedNodeMap(const
-    QDomNamedNodeMap &namedNodeMap)', which is called at the first use.
+    Calls Qt's 'QDomNamedNodeMap::QDomNamedNodeMap(const QDomNamedNodeMap
+    &namedNodeMap)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdomnamednodemap.html#QDomNamedNodeMap
@@ -419,6 +421,7 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
         'QtXml', 'ritual_ZN16QDomNamedNodeMapC1ERKS_',
         self._valueOf(namedNodeMap),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

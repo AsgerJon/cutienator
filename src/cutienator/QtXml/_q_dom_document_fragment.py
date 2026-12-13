@@ -53,8 +53,9 @@ class QDomDocumentFragment(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomDocumentFragment is created at the first use, not by
-    'QDomDocumentFragment(...)'.
+  - The C++ QDomDocumentFragment is created by 'QDomDocumentFragment(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -158,9 +159,9 @@ class QDomDocumentFragment(QDomNode):
   @overload(THIS)
   def __init__(self, documentFragment: QDomDocumentFragment) -> None:
     """
-    Notes what was given, for Qt's
-    'QDomDocumentFragment::QDomDocumentFragment(const QDomDocumentFragment
-    &documentFragment)', which is called at the first use.
+    Calls Qt's 'QDomDocumentFragment::QDomDocumentFragment(const
+    QDomDocumentFragment &documentFragment)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdomdocumentfragment.html#QDomDocumentFragment
@@ -178,6 +179,7 @@ class QDomDocumentFragment(QDomNode):
         'QtXml', 'ritual_ZN20QDomDocumentFragmentC1ERKS_',
         self._valueOf(documentFragment),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

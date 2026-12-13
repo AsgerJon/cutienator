@@ -66,8 +66,8 @@ class QQmlFileSelector(QObject):
   What to expect
   --------------
 
-  - The C++ QQmlFileSelector is created at the first use, not by
-    'QQmlFileSelector(...)'.
+  - The C++ QQmlFileSelector is created by 'QQmlFileSelector(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -291,9 +291,8 @@ class QQmlFileSelector(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlFileSelector::QQmlFileSelector(QQmlEngine *engine, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QQmlFileSelector::QQmlFileSelector(QQmlEngine *engine,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlfileselector.html#QQmlFileSelector

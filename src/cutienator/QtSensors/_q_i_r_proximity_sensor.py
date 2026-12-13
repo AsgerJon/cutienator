@@ -60,8 +60,8 @@ class QIRProximitySensor(QSensor):
   What to expect
   --------------
 
-  - The C++ QIRProximitySensor is created at the first use, not by
-    'QIRProximitySensor(...)'.
+  - The C++ QIRProximitySensor is created by 'QIRProximitySensor(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -204,9 +204,8 @@ class QIRProximitySensor(QSensor):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QIRProximitySensor::QIRProximitySensor(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QIRProximitySensor::QIRProximitySensor(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qirproximitysensor.html#QIRProximitySensor

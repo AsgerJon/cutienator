@@ -67,8 +67,8 @@ class QCandlestickLegendMarker(QLegendMarker):
   What to expect
   --------------
 
-  - The C++ QCandlestickLegendMarker is created at the first use, not by
-    'QCandlestickLegendMarker(...)'.
+  - The C++ QCandlestickLegendMarker is created by
+    'QCandlestickLegendMarker(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -210,10 +210,10 @@ class QCandlestickLegendMarker(QLegendMarker):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QCandlestickLegendMarker::QCandlestickLegendMarker(QCandlestickSeries
-    *series, QLegend *legend, QObject *parent)', which is called at the first
-    use.
+    *series, QLegend *legend, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcandlesticklegendmarker.html

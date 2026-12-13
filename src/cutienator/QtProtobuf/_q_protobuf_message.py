@@ -353,8 +353,8 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QProtobufMessage) -> None:
     """
-    Notes what was given, for Qt's 'QProtobufMessage::QProtobufMessage(const
-    QProtobufMessage &other)', which is called at the first use.
+    Calls Qt's 'QProtobufMessage::QProtobufMessage(const QProtobufMessage
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufmessage.html#QProtobufMessage
@@ -371,6 +371,7 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
         'QtProtobuf', 'ritual_ZN16QProtobufMessageC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

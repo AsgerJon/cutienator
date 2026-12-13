@@ -94,9 +94,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     It holds the QVersionNumber.
   """
 
-  #  The classes Qt writes inside QVersionNumber, each a class in here as in
-  #  C++.
-
   class const_iterator(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QVersionNumber::const_iterator: a plain Python
@@ -1585,8 +1582,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QVersionNumber) -> None:
     """
-    Notes what was given, for Qt's 'QVersionNumber::QVersionNumber(const
-    QVersionNumber &other)', which is called at the first use.
+    Calls Qt's 'QVersionNumber::QVersionNumber(const QVersionNumber &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#QVersionNumber
 
@@ -1601,6 +1598,7 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

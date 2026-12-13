@@ -84,8 +84,8 @@ class QWaylandXdgToplevel(QObject):
   What to expect
   --------------
 
-  - The C++ QWaylandXdgToplevel is created at the first use, not by
-    'QWaylandXdgToplevel(...)'.
+  - The C++ QWaylandXdgToplevel is created by 'QWaylandXdgToplevel(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -593,9 +593,9 @@ class QWaylandXdgToplevel(QObject):
       resource: QWaylandResource,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface *xdgSurface,
-    QWaylandResource &resource)', which is called at the first use.
+    Calls Qt's 'QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface
+    *xdgSurface, QWaylandResource &resource)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#QWaylandXdgToplevel

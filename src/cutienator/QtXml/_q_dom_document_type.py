@@ -56,8 +56,9 @@ class QDomDocumentType(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomDocumentType is created at the first use, not by
-    'QDomDocumentType(...)'.
+  - The C++ QDomDocumentType is created by 'QDomDocumentType(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -259,8 +260,9 @@ class QDomDocumentType(QDomNode):
   @overload(THIS)
   def __init__(self, documentType: QDomDocumentType) -> None:
     """
-    Notes what was given, for Qt's 'QDomDocumentType::QDomDocumentType(const
-    QDomDocumentType &documentType)', which is called at the first use.
+    Calls Qt's 'QDomDocumentType::QDomDocumentType(const QDomDocumentType
+    &documentType)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdomdocumenttype.html#QDomDocumentType
@@ -278,6 +280,7 @@ class QDomDocumentType(QDomNode):
         'QtXml', 'ritual_ZN16QDomDocumentTypeC1ERKS_',
         self._valueOf(documentType),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

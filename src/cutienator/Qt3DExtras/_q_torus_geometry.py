@@ -63,8 +63,8 @@ class QTorusGeometry(Qt3DCore.QGeometry):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QTorusGeometry is created at the first use, not by
-    'Qt3DExtras::QTorusGeometry(...)'.
+  - The C++ Qt3DExtras::QTorusGeometry is created by
+    'Qt3DExtras::QTorusGeometry(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -411,9 +411,8 @@ class QTorusGeometry(Qt3DCore.QGeometry):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QTorusGeometry::QTorusGeometry(QNode *parent)', which is
-    called at the first use.
+    Calls Qt's 'Qt3DExtras::QTorusGeometry::QTorusGeometry(QNode *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qtorusgeometry.html#QTorusGeometry

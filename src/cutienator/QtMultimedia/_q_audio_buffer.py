@@ -226,8 +226,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QAudioBuffer) -> None:
     """
-    Notes what was given, for Qt's 'QAudioBuffer::QAudioBuffer(const
-    QAudioBuffer &other)', which is called at the first use.
+    Calls Qt's 'QAudioBuffer::QAudioBuffer(const QAudioBuffer &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#QAudioBuffer
 
@@ -243,6 +243,7 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN12QAudioBufferC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QByteArray, QAudioFormat)
   @overload(QByteArray, QAudioFormat, int)
@@ -253,9 +254,9 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
       startTime: int = -1,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAudioBuffer::QAudioBuffer(const
-    QByteArray &data, const QAudioFormat &format, qint64 startTime)', which
-    is called at the first use.
+    Calls Qt's 'QAudioBuffer::QAudioBuffer(const QByteArray &data, const
+    QAudioFormat &format, qint64 startTime)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#QAudioBuffer
 
@@ -280,6 +281,7 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QAudioBufferC1ERK10QByteArrayRK12QAudioFormatx',
         self._valueOf(data), self._valueOf(format), startTime,
     ))
+    self._getUglySide()
 
   @overload(int, QAudioFormat)
   @overload(int, QAudioFormat, int)
@@ -290,9 +292,9 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
       startTime: int = -1,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAudioBuffer::QAudioBuffer(int numFrames,
-    const QAudioFormat &format, qint64 startTime)', which is called at the
-    first use.
+    Calls Qt's 'QAudioBuffer::QAudioBuffer(int numFrames, const QAudioFormat
+    &format, qint64 startTime)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#QAudioBuffer
 
@@ -315,6 +317,7 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN12QAudioBufferC1EiRK12QAudioFormatx',
         numFrames, self._valueOf(format), startTime,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

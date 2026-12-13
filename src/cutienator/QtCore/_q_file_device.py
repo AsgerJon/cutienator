@@ -502,8 +502,8 @@ class QFileDevice(QIODevice):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QFileDevice::QFileDevice()', which is
-    called at the first use.
+    Calls Qt's 'QFileDevice::QFileDevice()' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#QFileDevice
     """
@@ -516,8 +516,8 @@ class QFileDevice(QIODevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QFileDevice::QFileDevice(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QFileDevice::QFileDevice(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#QFileDevice
 

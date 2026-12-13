@@ -70,8 +70,8 @@ class QQmlExpression(QObject):
   What to expect
   --------------
 
-  - The C++ QQmlExpression is created at the first use, not by
-    'QQmlExpression(...)'.
+  - The C++ QQmlExpression is created by 'QQmlExpression(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -406,8 +406,8 @@ class QQmlExpression(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QQmlExpression::QQmlExpression()', which
-    is called at the first use.
+    Calls Qt's 'QQmlExpression::QQmlExpression()' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#QQmlExpression
     """
@@ -436,9 +436,9 @@ class QQmlExpression(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlExpression::QQmlExpression(QQmlContext *a0, QObject *a1, const
-    QString &a2, QObject *a3)', which is called at the first use.
+    Calls Qt's 'QQmlExpression::QQmlExpression(QQmlContext *a0, QObject *a1,
+    const QString &a2, QObject *a3)' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#QQmlExpression
 
@@ -492,9 +492,9 @@ class QQmlExpression(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlExpression::QQmlExpression(const
-    QQmlScriptString &a0, QQmlContext *a1, QObject *a2, QObject *a3)', which
-    is called at the first use.
+    Calls Qt's 'QQmlExpression::QQmlExpression(const QQmlScriptString &a0,
+    QQmlContext *a1, QObject *a2, QObject *a3)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#QQmlExpression
 

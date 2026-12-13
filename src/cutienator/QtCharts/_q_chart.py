@@ -92,7 +92,8 @@ class QChart(QGraphicsWidget):
   What to expect
   --------------
 
-  - The C++ QChart is created at the first use, not by 'QChart(...)'.
+  - The C++ QChart is created by 'QChart(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1128,8 +1129,8 @@ class QChart(QGraphicsWidget):
       wFlags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QChart::QChart(QGraphicsItem *parent,
-    Qt::WindowFlags wFlags)', which is called at the first use.
+    Calls Qt's 'QChart::QChart(QGraphicsItem *parent, Qt::WindowFlags
+    wFlags)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qchart.html#QChart
 
@@ -1160,9 +1161,8 @@ class QChart(QGraphicsWidget):
       wFlags: Qt.WindowFlags,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QChart::QChart(QChart::ChartType type,
-    QGraphicsItem *parent, Qt::WindowFlags wFlags)', which is called at the
-    first use.
+    Calls Qt's 'QChart::QChart(QChart::ChartType type, QGraphicsItem *parent,
+    Qt::WindowFlags wFlags)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qchart.html#QChart
 

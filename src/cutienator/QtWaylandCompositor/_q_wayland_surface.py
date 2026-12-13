@@ -93,8 +93,8 @@ class QWaylandSurface(QWaylandObject):
   What to expect
   --------------
 
-  - The C++ QWaylandSurface is created at the first use, not by
-    'QWaylandSurface(...)'.
+  - The C++ QWaylandSurface is created by 'QWaylandSurface(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -684,8 +684,8 @@ class QWaylandSurface(QWaylandObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QWaylandSurface::QWaylandSurface()',
-    which is called at the first use.
+    Calls Qt's 'QWaylandSurface::QWaylandSurface()' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandsurface.html#QWaylandSurface
@@ -707,10 +707,9 @@ class QWaylandSurface(QWaylandObject):
       version: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandSurface::QWaylandSurface(QWaylandCompositor *compositor,
-    QWaylandClient *client, uint id, int version)', which is called at the
-    first use.
+    Calls Qt's 'QWaylandSurface::QWaylandSurface(QWaylandCompositor
+    *compositor, QWaylandClient *client, uint id, int version)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandsurface.html#QWaylandSurface

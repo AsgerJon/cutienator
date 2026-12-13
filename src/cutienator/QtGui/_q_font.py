@@ -93,7 +93,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QFont is created at the first use, not by 'QFont(...)'.
+  - The C++ QFont is created by 'QFont(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -274,8 +276,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QFont::Tag is created at the first use, not by
-      'QFont::Tag(...)'.
+    - The C++ QFont::Tag is created by 'QFont::Tag(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -703,8 +706,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QFont.Tag) -> None:
       """
-      Notes what was given, for Qt's 'QFont::Tag::Tag(const QFont::Tag
-      &other)', which is called at the first use.
+      Calls Qt's 'QFont::Tag::Tag(const QFont::Tag &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#Tag
 
@@ -719,6 +722,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QFont.Tag, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN5QFont3TagC1ERKS0_', self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2168,9 +2172,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       italic: bool = False,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QFont::QFont(const QStringList &families,
-    int pointSize, int weight, bool italic)', which is called at the first
-    use.
+    Calls Qt's 'QFont::QFont(const QStringList &families, int pointSize, int
+    weight, bool italic)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#QFont
 
@@ -2197,13 +2201,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN5QFontC1ERK5QListI7QStringEiib',
         self._valueOf(families), pointSize, weight, italic,
     ))
+    self._getUglySide()
 
   @overload(THIS, QPaintDevice)
   @overload(THIS, NoneType)
   def __init__(self, font: QFont, pd: Optional[QPaintDevice]) -> None:
     """
-    Notes what was given, for Qt's 'QFont::QFont(const QFont &font, const
-    QPaintDevice *pd)', which is called at the first use.
+    Calls Qt's 'QFont::QFont(const QFont &font, const QPaintDevice *pd)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#QFont
 
@@ -2222,12 +2227,13 @@ class QFont(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN5QFontC1ERKS_PK12QPaintDevice',
         self._valueOf(font), self._addressOf(pd, 'QPaintDevice'),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, font: QFont) -> None:
     """
-    Notes what was given, for Qt's 'QFont::QFont(const QFont &font)', which
-    is called at the first use.
+    Calls Qt's 'QFont::QFont(const QFont &font)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfont.html#QFont
 
@@ -2241,6 +2247,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFont, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN5QFontC1ERKS_', self._valueOf(font),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

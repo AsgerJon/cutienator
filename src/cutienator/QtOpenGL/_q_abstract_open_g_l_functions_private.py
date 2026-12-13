@@ -339,10 +339,10 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QAbstractOpenGLFunctionsPrivate) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QAbstractOpenGLFunctionsPrivate::QAbstractOpenGLFunctionsPrivate(const
-    QAbstractOpenGLFunctionsPrivate &other)', which is called at the first
-    use.
+    QAbstractOpenGLFunctionsPrivate &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractopenglfunctionsprivate.html
@@ -361,6 +361,7 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
             'QtOpenGL', 'ritual_ZN31QAbstractOpenGLFunctionsPrivateC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

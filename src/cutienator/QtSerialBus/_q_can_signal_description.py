@@ -139,8 +139,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCanSignalDescription::MultiplexValueRange is created at the
-      first use, not by 'QCanSignalDescription::MultiplexValueRange(...)'.
+    - The C++ QCanSignalDescription::MultiplexValueRange is created by
+      'QCanSignalDescription::MultiplexValueRange(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -423,10 +425,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
         other: QCanSignalDescription.MultiplexValueRange,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QCanSignalDescription::MultiplexValueRange::MultiplexValueRange(const
-      QCanSignalDescription::MultiplexValueRange &other)', which is called at
-      the first use.
+      QCanSignalDescription::MultiplexValueRange &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcansignaldescription-multiplexvaluerange.html
@@ -448,6 +450,7 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
               '_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1104,9 +1107,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCanSignalDescription) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanSignalDescription::QCanSignalDescription(const QCanSignalDescription
-    &other)', which is called at the first use.
+    Calls Qt's 'QCanSignalDescription::QCanSignalDescription(const
+    QCanSignalDescription &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcansignaldescription.html#QCanSignalDescription
@@ -1124,6 +1127,7 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
         'QtSerialBus', 'ritual_ZN21QCanSignalDescriptionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,8 +50,8 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QWebEngineHttpRequest::QWebEngineHttpRequest(const QUrl &url, const
-    QWebEngineHttpRequest::Method &method)': names
-    'QWebEngineHttpRequest::Method', which has no cute class yet.
+    QWebEngineHttpRequest::Method &method)': names the enum 'const
+    QWebEngineHttpRequest::Method &', whose class cannot be named here.
   - Qt's 'QWebEngineHttpRequest::~QWebEngineHttpRequest()': the destructor:
     Python removes its C++ QWebEngineHttpRequest by it, and has no other use
     for it.
@@ -65,8 +65,8 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWebEngineHttpRequest is created at the first use, not by
-    'QWebEngineHttpRequest(...)'.
+  - The C++ QWebEngineHttpRequest is created by 'QWebEngineHttpRequest(...)'
+    at once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -469,9 +469,9 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QWebEngineHttpRequest) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineHttpRequest::QWebEngineHttpRequest(const QWebEngineHttpRequest
-    &other)', which is called at the first use.
+    Calls Qt's 'QWebEngineHttpRequest::QWebEngineHttpRequest(const
+    QWebEngineHttpRequest &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginehttprequest.html#QWebEngineHttpRequest
@@ -489,6 +489,7 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
         'QtWebEngineCore', 'ritual_ZN21QWebEngineHttpRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,8 +22,8 @@ from __future__ import annotations
 
 import ctypes
 from typing import TYPE_CHECKING
-
 from worktoy.core.sentinels import THIS
+
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -498,8 +498,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     SectionCaseInsensitiveSeps = 0x8
 
   SectionFlags = SectionFlag
-
-  #  The classes Qt writes inside QString, each a class in here as in C++.
 
   class const_reverse_iterator(CuteMixin, metaclass=MetaCute):
     """
@@ -1383,7 +1381,7 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -1395,6 +1393,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::number(double a0, char format, int precision)
+    if len(format) != 1:
+      raise ValueError("'format' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString6numberEdci',
         n, format.encode('latin-1'), precision,
@@ -3926,7 +3926,7 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -3938,6 +3938,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::setNum(float a0, char format, int precision)
+    if len(format) != 1:
+      raise ValueError("'format' takes a 'str' of one letter.")
     address = self.uglySide.call(
         'ritual_ZN7QString6setNumEfci',
         n, format.encode('latin-1'), precision,
@@ -4253,14 +4255,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         'v')
     return data.decode(QString._stdTextEncoding(2), 'surrogatepass')
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def __copy__(self) -> QString:
     """
     Gives a new QString holding the letters this one holds, a C++ QString
@@ -4289,6 +4283,14 @@ class QString(CuteMixin, metaclass=MetaCute):
     """As '__copy__': a QString holds its letters whole, so there is
     nothing deeper to copy. Written by hand on 2026-12-12."""
     return self.__copy__()
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __iter__(self) -> Iterator[QChar]:
     """
@@ -4454,8 +4456,8 @@ class QString(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, int)
   def __init__(self, unicode: Optional[QChar], size: int = -1) -> None:
     """
-    Notes what was given, for Qt's 'QString::QString(const QChar *unicode,
-    qsizetype size)', which is called at the first use.
+    Calls Qt's 'QString::QString(const QChar *unicode, qsizetype size)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#QString
 
@@ -4474,12 +4476,13 @@ class QString(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN7QStringC1EPK5QCharx',
         self._addressOf(unicode), size,
     ))
+    self._getUglySide()
 
   @overload(int, QChar)
   def __init__(self, size: int, c: QChar) -> None:
     """
-    Notes what was given, for Qt's 'QString::QString(qsizetype size, QChar
-    c)', which is called at the first use.
+    Calls Qt's 'QString::QString(qsizetype size, QChar c)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#QString
 
@@ -4496,12 +4499,13 @@ class QString(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QString, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QStringC1Ex5QChar', size, self._valueOf(c),
     ))
+    self._getUglySide()
 
   @overload(QLatin1String)
   def __init__(self, latin1: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's 'QString::QString(QLatin1StringView
-    latin1)', which is called at the first use.
+    Calls Qt's 'QString::QString(QLatin1StringView latin1)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#QString
 
@@ -4517,6 +4521,7 @@ class QString(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN7QStringC1E13QLatin1String',
         self._valueOf(latin1),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, sv: str) -> None:
@@ -4540,8 +4545,8 @@ class QString(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, a: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QString::QString(const QByteArray &a)',
-    which is called at the first use.
+    Calls Qt's 'QString::QString(const QByteArray &a)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#QString
 
@@ -4556,6 +4561,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QString, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QStringC1ERK10QByteArray', self._valueOf(a),
     ))
+    self._getUglySide()
 
   @overload(int, Qt.Initialization)
   def __init__(self, size: int, a1: Qt.Initialization) -> None:
@@ -6735,6 +6741,17 @@ class QString(CuteMixin, metaclass=MetaCute):
     given at place %d."""
     raise TypeError(' '.join((infoSpec % (cls.__name__, index)).split()))
 
+  @staticmethod
+  def assign_helper_char8(*__, **_) -> Never:
+    """
+    Qt's 'QString::assign_helper_char8': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QString.assign_helper_char8' has no cute function yet. Qt's "
+        "'QString::assign_helper_char8': a template: a pattern and no "
+        "single function.")
+
   def crbegin(self) -> const_reverse_iterator:
     """
     Calls Qt's 'const_reverse_iterator QString::crbegin() const': an
@@ -7057,6 +7074,17 @@ class QString(CuteMixin, metaclass=MetaCute):
       raise raised[0]
     return Rituals.takeText(self._valueOf(self))
 
+  @staticmethod
+  def removeIf_helper(*__, **_) -> Never:
+    """
+    Qt's 'QString::removeIf_helper': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QString.removeIf_helper' has no cute function yet. Qt's "
+        "'QString::removeIf_helper': a template: a pattern and no single "
+        "function.")
+
   def rend(self) -> const_reverse_iterator:
     """
     Calls Qt's 'const_reverse_iterator QString::rend() const': an
@@ -7084,6 +7112,17 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  The iterator reads this QString as long as it lives.
     iterator._standOn(self)
     return iterator
+
+  @staticmethod
+  def toIntegral_helper(*__, **_) -> Never:
+    """
+    Qt's 'QString::toIntegral_helper': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QString.toIntegral_helper' has no cute function yet. Qt's "
+        "'QString::toIntegral_helper': a template: a pattern and no single "
+        "function.")
 
   def toStdString(self) -> bytes:
     """

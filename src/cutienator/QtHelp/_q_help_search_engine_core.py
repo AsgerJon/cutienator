@@ -68,8 +68,8 @@ class QHelpSearchEngineCore(QObject):
   What to expect
   --------------
 
-  - The C++ QHelpSearchEngineCore is created at the first use, not by
-    'QHelpSearchEngineCore(...)'.
+  - The C++ QHelpSearchEngineCore is created by 'QHelpSearchEngineCore(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -271,9 +271,9 @@ class QHelpSearchEngineCore(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpSearchEngineCore::QHelpSearchEngineCore(QHelpEngineCore
-    *helpEngine, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QHelpSearchEngineCore::QHelpSearchEngineCore(QHelpEngineCore
+    *helpEngine, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpsearchenginecore.html#QHelpSearchEngineCore

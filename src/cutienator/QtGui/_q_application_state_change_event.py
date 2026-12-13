@@ -58,8 +58,10 @@ class QApplicationStateChangeEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QApplicationStateChangeEvent is created at the first use, not by
-    'QApplicationStateChangeEvent(...)'.
+  - The C++ QApplicationStateChangeEvent is created by
+    'QApplicationStateChangeEvent(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -179,9 +181,10 @@ class QApplicationStateChangeEvent(QEvent):
   @overload(THIS)
   def __init__(self, applicationState: QApplicationStateChangeEvent) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QApplicationStateChangeEvent::QApplicationStateChangeEvent(const
-    QApplicationStateChangeEvent &a0)', which is called at the first use.
+    QApplicationStateChangeEvent &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qapplicationstatechangeevent.html
@@ -200,6 +203,7 @@ class QApplicationStateChangeEvent(QEvent):
             'QtGui', 'ritual_ZN28QApplicationStateChangeEventC1ERKS_',
             self._valueOf(applicationState),
         ))
+    self._getUglySide()
 
   @overload(Qt.ApplicationState)
   def __init__(self, state: Qt.ApplicationState) -> None:

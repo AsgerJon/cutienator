@@ -62,8 +62,9 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCoapPrivateKey is created at the first use, not by
-    'QCoapPrivateKey(...)'.
+  - The C++ QCoapPrivateKey is created by 'QCoapPrivateKey(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -254,9 +255,10 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
       passPhrase: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCoapPrivateKey::QCoapPrivateKey(const
-    QByteArray &key, QSsl::KeyAlgorithm algorithm, QSsl::EncodingFormat
-    format, const QByteArray &passPhrase)', which is called at the first use.
+    Calls Qt's 'QCoapPrivateKey::QCoapPrivateKey(const QByteArray &key,
+    QSsl::KeyAlgorithm algorithm, QSsl::EncodingFormat format, const
+    QByteArray &passPhrase)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcoapprivatekey.html#QCoapPrivateKey
@@ -292,12 +294,13 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
         self._valueOf(key), algorithm.value, format.value,
         self._valueOf(passPhrase),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QCoapPrivateKey) -> None:
     """
-    Notes what was given, for Qt's 'QCoapPrivateKey::QCoapPrivateKey(const
-    QCoapPrivateKey &other)', which is called at the first use.
+    Calls Qt's 'QCoapPrivateKey::QCoapPrivateKey(const QCoapPrivateKey
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcoapprivatekey.html#QCoapPrivateKey
@@ -313,6 +316,7 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCoapPrivateKey, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN15QCoapPrivateKeyC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -55,8 +55,9 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QItemSelectionRange is created at the first use, not by
-    'QItemSelectionRange(...)'.
+  - The C++ QItemSelectionRange is created by 'QItemSelectionRange(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -479,9 +480,9 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
   @overload(QModelIndex, QModelIndex)
   def __init__(self, topL: QModelIndex, bottomR: QModelIndex) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemSelectionRange::QItemSelectionRange(const QModelIndex &topL, const
-    QModelIndex &bottomR)', which is called at the first use.
+    Calls Qt's 'QItemSelectionRange::QItemSelectionRange(const QModelIndex
+    &topL, const QModelIndex &bottomR)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemselectionrange.html#QItemSelectionRange
@@ -503,13 +504,13 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndexS2_',
         self._valueOf(topL), self._valueOf(bottomR),
     ))
+    self._getUglySide()
 
   @overload(QModelIndex)
   def __init__(self, index: QModelIndex) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemSelectionRange::QItemSelectionRange(const QModelIndex &index)',
-    which is called at the first use.
+    Calls Qt's 'QItemSelectionRange::QItemSelectionRange(const QModelIndex
+    &index)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemselectionrange.html#QItemSelectionRange
@@ -526,13 +527,14 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndex',
         self._valueOf(index),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QItemSelectionRange) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemSelectionRange::QItemSelectionRange(const QItemSelectionRange
-    &other)', which is called at the first use.
+    Calls Qt's 'QItemSelectionRange::QItemSelectionRange(const
+    QItemSelectionRange &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemselectionrange.html#QItemSelectionRange
@@ -550,6 +552,7 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

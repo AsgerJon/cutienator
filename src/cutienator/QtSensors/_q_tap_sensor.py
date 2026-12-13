@@ -62,7 +62,8 @@ class QTapSensor(QSensor):
   What to expect
   --------------
 
-  - The C++ QTapSensor is created at the first use, not by 'QTapSensor(...)'.
+  - The C++ QTapSensor is created by 'QTapSensor(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -238,8 +239,8 @@ class QTapSensor(QSensor):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTapSensor::QTapSensor(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QTapSensor::QTapSensor(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtapsensor.html#QTapSensor
 

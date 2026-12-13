@@ -67,8 +67,9 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QPickTriangleEvent is created at the first use, not
-    by 'Qt3DRender::QPickTriangleEvent(...)'.
+  - The C++ Qt3DRender::QPickTriangleEvent is created by
+    'Qt3DRender::QPickTriangleEvent(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -263,9 +264,8 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPickTriangleEvent::QPickTriangleEvent()', which is called
-    at the first use.
+    Calls Qt's 'Qt3DRender::QPickTriangleEvent::QPickTriangleEvent()' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpicktriangleevent.html
@@ -288,12 +288,11 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
       vertex3Index: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPickTriangleEvent::QPickTriangleEvent(const QPointF
-    &position, const QVector3D &worldIntersection, const QVector3D
+    Calls Qt's 'Qt3DRender::QPickTriangleEvent::QPickTriangleEvent(const
+    QPointF &position, const QVector3D &worldIntersection, const QVector3D
     &localIntersection, float distance, uint triangleIndex, uint
-    vertex1Index, uint vertex2Index, uint vertex3Index)', which is called at
-    the first use.
+    vertex1Index, uint vertex2Index, uint vertex3Index)' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpicktriangleevent.html
@@ -361,13 +360,12 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
       uvw: QVector3D,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPickTriangleEvent::QPickTriangleEvent(const QPointF
-    &position, const QVector3D &worldIntersection, const QVector3D
+    Calls Qt's 'Qt3DRender::QPickTriangleEvent::QPickTriangleEvent(const
+    QPointF &position, const QVector3D &worldIntersection, const QVector3D
     &localIntersection, float distance, uint triangleIndex, uint
     vertex1Index, uint vertex2Index, uint vertex3Index, Buttons button, int
-    buttons, int modifiers, const QVector3D &uvw)', which is called at the
-    first use.
+    buttons, int modifiers, const QVector3D &uvw)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpicktriangleevent.html

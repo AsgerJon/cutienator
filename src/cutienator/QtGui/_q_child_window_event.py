@@ -67,8 +67,8 @@ class QChildWindowEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QChildWindowEvent is created at the first use, not by
-    'QChildWindowEvent(...)'.
+  - The C++ QChildWindowEvent is created by 'QChildWindowEvent(...)' at once,
+    as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -181,9 +181,8 @@ class QChildWindowEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QChildWindowEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QChildWindowEvent::QChildWindowEvent(const QChildWindowEvent &a0)',
-    which is called at the first use.
+    Calls Qt's 'QChildWindowEvent::QChildWindowEvent(const QChildWindowEvent
+    &a0)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qchildwindowevent.html#QChildWindowEvent
@@ -199,6 +198,7 @@ class QChildWindowEvent(QEvent):
     self._noteCreation(QChildWindowEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QChildWindowEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QWindow)
   @overload(QEvent.Type, NoneType)
@@ -208,8 +208,9 @@ class QChildWindowEvent(QEvent):
       childWindow: Optional[QWindow],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QChildWindowEvent::QChildWindowEvent(Type
-    type, QWindow *childWindow)', which is called at the first use.
+    Calls Qt's 'QChildWindowEvent::QChildWindowEvent(Type type, QWindow
+    *childWindow)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qchildwindowevent.html#QChildWindowEvent
@@ -229,6 +230,7 @@ class QChildWindowEvent(QEvent):
         'QtGui', 'ritual_ZN17QChildWindowEventC1EN6QEvent4TypeEP7QWindow',
         type.value, self._addressOf(childWindow),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

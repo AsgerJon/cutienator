@@ -59,8 +59,8 @@ class QWaylandQuickXdgOutputV1(QWaylandXdgOutputV1):
   What to expect
   --------------
 
-  - The C++ QWaylandQuickXdgOutputV1 is created at the first use, not by
-    'QWaylandQuickXdgOutputV1(...)'.
+  - The C++ QWaylandQuickXdgOutputV1 is created by
+    'QWaylandQuickXdgOutputV1(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -187,9 +187,8 @@ class QWaylandQuickXdgOutputV1(QWaylandXdgOutputV1):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQuickXdgOutputV1::QWaylandQuickXdgOutputV1()', which is called
-    at the first use.
+    Calls Qt's 'QWaylandQuickXdgOutputV1::QWaylandQuickXdgOutputV1()' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandquickxdgoutputv1.html

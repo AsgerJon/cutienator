@@ -47,8 +47,9 @@ class QIPv6Address(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QIPv6Address is created at the first use, not by
-    'QIPv6Address(...)'.
+  - The C++ QIPv6Address is created by 'QIPv6Address(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -145,8 +146,8 @@ class QIPv6Address(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QIPv6Address) -> None:
     """
-    Notes what was given, for Qt's 'QIPv6Address::QIPv6Address(const
-    QIPv6Address &other)', which is called at the first use.
+    Calls Qt's 'QIPv6Address::QIPv6Address(const QIPv6Address &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qipv6address.html#QIPv6Address
 
@@ -161,6 +162,7 @@ class QIPv6Address(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QIPv6Address, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QIPv6AddressC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

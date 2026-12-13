@@ -61,8 +61,9 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTextDocumentFragment is created at the first use, not by
-    'QTextDocumentFragment(...)'.
+  - The C++ QTextDocumentFragment is created by 'QTextDocumentFragment(...)'
+    at once where it is handed a cute object, a list, a map or memory, which
+    Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -362,9 +363,9 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, document: Optional[QTextDocument]) -> None:
     """
-    Notes what was given, for Qt's
-    'QTextDocumentFragment::QTextDocumentFragment(const QTextDocument
-    *document)', which is called at the first use.
+    Calls Qt's 'QTextDocumentFragment::QTextDocumentFragment(const
+    QTextDocument *document)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextdocumentfragment.html#QTextDocumentFragment
@@ -382,13 +383,14 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN21QTextDocumentFragmentC1EPK13QTextDocument',
         self._addressOf(document),
     ))
+    self._getUglySide()
 
   @overload(QTextCursor)
   def __init__(self, range: QTextCursor) -> None:
     """
-    Notes what was given, for Qt's
-    'QTextDocumentFragment::QTextDocumentFragment(const QTextCursor &range)',
-    which is called at the first use.
+    Calls Qt's 'QTextDocumentFragment::QTextDocumentFragment(const
+    QTextCursor &range)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextdocumentfragment.html#QTextDocumentFragment
@@ -405,13 +407,14 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN21QTextDocumentFragmentC1ERK11QTextCursor',
         self._valueOf(range),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, rhs: QTextDocumentFragment) -> None:
     """
-    Notes what was given, for Qt's
-    'QTextDocumentFragment::QTextDocumentFragment(const QTextDocumentFragment
-    &rhs)', which is called at the first use.
+    Calls Qt's 'QTextDocumentFragment::QTextDocumentFragment(const
+    QTextDocumentFragment &rhs)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextdocumentfragment.html#QTextDocumentFragment
@@ -429,6 +432,7 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN21QTextDocumentFragmentC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

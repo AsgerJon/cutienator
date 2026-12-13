@@ -108,8 +108,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   What to expect
   --------------
 
-  - The C++ QAbstract3DGraph is created at the first use, not by
-    'QAbstract3DGraph(...)'.
+  - The C++ QAbstract3DGraph is created by 'QAbstract3DGraph(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C

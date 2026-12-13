@@ -35,6 +35,10 @@
     ],
     "ritual_ZNK18QPaintDeviceWindow11paintEngineEv": ["address", "address"],
     "ritual_cast_QPaintDeviceWindow_QPaintDevice": ["address", "address"],
+    "ritual_take_QPaintDeviceWindow": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QPaintDeviceWindow": ["address"],
     "ritual_own_ZN18QPaintDeviceWindow11exposeEventEP12QExposeEvent": [
       "nothing", "address", "address"
     ],

@@ -63,8 +63,8 @@ class QTaskInterface(QObject):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::QTaskInterface is created at the first use, not by
-    'QtTaskTree::QTaskInterface(...)'.
+  - The C++ QtTaskTree::QTaskInterface is created by
+    'QtTaskTree::QTaskInterface(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -188,9 +188,8 @@ class QTaskInterface(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::QTaskInterface::QTaskInterface()', which is called at the
-    first use.
+    Calls Qt's 'QtTaskTree::QTaskInterface::QTaskInterface()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qtaskinterface.html#QTaskInterface
@@ -204,9 +203,8 @@ class QTaskInterface(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::QTaskInterface::QTaskInterface(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QtTaskTree::QTaskInterface::QTaskInterface(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qtaskinterface.html#QTaskInterface

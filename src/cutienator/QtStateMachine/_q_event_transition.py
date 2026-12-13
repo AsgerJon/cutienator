@@ -289,8 +289,8 @@ class QEventTransition(QAbstractTransition):
   @overload(NoneType)
   def __init__(self, sourceState: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's 'QEventTransition::QEventTransition(QState
-    *sourceState)', which is called at the first use.
+    Calls Qt's 'QEventTransition::QEventTransition(QState *sourceState)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qeventtransition.html#QEventTransition
@@ -321,9 +321,9 @@ class QEventTransition(QAbstractTransition):
       sourceState: Optional[QState] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QEventTransition::QEventTransition(QObject *object, QEvent::Type type,
-    QState *sourceState)', which is called at the first use.
+    Calls Qt's 'QEventTransition::QEventTransition(QObject *object,
+    QEvent::Type type, QState *sourceState)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qeventtransition.html#QEventTransition

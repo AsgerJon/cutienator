@@ -80,8 +80,8 @@ class QFormLayout(QLayout):
   What to expect
   --------------
 
-  - The C++ QFormLayout is created at the first use, not by
-    'QFormLayout(...)'.
+  - The C++ QFormLayout is created by 'QFormLayout(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -156,8 +156,10 @@ class QFormLayout(QLayout):
     What to expect
     --------------
 
-    - The C++ QFormLayout::TakeRowResult is created at the first use, not by
-      'QFormLayout::TakeRowResult(...)'.
+    - The C++ QFormLayout::TakeRowResult is created by
+      'QFormLayout::TakeRowResult(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -312,9 +314,9 @@ class QFormLayout(QLayout):
     @overload(THIS)
     def __init__(self, other: QFormLayout.TakeRowResult) -> None:
       """
-      Notes what was given, for Qt's
-      'QFormLayout::TakeRowResult::TakeRowResult(const
-      QFormLayout::TakeRowResult &other)', which is called at the first use.
+      Calls Qt's 'QFormLayout::TakeRowResult::TakeRowResult(const
+      QFormLayout::TakeRowResult &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qformlayout-takerowresult.html#TakeRowResult
@@ -332,6 +334,7 @@ class QFormLayout(QLayout):
           'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1173,8 +1176,8 @@ class QFormLayout(QLayout):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QFormLayout::QFormLayout(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QFormLayout::QFormLayout(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#QFormLayout
 

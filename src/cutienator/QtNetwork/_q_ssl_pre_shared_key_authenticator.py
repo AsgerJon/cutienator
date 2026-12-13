@@ -66,8 +66,10 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSslPreSharedKeyAuthenticator is created at the first use, not by
-    'QSslPreSharedKeyAuthenticator(...)'.
+  - The C++ QSslPreSharedKeyAuthenticator is created by
+    'QSslPreSharedKeyAuthenticator(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -354,10 +356,10 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, authenticator: QSslPreSharedKeyAuthenticator) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QSslPreSharedKeyAuthenticator::QSslPreSharedKeyAuthenticator(const
-    QSslPreSharedKeyAuthenticator &authenticator)', which is called at the
-    first use.
+    QSslPreSharedKeyAuthenticator &authenticator)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslpresharedkeyauthenticator.html
@@ -376,6 +378,7 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
             'QtNetwork', 'ritual_ZN29QSslPreSharedKeyAuthenticatorC1ERKS_',
             self._valueOf(authenticator),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

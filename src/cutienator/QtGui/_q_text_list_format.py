@@ -48,8 +48,9 @@ class QTextListFormat(QTextFormat):
   What to expect
   --------------
 
-  - The C++ QTextListFormat is created at the first use, not by
-    'QTextListFormat(...)'.
+  - The C++ QTextListFormat is created by 'QTextListFormat(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -318,8 +319,8 @@ class QTextListFormat(QTextFormat):
   @overload(THIS)
   def __init__(self, other: QTextListFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextListFormat::QTextListFormat(const
-    QTextListFormat &other)', which is called at the first use.
+    Calls Qt's 'QTextListFormat::QTextListFormat(const QTextListFormat
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextlistformat.html#QTextListFormat
@@ -335,12 +336,13 @@ class QTextListFormat(QTextFormat):
     self._noteCreation(QTextListFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QTextListFormatC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextListFormat::QTextListFormat(const
-    QTextFormat &fmt)', which is called at the first use.
+    Calls Qt's 'QTextListFormat::QTextListFormat(const QTextFormat &fmt)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextlistformat.html#QTextListFormat
@@ -357,6 +359,7 @@ class QTextListFormat(QTextFormat):
         'QtGui', 'ritual_ZN15QTextListFormatC1ERK11QTextFormat',
         self._valueOf(fmt),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

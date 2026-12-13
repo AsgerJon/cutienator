@@ -59,8 +59,9 @@ class QRenderCaptureReply(QObject):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QRenderCaptureReply is created at the first use, not
-    by 'Qt3DRender::QRenderCaptureReply(...)'.
+  - The C++ Qt3DRender::QRenderCaptureReply is created by
+    'Qt3DRender::QRenderCaptureReply(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -132,6 +133,11 @@ class QRenderCaptureReply(QObject):
   #  The signals Qt declares in Qt3DRender::QRenderCaptureReply, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('completed',)
+
+  #  A C++ Qt3DRender::QRenderCaptureReply Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DRender_QRenderCaptureReply'
 
   #  Fallback Variables
 

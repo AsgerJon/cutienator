@@ -42,8 +42,10 @@ class NormalDeleter(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QtSharedPointer::NormalDeleter is created at the first use, not
-    by 'QtSharedPointer::NormalDeleter(...)'.
+  - The C++ QtSharedPointer::NormalDeleter is created by
+    'QtSharedPointer::NormalDeleter(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -128,10 +130,9 @@ class NormalDeleter(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: NormalDeleter) -> None:
     """
-    Notes what was given, for Qt's
-    'QtSharedPointer::NormalDeleter::NormalDeleter(const
-    QtSharedPointer::NormalDeleter &other)', which is called at the first
-    use.
+    Calls Qt's 'QtSharedPointer::NormalDeleter::NormalDeleter(const
+    QtSharedPointer::NormalDeleter &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtsharedpointer-normaldeleter.html#NormalDeleter
@@ -149,6 +150,7 @@ class NormalDeleter(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN15QtSharedPointer13NormalDeleterC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

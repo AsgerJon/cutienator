@@ -56,8 +56,10 @@ class QMqttUnsubscriptionProperties(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMqttUnsubscriptionProperties is created at the first use, not by
-    'QMqttUnsubscriptionProperties(...)'.
+  - The C++ QMqttUnsubscriptionProperties is created by
+    'QMqttUnsubscriptionProperties(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -190,9 +192,10 @@ class QMqttUnsubscriptionProperties(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QMqttUnsubscriptionProperties) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QMqttUnsubscriptionProperties::QMqttUnsubscriptionProperties(const
-    QMqttUnsubscriptionProperties &a0)', which is called at the first use.
+    QMqttUnsubscriptionProperties &a0)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmqttunsubscriptionproperties.html
@@ -211,6 +214,7 @@ class QMqttUnsubscriptionProperties(CuteMixin, metaclass=MetaCute):
             'QtMqtt', 'ritual_ZN29QMqttUnsubscriptionPropertiesC1ERKS_',
             self._valueOf(a0),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

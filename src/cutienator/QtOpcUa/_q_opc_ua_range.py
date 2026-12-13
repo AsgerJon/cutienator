@@ -45,8 +45,9 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaRange is created at the first use, not by
-    'QOpcUaRange(...)'.
+  - The C++ QOpcUaRange is created by 'QOpcUaRange(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -205,8 +206,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaRange) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaRange::QOpcUaRange(const
-    QOpcUaRange &a0)', which is called at the first use.
+    Calls Qt's 'QOpcUaRange::QOpcUaRange(const QOpcUaRange &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuarange.html#QOpcUaRange
 
@@ -221,6 +222,7 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   @overload(float, float)
   def __init__(self, low: float, high: float) -> None:

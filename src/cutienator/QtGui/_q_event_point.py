@@ -63,6 +63,8 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QEventPoint &QEventPoint::operator=(const QEventPoint &other)':
     assignment: Python binds a name and has no operator for it.
+  - Qt's 'QEventPoint::QEventPoint(QEventPoint &&other)': takes a type Python
+    has no way to hand over yet.
   - Qt's 'QEventPoint &QEventPoint::operator=(QEventPoint &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QEventPoint::~QEventPoint()': the destructor: Python removes its
@@ -71,15 +73,13 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 52 functions Qt declares: 3 not a gap; 1 the compiler refuses code
-  it writes itself for the class, where the file stands, and names no line of
-  the ritual.
+  3 of the 52 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
 
-  - The C++ QEventPoint is created at the first use, not by
-    'QEventPoint(...)'.
+  - The C++ QEventPoint is created by 'QEventPoint(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -857,8 +857,8 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
       device: Optional[QPointingDevice] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QEventPoint::QEventPoint(int id, const
-    QPointingDevice *device)', which is called at the first use.
+    Calls Qt's 'QEventPoint::QEventPoint(int id, const QPointingDevice
+    *device)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qeventpoint.html#QEventPoint
 
@@ -877,6 +877,7 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN11QEventPointC1EiPK15QPointingDevice',
         id, self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(int, State, QPointF, QPointF)
   def __init__(
@@ -887,9 +888,9 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
       globalPosition: QPointF,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QEventPoint::QEventPoint(int pointId,
-    State state, const QPointF &scenePosition, const QPointF
-    &globalPosition)', which is called at the first use.
+    Calls Qt's 'QEventPoint::QEventPoint(int pointId, State state, const
+    QPointF &scenePosition, const QPointF &globalPosition)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qeventpoint.html#QEventPoint
 
@@ -917,12 +918,13 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
         pointId, state.value, self._valueOf(scenePosition),
         self._valueOf(globalPosition),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QEventPoint) -> None:
     """
-    Notes what was given, for Qt's 'QEventPoint::QEventPoint(const
-    QEventPoint &other)', which is called at the first use.
+    Calls Qt's 'QEventPoint::QEventPoint(const QEventPoint &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qeventpoint.html#QEventPoint
 
@@ -937,6 +939,7 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QEventPointC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

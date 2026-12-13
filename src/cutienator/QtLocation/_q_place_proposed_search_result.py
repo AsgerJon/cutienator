@@ -62,8 +62,10 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   What to expect
   --------------
 
-  - The C++ QPlaceProposedSearchResult is created at the first use, not by
-    'QPlaceProposedSearchResult(...)'.
+  - The C++ QPlaceProposedSearchResult is created by
+    'QPlaceProposedSearchResult(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -194,9 +196,9 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   @overload(THIS)
   def __init__(self, other: QPlaceProposedSearchResult) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
-    QPlaceProposedSearchResult &other)', which is called at the first use.
+    Calls Qt's 'QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
+    QPlaceProposedSearchResult &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplaceproposedsearchresult.html
@@ -214,13 +216,14 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
         'QtLocation', 'ritual_ZN26QPlaceProposedSearchResultC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QPlaceSearchResult)
   def __init__(self, other: QPlaceSearchResult) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
-    QPlaceSearchResult &other)', which is called at the first use.
+    Calls Qt's 'QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
+    QPlaceSearchResult &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplaceproposedsearchresult.html
@@ -239,6 +242,7 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
         'ritual_ZN26QPlaceProposedSearchResultC1ERK18QPlaceSearchResult',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

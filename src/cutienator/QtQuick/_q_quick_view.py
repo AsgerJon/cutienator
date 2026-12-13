@@ -82,7 +82,8 @@ class QQuickView(QQuickWindow):
   What to expect
   --------------
 
-  - The C++ QQuickView is created at the first use, not by 'QQuickView(...)'.
+  - The C++ QQuickView is created by 'QQuickView(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -489,8 +490,8 @@ class QQuickView(QQuickWindow):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWindow] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickView::QQuickView(QWindow *parent)',
-    which is called at the first use.
+    Calls Qt's 'QQuickView::QQuickView(QWindow *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickview.html#QQuickView
 
@@ -517,8 +518,8 @@ class QQuickView(QQuickWindow):
       parent: Optional[QWindow],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQuickView::QQuickView(QQmlEngine
-    *engine, QWindow *parent)', which is called at the first use.
+    Calls Qt's 'QQuickView::QQuickView(QQmlEngine *engine, QWindow *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickview.html#QQuickView
 
@@ -544,8 +545,8 @@ class QQuickView(QQuickWindow):
   @overload(QUrl, NoneType)
   def __init__(self, source: QUrl, parent: Optional[QWindow] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickView::QQuickView(const QUrl
-    &source, QWindow *parent)', which is called at the first use.
+    Calls Qt's 'QQuickView::QQuickView(const QUrl &source, QWindow *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickview.html#QQuickView
 
@@ -575,9 +576,8 @@ class QQuickView(QQuickWindow):
       parent: Optional[QWindow] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQuickView::QQuickView(QAnyStringView
-    uri, QAnyStringView typeName, QWindow *parent)', which is called at the
-    first use.
+    Calls Qt's 'QQuickView::QQuickView(QAnyStringView uri, QAnyStringView
+    typeName, QWindow *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickview.html#QQuickView
 
@@ -608,9 +608,9 @@ class QQuickView(QQuickWindow):
       renderControl: Optional[QQuickRenderControl],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQuickView::QQuickView(const QUrl
-    &source, QQuickRenderControl *renderControl)', which is called at the
-    first use.
+    Calls Qt's 'QQuickView::QQuickView(const QUrl &source,
+    QQuickRenderControl *renderControl)' at once: Qt watches the object from
+    then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickview.html#QQuickView
 

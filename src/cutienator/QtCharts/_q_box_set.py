@@ -70,7 +70,8 @@ class QBoxSet(QObject):
   What to expect
   --------------
 
-  - The C++ QBoxSet is created at the first use, not by 'QBoxSet(...)'.
+  - The C++ QBoxSet is created by 'QBoxSet(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -410,21 +411,22 @@ class QBoxSet(QObject):
   @overload(str, NoneType)
   def __init__(
       self,
-      label: str = '',
+      label: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QBoxSet::QBoxSet(const QString label,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QBoxSet::QBoxSet(const QString label, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qboxset.html#QBoxSet
 
     Parameters
     ----------
 
-    label : str
+    label : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -447,13 +449,13 @@ class QBoxSet(QObject):
       m: float,
       uq: float,
       ue: float,
-      label: str = '',
+      label: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QBoxSet::QBoxSet(const qreal le, const
-    qreal lq, const qreal m, const qreal uq, const qreal ue, const QString
-    label, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QBoxSet::QBoxSet(const qreal le, const qreal lq, const qreal
+    m, const qreal uq, const qreal ue, const QString label, QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qboxset.html#QBoxSet
 
@@ -475,9 +477,10 @@ class QBoxSet(QObject):
     ue : float
       Passed on as it is.
 
-    label : str
+    label : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

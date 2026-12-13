@@ -68,8 +68,9 @@ class QAnimationController(QObject):
   What to expect
   --------------
 
-  - The C++ Qt3DAnimation::QAnimationController is created at the first use,
-    not by 'Qt3DAnimation::QAnimationController(...)'.
+  - The C++ Qt3DAnimation::QAnimationController is created by
+    'Qt3DAnimation::QAnimationController(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -152,6 +153,11 @@ class QAnimationController(QObject):
   #  where a Qt3DAnimation::QAnimationController is taken makes one of it;
   #  see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
+
+  #  A C++ Qt3DAnimation::QAnimationController Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DAnimation_QAnimationController'
 
   #  Fallback Variables
 
@@ -512,9 +518,9 @@ class QAnimationController(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DAnimation::QAnimationController::QAnimationController(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qanimationcontroller.html

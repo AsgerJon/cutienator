@@ -170,8 +170,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QTimeZone::OffsetData is created at the first use, not by
-      'QTimeZone::OffsetData(...)'.
+    - The C++ QTimeZone::OffsetData is created by
+      'QTimeZone::OffsetData(...)' at once where it is handed a cute object,
+      a list, a map or memory, which Qt reads as it is then, as C++ does;
+      else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -386,8 +388,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QTimeZone.OffsetData) -> None:
       """
-      Notes what was given, for Qt's 'QTimeZone::OffsetData::OffsetData(const
-      QTimeZone::OffsetData &other)', which is called at the first use.
+      Calls Qt's 'QTimeZone::OffsetData::OffsetData(const
+      QTimeZone::OffsetData &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qtimezone-offsetdata.html#OffsetData
@@ -405,6 +408,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN9QTimeZone10OffsetDataC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1502,8 +1506,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, ianaId: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QTimeZone::QTimeZone(const QByteArray
-    &ianaId)', which is called at the first use.
+    Calls Qt's 'QTimeZone::QTimeZone(const QByteArray &ianaId)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#QTimeZone
 
@@ -1519,12 +1523,13 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QTimeZoneC1ERK10QByteArray',
         self._valueOf(ianaId),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QTimeZone) -> None:
     """
-    Notes what was given, for Qt's 'QTimeZone::QTimeZone(const QTimeZone
-    &other)', which is called at the first use.
+    Calls Qt's 'QTimeZone::QTimeZone(const QTimeZone &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#QTimeZone
 
@@ -1539,6 +1544,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QTimeZoneC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

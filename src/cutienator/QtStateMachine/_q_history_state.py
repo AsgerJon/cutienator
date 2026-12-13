@@ -352,8 +352,8 @@ class QHistoryState(QAbstractState):
   @overload(NoneType)
   def __init__(self, parent: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's 'QHistoryState::QHistoryState(QState
-    *parent)', which is called at the first use.
+    Calls Qt's 'QHistoryState::QHistoryState(QState *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qhistorystate.html#QHistoryState
 
@@ -379,8 +379,8 @@ class QHistoryState(QAbstractState):
       parent: Optional[QState] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QHistoryState::QHistoryState(HistoryType
-    type, QState *parent)', which is called at the first use.
+    Calls Qt's 'QHistoryState::QHistoryState(HistoryType type, QState
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qhistorystate.html#QHistoryState
 

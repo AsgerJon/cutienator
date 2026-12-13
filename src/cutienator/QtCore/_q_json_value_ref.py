@@ -297,7 +297,7 @@ class QJsonValueRef(QJsonValueConstRef):
 
   @overload()
   @overload(str)
-  def toString(self, defaultValue: str = '') -> str:
+  def toString(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QString QJsonValueRef::toString(const QString &defaultValue)
     const'.
@@ -307,9 +307,10 @@ class QJsonValueRef(QJsonValueConstRef):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -324,7 +325,7 @@ class QJsonValueRef(QJsonValueConstRef):
 
   @overload()
   @overload(str)
-  def toStringView(self, defaultValue: str = '') -> str:
+  def toStringView(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QAnyStringView QJsonValueRef::toStringView(QAnyStringView
     defaultValue) const'.
@@ -334,9 +335,10 @@ class QJsonValueRef(QJsonValueConstRef):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -597,8 +599,8 @@ class QJsonValueRef(QJsonValueConstRef):
   @overload(THIS)
   def __init__(self, a0: QJsonValueRef) -> None:
     """
-    Notes what was given, for Qt's 'QJsonValueRef::QJsonValueRef(const
-    QJsonValueRef &a0)', which is called at the first use.
+    Calls Qt's 'QJsonValueRef::QJsonValueRef(const QJsonValueRef &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonvalueref.html#QJsonValueRef
 
@@ -613,13 +615,14 @@ class QJsonValueRef(QJsonValueConstRef):
     self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonValueRefC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QJsonArray, int)
   @overload(NoneType, int)
   def __init__(self, array: Optional[QJsonArray], idx: int) -> None:
     """
-    Notes what was given, for Qt's 'QJsonValueRef::QJsonValueRef(QJsonArray
-    *array, qsizetype idx)', which is called at the first use.
+    Calls Qt's 'QJsonValueRef::QJsonValueRef(QJsonArray *array, qsizetype
+    idx)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonvalueref.html#QJsonValueRef
 
@@ -638,12 +641,13 @@ class QJsonValueRef(QJsonValueConstRef):
         'QtCore', 'ritual_ZN13QJsonValueRefC1EP10QJsonArrayx',
         self._addressOf(array), idx,
     ))
+    self._getUglySide()
 
   @overload(QJsonObject, int)
   def __init__(self, object: Optional[QJsonObject], idx: int) -> None:
     """
-    Notes what was given, for Qt's 'QJsonValueRef::QJsonValueRef(QJsonObject
-    *object, qsizetype idx)', which is called at the first use.
+    Calls Qt's 'QJsonValueRef::QJsonValueRef(QJsonObject *object, qsizetype
+    idx)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonvalueref.html#QJsonValueRef
 
@@ -662,6 +666,7 @@ class QJsonValueRef(QJsonValueConstRef):
         'QtCore', 'ritual_ZN13QJsonValueRefC1EP11QJsonObjectx',
         self._addressOf(object), idx,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

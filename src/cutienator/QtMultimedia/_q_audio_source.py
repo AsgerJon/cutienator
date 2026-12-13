@@ -429,9 +429,8 @@ class QAudioSource(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAudioSource::QAudioSource(const
-    QAudioFormat &format, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QAudioSource::QAudioSource(const QAudioFormat &format,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiosource.html#QAudioSource
 
@@ -469,9 +468,9 @@ class QAudioSource(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAudioSource::QAudioSource(const
-    QAudioDevice &audioDeviceInfo, const QAudioFormat &format, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QAudioSource::QAudioSource(const QAudioDevice
+    &audioDeviceInfo, const QAudioFormat &format, QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiosource.html#QAudioSource
 
@@ -768,3 +767,14 @@ class QAudioSource(QObject):
     self.uglySide.call(
         'ritual_ZN12QAudioSource12stateChangedEN6QAudio5StateE', state.value,
     )
+
+  @staticmethod
+  def startImpl(*__, **_) -> Never:
+    """
+    Qt's 'QAudioSource::startImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QAudioSource.startImpl' has no cute function yet. Qt's "
+        "'QAudioSource::startImpl': a template: a pattern and no single "
+        "function.")

@@ -74,8 +74,10 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNetworkRequestFactory is created at the first use, not by
-    'QNetworkRequestFactory(...)'.
+  - The C++ QNetworkRequestFactory is created by
+    'QNetworkRequestFactory(...)' at once where it is handed a cute object, a
+    list, a map or memory, which Qt reads as it is then, as C++ does; else at
+    the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -803,9 +805,8 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   @overload(QUrl)
   def __init__(self, baseUrl: QUrl) -> None:
     """
-    Notes what was given, for Qt's
-    'QNetworkRequestFactory::QNetworkRequestFactory(const QUrl &baseUrl)',
-    which is called at the first use.
+    Calls Qt's 'QNetworkRequestFactory::QNetworkRequestFactory(const QUrl
+    &baseUrl)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkrequestfactory.html#QNetworkRequestFactory
@@ -821,13 +822,14 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN22QNetworkRequestFactoryC1ERK4QUrl',
         self._valueOf(baseUrl),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequestFactory) -> None:
     """
-    Notes what was given, for Qt's
-    'QNetworkRequestFactory::QNetworkRequestFactory(const
-    QNetworkRequestFactory &other)', which is called at the first use.
+    Calls Qt's 'QNetworkRequestFactory::QNetworkRequestFactory(const
+    QNetworkRequestFactory &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkrequestfactory.html#QNetworkRequestFactory
@@ -845,6 +847,7 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN22QNetworkRequestFactoryC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

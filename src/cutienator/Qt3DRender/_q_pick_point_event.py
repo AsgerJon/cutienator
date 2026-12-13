@@ -66,8 +66,9 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QPickPointEvent is created at the first use, not by
-    'Qt3DRender::QPickPointEvent(...)'.
+  - The C++ Qt3DRender::QPickPointEvent is created by
+    'Qt3DRender::QPickPointEvent(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -205,9 +206,8 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPickPointEvent::QPickPointEvent()', which is called at the
-    first use.
+    Calls Qt's 'Qt3DRender::QPickPointEvent::QPickPointEvent()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpickpointevent.html#QPickPointEvent
@@ -233,11 +233,10 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
       modifiers: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPickPointEvent::QPickPointEvent(const QPointF &position,
-    const QVector3D &worldIntersection, const QVector3D &localIntersection,
-    float distance, uint pointIndex, Buttons button, int buttons, int
-    modifiers)', which is called at the first use.
+    Calls Qt's 'Qt3DRender::QPickPointEvent::QPickPointEvent(const QPointF
+    &position, const QVector3D &worldIntersection, const QVector3D
+    &localIntersection, float distance, uint pointIndex, Buttons button, int
+    buttons, int modifiers)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qpickpointevent.html#QPickPointEvent

@@ -44,6 +44,10 @@
     "ritual_ZN18QQuickTextDocument13statusChangedEv": ["nothing", "address"],
     "ritual_ZN18QQuickTextDocument18errorStringChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QQuickTextDocument": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QQuickTextDocument": ["address"]
   }
 }

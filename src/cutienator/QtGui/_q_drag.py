@@ -68,7 +68,8 @@ class QDrag(QObject):
   What to expect
   --------------
 
-  - The C++ QDrag is created at the first use, not by 'QDrag(...)'.
+  - The C++ QDrag is created by 'QDrag(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -432,8 +433,8 @@ class QDrag(QObject):
   @overload(NoneType)
   def __init__(self, dragSource: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QDrag::QDrag(QObject *dragSource)', which
-    is called at the first use.
+    Calls Qt's 'QDrag::QDrag(QObject *dragSource)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdrag.html#QDrag
 

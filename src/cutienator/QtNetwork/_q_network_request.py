@@ -92,8 +92,9 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNetworkRequest is created at the first use, not by
-    'QNetworkRequest(...)'.
+  - The C++ QNetworkRequest is created by 'QNetworkRequest(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1135,8 +1136,8 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkRequest::QNetworkRequest(const
-    QUrl &url)', which is called at the first use.
+    Calls Qt's 'QNetworkRequest::QNetworkRequest(const QUrl &url)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkrequest.html#QNetworkRequest
@@ -1152,12 +1153,13 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN15QNetworkRequestC1ERK4QUrl',
         self._valueOf(url),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequest) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkRequest::QNetworkRequest(const
-    QNetworkRequest &other)', which is called at the first use.
+    Calls Qt's 'QNetworkRequest::QNetworkRequest(const QNetworkRequest
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkrequest.html#QNetworkRequest
@@ -1174,6 +1176,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN15QNetworkRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

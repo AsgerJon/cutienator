@@ -59,13 +59,17 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   - Qt's 'QVariant QGrpcStatus::operator QVariant() const': an operator
     Python has no name for.
   - Qt's 'bool operator==(const QGrpcStatus &lhs, const QtGrpc::StatusCode
-    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
+    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
+    be named here.
   - Qt's 'bool operator!=(const QGrpcStatus &lhs, const QtGrpc::StatusCode
-    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
+    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
+    be named here.
   - Qt's 'bool operator==(const QtGrpc::StatusCode &lhs, const QGrpcStatus
-    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
+    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
+    be named here.
   - Qt's 'bool operator!=(const QtGrpc::StatusCode &lhs, const QGrpcStatus
-    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
+    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
+    be named here.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QGrpcStatus &status)': an
     operator between other classes, written inside this one.
 
@@ -77,8 +81,9 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGrpcStatus is created at the first use, not by
-    'QGrpcStatus(...)'.
+  - The C++ QGrpcStatus is created by 'QGrpcStatus(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -315,7 +320,11 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
 
   @overload(QtGrpc.StatusCode)
   @overload(QtGrpc.StatusCode, str)
-  def __init__(self, code: QtGrpc.StatusCode, message: str = '') -> None:
+  def __init__(
+      self,
+      code: QtGrpc.StatusCode,
+      message: Optional[str] = None,
+  ) -> None:
     """
     Notes what was given, for Qt's
     'QGrpcStatus::QGrpcStatus(QtGrpc::StatusCode code, QAnyStringView
@@ -329,9 +338,10 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     code : QtGrpc.StatusCode
       Passed on as its number.
 
-    message : str
+    message : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QGrpcStatus::QGrpcStatus(QtGrpc::StatusCode code, QAnyStringView
     #      message)
@@ -344,8 +354,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGrpcStatus) -> None:
     """
-    Notes what was given, for Qt's 'QGrpcStatus::QGrpcStatus(const
-    QGrpcStatus &other)', which is called at the first use.
+    Calls Qt's 'QGrpcStatus::QGrpcStatus(const QGrpcStatus &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#QGrpcStatus
 
@@ -360,6 +370,7 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGrpcStatus, lambda: Rituals.callFrom(
         'QtGrpc', 'ritual_ZN11QGrpcStatusC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

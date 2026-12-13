@@ -64,8 +64,8 @@ class QVBoxLayout(QBoxLayout):
   What to expect
   --------------
 
-  - The C++ QVBoxLayout is created at the first use, not by
-    'QVBoxLayout(...)'.
+  - The C++ QVBoxLayout is created by 'QVBoxLayout(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -186,8 +186,8 @@ class QVBoxLayout(QBoxLayout):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QVBoxLayout::QVBoxLayout()', which is
-    called at the first use.
+    Calls Qt's 'QVBoxLayout::QVBoxLayout()' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qvboxlayout.html#QVBoxLayout
     """
@@ -200,8 +200,8 @@ class QVBoxLayout(QBoxLayout):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget]) -> None:
     """
-    Notes what was given, for Qt's 'QVBoxLayout::QVBoxLayout(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QVBoxLayout::QVBoxLayout(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qvboxlayout.html#QVBoxLayout
 

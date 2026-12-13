@@ -55,8 +55,8 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCanBusDeviceInfo is created at the first use, not by
-    'QCanBusDeviceInfo(...)'.
+  - The C++ QCanBusDeviceInfo is created by 'QCanBusDeviceInfo(...)' at once,
+    as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -234,9 +234,8 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCanBusDeviceInfo) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanBusDeviceInfo::QCanBusDeviceInfo(const QCanBusDeviceInfo &other)',
-    which is called at the first use.
+    Calls Qt's 'QCanBusDeviceInfo::QCanBusDeviceInfo(const QCanBusDeviceInfo
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanbusdeviceinfo.html#QCanBusDeviceInfo
@@ -253,6 +252,7 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
         'QtSerialBus', 'ritual_ZN17QCanBusDeviceInfoC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

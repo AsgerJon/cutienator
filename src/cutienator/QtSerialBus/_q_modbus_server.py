@@ -71,8 +71,8 @@ class QModbusServer(QModbusDevice):
   What to expect
   --------------
 
-  - The C++ QModbusServer is created at the first use, not by
-    'QModbusServer(...)'.
+  - The C++ QModbusServer is created by 'QModbusServer(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -534,8 +534,8 @@ class QModbusServer(QModbusDevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QModbusServer::QModbusServer(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QModbusServer::QModbusServer(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#QModbusServer
 

@@ -71,7 +71,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRectF is created at the first use, not by 'QRectF(...)'.
+  - The C++ QRectF is created by 'QRectF(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1247,8 +1249,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   @overload(QPointF, QSizeF)
   def __init__(self, topleft: QPointF, size: QSizeF) -> None:
     """
-    Notes what was given, for Qt's 'QRectF::QRectF(const QPointF &topleft,
-    const QSizeF &size)', which is called at the first use.
+    Calls Qt's 'QRectF::QRectF(const QPointF &topleft, const QSizeF &size)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrectf.html#QRectF
 
@@ -1268,12 +1270,14 @@ class QRectF(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN6QRectFC1ERK7QPointFRK6QSizeF',
         self._valueOf(topleft), self._valueOf(size),
     ))
+    self._getUglySide()
 
   @overload(QPointF, QPointF)
   def __init__(self, topleft: QPointF, bottomRight: QPointF) -> None:
     """
-    Notes what was given, for Qt's 'QRectF::QRectF(const QPointF &topleft,
-    const QPointF &bottomRight)', which is called at the first use.
+    Calls Qt's 'QRectF::QRectF(const QPointF &topleft, const QPointF
+    &bottomRight)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrectf.html#QRectF
 
@@ -1293,6 +1297,7 @@ class QRectF(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN6QRectFC1ERK7QPointFS2_',
         self._valueOf(topleft), self._valueOf(bottomRight),
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float)
   def __init__(
@@ -1331,8 +1336,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   @overload(QRect)
   def __init__(self, rect: QRect) -> None:
     """
-    Notes what was given, for Qt's 'QRectF::QRectF(const QRect &rect)', which
-    is called at the first use.
+    Calls Qt's 'QRectF::QRectF(const QRect &rect)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrectf.html#QRectF
 
@@ -1346,12 +1351,13 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QRectFC1ERK5QRect', self._valueOf(rect),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QRectF) -> None:
     """
-    Notes what was given, for Qt's 'QRectF::QRectF(const QRectF &other)',
-    which is called at the first use.
+    Calls Qt's 'QRectF::QRectF(const QRectF &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrectf.html#QRectF
 
@@ -1366,6 +1372,7 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QRectFC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

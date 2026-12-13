@@ -349,9 +349,9 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   @overload(QModelRoleData)
   def __init__(self, modelRoleData: QModelRoleData) -> None:
     """
-    Notes what was given, for Qt's
-    'QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData &modelRoleData)',
-    which is called at the first use.
+    Calls Qt's 'QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData
+    &modelRoleData)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodelroledataspan.html#QModelRoleDataSpan
@@ -368,6 +368,7 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QModelRoleDataSpanC1ER14QModelRoleData',
         self._addressOf(modelRoleData),
     ))
+    self._getUglySide()
 
   @overload(QModelRoleData, int)
   @overload(NoneType, int)
@@ -377,9 +378,9 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
       len: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData *modelRoleData,
-    qsizetype len)', which is called at the first use.
+    Calls Qt's 'QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData
+    *modelRoleData, qsizetype len)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodelroledataspan.html#QModelRoleDataSpan
@@ -400,13 +401,14 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QModelRoleDataSpanC1EP14QModelRoleDatax',
         self._addressOf(modelRoleData), len,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QModelRoleDataSpan) -> None:
     """
-    Notes what was given, for Qt's
-    'QModelRoleDataSpan::QModelRoleDataSpan(const QModelRoleDataSpan
-    &other)', which is called at the first use.
+    Calls Qt's 'QModelRoleDataSpan::QModelRoleDataSpan(const
+    QModelRoleDataSpan &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodelroledataspan.html#QModelRoleDataSpan
@@ -424,6 +426,7 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QModelRoleDataSpanC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

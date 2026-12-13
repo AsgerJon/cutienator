@@ -414,8 +414,8 @@ class QShortcut(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QShortcut::QShortcut(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QShortcut::QShortcut(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qshortcut.html#QShortcut
 
@@ -462,9 +462,10 @@ class QShortcut(QObject):
       context: Qt.ShortcutContext = Qt.ShortcutContext.WindowShortcut,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QShortcut::QShortcut(const QKeySequence
-    &key, QObject *parent, const char *member, const char *ambiguousMember,
-    Qt::ShortcutContext context)', which is called at the first use.
+    Calls Qt's 'QShortcut::QShortcut(const QKeySequence &key, QObject
+    *parent, const char *member, const char *ambiguousMember,
+    Qt::ShortcutContext context)' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qshortcut.html#QShortcut
 
@@ -547,10 +548,10 @@ class QShortcut(QObject):
       context: Qt.ShortcutContext = Qt.ShortcutContext.WindowShortcut,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QShortcut::QShortcut(QKeySequence::StandardKey key, QObject *parent,
-    const char *member, const char *ambiguousMember, Qt::ShortcutContext
-    context)', which is called at the first use.
+    Calls Qt's 'QShortcut::QShortcut(QKeySequence::StandardKey key, QObject
+    *parent, const char *member, const char *ambiguousMember,
+    Qt::ShortcutContext context)' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qshortcut.html#QShortcut
 

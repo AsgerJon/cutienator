@@ -69,8 +69,8 @@ class QCandlestickSet(QObject):
   What to expect
   --------------
 
-  - The C++ QCandlestickSet is created at the first use, not by
-    'QCandlestickSet(...)'.
+  - The C++ QCandlestickSet is created by 'QCandlestickSet(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -404,8 +404,8 @@ class QCandlestickSet(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCandlestickSet::QCandlestickSet(qreal
-    timestamp, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QCandlestickSet::QCandlestickSet(qreal timestamp, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcandlestickset.html#QCandlestickSet
@@ -440,9 +440,9 @@ class QCandlestickSet(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCandlestickSet::QCandlestickSet(qreal
-    open, qreal high, qreal low, qreal close, qreal timestamp, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QCandlestickSet::QCandlestickSet(qreal open, qreal high,
+    qreal low, qreal close, qreal timestamp, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcandlestickset.html#QCandlestickSet

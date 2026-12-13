@@ -57,8 +57,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlDebuggingEnabler is created at the first use, not by
-    'QQmlDebuggingEnabler(...)'.
+  - The C++ QQmlDebuggingEnabler is created by 'QQmlDebuggingEnabler(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -218,7 +219,7 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   def startTcpDebugServer(
       port: int,
       mode: StartMode = StartMode.DoNotWaitForClient,
-      hostName: str = '',
+      hostName: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QQmlDebuggingEnabler::startTcpDebugServer(int port,
@@ -237,9 +238,10 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       Passed on as its number. May be left out, as in Qt: it is then
       StartMode.DoNotWaitForClient.
 
-    hostName : str
+    hostName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QQmlDebuggingEnabler::startTcpDebugServer(int port, StartMode
     #      mode, const QString &hostName)
@@ -399,9 +401,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QQmlDebuggingEnabler) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlDebuggingEnabler::QQmlDebuggingEnabler(const QQmlDebuggingEnabler
-    &other)', which is called at the first use.
+    Calls Qt's 'QQmlDebuggingEnabler::QQmlDebuggingEnabler(const
+    QQmlDebuggingEnabler &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebuggingenabler.html#QQmlDebuggingEnabler
@@ -419,6 +421,7 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN20QQmlDebuggingEnablerC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

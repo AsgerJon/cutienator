@@ -619,9 +619,8 @@ class QGeometryView(Qt3DCore.QNode):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DCore::QGeometryView::QGeometryView(Qt3DCore::QNode *parent)', which
-    is called at the first use.
+    Calls Qt's 'Qt3DCore::QGeometryView::QGeometryView(Qt3DCore::QNode
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qgeometryview.html#QGeometryView

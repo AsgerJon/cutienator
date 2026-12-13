@@ -67,8 +67,8 @@ class QFinalState(QAbstractState):
   What to expect
   --------------
 
-  - The C++ QFinalState is created at the first use, not by
-    'QFinalState(...)'.
+  - The C++ QFinalState is created by 'QFinalState(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -197,8 +197,8 @@ class QFinalState(QAbstractState):
   @overload(NoneType)
   def __init__(self, parent: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's 'QFinalState::QFinalState(QState
-    *parent)', which is called at the first use.
+    Calls Qt's 'QFinalState::QFinalState(QState *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfinalstate.html#QFinalState
 

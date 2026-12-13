@@ -55,8 +55,8 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlSA::DocumentEdit is created at the first use, not by
-    'QQmlSA::DocumentEdit(...)'.
+  - The C++ QQmlSA::DocumentEdit is created by 'QQmlSA::DocumentEdit(...)' at
+    once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -245,9 +245,9 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
       replacement: str,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlSA::DocumentEdit::DocumentEdit(const
-    QString &filename, const SourceLocation &location, const QString
-    &replacement)', which is called at the first use.
+    Calls Qt's 'QQmlSA::DocumentEdit::DocumentEdit(const QString &filename,
+    const SourceLocation &location, const QString &replacement)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-documentedit.html#DocumentEdit
@@ -273,12 +273,13 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
         '3_',
         filename, self._valueOf(location), replacement,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: DocumentEdit) -> None:
     """
-    Notes what was given, for Qt's 'QQmlSA::DocumentEdit::DocumentEdit(const
-    DocumentEdit &a0)', which is called at the first use.
+    Calls Qt's 'QQmlSA::DocumentEdit::DocumentEdit(const DocumentEdit &a0)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-documentedit.html#DocumentEdit
@@ -295,6 +296,7 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
         'QtQmlCompiler', 'ritual_ZN6QQmlSA12DocumentEditC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

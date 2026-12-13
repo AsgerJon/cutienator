@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtWidgets import QGraphicsItem, QGraphicsObject
 
@@ -412,9 +412,8 @@ class QGraphicsSvgItem(QGraphicsObject):
   @overload(NoneType)
   def __init__(self, parentItem: Optional[QGraphicsItem] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsSvgItem::QGraphicsSvgItem(QGraphicsItem *parentItem)', which is
-    called at the first use.
+    Calls Qt's 'QGraphicsSvgItem::QGraphicsSvgItem(QGraphicsItem
+    *parentItem)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicssvgitem.html#QGraphicsSvgItem
@@ -441,9 +440,8 @@ class QGraphicsSvgItem(QGraphicsObject):
       parentItem: Optional[QGraphicsItem] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGraphicsSvgItem::QGraphicsSvgItem(const
-    QString &fileName, QGraphicsItem *parentItem)', which is called at the
-    first use.
+    Calls Qt's 'QGraphicsSvgItem::QGraphicsSvgItem(const QString &fileName,
+    QGraphicsItem *parentItem)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicssvgitem.html#QGraphicsSvgItem

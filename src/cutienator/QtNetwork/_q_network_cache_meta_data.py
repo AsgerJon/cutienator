@@ -475,9 +475,9 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QNetworkCacheMetaData) -> None:
     """
-    Notes what was given, for Qt's
-    'QNetworkCacheMetaData::QNetworkCacheMetaData(const QNetworkCacheMetaData
-    &other)', which is called at the first use.
+    Calls Qt's 'QNetworkCacheMetaData::QNetworkCacheMetaData(const
+    QNetworkCacheMetaData &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkcachemetadata.html#QNetworkCacheMetaData
@@ -495,6 +495,7 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN21QNetworkCacheMetaDataC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

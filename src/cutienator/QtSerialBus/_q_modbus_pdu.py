@@ -359,8 +359,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   @overload(FunctionCode, QByteArray)
   def __init__(self, code: FunctionCode, newData: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QModbusPdu::QModbusPdu(FunctionCode code,
-    const QByteArray &newData)', which is called at the first use.
+    Calls Qt's 'QModbusPdu::QModbusPdu(FunctionCode code, const QByteArray
+    &newData)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#QModbusPdu
 
@@ -380,12 +380,13 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QModbusPduC1ENS_12FunctionCodeERK10QByteArray',
         code.value, self._valueOf(newData),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QModbusPdu) -> None:
     """
-    Notes what was given, for Qt's 'QModbusPdu::QModbusPdu(const QModbusPdu
-    &a0)', which is called at the first use.
+    Calls Qt's 'QModbusPdu::QModbusPdu(const QModbusPdu &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#QModbusPdu
 
@@ -400,6 +401,7 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModbusPdu, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN10QModbusPduC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,6 +422,16 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def decode(*__, **_) -> Never:
+    """
+    Qt's 'QModbusPdu::decode': a template: a pattern and no single function.
+    """
+    raise NotImplementedError(
+        "'QModbusPdu.decode' has no cute function yet. Qt's "
+        "'QModbusPdu::decode': a template: a pattern and no single function."
+    )
 
   def decodeData(self, *newData: Any) -> Tuple[Any, ...]:
     """
@@ -486,6 +498,16 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
         found.append(cls(0))
       place = min(place + size, len(data))
     return (*found,)
+
+  @staticmethod
+  def encode(*__, **_) -> Never:
+    """
+    Qt's 'QModbusPdu::encode': a template: a pattern and no single function.
+    """
+    raise NotImplementedError(
+        "'QModbusPdu.encode' has no cute function yet. Qt's "
+        "'QModbusPdu::encode': a template: a pattern and no single function."
+    )
 
   def encodeData(self, *newData: Any) -> None:
     """

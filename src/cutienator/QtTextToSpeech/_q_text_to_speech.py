@@ -651,8 +651,8 @@ class QTextToSpeech(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTextToSpeech::QTextToSpeech(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QTextToSpeech::QTextToSpeech(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#QTextToSpeech
 
@@ -674,8 +674,8 @@ class QTextToSpeech(QObject):
   @overload(str, NoneType)
   def __init__(self, engine: str, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTextToSpeech::QTextToSpeech(const
-    QString &engine, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QTextToSpeech::QTextToSpeech(const QString &engine, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#QTextToSpeech
 
@@ -705,9 +705,9 @@ class QTextToSpeech(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTextToSpeech::QTextToSpeech(const
-    QString &engine, const QVariantMap &params, QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QTextToSpeech::QTextToSpeech(const QString &engine, const
+    QVariantMap &params, QObject *parent)' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#QTextToSpeech
 
@@ -1402,3 +1402,14 @@ class QTextToSpeech(QObject):
         raise TypeError(' '.join((infoSpec % (taker, kind)).split()))
       kinds.append(kind)
     return kinds
+
+  @staticmethod
+  def voiceMatches(*__, **_) -> Never:
+    """
+    Qt's 'QTextToSpeech::voiceMatches': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QTextToSpeech.voiceMatches' has no cute function yet. Qt's "
+        "'QTextToSpeech::voiceMatches': a template: a pattern and no single "
+        "function.")

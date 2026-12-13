@@ -411,9 +411,8 @@ class QOffscreenSurface(QObject, QSurface):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOffscreenSurface::QOffscreenSurface(QScreen *screen, QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QOffscreenSurface::QOffscreenSurface(QScreen *screen, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoffscreensurface.html#QOffscreenSurface

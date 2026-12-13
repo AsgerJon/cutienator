@@ -51,7 +51,9 @@ class QDomText(QDomCharacterData):
   What to expect
   --------------
 
-  - The C++ QDomText is created at the first use, not by 'QDomText(...)'.
+  - The C++ QDomText is created by 'QDomText(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -151,8 +153,8 @@ class QDomText(QDomCharacterData):
   @overload(THIS)
   def __init__(self, text: QDomText) -> None:
     """
-    Notes what was given, for Qt's 'QDomText::QDomText(const QDomText
-    &text)', which is called at the first use.
+    Calls Qt's 'QDomText::QDomText(const QDomText &text)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomtext.html#QDomText
 
@@ -167,6 +169,7 @@ class QDomText(QDomCharacterData):
     self._noteCreation(QDomText, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN8QDomTextC1ERKS_', self._valueOf(text),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

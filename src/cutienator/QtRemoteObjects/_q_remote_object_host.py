@@ -67,8 +67,8 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
   What to expect
   --------------
 
-  - The C++ QRemoteObjectHost is created at the first use, not by
-    'QRemoteObjectHost(...)'.
+  - The C++ QRemoteObjectHost is created by 'QRemoteObjectHost(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -285,9 +285,8 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QRemoteObjectHost::QRemoteObjectHost(QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QRemoteObjectHost::QRemoteObjectHost(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjecthost.html#QRemoteObjectHost
@@ -319,10 +318,9 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QRemoteObjectHost::QRemoteObjectHost(const QUrl &address, const QUrl
-    &registryAddress, AllowedSchemas allowedSchemas, QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QRemoteObjectHost::QRemoteObjectHost(const QUrl &address,
+    const QUrl &registryAddress, AllowedSchemas allowedSchemas, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjecthost.html#QRemoteObjectHost
@@ -362,9 +360,8 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
   @overload(QUrl, NoneType)
   def __init__(self, address: QUrl, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QRemoteObjectHost::QRemoteObjectHost(const QUrl &address, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QRemoteObjectHost::QRemoteObjectHost(const QUrl &address,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjecthost.html#QRemoteObjectHost

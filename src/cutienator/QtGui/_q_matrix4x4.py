@@ -1397,8 +1397,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   @overload(QTransform)
   def __init__(self, transform: QTransform) -> None:
     """
-    Notes what was given, for Qt's 'QMatrix4x4::QMatrix4x4(const QTransform
-    &transform)', which is called at the first use.
+    Calls Qt's 'QMatrix4x4::QMatrix4x4(const QTransform &transform)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#QMatrix4x4
 
@@ -1414,12 +1414,13 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN10QMatrix4x4C1ERK10QTransform',
         self._valueOf(transform),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QMatrix4x4) -> None:
     """
-    Notes what was given, for Qt's 'QMatrix4x4::QMatrix4x4(const QMatrix4x4
-    &other)', which is called at the first use.
+    Calls Qt's 'QMatrix4x4::QMatrix4x4(const QMatrix4x4 &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#QMatrix4x4
 
@@ -1434,12 +1435,13 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QMatrix4x4C1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(object)
   def __init__(self, values: object) -> None:
     """
-    Notes what was given, for Qt's 'QMatrix4x4::QMatrix4x4(const float
-    *values)', which is called at the first use.
+    Calls Qt's 'QMatrix4x4::QMatrix4x4(const float *values)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#QMatrix4x4
 
@@ -1458,12 +1460,13 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QMatrix4x4C1EPKf', values[0],
     ))
+    self._getUglySide()
 
   @overload(object, int, int)
   def __init__(self, values: object, cols: int, rows: int) -> None:
     """
-    Notes what was given, for Qt's 'QMatrix4x4::QMatrix4x4(const float
-    *values, int cols, int rows)', which is called at the first use.
+    Calls Qt's 'QMatrix4x4::QMatrix4x4(const float *values, int cols, int
+    rows)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#QMatrix4x4
 
@@ -1488,6 +1491,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QMatrix4x4C1EPKfii', values[0], cols, rows,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1998,24 +2002,26 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  void QMatrix4x4::flipCoordinates()
     self.uglySide.call('ritual_ZN10QMatrix4x415flipCoordinatesEv')
 
-  def copyDataTo(self) -> float:
+  @overload(object)
+  def copyDataTo(self, values: object) -> None:
     """
     Calls Qt's 'void QMatrix4x4::copyDataTo(float *values) const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#copyDataTo
 
-    Returns
-    -------
+    Parameters
+    ----------
 
-    float
-      What Qt left in 'values', in that order.
+    values : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QMatrix4x4::copyDataTo(float *values) const
-    values = ctypes.c_float()
-    self.uglySide.call(
-        'ritual_ZNK10QMatrix4x410copyDataToEPf', ctypes.addressof(values),
-    )
-    return values.value
+    values = self._memoryOf(values, ctypes.c_float, True)
+    self.uglySide.call('ritual_ZNK10QMatrix4x410copyDataToEPf', values[0])
 
   def optimize(self) -> None:
     """

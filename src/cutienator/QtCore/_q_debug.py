@@ -674,8 +674,8 @@ class QDebug(QIODeviceBase):
   @overload(NoneType)
   def __init__(self, device: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's 'QDebug::QDebug(QIODevice *device)', which
-    is called at the first use.
+    Calls Qt's 'QDebug::QDebug(QIODevice *device)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#QDebug
 
@@ -690,12 +690,13 @@ class QDebug(QIODeviceBase):
     self._noteCreation(QDebug, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QDebugC1EP9QIODevice', self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:
     """
-    Notes what was given, for Qt's 'QDebug::QDebug(QString *string)', which
-    is called at the first use.
+    Calls Qt's 'QDebug::QDebug(QString *string)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#QDebug
 
@@ -710,12 +711,13 @@ class QDebug(QIODeviceBase):
     self._noteCreation(QDebug, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QDebugC1EP7QString', self._addressOf(string),
     ))
+    self._getUglySide()
 
   @overload(QByteArray)
   def __init__(self, bytes: Optional[QByteArray]) -> None:
     """
-    Notes what was given, for Qt's 'QDebug::QDebug(QByteArray *bytes)', which
-    is called at the first use.
+    Calls Qt's 'QDebug::QDebug(QByteArray *bytes)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#QDebug
 
@@ -730,6 +732,7 @@ class QDebug(QIODeviceBase):
     self._noteCreation(QDebug, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QDebugC1EP10QByteArray', self._addressOf(bytes),
     ))
+    self._getUglySide()
 
   @overload(QtMsgType)
   def __init__(self, t: QtMsgType) -> None:
@@ -753,8 +756,8 @@ class QDebug(QIODeviceBase):
   @overload(THIS)
   def __init__(self, o: QDebug) -> None:
     """
-    Notes what was given, for Qt's 'QDebug::QDebug(const QDebug &o)', which
-    is called at the first use.
+    Calls Qt's 'QDebug::QDebug(const QDebug &o)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#QDebug
 
@@ -769,6 +772,7 @@ class QDebug(QIODeviceBase):
     self._noteCreation(QDebug, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QDebugC1ERKS_', self._valueOf(o),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1013,6 +1017,39 @@ class QDebug(QIODeviceBase):
       'QDebug' has no text of it; C++ does not compile it either."""
       raise TypeError(' '.join((infoSpec % target.name()).split()))
     return held, target, place
+
+  @staticmethod
+  def putTupleLike(*__, **_) -> Never:
+    """
+    Qt's 'QDebug::putTupleLike': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QDebug.putTupleLike' has no cute function yet. Qt's "
+        "'QDebug::putTupleLike': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def putTupleLikeImpl(*__, **_) -> Never:
+    """
+    Qt's 'QDebug::putTupleLikeImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QDebug.putTupleLikeImpl' has no cute function yet. Qt's "
+        "'QDebug::putTupleLikeImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def streamTypeErased(*__, **_) -> Never:
+    """
+    Qt's 'QDebug::streamTypeErased': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QDebug.streamTypeErased' has no cute function yet. Qt's "
+        "'QDebug::streamTypeErased': a template: a pattern and no single "
+        "function.")
 
   @staticmethod
   def toBytes(object: Any) -> QByteArray:

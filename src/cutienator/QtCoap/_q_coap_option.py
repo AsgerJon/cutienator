@@ -65,8 +65,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCoapOption is created at the first use, not by
-    'QCoapOption(...)'.
+  - The C++ QCoapOption is created by 'QCoapOption(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -312,8 +313,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
       opaqueValue: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCoapOption::QCoapOption(OptionName name,
-    const QByteArray &opaqueValue)', which is called at the first use.
+    Calls Qt's 'QCoapOption::QCoapOption(OptionName name, const QByteArray
+    &opaqueValue)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoapoption.html#QCoapOption
 
@@ -337,6 +339,7 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
         'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK10QByteArray',
         name.value, self._valueOf(opaqueValue),
     ))
+    self._getUglySide()
 
   @overload(OptionName, str)
   def __init__(self, name: OptionName, stringValue: str) -> None:
@@ -387,8 +390,8 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCoapOption) -> None:
     """
-    Notes what was given, for Qt's 'QCoapOption::QCoapOption(const
-    QCoapOption &other)', which is called at the first use.
+    Calls Qt's 'QCoapOption::QCoapOption(const QCoapOption &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoapoption.html#QCoapOption
 
@@ -403,6 +406,7 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN11QCoapOptionC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

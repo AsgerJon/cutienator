@@ -62,8 +62,8 @@ class QHelpEngine(QHelpEngineCore):
   What to expect
   --------------
 
-  - The C++ QHelpEngine is created at the first use, not by
-    'QHelpEngine(...)'.
+  - The C++ QHelpEngine is created by 'QHelpEngine(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -226,8 +226,8 @@ class QHelpEngine(QHelpEngineCore):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QHelpEngine::QHelpEngine(const QString
-    &collectionFile, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QHelpEngine::QHelpEngine(const QString &collectionFile,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qhelpengine.html#QHelpEngine
 

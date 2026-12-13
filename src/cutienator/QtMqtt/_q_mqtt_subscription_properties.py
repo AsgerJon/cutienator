@@ -57,8 +57,10 @@ class QMqttSubscriptionProperties(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMqttSubscriptionProperties is created at the first use, not by
-    'QMqttSubscriptionProperties(...)'.
+  - The C++ QMqttSubscriptionProperties is created by
+    'QMqttSubscriptionProperties(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -257,9 +259,10 @@ class QMqttSubscriptionProperties(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QMqttSubscriptionProperties) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QMqttSubscriptionProperties::QMqttSubscriptionProperties(const
-    QMqttSubscriptionProperties &a0)', which is called at the first use.
+    QMqttSubscriptionProperties &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmqttsubscriptionproperties.html
@@ -277,6 +280,7 @@ class QMqttSubscriptionProperties(CuteMixin, metaclass=MetaCute):
         'QtMqtt', 'ritual_ZN27QMqttSubscriptionPropertiesC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

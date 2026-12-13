@@ -1434,8 +1434,8 @@ class QTextCharFormat(QTextFormat):
   @overload(THIS)
   def __init__(self, other: QTextCharFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextCharFormat::QTextCharFormat(const
-    QTextCharFormat &other)', which is called at the first use.
+    Calls Qt's 'QTextCharFormat::QTextCharFormat(const QTextCharFormat
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextcharformat.html#QTextCharFormat
@@ -1451,12 +1451,13 @@ class QTextCharFormat(QTextFormat):
     self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QTextCharFormatC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextCharFormat::QTextCharFormat(const
-    QTextFormat &fmt)', which is called at the first use.
+    Calls Qt's 'QTextCharFormat::QTextCharFormat(const QTextFormat &fmt)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextcharformat.html#QTextCharFormat
@@ -1473,6 +1474,7 @@ class QTextCharFormat(QTextFormat):
         'QtGui', 'ritual_ZN15QTextCharFormatC1ERK11QTextFormat',
         self._valueOf(fmt),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

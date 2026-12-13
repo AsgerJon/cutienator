@@ -54,8 +54,9 @@ class QIconDragEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QIconDragEvent is created at the first use, not by
-    'QIconDragEvent(...)'.
+  - The C++ QIconDragEvent is created by 'QIconDragEvent(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -150,8 +151,8 @@ class QIconDragEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QIconDragEvent) -> None:
     """
-    Notes what was given, for Qt's 'QIconDragEvent::QIconDragEvent(const
-    QIconDragEvent &a0)', which is called at the first use.
+    Calls Qt's 'QIconDragEvent::QIconDragEvent(const QIconDragEvent &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qicondragevent.html#QIconDragEvent
 
@@ -166,6 +167,7 @@ class QIconDragEvent(QEvent):
     self._noteCreation(QIconDragEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QIconDragEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   def __init__(self) -> None:

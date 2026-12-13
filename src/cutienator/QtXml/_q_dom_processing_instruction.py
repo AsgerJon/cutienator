@@ -53,8 +53,10 @@ class QDomProcessingInstruction(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomProcessingInstruction is created at the first use, not by
-    'QDomProcessingInstruction(...)'.
+  - The C++ QDomProcessingInstruction is created by
+    'QDomProcessingInstruction(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -217,10 +219,9 @@ class QDomProcessingInstruction(QDomNode):
       processingInstruction: QDomProcessingInstruction,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QDomProcessingInstruction::QDomProcessingInstruction(const
-    QDomProcessingInstruction &processingInstruction)', which is called at
-    the first use.
+    Calls Qt's 'QDomProcessingInstruction::QDomProcessingInstruction(const
+    QDomProcessingInstruction &processingInstruction)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdomprocessinginstruction.html
@@ -238,6 +239,7 @@ class QDomProcessingInstruction(QDomNode):
         'QtXml', 'ritual_ZN25QDomProcessingInstructionC1ERKS_',
         self._valueOf(processingInstruction),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

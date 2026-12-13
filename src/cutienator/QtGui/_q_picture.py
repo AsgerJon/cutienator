@@ -390,8 +390,8 @@ class QPicture(QPaintDevice):
   @overload(THIS)
   def __init__(self, a0: QPicture) -> None:
     """
-    Notes what was given, for Qt's 'QPicture::QPicture(const QPicture &a0)',
-    which is called at the first use.
+    Calls Qt's 'QPicture::QPicture(const QPicture &a0)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpicture.html#QPicture
 
@@ -406,6 +406,7 @@ class QPicture(QPaintDevice):
     self._noteCreation(QPicture, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

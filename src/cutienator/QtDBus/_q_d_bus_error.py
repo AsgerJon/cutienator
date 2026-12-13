@@ -69,7 +69,9 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDBusError is created at the first use, not by 'QDBusError(...)'.
+  - The C++ QDBusError is created by 'QDBusError(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -277,8 +279,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   @overload(QDBusMessage)
   def __init__(self, msg: QDBusMessage) -> None:
     """
-    Notes what was given, for Qt's 'QDBusError::QDBusError(const QDBusMessage
-    &msg)', which is called at the first use.
+    Calls Qt's 'QDBusError::QDBusError(const QDBusMessage &msg)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbuserror.html#QDBusError
 
@@ -294,6 +296,7 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
         'QtDBus', 'ritual_ZN10QDBusErrorC1ERK12QDBusMessage',
         self._valueOf(msg),
     ))
+    self._getUglySide()
 
   @overload(ErrorType, str)
   def __init__(self, error: ErrorType, message: str) -> None:
@@ -321,8 +324,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QDBusError) -> None:
     """
-    Notes what was given, for Qt's 'QDBusError::QDBusError(const QDBusError
-    &other)', which is called at the first use.
+    Calls Qt's 'QDBusError::QDBusError(const QDBusError &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbuserror.html#QDBusError
 
@@ -337,6 +340,7 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN10QDBusErrorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   @overload(NoneType)

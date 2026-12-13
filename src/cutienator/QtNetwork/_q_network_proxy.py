@@ -19,6 +19,8 @@ from ..QtCore import QList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QVariant
   from . import QHttpHeaders
 else:
@@ -71,8 +73,9 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNetworkProxy is created at the first use, not by
-    'QNetworkProxy(...)'.
+  - The C++ QNetworkProxy is created by 'QNetworkProxy(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -710,10 +713,10 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   def __init__(
       self,
       type: ProxyType,
-      hostName: str = '',
+      hostName: Optional[str] = None,
       port: int = 0,
-      user: str = '',
-      password: str = '',
+      user: Optional[str] = None,
+      password: Optional[str] = None,
   ) -> None:
     """
     Notes what was given, for Qt's 'QNetworkProxy::QNetworkProxy(ProxyType
@@ -728,20 +731,23 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     type : ProxyType
       Passed on as its number.
 
-    hostName : str
+    hostName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     port : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
-    user : str
+    user : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    password : str
+    password : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QNetworkProxy::QNetworkProxy(ProxyType type, const QString &hostName,
     #      quint16 port, const QString &user, const QString &password)
@@ -754,8 +760,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QNetworkProxy) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkProxy::QNetworkProxy(const
-    QNetworkProxy &other)', which is called at the first use.
+    Calls Qt's 'QNetworkProxy::QNetworkProxy(const QNetworkProxy &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkproxy.html#QNetworkProxy
 
@@ -770,6 +776,7 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN13QNetworkProxyC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

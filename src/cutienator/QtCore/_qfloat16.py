@@ -1928,8 +1928,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: qfloat16) -> None:
     """
-    Notes what was given, for Qt's 'qfloat16::qfloat16(const qfloat16
-    &other)', which is called at the first use.
+    Calls Qt's 'qfloat16::qfloat16(const qfloat16 &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#qfloat16
 
@@ -1944,6 +1944,7 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     self._noteCreation(qfloat16, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8qfloat16C1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

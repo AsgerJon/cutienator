@@ -58,8 +58,10 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRemoteObjectSourceLocationInfo is created at the first use, not
-    by 'QRemoteObjectSourceLocationInfo(...)'.
+  - The C++ QRemoteObjectSourceLocationInfo is created by
+    'QRemoteObjectSourceLocationInfo(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -274,10 +276,10 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
   @overload(str, QUrl)
   def __init__(self, typeName_: str, hostUrl_: QUrl) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
-    QString &typeName_, const QUrl &hostUrl_)', which is called at the first
-    use.
+    QString &typeName_, const QUrl &hostUrl_)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectsourcelocationinfo.html
@@ -299,14 +301,15 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
             'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERK7QStringRK4QUrl',
             typeName_, self._valueOf(hostUrl_),
         ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QRemoteObjectSourceLocationInfo) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
-    QRemoteObjectSourceLocationInfo &other)', which is called at the first
-    use.
+    QRemoteObjectSourceLocationInfo &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectsourcelocationinfo.html
@@ -326,6 +329,7 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
             'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -80,7 +80,8 @@ class QDtls(QObject):
   What to expect
   --------------
 
-  - The C++ QDtls is created at the first use, not by 'QDtls(...)'.
+  - The C++ QDtls is created by 'QDtls(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -431,7 +432,7 @@ class QDtls(QObject):
       self,
       address: QHostAddress,
       port: int,
-      verificationName: str = '',
+      verificationName: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QDtls::setPeer(const QHostAddress &address, quint16
@@ -449,9 +450,10 @@ class QDtls(QObject):
     port : int
       Passed on as it is.
 
-    verificationName : str
+    verificationName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QDtls::setPeer(const QHostAddress &address, quint16 port, const
     #      QString &verificationName)
@@ -564,8 +566,8 @@ class QDtls(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDtls::QDtls(QSslSocket::SslMode mode,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QDtls::QDtls(QSslSocket::SslMode mode, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdtls.html#QDtls
 

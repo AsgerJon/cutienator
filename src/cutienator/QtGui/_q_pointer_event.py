@@ -465,8 +465,8 @@ class QPointerEvent(QInputEvent):
   @overload(THIS)
   def __init__(self, a0: QPointerEvent) -> None:
     """
-    Notes what was given, for Qt's 'QPointerEvent::QPointerEvent(const
-    QPointerEvent &a0)', which is called at the first use.
+    Calls Qt's 'QPointerEvent::QPointerEvent(const QPointerEvent &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpointerevent.html#QPointerEvent
 
@@ -481,6 +481,7 @@ class QPointerEvent(QInputEvent):
     self._noteCreation(QPointerEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QPointerEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QPointingDevice)
   @overload(QEvent.Type, NoneType)
@@ -498,9 +499,9 @@ class QPointerEvent(QInputEvent):
       points: Optional[QList[QEventPoint]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPointerEvent::QPointerEvent(Type type,
-    const QPointingDevice *dev, Qt::KeyboardModifiers modifiers, const
-    QList<QEventPoint> &points)', which is called at the first use.
+    Calls Qt's 'QPointerEvent::QPointerEvent(Type type, const QPointingDevice
+    *dev, Qt::KeyboardModifiers modifiers, const QList<QEventPoint> &points)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpointerevent.html#QPointerEvent
 
@@ -536,6 +537,7 @@ class QPointerEvent(QInputEvent):
         type.value, self._addressOf(dev), modifiers.value,
         self._valueOf(points),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QEvent.SinglePointEventTag, QInputDevice)
   @overload(QEvent.Type, QEvent.SinglePointEventTag, NoneType)
@@ -555,9 +557,9 @@ class QPointerEvent(QInputEvent):
       modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPointerEvent::QPointerEvent(Type type,
-    SinglePointEventTag a1, const QInputDevice *dev, Qt::KeyboardModifiers
-    modifiers)', which is called at the first use.
+    Calls Qt's 'QPointerEvent::QPointerEvent(Type type, SinglePointEventTag
+    a1, const QInputDevice *dev, Qt::KeyboardModifiers modifiers)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpointerevent.html#QPointerEvent
 
@@ -587,6 +589,7 @@ class QPointerEvent(QInputEvent):
         'EPK12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE',
         type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

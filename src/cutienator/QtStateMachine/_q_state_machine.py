@@ -167,8 +167,9 @@ class QStateMachine(QState):
     What to expect
     --------------
 
-    - The C++ QStateMachine::SignalEvent is created at the first use, not by
-      'QStateMachine::SignalEvent(...)'.
+    - The C++ QStateMachine::SignalEvent is created by
+      'QStateMachine::SignalEvent(...)' at once, as C++ creates it: Qt reads
+      what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -310,10 +311,9 @@ class QStateMachine(QState):
         arguments: QList[QVariant],
     ) -> None:
       """
-      Notes what was given, for Qt's
-      'QStateMachine::SignalEvent::SignalEvent(QObject *sender, int
-      signalIndex, const QList<QVariant> &arguments)', which is called at the
-      first use.
+      Calls Qt's 'QStateMachine::SignalEvent::SignalEvent(QObject *sender,
+      int signalIndex, const QList<QVariant> &arguments)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstatemachine-signalevent.html#SignalEvent
@@ -341,13 +341,14 @@ class QStateMachine(QState):
           'iantE',
           self._addressOf(sender), signalIndex, self._valueOf(arguments),
       ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.SignalEvent) -> None:
       """
-      Notes what was given, for Qt's
-      'QStateMachine::SignalEvent::SignalEvent(const
-      QStateMachine::SignalEvent &other)', which is called at the first use.
+      Calls Qt's 'QStateMachine::SignalEvent::SignalEvent(const
+      QStateMachine::SignalEvent &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstatemachine-signalevent.html#SignalEvent
@@ -365,6 +366,7 @@ class QStateMachine(QState):
           'QtStateMachine', 'ritual_ZN13QStateMachine11SignalEventC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,8 +418,9 @@ class QStateMachine(QState):
     What to expect
     --------------
 
-    - The C++ QStateMachine::WrappedEvent is created at the first use, not by
-      'QStateMachine::WrappedEvent(...)'.
+    - The C++ QStateMachine::WrappedEvent is created by
+      'QStateMachine::WrappedEvent(...)' at once, as C++ creates it: Qt reads
+      what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -546,9 +549,9 @@ class QStateMachine(QState):
         event: Optional[QEvent],
     ) -> None:
       """
-      Notes what was given, for Qt's
-      'QStateMachine::WrappedEvent::WrappedEvent(QObject *object, QEvent
-      *event)', which is called at the first use.
+      Calls Qt's 'QStateMachine::WrappedEvent::WrappedEvent(QObject *object,
+      QEvent *event)' at once, as C++ does: Qt reads what it is handed as it
+      is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstatemachine-wrappedevent.html#WrappedEvent
@@ -572,13 +575,14 @@ class QStateMachine(QState):
               'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
               self._addressOf(object), self._addressOf(event),
           ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.WrappedEvent) -> None:
       """
-      Notes what was given, for Qt's
-      'QStateMachine::WrappedEvent::WrappedEvent(const
-      QStateMachine::WrappedEvent &other)', which is called at the first use.
+      Calls Qt's 'QStateMachine::WrappedEvent::WrappedEvent(const
+      QStateMachine::WrappedEvent &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstatemachine-wrappedevent.html#WrappedEvent
@@ -598,6 +602,7 @@ class QStateMachine(QState):
               'ritual_ZN13QStateMachine12WrappedEventC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -938,8 +943,8 @@ class QStateMachine(QState):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QStateMachine::QStateMachine(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QStateMachine::QStateMachine(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#QStateMachine
 
@@ -965,9 +970,8 @@ class QStateMachine(QState):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QStateMachine::QStateMachine(QState::ChildMode childMode, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QStateMachine::QStateMachine(QState::ChildMode childMode,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#QStateMachine
 

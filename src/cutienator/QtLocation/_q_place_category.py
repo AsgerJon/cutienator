@@ -64,8 +64,9 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPlaceCategory is created at the first use, not by
-    'QPlaceCategory(...)'.
+  - The C++ QPlaceCategory is created by 'QPlaceCategory(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -358,8 +359,8 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPlaceCategory) -> None:
     """
-    Notes what was given, for Qt's 'QPlaceCategory::QPlaceCategory(const
-    QPlaceCategory &other)', which is called at the first use.
+    Calls Qt's 'QPlaceCategory::QPlaceCategory(const QPlaceCategory &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qplacecategory.html#QPlaceCategory
 
@@ -375,6 +376,7 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
         'QtLocation', 'ritual_ZN14QPlaceCategoryC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

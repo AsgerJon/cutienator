@@ -2724,8 +2724,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, s: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QLatin1String::QLatin1String(const
-    QByteArray &s)', which is called at the first use.
+    Calls Qt's 'QLatin1String::QLatin1String(const QByteArray &s)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
 
@@ -2741,13 +2741,13 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN13QLatin1StringC1ERK10QByteArray',
         self._valueOf(s),
     ))
+    self._getUglySide()
 
   @overload(QByteArrayView)
   def __init__(self, s: QByteArrayView) -> None:
     """
-    Notes what was given, for Qt's
-    'QLatin1String::QLatin1String(QByteArrayView s)', which is called at the
-    first use.
+    Calls Qt's 'QLatin1String::QLatin1String(QByteArrayView s)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
 
@@ -2763,12 +2763,13 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN13QLatin1StringC1E14QByteArrayView',
         self._valueOf(s),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's 'QLatin1String::QLatin1String(const
-    QLatin1String &other)', which is called at the first use.
+    Calls Qt's 'QLatin1String::QLatin1String(const QLatin1String &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
 
@@ -2783,6 +2784,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QLatin1StringC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

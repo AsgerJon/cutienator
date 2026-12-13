@@ -299,10 +299,9 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: Sequence) -> None:
     """
-    Notes what was given, for Qt's
-    'QtMetaContainerPrivate::Sequence::Sequence(const
-    QtMetaContainerPrivate::Sequence &other)', which is called at the first
-    use.
+    Calls Qt's 'QtMetaContainerPrivate::Sequence::Sequence(const
+    QtMetaContainerPrivate::Sequence &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#Sequence
@@ -320,6 +319,7 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QMetaSequence, QMetaType, object)
   def __init__(
@@ -329,10 +329,9 @@ class Sequence(CuteMixin, metaclass=MetaCute):
       iterable: object,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
-    &metaSequence, QMetaType metaType, void *iterable)', which is called at
-    the first use.
+    Calls Qt's 'QtMetaContainerPrivate::Sequence::Sequence(const
+    QMetaSequence &metaSequence, QMetaType metaType, void *iterable)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#Sequence
@@ -364,6 +363,7 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         'taTypePv',
         self._valueOf(metaSequence), self._valueOf(metaType), iterable[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

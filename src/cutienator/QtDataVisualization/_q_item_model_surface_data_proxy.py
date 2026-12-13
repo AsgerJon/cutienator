@@ -92,8 +92,8 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
   What to expect
   --------------
 
-  - The C++ QItemModelSurfaceDataProxy is created at the first use, not by
-    'QItemModelSurfaceDataProxy(...)'.
+  - The C++ QItemModelSurfaceDataProxy is created by
+    'QItemModelSurfaceDataProxy(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1173,10 +1173,9 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
-    QAbstractItemModel *itemModel, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
+    QAbstractItemModel *itemModel, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html
@@ -1206,9 +1205,9 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's
+    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html
@@ -1241,10 +1240,9 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
-    QAbstractItemModel *itemModel, const QString &yPosRole, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
+    QAbstractItemModel *itemModel, const QString &yPosRole, QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html
@@ -1288,11 +1286,10 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
+    Calls Qt's 'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     QAbstractItemModel *itemModel, const QString &rowRole, const QString
-    &columnRole, const QString &yPosRole, QObject *parent)', which is called
-    at the first use.
+    &columnRole, const QString &yPosRole, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html
@@ -1345,11 +1342,11 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
+    Calls Qt's 'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     QAbstractItemModel *itemModel, const QString &rowRole, const QString
     &columnRole, const QString &xPosRole, const QString &yPosRole, const
-    QString &zPosRole, QObject *parent)', which is called at the first use.
+    QString &zPosRole, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html
@@ -1413,12 +1410,11 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
+    Calls Qt's 'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     QAbstractItemModel *itemModel, const QString &rowRole, const QString
     &columnRole, const QString &yPosRole, const QStringList &rowCategories,
-    const QStringList &columnCategories, QObject *parent)', which is called
-    at the first use.
+    const QStringList &columnCategories, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html
@@ -1498,12 +1494,12 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
+    Calls Qt's 'QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(
     QAbstractItemModel *itemModel, const QString &rowRole, const QString
     &columnRole, const QString &xPosRole, const QString &yPosRole, const
     QString &zPosRole, const QStringList &rowCategories, const QStringList
-    &columnCategories, QObject *parent)', which is called at the first use.
+    &columnCategories, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html

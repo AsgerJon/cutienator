@@ -372,9 +372,8 @@ class QWaylandQuickSurface(QWaylandSurface):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQuickSurface::QWaylandQuickSurface()', which is called at the
-    first use.
+    Calls Qt's 'QWaylandQuickSurface::QWaylandQuickSurface()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandquicksurface.html#QWaylandQuickSurface
@@ -396,10 +395,9 @@ class QWaylandQuickSurface(QWaylandSurface):
       version: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQuickSurface::QWaylandQuickSurface(QWaylandCompositor
-    *compositor, QWaylandClient *client, quint32 id, int version)', which is
-    called at the first use.
+    Calls Qt's 'QWaylandQuickSurface::QWaylandQuickSurface(QWaylandCompositor
+    *compositor, QWaylandClient *client, quint32 id, int version)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandquicksurface.html#QWaylandQuickSurface

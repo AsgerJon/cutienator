@@ -71,8 +71,9 @@ class QGeoPolygon(QGeoShape):
   What to expect
   --------------
 
-  - The C++ QGeoPolygon is created at the first use, not by
-    'QGeoPolygon(...)'.
+  - The C++ QGeoPolygon is created by 'QGeoPolygon(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -431,8 +432,8 @@ class QGeoPolygon(QGeoShape):
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
     """
-    Notes what was given, for Qt's 'QGeoPolygon::QGeoPolygon(const
-    QList<QGeoCoordinate> &path)', which is called at the first use.
+    Calls Qt's 'QGeoPolygon::QGeoPolygon(const QList<QGeoCoordinate> &path)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopolygon.html#QGeoPolygon
 
@@ -450,12 +451,13 @@ class QGeoPolygon(QGeoShape):
         'ritual_ZN11QGeoPolygonC1ERK5QListI14QGeoCoordinateE',
         self._valueOf(path),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygon) -> None:
     """
-    Notes what was given, for Qt's 'QGeoPolygon::QGeoPolygon(const
-    QGeoPolygon &other)', which is called at the first use.
+    Calls Qt's 'QGeoPolygon::QGeoPolygon(const QGeoPolygon &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopolygon.html#QGeoPolygon
 
@@ -471,12 +473,13 @@ class QGeoPolygon(QGeoShape):
         'QtPositioning', 'ritual_ZN11QGeoPolygonC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
     """
-    Notes what was given, for Qt's 'QGeoPolygon::QGeoPolygon(const QGeoShape
-    &other)', which is called at the first use.
+    Calls Qt's 'QGeoPolygon::QGeoPolygon(const QGeoShape &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeopolygon.html#QGeoPolygon
 
@@ -492,6 +495,7 @@ class QGeoPolygon(QGeoShape):
         'QtPositioning', 'ritual_ZN11QGeoPolygonC1ERK9QGeoShape',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

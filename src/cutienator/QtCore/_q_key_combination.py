@@ -378,8 +378,8 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QKeyCombination) -> None:
     """
-    Notes what was given, for Qt's 'QKeyCombination::QKeyCombination(const
-    QKeyCombination &other)', which is called at the first use.
+    Calls Qt's 'QKeyCombination::QKeyCombination(const QKeyCombination
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qkeycombination.html#QKeyCombination
@@ -395,6 +395,7 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QKeyCombination, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QKeyCombinationC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -74,7 +74,8 @@ class QDropEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QDropEvent is created at the first use, not by 'QDropEvent(...)'.
+  - The C++ QDropEvent is created by 'QDropEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -563,8 +564,8 @@ class QDropEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QDropEvent) -> None:
     """
-    Notes what was given, for Qt's 'QDropEvent::QDropEvent(const QDropEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QDropEvent::QDropEvent(const QDropEvent &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdropevent.html#QDropEvent
 
@@ -579,6 +580,7 @@ class QDropEvent(QEvent):
     self._noteCreation(QDropEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QDropEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -606,10 +608,10 @@ class QDropEvent(QEvent):
       type: QEvent.Type = QEvent.Type.Drop,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDropEvent::QDropEvent(const QPointF
-    &pos, Qt::DropActions actions, const QMimeData *data, Qt::MouseButtons
-    buttons, Qt::KeyboardModifiers modifiers, Type type)', which is called at
-    the first use.
+    Calls Qt's 'QDropEvent::QDropEvent(const QPointF &pos, Qt::DropActions
+    actions, const QMimeData *data, Qt::MouseButtons buttons,
+    Qt::KeyboardModifiers modifiers, Type type)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdropevent.html#QDropEvent
 
@@ -648,6 +650,7 @@ class QDropEvent(QEvent):
         self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value, type.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

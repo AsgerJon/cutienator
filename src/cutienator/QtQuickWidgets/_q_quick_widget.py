@@ -102,8 +102,8 @@ class QQuickWidget(QWidget):
   What to expect
   --------------
 
-  - The C++ QQuickWidget is created at the first use, not by
-    'QQuickWidget(...)'.
+  - The C++ QQuickWidget is created by 'QQuickWidget(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -610,8 +610,8 @@ class QQuickWidget(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickWidget::QQuickWidget(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QQuickWidget::QQuickWidget(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#QQuickWidget
 
@@ -638,8 +638,8 @@ class QQuickWidget(QWidget):
       parent: Optional[QWidget],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQuickWidget::QQuickWidget(QQmlEngine
-    *engine, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QQuickWidget::QQuickWidget(QQmlEngine *engine, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#QQuickWidget
 
@@ -665,8 +665,8 @@ class QQuickWidget(QWidget):
   @overload(QUrl, NoneType)
   def __init__(self, source: QUrl, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickWidget::QQuickWidget(const QUrl
-    &source, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QQuickWidget::QQuickWidget(const QUrl &source, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#QQuickWidget
 
@@ -696,9 +696,8 @@ class QQuickWidget(QWidget):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQuickWidget::QQuickWidget(QAnyStringView
-    uri, QAnyStringView typeName, QWidget *parent)', which is called at the
-    first use.
+    Calls Qt's 'QQuickWidget::QQuickWidget(QAnyStringView uri, QAnyStringView
+    typeName, QWidget *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#QQuickWidget
 

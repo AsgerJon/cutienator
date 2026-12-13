@@ -73,7 +73,8 @@ class QCheckBox(QAbstractButton):
   What to expect
   --------------
 
-  - The C++ QCheckBox is created at the first use, not by 'QCheckBox(...)'.
+  - The C++ QCheckBox is created by 'QCheckBox(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -335,8 +336,8 @@ class QCheckBox(QAbstractButton):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCheckBox::QCheckBox(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QCheckBox::QCheckBox(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcheckbox.html#QCheckBox
 
@@ -358,8 +359,8 @@ class QCheckBox(QAbstractButton):
   @overload(str, NoneType)
   def __init__(self, text: str, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCheckBox::QCheckBox(const QString &text,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QCheckBox::QCheckBox(const QString &text, QWidget *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcheckbox.html#QCheckBox
 

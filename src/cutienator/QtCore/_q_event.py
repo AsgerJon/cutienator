@@ -57,7 +57,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QEvent is created at the first use, not by 'QEvent(...)'.
+  - The C++ QEvent is created by 'QEvent(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -280,8 +282,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QEvent::InputEventTag is created at the first use, not by
-      'QEvent::InputEventTag(...)'.
+    - The C++ QEvent::InputEventTag is created by
+      'QEvent::InputEventTag(...)' at once where it is handed a cute object,
+      a list, a map or memory, which Qt reads as it is then, as C++ does;
+      else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -366,9 +370,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QEvent.InputEventTag) -> None:
       """
-      Notes what was given, for Qt's
-      'QEvent::InputEventTag::InputEventTag(const QEvent::InputEventTag
-      &other)', which is called at the first use.
+      Calls Qt's 'QEvent::InputEventTag::InputEventTag(const
+      QEvent::InputEventTag &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qevent-inputeventtag.html#InputEventTag
@@ -386,6 +390,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN6QEvent13InputEventTagC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,8 +437,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QEvent::PointerEventTag is created at the first use, not by
-      'QEvent::PointerEventTag(...)'.
+    - The C++ QEvent::PointerEventTag is created by
+      'QEvent::PointerEventTag(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -518,9 +525,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QEvent.PointerEventTag) -> None:
       """
-      Notes what was given, for Qt's
-      'QEvent::PointerEventTag::PointerEventTag(const QEvent::PointerEventTag
-      &other)', which is called at the first use.
+      Calls Qt's 'QEvent::PointerEventTag::PointerEventTag(const
+      QEvent::PointerEventTag &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qevent-pointereventtag.html#PointerEventTag
@@ -538,6 +545,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN6QEvent15PointerEventTagC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,8 +593,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QEvent::SinglePointEventTag is created at the first use, not by
-      'QEvent::SinglePointEventTag(...)'.
+    - The C++ QEvent::SinglePointEventTag is created by
+      'QEvent::SinglePointEventTag(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -672,9 +682,9 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QEvent.SinglePointEventTag) -> None:
       """
-      Notes what was given, for Qt's
-      'QEvent::SinglePointEventTag::SinglePointEventTag(const
-      QEvent::SinglePointEventTag &other)', which is called at the first use.
+      Calls Qt's 'QEvent::SinglePointEventTag::SinglePointEventTag(const
+      QEvent::SinglePointEventTag &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qevent-singlepointeventtag.html
@@ -693,6 +703,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
               'QtCore', 'ritual_ZN6QEvent19SinglePointEventTagC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -940,8 +951,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, type: QEvent) -> None:
     """
-    Notes what was given, for Qt's 'QEvent::QEvent(const QEvent &a0)', which
-    is called at the first use.
+    Calls Qt's 'QEvent::QEvent(const QEvent &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
 
@@ -956,6 +967,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QEventC1ERKS_', self._valueOf(type),
     ))
+    self._getUglySide()
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -979,8 +991,8 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   @overload(Type, InputEventTag)
   def __init__(self, type: Type, a1: InputEventTag) -> None:
     """
-    Notes what was given, for Qt's 'QEvent::QEvent(Type type, InputEventTag
-    a1)', which is called at the first use.
+    Calls Qt's 'QEvent::QEvent(Type type, InputEventTag a1)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
 
@@ -999,12 +1011,13 @@ class QEvent(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN6QEventC1ENS_4TypeENS_13InputEventTagE',
         type.value, self._valueOf(a1),
     ))
+    self._getUglySide()
 
   @overload(Type, PointerEventTag)
   def __init__(self, type: Type, a1: PointerEventTag) -> None:
     """
-    Notes what was given, for Qt's 'QEvent::QEvent(Type type, PointerEventTag
-    a1)', which is called at the first use.
+    Calls Qt's 'QEvent::QEvent(Type type, PointerEventTag a1)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
 
@@ -1023,12 +1036,13 @@ class QEvent(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN6QEventC1ENS_4TypeENS_15PointerEventTagE',
         type.value, self._valueOf(a1),
     ))
+    self._getUglySide()
 
   @overload(Type, SinglePointEventTag)
   def __init__(self, type: Type, a1: SinglePointEventTag) -> None:
     """
-    Notes what was given, for Qt's 'QEvent::QEvent(Type type,
-    SinglePointEventTag a1)', which is called at the first use.
+    Calls Qt's 'QEvent::QEvent(Type type, SinglePointEventTag a1)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
 
@@ -1047,6 +1061,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN6QEventC1ENS_4TypeENS_19SinglePointEventTagE',
         type.value, self._valueOf(a1),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

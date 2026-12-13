@@ -66,8 +66,8 @@ class QBuffer(Qt3DCore.QNode):
   What to expect
   --------------
 
-  - The C++ Qt3DCore::QBuffer is created at the first use, not by
-    'Qt3DCore::QBuffer(...)'.
+  - The C++ Qt3DCore::QBuffer is created by 'Qt3DCore::QBuffer(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -336,9 +336,8 @@ class QBuffer(Qt3DCore.QNode):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DCore::QBuffer::QBuffer(Qt3DCore::QNode *parent)', which is called at
-    the first use.
+    Calls Qt's 'Qt3DCore::QBuffer::QBuffer(Qt3DCore::QNode *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qbuffer.html#QBuffer
 

@@ -66,8 +66,9 @@ class QCoapResourceDiscoveryReply(QCoapReply):
   What to expect
   --------------
 
-  - The C++ QCoapResourceDiscoveryReply is created at the first use, not by
-    'QCoapResourceDiscoveryReply(...)'.
+  - The C++ QCoapResourceDiscoveryReply is created by
+    'QCoapResourceDiscoveryReply(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -138,6 +139,11 @@ class QCoapResourceDiscoveryReply(QCoapReply):
   #  The signals Qt declares in QCoapResourceDiscoveryReply, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('discovered',)
+
+  #  A C++ QCoapResourceDiscoveryReply Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QCoapResourceDiscoveryReply'
 
   #  Fallback Variables
 

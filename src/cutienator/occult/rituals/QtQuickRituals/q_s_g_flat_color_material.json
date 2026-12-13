@@ -17,6 +17,9 @@
     "ritual_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
     ],
+    "ritual_take_QSGFlatColorMaterial": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_meta_type_QSGFlatColorMaterial": ["address"],
     "ritual_own_ZNK20QSGFlatColorMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK20QSGFlatColorMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [

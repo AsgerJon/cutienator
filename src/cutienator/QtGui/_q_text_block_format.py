@@ -66,8 +66,9 @@ class QTextBlockFormat(QTextFormat):
   What to expect
   --------------
 
-  - The C++ QTextBlockFormat is created at the first use, not by
-    'QTextBlockFormat(...)'.
+  - The C++ QTextBlockFormat is created by 'QTextBlockFormat(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -675,8 +676,8 @@ class QTextBlockFormat(QTextFormat):
   @overload(THIS)
   def __init__(self, other: QTextBlockFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextBlockFormat::QTextBlockFormat(const
-    QTextBlockFormat &other)', which is called at the first use.
+    Calls Qt's 'QTextBlockFormat::QTextBlockFormat(const QTextBlockFormat
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextblockformat.html#QTextBlockFormat
@@ -692,12 +693,13 @@ class QTextBlockFormat(QTextFormat):
     self._noteCreation(QTextBlockFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QTextBlockFormatC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextBlockFormat::QTextBlockFormat(const
-    QTextFormat &fmt)', which is called at the first use.
+    Calls Qt's 'QTextBlockFormat::QTextBlockFormat(const QTextFormat &fmt)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextblockformat.html#QTextBlockFormat
@@ -714,6 +716,7 @@ class QTextBlockFormat(QTextFormat):
         'QtGui', 'ritual_ZN16QTextBlockFormatC1ERK11QTextFormat',
         self._valueOf(fmt),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

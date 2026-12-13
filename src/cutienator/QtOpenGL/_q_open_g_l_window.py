@@ -72,8 +72,8 @@ class QOpenGLWindow(QPaintDeviceWindow):
   What to expect
   --------------
 
-  - The C++ QOpenGLWindow is created at the first use, not by
-    'QOpenGLWindow(...)'.
+  - The C++ QOpenGLWindow is created by 'QOpenGLWindow(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -380,9 +380,8 @@ class QOpenGLWindow(QPaintDeviceWindow):
       parent: Optional[QWindow] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLWindow::QOpenGLWindow(UpdateBehavior updateBehavior, QWindow
-    *parent)', which is called at the first use.
+    Calls Qt's 'QOpenGLWindow::QOpenGLWindow(UpdateBehavior updateBehavior,
+    QWindow *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qopenglwindow.html#QOpenGLWindow
 
@@ -420,10 +419,9 @@ class QOpenGLWindow(QPaintDeviceWindow):
       parent: Optional[QWindow] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLWindow::QOpenGLWindow(QOpenGLContext *shareContext,
-    UpdateBehavior updateBehavior, QWindow *parent)', which is called at the
-    first use.
+    Calls Qt's 'QOpenGLWindow::QOpenGLWindow(QOpenGLContext *shareContext,
+    UpdateBehavior updateBehavior, QWindow *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qopenglwindow.html#QOpenGLWindow
 

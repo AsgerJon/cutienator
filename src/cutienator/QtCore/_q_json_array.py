@@ -90,7 +90,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QJsonArray is created at the first use, not by 'QJsonArray(...)'.
+  - The C++ QJsonArray is created by 'QJsonArray(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -155,8 +157,10 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QJsonArray::const_iterator is created at the first use, not by
-      'QJsonArray::const_iterator(...)'.
+    - The C++ QJsonArray::const_iterator is created by
+      'QJsonArray::const_iterator(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -622,9 +626,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int)
     def __init__(self, array: Optional[QJsonArray], index: int) -> None:
       """
-      Notes what was given, for Qt's
-      'QJsonArray::const_iterator::const_iterator(const QJsonArray *array,
-      qsizetype index)', which is called at the first use.
+      Calls Qt's 'QJsonArray::const_iterator::const_iterator(const QJsonArray
+      *array, qsizetype index)' at once, as C++ does: Qt reads what it is
+      handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonarray-const_iterator.html#const_iterator
@@ -645,13 +649,14 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN10QJsonArray14const_iteratorC1EPKS_x',
           self._addressOf(array), index,
       ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QJsonArray.const_iterator) -> None:
       """
-      Notes what was given, for Qt's
-      'QJsonArray::const_iterator::const_iterator(const const_iterator
-      &other)', which is called at the first use.
+      Calls Qt's 'QJsonArray::const_iterator::const_iterator(const
+      const_iterator &other)' at once, as C++ does: Qt reads what it is
+      handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonarray-const_iterator.html#const_iterator
@@ -669,6 +674,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN10QJsonArray14const_iteratorC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,8 +781,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QJsonArray::iterator is created at the first use, not by
-      'QJsonArray::iterator(...)'.
+    - The C++ QJsonArray::iterator is created by 'QJsonArray::iterator(...)'
+      at once where it is handed a cute object, a list, a map or memory,
+      which Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1219,9 +1226,8 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int)
     def __init__(self, array: Optional[QJsonArray], index: int) -> None:
       """
-      Notes what was given, for Qt's
-      'QJsonArray::iterator::iterator(QJsonArray *array, qsizetype index)',
-      which is called at the first use.
+      Calls Qt's 'QJsonArray::iterator::iterator(QJsonArray *array, qsizetype
+      index)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonarray-iterator.html#iterator
@@ -1241,12 +1247,13 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN10QJsonArray8iteratorC1EPS_x',
           self._addressOf(array), index,
       ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QJsonArray.iterator) -> None:
       """
-      Notes what was given, for Qt's 'QJsonArray::iterator::iterator(const
-      iterator &other)', which is called at the first use.
+      Calls Qt's 'QJsonArray::iterator::iterator(const iterator &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonarray-iterator.html#iterator
@@ -1263,6 +1270,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN10QJsonArray8iteratorC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1887,8 +1895,8 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QJsonArray) -> None:
     """
-    Notes what was given, for Qt's 'QJsonArray::QJsonArray(const QJsonArray
-    &other)', which is called at the first use.
+    Calls Qt's 'QJsonArray::QJsonArray(const QJsonArray &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonarray.html#QJsonArray
 
@@ -1903,6 +1911,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJsonArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonArrayC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

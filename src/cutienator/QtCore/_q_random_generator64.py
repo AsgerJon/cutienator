@@ -56,8 +56,9 @@ class QRandomGenerator64(QRandomGenerator):
   What to expect
   --------------
 
-  - The C++ QRandomGenerator64 is created at the first use, not by
-    'QRandomGenerator64(...)'.
+  - The C++ QRandomGenerator64 is created by 'QRandomGenerator64(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -245,9 +246,9 @@ class QRandomGenerator64(QRandomGenerator):
   @overload(THIS)
   def __init__(self, other: QRandomGenerator64) -> None:
     """
-    Notes what was given, for Qt's
-    'QRandomGenerator64::QRandomGenerator64(const QRandomGenerator64
-    &other)', which is called at the first use.
+    Calls Qt's 'QRandomGenerator64::QRandomGenerator64(const
+    QRandomGenerator64 &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
@@ -265,13 +266,13 @@ class QRandomGenerator64(QRandomGenerator):
         'QtCore', 'ritual_ZN18QRandomGenerator64C1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QRandomGenerator)
   def __init__(self, other: QRandomGenerator) -> None:
     """
-    Notes what was given, for Qt's
-    'QRandomGenerator64::QRandomGenerator64(const QRandomGenerator &other)',
-    which is called at the first use.
+    Calls Qt's 'QRandomGenerator64::QRandomGenerator64(const QRandomGenerator
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
@@ -288,13 +289,14 @@ class QRandomGenerator64(QRandomGenerator):
         'QtCore', 'ritual_ZN18QRandomGenerator64C1ERK16QRandomGenerator',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(object, int)
   def __init__(self, seedBuffer: object, len: int) -> None:
     """
-    Notes what was given, for Qt's
-    'QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
-    qsizetype len)', which is called at the first use.
+    Calls Qt's 'QRandomGenerator64::QRandomGenerator64(const quint32
+    *seedBuffer, qsizetype len)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
@@ -318,13 +320,14 @@ class QRandomGenerator64(QRandomGenerator):
     self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QRandomGenerator64C1EPKjx', seedBuffer[0], len,
     ))
+    self._getUglySide()
 
   @overload(object, object)
   def __init__(self, begin: object, end: object) -> None:
     """
-    Notes what was given, for Qt's
-    'QRandomGenerator64::QRandomGenerator64(const quint32 *begin, const
-    quint32 *end)', which is called at the first use.
+    Calls Qt's 'QRandomGenerator64::QRandomGenerator64(const quint32 *begin,
+    const quint32 *end)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator64.html#QRandomGenerator64
@@ -353,6 +356,7 @@ class QRandomGenerator64(QRandomGenerator):
     self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QRandomGenerator64C1EPKjS1_', begin[0], end[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

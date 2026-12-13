@@ -4,7 +4,37 @@
 #include <QtWaylandCompositor/qwaylandxdgshell.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
+#include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  A QWaylandXdgShell that Python can take functions over in. Every QWaylandXdgShell
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQWaylandXdgShellCall0)(const void *, int *);
+class CuteQWaylandXdgShell : public QWaylandXdgShell {
+public:
+  using QWaylandXdgShell::QWaylandXdgShell;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN16QWaylandXdgShell10initializeEv")) {
+      taken[0] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  void QWaylandXdgShell::initialize()
+  void initialize() override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWaylandXdgShellCall0 cuteCall = reinterpret_cast<CuteQWaylandXdgShellCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QWaylandXdgShell::initialize();
+  }
+};
 
 //  const QMetaObject *QWaylandXdgShell::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -44,14 +74,14 @@ QString *ritual_ZN16QWaylandXdgShell2trEPKcS1_i(
 //  QWaylandXdgShell::QWaylandXdgShell()
 extern "C" Q_DECL_EXPORT
 QWaylandXdgShell *ritual_ZN16QWaylandXdgShellC1Ev() {
-  return new QWaylandXdgShell();
+  return new CuteQWaylandXdgShell();
 }
 
 //  QWaylandXdgShell::QWaylandXdgShell(QWaylandCompositor *compositor)
 extern "C" Q_DECL_EXPORT
 QWaylandXdgShell *ritual_ZN16QWaylandXdgShellC1EP18QWaylandCompositor(
     QWaylandCompositor *compositor) {
-  return new QWaylandXdgShell(compositor);
+  return new CuteQWaylandXdgShell(compositor);
 }
 
 //  void QWaylandXdgShell::initialize()
@@ -114,6 +144,16 @@ void ritual_ZN16QWaylandXdgShell4pongEj(
     QWaylandXdgShell *self,
     uint serial) {
   self->pong(serial);
+}
+
+//  a Python function taken by a CuteQWaylandXdgShell, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QWaylandXdgShell(
+    QWaylandXdgShell *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQWaylandXdgShell *>(self)->take(key, call);
 }
 
 //  the QMetaType of QWaylandXdgShell, as QMetaType::fromType gives it

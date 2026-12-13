@@ -69,7 +69,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QVector4D is created at the first use, not by 'QVector4D(...)'.
+  - The C++ QVector4D is created by 'QVector4D(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -963,8 +965,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(QPoint point)',
-    which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(QPoint point)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -979,12 +981,13 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4DC1E6QPoint', self._valueOf(point),
     ))
+    self._getUglySide()
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(QPointF point)',
-    which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(QPointF point)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -999,12 +1002,13 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4DC1E7QPointF', self._valueOf(point),
     ))
+    self._getUglySide()
 
   @overload(QVector2D)
   def __init__(self, vector: QVector2D) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(QVector2D vector)',
-    which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(QVector2D vector)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -1019,12 +1023,13 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4DC1E9QVector2D', self._valueOf(vector),
     ))
+    self._getUglySide()
 
   @overload(QVector2D, float, float)
   def __init__(self, vector: QVector2D, zpos: float, wpos: float) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(QVector2D vector,
-    float zpos, float wpos)', which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(QVector2D vector, float zpos, float
+    wpos)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -1046,12 +1051,13 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QVector4DC1E9QVector2Dff',
         self._valueOf(vector), zpos, wpos,
     ))
+    self._getUglySide()
 
   @overload(QVector3D)
   def __init__(self, vector: QVector3D) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(QVector3D vector)',
-    which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(QVector3D vector)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -1066,12 +1072,13 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4DC1E9QVector3D', self._valueOf(vector),
     ))
+    self._getUglySide()
 
   @overload(QVector3D, float)
   def __init__(self, vector: QVector3D, wpos: float) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(QVector3D vector,
-    float wpos)', which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(QVector3D vector, float wpos)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -1090,12 +1097,13 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QVector4DC1E9QVector3Df',
         self._valueOf(vector), wpos,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QVector4D) -> None:
     """
-    Notes what was given, for Qt's 'QVector4D::QVector4D(const QVector4D
-    &other)', which is called at the first use.
+    Calls Qt's 'QVector4D::QVector4D(const QVector4D &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
 
@@ -1110,6 +1118,7 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4DC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

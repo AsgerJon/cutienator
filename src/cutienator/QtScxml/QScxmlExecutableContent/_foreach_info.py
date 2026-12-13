@@ -46,8 +46,10 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QScxmlExecutableContent::ForeachInfo is created at the first use,
-    not by 'QScxmlExecutableContent::ForeachInfo(...)'.
+  - The C++ QScxmlExecutableContent::ForeachInfo is created by
+    'QScxmlExecutableContent::ForeachInfo(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -250,10 +252,9 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: ForeachInfo) -> None:
     """
-    Notes what was given, for Qt's
-    'QScxmlExecutableContent::ForeachInfo::ForeachInfo(const
-    QScxmlExecutableContent::ForeachInfo &other)', which is called at the
-    first use.
+    Calls Qt's 'QScxmlExecutableContent::ForeachInfo::ForeachInfo(const
+    QScxmlExecutableContent::ForeachInfo &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlexecutablecontent-foreachinfo.html
@@ -271,6 +272,7 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent11ForeachInfoC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

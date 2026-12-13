@@ -58,8 +58,9 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpenGLBuffer is created at the first use, not by
-    'QOpenGLBuffer(...)'.
+  - The C++ QOpenGLBuffer is created by 'QOpenGLBuffer(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -303,8 +304,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpenGLBuffer) -> None:
     """
-    Notes what was given, for Qt's 'QOpenGLBuffer::QOpenGLBuffer(const
-    QOpenGLBuffer &other)', which is called at the first use.
+    Calls Qt's 'QOpenGLBuffer::QOpenGLBuffer(const QOpenGLBuffer &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#QOpenGLBuffer
 
@@ -319,6 +320,7 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

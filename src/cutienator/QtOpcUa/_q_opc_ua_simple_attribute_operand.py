@@ -397,9 +397,10 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaSimpleAttributeOperand) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(const
-    QOpcUaSimpleAttributeOperand &a0)', which is called at the first use.
+    QOpcUaSimpleAttributeOperand &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuasimpleattributeoperand.html
@@ -418,6 +419,7 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
             'QtOpcUa', 'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERKS_',
             self._valueOf(rhs),
         ))
+    self._getUglySide()
 
   @overload(str, int, str)
   @overload(str, int, str, QOpcUa.NodeAttribute)

@@ -131,7 +131,8 @@ class QTextEdit(QAbstractScrollArea):
   What to expect
   --------------
 
-  - The C++ QTextEdit is created at the first use, not by 'QTextEdit(...)'.
+  - The C++ QTextEdit is created by 'QTextEdit(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -200,8 +201,10 @@ class QTextEdit(QAbstractScrollArea):
     What to expect
     --------------
 
-    - The C++ QTextEdit::ExtraSelection is created at the first use, not by
-      'QTextEdit::ExtraSelection(...)'.
+    - The C++ QTextEdit::ExtraSelection is created by
+      'QTextEdit::ExtraSelection(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -358,9 +361,9 @@ class QTextEdit(QAbstractScrollArea):
     @overload(THIS)
     def __init__(self, other: QTextEdit.ExtraSelection) -> None:
       """
-      Notes what was given, for Qt's
-      'QTextEdit::ExtraSelection::ExtraSelection(const
-      QTextEdit::ExtraSelection &other)', which is called at the first use.
+      Calls Qt's 'QTextEdit::ExtraSelection::ExtraSelection(const
+      QTextEdit::ExtraSelection &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qtextedit-extraselection.html#ExtraSelection
@@ -378,6 +381,7 @@ class QTextEdit(QAbstractScrollArea):
           'QtWidgets', 'ritual_ZN9QTextEdit14ExtraSelectionC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1785,8 +1789,8 @@ class QTextEdit(QAbstractScrollArea):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTextEdit::QTextEdit(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QTextEdit::QTextEdit(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#QTextEdit
 
@@ -1808,8 +1812,8 @@ class QTextEdit(QAbstractScrollArea):
   @overload(str, NoneType)
   def __init__(self, text: str, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTextEdit::QTextEdit(const QString &text,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QTextEdit::QTextEdit(const QString &text, QWidget *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#QTextEdit
 

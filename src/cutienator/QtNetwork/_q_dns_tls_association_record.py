@@ -62,8 +62,10 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDnsTlsAssociationRecord is created at the first use, not by
-    'QDnsTlsAssociationRecord(...)'.
+  - The C++ QDnsTlsAssociationRecord is created by
+    'QDnsTlsAssociationRecord(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -303,9 +305,9 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QDnsTlsAssociationRecord) -> None:
     """
-    Notes what was given, for Qt's
-    'QDnsTlsAssociationRecord::QDnsTlsAssociationRecord(const
-    QDnsTlsAssociationRecord &other)', which is called at the first use.
+    Calls Qt's 'QDnsTlsAssociationRecord::QDnsTlsAssociationRecord(const
+    QDnsTlsAssociationRecord &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdnstlsassociationrecord.html
@@ -323,6 +325,7 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN24QDnsTlsAssociationRecordC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

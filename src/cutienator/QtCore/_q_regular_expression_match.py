@@ -60,8 +60,10 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRegularExpressionMatch is created at the first use, not by
-    'QRegularExpressionMatch(...)'.
+  - The C++ QRegularExpressionMatch is created by
+    'QRegularExpressionMatch(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -555,9 +557,9 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, match: QRegularExpressionMatch) -> None:
     """
-    Notes what was given, for Qt's
-    'QRegularExpressionMatch::QRegularExpressionMatch(const
-    QRegularExpressionMatch &match)', which is called at the first use.
+    Calls Qt's 'QRegularExpressionMatch::QRegularExpressionMatch(const
+    QRegularExpressionMatch &match)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qregularexpressionmatch.html
@@ -575,6 +577,7 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN23QRegularExpressionMatchC1ERKS_',
         self._valueOf(match),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

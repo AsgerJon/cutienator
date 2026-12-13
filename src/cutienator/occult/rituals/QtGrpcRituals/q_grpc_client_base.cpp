@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGrpc/qgrpcclientbase.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-13 (the ledger's P5): call, serverStream,
+//  clientStream and bidiStream each hand over the object itself, taken
+//  out of the std::unique_ptr, as RitualGenerator's SmartPointerExpert
+//  writes it now; the cute class takes the object, not the pointer that
+//  held it.
 #include <QtGrpc/qgrpcclientbase.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlatin1stringview.h>
@@ -305,64 +310,60 @@ QGrpcClientBase *ritual_ZN15QGrpcClientBaseC1E13QLatin1StringP7QObject(
 //  std::unique_ptr<QGrpcCallReply> QGrpcClientBase::call(QLatin1StringView
 //      method, const QProtobufMessage &arg, const QGrpcCallOptions &options)
 extern "C" Q_DECL_EXPORT
-std::unique_ptr<QGrpcCallReply> *ritual_ZN15QGrpcClientBase4callE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
+QGrpcCallReply *ritual_ZN15QGrpcClientBase4callE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
     QGrpcClientBase *self,
     const QLatin1String *method,
     const QProtobufMessage *arg,
     const QGrpcCallOptions *options) {
-  return new std::unique_ptr<QGrpcCallReply>(
-      self->call(
-          *method,
-          *arg,
-          *options));
+  return (self->call(
+      *method,
+      *arg,
+      *options)).release();
 }
 
 //  std::unique_ptr<QGrpcServerStream>
 //      QGrpcClientBase::serverStream(QLatin1StringView method, const
 //      QProtobufMessage &arg, const QGrpcCallOptions &options)
 extern "C" Q_DECL_EXPORT
-std::unique_ptr<QGrpcServerStream> *ritual_ZN15QGrpcClientBase12serverStreamE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
+QGrpcServerStream *ritual_ZN15QGrpcClientBase12serverStreamE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
     QGrpcClientBase *self,
     const QLatin1String *method,
     const QProtobufMessage *arg,
     const QGrpcCallOptions *options) {
-  return new std::unique_ptr<QGrpcServerStream>(
-      self->serverStream(
-          *method,
-          *arg,
-          *options));
+  return (self->serverStream(
+      *method,
+      *arg,
+      *options)).release();
 }
 
 //  std::unique_ptr<QGrpcClientStream>
 //      QGrpcClientBase::clientStream(QLatin1StringView method, const
 //      QProtobufMessage &arg, const QGrpcCallOptions &options)
 extern "C" Q_DECL_EXPORT
-std::unique_ptr<QGrpcClientStream> *ritual_ZN15QGrpcClientBase12clientStreamE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
+QGrpcClientStream *ritual_ZN15QGrpcClientBase12clientStreamE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
     QGrpcClientBase *self,
     const QLatin1String *method,
     const QProtobufMessage *arg,
     const QGrpcCallOptions *options) {
-  return new std::unique_ptr<QGrpcClientStream>(
-      self->clientStream(
-          *method,
-          *arg,
-          *options));
+  return (self->clientStream(
+      *method,
+      *arg,
+      *options)).release();
 }
 
 //  std::unique_ptr<QGrpcBidiStream>
 //      QGrpcClientBase::bidiStream(QLatin1StringView method, const
 //      QProtobufMessage &arg, const QGrpcCallOptions &options)
 extern "C" Q_DECL_EXPORT
-std::unique_ptr<QGrpcBidiStream> *ritual_ZN15QGrpcClientBase10bidiStreamE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
+QGrpcBidiStream *ritual_ZN15QGrpcClientBase10bidiStreamE13QLatin1StringRK16QProtobufMessageRK16QGrpcCallOptions(
     QGrpcClientBase *self,
     const QLatin1String *method,
     const QProtobufMessage *arg,
     const QGrpcCallOptions *options) {
-  return new std::unique_ptr<QGrpcBidiStream>(
-      self->bidiStream(
-          *method,
-          *arg,
-          *options));
+  return (self->bidiStream(
+      *method,
+      *arg,
+      *options)).release();
 }
 
 //  void QGrpcClientBase::setOperationResponseMetaType(QGrpcOperation

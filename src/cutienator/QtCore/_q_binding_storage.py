@@ -46,8 +46,9 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QBindingStorage is created at the first use, not by
-    'QBindingStorage(...)'.
+  - The C++ QBindingStorage is created by 'QBindingStorage(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -140,8 +141,8 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QBindingStorage) -> None:
     """
-    Notes what was given, for Qt's 'QBindingStorage::QBindingStorage(const
-    QBindingStorage &other)', which is called at the first use.
+    Calls Qt's 'QBindingStorage::QBindingStorage(const QBindingStorage
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbindingstorage.html#QBindingStorage
@@ -157,6 +158,7 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBindingStorage, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QBindingStorageC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

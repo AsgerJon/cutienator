@@ -1135,8 +1135,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   @overload(QPixmap)
   def __init__(self, pixmap: QPixmap) -> None:
     """
-    Notes what was given, for Qt's 'QIcon::QIcon(const QPixmap &pixmap)',
-    which is called at the first use.
+    Calls Qt's 'QIcon::QIcon(const QPixmap &pixmap)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qicon.html#QIcon
 
@@ -1151,12 +1151,13 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIconC1ERK7QPixmap', self._valueOf(pixmap),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QIcon) -> None:
     """
-    Notes what was given, for Qt's 'QIcon::QIcon(const QIcon &other)', which
-    is called at the first use.
+    Calls Qt's 'QIcon::QIcon(const QIcon &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qicon.html#QIcon
 
@@ -1170,6 +1171,7 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIconC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, fileName: str) -> None:
@@ -1194,8 +1196,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, engine: Optional[QIconEngine]) -> None:
     """
-    Notes what was given, for Qt's 'QIcon::QIcon(QIconEngine *engine)', which
-    is called at the first use.
+    Calls Qt's 'QIcon::QIcon(QIconEngine *engine)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qicon.html#QIcon
 
@@ -1210,6 +1212,7 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIconC1EP11QIconEngine', self._addressOf(engine),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

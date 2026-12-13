@@ -50,8 +50,9 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTextOption is created at the first use, not by
-    'QTextOption(...)'.
+  - The C++ QTextOption is created by 'QTextOption(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -137,8 +138,9 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QTextOption::Tab is created at the first use, not by
-      'QTextOption::Tab(...)'.
+    - The C++ QTextOption::Tab is created by 'QTextOption::Tab(...)' at once
+      where it is handed a cute object, a list, a map or memory, which Qt
+      reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -330,8 +332,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QTextOption.Tab) -> None:
       """
-      Notes what was given, for Qt's 'QTextOption::Tab::Tab(const
-      QTextOption::Tab &other)', which is called at the first use.
+      Calls Qt's 'QTextOption::Tab::Tab(const QTextOption::Tab &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qtextoption-tab.html#Tab
 
@@ -347,6 +349,7 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN11QTextOption3TabC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,8 +754,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, o: QTextOption) -> None:
     """
-    Notes what was given, for Qt's 'QTextOption::QTextOption(const
-    QTextOption &o)', which is called at the first use.
+    Calls Qt's 'QTextOption::QTextOption(const QTextOption &o)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextoption.html#QTextOption
 
@@ -767,6 +770,7 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextOption, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextOptionC1ERKS_', self._valueOf(o),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

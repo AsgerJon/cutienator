@@ -55,8 +55,9 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaHistoryData is created at the first use, not by
-    'QOpcUaHistoryData(...)'.
+  - The C++ QOpcUaHistoryData is created by 'QOpcUaHistoryData(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -261,9 +262,8 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryData) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaHistoryData::QOpcUaHistoryData(const QOpcUaHistoryData &other)',
-    which is called at the first use.
+    Calls Qt's 'QOpcUaHistoryData::QOpcUaHistoryData(const QOpcUaHistoryData
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuahistorydata.html#QOpcUaHistoryData
@@ -280,6 +280,7 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

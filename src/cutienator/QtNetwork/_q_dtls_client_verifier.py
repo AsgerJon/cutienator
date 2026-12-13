@@ -72,8 +72,8 @@ class QDtlsClientVerifier(QObject):
   What to expect
   --------------
 
-  - The C++ QDtlsClientVerifier is created at the first use, not by
-    'QDtlsClientVerifier(...)'.
+  - The C++ QDtlsClientVerifier is created by 'QDtlsClientVerifier(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -119,8 +119,10 @@ class QDtlsClientVerifier(QObject):
     What to expect
     --------------
 
-    - The C++ QDtlsClientVerifier::GeneratorParameters is created at the
-      first use, not by 'QDtlsClientVerifier::GeneratorParameters(...)'.
+    - The C++ QDtlsClientVerifier::GeneratorParameters is created by
+      'QDtlsClientVerifier::GeneratorParameters(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -290,10 +292,10 @@ class QDtlsClientVerifier(QObject):
         s: QByteArray,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(
-      QCryptographicHash::Algorithm a, const QByteArray &s)', which is called
-      at the first use.
+      QCryptographicHash::Algorithm a, const QByteArray &s)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdtlsclientverifier-generatorparameters.html
@@ -317,6 +319,7 @@ class QDtlsClientVerifier(QObject):
               'yptographicHash9AlgorithmERK10QByteArray',
               a.value, self._valueOf(s),
           ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(
@@ -324,10 +327,10 @@ class QDtlsClientVerifier(QObject):
         other: QDtlsClientVerifier.GeneratorParameters,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(const
-      QDtlsClientVerifier::GeneratorParameters &other)', which is called at
-      the first use.
+      QDtlsClientVerifier::GeneratorParameters &other)' at once, as C++ does:
+      Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdtlsclientverifier-generatorparameters.html
@@ -347,6 +350,7 @@ class QDtlsClientVerifier(QObject):
               'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -588,9 +592,8 @@ class QDtlsClientVerifier(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QDtlsClientVerifier::QDtlsClientVerifier(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QDtlsClientVerifier::QDtlsClientVerifier(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdtlsclientverifier.html#QDtlsClientVerifier

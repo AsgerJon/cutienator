@@ -10,8 +10,9 @@ QThread binding of the Qt C++
 #  thread runs, '__running_threads__', '__running_lock__',
 #  '__running_noted__', '__wait_slice__', '__running_watched__',
 #  '_watchRunning', '_holdRunning', '_releaseRunning', '_releaseFinished',
-#  '_finishRunning', written by hand on 2026-12-13 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_finishRunning', and 'run' and 'exec' with '_refuseOtherThread', which
+#  refuses them outside the thread of the QThread, written by hand on
+#  2026-12-13 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import atexit
@@ -623,8 +624,8 @@ class QThread(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QThread::QThread(QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QThread::QThread(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#QThread
 
@@ -961,10 +962,25 @@ class QThread(QObject):
 
   def run(self) -> None:
     """
-    Calls Qt's 'void QThread::run()'.
+    Calls Qt's 'void QThread::run()', in the thread of this QThread and
+    in no other: the check is written by hand on 2026-12-13.
+
+    Qt calls 'run' itself in the new thread, after 'start', and Qt's own
+    'run' runs the loop of events of the thread; see 'exec'. A class of a
+    program that writes 'run' anew may call this one from there, as
+    'super().run()'. Called from any other thread it is refused, as
+    'exec' is and for the same reason.
 
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#run
+
+    Raises
+    ------
+
+    RuntimeError
+      Called from another thread than the one of this QThread. Nothing
+      reaches C++.
     """
+    self._refuseOtherThread('run')
     #  void QThread::run()
     ritual = 'ritual_ZN7QThread3runEv'
     if self.uglySide.isOurs():
@@ -973,12 +989,57 @@ class QThread(QObject):
 
   def exec(self) -> int:
     """
-    Calls Qt's 'int QThread::exec()'.
+    Calls Qt's 'int QThread::exec()', in the thread of this QThread and in
+    no other: the check is written by hand on 2026-12-13.
+
+    'exec' runs the loop of events of the thread it is called in, until
+    'quit' or 'exit'. It is for the 'run' of a QThread, which runs in the
+    thread of that QThread: Qt declares it protected, so that C++ lets
+    the class alone call it. Python has no such rule. Called from another
+    thread, as 'QThread().exec()' with no thread started, it would run
+    the loop of the calling thread for a QThread that has none, and Qt
+    ends the program when two such QThreads are removed ("free(): double
+    free detected"), in a program of C++ alone as well
+    ('tmp/keep/p6/exec_twice.cpp', run on 2026-12-13). So it is refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#exec
+
+    Raises
+    ------
+
+    RuntimeError
+      Called from another thread than the one of this QThread. Nothing
+      reaches C++.
     """
+    self._refuseOtherThread('exec')
     #  int QThread::exec()
     return self.uglySide.call('ritual_ZN7QThread4execEv')
+
+  def _refuseOtherThread(self, name: str) -> None:
+    """
+    Refuses a call of 'run' or 'exec' made from another thread than the
+    one of this QThread; see 'exec'. Written by hand on 2026-12-13.
+
+    Parameters
+    ----------
+
+    name : str
+      The function called, for the words of the refusal.
+
+    Raises
+    ------
+
+    RuntimeError
+      The thread calling is not the thread of this QThread.
+    """
+    if QThread.isCurrentThread(self):
+      return
+    infoSpec = """'%s' of a QThread is called in the thread of that
+    QThread, from its 'run', which Qt calls after 'start'. It was called
+    from another thread, where Qt would run the loop of events of the
+    calling thread for a QThread that has none, and end the program
+    when the QThread is removed."""
+    raise RuntimeError(' '.join((infoSpec % name).split()))
 
   @staticmethod
   def create(f: Callable, *args: Any) -> QThread:

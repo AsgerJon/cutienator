@@ -84,8 +84,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QVideoFrame is created at the first use, not by
-    'QVideoFrame(...)'.
+  - The C++ QVideoFrame is created by 'QVideoFrame(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -160,8 +161,10 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QVideoFrame::PaintOptions is created at the first use, not by
-      'QVideoFrame::PaintOptions(...)'.
+    - The C++ QVideoFrame::PaintOptions is created by
+      'QVideoFrame::PaintOptions(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -359,9 +362,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QVideoFrame.PaintOptions) -> None:
       """
-      Notes what was given, for Qt's
-      'QVideoFrame::PaintOptions::PaintOptions(const
-      QVideoFrame::PaintOptions &other)', which is called at the first use.
+      Calls Qt's 'QVideoFrame::PaintOptions::PaintOptions(const
+      QVideoFrame::PaintOptions &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qvideoframe-paintoptions.html#PaintOptions
@@ -379,6 +382,7 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
           'QtMultimedia', 'ritual_ZN11QVideoFrame12PaintOptionsC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -993,8 +997,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   @overload(QVideoFrameFormat)
   def __init__(self, format: QVideoFrameFormat) -> None:
     """
-    Notes what was given, for Qt's 'QVideoFrame::QVideoFrame(const
-    QVideoFrameFormat &format)', which is called at the first use.
+    Calls Qt's 'QVideoFrame::QVideoFrame(const QVideoFrameFormat &format)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
 
@@ -1010,12 +1014,13 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK17QVideoFrameFormat',
         self._valueOf(format),
     ))
+    self._getUglySide()
 
   @overload(QImage)
   def __init__(self, image: QImage) -> None:
     """
-    Notes what was given, for Qt's 'QVideoFrame::QVideoFrame(const QImage
-    &image)', which is called at the first use.
+    Calls Qt's 'QVideoFrame::QVideoFrame(const QImage &image)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
 
@@ -1031,14 +1036,16 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK6QImage',
         self._valueOf(image),
     ))
+    self._getUglySide()
 
   @overload(QAbstractVideoBuffer)
   @overload(NoneType)
   def __init__(self, videoBuffer: Optional[QAbstractVideoBuffer]) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QVideoFrame::QVideoFrame(std::unique_ptr<QAbstractVideoBuffer>
-    videoBuffer)', which is called at the first use.
+    videoBuffer)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
 
@@ -1058,12 +1065,13 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         'default_deleteIS1_EE',
         self._addressOf(videoBuffer),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QVideoFrame) -> None:
     """
-    Notes what was given, for Qt's 'QVideoFrame::QVideoFrame(const
-    QVideoFrame &other)', which is called at the first use.
+    Calls Qt's 'QVideoFrame::QVideoFrame(const QVideoFrame &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
 
@@ -1079,6 +1087,7 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QAbstractVideoBuffer, QVideoFrameFormat)
   @overload(NoneType, QVideoFrameFormat)
@@ -1088,9 +1097,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       format: QVideoFrameFormat,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QVideoFrame::QVideoFrame(QAbstractVideoBuffer *buffer, const
-    QVideoFrameFormat &format)', which is called at the first use.
+    Calls Qt's 'QVideoFrame::QVideoFrame(QAbstractVideoBuffer *buffer, const
+    QVideoFrameFormat &format)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
 
@@ -1113,6 +1122,7 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         'mat',
         self._addressOf(buffer), self._valueOf(format),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -62,8 +62,9 @@ class QPlatformSurfaceEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QPlatformSurfaceEvent is created at the first use, not by
-    'QPlatformSurfaceEvent(...)'.
+  - The C++ QPlatformSurfaceEvent is created by 'QPlatformSurfaceEvent(...)'
+    at once where it is handed a cute object, a list, a map or memory, which
+    Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -226,9 +227,9 @@ class QPlatformSurfaceEvent(QEvent):
   @overload(THIS)
   def __init__(self, surfaceEventType: QPlatformSurfaceEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlatformSurfaceEvent::QPlatformSurfaceEvent(const QPlatformSurfaceEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QPlatformSurfaceEvent::QPlatformSurfaceEvent(const
+    QPlatformSurfaceEvent &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsurfaceevent.html#QPlatformSurfaceEvent
@@ -246,6 +247,7 @@ class QPlatformSurfaceEvent(QEvent):
         'QtGui', 'ritual_ZN21QPlatformSurfaceEventC1ERKS_',
         self._valueOf(surfaceEventType),
     ))
+    self._getUglySide()
 
   @overload(SurfaceEventType)
   def __init__(self, surfaceEventType: SurfaceEventType) -> None:

@@ -65,8 +65,8 @@ class QPageSetupDialog(QDialog):
   What to expect
   --------------
 
-  - The C++ QPageSetupDialog is created at the first use, not by
-    'QPageSetupDialog(...)'.
+  - The C++ QPageSetupDialog is created by 'QPageSetupDialog(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -198,9 +198,8 @@ class QPageSetupDialog(QDialog):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPageSetupDialog::QPageSetupDialog(QPrinter *printer, QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QPageSetupDialog::QPageSetupDialog(QPrinter *printer, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagesetupdialog.html#QPageSetupDialog
@@ -227,9 +226,8 @@ class QPageSetupDialog(QDialog):
   @overload(QWidget)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QPageSetupDialog::QPageSetupDialog(QWidget *parent)', which is called at
-    the first use.
+    Calls Qt's 'QPageSetupDialog::QPageSetupDialog(QWidget *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpagesetupdialog.html#QPageSetupDialog

@@ -73,8 +73,9 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
   What to expect
   --------------
 
-  - The C++ QQuick3DTextureProviderExtension is created at the first use, not
-    by 'QQuick3DTextureProviderExtension(...)'.
+  - The C++ QQuick3DTextureProviderExtension is created by
+    'QQuick3DTextureProviderExtension(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -271,9 +272,9 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuick3DObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QQuick3DTextureProviderExtension::QQuick3DTextureProviderExtension(
-    QQuick3DObject *parent)', which is called at the first use.
+    QQuick3DObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dtextureproviderextension.html

@@ -61,6 +61,8 @@
     "ritual_ZNK16QStringListModel20supportedDropActionsEv": [
       "int", "address"
     ],
+    "ritual_take_QStringListModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStringListModel": ["address"],
     "ritual_own_ZNK16QStringListModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],

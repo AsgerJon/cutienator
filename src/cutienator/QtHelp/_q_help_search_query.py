@@ -46,8 +46,9 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QHelpSearchQuery is created at the first use, not by
-    'QHelpSearchQuery(...)'.
+  - The C++ QHelpSearchQuery is created by 'QHelpSearchQuery(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -206,9 +207,9 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
   @overload(FieldName, QStringList)
   def __init__(self, field: FieldName, wordList_: QStringList) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpSearchQuery::QHelpSearchQuery(FieldName field, const QStringList
-    &wordList_)', which is called at the first use.
+    Calls Qt's 'QHelpSearchQuery::QHelpSearchQuery(FieldName field, const
+    QStringList &wordList_)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpsearchquery.html#QHelpSearchQuery
@@ -231,12 +232,13 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QHelpSearchQueryC1ENS_9FieldNameERK5QListI7QStringE',
         field.value, self._valueOf(wordList_),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QHelpSearchQuery) -> None:
     """
-    Notes what was given, for Qt's 'QHelpSearchQuery::QHelpSearchQuery(const
-    QHelpSearchQuery &other)', which is called at the first use.
+    Calls Qt's 'QHelpSearchQuery::QHelpSearchQuery(const QHelpSearchQuery
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpsearchquery.html#QHelpSearchQuery
@@ -252,6 +254,7 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHelpSearchQuery, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN16QHelpSearchQueryC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

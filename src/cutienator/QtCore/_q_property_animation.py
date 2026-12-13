@@ -290,9 +290,8 @@ class QPropertyAnimation(QVariantAnimation):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QPropertyAnimation::QPropertyAnimation(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QPropertyAnimation::QPropertyAnimation(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpropertyanimation.html#QPropertyAnimation
@@ -323,9 +322,9 @@ class QPropertyAnimation(QVariantAnimation):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPropertyAnimation::QPropertyAnimation(QObject *target, const QByteArray
-    &propertyName, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QPropertyAnimation::QPropertyAnimation(QObject *target, const
+    QByteArray &propertyName, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpropertyanimation.html#QPropertyAnimation

@@ -46,8 +46,10 @@ class RepeatIterator(QtTaskTree.Iterator):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::RepeatIterator is created at the first use, not by
-    'QtTaskTree::RepeatIterator(...)'.
+  - The C++ QtTaskTree::RepeatIterator is created by
+    'QtTaskTree::RepeatIterator(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -138,9 +140,9 @@ class RepeatIterator(QtTaskTree.Iterator):
   @overload(THIS)
   def __init__(self, other: RepeatIterator) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::RepeatIterator::RepeatIterator(const
-    QtTaskTree::RepeatIterator &other)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::RepeatIterator::RepeatIterator(const
+    QtTaskTree::RepeatIterator &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-repeatiterator.html#RepeatIterator
@@ -158,6 +160,7 @@ class RepeatIterator(QtTaskTree.Iterator):
         'QtTaskTree', 'ritual_ZN10QtTaskTree14RepeatIteratorC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

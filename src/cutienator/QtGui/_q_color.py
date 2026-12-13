@@ -92,7 +92,9 @@ class QColor(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QColor is created at the first use, not by 'QColor(...)'.
+  - The C++ QColor is created by 'QColor(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1840,8 +1842,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
   @overload(QRgba64)
   def __init__(self, rgba64: QRgba64) -> None:
     """
-    Notes what was given, for Qt's 'QColor::QColor(QRgba64 rgba64)', which is
-    called at the first use.
+    Calls Qt's 'QColor::QColor(QRgba64 rgba64)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolor.html#QColor
 
@@ -1856,6 +1858,7 @@ class QColor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QColorC1E7QRgba64', self._valueOf(rgba64),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -1898,8 +1901,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
   @overload(QLatin1String)
   def __init__(self, name: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's 'QColor::QColor(QLatin1StringView name)',
-    which is called at the first use.
+    Calls Qt's 'QColor::QColor(QLatin1StringView name)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolor.html#QColor
 
@@ -1914,6 +1917,7 @@ class QColor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QColorC1E13QLatin1String', self._valueOf(name),
     ))
+    self._getUglySide()
 
   @overload(Spec)
   def __init__(self, spec: Spec) -> None:
@@ -1983,8 +1987,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QColor) -> None:
     """
-    Notes what was given, for Qt's 'QColor::QColor(const QColor &other)',
-    which is called at the first use.
+    Calls Qt's 'QColor::QColor(const QColor &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolor.html#QColor
 
@@ -1999,6 +2003,7 @@ class QColor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QColorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

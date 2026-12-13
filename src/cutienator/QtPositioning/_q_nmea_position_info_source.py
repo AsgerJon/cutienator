@@ -75,8 +75,8 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   What to expect
   --------------
 
-  - The C++ QNmeaPositionInfoSource is created at the first use, not by
-    'QNmeaPositionInfoSource(...)'.
+  - The C++ QNmeaPositionInfoSource is created by
+    'QNmeaPositionInfoSource(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -483,9 +483,9 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QNmeaPositionInfoSource::QNmeaPositionInfoSource(UpdateMode updateMode,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QNmeaPositionInfoSource::QNmeaPositionInfoSource(UpdateMode
+    updateMode, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnmeapositioninfosource.html

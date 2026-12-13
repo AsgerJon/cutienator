@@ -72,7 +72,8 @@ class QUiLoader(QObject):
   What to expect
   --------------
 
-  - The C++ QUiLoader is created at the first use, not by 'QUiLoader(...)'.
+  - The C++ QUiLoader is created by 'QUiLoader(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -394,8 +395,8 @@ class QUiLoader(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QUiLoader::QUiLoader(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QUiLoader::QUiLoader(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/quiloader.html#QUiLoader
 
@@ -509,7 +510,7 @@ class QUiLoader(QObject):
       self,
       className: str,
       parent: Optional[QWidget] = None,
-      name: str = '',
+      name: Optional[str] = None,
   ) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QUiLoader::createWidget(const QString &className,
@@ -527,9 +528,10 @@ class QUiLoader(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -558,7 +560,7 @@ class QUiLoader(QObject):
       self,
       className: str,
       parent: Optional[QObject] = None,
-      name: str = '',
+      name: Optional[str] = None,
   ) -> Optional[QLayout]:
     """
     Calls Qt's 'QLayout *QUiLoader::createLayout(const QString &className,
@@ -576,9 +578,10 @@ class QUiLoader(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -606,7 +609,7 @@ class QUiLoader(QObject):
   def createActionGroup(
       self,
       parent: Optional[QObject] = None,
-      name: str = '',
+      name: Optional[str] = None,
   ) -> Optional[QActionGroup]:
     """
     Calls Qt's 'QActionGroup *QUiLoader::createActionGroup(QObject *parent,
@@ -621,9 +624,10 @@ class QUiLoader(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -650,7 +654,7 @@ class QUiLoader(QObject):
   def createAction(
       self,
       parent: Optional[QObject] = None,
-      name: str = '',
+      name: Optional[str] = None,
   ) -> Optional[QAction]:
     """
     Calls Qt's 'QAction *QUiLoader::createAction(QObject *parent, const
@@ -665,9 +669,10 @@ class QUiLoader(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------

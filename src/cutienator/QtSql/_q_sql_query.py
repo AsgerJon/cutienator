@@ -80,7 +80,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSqlQuery is created at the first use, not by 'QSqlQuery(...)'.
+  - The C++ QSqlQuery is created by 'QSqlQuery(...)' at once, as C++ creates
+    it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -627,8 +628,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, r: Optional[QSqlResult]) -> None:
     """
-    Notes what was given, for Qt's 'QSqlQuery::QSqlQuery(QSqlResult *r)',
-    which is called at the first use.
+    Calls Qt's 'QSqlQuery::QSqlQuery(QSqlResult *r)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquery.html#QSqlQuery
 
@@ -643,27 +644,29 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlQueryC1EP10QSqlResult', self._addressOf(r),
     ))
+    self._getUglySide()
 
   @overload()
   @overload(str)
   @overload(str, QSqlDatabase)
   def __init__(
       self,
-      query: str = '',
+      query: Optional[str] = None,
       db: Optional[QSqlDatabase] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSqlQuery::QSqlQuery(const QString
-    &query, const QSqlDatabase &db)', which is called at the first use.
+    Calls Qt's 'QSqlQuery::QSqlQuery(const QString &query, const QSqlDatabase
+    &db)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquery.html#QSqlQuery
 
     Parameters
     ----------
 
-    query : str
+    query : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     db : Optional[QSqlDatabase]
       Passed on as a value: Qt reads the C++ QSqlDatabase, which stays
@@ -678,12 +681,13 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
         'QtSql', 'ritual_ZN9QSqlQueryC1ERK7QStringRK12QSqlDatabase',
         query, self._valueOf(db),
     ))
+    self._getUglySide()
 
   @overload(QSqlDatabase)
   def __init__(self, db: QSqlDatabase) -> None:
     """
-    Notes what was given, for Qt's 'QSqlQuery::QSqlQuery(const QSqlDatabase
-    &db)', which is called at the first use.
+    Calls Qt's 'QSqlQuery::QSqlQuery(const QSqlDatabase &db)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquery.html#QSqlQuery
 
@@ -698,12 +702,13 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlQueryC1ERK12QSqlDatabase', self._valueOf(db),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QSqlQuery) -> None:
     """
-    Notes what was given, for Qt's 'QSqlQuery::QSqlQuery(const QSqlQuery
-    &other)', which is called at the first use.
+    Calls Qt's 'QSqlQuery::QSqlQuery(const QSqlQuery &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquery.html#QSqlQuery
 
@@ -718,6 +723,7 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlQueryC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

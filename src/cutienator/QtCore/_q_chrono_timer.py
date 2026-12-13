@@ -348,9 +348,8 @@ class QChronoTimer(QObject):
   @overload(int, NoneType)
   def __init__(self, nsec: int, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QChronoTimer::QChronoTimer(std::chrono::nanoseconds nsec, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QChronoTimer::QChronoTimer(std::chrono::nanoseconds nsec,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#QChronoTimer
 
@@ -379,8 +378,8 @@ class QChronoTimer(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QChronoTimer::QChronoTimer(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QChronoTimer::QChronoTimer(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#QChronoTimer
 

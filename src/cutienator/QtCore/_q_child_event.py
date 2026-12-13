@@ -70,8 +70,8 @@ class QChildEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QChildEvent is created at the first use, not by
-    'QChildEvent(...)'.
+  - The C++ QChildEvent is created by 'QChildEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -237,8 +237,8 @@ class QChildEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QChildEvent) -> None:
     """
-    Notes what was given, for Qt's 'QChildEvent::QChildEvent(const
-    QChildEvent &a0)', which is called at the first use.
+    Calls Qt's 'QChildEvent::QChildEvent(const QChildEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qchildevent.html#QChildEvent
 
@@ -253,13 +253,14 @@ class QChildEvent(QEvent):
     self._noteCreation(QChildEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QChildEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QObject)
   @overload(QEvent.Type, NoneType)
   def __init__(self, type: QEvent.Type, child: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QChildEvent::QChildEvent(Type type,
-    QObject *child)', which is called at the first use.
+    Calls Qt's 'QChildEvent::QChildEvent(Type type, QObject *child)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qchildevent.html#QChildEvent
 
@@ -278,6 +279,7 @@ class QChildEvent(QEvent):
         'QtCore', 'ritual_ZN11QChildEventC1EN6QEvent4TypeEP7QObject',
         type.value, self._addressOf(child),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

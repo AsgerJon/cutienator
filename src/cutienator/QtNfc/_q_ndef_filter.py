@@ -62,8 +62,9 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNdefFilter is created at the first use, not by
-    'QNdefFilter(...)'.
+  - The C++ QNdefFilter is created by 'QNdefFilter(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -102,8 +103,9 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNdefFilter::Record is created at the first use, not by
-      'QNdefFilter::Record(...)'.
+    - The C++ QNdefFilter::Record is created by 'QNdefFilter::Record(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -288,8 +290,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QNdefFilter.Record) -> None:
       """
-      Notes what was given, for Qt's 'QNdefFilter::Record::Record(const
-      QNdefFilter::Record &other)', which is called at the first use.
+      Calls Qt's 'QNdefFilter::Record::Record(const QNdefFilter::Record
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qndeffilter-record.html#Record
 
@@ -305,6 +307,7 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
           'QtNfc', 'ritual_ZN11QNdefFilter6RecordC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,8 +478,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QNdefFilter) -> None:
     """
-    Notes what was given, for Qt's 'QNdefFilter::QNdefFilter(const
-    QNdefFilter &other)', which is called at the first use.
+    Calls Qt's 'QNdefFilter::QNdefFilter(const QNdefFilter &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndeffilter.html#QNdefFilter
 
@@ -491,6 +494,7 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNdefFilter, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN11QNdefFilterC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

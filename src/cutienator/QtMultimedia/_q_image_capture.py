@@ -77,8 +77,8 @@ class QImageCapture(QObject):
   What to expect
   --------------
 
-  - The C++ QImageCapture is created at the first use, not by
-    'QImageCapture(...)'.
+  - The C++ QImageCapture is created by 'QImageCapture(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -579,8 +579,8 @@ class QImageCapture(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QImageCapture::QImageCapture(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QImageCapture::QImageCapture(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qimagecapture.html#QImageCapture
 
@@ -640,7 +640,7 @@ class QImageCapture(QObject):
 
   @overload()
   @overload(str)
-  def captureToFile(self, location: str = '') -> int:
+  def captureToFile(self, location: Optional[str] = None) -> int:
     """
     Calls Qt's 'int QImageCapture::captureToFile(const QString &location)'.
 
@@ -649,9 +649,10 @@ class QImageCapture(QObject):
     Parameters
     ----------
 
-    location : str
+    location : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  int QImageCapture::captureToFile(const QString &location)
     return self.uglySide.call(

@@ -98,8 +98,8 @@ class QNetworkAccessManager(QObject):
   What to expect
   --------------
 
-  - The C++ QNetworkAccessManager is created at the first use, not by
-    'QNetworkAccessManager(...)'.
+  - The C++ QNetworkAccessManager is created by 'QNetworkAccessManager(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -693,9 +693,8 @@ class QNetworkAccessManager(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QNetworkAccessManager::QNetworkAccessManager(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QNetworkAccessManager::QNetworkAccessManager(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkaccessmanager.html#QNetworkAccessManager
@@ -762,7 +761,7 @@ class QNetworkAccessManager(QObject):
   def enableStrictTransportSecurityStore(
       self,
       enabled: bool,
-      storeDir: str = '',
+      storeDir: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void
@@ -778,9 +777,10 @@ class QNetworkAccessManager(QObject):
     enabled : bool
       Passed on as it is.
 
-    storeDir : str
+    storeDir : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QNetworkAccessManager::enableStrictTransportSecurityStore(bool
     #      enabled, const QString &storeDir)
@@ -1473,7 +1473,7 @@ class QNetworkAccessManager(QObject):
     port : int
       Passed on as it is. May be left out, as in Qt: it is then 443.
 
-    sslConfiguration : QSslConfiguration
+    sslConfiguration : Optional[QSslConfiguration]
       Passed on as a value: Qt reads the C++ QSslConfiguration, which stays
       Python's own. May be left out, as in Qt: what
       'QSslConfiguration.defaultConfiguration()' gives is then passed on.

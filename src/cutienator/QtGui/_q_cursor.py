@@ -69,7 +69,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCursor is created at the first use, not by 'QCursor(...)'.
+  - The C++ QCursor is created by 'QCursor(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -541,9 +543,9 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       hotY: int = -1,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCursor::QCursor(const QBitmap &bitmap,
-    const QBitmap &mask, int hotX, int hotY)', which is called at the first
-    use.
+    Calls Qt's 'QCursor::QCursor(const QBitmap &bitmap, const QBitmap &mask,
+    int hotX, int hotY)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcursor.html#QCursor
 
@@ -570,6 +572,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN7QCursorC1ERK7QBitmapS2_ii',
         self._valueOf(bitmap), self._valueOf(mask), hotX, hotY,
     ))
+    self._getUglySide()
 
   @overload(QPixmap)
   @overload(QPixmap, int)
@@ -581,8 +584,8 @@ class QCursor(CuteMixin, metaclass=MetaCute):
       hotY: int = -1,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCursor::QCursor(const QPixmap &pixmap,
-    int hotX, int hotY)', which is called at the first use.
+    Calls Qt's 'QCursor::QCursor(const QPixmap &pixmap, int hotX, int hotY)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcursor.html#QCursor
 
@@ -604,12 +607,13 @@ class QCursor(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN7QCursorC1ERK7QPixmapii',
         self._valueOf(pixmap), hotX, hotY,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, cursor: QCursor) -> None:
     """
-    Notes what was given, for Qt's 'QCursor::QCursor(const QCursor &cursor)',
-    which is called at the first use.
+    Calls Qt's 'QCursor::QCursor(const QCursor &cursor)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcursor.html#QCursor
 
@@ -624,6 +628,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QCursorC1ERKS_', self._valueOf(cursor),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -68,8 +68,9 @@ class QCoapRequest(QCoapMessage):
   What to expect
   --------------
 
-  - The C++ QCoapRequest is created at the first use, not by
-    'QCoapRequest(...)'.
+  - The C++ QCoapRequest is created by 'QCoapRequest(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -244,9 +245,9 @@ class QCoapRequest(QCoapMessage):
       proxyUrl: Optional[QUrl] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCoapRequest::QCoapRequest(const QUrl
-    &url, Type type, const QUrl &proxyUrl)', which is called at the first
-    use.
+    Calls Qt's 'QCoapRequest::QCoapRequest(const QUrl &url, Type type, const
+    QUrl &proxyUrl)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoaprequest.html#QCoapRequest
 
@@ -278,6 +279,7 @@ class QCoapRequest(QCoapMessage):
         'ritual_ZN12QCoapRequestC1ERK4QUrlN12QCoapMessage4TypeES2_',
         self._valueOf(url), type.value, self._valueOf(proxyUrl),
     ))
+    self._getUglySide()
 
   @overload(str)
   @overload(NoneType)
@@ -313,8 +315,8 @@ class QCoapRequest(QCoapMessage):
   @overload(THIS)
   def __init__(self, other: QCoapRequest) -> None:
     """
-    Notes what was given, for Qt's 'QCoapRequest::QCoapRequest(const
-    QCoapRequest &other)', which is called at the first use.
+    Calls Qt's 'QCoapRequest::QCoapRequest(const QCoapRequest &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcoaprequest.html#QCoapRequest
 
@@ -329,6 +331,7 @@ class QCoapRequest(QCoapMessage):
     self._noteCreation(QCoapRequest, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN12QCoapRequestC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

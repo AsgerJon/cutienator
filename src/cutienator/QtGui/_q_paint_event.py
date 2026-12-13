@@ -68,8 +68,8 @@ class QPaintEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QPaintEvent is created at the first use, not by
-    'QPaintEvent(...)'.
+  - The C++ QPaintEvent is created by 'QPaintEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -275,8 +275,8 @@ class QPaintEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QPaintEvent) -> None:
     """
-    Notes what was given, for Qt's 'QPaintEvent::QPaintEvent(const
-    QPaintEvent &a0)', which is called at the first use.
+    Calls Qt's 'QPaintEvent::QPaintEvent(const QPaintEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintevent.html#QPaintEvent
 
@@ -291,12 +291,13 @@ class QPaintEvent(QEvent):
     self._noteCreation(QPaintEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QPaintEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QRegion)
   def __init__(self, paintRegion: QRegion) -> None:
     """
-    Notes what was given, for Qt's 'QPaintEvent::QPaintEvent(const QRegion
-    &paintRegion)', which is called at the first use.
+    Calls Qt's 'QPaintEvent::QPaintEvent(const QRegion &paintRegion)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintevent.html#QPaintEvent
 
@@ -312,12 +313,13 @@ class QPaintEvent(QEvent):
         'QtGui', 'ritual_ZN11QPaintEventC1ERK7QRegion',
         self._valueOf(paintRegion),
     ))
+    self._getUglySide()
 
   @overload(QRect)
   def __init__(self, paintRect: QRect) -> None:
     """
-    Notes what was given, for Qt's 'QPaintEvent::QPaintEvent(const QRect
-    &paintRect)', which is called at the first use.
+    Calls Qt's 'QPaintEvent::QPaintEvent(const QRect &paintRect)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintevent.html#QPaintEvent
 
@@ -332,6 +334,7 @@ class QPaintEvent(QEvent):
         'QtGui', 'ritual_ZN11QPaintEventC1ERK5QRect',
         self._valueOf(paintRect),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -60,8 +60,8 @@ class QPlaceIdReply(QPlaceReply):
   What to expect
   --------------
 
-  - The C++ QPlaceIdReply is created at the first use, not by
-    'QPlaceIdReply(...)'.
+  - The C++ QPlaceIdReply is created by 'QPlaceIdReply(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -274,9 +274,8 @@ class QPlaceIdReply(QPlaceReply):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlaceIdReply::QPlaceIdReply(OperationType operationType, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QPlaceIdReply::QPlaceIdReply(OperationType operationType,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceidreply.html#QPlaceIdReply
 

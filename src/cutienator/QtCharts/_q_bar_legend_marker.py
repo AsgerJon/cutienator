@@ -67,8 +67,8 @@ class QBarLegendMarker(QLegendMarker):
   What to expect
   --------------
 
-  - The C++ QBarLegendMarker is created at the first use, not by
-    'QBarLegendMarker(...)'.
+  - The C++ QBarLegendMarker is created by 'QBarLegendMarker(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -220,10 +220,9 @@ class QBarLegendMarker(QLegendMarker):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QBarLegendMarker::QBarLegendMarker(QAbstractBarSeries *series, QBarSet
-    *barset, QLegend *legend, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QBarLegendMarker::QBarLegendMarker(QAbstractBarSeries
+    *series, QBarSet *barset, QLegend *legend, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbarlegendmarker.html#QBarLegendMarker

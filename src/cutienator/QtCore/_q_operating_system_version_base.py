@@ -602,9 +602,10 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOperatingSystemVersionBase) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOperatingSystemVersionBase::QOperatingSystemVersionBase(const
-    QOperatingSystemVersionBase &other)', which is called at the first use.
+    QOperatingSystemVersionBase &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoperatingsystemversionbase.html
@@ -622,6 +623,7 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN27QOperatingSystemVersionBaseC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

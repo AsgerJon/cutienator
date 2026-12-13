@@ -82,8 +82,9 @@ class QDomDocument(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomDocument is created at the first use, not by
-    'QDomDocument(...)'.
+  - The C++ QDomDocument is created by 'QDomDocument(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -142,8 +143,10 @@ class QDomDocument(QDomNode):
     What to expect
     --------------
 
-    - The C++ QDomDocument::ParseResult is created at the first use, not by
-      'QDomDocument::ParseResult(...)'.
+    - The C++ QDomDocument::ParseResult is created by
+      'QDomDocument::ParseResult(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -327,9 +330,9 @@ class QDomDocument(QDomNode):
     @overload(THIS)
     def __init__(self, other: QDomDocument.ParseResult) -> None:
       """
-      Notes what was given, for Qt's
-      'QDomDocument::ParseResult::ParseResult(const QDomDocument::ParseResult
-      &other)', which is called at the first use.
+      Calls Qt's 'QDomDocument::ParseResult::ParseResult(const
+      QDomDocument::ParseResult &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdomdocument-parseresult.html#ParseResult
@@ -347,6 +350,7 @@ class QDomDocument(QDomNode):
           'QtXml', 'ritual_ZN12QDomDocument11ParseResultC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1054,8 +1058,8 @@ class QDomDocument(QDomNode):
   @overload(QDomDocumentType)
   def __init__(self, doctype: QDomDocumentType) -> None:
     """
-    Notes what was given, for Qt's 'QDomDocument::QDomDocument(const
-    QDomDocumentType &doctype)', which is called at the first use.
+    Calls Qt's 'QDomDocument::QDomDocument(const QDomDocumentType &doctype)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#QDomDocument
 
@@ -1071,12 +1075,13 @@ class QDomDocument(QDomNode):
         'QtXml', 'ritual_ZN12QDomDocumentC1ERK16QDomDocumentType',
         self._valueOf(doctype),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, document: QDomDocument) -> None:
     """
-    Notes what was given, for Qt's 'QDomDocument::QDomDocument(const
-    QDomDocument &document)', which is called at the first use.
+    Calls Qt's 'QDomDocument::QDomDocument(const QDomDocument &document)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#QDomDocument
 
@@ -1091,6 +1096,7 @@ class QDomDocument(QDomNode):
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomDocumentC1ERKS_', self._valueOf(document),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

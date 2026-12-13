@@ -55,8 +55,9 @@ class QRadialGradient(QGradient):
   What to expect
   --------------
 
-  - The C++ QRadialGradient is created at the first use, not by
-    'QRadialGradient(...)'.
+  - The C++ QRadialGradient is created by 'QRadialGradient(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -339,9 +340,9 @@ class QRadialGradient(QGradient):
       focalPoint: QPointF,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QRadialGradient::QRadialGradient(const
-    QPointF &center, qreal radius, const QPointF &focalPoint)', which is
-    called at the first use.
+    Calls Qt's 'QRadialGradient::QRadialGradient(const QPointF &center, qreal
+    radius, const QPointF &focalPoint)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qradialgradient.html#QRadialGradient
@@ -366,6 +367,7 @@ class QRadialGradient(QGradient):
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFdS2_',
         self._valueOf(center), radius, self._valueOf(focalPoint),
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float, float)
   def __init__(
@@ -412,8 +414,8 @@ class QRadialGradient(QGradient):
   @overload(QPointF, float)
   def __init__(self, center: QPointF, radius: float) -> None:
     """
-    Notes what was given, for Qt's 'QRadialGradient::QRadialGradient(const
-    QPointF &center, qreal radius)', which is called at the first use.
+    Calls Qt's 'QRadialGradient::QRadialGradient(const QPointF &center, qreal
+    radius)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qradialgradient.html#QRadialGradient
@@ -433,6 +435,7 @@ class QRadialGradient(QGradient):
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFd',
         self._valueOf(center), radius,
     ))
+    self._getUglySide()
 
   @overload(float, float, float)
   def __init__(self, cx: float, cy: float, radius: float) -> None:
@@ -469,9 +472,9 @@ class QRadialGradient(QGradient):
       focalRadius: float,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QRadialGradient::QRadialGradient(const
-    QPointF &center, qreal centerRadius, const QPointF &focalPoint, qreal
-    focalRadius)', which is called at the first use.
+    Calls Qt's 'QRadialGradient::QRadialGradient(const QPointF &center, qreal
+    centerRadius, const QPointF &focalPoint, qreal focalRadius)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qradialgradient.html#QRadialGradient
@@ -500,6 +503,7 @@ class QRadialGradient(QGradient):
         self._valueOf(center), centerRadius, self._valueOf(focalPoint),
         focalRadius,
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float, float, float)
   def __init__(
@@ -550,8 +554,8 @@ class QRadialGradient(QGradient):
   @overload(THIS)
   def __init__(self, other: QRadialGradient) -> None:
     """
-    Notes what was given, for Qt's 'QRadialGradient::QRadialGradient(const
-    QRadialGradient &other)', which is called at the first use.
+    Calls Qt's 'QRadialGradient::QRadialGradient(const QRadialGradient
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qradialgradient.html#QRadialGradient
@@ -567,6 +571,7 @@ class QRadialGradient(QGradient):
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

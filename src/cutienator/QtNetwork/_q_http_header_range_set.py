@@ -264,9 +264,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHttpHeaderRangeSet) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpHeaderRangeSet::QHttpHeaderRangeSet(const QHttpHeaderRangeSet
-    &other)', which is called at the first use.
+    Calls Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(const
+    QHttpHeaderRangeSet &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpheaderrangeset.html#QHttpHeaderRangeSet
@@ -284,6 +284,7 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN19QHttpHeaderRangeSetC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

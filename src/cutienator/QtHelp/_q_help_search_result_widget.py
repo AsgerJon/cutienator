@@ -66,8 +66,8 @@ class QHelpSearchResultWidget(QWidget):
   What to expect
   --------------
 
-  - The C++ QHelpSearchResultWidget is created at the first use, not by
-    'QHelpSearchResultWidget(...)'.
+  - The C++ QHelpSearchResultWidget is created by
+    'QHelpSearchResultWidget(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C

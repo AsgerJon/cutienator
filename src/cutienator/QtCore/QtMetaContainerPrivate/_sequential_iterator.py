@@ -20,7 +20,6 @@ from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator
-
   from .. import QVariant
 
 
@@ -218,10 +217,6 @@ class SequentialIterator(CuteMixin, metaclass=MetaCute):
     #  'CuteMixin._standOn'.
     self._standOn(*(other.__stands_on__ or ()))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _walkEnd(self) -> SequentialIterator:
     """
     Gives a SequentialIterator at the end of the
@@ -242,6 +237,10 @@ class SequentialIterator(CuteMixin, metaclass=MetaCute):
     no QtMetaContainerPrivate.Sequence Python made, so the end of its walk
     is not known."""
     raise RuntimeError(' '.join(infoSpec.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -67,8 +67,9 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QLevelOfDetailBoundingSphere is created at the first
-    use, not by 'Qt3DRender::QLevelOfDetailBoundingSphere(...)'.
+  - The C++ Qt3DRender::QLevelOfDetailBoundingSphere is created by
+    'Qt3DRender::QLevelOfDetailBoundingSphere(...)' at once, as C++ creates
+    it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -260,9 +261,10 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
       radius: float = 1.0,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DRender::QLevelOfDetailBoundingSphere::QLevelOfDetailBoundingSphere(
-    QVector3D center, float radius)', which is called at the first use.
+    QVector3D center, float radius)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qlevelofdetailboundingsphere.html
@@ -289,14 +291,15 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
             '3Df',
             self._valueOf(center), radius,
         ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailBoundingSphere) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DRender::QLevelOfDetailBoundingSphere::QLevelOfDetailBoundingSphere(
-    const QLevelOfDetailBoundingSphere &other)', which is called at the first
-    use.
+    const QLevelOfDetailBoundingSphere &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qlevelofdetailboundingsphere.html
@@ -317,6 +320,7 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
             'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1ERKS0_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

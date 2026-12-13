@@ -14,12 +14,16 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from .. import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextureData(CuteMixin, metaclass=MetaCute):
@@ -778,9 +782,9 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QTextureData) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QTextureData::QTextureData(const Qt3DRender::QTextureData
-    &other)', which is called at the first use.
+    Calls Qt's 'Qt3DRender::QTextureData::QTextureData(const
+    Qt3DRender::QTextureData &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qtexturedata.html#QTextureData
@@ -798,6 +802,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
         'Qt3DRender', 'ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

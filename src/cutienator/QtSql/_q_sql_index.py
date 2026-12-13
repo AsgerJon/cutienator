@@ -17,6 +17,8 @@ from ..occult import Rituals
 from . import QSqlRecord
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QSqlField
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -65,7 +67,9 @@ class QSqlIndex(QSqlRecord):
   What to expect
   --------------
 
-  - The C++ QSqlIndex is created at the first use, not by 'QSqlIndex(...)'.
+  - The C++ QSqlIndex is created by 'QSqlIndex(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -232,7 +236,11 @@ class QSqlIndex(QSqlRecord):
   @overload()
   @overload(str)
   @overload(str, str)
-  def __init__(self, cursorName: str = '', name: str = '') -> None:
+  def __init__(
+      self,
+      cursorName: Optional[str] = None,
+      name: Optional[str] = None,
+  ) -> None:
     """
     Notes what was given, for Qt's 'QSqlIndex::QSqlIndex(const QString
     &cursorName, const QString &name)', which is called at the first use.
@@ -242,13 +250,15 @@ class QSqlIndex(QSqlRecord):
     Parameters
     ----------
 
-    cursorName : str
+    cursorName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QSqlIndex::QSqlIndex(const QString &cursorName, const QString &name)
     self._noteCreation(QSqlIndex, lambda: Rituals.callFrom(
@@ -258,8 +268,8 @@ class QSqlIndex(QSqlRecord):
   @overload(THIS)
   def __init__(self, other: QSqlIndex) -> None:
     """
-    Notes what was given, for Qt's 'QSqlIndex::QSqlIndex(const QSqlIndex
-    &other)', which is called at the first use.
+    Calls Qt's 'QSqlIndex::QSqlIndex(const QSqlIndex &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlindex.html#QSqlIndex
 
@@ -274,6 +284,7 @@ class QSqlIndex(QSqlRecord):
     self._noteCreation(QSqlIndex, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlIndexC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

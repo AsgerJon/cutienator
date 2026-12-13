@@ -516,9 +516,10 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaApplicationDescription) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaApplicationDescription::QOpcUaApplicationDescription(const
-    QOpcUaApplicationDescription &a0)', which is called at the first use.
+    QOpcUaApplicationDescription &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaapplicationdescription.html
@@ -537,6 +538,7 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
             'QtOpcUa', 'ritual_ZN28QOpcUaApplicationDescriptionC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

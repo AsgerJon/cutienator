@@ -789,8 +789,8 @@ class QWaylandOutput(QWaylandObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QWaylandOutput::QWaylandOutput()', which
-    is called at the first use.
+    Calls Qt's 'QWaylandOutput::QWaylandOutput()' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#QWaylandOutput
     """
@@ -809,9 +809,9 @@ class QWaylandOutput(QWaylandObject):
       window: Optional[QWindow],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandOutput::QWaylandOutput(QWaylandCompositor *compositor, QWindow
-    *window)', which is called at the first use.
+    Calls Qt's 'QWaylandOutput::QWaylandOutput(QWaylandCompositor
+    *compositor, QWindow *window)' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#QWaylandOutput
 

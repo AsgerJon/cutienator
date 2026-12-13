@@ -73,8 +73,8 @@ class QQmlContext(QObject):
   What to expect
   --------------
 
-  - The C++ QQmlContext is created at the first use, not by
-    'QQmlContext(...)'.
+  - The C++ QQmlContext is created by 'QQmlContext(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -117,8 +117,10 @@ class QQmlContext(QObject):
     What to expect
     --------------
 
-    - The C++ QQmlContext::PropertyPair is created at the first use, not by
-      'QQmlContext::PropertyPair(...)'.
+    - The C++ QQmlContext::PropertyPair is created by
+      'QQmlContext::PropertyPair(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -264,9 +266,9 @@ class QQmlContext(QObject):
     @overload(THIS)
     def __init__(self, other: QQmlContext.PropertyPair) -> None:
       """
-      Notes what was given, for Qt's
-      'QQmlContext::PropertyPair::PropertyPair(const
-      QQmlContext::PropertyPair &other)', which is called at the first use.
+      Calls Qt's 'QQmlContext::PropertyPair::PropertyPair(const
+      QQmlContext::PropertyPair &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qqmlcontext-propertypair.html#PropertyPair
@@ -284,6 +286,7 @@ class QQmlContext(QObject):
           'QtQml', 'ritual_ZN11QQmlContext12PropertyPairC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -842,8 +845,8 @@ class QQmlContext(QObject):
       objParent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlContext::QQmlContext(QQmlEngine
-    *parent, QObject *objParent)', which is called at the first use.
+    Calls Qt's 'QQmlContext::QQmlContext(QQmlEngine *parent, QObject
+    *objParent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlcontext.html#QQmlContext
 
@@ -873,8 +876,8 @@ class QQmlContext(QObject):
       objParent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlContext::QQmlContext(QQmlContext
-    *parent, QObject *objParent)', which is called at the first use.
+    Calls Qt's 'QQmlContext::QQmlContext(QQmlContext *parent, QObject
+    *objParent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlcontext.html#QQmlContext
 

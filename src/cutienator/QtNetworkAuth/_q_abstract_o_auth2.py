@@ -843,9 +843,8 @@ class QAbstractOAuth2(QAbstractOAuth):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QAbstractOAuth2::QAbstractOAuth2(QNetworkAccessManager *manager, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QAbstractOAuth2::QAbstractOAuth2(QNetworkAccessManager
+    *manager, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauth2.html#QAbstractOAuth2
@@ -874,8 +873,8 @@ class QAbstractOAuth2(QAbstractOAuth):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QAbstractOAuth2::QAbstractOAuth2(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QAbstractOAuth2::QAbstractOAuth2(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractoauth2.html#QAbstractOAuth2

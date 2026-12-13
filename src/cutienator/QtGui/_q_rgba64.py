@@ -494,8 +494,8 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QRgba64) -> None:
     """
-    Notes what was given, for Qt's 'QRgba64::QRgba64(const QRgba64 &other)',
-    which is called at the first use.
+    Calls Qt's 'QRgba64::QRgba64(const QRgba64 &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#QRgba64
 
@@ -510,6 +510,7 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRgba64, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QRgba64C1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

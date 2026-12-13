@@ -292,10 +292,9 @@ class Association(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: Association) -> None:
     """
-    Notes what was given, for Qt's
-    'QtMetaContainerPrivate::Association::Association(const
-    QtMetaContainerPrivate::Association &other)', which is called at the
-    first use.
+    Calls Qt's 'QtMetaContainerPrivate::Association::Association(const
+    QtMetaContainerPrivate::Association &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html
@@ -313,6 +312,7 @@ class Association(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN22QtMetaContainerPrivate11AssociationC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QMetaAssociation, QMetaType, object)
   def __init__(
@@ -322,10 +322,9 @@ class Association(CuteMixin, metaclass=MetaCute):
       iterable: object,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QtMetaContainerPrivate::Association::Association(const QMetaAssociation
-    &metaAssociation, QMetaType metaType, void *iterable)', which is called
-    at the first use.
+    Calls Qt's 'QtMetaContainerPrivate::Association::Association(const
+    QMetaAssociation &metaAssociation, QMetaType metaType, void *iterable)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html
@@ -358,6 +357,7 @@ class Association(CuteMixin, metaclass=MetaCute):
         'ion9QMetaTypePv',
         self._valueOf(metaAssociation), self._valueOf(metaType), iterable[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

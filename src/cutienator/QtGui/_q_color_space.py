@@ -22,6 +22,8 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QByteArray, QDebug, QPointF
   from . import QColorTransform
 else:
@@ -431,9 +433,9 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QColorSpace.PrimaryPoints) -> None:
       """
-      Notes what was given, for Qt's
-      'QColorSpace::PrimaryPoints::PrimaryPoints(const
-      QColorSpace::PrimaryPoints &other)', which is called at the first use.
+      Calls Qt's 'QColorSpace::PrimaryPoints::PrimaryPoints(const
+      QColorSpace::PrimaryPoints &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcolorspace-primarypoints.html#PrimaryPoints
@@ -451,6 +453,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN11QColorSpace13PrimaryPointsC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1316,9 +1319,9 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       gamma: float = 0.0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(QPointF
-    whitePoint, TransferFunction transferFunction, float gamma)', which is
-    called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(QPointF whitePoint, TransferFunction
+    transferFunction, float gamma)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1341,6 +1344,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN11QColorSpaceC1E7QPointFNS_16TransferFunctionEf',
         self._valueOf(whitePoint), transferFunction.value, gamma,
     ))
+    self._getUglySide()
 
   @overload(QPointF, QList['quint16'])
   def __init__(
@@ -1349,9 +1353,9 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       transferFunctionTable: QList['quint16'],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(QPointF
-    whitePoint, const QList<uint16_t> &transferFunctionTable)', which is
-    called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(QPointF whitePoint, const
+    QList<uint16_t> &transferFunctionTable)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1373,6 +1377,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN11QColorSpaceC1E7QPointFRK5QListItE',
         self._valueOf(whitePoint), self._valueOf(transferFunctionTable),
     ))
+    self._getUglySide()
 
   @overload(Primaries, TransferFunction)
   @overload(Primaries, TransferFunction, float)
@@ -1439,9 +1444,9 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       transferFunctionTable: QList['quint16'],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(Primaries
-    primaries, const QList<uint16_t> &transferFunctionTable)', which is
-    called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(Primaries primaries, const
+    QList<uint16_t> &transferFunctionTable)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1462,6 +1467,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN11QColorSpaceC1ENS_9PrimariesERK5QListItE',
         primaries.value, self._valueOf(transferFunctionTable),
     ))
+    self._getUglySide()
 
   @overload(QPointF, QPointF, QPointF, QPointF, TransferFunction)
   @overload(QPointF, QPointF, QPointF, QPointF, TransferFunction, float)
@@ -1475,10 +1481,10 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       gamma: float = 0.0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const QPointF
-    &whitePoint, const QPointF &redPoint, const QPointF &greenPoint, const
-    QPointF &bluePoint, TransferFunction transferFunction, float gamma)',
-    which is called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const
+    QPointF &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    TransferFunction transferFunction, float gamma)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1518,6 +1524,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         self._valueOf(greenPoint), self._valueOf(bluePoint),
         transferFunction.value, gamma,
     ))
+    self._getUglySide()
 
   @overload(PrimaryPoints, TransferFunction)
   @overload(PrimaryPoints, TransferFunction, float)
@@ -1528,9 +1535,9 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       gamma: float = 0.0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const
-    PrimaryPoints &primaryPoints, TransferFunction transferFunction, float
-    gamma)', which is called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(const PrimaryPoints &primaryPoints,
+    TransferFunction transferFunction, float gamma)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1555,6 +1562,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         'nEf',
         self._valueOf(primaryPoints), transferFunction.value, gamma,
     ))
+    self._getUglySide()
 
   @overload(QPointF, QPointF, QPointF, QPointF, QList['quint16'])
   def __init__(
@@ -1566,10 +1574,10 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       transferFunctionTable: QList['quint16'],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const QPointF
-    &whitePoint, const QPointF &redPoint, const QPointF &greenPoint, const
-    QPointF &bluePoint, const QList<uint16_t> &transferFunctionTable)', which
-    is called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const
+    QPointF &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    const QList<uint16_t> &transferFunctionTable)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1606,6 +1614,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         self._valueOf(greenPoint), self._valueOf(bluePoint),
         self._valueOf(transferFunctionTable),
     ))
+    self._getUglySide()
 
   @overload(
       QPointF, QPointF, QPointF, QPointF, QList['quint16'], QList['quint16'],
@@ -1622,11 +1631,12 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       blueTransferFunctionTable: QList['quint16'],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const QPointF
-    &whitePoint, const QPointF &redPoint, const QPointF &greenPoint, const
-    QPointF &bluePoint, const QList<uint16_t> &redTransferFunctionTable,
-    const QList<uint16_t> &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)', which is called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const
+    QPointF &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    const QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
+    &greenTransferFunctionTable, const QList<uint16_t>
+    &blueTransferFunctionTable)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1678,12 +1688,13 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         self._valueOf(greenTransferFunctionTable),
         self._valueOf(blueTransferFunctionTable),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, colorSpace: QColorSpace) -> None:
     """
-    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const
-    QColorSpace &colorSpace)', which is called at the first use.
+    Calls Qt's 'QColorSpace::QColorSpace(const QColorSpace &colorSpace)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
 
@@ -1698,6 +1709,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1ERKS_', self._valueOf(colorSpace),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

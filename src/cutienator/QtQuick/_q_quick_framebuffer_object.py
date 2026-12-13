@@ -453,6 +453,12 @@ class QQuickFramebufferObject(QQuickItem):
       'textureFollowsItemSizeChanged', 'mirrorVerticallyChanged',
   )
 
+  #  What C++ makes a QQuickFramebufferObject of, unasked, where a
+  #  QQuickFramebufferObject is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickFramebufferObject is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickFramebufferObject Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'. Written by hand on 2026-12-12, with the Cute++

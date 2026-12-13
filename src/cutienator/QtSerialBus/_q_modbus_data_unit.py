@@ -45,8 +45,9 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QModbusDataUnit is created at the first use, not by
-    'QModbusDataUnit(...)'.
+  - The C++ QModbusDataUnit is created by 'QModbusDataUnit(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -385,9 +386,9 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
       newValues: QList['quint16'],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QModbusDataUnit::QModbusDataUnit(RegisterType type, int newStartAddress,
-    const QList<quint16> &newValues)', which is called at the first use.
+    Calls Qt's 'QModbusDataUnit::QModbusDataUnit(RegisterType type, int
+    newStartAddress, const QList<quint16> &newValues)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusdataunit.html#QModbusDataUnit
@@ -413,12 +414,13 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEiRK5QListItE',
         type.value, newStartAddress, self._valueOf(newValues),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QModbusDataUnit) -> None:
     """
-    Notes what was given, for Qt's 'QModbusDataUnit::QModbusDataUnit(const
-    QModbusDataUnit &other)', which is called at the first use.
+    Calls Qt's 'QModbusDataUnit::QModbusDataUnit(const QModbusDataUnit
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodbusdataunit.html#QModbusDataUnit
@@ -435,6 +437,7 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
         'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

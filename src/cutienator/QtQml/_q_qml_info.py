@@ -457,8 +457,8 @@ class QQmlInfo(QDebug):
   @overload(THIS)
   def __init__(self, a0: QQmlInfo) -> None:
     """
-    Notes what was given, for Qt's 'QQmlInfo::QQmlInfo(const QQmlInfo &a0)',
-    which is called at the first use.
+    Calls Qt's 'QQmlInfo::QQmlInfo(const QQmlInfo &a0)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#QQmlInfo
 
@@ -473,6 +473,7 @@ class QQmlInfo(QDebug):
     self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

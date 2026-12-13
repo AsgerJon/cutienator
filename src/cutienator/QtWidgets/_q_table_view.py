@@ -95,7 +95,8 @@ class QTableView(QAbstractItemView):
   What to expect
   --------------
 
-  - The C++ QTableView is created at the first use, not by 'QTableView(...)'.
+  - The C++ QTableView is created by 'QTableView(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1054,8 +1055,8 @@ class QTableView(QAbstractItemView):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTableView::QTableView(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QTableView::QTableView(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtableview.html#QTableView
 

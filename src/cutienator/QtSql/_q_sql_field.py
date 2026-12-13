@@ -70,7 +70,9 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSqlField is created at the first use, not by 'QSqlField(...)'.
+  - The C++ QSqlField is created by 'QSqlField(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -638,31 +640,33 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
   @overload(str, QMetaType, str)
   def __init__(
       self,
-      fieldName: str = '',
+      fieldName: Optional[str] = None,
       type: Optional[QMetaType] = None,
-      tableName: str = '',
+      tableName: Optional[str] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSqlField::QSqlField(const QString
-    &fieldName, QMetaType type, const QString &tableName)', which is called
-    at the first use.
+    Calls Qt's 'QSqlField::QSqlField(const QString &fieldName, QMetaType
+    type, const QString &tableName)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlfield.html#QSqlField
 
     Parameters
     ----------
 
-    fieldName : str
+    fieldName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     type : Optional[QMetaType]
       Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
       own. May be left out, as in Qt: a new 'QMetaType()' is then passed on.
 
-    tableName : str
+    tableName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QSqlField::QSqlField(const QString &fieldName, QMetaType type, const
     #      QString &tableName)
@@ -673,12 +677,13 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
         'QtSql', 'ritual_ZN9QSqlFieldC1ERK7QString9QMetaTypeS2_',
         fieldName, self._valueOf(type), tableName,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QSqlField) -> None:
     """
-    Notes what was given, for Qt's 'QSqlField::QSqlField(const QSqlField
-    &other)', which is called at the first use.
+    Calls Qt's 'QSqlField::QSqlField(const QSqlField &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlfield.html#QSqlField
 
@@ -693,6 +698,7 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlField, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlFieldC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(str, QVariant.Type)
   @overload(str, QVariant.Type, str)
@@ -700,7 +706,7 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
       self,
       fieldName: str,
       type: QVariant.Type,
-      tableName: str = '',
+      tableName: Optional[str] = None,
   ) -> None:
     """
     Notes what was given, for Qt's 'QSqlField::QSqlField(const QString
@@ -718,9 +724,10 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     type : QVariant.Type
       Passed on as its number.
 
-    tableName : str
+    tableName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QSqlField::QSqlField(const QString &fieldName, QVariant::Type type,
     #      const QString &tableName)

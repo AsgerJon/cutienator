@@ -61,6 +61,8 @@
     "ritual_ZN16QWaylandKeyboard18repeatDelayChangedEj": [
       "nothing", "address", "unsigned int"
     ],
+    "ritual_take_QWaylandKeyboard": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandKeyboard": ["address"],
     "ritual_own_ZN16QWaylandKeyboard8setFocusEP15QWaylandSurface": [
       "nothing", "address", "address"
     ],

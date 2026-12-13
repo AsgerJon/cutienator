@@ -75,7 +75,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QFileInfo is created at the first use, not by 'QFileInfo(...)'.
+  - The C++ QFileInfo is created by 'QFileInfo(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1275,8 +1277,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   @overload(QFileDevice)
   def __init__(self, file: QFileDevice) -> None:
     """
-    Notes what was given, for Qt's 'QFileInfo::QFileInfo(const QFileDevice
-    &file)', which is called at the first use.
+    Calls Qt's 'QFileInfo::QFileInfo(const QFileDevice &file)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#QFileInfo
 
@@ -1292,12 +1294,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QFileInfoC1ERK11QFileDevice',
         self._addressOf(file),
     ))
+    self._getUglySide()
 
   @overload(QDir, str)
   def __init__(self, dir: QDir, file: str) -> None:
     """
-    Notes what was given, for Qt's 'QFileInfo::QFileInfo(const QDir &dir,
-    const QString &file)', which is called at the first use.
+    Calls Qt's 'QFileInfo::QFileInfo(const QDir &dir, const QString &file)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#QFileInfo
 
@@ -1315,12 +1318,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QFileInfoC1ERK4QDirRK7QString',
         self._valueOf(dir), file,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, fileinfo: QFileInfo) -> None:
     """
-    Notes what was given, for Qt's 'QFileInfo::QFileInfo(const QFileInfo
-    &fileinfo)', which is called at the first use.
+    Calls Qt's 'QFileInfo::QFileInfo(const QFileInfo &fileinfo)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#QFileInfo
 
@@ -1335,6 +1339,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1ERKS_', self._valueOf(fileinfo),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -70,8 +70,8 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNetworkCookie is created at the first use, not by
-    'QNetworkCookie(...)'.
+  - The C++ QNetworkCookie is created by 'QNetworkCookie(...)' at once, as
+    C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -590,9 +590,9 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
       value: Optional[QByteArray] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkCookie::QNetworkCookie(const
-    QByteArray &name, const QByteArray &value)', which is called at the first
-    use.
+    Calls Qt's 'QNetworkCookie::QNetworkCookie(const QByteArray &name, const
+    QByteArray &value)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkcookie.html#QNetworkCookie
 
@@ -619,12 +619,13 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN14QNetworkCookieC1ERK10QByteArrayS2_',
         self._valueOf(name), self._valueOf(value),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QNetworkCookie) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkCookie::QNetworkCookie(const
-    QNetworkCookie &other)', which is called at the first use.
+    Calls Qt's 'QNetworkCookie::QNetworkCookie(const QNetworkCookie &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qnetworkcookie.html#QNetworkCookie
 
@@ -640,6 +641,7 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN14QNetworkCookieC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

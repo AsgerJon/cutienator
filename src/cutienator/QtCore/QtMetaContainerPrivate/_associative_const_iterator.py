@@ -20,7 +20,6 @@ from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator
-
   from .. import QVariant
 
 
@@ -268,10 +267,6 @@ class AssociativeConstIterator(CuteMixin, metaclass=MetaCute):
     #  'CuteMixin._standOn'.
     self._standOn(*(other.__stands_on__ or ()))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _walkEnd(self) -> AssociativeConstIterator:
     """Gives an AssociativeConstIterator at the end of the Association
     this one stands on, its 'constEnd', for '__iter__'. Written by hand on
@@ -290,6 +285,10 @@ class AssociativeConstIterator(CuteMixin, metaclass=MetaCute):
     came from no QtMetaContainerPrivate.Association Python made, so the
     end of its walk is not known."""
     raise RuntimeError(' '.join(infoSpec.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -352,8 +352,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QRandomGenerator) -> None:
     """
-    Notes what was given, for Qt's 'QRandomGenerator::QRandomGenerator(const
-    QRandomGenerator &other)', which is called at the first use.
+    Calls Qt's 'QRandomGenerator::QRandomGenerator(const QRandomGenerator
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator.html#QRandomGenerator
@@ -369,12 +369,14 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QRandomGeneratorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(object, int)
   def __init__(self, seedBuffer: object, len: int) -> None:
     """
-    Notes what was given, for Qt's 'QRandomGenerator::QRandomGenerator(const
-    quint32 *seedBuffer, qsizetype len)', which is called at the first use.
+    Calls Qt's 'QRandomGenerator::QRandomGenerator(const quint32 *seedBuffer,
+    qsizetype len)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator.html#QRandomGenerator
@@ -398,12 +400,14 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QRandomGeneratorC1EPKjx', seedBuffer[0], len,
     ))
+    self._getUglySide()
 
   @overload(object, object)
   def __init__(self, begin: object, end: object) -> None:
     """
-    Notes what was given, for Qt's 'QRandomGenerator::QRandomGenerator(const
-    quint32 *begin, const quint32 *end)', which is called at the first use.
+    Calls Qt's 'QRandomGenerator::QRandomGenerator(const quint32 *begin,
+    const quint32 *end)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrandomgenerator.html#QRandomGenerator
@@ -432,6 +436,7 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QRandomGeneratorC1EPKjS1_', begin[0], end[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

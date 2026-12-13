@@ -56,8 +56,10 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpenGLFramebufferObjectFormat is created at the first use, not
-    by 'QOpenGLFramebufferObjectFormat(...)'.
+  - The C++ QOpenGLFramebufferObjectFormat is created by
+    'QOpenGLFramebufferObjectFormat(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -392,10 +394,10 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpenGLFramebufferObjectFormat) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpenGLFramebufferObjectFormat::QOpenGLFramebufferObjectFormat(const
-    QOpenGLFramebufferObjectFormat &other)', which is called at the first
-    use.
+    QOpenGLFramebufferObjectFormat &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglframebufferobjectformat.html
@@ -414,6 +416,7 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
             'QtOpenGL', 'ritual_ZN30QOpenGLFramebufferObjectFormatC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -66,8 +66,8 @@ class QVideoFrameInput(QObject):
   What to expect
   --------------
 
-  - The C++ QVideoFrameInput is created at the first use, not by
-    'QVideoFrameInput(...)'.
+  - The C++ QVideoFrameInput is created by 'QVideoFrameInput(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -235,9 +235,8 @@ class QVideoFrameInput(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QVideoFrameInput::QVideoFrameInput(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QVideoFrameInput::QVideoFrameInput(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvideoframeinput.html#QVideoFrameInput
@@ -264,9 +263,8 @@ class QVideoFrameInput(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QVideoFrameInput::QVideoFrameInput(const
-    QVideoFrameFormat &format, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QVideoFrameInput::QVideoFrameInput(const QVideoFrameFormat
+    &format, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvideoframeinput.html#QVideoFrameInput

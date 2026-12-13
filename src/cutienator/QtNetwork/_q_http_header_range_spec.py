@@ -62,8 +62,9 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QHttpHeaderRangeSpec is created at the first use, not by
-    'QHttpHeaderRangeSpec(...)'.
+  - The C++ QHttpHeaderRangeSpec is created by 'QHttpHeaderRangeSpec(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -293,9 +294,9 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHttpHeaderRangeSpec) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpHeaderRangeSpec::QHttpHeaderRangeSpec(const QHttpHeaderRangeSpec
-    &other)', which is called at the first use.
+    Calls Qt's 'QHttpHeaderRangeSpec::QHttpHeaderRangeSpec(const
+    QHttpHeaderRangeSpec &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpheaderrangespec.html#QHttpHeaderRangeSpec
@@ -313,6 +314,7 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN20QHttpHeaderRangeSpecC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

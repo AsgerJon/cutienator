@@ -63,8 +63,8 @@ class QScrollEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QScrollEvent is created at the first use, not by
-    'QScrollEvent(...)'.
+  - The C++ QScrollEvent is created by 'QScrollEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -226,8 +226,8 @@ class QScrollEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QScrollEvent) -> None:
     """
-    Notes what was given, for Qt's 'QScrollEvent::QScrollEvent(const
-    QScrollEvent &a0)', which is called at the first use.
+    Calls Qt's 'QScrollEvent::QScrollEvent(const QScrollEvent &a0)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qscrollevent.html#QScrollEvent
 
@@ -242,6 +242,7 @@ class QScrollEvent(QEvent):
     self._noteCreation(QScrollEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QScrollEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QPointF, QPointF, ScrollState)
   def __init__(
@@ -251,9 +252,9 @@ class QScrollEvent(QEvent):
       scrollState: ScrollState,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QScrollEvent::QScrollEvent(const QPointF
-    &contentPos, const QPointF &overshoot, ScrollState scrollState)', which
-    is called at the first use.
+    Calls Qt's 'QScrollEvent::QScrollEvent(const QPointF &contentPos, const
+    QPointF &overshoot, ScrollState scrollState)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qscrollevent.html#QScrollEvent
 
@@ -278,6 +279,7 @@ class QScrollEvent(QEvent):
         self._valueOf(contentPos), self._valueOf(overshoot),
         scrollState.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

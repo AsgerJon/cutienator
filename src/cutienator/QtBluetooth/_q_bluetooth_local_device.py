@@ -70,8 +70,8 @@ class QBluetoothLocalDevice(QObject):
   What to expect
   --------------
 
-  - The C++ QBluetoothLocalDevice is created at the first use, not by
-    'QBluetoothLocalDevice(...)'.
+  - The C++ QBluetoothLocalDevice is created by 'QBluetoothLocalDevice(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -401,9 +401,8 @@ class QBluetoothLocalDevice(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothLocalDevice::QBluetoothLocalDevice(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QBluetoothLocalDevice::QBluetoothLocalDevice(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothlocaldevice.html#QBluetoothLocalDevice
@@ -430,9 +429,9 @@ class QBluetoothLocalDevice(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothLocalDevice::QBluetoothLocalDevice(const QBluetoothAddress
-    &address, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QBluetoothLocalDevice::QBluetoothLocalDevice(const
+    QBluetoothAddress &address, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothlocaldevice.html#QBluetoothLocalDevice

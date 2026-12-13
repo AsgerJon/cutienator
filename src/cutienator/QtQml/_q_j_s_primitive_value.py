@@ -760,9 +760,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   @overload(QJSPrimitiveUndefined)
   def __init__(self, undefined: QJSPrimitiveUndefined) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSPrimitiveValue::QJSPrimitiveValue(QJSPrimitiveUndefined undefined)',
-    which is called at the first use.
+    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(QJSPrimitiveUndefined
+    undefined)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -779,13 +779,13 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E21QJSPrimitiveUndefined',
         self._valueOf(undefined),
     ))
+    self._getUglySide()
 
   @overload(QJSPrimitiveNull)
   def __init__(self, null: QJSPrimitiveNull) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSPrimitiveValue::QJSPrimitiveValue(QJSPrimitiveNull null)', which is
-    called at the first use.
+    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(QJSPrimitiveNull null)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -802,6 +802,7 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E16QJSPrimitiveNull',
         self._valueOf(null),
     ))
+    self._getUglySide()
 
   @overload(bool)
   def __init__(self, value: bool) -> None:
@@ -888,9 +889,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   @overload(QMetaType)
   def __init__(self, type: QMetaType) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSPrimitiveValue::QJSPrimitiveValue(QMetaType type)', which is called
-    at the first use.
+    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(QMetaType type)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -907,13 +907,13 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E9QMetaType',
         self._valueOf(type),
     ))
+    self._getUglySide()
 
   @overload(QVariant)
   def __init__(self, variant: QVariant) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSPrimitiveValue::QJSPrimitiveValue(const QVariant &variant)', which is
-    called at the first use.
+    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(const QVariant
+    &variant)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -930,13 +930,13 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1ERK8QVariant',
         self._valueOf(variant),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QJSPrimitiveValue) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSPrimitiveValue::QJSPrimitiveValue(const QJSPrimitiveValue &other)',
-    which is called at the first use.
+    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(const QJSPrimitiveValue
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -952,13 +952,14 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QMetaType, object)
   def __init__(self, type: QMetaType, value: object) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type, const void
-    *value)', which is called at the first use.
+    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type,
+    const void *value)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -983,6 +984,7 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E9QMetaTypePKv',
         self._valueOf(type), value[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1019,6 +1021,28 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  void *QJSPrimitiveValue::data()
     return self.uglySide.call('ritual_ZN17QJSPrimitiveValue4dataEv')
+
+  @staticmethod
+  def operate(*__, **_) -> Never:
+    """
+    Qt's 'QJSPrimitiveValue::operate': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJSPrimitiveValue.operate' has no cute function yet. Qt's "
+        "'QJSPrimitiveValue::operate': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def operateOnIntegers(*__, **_) -> Never:
+    """
+    Qt's 'QJSPrimitiveValue::operateOnIntegers': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QJSPrimitiveValue.operateOnIntegers' has no cute function yet. "
+        "Qt's 'QJSPrimitiveValue::operateOnIntegers': a template: a pattern "
+        "and no single function.")
 
   def to(self, type: QJSPrimitiveValue.Type) -> QJSPrimitiveValue:
     """

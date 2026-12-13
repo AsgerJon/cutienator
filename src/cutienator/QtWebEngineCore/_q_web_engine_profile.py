@@ -1279,9 +1279,8 @@ class QWebEngineProfile(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineProfile::QWebEngineProfile(QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QWebEngineProfile::QWebEngineProfile(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineprofile.html#QWebEngineProfile
@@ -1304,9 +1303,8 @@ class QWebEngineProfile(QObject):
   @overload(str, NoneType)
   def __init__(self, name: str, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineProfile::QWebEngineProfile(const QString &name, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWebEngineProfile::QWebEngineProfile(const QString &name,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineprofile.html#QWebEngineProfile

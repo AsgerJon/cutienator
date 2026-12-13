@@ -118,9 +118,7 @@ to fix' below, of each gap row in the tables after it.
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |     13 | hand work for 7; 6 deferred (HTTP) |
 | P3  | fault     | QDomNodeList begin/end name a class that does not exist     |      6 | hand work |
-| P4  | fault     | QPaintEngineState and QTextItem made of nothing end the program |  4 | hand work: refuse making them |
-| P5  | fault     | Rituals that hold a 'std::unique_ptr' whole where the class file takes its object | 5 | by hand in 2 ritual files, then Summon of QtNetwork and QtGrpc |
-| P6  | fault     | Programs that end badly as Python goes (QThread, 2 Qt3D windows) |  3 | QThread: a running thread is held (built 2026-12-13); what is left is 'exec'/'run' on two QThreads never started, whether C++ ends too not checked; Qt3D windows: not known |
+| P6  | fault     | Programs that end badly as Python goes (the 2 Qt3D windows) |  2 | not known; one of the two ends well in some runs; QThread is done |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
@@ -157,10 +155,12 @@ to fix' below, of each gap row in the tables after it.
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 31 | hand work, file by file |
-| P62 | fault     | Classes with no Cute++ class for a destructor read as private |     35 | tooling mended 2026-12-13; the next finishing class run and Summon |
+| P62 | fault     | Classes with no Cute++ class for a destructor read as private |      8 | 27 of the 35 done 2026-12-13; 8 by hand |
 | P63 | gap       | QtWaylandCompositorQtShell: 4 stand-ins, the road half built |      4 | RitualGenerator for the 4 classes, then Summon of the part |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |     11 | hand work |
-| P80 | fault     | Class files behind ClassText since 2026-12-12               | not counted | the next full class run |
+| P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | the tooling: an incomplete type in what RitualGenerator would write |
+| P83 | fault     | Copies Qt removes twice (QXmlInputSource, Qt3DRender's QTextureData) | 2 | hand work: refuse the copy in Python |
+| P84 | test      | The D-Bus receiver test fails on his PC, on the committed source too |  1 | not known; skipped on gcheap, which has no session bus |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P67 | fault     | QtCharts and QtGraphs share names in one process            |   ~490 | mine to solve (his word of 2026-11-24); needs trials with Summon on gcheap |
@@ -169,9 +169,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 
 In all: 119 gaps in 16 rows, and 51 problems (on 2026-12-13: row 34
-closed; P1, P10, P11, P40, P64, P66, P69, P70, P71, P74 and P75
-struck; P76, P77 and P81 new and struck the same day; P78, P79 and P80
-new; P65 done
+closed; P1, P4, P5, P10, P11, P40, P64, P66, P69, P70, P71, P74, P75
+and P80 struck; P76, P77 and P81 new and struck the same day; P78,
+P79, P82, P83 and P84 new; P62 done for 27 of 35 classes; P65 done
 for 80 classes; of the ten older "decisions" two were his, P65 and
 P69, both done, and eight were none: P61, P62, P63, P67, P68, P70,
 P71, P72).
@@ -246,55 +246,26 @@ calls). Neither has a name from him yet.
 - P3. QDomNodeList's 'begin', 'cbegin', 'cend', 'constBegin',
   'constEnd' and 'end' raise MissingVariable: they name a class
   'QDomNodeList.It' that does not exist.
-- P4. `QPaintEngineState().clipPath()` (and 'backgroundBrush', 'pen',
-  by chance of what lies in memory) and `QTextItem().text()` end the
-  program. Qt reads past the object: it means both classes to be made
-  by QPainter alone. C++ does the same, but by chance it does not end
-  there, so the C++ check cannot show it. Road: refuse making them from
-  Python. His word for such a class, 2026-12-13: an eldritch class, one
-  a program may use and may not make (see CLAUDE.md). Built the same
-  day, see the Log; what is left of P4 is to see it in the test of
-  every class on gcheap.
-- P5. `QFormDataBuilder().buildMultiPart()` ends the program; the same
-  call in C++ comes back. Cause found 2026-12-13: the ritual file is
-  stale. Its ritual gives the address of a 'std::unique_ptr' made with
-  'new', holding the pointer whole, as RitualGenerator wrote it before
-  SmartPointerExpert; the class file hands that address to
-  'CuteMixin._cuteTaken', which takes it for the object itself, as
-  SmartPointerExpert's ritual gives it ('return (...).release();'). The
-  finishing class run adds a ritual a file lacks and never writes one
-  anew, so the old one stayed. 5 rituals are so: 'buildMultiPart' of
-  QFormDataBuilder, and 'call', 'serverStream', 'clientStream' and
-  'bidiStream' of QGrpcClientBase, which the test of every class does
-  not reach. To do: the five written by hand as SmartPointerExpert
-  writes them, in `q_form_data_builder.cpp` and
-  `q_grpc_client_base.cpp`, then Summon of the two target files.
-- P6. Three programs end badly as Python goes, after every call came
-  back: the class file of QThread, of Qt3DExtras::Qt3DWindow and of
-  Qt3DExtras::Quick::Qt3DQuickWindow ('corrupted double-linked list').
-  QThread had two causes.
-  The first is fixed, 2026-12-13 (his word: "Yes, build it that way";
-  see the Log): 'QThread().start()' and nothing more ended the program
-  with 134, as Qt ends a program that removes a QThread whose thread
-  runs. A thread that runs now holds its QThread. The test of every
-  class left 'start' out for it ("ends: signal 6" in
-  `tests/library_walk_qt_ends.json`); the entry is taken out, and the
-  call comes back.
-  The second is what the test of every class still fails on, found
-  2026-12-13 on his PC and not fixed: 'exec()' or 'run()' called with
-  no thread started, each on a QThread of its own, twice or more
-  ('QThread().exec()', 'QThread().exec()'). Each call runs a loop of
-  events in the thread that called, which the test's timer ends. When
-  Qt removes the second such QThread, as Python ends, glibc ends the
-  program: "free(): double free detected in tcache 2", inside Qt's
-  destructor of the QThread (gdb: `CuteQThread::~CuteQThread`, then
-  three frames of libQt6Core). One such QThread ends well; two never
-  dropped end well. Qt declares 'exec' and 'run' protected: C++ lets
-  only the class itself call them, and a program calls 'exec' inside
-  its own 'run', in the thread. Whether the same two calls end a
-  program of C++ is not checked: its C++ check takes one call, and a
-  compile, on gcheap. `tmp/keep/p6/exec_twice.py`.
-  The two Qt3D windows are not looked at.
+- P4. Struck 2026-12-13: done, see the Log (eldritch classes), and
+  seen in the test of every class on gcheap the same evening: no call
+  ends the program any more.
+- P5. Struck 2026-12-13: done, see the Log. Five rituals handed over a
+  new 'std::unique_ptr' where the class file takes the object itself;
+  written by hand as SmartPointerExpert writes them, Summon of
+  QtNetwork and QtGrpc on gcheap.
+- P6. Two programs end badly as Python goes, after every call came
+  back: the class files of Qt3DExtras::Quick::Qt3DQuickWindow
+  ('corrupted double-linked list') and of Qt3DExtras::Qt3DWindow, in
+  the test of every class on gcheap. The first does so in every run;
+  the second did on 2026-12-12 and at 19:45 on 2026-12-13, and ended
+  well in the runs between. Not looked at.
+  QThread is done, 2026-12-13, see the Log: it had two causes. A
+  QThread started and dropped ended the program (134); a thread that
+  runs now holds its QThread (his word: "Yes, build it that way").
+  And 'exec()' or 'run()' called with no thread started, on two
+  QThreads, had Qt end the program when the second was removed
+  ("free(): double free"), in a program of C++ alone as well; both are
+  now refused in Python outside the thread of the QThread.
 - P7. Six signals cannot be connected: Signal cannot hand Python a
   'QList<uchar>' (QCustom3DVolume.textureDataChanged, in two parts), a
   'const QPointerEvent' (QPointingDevice.grabChanged), a 'QSqlRecord'
@@ -501,13 +472,27 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   declares them private, so nothing but Qt calls them. Done by hand
   on 2026-12-13: QValidator.validate, which the validator of a QSpinBox
   now answers.
-- P80. ClassText changed on 2026-12-12 and no full class run followed:
-  the class files of the classes built on QObject say in their
-  docstrings that the C++ object is made at the first use, where it is
-  made at once; a default of Qt's null QString is written '' where
-  ClassText now writes None; a 'str' of one letter is not checked
-  before the ritual. The sample run of P64 brought 218 class files up
-  to ClassText; the others wait for the next full class run.
+- P80. Struck 2026-12-13: done, see the Log (the full class run on
+  gcheap, 1,632 class files changed).
+- P82. The class run raises on 4 classes of QtTaskTree ('ElseIfItem',
+  'ElseItem', 'If', 'ThenItem'): "The compiler refuses the ritual file
+  ... as it would be written ...: incomplete type
+  'QtTaskTree::ConditionData' used in type trait expression". Their
+  class files stay as they were. Not looked at.
+- P83. `QXmlInputSource().__copy__()` (QtCore5Compat) and
+  `Qt3DRender.QTextureData().__copy__()` end the program once the copy
+  and the original are both removed: "free(): double free". Qt's own
+  doing: neither class writes a copy constructor, so C++ copies the
+  address of its data, and each destructor removes that data; a
+  program of C++ alone ends the same (`tmp/keep/p80/copy_twice.cpp`,
+  gcheap, 2026-12-13). Seen only now, as a copy is made at once. Both
+  calls are in `tests/library_walk_qt_ends.json`, so the test of every
+  class leaves them out. To do: refuse the copy in Python.
+- P84. `tests/test_cute_d_bus_receiver.py`, 'test_on_the_bus', fails on
+  his PC: 'QDBusConnection.connect' with a slot named in text gives
+  False. It fails the same on the committed source of 6973888f5, so
+  no work of 2026-12-13 is behind it; on gcheap the test is skipped,
+  as there is no session bus. Which side is wrong is not known.
 - P65. His decision of 2026-12-13 for the first 80 ("Yes, remove as
   recommended"), done the same day, see the Log. Left: 270 of the
   2,055 cute classes that a program can make, that are not built on
@@ -1037,6 +1022,84 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-13 evening, on gcheap, after the entry below (gcheap ran
+  18:55 to 19:47 and is stopped). P80, the full class run
+  (`tmp/keep/p80/p80_run.py`, 6 workers, 1,388 s): 2,042 of the 2,046
+  class files written, 4 raised (P82), 295 meetings with hand work,
+  all kept. Brought home with `tmp/keep/p80/bring_back.py`: 1,632
+  class files changed. Beside what P80 named, the largest change is
+  the rule of 2026-12-12 for an address where Qt writes more than one
+  number ('FunctionPlan._isNumbersWritten'): 'glGetIntegerv(pname,
+  params)' and about 1,750 functions like it in the classes of OpenGL
+  now take the memory Qt writes into, where they took nothing and
+  handed Qt room for one number.
+  P62: the class run made 35 class files name a take ritual their
+  ritual file lacks. `tmp/keep/p80/p62_run.py`, 'RitualGenerator.retake'
+  for those 35: 23 ritual files written anew, 8 changed, 4 kept;
+  Summon of the 14 packages concerned, 13 target files built (gcheap's
+  Qt has no QtCoap), nothing left out; ritual files and target files
+  brought home. 27 of the 35 classes have their Cute++ class: a class
+  of a program built on QStringListModel writes 'data' anew and Qt
+  calls it (a test more in `test_ledger_p62_implicit_destructor.py`).
+  8 are left, their class files put back as committed:
+  QHelpContentWidget and QHelpIndexWidget (the compiler finds no
+  'QtTools/qttools-config.h'), QQmlTypeNotAvailable and
+  QWaylandInputMethodControl (ritual files a hand worked on, with no
+  Cute++ class), and Qt3DAnimation's QAbstractAnimation, QOAuth1,
+  QCanBus and QVirtualKeyboardDictionary (their ritual files were
+  changed and still list no take ritual).
+  Three tests were wrong after the class run and are mended: objects
+  whose constructor is handed an object are made at once, so on a
+  machine without the package the "not installed" error comes at the
+  making, where `test_function_templates_rest_opcua_serialbus.py` (5
+  places) and `test_gaps_20261212_sensors_remote.py` (1 place) did
+  not skip yet.
+  Two calls newly ended the program, both Qt's own doing (P83).
+  On the final state, gcheap: 166 test files, 1,991 tests, 93 skipped,
+  all OK. The test of every class, 19:45, before the last 4 class
+  files were put back: 3 of its 10 tests fail: 17 rituals no sigil
+  file lists (13 of P2 and the 4 put back since), 6 calls of
+  QDomNodeList (P3), 2 programs ending badly (the two Qt3D windows,
+  P6). On his PC, one core, every test file: 164 of 166 passed; the
+  sensors test is mended since; the one left is the D-Bus receiver
+  test (P84).
+
+- 2026-12-13 evening, on gcheap (his word: "You can. Please go! Please
+  keep going without asking me every 5 minutes."), started 18:55.
+  The suite on the state of his commit 6973888f5: 165 test files,
+  1,985 tests, 92 skipped, all OK. PackageGenerator over every package
+  (`pkg_run.sh`): 145 packages, changed 0, new 0, removed 0, raised 0;
+  it gives every `__init__.py` as it is, which is the check P71 still
+  owed; the one stale file it keeps is `QtBluetooth/_quint128.py`
+  (P78, deferred by his word).
+  P5 done: the five rituals written by hand in
+  `q_form_data_builder.cpp` and `q_grpc_client_base.cpp`, each
+  'return (self->f(...)).release();' giving the object, as
+  SmartPointerExpert writes it; Summon of QtNetwork and QtGrpc, 2 of 2
+  target files built, nothing left out, 11 seconds; the two target
+  files brought to his PC. `QFormDataBuilder().buildMultiPart()` gives
+  a QHttpMultiPart that answers. New
+  `tests/test_ledger_p5_unique_pointers.py`, 3 tests, OK on gcheap and
+  on his PC; no ritual file makes a new 'std::unique_ptr' any more.
+  The four of QGrpcClientBase are compiled and not called: cutienator
+  has no protobuf message a test could hand them.
+  P6, the second cause of QThread: `tmp/keep/p6/exec_twice.cpp`, the
+  two 'exec' calls in C++ alone against Qt 6.12.0, ends with "free():
+  double free detected in tcache 2" as well (with one QThread too, as
+  the application goes): the end is Qt's own. Qt declares 'exec' and
+  'run' protected; Python has no such rule, so the cute 'exec' and
+  'run' now refuse a call from another thread than the one of the
+  QThread with RuntimeError (`_refuseOtherThread`, by hand, on Qt's
+  'isCurrentThread'), before anything reaches C++. In the thread, from
+  a 'run' written anew, both work: 2 tests more in
+  `tests/test_ledger_p6_running_thread.py` (16, all OK, on gcheap too).
+  The test of every class, 19:02, on that state: 3 of its 10 tests
+  fail, where 4 did. Left: 13 rituals no sigil file lists (P2), 6
+  calls of QDomNodeList (P3), and 1 program ending badly, Qt3DExtras'
+  quick window (P6). Gone: 'buildMultiPart' ending the program (P5)
+  and the program of QThread ending badly (P6); no call ends the
+  program any more, which strikes P4 as well.
 
 - 2026-12-13, P6, a running thread holds its QThread (his word: "Yes,
   build it that way", to the three points: while its thread runs,

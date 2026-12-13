@@ -1818,7 +1818,7 @@ class QImage(QPaintDevice):
 
   @overload()
   @overload(str)
-  def text(self, key: str = '') -> str:
+  def text(self, key: Optional[str] = None) -> str:
     """
     Calls Qt's 'QString QImage::text(const QString &key) const'.
 
@@ -1827,9 +1827,10 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    key : str
+    key : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -2359,8 +2360,8 @@ class QImage(QPaintDevice):
   @overload(QSize, Format)
   def __init__(self, size: QSize, format: Format) -> None:
     """
-    Notes what was given, for Qt's 'QImage::QImage(const QSize &size, Format
-    format)', which is called at the first use.
+    Calls Qt's 'QImage::QImage(const QSize &size, Format format)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
 
@@ -2378,6 +2379,7 @@ class QImage(QPaintDevice):
         'QtGui', 'ritual_ZN6QImageC1ERK5QSizeNS_6FormatE',
         self._valueOf(size), format.value,
     ))
+    self._getUglySide()
 
   @overload(int, int, Format)
   def __init__(self, width: int, height: int, format: Format) -> None:
@@ -2434,8 +2436,8 @@ class QImage(QPaintDevice):
   @overload(THIS)
   def __init__(self, a0: QImage) -> None:
     """
-    Notes what was given, for Qt's 'QImage::QImage(const QImage &a0)', which
-    is called at the first use.
+    Calls Qt's 'QImage::QImage(const QImage &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
 
@@ -2450,6 +2452,7 @@ class QImage(QPaintDevice):
     self._noteCreation(QImage, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImageC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(object, int, int, Format)
   @overload(object, int, int, Format, int)
@@ -2466,9 +2469,9 @@ class QImage(QPaintDevice):
       cleanupInfo: object = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QImage::QImage(const uchar *data, int
-    width, int height, Format format, QImageCleanupFunction cleanupFunction,
-    void *cleanupInfo)', which is called at the first use.
+    Calls Qt's 'QImage::QImage(const uchar *data, int width, int height,
+    Format format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
 
@@ -2512,6 +2515,7 @@ class QImage(QPaintDevice):
         data[0], width, height, format.value, cleanupFunction,
         cleanupInfo[0],
     ))
+    self._getUglySide()
 
   @overload(object, int, int, int, Format)
   @overload(object, int, int, int, Format, int)
@@ -2529,10 +2533,10 @@ class QImage(QPaintDevice):
       cleanupInfo: object = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QImage::QImage(const uchar *data, int
-    width, int height, qsizetype bytesPerLine, Format format,
-    QImageCleanupFunction cleanupFunction, void *cleanupInfo)', which is
-    called at the first use.
+    Calls Qt's 'QImage::QImage(const uchar *data, int width, int height,
+    qsizetype bytesPerLine, Format format, QImageCleanupFunction
+    cleanupFunction, void *cleanupInfo)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
 
@@ -2580,12 +2584,13 @@ class QImage(QPaintDevice):
         data[0], width, height, bytesPerLine, format.value, cleanupFunction,
         cleanupInfo[0],
     ))
+    self._getUglySide()
 
   @overload(object)
   def __init__(self, xpm: object) -> None:
     """
-    Notes what was given, for Qt's 'QImage::QImage(const char *const *xpm)',
-    which is called at the first use.
+    Calls Qt's 'QImage::QImage(const char *const *xpm)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#QImage
 
@@ -2605,6 +2610,7 @@ class QImage(QPaintDevice):
     self._noteCreation(QImage, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImageC1EPKPKc', xpm[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

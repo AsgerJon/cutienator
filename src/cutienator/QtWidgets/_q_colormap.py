@@ -59,7 +59,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QColormap is created at the first use, not by 'QColormap(...)'.
+  - The C++ QColormap is created by 'QColormap(...)' at once, as C++ creates
+    it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -278,8 +279,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, colormap: QColormap) -> None:
     """
-    Notes what was given, for Qt's 'QColormap::QColormap(const QColormap
-    &colormap)', which is called at the first use.
+    Calls Qt's 'QColormap::QColormap(const QColormap &colormap)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolormap.html#QColormap
 
@@ -294,6 +295,7 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColormap, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QColormapC1ERKS_', self._valueOf(colormap),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

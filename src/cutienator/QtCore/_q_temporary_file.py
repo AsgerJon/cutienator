@@ -60,8 +60,8 @@ class QTemporaryFile(QFile):
   What to expect
   --------------
 
-  - The C++ QTemporaryFile is created at the first use, not by
-    'QTemporaryFile(...)'.
+  - The C++ QTemporaryFile is created by 'QTemporaryFile(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -321,8 +321,8 @@ class QTemporaryFile(QFile):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QTemporaryFile::QTemporaryFile()', which
-    is called at the first use.
+    Calls Qt's 'QTemporaryFile::QTemporaryFile()' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtemporaryfile.html#QTemporaryFile
     """
@@ -334,8 +334,8 @@ class QTemporaryFile(QFile):
   @overload(str)
   def __init__(self, templateName: str) -> None:
     """
-    Notes what was given, for Qt's 'QTemporaryFile::QTemporaryFile(const
-    QString &templateName)', which is called at the first use.
+    Calls Qt's 'QTemporaryFile::QTemporaryFile(const QString &templateName)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtemporaryfile.html#QTemporaryFile
 
@@ -354,8 +354,8 @@ class QTemporaryFile(QFile):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QTemporaryFile::QTemporaryFile(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QTemporaryFile::QTemporaryFile(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtemporaryfile.html#QTemporaryFile
 
@@ -376,9 +376,8 @@ class QTemporaryFile(QFile):
   @overload(str, NoneType)
   def __init__(self, templateName: str, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QTemporaryFile::QTemporaryFile(const
-    QString &templateName, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QTemporaryFile::QTemporaryFile(const QString &templateName,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtemporaryfile.html#QTemporaryFile
 

@@ -64,8 +64,9 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
   What to expect
   --------------
 
-  - The C++ QScxmlDynamicScxmlServiceFactory is created at the first use, not
-    by 'QScxmlDynamicScxmlServiceFactory(...)'.
+  - The C++ QScxmlDynamicScxmlServiceFactory is created by
+    'QScxmlDynamicScxmlServiceFactory(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -210,12 +211,12 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QScxmlDynamicScxmlServiceFactory::QScxmlDynamicScxmlServiceFactory(const
     QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
     QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldynamicscxmlservicefactory.html

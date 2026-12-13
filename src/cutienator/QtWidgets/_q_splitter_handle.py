@@ -73,8 +73,8 @@ class QSplitterHandle(QWidget):
   What to expect
   --------------
 
-  - The C++ QSplitterHandle is created at the first use, not by
-    'QSplitterHandle(...)'.
+  - The C++ QSplitterHandle is created by 'QSplitterHandle(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -282,9 +282,8 @@ class QSplitterHandle(QWidget):
   @overload(Qt.Orientation, NoneType)
   def __init__(self, o: Qt.Orientation, parent: Optional[QSplitter]) -> None:
     """
-    Notes what was given, for Qt's
-    'QSplitterHandle::QSplitterHandle(Qt::Orientation o, QSplitter *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSplitterHandle::QSplitterHandle(Qt::Orientation o, QSplitter
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsplitterhandle.html#QSplitterHandle

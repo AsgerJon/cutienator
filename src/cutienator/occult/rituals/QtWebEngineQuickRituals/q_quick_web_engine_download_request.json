@@ -19,6 +19,10 @@
     ],
     "ritual_ZN30QQuickWebEngineDownloadRequest24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QQuickWebEngineDownloadRequest": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QQuickWebEngineDownloadRequest": ["address"]
   }
 }

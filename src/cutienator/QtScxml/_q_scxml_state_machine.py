@@ -208,7 +208,7 @@ class QScxmlStateMachine(QObject):
   @overload(NoneType, str)
   def fromData(
       data: Optional[QIODevice],
-      fileName: str = '',
+      fileName: Optional[str] = None,
   ) -> Optional[QScxmlStateMachine]:
     """
     Calls Qt's 'QScxmlStateMachine *QScxmlStateMachine::fromData(QIODevice
@@ -223,9 +223,10 @@ class QScxmlStateMachine(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    fileName : str
+    fileName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -264,6 +265,11 @@ class QScxmlStateMachine(QObject):
   #  does not declare 'explicit'. A call given one of these where a
   #  QScxmlStateMachine is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QScxmlStateMachinePrivate',)
+
+  #  A C++ QScxmlStateMachine Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QScxmlStateMachine'
 
   #  Fallback Variables
 
@@ -708,9 +714,9 @@ class QScxmlStateMachine(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QScxmlStateMachine::QScxmlStateMachine(const QMetaObject *metaObject,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QScxmlStateMachine::QScxmlStateMachine(const QMetaObject
+    *metaObject, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlstatemachine.html#QScxmlStateMachine

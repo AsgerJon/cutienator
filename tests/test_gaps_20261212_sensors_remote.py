@@ -363,8 +363,10 @@ class TestGaps20261212SensorsRemote(BaseTest):
     """Gives a QRemoteObjectSourceLocationInfo, or skips."""
     from cutienator.QtCore import QUrl
     from cutienator.QtRemoteObjects import QRemoteObjectSourceLocationInfo
-    info = QRemoteObjectSourceLocationInfo(
-        'cutienator.Thing', QUrl('local:cutienator_test'))
+    #  Made at once, as its constructor is handed an object: a machine
+    #  without QtRemoteObjects says so here.
+    info = self._orSkip(lambda: QRemoteObjectSourceLocationInfo(
+        'cutienator.Thing', QUrl('local:cutienator_test')))
     self._orSkip(lambda: _addressOf(info))
     return info
 

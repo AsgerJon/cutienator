@@ -126,8 +126,10 @@ class QWebEngineCookieStore(QObject):
     What to expect
     --------------
 
-    - The C++ QWebEngineCookieStore::FilterRequest is created at the first
-      use, not by 'QWebEngineCookieStore::FilterRequest(...)'.
+    - The C++ QWebEngineCookieStore::FilterRequest is created by
+      'QWebEngineCookieStore::FilterRequest(...)' at once where it is handed
+      a cute object, a list, a map or memory, which Qt reads as it is then,
+      as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -379,10 +381,9 @@ class QWebEngineCookieStore(QObject):
     @overload(THIS)
     def __init__(self, other: QWebEngineCookieStore.FilterRequest) -> None:
       """
-      Notes what was given, for Qt's
-      'QWebEngineCookieStore::FilterRequest::FilterRequest(const
-      QWebEngineCookieStore::FilterRequest &other)', which is called at the
-      first use.
+      Calls Qt's 'QWebEngineCookieStore::FilterRequest::FilterRequest(const
+      QWebEngineCookieStore::FilterRequest &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qwebenginecookiestore-filterrequest.html
@@ -402,6 +403,7 @@ class QWebEngineCookieStore(QObject):
               'ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

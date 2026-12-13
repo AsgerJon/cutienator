@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import WAIT, CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QAbstractGraphicsShapeItem, QGraphicsItem

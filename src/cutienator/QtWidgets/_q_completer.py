@@ -848,8 +848,8 @@ class QCompleter(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCompleter::QCompleter(QAbstractItemModel
-    *model, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QCompleter::QCompleter(QAbstractItemModel *model, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcompleter.html#QCompleter
 
@@ -876,8 +876,8 @@ class QCompleter(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCompleter::QCompleter(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QCompleter::QCompleter(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcompleter.html#QCompleter
 
@@ -903,8 +903,8 @@ class QCompleter(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCompleter::QCompleter(const QStringList
-    &completions, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QCompleter::QCompleter(const QStringList &completions,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcompleter.html#QCompleter
 

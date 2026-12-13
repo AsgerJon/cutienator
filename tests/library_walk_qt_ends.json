@@ -29,6 +29,12 @@
    "ends: signal 11"
   ],
   [
+   "Qt3DRender",
+   "QTextureData",
+   "__copy__",
+   "ends: signal 6"
+  ],
+  [
    "QtCanvasPainter",
    "QCanvasPainter",
    "reset",
@@ -723,6 +729,12 @@
    "QStringRef",
    "front",
    "ends: signal 11"
+  ],
+  [
+   "QtCore5Compat",
+   "QXmlInputSource",
+   "__copy__",
+   "ends: signal 6"
   ],
   [
    "QtDataVisualization",

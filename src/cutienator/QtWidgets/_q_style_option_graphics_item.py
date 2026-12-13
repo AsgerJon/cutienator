@@ -62,8 +62,10 @@ class QStyleOptionGraphicsItem(QStyleOption):
   What to expect
   --------------
 
-  - The C++ QStyleOptionGraphicsItem is created at the first use, not by
-    'QStyleOptionGraphicsItem(...)'.
+  - The C++ QStyleOptionGraphicsItem is created by
+    'QStyleOptionGraphicsItem(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -237,9 +239,9 @@ class QStyleOptionGraphicsItem(QStyleOption):
   @overload(THIS)
   def __init__(self, other: QStyleOptionGraphicsItem) -> None:
     """
-    Notes what was given, for Qt's
-    'QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(const
-    QStyleOptionGraphicsItem &other)', which is called at the first use.
+    Calls Qt's 'QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(const
+    QStyleOptionGraphicsItem &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstyleoptiongraphicsitem.html
@@ -257,6 +259,7 @@ class QStyleOptionGraphicsItem(QStyleOption):
         'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, version: int) -> None:

@@ -65,8 +65,8 @@ class QTranslator(QObject):
   What to expect
   --------------
 
-  - The C++ QTranslator is created at the first use, not by
-    'QTranslator(...)'.
+  - The C++ QTranslator is created by 'QTranslator(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -325,8 +325,8 @@ class QTranslator(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTranslator::QTranslator(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QTranslator::QTranslator(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtranslator.html#QTranslator
 
@@ -370,9 +370,9 @@ class QTranslator(QObject):
   def load(
       self,
       filename: str,
-      directory: str = '',
-      search_delimiters: str = '',
-      suffix: str = '',
+      directory: Optional[str] = None,
+      search_delimiters: Optional[str] = None,
+      suffix: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QTranslator::load(const QString &filename, const QString
@@ -386,17 +386,20 @@ class QTranslator(QObject):
     filename : str
       Passed on as it is: a QString is made of it for the call.
 
-    directory : str
+    directory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    search_delimiters : str
+    search_delimiters : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    suffix : str
+    suffix : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QTranslator::load(const QString &filename, const QString
     #      &directory, const QString &search_delimiters, const QString
@@ -414,9 +417,9 @@ class QTranslator(QObject):
       self,
       locale: QLocale,
       filename: str,
-      prefix: str = '',
-      directory: str = '',
-      suffix: str = '',
+      prefix: Optional[str] = None,
+      directory: Optional[str] = None,
+      suffix: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QTranslator::load(const QLocale &locale, const QString
@@ -435,17 +438,20 @@ class QTranslator(QObject):
     filename : str
       Passed on as it is: a QString is made of it for the call.
 
-    prefix : str
+    prefix : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    directory : str
+    directory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    suffix : str
+    suffix : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QTranslator::load(const QLocale &locale, const QString &filename,
     #      const QString &prefix, const QString &directory, const QString
@@ -457,7 +463,12 @@ class QTranslator(QObject):
 
   @overload(object, int)
   @overload(object, int, str)
-  def load(self, data: object, len: int, directory: str = '') -> bool:
+  def load(
+      self,
+      data: object,
+      len: int,
+      directory: Optional[str] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QTranslator::load(const uchar *data, int len, const
     QString &directory)'.
@@ -477,9 +488,10 @@ class QTranslator(QObject):
     len : int
       Passed on as it is.
 
-    directory : str
+    directory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QTranslator::load(const uchar *data, int len, const QString
     #      &directory)

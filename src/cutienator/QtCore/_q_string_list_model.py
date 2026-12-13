@@ -140,6 +140,11 @@ class QStringListModel(QAbstractListModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringListModel'
 
+  #  A C++ QStringListModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QStringListModel'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -526,9 +531,8 @@ class QStringListModel(QAbstractListModel):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QStringListModel::QStringListModel(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QStringListModel::QStringListModel(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstringlistmodel.html#QStringListModel
@@ -555,9 +559,8 @@ class QStringListModel(QAbstractListModel):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QStringListModel::QStringListModel(const
-    QStringList &strings, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QStringListModel::QStringListModel(const QStringList
+    &strings, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstringlistmodel.html#QStringListModel

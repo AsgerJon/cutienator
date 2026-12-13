@@ -67,7 +67,9 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   --------------
 
   - The C++ QWaylandXdgShell is created at the first use, not by
-    'QWaylandXdgShell(...)'.
+    'QWaylandXdgShell(...)': Python never removes it, and what its destructor
+    undoes would last for good. Qt reads what it was handed as that is at the
+    first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -176,6 +178,11 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   __qt_signals__ = (
       'xdgSurfaceCreated', 'toplevelCreated', 'popupCreated', 'pong',
   )
+
+  #  A C++ QWaylandXdgShell Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandXdgShell'
 
   #  The functions Qt calls itself that QWaylandXdgShell is the first to
   #  declare. A class of a program built on it can write one anew, and Qt

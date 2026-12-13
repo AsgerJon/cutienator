@@ -48,8 +48,9 @@ class QNdefNfcTextRecord(QNdefRecord):
   What to expect
   --------------
 
-  - The C++ QNdefNfcTextRecord is created at the first use, not by
-    'QNdefNfcTextRecord(...)'.
+  - The C++ QNdefNfcTextRecord is created by 'QNdefNfcTextRecord(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -250,9 +251,9 @@ class QNdefNfcTextRecord(QNdefRecord):
   @overload(THIS)
   def __init__(self, other: QNdefNfcTextRecord) -> None:
     """
-    Notes what was given, for Qt's
-    'QNdefNfcTextRecord::QNdefNfcTextRecord(const QNdefNfcTextRecord
-    &other)', which is called at the first use.
+    Calls Qt's 'QNdefNfcTextRecord::QNdefNfcTextRecord(const
+    QNdefNfcTextRecord &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qndefnfctextrecord.html#QNdefNfcTextRecord
@@ -270,13 +271,13 @@ class QNdefNfcTextRecord(QNdefRecord):
         'QtNfc', 'ritual_ZN18QNdefNfcTextRecordC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QNdefRecord)
   def __init__(self, other: QNdefRecord) -> None:
     """
-    Notes what was given, for Qt's
-    'QNdefNfcTextRecord::QNdefNfcTextRecord(const QNdefRecord &other)', which
-    is called at the first use.
+    Calls Qt's 'QNdefNfcTextRecord::QNdefNfcTextRecord(const QNdefRecord
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qndefnfctextrecord.html#QNdefNfcTextRecord
@@ -293,6 +294,7 @@ class QNdefNfcTextRecord(QNdefRecord):
         'QtNfc', 'ritual_ZN18QNdefNfcTextRecordC1ERK11QNdefRecord',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

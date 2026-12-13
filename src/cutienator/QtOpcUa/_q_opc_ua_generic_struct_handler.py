@@ -78,8 +78,8 @@ class QOpcUaGenericStructHandler(QObject):
   What to expect
   --------------
 
-  - The C++ QOpcUaGenericStructHandler is created at the first use, not by
-    'QOpcUaGenericStructHandler(...)'.
+  - The C++ QOpcUaGenericStructHandler is created by
+    'QOpcUaGenericStructHandler(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -536,9 +536,9 @@ class QOpcUaGenericStructHandler(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaGenericStructHandler::QOpcUaGenericStructHandler(QOpcUaClient
-    *client, QObject *parent)', which is called at the first use.
+    *client, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuagenericstructhandler.html

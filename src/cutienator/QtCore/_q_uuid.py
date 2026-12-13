@@ -233,8 +233,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QUuid.Id128Bytes) -> None:
       """
-      Notes what was given, for Qt's 'QUuid::Id128Bytes::Id128Bytes(const
-      QUuid::Id128Bytes &other)', which is called at the first use.
+      Calls Qt's 'QUuid::Id128Bytes::Id128Bytes(const QUuid::Id128Bytes
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/quuid-id128bytes.html#Id128Bytes
 
@@ -250,6 +250,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN5QUuid10Id128BytesC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1019,8 +1020,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       order: QSysInfo.Endian = QSysInfo.Endian.BigEndian,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QUuid::QUuid(Id128Bytes id128,
-    QSysInfo::Endian order)', which is called at the first use.
+    Calls Qt's 'QUuid::QUuid(Id128Bytes id128, QSysInfo::Endian order)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/quuid.html#QUuid
 
@@ -1040,6 +1041,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QUuidC1ENS_10Id128BytesEN8QSysInfo6EndianE',
         self._valueOf(id128), order.value,
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -1063,8 +1065,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QUuid) -> None:
     """
-    Notes what was given, for Qt's 'QUuid::QUuid(const QUuid &other)', which
-    is called at the first use.
+    Calls Qt's 'QUuid::QUuid(const QUuid &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/quuid.html#QUuid
 
@@ -1078,6 +1080,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUuid, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QUuidC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

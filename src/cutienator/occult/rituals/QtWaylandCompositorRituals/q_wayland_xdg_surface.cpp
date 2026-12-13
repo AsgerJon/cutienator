@@ -6,9 +6,64 @@
 #include <QtWaylandCompositor/qwaylandresource.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qbytearray.h>
+#include <cstring>
 #include <QtCore/qmetatype.h>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
+
+//  A QWaylandXdgSurface that Python can take functions over in. Every QWaylandXdgSurface
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef int (*CuteQWaylandXdgSurfaceCall0)(const void *, int *);
+#if QT_CONFIG(wayland_compositor_quick)
+typedef void * (*CuteQWaylandXdgSurfaceCall1)(const void *, QWaylandQuickShellSurfaceItem *, int *);
+#endif  // QT_CONFIG(wayland_compositor_quick)
+class CuteQWaylandXdgSurface : public QWaylandXdgSurface {
+public:
+  using QWaylandXdgSurface::QWaylandXdgSurface;
+  void *taken[2] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK18QWaylandXdgSurface10windowTypeEv")) {
+      taken[0] = call;
+      return true;
+    }
+#if QT_CONFIG(wayland_compositor_quick)
+    if (!std::strcmp(key, "_ZN18QWaylandXdgSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(wayland_compositor_quick)
+    return false;
+  }
+
+  //  Qt::WindowType QWaylandXdgSurface::windowType() const
+  Qt::WindowType windowType() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWaylandXdgSurfaceCall0 cuteCall = reinterpret_cast<CuteQWaylandXdgSurfaceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowType>(cuteGiven);
+    }
+    return QWaylandXdgSurface::windowType();
+  }
+
+#if QT_CONFIG(wayland_compositor_quick)
+  //  QWaylandQuickShellIntegration
+  //      *QWaylandXdgSurface::createIntegration(QWaylandQuickShellSurfaceI
+  //      tem *item)
+  QWaylandQuickShellIntegration *createIntegration(
+      QWaylandQuickShellSurfaceItem *item) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQWaylandXdgSurfaceCall1 cuteCall = reinterpret_cast<CuteQWaylandXdgSurfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandQuickShellIntegration *>(cuteGiven);
+    }
+    return QWaylandXdgSurface::createIntegration(item);
+  }
+#endif  // QT_CONFIG(wayland_compositor_quick)
+};
 
 //  const QMetaObject *QWaylandXdgSurface::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -98,7 +153,7 @@ void ritual_ZN18QWaylandXdgSurface13clearFunctionEP16QQmlListPropertyI7QObjectE(
 //  QWaylandXdgSurface::QWaylandXdgSurface()
 extern "C" Q_DECL_EXPORT
 QWaylandXdgSurface *ritual_ZN18QWaylandXdgSurfaceC1Ev() {
-  return new QWaylandXdgSurface();
+  return new CuteQWaylandXdgSurface();
 }
 
 //  QWaylandXdgSurface::QWaylandXdgSurface(QWaylandXdgShell *xdgShell,
@@ -108,7 +163,7 @@ QWaylandXdgSurface *ritual_ZN18QWaylandXdgSurfaceC1EP16QWaylandXdgShellP15QWayla
     QWaylandXdgShell *xdgShell,
     QWaylandSurface *surface,
     const QWaylandResource *resource) {
-  return new QWaylandXdgSurface(xdgShell, surface, *resource);
+  return new CuteQWaylandXdgSurface(xdgShell, surface, *resource);
 }
 
 //  void QWaylandXdgSurface::initialize(QWaylandXdgShell *xdgShell,
@@ -229,6 +284,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QWaylandXdgSurface21windowGeometryChangedEv(
     QWaylandXdgSurface *self) {
   self->windowGeometryChanged();
+}
+
+//  a Python function taken by a CuteQWaylandXdgSurface, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QWaylandXdgSurface(
+    QWaylandXdgSurface *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQWaylandXdgSurface *>(self)->take(key, call);
 }
 
 //  the QMetaType of QWaylandXdgSurface, as QMetaType::fromType gives it

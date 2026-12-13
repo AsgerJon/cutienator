@@ -71,8 +71,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QHttpServerWebSocketUpgradeResponse is created at the first use,
-    not by 'QHttpServerWebSocketUpgradeResponse(...)'.
+  - The C++ QHttpServerWebSocketUpgradeResponse is created by
+    'QHttpServerWebSocketUpgradeResponse(...)' at once, as C++ creates it: Qt
+    reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -328,10 +329,10 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHttpServerWebSocketUpgradeResponse) -> None:
     """
-    Notes what was given, for Qt's 'QHttpServerWebSocketUpgradeResponse::
+    Calls Qt's 'QHttpServerWebSocketUpgradeResponse::
     QHttpServerWebSocketUpgradeResponse(const
-    QHttpServerWebSocketUpgradeResponse &other)', which is called at the
-    first use.
+    QHttpServerWebSocketUpgradeResponse &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverwebsocketupgraderesponse.html
@@ -352,6 +353,7 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
             'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

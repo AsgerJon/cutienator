@@ -74,7 +74,8 @@ class Q3DSurface(QAbstract3DGraph):
   What to expect
   --------------
 
-  - The C++ Q3DSurface is created at the first use, not by 'Q3DSurface(...)'.
+  - The C++ Q3DSurface is created by 'Q3DSurface(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -407,9 +408,8 @@ class Q3DSurface(QAbstract3DGraph):
       parent: Optional[QWindow] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'Q3DSurface::Q3DSurface(const
-    QSurfaceFormat *format, QWindow *parent)', which is called at the first
-    use.
+    Calls Qt's 'Q3DSurface::Q3DSurface(const QSurfaceFormat *format, QWindow
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/q3dsurface.html#Q3DSurface
 

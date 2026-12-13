@@ -195,8 +195,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCborArray::ConstIterator is created at the first use, not by
-      'QCborArray::ConstIterator(...)'.
+    - The C++ QCborArray::ConstIterator is created by
+      'QCborArray::ConstIterator(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -651,9 +653,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, a0: QCborArray.ConstIterator) -> None:
       """
-      Notes what was given, for Qt's
-      'QCborArray::ConstIterator::ConstIterator(const ConstIterator &a0)',
-      which is called at the first use.
+      Calls Qt's 'QCborArray::ConstIterator::ConstIterator(const
+      ConstIterator &a0)' at once, as C++ does: Qt reads what it is handed as
+      it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcborarray-constiterator.html#ConstIterator
@@ -670,6 +672,7 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN10QCborArray13ConstIteratorC1ERKS0_',
           self._valueOf(a0),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -776,8 +779,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCborArray::Iterator is created at the first use, not by
-      'QCborArray::Iterator(...)'.
+    - The C++ QCborArray::Iterator is created by 'QCborArray::Iterator(...)'
+      at once where it is handed a cute object, a list, a map or memory,
+      which Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1213,8 +1217,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, a0: QCborArray.Iterator) -> None:
       """
-      Notes what was given, for Qt's 'QCborArray::Iterator::Iterator(const
-      Iterator &a0)', which is called at the first use.
+      Calls Qt's 'QCborArray::Iterator::Iterator(const Iterator &a0)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcborarray-iterator.html#Iterator
@@ -1231,6 +1235,7 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN10QCborArray8IteratorC1ERKS0_',
           self._valueOf(a0),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2221,8 +2226,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCborArray) -> None:
     """
-    Notes what was given, for Qt's 'QCborArray::QCborArray(const QCborArray
-    &other)', which is called at the first use.
+    Calls Qt's 'QCborArray::QCborArray(const QCborArray &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#QCborArray
 
@@ -2237,6 +2242,7 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborArrayC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

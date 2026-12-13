@@ -81,8 +81,8 @@ class QPlaceManager(QObject):
   What to expect
   --------------
 
-  - The C++ QPlaceManager is created at the first use, not by
-    'QPlaceManager(...)'.
+  - The C++ QPlaceManager is created by 'QPlaceManager(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -379,7 +379,7 @@ class QPlaceManager(QObject):
 
   @overload()
   @overload(str)
-  def childCategoryIds(self, parentId: str = '') -> QStringList:
+  def childCategoryIds(self, parentId: Optional[str] = None) -> QStringList:
     """
     Calls Qt's 'QStringList QPlaceManager::childCategoryIds(const QString
     &parentId) const'.
@@ -390,9 +390,10 @@ class QPlaceManager(QObject):
     Parameters
     ----------
 
-    parentId : str
+    parentId : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -437,7 +438,10 @@ class QPlaceManager(QObject):
 
   @overload()
   @overload(str)
-  def childCategories(self, parentId: str = '') -> QList[QPlaceCategory]:
+  def childCategories(
+      self,
+      parentId: Optional[str] = None,
+  ) -> QList[QPlaceCategory]:
     """
     Calls Qt's 'QList<QPlaceCategory> QPlaceManager::childCategories(const
     QString &parentId) const'.
@@ -447,9 +451,10 @@ class QPlaceManager(QObject):
     Parameters
     ----------
 
-    parentId : str
+    parentId : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -685,7 +690,7 @@ class QPlaceManager(QObject):
   def saveCategory(
       self,
       category: QPlaceCategory,
-      parentId: str = '',
+      parentId: Optional[str] = None,
   ) -> Optional[QPlaceIdReply]:
     """
     Calls Qt's 'QPlaceIdReply *QPlaceManager::saveCategory(const
@@ -700,9 +705,10 @@ class QPlaceManager(QObject):
       Passed on as a value: Qt reads the C++ QPlaceCategory, which stays
       Python's own.
 
-    parentId : str
+    parentId : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -799,7 +805,7 @@ class QPlaceManager(QObject):
       self,
       a0: Optional[QPlaceReply],
       error: QPlaceReply.Error,
-      errorString: str = '',
+      errorString: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QPlaceManager::errorOccurred(QPlaceReply *a0,
@@ -817,9 +823,10 @@ class QPlaceManager(QObject):
     error : QPlaceReply.Error
       Passed on as its number.
 
-    errorString : str
+    errorString : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QPlaceManager::errorOccurred(QPlaceReply *a0, QPlaceReply::Error
     #      error, const QString &errorString)

@@ -63,7 +63,8 @@ class QTimeEdit(QDateTimeEdit):
   What to expect
   --------------
 
-  - The C++ QTimeEdit is created at the first use, not by 'QTimeEdit(...)'.
+  - The C++ QTimeEdit is created by 'QTimeEdit(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -188,8 +189,8 @@ class QTimeEdit(QDateTimeEdit):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTimeEdit::QTimeEdit(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QTimeEdit::QTimeEdit(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimeedit.html#QTimeEdit
 
@@ -211,8 +212,8 @@ class QTimeEdit(QDateTimeEdit):
   @overload(QTime, NoneType)
   def __init__(self, time: QTime, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTimeEdit::QTimeEdit(QTime time, QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QTimeEdit::QTimeEdit(QTime time, QWidget *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimeedit.html#QTimeEdit
 

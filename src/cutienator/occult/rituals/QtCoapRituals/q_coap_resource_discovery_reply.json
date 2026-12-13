@@ -22,6 +22,10 @@
     ],
     "ritual_ZN27QCoapResourceDiscoveryReply10discoveredEPS_5QListI13QCoapResourceE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_take_QCoapResourceDiscoveryReply": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QCoapResourceDiscoveryReply": ["address"]
   }
 }

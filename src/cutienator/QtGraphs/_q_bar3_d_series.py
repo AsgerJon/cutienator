@@ -83,8 +83,8 @@ class QBar3DSeries(QAbstract3DSeries):
   What to expect
   --------------
 
-  - The C++ QBar3DSeries is created at the first use, not by
-    'QBar3DSeries(...)'.
+  - The C++ QBar3DSeries is created by 'QBar3DSeries(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -731,8 +731,8 @@ class QBar3DSeries(QAbstract3DSeries):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QBar3DSeries::QBar3DSeries(QBarDataProxy
-    *dataProxy, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QBar3DSeries::QBar3DSeries(QBarDataProxy *dataProxy, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#QBar3DSeries
 
@@ -758,8 +758,8 @@ class QBar3DSeries(QAbstract3DSeries):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QBar3DSeries::QBar3DSeries(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QBar3DSeries::QBar3DSeries(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#QBar3DSeries
 

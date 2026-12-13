@@ -49,8 +49,8 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGenericArgument is created at the first use, not by
-    'QGenericArgument(...)'.
+  - The C++ QGenericArgument is created by 'QGenericArgument(...)' at once,
+    as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -152,8 +152,8 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGenericArgument) -> None:
     """
-    Notes what was given, for Qt's 'QGenericArgument::QGenericArgument(const
-    QGenericArgument &other)', which is called at the first use.
+    Calls Qt's 'QGenericArgument::QGenericArgument(const QGenericArgument
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgenericargument.html#QGenericArgument
@@ -169,6 +169,7 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGenericArgument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QGenericArgumentC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload()
   @overload(str)
@@ -181,8 +182,9 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
       aData: object = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGenericArgument::QGenericArgument(const
-    char *aName, const void *aData)', which is called at the first use.
+    Calls Qt's 'QGenericArgument::QGenericArgument(const char *aName, const
+    void *aData)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgenericargument.html#QGenericArgument
@@ -208,6 +210,7 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QGenericArgumentC1EPKcPKv',
         self._bytesOf(aName), aData[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

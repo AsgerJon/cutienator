@@ -1161,8 +1161,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHttpHeaders) -> None:
     """
-    Notes what was given, for Qt's 'QHttpHeaders::QHttpHeaders(const
-    QHttpHeaders &other)', which is called at the first use.
+    Calls Qt's 'QHttpHeaders::QHttpHeaders(const QHttpHeaders &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#QHttpHeaders
 
@@ -1177,6 +1177,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpHeaders, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHttpHeadersC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

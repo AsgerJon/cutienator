@@ -293,8 +293,8 @@ class QCborError(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCborError) -> None:
     """
-    Notes what was given, for Qt's 'QCborError::QCborError(const QCborError
-    &other)', which is called at the first use.
+    Calls Qt's 'QCborError::QCborError(const QCborError &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborerror.html#QCborError
 
@@ -309,6 +309,7 @@ class QCborError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborError, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborErrorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -376,8 +376,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QPainterPath.Element) -> None:
       """
-      Notes what was given, for Qt's 'QPainterPath::Element::Element(const
-      QPainterPath::Element &other)', which is called at the first use.
+      Calls Qt's 'QPainterPath::Element::Element(const QPainterPath::Element
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qpainterpath-element.html#Element
@@ -394,6 +394,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN12QPainterPath7ElementC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1548,8 +1549,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   @overload(QPointF)
   def __init__(self, startPoint: QPointF) -> None:
     """
-    Notes what was given, for Qt's 'QPainterPath::QPainterPath(const QPointF
-    &startPoint)', which is called at the first use.
+    Calls Qt's 'QPainterPath::QPainterPath(const QPointF &startPoint)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#QPainterPath
 
@@ -1565,12 +1566,13 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN12QPainterPathC1ERK7QPointF',
         self._valueOf(startPoint),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QPainterPath) -> None:
     """
-    Notes what was given, for Qt's 'QPainterPath::QPainterPath(const
-    QPainterPath &other)', which is called at the first use.
+    Calls Qt's 'QPainterPath::QPainterPath(const QPainterPath &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#QPainterPath
 
@@ -1585,6 +1587,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPainterPathC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

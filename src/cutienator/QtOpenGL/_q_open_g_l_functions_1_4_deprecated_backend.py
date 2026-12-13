@@ -60,8 +60,9 @@ class QOpenGLFunctions_1_4_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   What to expect
   --------------
 
-  - The C++ QOpenGLFunctions_1_4_DeprecatedBackend is created at the first
-    use, not by 'QOpenGLFunctions_1_4_DeprecatedBackend(...)'.
+  - The C++ QOpenGLFunctions_1_4_DeprecatedBackend is created by
+    'QOpenGLFunctions_1_4_DeprecatedBackend(...)' at once, as C++ creates it:
+    Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -231,9 +232,10 @@ class QOpenGLFunctions_1_4_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     What to expect
     --------------
 
-    - The C++ QOpenGLFunctions_1_4_DeprecatedBackend::Functions is created at
-      the first use, not by
-      'QOpenGLFunctions_1_4_DeprecatedBackend::Functions(...)'.
+    - The C++ QOpenGLFunctions_1_4_DeprecatedBackend::Functions is created by
+      'QOpenGLFunctions_1_4_DeprecatedBackend::Functions(...)' at once where
+      it is handed a cute object, a list, a map or memory, which Qt reads as
+      it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -887,10 +889,10 @@ class QOpenGLFunctions_1_4_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
         other: QOpenGLFunctions_1_4_DeprecatedBackend.Functions,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QOpenGLFunctions_1_4_DeprecatedBackend::Functions::Functions(const
-      QOpenGLFunctions_1_4_DeprecatedBackend::Functions &other)', which is
-      called at the first use.
+      QOpenGLFunctions_1_4_DeprecatedBackend::Functions &other)' at once, as
+      C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qopenglfunctions_1_4_deprecatedbackend-functions.html
@@ -913,6 +915,7 @@ class QOpenGLFunctions_1_4_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
               '1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1018,10 +1021,10 @@ class QOpenGLFunctions_1_4_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   @overload(THIS)
   def __init__(self, other: QOpenGLFunctions_1_4_DeprecatedBackend) -> None:
     """
-    Notes what was given, for Qt's 'QOpenGLFunctions_1_4_DeprecatedBackend::
+    Calls Qt's 'QOpenGLFunctions_1_4_DeprecatedBackend::
     QOpenGLFunctions_1_4_DeprecatedBackend(const
-    QOpenGLFunctions_1_4_DeprecatedBackend &other)', which is called at the
-    first use.
+    QOpenGLFunctions_1_4_DeprecatedBackend &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglfunctions_1_4_deprecatedbackend.html
@@ -1042,6 +1045,7 @@ class QOpenGLFunctions_1_4_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
             'ritual_ZN38QOpenGLFunctions_1_4_DeprecatedBackendC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

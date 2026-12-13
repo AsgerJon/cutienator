@@ -96,7 +96,8 @@ class QWebSocket(QObject):
   What to expect
   --------------
 
-  - The C++ QWebSocket is created at the first use, not by 'QWebSocket(...)'.
+  - The C++ QWebSocket is created by 'QWebSocket(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -872,24 +873,25 @@ class QWebSocket(QObject):
   @overload(str, QWebSocketProtocol.Version, NoneType)
   def __init__(
       self,
-      origin: str = '',
+      origin: Optional[str] = None,
       version: QWebSocketProtocol.Version = (
           QWebSocketProtocol.Version.VersionLatest),
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QWebSocket::QWebSocket(const QString
-    &origin, QWebSocketProtocol::Version version, QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QWebSocket::QWebSocket(const QString &origin,
+    QWebSocketProtocol::Version version, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebsocket.html#QWebSocket
 
     Parameters
     ----------
 
-    origin : str
+    origin : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     version : QWebSocketProtocol.Version
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1045,7 +1047,7 @@ class QWebSocket(QObject):
       self,
       closeCode: QWebSocketProtocol.CloseCode = (
           QWebSocketProtocol.CloseCode.CloseCodeNormal),
-      reason: str = '',
+      reason: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QWebSocket::close(QWebSocketProtocol::CloseCode
@@ -1060,9 +1062,10 @@ class QWebSocket(QObject):
       Passed on as its number. May be left out, as in Qt: it is then
       QWebSocketProtocol.CloseCode.CloseCodeNormal.
 
-    reason : str
+    reason : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QWebSocket::close(QWebSocketProtocol::CloseCode closeCode, const
     #      QString &reason)

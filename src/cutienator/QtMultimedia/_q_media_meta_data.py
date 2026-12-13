@@ -496,8 +496,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMediaMetaData) -> None:
     """
-    Notes what was given, for Qt's 'QMediaMetaData::QMediaMetaData(const
-    QMediaMetaData &other)', which is called at the first use.
+    Calls Qt's 'QMediaMetaData::QMediaMetaData(const QMediaMetaData &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmediametadata.html#QMediaMetaData
 
@@ -513,6 +513,7 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN14QMediaMetaDataC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

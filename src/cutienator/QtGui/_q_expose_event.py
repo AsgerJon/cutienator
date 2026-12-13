@@ -66,8 +66,8 @@ class QExposeEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QExposeEvent is created at the first use, not by
-    'QExposeEvent(...)'.
+  - The C++ QExposeEvent is created by 'QExposeEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -209,8 +209,8 @@ class QExposeEvent(QEvent):
   @overload(THIS)
   def __init__(self, exposeRegion: QExposeEvent) -> None:
     """
-    Notes what was given, for Qt's 'QExposeEvent::QExposeEvent(const
-    QExposeEvent &a0)', which is called at the first use.
+    Calls Qt's 'QExposeEvent::QExposeEvent(const QExposeEvent &a0)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qexposeevent.html#QExposeEvent
 
@@ -226,12 +226,13 @@ class QExposeEvent(QEvent):
         'QtGui', 'ritual_ZN12QExposeEventC1ERKS_',
         self._valueOf(exposeRegion),
     ))
+    self._getUglySide()
 
   @overload(QRegion)
   def __init__(self, m_region: QRegion) -> None:
     """
-    Notes what was given, for Qt's 'QExposeEvent::QExposeEvent(const QRegion
-    &m_region)', which is called at the first use.
+    Calls Qt's 'QExposeEvent::QExposeEvent(const QRegion &m_region)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qexposeevent.html#QExposeEvent
 
@@ -247,6 +248,7 @@ class QExposeEvent(QEvent):
         'QtGui', 'ritual_ZN12QExposeEventC1ERK7QRegion',
         self._valueOf(m_region),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

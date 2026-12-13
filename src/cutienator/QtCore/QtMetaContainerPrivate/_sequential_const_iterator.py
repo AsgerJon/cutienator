@@ -20,7 +20,6 @@ from ...occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator
-
   from .. import QVariant
 
 

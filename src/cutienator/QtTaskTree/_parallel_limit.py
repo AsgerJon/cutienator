@@ -45,8 +45,10 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::ParallelLimit is created at the first use, not by
-    'QtTaskTree::ParallelLimit(...)'.
+  - The C++ QtTaskTree::ParallelLimit is created by
+    'QtTaskTree::ParallelLimit(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -137,9 +139,9 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
   @overload(THIS)
   def __init__(self, other: ParallelLimit) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::ParallelLimit::ParallelLimit(const QtTaskTree::ParallelLimit
-    &other)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::ParallelLimit::ParallelLimit(const
+    QtTaskTree::ParallelLimit &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-parallellimit.html#ParallelLimit
@@ -157,6 +159,7 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
         'QtTaskTree', 'ritual_ZN10QtTaskTree13ParallelLimitC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

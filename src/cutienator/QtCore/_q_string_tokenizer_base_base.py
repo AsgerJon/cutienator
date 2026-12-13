@@ -46,8 +46,10 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QStringTokenizerBaseBase is created at the first use, not by
-    'QStringTokenizerBaseBase(...)'.
+  - The C++ QStringTokenizerBaseBase is created by
+    'QStringTokenizerBaseBase(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -92,8 +94,10 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QStringTokenizerBaseBase::tokenizer_state is created at the
-      first use, not by 'QStringTokenizerBaseBase::tokenizer_state(...)'.
+    - The C++ QStringTokenizerBaseBase::tokenizer_state is created by
+      'QStringTokenizerBaseBase::tokenizer_state(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -341,10 +345,10 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
         other: QStringTokenizerBaseBase.tokenizer_state,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QStringTokenizerBaseBase::tokenizer_state::tokenizer_state(const
-      QStringTokenizerBaseBase::tokenizer_state &other)', which is called at
-      the first use.
+      QStringTokenizerBaseBase::tokenizer_state &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstringtokenizerbasebase-tokenizer_state.html
@@ -364,6 +368,7 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
               'ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,9 +538,9 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QStringTokenizerBaseBase) -> None:
     """
-    Notes what was given, for Qt's
-    'QStringTokenizerBaseBase::QStringTokenizerBaseBase(const
-    QStringTokenizerBaseBase &other)', which is called at the first use.
+    Calls Qt's 'QStringTokenizerBaseBase::QStringTokenizerBaseBase(const
+    QStringTokenizerBaseBase &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstringtokenizerbasebase.html
@@ -553,6 +558,7 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN24QStringTokenizerBaseBaseC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

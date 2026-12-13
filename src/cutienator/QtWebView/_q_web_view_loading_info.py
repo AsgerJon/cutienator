@@ -65,8 +65,9 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWebViewLoadingInfo is created at the first use, not by
-    'QWebViewLoadingInfo(...)'.
+  - The C++ QWebViewLoadingInfo is created by 'QWebViewLoadingInfo(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -259,9 +260,9 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QWebViewLoadingInfo) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebViewLoadingInfo::QWebViewLoadingInfo(const QWebViewLoadingInfo
-    &other)', which is called at the first use.
+    Calls Qt's 'QWebViewLoadingInfo::QWebViewLoadingInfo(const
+    QWebViewLoadingInfo &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebviewloadinginfo.html#QWebViewLoadingInfo
@@ -279,6 +280,7 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
         'QtWebView', 'ritual_ZN19QWebViewLoadingInfoC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

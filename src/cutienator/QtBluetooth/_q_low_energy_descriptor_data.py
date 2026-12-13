@@ -66,8 +66,10 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QLowEnergyDescriptorData is created at the first use, not by
-    'QLowEnergyDescriptorData(...)'.
+  - The C++ QLowEnergyDescriptorData is created by
+    'QLowEnergyDescriptorData(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -441,9 +443,9 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
   @overload(QBluetoothUuid, QByteArray)
   def __init__(self, uuid: QBluetoothUuid, value: QByteArray) -> None:
     """
-    Notes what was given, for Qt's
-    'QLowEnergyDescriptorData::QLowEnergyDescriptorData(const QBluetoothUuid
-    &uuid, const QByteArray &value)', which is called at the first use.
+    Calls Qt's 'QLowEnergyDescriptorData::QLowEnergyDescriptorData(const
+    QBluetoothUuid &uuid, const QByteArray &value)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergydescriptordata.html
@@ -467,13 +469,14 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
         'rray',
         self._valueOf(uuid), self._valueOf(value),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyDescriptorData) -> None:
     """
-    Notes what was given, for Qt's
-    'QLowEnergyDescriptorData::QLowEnergyDescriptorData(const
-    QLowEnergyDescriptorData &other)', which is called at the first use.
+    Calls Qt's 'QLowEnergyDescriptorData::QLowEnergyDescriptorData(const
+    QLowEnergyDescriptorData &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergydescriptordata.html
@@ -491,6 +494,7 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
         'QtBluetooth', 'ritual_ZN24QLowEnergyDescriptorDataC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

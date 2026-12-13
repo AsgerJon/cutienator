@@ -59,8 +59,9 @@ class QTextImageFormat(QTextCharFormat):
   What to expect
   --------------
 
-  - The C++ QTextImageFormat is created at the first use, not by
-    'QTextImageFormat(...)'.
+  - The C++ QTextImageFormat is created by 'QTextImageFormat(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -312,8 +313,8 @@ class QTextImageFormat(QTextCharFormat):
   @overload(THIS)
   def __init__(self, other: QTextImageFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextImageFormat::QTextImageFormat(const
-    QTextImageFormat &other)', which is called at the first use.
+    Calls Qt's 'QTextImageFormat::QTextImageFormat(const QTextImageFormat
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextimageformat.html#QTextImageFormat
@@ -329,12 +330,13 @@ class QTextImageFormat(QTextCharFormat):
     self._noteCreation(QTextImageFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QTextImageFormatC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QTextFormat)
   def __init__(self, format: QTextFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextImageFormat::QTextImageFormat(const
-    QTextFormat &format)', which is called at the first use.
+    Calls Qt's 'QTextImageFormat::QTextImageFormat(const QTextFormat
+    &format)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextimageformat.html#QTextImageFormat
@@ -351,6 +353,7 @@ class QTextImageFormat(QTextCharFormat):
         'QtGui', 'ritual_ZN16QTextImageFormatC1ERK11QTextFormat',
         self._valueOf(format),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

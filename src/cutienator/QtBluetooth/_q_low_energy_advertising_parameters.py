@@ -64,8 +64,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QLowEnergyAdvertisingParameters is created at the first use, not
-    by 'QLowEnergyAdvertisingParameters(...)'.
+  - The C++ QLowEnergyAdvertisingParameters is created by
+    'QLowEnergyAdvertisingParameters(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -140,8 +142,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QLowEnergyAdvertisingParameters::AddressInfo is created at the
-      first use, not by 'QLowEnergyAdvertisingParameters::AddressInfo(...)'.
+    - The C++ QLowEnergyAdvertisingParameters::AddressInfo is created by
+      'QLowEnergyAdvertisingParameters::AddressInfo(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -366,10 +370,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
         t: QLowEnergyController.RemoteAddressType,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
-      QBluetoothAddress &addr, QLowEnergyController::RemoteAddressType t)',
-      which is called at the first use.
+      QBluetoothAddress &addr, QLowEnergyController::RemoteAddressType t)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qlowenergyadvertisingparameters-addressinfo.html
@@ -396,6 +400,7 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
               'eE',
               self._valueOf(addr), t.value,
           ))
+      self._getUglySide()
 
     @overload()
     def __init__(self) -> None:
@@ -421,10 +426,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
         other: QLowEnergyAdvertisingParameters.AddressInfo,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
-      QLowEnergyAdvertisingParameters::AddressInfo &other)', which is called
-      at the first use.
+      QLowEnergyAdvertisingParameters::AddressInfo &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qlowenergyadvertisingparameters-addressinfo.html
@@ -447,6 +452,7 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
               'S0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -784,10 +790,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QLowEnergyAdvertisingParameters) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QLowEnergyAdvertisingParameters::QLowEnergyAdvertisingParameters(const
-    QLowEnergyAdvertisingParameters &other)', which is called at the first
-    use.
+    QLowEnergyAdvertisingParameters &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlowenergyadvertisingparameters.html
@@ -807,6 +813,7 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
             'ritual_ZN31QLowEnergyAdvertisingParametersC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

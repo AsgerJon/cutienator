@@ -325,8 +325,8 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, nodeList: QDomNodeList) -> None:
     """
-    Notes what was given, for Qt's 'QDomNodeList::QDomNodeList(const
-    QDomNodeList &nodeList)', which is called at the first use.
+    Calls Qt's 'QDomNodeList::QDomNodeList(const QDomNodeList &nodeList)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#QDomNodeList
 
@@ -341,6 +341,7 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDomNodeList, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomNodeListC1ERKS_', self._valueOf(nodeList),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

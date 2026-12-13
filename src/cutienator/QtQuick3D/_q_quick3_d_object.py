@@ -155,8 +155,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     What to expect
     --------------
 
-    - The C++ QQuick3DObject::ItemChangeData is created at the first use, not
-      by 'QQuick3DObject::ItemChangeData(...)'.
+    - The C++ QQuick3DObject::ItemChangeData is created by
+      'QQuick3DObject::ItemChangeData(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -332,9 +334,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     @overload(NoneType)
     def __init__(self, v: Optional[QQuick3DObject]) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DObject *v)',
-      which is called at the first use.
+      Calls Qt's
+      'QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DObject *v)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquick3dobject-itemchangedata.html
@@ -352,6 +354,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_',
               self._addressOf(v),
           ))
+      self._getUglySide()
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -402,10 +405,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     @overload(THIS)
     def __init__(self, other: QQuick3DObject.ItemChangeData) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuick3DObject::ItemChangeData::ItemChangeData(const
-      QQuick3DObject::ItemChangeData &other)', which is called at the first
-      use.
+      Calls Qt's 'QQuick3DObject::ItemChangeData::ItemChangeData(const
+      QQuick3DObject::ItemChangeData &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquick3dobject-itemchangedata.html
@@ -425,6 +427,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
               'ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -706,9 +709,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuick3DObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuick3DObject::QQuick3DObject(QQuick3DObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QQuick3DObject::QQuick3DObject(QQuick3DObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquick3dobject.html#QQuick3DObject
 

@@ -85,8 +85,8 @@ class QProxyStyle(QCommonStyle):
   What to expect
   --------------
 
-  - The C++ QProxyStyle is created at the first use, not by
-    'QProxyStyle(...)'.
+  - The C++ QProxyStyle is created by 'QProxyStyle(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -943,8 +943,8 @@ class QProxyStyle(QCommonStyle):
   @overload(NoneType)
   def __init__(self, style: Optional[QStyle] = None) -> None:
     """
-    Notes what was given, for Qt's 'QProxyStyle::QProxyStyle(QStyle *style)',
-    which is called at the first use.
+    Calls Qt's 'QProxyStyle::QProxyStyle(QStyle *style)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qproxystyle.html#QProxyStyle
 
@@ -964,8 +964,8 @@ class QProxyStyle(QCommonStyle):
   @overload(str)
   def __init__(self, key: str) -> None:
     """
-    Notes what was given, for Qt's 'QProxyStyle::QProxyStyle(const QString
-    &key)', which is called at the first use.
+    Calls Qt's 'QProxyStyle::QProxyStyle(const QString &key)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qproxystyle.html#QProxyStyle
 

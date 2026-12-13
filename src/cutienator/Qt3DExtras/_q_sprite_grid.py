@@ -61,8 +61,8 @@ class QSpriteGrid(Qt3DExtras.QAbstractSpriteSheet):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QSpriteGrid is created at the first use, not by
-    'Qt3DExtras::QSpriteGrid(...)'.
+  - The C++ Qt3DExtras::QSpriteGrid is created by
+    'Qt3DExtras::QSpriteGrid(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -250,9 +250,8 @@ class QSpriteGrid(Qt3DExtras.QAbstractSpriteSheet):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QSpriteGrid::QSpriteGrid(Qt3DCore::QNode *parent)', which is
-    called at the first use.
+    Calls Qt's 'Qt3DExtras::QSpriteGrid::QSpriteGrid(Qt3DCore::QNode
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qspritegrid.html#QSpriteGrid

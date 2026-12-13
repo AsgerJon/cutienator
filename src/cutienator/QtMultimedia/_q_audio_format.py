@@ -54,8 +54,9 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QAudioFormat is created at the first use, not by
-    'QAudioFormat(...)'.
+  - The C++ QAudioFormat is created by 'QAudioFormat(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -624,8 +625,8 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QAudioFormat) -> None:
     """
-    Notes what was given, for Qt's 'QAudioFormat::QAudioFormat(const
-    QAudioFormat &other)', which is called at the first use.
+    Calls Qt's 'QAudioFormat::QAudioFormat(const QAudioFormat &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudioformat.html#QAudioFormat
 
@@ -641,6 +642,7 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN12QAudioFormatC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

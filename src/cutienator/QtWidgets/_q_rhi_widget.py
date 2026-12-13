@@ -83,7 +83,8 @@ class QRhiWidget(QWidget):
   What to expect
   --------------
 
-  - The C++ QRhiWidget is created at the first use, not by 'QRhiWidget(...)'.
+  - The C++ QRhiWidget is created by 'QRhiWidget(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -540,8 +541,8 @@ class QRhiWidget(QWidget):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QRhiWidget::QRhiWidget(QWidget *parent,
-    Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QRhiWidget::QRhiWidget(QWidget *parent, Qt::WindowFlags f)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#QRhiWidget
 

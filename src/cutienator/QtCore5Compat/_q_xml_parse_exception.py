@@ -15,6 +15,9 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QXmlParseException(CuteMixin, metaclass=MetaCute):
   """
@@ -42,8 +45,9 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QXmlParseException is created at the first use, not by
-    'QXmlParseException(...)'.
+  - The C++ QXmlParseException is created by 'QXmlParseException(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -184,11 +188,11 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
   @overload(str, int, int, str, str)
   def __init__(
       self,
-      name: str = '',
+      name: Optional[str] = None,
       c: int = -1,
       l: int = -1,
-      p: str = '',
-      s: str = '',
+      p: Optional[str] = None,
+      s: Optional[str] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -202,9 +206,10 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     c : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -212,13 +217,15 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
     l : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
 
-    p : str
+    p : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    s : str
+    s : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QXmlParseException::QXmlParseException(const QString &name, int c, int
     #      l, const QString &p, const QString &s)
@@ -231,9 +238,9 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QXmlParseException) -> None:
     """
-    Notes what was given, for Qt's
-    'QXmlParseException::QXmlParseException(const QXmlParseException
-    &other)', which is called at the first use.
+    Calls Qt's 'QXmlParseException::QXmlParseException(const
+    QXmlParseException &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlparseexception.html#QXmlParseException
@@ -251,6 +258,7 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
         'QtCore5Compat', 'ritual_ZN18QXmlParseExceptionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

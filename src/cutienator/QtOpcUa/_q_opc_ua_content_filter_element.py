@@ -533,9 +533,9 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaContentFilterElement) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaContentFilterElement::QOpcUaContentFilterElement(const
-    QOpcUaContentFilterElement &a0)', which is called at the first use.
+    Calls Qt's 'QOpcUaContentFilterElement::QOpcUaContentFilterElement(const
+    QOpcUaContentFilterElement &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuacontentfilterelement.html
@@ -553,6 +553,7 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN26QOpcUaContentFilterElementC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

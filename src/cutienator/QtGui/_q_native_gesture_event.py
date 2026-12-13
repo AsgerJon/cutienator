@@ -78,8 +78,8 @@ class QNativeGestureEvent(QSinglePointEvent):
   What to expect
   --------------
 
-  - The C++ QNativeGestureEvent is created at the first use, not by
-    'QNativeGestureEvent(...)'.
+  - The C++ QNativeGestureEvent is created by 'QNativeGestureEvent(...)' at
+    once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -479,9 +479,9 @@ class QNativeGestureEvent(QSinglePointEvent):
   @overload(THIS)
   def __init__(self, a0: QNativeGestureEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QNativeGestureEvent::QNativeGestureEvent(const
+    QNativeGestureEvent &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativegestureevent.html#QNativeGestureEvent
@@ -498,6 +498,7 @@ class QNativeGestureEvent(QSinglePointEvent):
     self._noteCreation(QNativeGestureEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QNativeGestureEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       Qt.NativeGestureType, QPointingDevice, QPointF, QPointF, QPointF,
@@ -519,11 +520,12 @@ class QNativeGestureEvent(QSinglePointEvent):
       intArgument: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QNativeGestureEvent::QNativeGestureEvent(Qt::NativeGestureType type,
     const QPointingDevice *dev, const QPointF &localPos, const QPointF
     &scenePos, const QPointF &globalPos, qreal value, quint64 sequenceId,
-    quint64 intArgument)', which is called at the first use.
+    quint64 intArgument)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativegestureevent.html#QNativeGestureEvent
@@ -571,6 +573,7 @@ class QNativeGestureEvent(QSinglePointEvent):
         self._valueOf(scenePos), self._valueOf(globalPos), value, sequenceId,
         intArgument,
     ))
+    self._getUglySide()
 
   @overload(
       Qt.NativeGestureType, QPointingDevice, int, QPointF, QPointF, QPointF,
@@ -601,11 +604,12 @@ class QNativeGestureEvent(QSinglePointEvent):
       sequenceId: int = 18446744073709551615,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QNativeGestureEvent::QNativeGestureEvent(Qt::NativeGestureType type,
     const QPointingDevice *dev, int fingerCount, const QPointF &localPos,
     const QPointF &scenePos, const QPointF &globalPos, qreal value, const
-    QPointF &delta, quint64 sequenceId)', which is called at the first use.
+    QPointF &delta, quint64 sequenceId)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativegestureevent.html#QNativeGestureEvent
@@ -658,6 +662,7 @@ class QNativeGestureEvent(QSinglePointEvent):
         self._valueOf(localPos), self._valueOf(scenePos),
         self._valueOf(globalPos), value, self._valueOf(delta), sequenceId,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

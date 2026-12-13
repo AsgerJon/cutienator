@@ -75,8 +75,9 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCanvasPath is created at the first use, not by
-    'QCanvasPath(...)'.
+  - The C++ QCanvasPath is created by 'QCanvasPath(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -401,8 +402,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, path: QCanvasPath) -> None:
     """
-    Notes what was given, for Qt's 'QCanvasPath::QCanvasPath(const
-    QCanvasPath &path)', which is called at the first use.
+    Calls Qt's 'QCanvasPath::QCanvasPath(const QCanvasPath &path)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspath.html#QCanvasPath
 
@@ -418,6 +419,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1ERKS_',
         self._valueOf(path),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

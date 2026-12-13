@@ -168,8 +168,8 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QFlag) -> None:
     """
-    Notes what was given, for Qt's 'QFlag::QFlag(const QFlag &other)', which
-    is called at the first use.
+    Calls Qt's 'QFlag::QFlag(const QFlag &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qflag.html#QFlag
 
@@ -183,6 +183,7 @@ class QFlag(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFlag, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFlagC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

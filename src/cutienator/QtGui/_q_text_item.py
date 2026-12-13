@@ -84,6 +84,7 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextItem'
+
   #  An eldritch class (written by hand on 2026-12-13, the ledger's P4): a
   #  program may use a QTextItem and may not make one. Qt's QPainter alone
   #  makes them, and hands them to a paint engine. Qt reads one a program
@@ -226,8 +227,8 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QTextItem) -> None:
     """
-    Notes what was given, for Qt's 'QTextItem::QTextItem(const QTextItem
-    &other)', which is called at the first use.
+    Calls Qt's 'QTextItem::QTextItem(const QTextItem &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextitem.html#QTextItem
 
@@ -242,6 +243,7 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextItem, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QTextItemC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

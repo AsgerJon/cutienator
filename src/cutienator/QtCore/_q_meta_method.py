@@ -162,8 +162,9 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QMetaMethod::Data is created at the first use, not by
-      'QMetaMethod::Data(...)'.
+    - The C++ QMetaMethod::Data is created by 'QMetaMethod::Data(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -346,8 +347,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QMetaMethod.Data) -> None:
       """
-      Notes what was given, for Qt's 'QMetaMethod::Data::Data(const
-      QMetaMethod::Data &other)', which is called at the first use.
+      Calls Qt's 'QMetaMethod::Data::Data(const QMetaMethod::Data &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#Data
 
@@ -363,6 +364,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QMetaMethod4DataC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1503,8 +1505,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMetaMethod) -> None:
     """
-    Notes what was given, for Qt's 'QMetaMethod::QMetaMethod(const
-    QMetaMethod &other)', which is called at the first use.
+    Calls Qt's 'QMetaMethod::QMetaMethod(const QMetaMethod &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#QMetaMethod
 
@@ -1519,6 +1521,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaMethod, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaMethodC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1540,25 +1543,28 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def getParameterTypes(self) -> int:
+  @overload(object)
+  def getParameterTypes(self, types: object) -> None:
     """
     Calls Qt's 'void QMetaMethod::getParameterTypes(int *types) const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#getParameterTypes
 
-    Returns
-    -------
+    Parameters
+    ----------
 
-    int
-      What Qt left in 'types', in that order.
+    types : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
     """
     #  void QMetaMethod::getParameterTypes(int *types) const
-    types = ctypes.c_int()
+    types = self._memoryOf(types, ctypes.c_int, True)
     self.uglySide.call(
-        'ritual_ZNK11QMetaMethod17getParameterTypesEPi',
-        ctypes.addressof(types),
+        'ritual_ZNK11QMetaMethod17getParameterTypesEPi', types[0],
     )
-    return types.value
 
   @staticmethod
   def fromSignal(signal: Any) -> QMetaMethod:

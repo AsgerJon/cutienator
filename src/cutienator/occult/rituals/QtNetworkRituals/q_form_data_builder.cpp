@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNetwork/qformdatabuilder.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-13 (the ledger's P5): buildMultiPart hands
+//  over the QHttpMultiPart itself, taken out of the std::unique_ptr, as
+//  RitualGenerator's SmartPointerExpert writes it now; the cute class
+//  takes the object, not the pointer that held it.
 #include <QtNetwork/qtnetworkglobal.h>
 #if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
 #if QT_CONFIG(http)
@@ -57,12 +61,11 @@ QFormDataPartBuilder *ritual_ZN16QFormDataBuilder4partE14QAnyStringView(
 //  std::unique_ptr<QHttpMultiPart> QFormDataBuilder::buildMultiPart(Options
 //      options)
 extern "C" Q_DECL_EXPORT
-std::unique_ptr<QHttpMultiPart> *ritual_ZN16QFormDataBuilder14buildMultiPartE6QFlagsINS_6OptionEE(
+QHttpMultiPart *ritual_ZN16QFormDataBuilder14buildMultiPartE6QFlagsINS_6OptionEE(
     QFormDataBuilder *self,
     int options) {
-  return new std::unique_ptr<QHttpMultiPart>(
-      self->buildMultiPart(
-          QFlags<QFormDataBuilder::Option>::fromInt(options)));
+  return (self->buildMultiPart(
+      QFlags<QFormDataBuilder::Option>::fromInt(options))).release();
 }
 
 

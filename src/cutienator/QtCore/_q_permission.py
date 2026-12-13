@@ -220,8 +220,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPermission) -> None:
     """
-    Notes what was given, for Qt's 'QPermission::QPermission(const
-    QPermission &other)', which is called at the first use.
+    Calls Qt's 'QPermission::QPermission(const QPermission &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpermission.html#QPermission
 
@@ -236,6 +236,7 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

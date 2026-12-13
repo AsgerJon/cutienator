@@ -69,8 +69,8 @@ class QQuickTextDocument(QObject):
   What to expect
   --------------
 
-  - The C++ QQuickTextDocument is created at the first use, not by
-    'QQuickTextDocument(...)'.
+  - The C++ QQuickTextDocument is created by 'QQuickTextDocument(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -167,6 +167,11 @@ class QQuickTextDocument(QObject):
   #  does not declare 'explicit'. A call given one of these where a
   #  QQuickTextDocument is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQuickItem',)
+
+  #  A C++ QQuickTextDocument Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQuickTextDocument'
 
   #  Fallback Variables
 
@@ -364,9 +369,8 @@ class QQuickTextDocument(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuickItem]) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuickTextDocument::QQuickTextDocument(QQuickItem *parent)', which is
-    called at the first use.
+    Calls Qt's 'QQuickTextDocument::QQuickTextDocument(QQuickItem *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquicktextdocument.html#QQuickTextDocument

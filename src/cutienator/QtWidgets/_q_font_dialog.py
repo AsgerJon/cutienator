@@ -70,8 +70,8 @@ class QFontDialog(QDialog):
   What to expect
   --------------
 
-  - The C++ QFontDialog is created at the first use, not by
-    'QFontDialog(...)'.
+  - The C++ QFontDialog is created by 'QFontDialog(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -194,7 +194,7 @@ class QFontDialog(QDialog):
   def getFont(
       initial: QFont,
       parent: Optional[QWidget] = None,
-      title: str = '',
+      title: Optional[str] = None,
       options: FontDialogOptions = FontDialogOptions(),
   ) -> Tuple[QFont, bool]:
     """
@@ -213,9 +213,10 @@ class QFontDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    title : str
+    title : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     options : FontDialogOptions
       Passed on as its number. May be left out, as in Qt: it is then
@@ -460,8 +461,8 @@ class QFontDialog(QDialog):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QFontDialog::QFontDialog(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QFontDialog::QFontDialog(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontdialog.html#QFontDialog
 
@@ -487,8 +488,8 @@ class QFontDialog(QDialog):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QFontDialog::QFontDialog(const QFont
-    &initial, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QFontDialog::QFontDialog(const QFont &initial, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontdialog.html#QFontDialog
 

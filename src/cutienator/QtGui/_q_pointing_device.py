@@ -71,8 +71,8 @@ class QPointingDevice(QInputDevice):
   What to expect
   --------------
 
-  - The C++ QPointingDevice is created at the first use, not by
-    'QPointingDevice(...)'.
+  - The C++ QPointingDevice is created by 'QPointingDevice(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -170,7 +170,9 @@ class QPointingDevice(QInputDevice):
   @staticmethod
   @overload()
   @overload(str)
-  def primaryPointingDevice(seatName: str = '') -> Optional[QPointingDevice]:
+  def primaryPointingDevice(
+      seatName: Optional[str] = None,
+  ) -> Optional[QPointingDevice]:
     """
     Calls Qt's 'const QPointingDevice
     *QPointingDevice::primaryPointingDevice(const QString &seatName)'.
@@ -181,9 +183,10 @@ class QPointingDevice(QInputDevice):
     Parameters
     ----------
 
-    seatName : str
+    seatName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -418,8 +421,8 @@ class QPointingDevice(QInputDevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QPointingDevice::QPointingDevice(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QPointingDevice::QPointingDevice(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpointingdevice.html#QPointingDevice
@@ -468,16 +471,16 @@ class QPointingDevice(QInputDevice):
       caps: QInputDevice.Capabilities,
       maxPoints: int,
       buttonCount: int,
-      seatName: str = '',
+      seatName: Optional[str] = None,
       uniqueId: Optional[QPointingDeviceUniqueId] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPointingDevice::QPointingDevice(const
-    QString &name, qint64 systemId, QInputDevice::DeviceType devType,
-    PointerType pType, Capabilities caps, int maxPoints, int buttonCount,
-    const QString &seatName, QPointingDeviceUniqueId uniqueId, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QPointingDevice::QPointingDevice(const QString &name, qint64
+    systemId, QInputDevice::DeviceType devType, PointerType pType,
+    Capabilities caps, int maxPoints, int buttonCount, const QString
+    &seatName, QPointingDeviceUniqueId uniqueId, QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpointingdevice.html#QPointingDevice
@@ -506,9 +509,10 @@ class QPointingDevice(QInputDevice):
     buttonCount : int
       Passed on as it is.
 
-    seatName : str
+    seatName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     uniqueId : Optional[QPointingDeviceUniqueId]
       Passed on as a value: Qt reads the C++ QPointingDeviceUniqueId, which

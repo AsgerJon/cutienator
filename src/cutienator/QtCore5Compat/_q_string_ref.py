@@ -2490,9 +2490,9 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
       size: int,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QStringRef::QStringRef(const QString
-    *string, qsizetype position, qsizetype size)', which is called at the
-    first use.
+    Calls Qt's 'QStringRef::QStringRef(const QString *string, qsizetype
+    position, qsizetype size)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringref.html#QStringRef
 
@@ -2515,13 +2515,14 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         'QtCore5Compat', 'ritual_ZN10QStringRefC1EPK7QStringxx',
         self._addressOf(string), position, size,
     ))
+    self._getUglySide()
 
   @overload(QString)
   @overload(NoneType)
   def __init__(self, string: Optional[QString]) -> None:
     """
-    Notes what was given, for Qt's 'QStringRef::QStringRef(const QString
-    *string)', which is called at the first use.
+    Calls Qt's 'QStringRef::QStringRef(const QString *string)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringref.html#QStringRef
 
@@ -2537,12 +2538,13 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         'QtCore5Compat', 'ritual_ZN10QStringRefC1EPK7QString',
         self._addressOf(string),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QStringRef) -> None:
     """
-    Notes what was given, for Qt's 'QStringRef::QStringRef(const QStringRef
-    &other)', which is called at the first use.
+    Calls Qt's 'QStringRef::QStringRef(const QStringRef &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringref.html#QStringRef
 
@@ -2558,6 +2560,7 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         'QtCore5Compat', 'ritual_ZN10QStringRefC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

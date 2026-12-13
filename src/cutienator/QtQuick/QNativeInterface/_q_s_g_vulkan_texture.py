@@ -110,8 +110,10 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNativeInterface::QSGVulkanTexture::TypeInfo is created at the
-      first use, not by 'QNativeInterface::QSGVulkanTexture::TypeInfo(...)'.
+    - The C++ QNativeInterface::QSGVulkanTexture::TypeInfo is created by
+      'QNativeInterface::QSGVulkanTexture::TypeInfo(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -200,10 +202,10 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGVulkanTexture.TypeInfo) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QNativeInterface::QSGVulkanTexture::TypeInfo::TypeInfo(const
-      QNativeInterface::QSGVulkanTexture::TypeInfo &other)', which is called
-      at the first use.
+      QNativeInterface::QSGVulkanTexture::TypeInfo &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnativeinterface-qsgvulkantexture-typeinfo.html
@@ -223,6 +225,7 @@ class QSGVulkanTexture(CuteMixin, metaclass=MetaCute):
           'ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -283,8 +283,8 @@ class QSplashScreen(QWidget):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSplashScreen::QSplashScreen(const
-    QPixmap &pixmap, Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QSplashScreen::QSplashScreen(const QPixmap &pixmap,
+    Qt::WindowFlags f)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsplashscreen.html#QSplashScreen
 
@@ -322,9 +322,8 @@ class QSplashScreen(QWidget):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSplashScreen::QSplashScreen(QScreen
-    *screen, const QPixmap &pixmap, Qt::WindowFlags f)', which is called at
-    the first use.
+    Calls Qt's 'QSplashScreen::QSplashScreen(QScreen *screen, const QPixmap
+    &pixmap, Qt::WindowFlags f)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsplashscreen.html#QSplashScreen
 

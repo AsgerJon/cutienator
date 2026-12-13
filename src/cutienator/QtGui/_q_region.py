@@ -1192,8 +1192,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   @overload(QRect, RegionType)
   def __init__(self, r: QRect, t: RegionType = RegionType.Rectangle) -> None:
     """
-    Notes what was given, for Qt's 'QRegion::QRegion(const QRect &r,
-    RegionType t)', which is called at the first use.
+    Calls Qt's 'QRegion::QRegion(const QRect &r, RegionType t)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qregion.html#QRegion
 
@@ -1212,6 +1212,7 @@ class QRegion(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN7QRegionC1ERK5QRectNS_10RegionTypeE',
         self._valueOf(r), t.value,
     ))
+    self._getUglySide()
 
   @overload(QPolygon)
   @overload(QPolygon, Qt.FillRule)
@@ -1221,8 +1222,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       fillRule: Qt.FillRule = Qt.FillRule.OddEvenFill,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QRegion::QRegion(const QPolygon &pa,
-    Qt::FillRule fillRule)', which is called at the first use.
+    Calls Qt's 'QRegion::QRegion(const QPolygon &pa, Qt::FillRule fillRule)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qregion.html#QRegion
 
@@ -1242,12 +1243,13 @@ class QRegion(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN7QRegionC1ERK8QPolygonN2Qt8FillRuleE',
         self._valueOf(pa), fillRule.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, region: QRegion) -> None:
     """
-    Notes what was given, for Qt's 'QRegion::QRegion(const QRegion &region)',
-    which is called at the first use.
+    Calls Qt's 'QRegion::QRegion(const QRegion &region)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qregion.html#QRegion
 
@@ -1262,12 +1264,13 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRegion, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QRegionC1ERKS_', self._valueOf(region),
     ))
+    self._getUglySide()
 
   @overload(QBitmap)
   def __init__(self, bitmap: QBitmap) -> None:
     """
-    Notes what was given, for Qt's 'QRegion::QRegion(const QBitmap &bitmap)',
-    which is called at the first use.
+    Calls Qt's 'QRegion::QRegion(const QBitmap &bitmap)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qregion.html#QRegion
 
@@ -1282,6 +1285,7 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRegion, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QRegionC1ERK7QBitmap', self._valueOf(bitmap),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

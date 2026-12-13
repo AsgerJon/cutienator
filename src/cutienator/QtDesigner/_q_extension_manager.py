@@ -68,8 +68,8 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   What to expect
   --------------
 
-  - The C++ QExtensionManager is created at the first use, not by
-    'QExtensionManager(...)'.
+  - The C++ QExtensionManager is created by 'QExtensionManager(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -242,9 +242,8 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QExtensionManager::QExtensionManager(QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QExtensionManager::QExtensionManager(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qextensionmanager.html#QExtensionManager
@@ -289,7 +288,7 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   def registerExtensions(
       self,
       factory: Optional[QAbstractExtensionFactory],
-      iid: str = '',
+      iid: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void
@@ -306,9 +305,10 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    iid : str
+    iid : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QExtensionManager::registerExtensions(QAbstractExtensionFactory
     #      *factory, const QString &iid)
@@ -330,7 +330,7 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
   def unregisterExtensions(
       self,
       factory: Optional[QAbstractExtensionFactory],
-      iid: str = '',
+      iid: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void
@@ -347,9 +347,10 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    iid : str
+    iid : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QExtensionManager::unregisterExtensions(QAbstractExtensionFactory
     #      *factory, const QString &iid)

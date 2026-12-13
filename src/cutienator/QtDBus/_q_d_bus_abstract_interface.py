@@ -461,10 +461,10 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
       parent: Optional[QObject],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QDBusAbstractInterface::QDBusAbstractInterface(const QString &service,
-    const QString &path, const char *interface, const QDBusConnection
-    &connection, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QDBusAbstractInterface::QDBusAbstractInterface(const QString
+    &service, const QString &path, const char *interface, const
+    QDBusConnection &connection, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusabstractinterface.html#QDBusAbstractInterface

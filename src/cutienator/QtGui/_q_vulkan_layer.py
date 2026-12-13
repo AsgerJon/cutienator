@@ -44,8 +44,9 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QVulkanLayer is created at the first use, not by
-    'QVulkanLayer(...)'.
+  - The C++ QVulkanLayer is created by 'QVulkanLayer(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -233,8 +234,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QVulkanLayer) -> None:
     """
-    Notes what was given, for Qt's 'QVulkanLayer::QVulkanLayer(const
-    QVulkanLayer &other)', which is called at the first use.
+    Calls Qt's 'QVulkanLayer::QVulkanLayer(const QVulkanLayer &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvulkanlayer.html#QVulkanLayer
 
@@ -249,6 +250,7 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVulkanLayer, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QVulkanLayerC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

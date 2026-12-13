@@ -63,8 +63,9 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   What to expect
   --------------
 
-  - The C++ Qt3DInput::QAbstractAxisInput is created at the first use, not by
-    'Qt3DInput::QAbstractAxisInput(...)'.
+  - The C++ Qt3DInput::QAbstractAxisInput is created by
+    'Qt3DInput::QAbstractAxisInput(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C

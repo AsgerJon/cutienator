@@ -820,8 +820,8 @@ class QSensor(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSensor::QSensor(const QByteArray &type,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QSensor::QSensor(const QByteArray &type, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsensor.html#QSensor
 

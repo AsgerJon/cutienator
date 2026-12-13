@@ -364,8 +364,8 @@ class QState(QAbstractState):
   @overload(NoneType)
   def __init__(self, parent: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's 'QState::QState(QState *parent)', which is
-    called at the first use.
+    Calls Qt's 'QState::QState(QState *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#QState
 
@@ -390,8 +390,8 @@ class QState(QAbstractState):
       parent: Optional[QState] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QState::QState(ChildMode childMode,
-    QState *parent)', which is called at the first use.
+    Calls Qt's 'QState::QState(ChildMode childMode, QState *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstate.html#QState
 

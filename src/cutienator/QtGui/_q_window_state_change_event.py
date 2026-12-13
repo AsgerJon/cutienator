@@ -56,8 +56,10 @@ class QWindowStateChangeEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QWindowStateChangeEvent is created at the first use, not by
-    'QWindowStateChangeEvent(...)'.
+  - The C++ QWindowStateChangeEvent is created by
+    'QWindowStateChangeEvent(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -183,9 +185,9 @@ class QWindowStateChangeEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QWindowStateChangeEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QWindowStateChangeEvent::QWindowStateChangeEvent(const
-    QWindowStateChangeEvent &a0)', which is called at the first use.
+    Calls Qt's 'QWindowStateChangeEvent::QWindowStateChangeEvent(const
+    QWindowStateChangeEvent &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwindowstatechangeevent.html
@@ -203,6 +205,7 @@ class QWindowStateChangeEvent(QEvent):
         'QtGui', 'ritual_ZN23QWindowStateChangeEventC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(Qt.WindowStates)
   @overload(Qt.WindowStates, bool)

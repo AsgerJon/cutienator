@@ -56,8 +56,9 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNdefMessage is created at the first use, not by
-    'QNdefMessage(...)'.
+  - The C++ QNdefMessage is created by 'QNdefMessage(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -213,8 +214,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
   @overload(QNdefRecord)
   def __init__(self, record: QNdefRecord) -> None:
     """
-    Notes what was given, for Qt's 'QNdefMessage::QNdefMessage(const
-    QNdefRecord &record)', which is called at the first use.
+    Calls Qt's 'QNdefMessage::QNdefMessage(const QNdefRecord &record)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefmessage.html#QNdefMessage
 
@@ -230,12 +231,13 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
         'QtNfc', 'ritual_ZN12QNdefMessageC1ERK11QNdefRecord',
         self._valueOf(record),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, message: QNdefMessage) -> None:
     """
-    Notes what was given, for Qt's 'QNdefMessage::QNdefMessage(const
-    QNdefMessage &message)', which is called at the first use.
+    Calls Qt's 'QNdefMessage::QNdefMessage(const QNdefMessage &message)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefmessage.html#QNdefMessage
 
@@ -250,12 +252,13 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN12QNdefMessageC1ERKS_', self._valueOf(message),
     ))
+    self._getUglySide()
 
   @overload(QList[QNdefRecord])
   def __init__(self, records: QList[QNdefRecord]) -> None:
     """
-    Notes what was given, for Qt's 'QNdefMessage::QNdefMessage(const
-    QList<QNdefRecord> &records)', which is called at the first use.
+    Calls Qt's 'QNdefMessage::QNdefMessage(const QList<QNdefRecord>
+    &records)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefmessage.html#QNdefMessage
 
@@ -272,6 +275,7 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
         'QtNfc', 'ritual_ZN12QNdefMessageC1ERK5QListI11QNdefRecordE',
         self._valueOf(records),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

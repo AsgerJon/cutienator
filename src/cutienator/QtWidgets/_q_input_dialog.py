@@ -74,8 +74,8 @@ class QInputDialog(QDialog):
   What to expect
   --------------
 
-  - The C++ QInputDialog is created at the first use, not by
-    'QInputDialog(...)'.
+  - The C++ QInputDialog is created by 'QInputDialog(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -182,7 +182,7 @@ class QInputDialog(QDialog):
       title: str,
       label: str,
       echo: QLineEdit.EchoMode = QLineEdit.EchoMode.Normal,
-      text: str = '',
+      text: Optional[str] = None,
       flags: Qt.WindowFlags = Qt.WindowFlags(),
       inputMethodHints: Qt.InputMethodHints = Qt.InputMethodHints.ImhNone,
   ) -> Tuple[str, bool]:
@@ -211,9 +211,10 @@ class QInputDialog(QDialog):
       Passed on as its number. May be left out, as in Qt: it is then
       QLineEdit.EchoMode.Normal.
 
-    text : str
+    text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     flags : Qt.WindowFlags
       Passed on as its number. May be left out, as in Qt: it is then
@@ -257,7 +258,7 @@ class QInputDialog(QDialog):
       parent: Optional[QWidget],
       title: str,
       label: str,
-      text: str = '',
+      text: Optional[str] = None,
       flags: Qt.WindowFlags = Qt.WindowFlags(),
       inputMethodHints: Qt.InputMethodHints = Qt.InputMethodHints.ImhNone,
   ) -> Tuple[str, bool]:
@@ -281,9 +282,10 @@ class QInputDialog(QDialog):
     label : str
       Passed on as it is: a QString is made of it for the call.
 
-    text : str
+    text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     flags : Qt.WindowFlags
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1335,8 +1337,8 @@ class QInputDialog(QDialog):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QInputDialog::QInputDialog(QWidget
-    *parent, Qt::WindowFlags flags)', which is called at the first use.
+    Calls Qt's 'QInputDialog::QInputDialog(QWidget *parent, Qt::WindowFlags
+    flags)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#QInputDialog
 

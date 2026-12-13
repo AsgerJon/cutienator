@@ -67,7 +67,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QToolTip is created at the first use, not by 'QToolTip(...)'.
+  - The C++ QToolTip is created by 'QToolTip(...)' at once, as C++ creates
+    it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -302,8 +303,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QToolTip) -> None:
     """
-    Notes what was given, for Qt's 'QToolTip::QToolTip(const QToolTip
-    &other)', which is called at the first use.
+    Calls Qt's 'QToolTip::QToolTip(const QToolTip &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtooltip.html#QToolTip
 
@@ -318,6 +319,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QToolTip, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QToolTipC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

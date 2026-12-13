@@ -73,7 +73,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDir is created at the first use, not by 'QDir(...)'.
+  - The C++ QDir is created by 'QDir(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1423,8 +1425,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QDir) -> None:
     """
-    Notes what was given, for Qt's 'QDir::QDir(const QDir &a0)', which is
-    called at the first use.
+    Calls Qt's 'QDir::QDir(const QDir &a0)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdir.html#QDir
 
@@ -1438,10 +1440,11 @@ class QDir(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDir, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDirC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   @overload(str)
-  def __init__(self, path: str = '') -> None:
+  def __init__(self, path: Optional[str] = None) -> None:
     """
     Notes what was given, for Qt's 'QDir::QDir(const QString &path)', which
     is called at the first use.
@@ -1451,9 +1454,10 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    path : str
+    path : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QDir::QDir(const QString &path)
     self._noteCreation(QDir, lambda: Rituals.callFrom(

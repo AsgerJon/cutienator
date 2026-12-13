@@ -175,10 +175,10 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   @overload(THIS)
   def __init__(self, other: QTouchEventWidgetSequence) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(const
-    QTest::QTouchEventWidgetSequence &other)', which is called at the first
-    use.
+    QTest::QTouchEventWidgetSequence &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtest-qtoucheventwidgetsequence.html
@@ -196,6 +196,7 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
         'QtWidgets', 'ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

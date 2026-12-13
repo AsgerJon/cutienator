@@ -303,9 +303,9 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: strong_ordering) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt::strong_ordering::strong_ordering(const Qt::strong_ordering &other)',
-    which is called at the first use.
+    Calls Qt's 'Qt::strong_ordering::strong_ordering(const
+    Qt::strong_ordering &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt-strong_ordering.html#strong_ordering
@@ -322,6 +322,7 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN2Qt15strong_orderingC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

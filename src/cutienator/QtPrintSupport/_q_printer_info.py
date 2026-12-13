@@ -65,8 +65,9 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPrinterInfo is created at the first use, not by
-    'QPrinterInfo(...)'.
+  - The C++ QPrinterInfo is created by 'QPrinterInfo(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -586,8 +587,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPrinterInfo) -> None:
     """
-    Notes what was given, for Qt's 'QPrinterInfo::QPrinterInfo(const
-    QPrinterInfo &other)', which is called at the first use.
+    Calls Qt's 'QPrinterInfo::QPrinterInfo(const QPrinterInfo &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#QPrinterInfo
 
@@ -603,12 +604,13 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
         'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QPrinter)
   def __init__(self, printer: QPrinter) -> None:
     """
-    Notes what was given, for Qt's 'QPrinterInfo::QPrinterInfo(const QPrinter
-    &printer)', which is called at the first use.
+    Calls Qt's 'QPrinterInfo::QPrinterInfo(const QPrinter &printer)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#QPrinterInfo
 
@@ -624,6 +626,7 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
         'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK8QPrinter',
         self._addressOf(printer),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

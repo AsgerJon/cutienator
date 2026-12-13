@@ -351,10 +351,9 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
       autoCommit: bool,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QTest::QTouchEventSequence::QTouchEventSequence(QWindow *window,
-    QPointingDevice *aDevice, bool autoCommit)', which is called at the first
-    use.
+    Calls Qt's 'QTest::QTouchEventSequence::QTouchEventSequence(QWindow
+    *window, QPointingDevice *aDevice, bool autoCommit)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtest-qtoucheventsequence.html#QTouchEventSequence
@@ -381,13 +380,14 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
         'b',
         self._addressOf(window), self._addressOf(aDevice), autoCommit,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QTouchEventSequence) -> None:
     """
-    Notes what was given, for Qt's
-    'QTest::QTouchEventSequence::QTouchEventSequence(const
-    QTest::QTouchEventSequence &other)', which is called at the first use.
+    Calls Qt's 'QTest::QTouchEventSequence::QTouchEventSequence(const
+    QTest::QTouchEventSequence &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtest-qtoucheventsequence.html#QTouchEventSequence
@@ -405,6 +405,7 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

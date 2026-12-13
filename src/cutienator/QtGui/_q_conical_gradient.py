@@ -53,8 +53,9 @@ class QConicalGradient(QGradient):
   What to expect
   --------------
 
-  - The C++ QConicalGradient is created at the first use, not by
-    'QConicalGradient(...)'.
+  - The C++ QConicalGradient is created by 'QConicalGradient(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -219,8 +220,9 @@ class QConicalGradient(QGradient):
   @overload(QPointF, float)
   def __init__(self, center: QPointF, startAngle: float) -> None:
     """
-    Notes what was given, for Qt's 'QConicalGradient::QConicalGradient(const
-    QPointF &center, qreal startAngle)', which is called at the first use.
+    Calls Qt's 'QConicalGradient::QConicalGradient(const QPointF &center,
+    qreal startAngle)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconicalgradient.html#QConicalGradient
@@ -241,6 +243,7 @@ class QConicalGradient(QGradient):
         'QtGui', 'ritual_ZN16QConicalGradientC1ERK7QPointFd',
         self._valueOf(center), startAngle,
     ))
+    self._getUglySide()
 
   @overload(float, float, float)
   def __init__(self, cx: float, cy: float, startAngle: float) -> None:
@@ -272,8 +275,8 @@ class QConicalGradient(QGradient):
   @overload(THIS)
   def __init__(self, other: QConicalGradient) -> None:
     """
-    Notes what was given, for Qt's 'QConicalGradient::QConicalGradient(const
-    QConicalGradient &other)', which is called at the first use.
+    Calls Qt's 'QConicalGradient::QConicalGradient(const QConicalGradient
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconicalgradient.html#QConicalGradient
@@ -289,6 +292,7 @@ class QConicalGradient(QGradient):
     self._noteCreation(QConicalGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QConicalGradientC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

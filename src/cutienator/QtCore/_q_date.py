@@ -106,7 +106,9 @@ class QDate(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDate is created at the first use, not by 'QDate(...)'.
+  - The C++ QDate is created by 'QDate(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1350,8 +1352,8 @@ class QDate(CuteMixin, metaclass=MetaCute):
   @overload(int, int, int, QCalendar)
   def __init__(self, y: int, m: int, d: int, cal: QCalendar) -> None:
     """
-    Notes what was given, for Qt's 'QDate::QDate(int y, int m, int d,
-    QCalendar cal)', which is called at the first use.
+    Calls Qt's 'QDate::QDate(int y, int m, int d, QCalendar cal)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdate.html#QDate
 
@@ -1376,12 +1378,13 @@ class QDate(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QDateC1Eiii9QCalendar',
         y, m, d, self._valueOf(cal),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QDate) -> None:
     """
-    Notes what was given, for Qt's 'QDate::QDate(const QDate &other)', which
-    is called at the first use.
+    Calls Qt's 'QDate::QDate(const QDate &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdate.html#QDate
 
@@ -1395,6 +1398,7 @@ class QDate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QDateC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

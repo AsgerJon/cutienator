@@ -65,8 +65,9 @@ class QStartedBarrier(QtTaskTree.QBarrier):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::QStartedBarrier is created at the first use, not by
-    'QtTaskTree::QStartedBarrier(...)'.
+  - The C++ QtTaskTree::QStartedBarrier is created by
+    'QtTaskTree::QStartedBarrier(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -192,9 +193,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::QStartedBarrier::QStartedBarrier()', which is called at the
-    first use.
+    Calls Qt's 'QtTaskTree::QStartedBarrier::QStartedBarrier()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qstartedbarrier.html#QStartedBarrier
@@ -208,9 +208,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::QStartedBarrier::QStartedBarrier(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QtTaskTree::QStartedBarrier::QStartedBarrier(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qstartedbarrier.html#QStartedBarrier
@@ -233,9 +232,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
   @overload(int, NoneType)
   def __init__(self, limit: int, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QtTaskTree::QStartedBarrier::QStartedBarrier(qsizetype limit, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::QStartedBarrier::QStartedBarrier(qsizetype limit,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qstartedbarrier.html#QStartedBarrier

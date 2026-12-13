@@ -78,8 +78,9 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QForwardRenderer is created at the first use, not by
-    'Qt3DExtras::QForwardRenderer(...)'.
+  - The C++ Qt3DExtras::QForwardRenderer is created by
+    'Qt3DExtras::QForwardRenderer(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -588,9 +589,9 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QForwardRenderer::QForwardRenderer(Qt3DCore::QNode
-    *parent)', which is called at the first use.
+    Calls Qt's
+    'Qt3DExtras::QForwardRenderer::QForwardRenderer(Qt3DCore::QNode *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qforwardrenderer.html#QForwardRenderer

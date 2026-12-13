@@ -510,7 +510,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
 
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
 
     Returns
     -------
@@ -519,6 +519,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
       A new cute QChar around the copy Qt gave back. Python owns it.
     """
     #  QChar QChar::fromLatin1(char c)
+    if len(c) != 1:
+      raise ValueError("'c' takes a 'str' of one letter.")
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar10fromLatin1Ec', c.encode('latin-1'),
     )
@@ -2293,8 +2295,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QChar) -> None:
     """
-    Notes what was given, for Qt's 'QChar::QChar(const QChar &other)', which
-    is called at the first use.
+    Calls Qt's 'QChar::QChar(const QChar &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qchar.html#QChar
 
@@ -2308,6 +2310,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QChar, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QCharC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

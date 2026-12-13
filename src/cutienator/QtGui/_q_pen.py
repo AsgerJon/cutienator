@@ -677,8 +677,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
   @overload(QColor)
   def __init__(self, color: QColor) -> None:
     """
-    Notes what was given, for Qt's 'QPen::QPen(const QColor &color)', which
-    is called at the first use.
+    Calls Qt's 'QPen::QPen(const QColor &color)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpen.html#QPen
 
@@ -693,6 +693,7 @@ class QPen(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPen, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QPenC1ERK6QColor', self._valueOf(color),
     ))
+    self._getUglySide()
 
   @overload(QBrush, float)
   @overload(QBrush, float, Qt.PenStyle)
@@ -707,9 +708,9 @@ class QPen(CuteMixin, metaclass=MetaCute):
       j: Qt.PenJoinStyle = Qt.PenJoinStyle.BevelJoin,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPen::QPen(const QBrush &brush, qreal
-    width, Qt::PenStyle s, Qt::PenCapStyle c, Qt::PenJoinStyle j)', which is
-    called at the first use.
+    Calls Qt's 'QPen::QPen(const QBrush &brush, qreal width, Qt::PenStyle s,
+    Qt::PenCapStyle c, Qt::PenJoinStyle j)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpen.html#QPen
 
@@ -743,12 +744,13 @@ class QPen(CuteMixin, metaclass=MetaCute):
         'enJoinStyleE',
         self._valueOf(brush), width, s.value, c.value, j.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, pen: QPen) -> None:
     """
-    Notes what was given, for Qt's 'QPen::QPen(const QPen &pen)', which is
-    called at the first use.
+    Calls Qt's 'QPen::QPen(const QPen &pen)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpen.html#QPen
 
@@ -762,6 +764,7 @@ class QPen(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPen, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QPenC1ERKS_', self._valueOf(pen),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

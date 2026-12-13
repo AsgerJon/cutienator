@@ -52,7 +52,8 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QBitRef is created at the first use, not by 'QBitRef(...)'.
+  - The C++ QBitRef is created by 'QBitRef(...)' at once, as C++ creates it:
+    Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -129,8 +130,8 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QBitRef) -> None:
     """
-    Notes what was given, for Qt's 'QBitRef::QBitRef(const QBitRef &other)',
-    which is called at the first use.
+    Calls Qt's 'QBitRef::QBitRef(const QBitRef &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitref.html#QBitRef
 
@@ -145,6 +146,7 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBitRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QBitRefC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

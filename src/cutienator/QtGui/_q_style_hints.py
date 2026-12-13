@@ -82,8 +82,8 @@ class QStyleHints(QObject):
   What to expect
   --------------
 
-  - The C++ QStyleHints is created at the first use, not by
-    'QStyleHints(...)'.
+  - The C++ QStyleHints is created by 'QStyleHints(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -161,6 +161,11 @@ class QStyleHints(QObject):
       'colorSchemeChanged', 'toolTipWakeUpDelayChanged',
       'toolTipWakeUpDelayAsMSecChanged',
   )
+
+  #  A C++ QStyleHints Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QStyleHints'
 
   #  Fallback Variables
 

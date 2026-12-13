@@ -207,11 +207,10 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509ExtensionSubjectAlternativeName) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaX509ExtensionSubjectAlternativeName::
+    Calls Qt's 'QOpcUaX509ExtensionSubjectAlternativeName::
     QOpcUaX509ExtensionSubjectAlternativeName(const
-    QOpcUaX509ExtensionSubjectAlternativeName &a0)', which is called at the
-    first use.
+    QOpcUaX509ExtensionSubjectAlternativeName &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuax509extensionsubjectalternativename.html
@@ -232,6 +231,7 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
             'ritual_ZN41QOpcUaX509ExtensionSubjectAlternativeNameC1ERKS_',
             self._valueOf(rhs),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

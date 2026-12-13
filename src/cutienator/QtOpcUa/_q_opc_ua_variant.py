@@ -60,8 +60,9 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaVariant is created at the first use, not by
-    'QOpcUaVariant(...)'.
+  - The C++ QOpcUaVariant is created by 'QOpcUaVariant(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -386,8 +387,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   @overload(ValueType, QVariant)
   def __init__(self, type: ValueType, value: QVariant) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaVariant::QOpcUaVariant(ValueType
-    type, const QVariant &value)', which is called at the first use.
+    Calls Qt's 'QOpcUaVariant::QOpcUaVariant(ValueType type, const QVariant
+    &value)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#QOpcUaVariant
 
@@ -406,6 +407,7 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1ENS_9ValueTypeERK8QVariant',
         type.value, self._valueOf(value),
     ))
+    self._getUglySide()
 
   @overload(ValueType, QVariant, QList[int])
   def __init__(
@@ -415,9 +417,9 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
       arrayDimensions: QList[int],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaVariant::QOpcUaVariant(ValueType
-    type, const QVariant &value, const QList<qint32> arrayDimensions)', which
-    is called at the first use.
+    Calls Qt's 'QOpcUaVariant::QOpcUaVariant(ValueType type, const QVariant
+    &value, const QList<qint32> arrayDimensions)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#QOpcUaVariant
 
@@ -443,12 +445,13 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QOpcUaVariantC1ENS_9ValueTypeERK8QVariant5QListIiE',
         type.value, self._valueOf(value), self._valueOf(arrayDimensions),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOpcUaVariant) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaVariant::QOpcUaVariant(const
-    QOpcUaVariant &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaVariant::QOpcUaVariant(const QOpcUaVariant &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#QOpcUaVariant
 
@@ -463,6 +466,7 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaVariant, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

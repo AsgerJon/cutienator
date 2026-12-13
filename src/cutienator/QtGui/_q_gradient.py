@@ -320,8 +320,10 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QGradient::QGradientData is created at the first use, not by
-      'QGradient::QGradientData(...)'.
+    - The C++ QGradient::QGradientData is created by
+      'QGradient::QGradientData(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -406,9 +408,9 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QGradient.QGradientData) -> None:
       """
-      Notes what was given, for Qt's
-      'QGradient::QGradientData::QGradientData(const QGradient::QGradientData
-      &other)', which is called at the first use.
+      Calls Qt's 'QGradient::QGradientData::QGradientData(const
+      QGradient::QGradientData &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qgradient-qgradientdata.html#QGradientData
@@ -426,6 +428,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN9QGradient13QGradientDataC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,8 +755,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGradient) -> None:
     """
-    Notes what was given, for Qt's 'QGradient::QGradient(const QGradient
-    &other)', which is called at the first use.
+    Calls Qt's 'QGradient::QGradient(const QGradient &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgradient.html#QGradient
 
@@ -768,6 +771,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QGradientC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

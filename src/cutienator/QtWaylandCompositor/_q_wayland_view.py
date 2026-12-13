@@ -74,8 +74,8 @@ class QWaylandView(QObject):
   What to expect
   --------------
 
-  - The C++ QWaylandView is created at the first use, not by
-    'QWaylandView(...)'.
+  - The C++ QWaylandView is created by 'QWaylandView(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -439,8 +439,8 @@ class QWaylandView(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QWaylandView::QWaylandView(QObject
-    *renderObject, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QWaylandView::QWaylandView(QObject *renderObject, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandview.html#QWaylandView
 

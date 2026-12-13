@@ -51,8 +51,9 @@ class QDomComment(QDomCharacterData):
   What to expect
   --------------
 
-  - The C++ QDomComment is created at the first use, not by
-    'QDomComment(...)'.
+  - The C++ QDomComment is created by 'QDomComment(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -152,8 +153,8 @@ class QDomComment(QDomCharacterData):
   @overload(THIS)
   def __init__(self, comment: QDomComment) -> None:
     """
-    Notes what was given, for Qt's 'QDomComment::QDomComment(const
-    QDomComment &comment)', which is called at the first use.
+    Calls Qt's 'QDomComment::QDomComment(const QDomComment &comment)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomcomment.html#QDomComment
 
@@ -168,6 +169,7 @@ class QDomComment(QDomCharacterData):
     self._noteCreation(QDomComment, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN11QDomCommentC1ERKS_', self._valueOf(comment),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

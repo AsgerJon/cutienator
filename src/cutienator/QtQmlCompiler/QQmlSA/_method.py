@@ -206,8 +206,8 @@ class Method(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: Method.Methods) -> None:
       """
-      Notes what was given, for Qt's 'QQmlSA::Method::Methods::Methods(const
-      Methods &a0)', which is called at the first use.
+      Calls Qt's 'QQmlSA::Method::Methods::Methods(const Methods &a0)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qqmlsa-method-methods.html#Methods
@@ -224,6 +224,7 @@ class Method(CuteMixin, metaclass=MetaCute):
           'QtQmlCompiler', 'ritual_ZN6QQmlSA6Method7MethodsC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,8 +559,8 @@ class Method(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: Method) -> None:
     """
-    Notes what was given, for Qt's 'QQmlSA::Method::Method(const Method
-    &a0)', which is called at the first use.
+    Calls Qt's 'QQmlSA::Method::Method(const Method &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-method.html#Method
 
@@ -575,6 +576,7 @@ class Method(CuteMixin, metaclass=MetaCute):
         'QtQmlCompiler', 'ritual_ZN6QQmlSA6MethodC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

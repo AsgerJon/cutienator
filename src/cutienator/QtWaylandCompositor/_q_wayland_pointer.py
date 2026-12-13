@@ -74,8 +74,8 @@ class QWaylandPointer(QWaylandObject):
   What to expect
   --------------
 
-  - The C++ QWaylandPointer is created at the first use, not by
-    'QWaylandPointer(...)'.
+  - The C++ QWaylandPointer is created by 'QWaylandPointer(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -173,6 +173,11 @@ class QWaylandPointer(QWaylandObject):
   #  'explicit'. A call given one of these where a QWaylandPointer is taken
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QWaylandSeat',)
+
+  #  A C++ QWaylandPointer Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandPointer'
 
   #  The functions Qt calls itself that QWaylandPointer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -441,9 +446,8 @@ class QWaylandPointer(QWaylandObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandPointer::QWaylandPointer(QWaylandSeat *seat, QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QWaylandPointer::QWaylandPointer(QWaylandSeat *seat, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandpointer.html#QWaylandPointer

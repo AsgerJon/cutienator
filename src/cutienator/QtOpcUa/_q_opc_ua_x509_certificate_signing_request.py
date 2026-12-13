@@ -71,8 +71,10 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaX509CertificateSigningRequest is created at the first use,
-    not by 'QOpcUaX509CertificateSigningRequest(...)'.
+  - The C++ QOpcUaX509CertificateSigningRequest is created by
+    'QOpcUaX509CertificateSigningRequest(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -320,10 +322,10 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaX509CertificateSigningRequest) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaX509CertificateSigningRequest::
+    Calls Qt's 'QOpcUaX509CertificateSigningRequest::
     QOpcUaX509CertificateSigningRequest(const
-    QOpcUaX509CertificateSigningRequest &other)', which is called at the
-    first use.
+    QOpcUaX509CertificateSigningRequest &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuax509certificatesigningrequest.html
@@ -344,6 +346,7 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
             'ritual_ZN35QOpcUaX509CertificateSigningRequestC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

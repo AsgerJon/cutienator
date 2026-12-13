@@ -59,7 +59,9 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPolygonF is created at the first use, not by 'QPolygonF(...)'.
+  - The C++ QPolygonF is created by 'QPolygonF(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -360,8 +362,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   @overload(QList[QPointF])
   def __init__(self, v: QList[QPointF]) -> None:
     """
-    Notes what was given, for Qt's 'QPolygonF::QPolygonF(const QList<QPointF>
-    &v)', which is called at the first use.
+    Calls Qt's 'QPolygonF::QPolygonF(const QList<QPointF> &v)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#QPolygonF
 
@@ -378,12 +380,13 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QPolygonFC1ERK5QListI7QPointFE',
         self._valueOf(v),
     ))
+    self._getUglySide()
 
   @overload(QRectF)
   def __init__(self, r: QRectF) -> None:
     """
-    Notes what was given, for Qt's 'QPolygonF::QPolygonF(const QRectF &r)',
-    which is called at the first use.
+    Calls Qt's 'QPolygonF::QPolygonF(const QRectF &r)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#QPolygonF
 
@@ -398,12 +401,13 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPolygonFC1ERK6QRectF', self._valueOf(r),
     ))
+    self._getUglySide()
 
   @overload(QPolygon)
   def __init__(self, a: QPolygon) -> None:
     """
-    Notes what was given, for Qt's 'QPolygonF::QPolygonF(const QPolygon &a)',
-    which is called at the first use.
+    Calls Qt's 'QPolygonF::QPolygonF(const QPolygon &a)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#QPolygonF
 
@@ -418,12 +422,13 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPolygonFC1ERK8QPolygon', self._valueOf(a),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QPolygonF) -> None:
     """
-    Notes what was given, for Qt's 'QPolygonF::QPolygonF(const QPolygonF
-    &other)', which is called at the first use.
+    Calls Qt's 'QPolygonF::QPolygonF(const QPolygonF &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#QPolygonF
 
@@ -438,6 +443,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPolygonFC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,40 +136,6 @@ class AssociativeIterator(CuteMixin, metaclass=MetaCute):
     from .. import QVariant
     return QVariant._cuteOwning(address)
 
-  def value(self) -> QVariant:
-    """
-    Calls Qt's 'reference QtMetaContainerPrivate::AssociativeIterator::
-    value() const', which is Qt's 'operator*()', and takes the
-    QVariant::Reference it gives as a QVariant at once, as C++ does with
-    'QVariant v = it.value();': the mapped value at the iterator; where
-    the container maps none, as a set, an invalid QVariant: Qt's
-    QtPrivate::associativeIteratorToVariant in qmetaassociation.h hands the
-    invalid mapped type to the read of the key. Written by hand on
-    2026-12-12, on the ritual written by hand
-    'ritual_cute_meta_associative_iterator_value':
-    Qt's QVariant::Reference, a reference to the value in the container,
-    has no cute class.
-
-    C++ also writes through the reference, 'it.value() = v'; Python
-    cannot assign to what a call gives, and writes the same with
-    'QtMetaContainerPrivate.Association.setValue(it.key(), v)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-associativeiterator.html
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant, a copy of the value. Python owns it.
-    """
-    #  reference QtMetaContainerPrivate::AssociativeIterator::value() const,
-    #      taken as a QVariant
-    address = self.uglySide.call(
-        'ritual_cute_meta_associative_iterator_value')
-    from .. import QVariant
-    return QVariant._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,10 +237,6 @@ class AssociativeIterator(CuteMixin, metaclass=MetaCute):
     #  'CuteMixin._standOn'.
     self._standOn(*(other.__stands_on__ or ()))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _walkEnd(self) -> AssociativeIterator:
     """Gives an AssociativeIterator at the end of the Association this
     one stands on, its 'mutableEnd', for '__iter__'. Written by hand on
@@ -295,6 +257,10 @@ class AssociativeIterator(CuteMixin, metaclass=MetaCute):
     raise RuntimeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -309,3 +275,37 @@ class AssociativeIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def value(self) -> QVariant:
+    """
+    Calls Qt's 'reference QtMetaContainerPrivate::AssociativeIterator::
+    value() const', which is Qt's 'operator*()', and takes the
+    QVariant::Reference it gives as a QVariant at once, as C++ does with
+    'QVariant v = it.value();': the mapped value at the iterator; where
+    the container maps none, as a set, an invalid QVariant: Qt's
+    QtPrivate::associativeIteratorToVariant in qmetaassociation.h hands the
+    invalid mapped type to the read of the key. Written by hand on
+    2026-12-12, on the ritual written by hand
+    'ritual_cute_meta_associative_iterator_value':
+    Qt's QVariant::Reference, a reference to the value in the container,
+    has no cute class.
+
+    C++ also writes through the reference, 'it.value() = v'; Python
+    cannot assign to what a call gives, and writes the same with
+    'QtMetaContainerPrivate.Association.setValue(it.key(), v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-associativeiterator.html
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant, a copy of the value. Python owns it.
+    """
+    #  reference QtMetaContainerPrivate::AssociativeIterator::value() const,
+    #      taken as a QVariant
+    address = self.uglySide.call(
+        'ritual_cute_meta_associative_iterator_value')
+    from .. import QVariant
+    return QVariant._cuteOwning(address)

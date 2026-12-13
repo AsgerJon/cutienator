@@ -54,7 +54,9 @@ class QHideEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QHideEvent is created at the first use, not by 'QHideEvent(...)'.
+  - The C++ QHideEvent is created by 'QHideEvent(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -147,8 +149,8 @@ class QHideEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QHideEvent) -> None:
     """
-    Notes what was given, for Qt's 'QHideEvent::QHideEvent(const QHideEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QHideEvent::QHideEvent(const QHideEvent &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhideevent.html#QHideEvent
 
@@ -163,6 +165,7 @@ class QHideEvent(QEvent):
     self._noteCreation(QHideEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QHideEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   def __init__(self) -> None:

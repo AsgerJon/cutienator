@@ -53,8 +53,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMediaTimeRange is created at the first use, not by
-    'QMediaTimeRange(...)'.
+  - The C++ QMediaTimeRange is created by 'QMediaTimeRange(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -95,8 +96,10 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QMediaTimeRange::Interval is created at the first use, not by
-      'QMediaTimeRange::Interval(...)'.
+    - The C++ QMediaTimeRange::Interval is created by
+      'QMediaTimeRange::Interval(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -367,9 +370,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QMediaTimeRange.Interval) -> None:
       """
-      Notes what was given, for Qt's
-      'QMediaTimeRange::Interval::Interval(const QMediaTimeRange::Interval
-      &other)', which is called at the first use.
+      Calls Qt's 'QMediaTimeRange::Interval::Interval(const
+      QMediaTimeRange::Interval &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qmediatimerange-interval.html#Interval
@@ -387,6 +390,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
           'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -759,8 +763,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   @overload(Interval)
   def __init__(self, a0: Interval) -> None:
     """
-    Notes what was given, for Qt's 'QMediaTimeRange::QMediaTimeRange(const
-    Interval &a0)', which is called at the first use.
+    Calls Qt's 'QMediaTimeRange::QMediaTimeRange(const Interval &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediatimerange.html#QMediaTimeRange
@@ -777,12 +781,13 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1ERKNS_8IntervalE',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, range: QMediaTimeRange) -> None:
     """
-    Notes what was given, for Qt's 'QMediaTimeRange::QMediaTimeRange(const
-    QMediaTimeRange &range)', which is called at the first use.
+    Calls Qt's 'QMediaTimeRange::QMediaTimeRange(const QMediaTimeRange
+    &range)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmediatimerange.html#QMediaTimeRange
@@ -799,6 +804,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1ERKS_',
         self._valueOf(range),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

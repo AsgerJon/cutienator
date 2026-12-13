@@ -54,8 +54,9 @@ class QDragLeaveEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QDragLeaveEvent is created at the first use, not by
-    'QDragLeaveEvent(...)'.
+  - The C++ QDragLeaveEvent is created by 'QDragLeaveEvent(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -150,8 +151,8 @@ class QDragLeaveEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QDragLeaveEvent) -> None:
     """
-    Notes what was given, for Qt's 'QDragLeaveEvent::QDragLeaveEvent(const
-    QDragLeaveEvent &a0)', which is called at the first use.
+    Calls Qt's 'QDragLeaveEvent::QDragLeaveEvent(const QDragLeaveEvent &a0)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdragleaveevent.html#QDragLeaveEvent
@@ -167,6 +168,7 @@ class QDragLeaveEvent(QEvent):
     self._noteCreation(QDragLeaveEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QDragLeaveEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   def __init__(self) -> None:

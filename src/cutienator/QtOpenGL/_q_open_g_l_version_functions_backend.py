@@ -61,8 +61,9 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpenGLVersionFunctionsBackend is created at the first use, not
-    by 'QOpenGLVersionFunctionsBackend(...)'.
+  - The C++ QOpenGLVersionFunctionsBackend is created by
+    'QOpenGLVersionFunctionsBackend(...)' at once, as C++ creates it: Qt
+    reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -248,9 +249,10 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, ctx: Optional[QOpenGLContext]) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(
-    QOpenGLContext *ctx)', which is called at the first use.
+    QOpenGLContext *ctx)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglversionfunctionsbackend.html
@@ -270,14 +272,15 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
             'ritual_ZN30QOpenGLVersionFunctionsBackendC1EP14QOpenGLContext',
             self._addressOf(ctx),
         ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionFunctionsBackend) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(const
-    QOpenGLVersionFunctionsBackend &other)', which is called at the first
-    use.
+    QOpenGLVersionFunctionsBackend &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglversionfunctionsbackend.html
@@ -296,6 +299,7 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
             'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsBackendC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

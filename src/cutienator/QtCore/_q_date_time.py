@@ -1852,9 +1852,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       offsetSeconds: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDateTime::QDateTime(QDate date, QTime
-    time, Qt::TimeSpec spec, int offsetSeconds)', which is called at the
-    first use.
+    Calls Qt's 'QDateTime::QDateTime(QDate date, QTime time, Qt::TimeSpec
+    spec, int offsetSeconds)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetime.html#QDateTime
 
@@ -1879,6 +1879,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QDateTimeC1E5QDate5QTimeN2Qt8TimeSpecEi',
         self._valueOf(date), self._valueOf(time), spec.value, offsetSeconds,
     ))
+    self._getUglySide()
 
   @overload(QDate, QTime, QTimeZone)
   @overload(QDate, QTime, QTimeZone, TransitionResolution)
@@ -1890,9 +1891,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       resolve: TransitionResolution = TransitionResolution.LegacyBehavior,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDateTime::QDateTime(QDate date, QTime
-    time, const QTimeZone &timeZone, TransitionResolution resolve)', which is
-    called at the first use.
+    Calls Qt's 'QDateTime::QDateTime(QDate date, QTime time, const QTimeZone
+    &timeZone, TransitionResolution resolve)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetime.html#QDateTime
 
@@ -1922,6 +1923,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
         self._valueOf(date), self._valueOf(time), self._valueOf(timeZone),
         resolve.value,
     ))
+    self._getUglySide()
 
   @overload(QDate, QTime)
   @overload(QDate, QTime, TransitionResolution)
@@ -1932,8 +1934,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       resolve: TransitionResolution = TransitionResolution.LegacyBehavior,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDateTime::QDateTime(QDate date, QTime
-    time, TransitionResolution resolve)', which is called at the first use.
+    Calls Qt's 'QDateTime::QDateTime(QDate date, QTime time,
+    TransitionResolution resolve)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetime.html#QDateTime
 
@@ -1957,12 +1960,13 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QDateTimeC1E5QDate5QTimeNS_20TransitionResolutionE',
         self._valueOf(date), self._valueOf(time), resolve.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QDateTime) -> None:
     """
-    Notes what was given, for Qt's 'QDateTime::QDateTime(const QDateTime
-    &other)', which is called at the first use.
+    Calls Qt's 'QDateTime::QDateTime(const QDateTime &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatetime.html#QDateTime
 
@@ -1977,6 +1981,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDateTime, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTimeC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

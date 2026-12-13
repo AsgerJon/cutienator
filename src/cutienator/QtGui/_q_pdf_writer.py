@@ -76,7 +76,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
   What to expect
   --------------
 
-  - The C++ QPdfWriter is created at the first use, not by 'QPdfWriter(...)'.
+  - The C++ QPdfWriter is created by 'QPdfWriter(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -575,8 +576,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
   @overload(str)
   def __init__(self, filename: str) -> None:
     """
-    Notes what was given, for Qt's 'QPdfWriter::QPdfWriter(const QString
-    &filename)', which is called at the first use.
+    Calls Qt's 'QPdfWriter::QPdfWriter(const QString &filename)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdfwriter.html#QPdfWriter
 
@@ -595,8 +596,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
   @overload(NoneType)
   def __init__(self, device: Optional[QIODevice]) -> None:
     """
-    Notes what was given, for Qt's 'QPdfWriter::QPdfWriter(QIODevice
-    *device)', which is called at the first use.
+    Calls Qt's 'QPdfWriter::QPdfWriter(QIODevice *device)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdfwriter.html#QPdfWriter
 
@@ -651,7 +652,7 @@ class QPdfWriter(QObject, QPagedPaintDevice):
       self,
       fileName: str,
       data: QByteArray,
-      mimeType: str = '',
+      mimeType: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QPdfWriter::addFileAttachment(const QString &fileName,
@@ -669,9 +670,10 @@ class QPdfWriter(QObject, QPagedPaintDevice):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    mimeType : str
+    mimeType : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QPdfWriter::addFileAttachment(const QString &fileName, const
     #      QByteArray &data, const QString &mimeType)

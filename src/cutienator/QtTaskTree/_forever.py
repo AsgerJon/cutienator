@@ -128,8 +128,8 @@ class Forever(QtTaskTree.ExecutableItem):
   @overload(THIS)
   def __init__(self, other: Forever) -> None:
     """
-    Notes what was given, for Qt's 'QtTaskTree::Forever::Forever(const
-    QtTaskTree::Forever &other)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::Forever::Forever(const QtTaskTree::Forever
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qttasktree-forever.html#Forever
 
@@ -145,6 +145,7 @@ class Forever(QtTaskTree.ExecutableItem):
         'QtTaskTree', 'ritual_ZN10QtTaskTree7ForeverC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

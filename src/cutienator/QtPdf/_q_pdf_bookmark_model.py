@@ -543,8 +543,8 @@ class QPdfBookmarkModel(QAbstractItemModel):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QPdfBookmarkModel::QPdfBookmarkModel()',
-    which is called at the first use.
+    Calls Qt's 'QPdfBookmarkModel::QPdfBookmarkModel()' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpdfbookmarkmodel.html#QPdfBookmarkModel
@@ -558,9 +558,8 @@ class QPdfBookmarkModel(QAbstractItemModel):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QPdfBookmarkModel::QPdfBookmarkModel(QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QPdfBookmarkModel::QPdfBookmarkModel(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpdfbookmarkmodel.html#QPdfBookmarkModel

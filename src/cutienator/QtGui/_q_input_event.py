@@ -64,8 +64,8 @@ class QInputEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QInputEvent is created at the first use, not by
-    'QInputEvent(...)'.
+  - The C++ QInputEvent is created by 'QInputEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -364,8 +364,8 @@ class QInputEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QInputEvent) -> None:
     """
-    Notes what was given, for Qt's 'QInputEvent::QInputEvent(const
-    QInputEvent &a0)', which is called at the first use.
+    Calls Qt's 'QInputEvent::QInputEvent(const QInputEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
 
@@ -380,6 +380,7 @@ class QInputEvent(QEvent):
     self._noteCreation(QInputEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QInputEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QInputDevice)
   @overload(QEvent.Type, NoneType)
@@ -392,9 +393,9 @@ class QInputEvent(QEvent):
       modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QInputEvent::QInputEvent(Type type, const
-    QInputDevice *m_dev, Qt::KeyboardModifiers modifiers)', which is called
-    at the first use.
+    Calls Qt's 'QInputEvent::QInputEvent(Type type, const QInputDevice
+    *m_dev, Qt::KeyboardModifiers modifiers)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
 
@@ -420,6 +421,7 @@ class QInputEvent(QEvent):
         't16KeyboardModifierEE',
         type.value, self._addressOf(m_dev), modifiers.value,
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QEvent.PointerEventTag, QInputDevice)
   @overload(QEvent.Type, QEvent.PointerEventTag, NoneType)
@@ -438,9 +440,9 @@ class QInputEvent(QEvent):
       modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QInputEvent::QInputEvent(Type type,
-    PointerEventTag a1, const QInputDevice *dev, Qt::KeyboardModifiers
-    modifiers)', which is called at the first use.
+    Calls Qt's 'QInputEvent::QInputEvent(Type type, PointerEventTag a1, const
+    QInputDevice *dev, Qt::KeyboardModifiers modifiers)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
 
@@ -470,6 +472,7 @@ class QInputEvent(QEvent):
         'InputDevice6QFlagsIN2Qt16KeyboardModifierEE',
         type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QEvent.SinglePointEventTag, QInputDevice)
   @overload(QEvent.Type, QEvent.SinglePointEventTag, NoneType)
@@ -489,9 +492,9 @@ class QInputEvent(QEvent):
       modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QInputEvent::QInputEvent(Type type,
-    SinglePointEventTag a1, const QInputDevice *dev, Qt::KeyboardModifiers
-    modifiers)', which is called at the first use.
+    Calls Qt's 'QInputEvent::QInputEvent(Type type, SinglePointEventTag a1,
+    const QInputDevice *dev, Qt::KeyboardModifiers modifiers)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
 
@@ -521,6 +524,7 @@ class QInputEvent(QEvent):
         'K12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE',
         type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

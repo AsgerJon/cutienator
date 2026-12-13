@@ -54,8 +54,9 @@ class QLinearGradient(QGradient):
   What to expect
   --------------
 
-  - The C++ QLinearGradient is created at the first use, not by
-    'QLinearGradient(...)'.
+  - The C++ QLinearGradient is created by 'QLinearGradient(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -251,9 +252,9 @@ class QLinearGradient(QGradient):
   @overload(QPointF, QPointF)
   def __init__(self, start: QPointF, finalStop: QPointF) -> None:
     """
-    Notes what was given, for Qt's 'QLinearGradient::QLinearGradient(const
-    QPointF &start, const QPointF &finalStop)', which is called at the first
-    use.
+    Calls Qt's 'QLinearGradient::QLinearGradient(const QPointF &start, const
+    QPointF &finalStop)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlineargradient.html#QLinearGradient
@@ -275,6 +276,7 @@ class QLinearGradient(QGradient):
         'QtGui', 'ritual_ZN15QLinearGradientC1ERK7QPointFS2_',
         self._valueOf(start), self._valueOf(finalStop),
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float)
   def __init__(
@@ -317,8 +319,8 @@ class QLinearGradient(QGradient):
   @overload(THIS)
   def __init__(self, other: QLinearGradient) -> None:
     """
-    Notes what was given, for Qt's 'QLinearGradient::QLinearGradient(const
-    QLinearGradient &other)', which is called at the first use.
+    Calls Qt's 'QLinearGradient::QLinearGradient(const QLinearGradient
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlineargradient.html#QLinearGradient
@@ -334,6 +336,7 @@ class QLinearGradient(QGradient):
     self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QLinearGradientC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

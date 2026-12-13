@@ -67,8 +67,8 @@ class QPrintPreviewDialog(QDialog):
   What to expect
   --------------
 
-  - The C++ QPrintPreviewDialog is created at the first use, not by
-    'QPrintPreviewDialog(...)'.
+  - The C++ QPrintPreviewDialog is created by 'QPrintPreviewDialog(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -223,9 +223,8 @@ class QPrintPreviewDialog(QDialog):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPrintPreviewDialog::QPrintPreviewDialog(QWidget *parent,
-    Qt::WindowFlags flags)', which is called at the first use.
+    Calls Qt's 'QPrintPreviewDialog::QPrintPreviewDialog(QWidget *parent,
+    Qt::WindowFlags flags)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprintpreviewdialog.html#QPrintPreviewDialog
@@ -266,9 +265,9 @@ class QPrintPreviewDialog(QDialog):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPrintPreviewDialog::QPrintPreviewDialog(QPrinter *printer, QWidget
-    *parent, Qt::WindowFlags flags)', which is called at the first use.
+    Calls Qt's 'QPrintPreviewDialog::QPrintPreviewDialog(QPrinter *printer,
+    QWidget *parent, Qt::WindowFlags flags)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprintpreviewdialog.html#QPrintPreviewDialog

@@ -56,6 +56,10 @@
     "ritual_cast_QWaylandQuickOutput_QQmlParserStatus": [
       "address", "address"
     ],
+    "ritual_take_QWaylandQuickOutput": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QWaylandQuickOutput": ["address"],
     "ritual_own_ZN19QWaylandQuickOutput6updateEv": ["nothing", "address"],
     "ritual_own_ZN19QWaylandQuickOutput10initializeEv": [
       "nothing", "address"

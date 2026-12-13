@@ -65,7 +65,9 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSqlRecord is created at the first use, not by 'QSqlRecord(...)'.
+  - The C++ QSqlRecord is created by 'QSqlRecord(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -597,8 +599,8 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QSqlRecord) -> None:
     """
-    Notes what was given, for Qt's 'QSqlRecord::QSqlRecord(const QSqlRecord
-    &other)', which is called at the first use.
+    Calls Qt's 'QSqlRecord::QSqlRecord(const QSqlRecord &other)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlrecord.html#QSqlRecord
 
@@ -613,6 +615,7 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlRecord, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN10QSqlRecordC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

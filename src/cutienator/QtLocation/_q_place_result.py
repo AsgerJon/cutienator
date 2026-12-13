@@ -59,8 +59,9 @@ class QPlaceResult(QPlaceSearchResult):
   What to expect
   --------------
 
-  - The C++ QPlaceResult is created at the first use, not by
-    'QPlaceResult(...)'.
+  - The C++ QPlaceResult is created by 'QPlaceResult(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -227,8 +228,8 @@ class QPlaceResult(QPlaceSearchResult):
   @overload(THIS)
   def __init__(self, other: QPlaceResult) -> None:
     """
-    Notes what was given, for Qt's 'QPlaceResult::QPlaceResult(const
-    QPlaceResult &other)', which is called at the first use.
+    Calls Qt's 'QPlaceResult::QPlaceResult(const QPlaceResult &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceresult.html#QPlaceResult
 
@@ -243,12 +244,13 @@ class QPlaceResult(QPlaceSearchResult):
     self._noteCreation(QPlaceResult, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN12QPlaceResultC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QPlaceSearchResult)
   def __init__(self, other: QPlaceSearchResult) -> None:
     """
-    Notes what was given, for Qt's 'QPlaceResult::QPlaceResult(const
-    QPlaceSearchResult &other)', which is called at the first use.
+    Calls Qt's 'QPlaceResult::QPlaceResult(const QPlaceSearchResult &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceresult.html#QPlaceResult
 
@@ -264,6 +266,7 @@ class QPlaceResult(QPlaceSearchResult):
         'QtLocation', 'ritual_ZN12QPlaceResultC1ERK18QPlaceSearchResult',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -51,7 +51,9 @@ class QDomEntity(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomEntity is created at the first use, not by 'QDomEntity(...)'.
+  - The C++ QDomEntity is created by 'QDomEntity(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -196,8 +198,8 @@ class QDomEntity(QDomNode):
   @overload(THIS)
   def __init__(self, entity: QDomEntity) -> None:
     """
-    Notes what was given, for Qt's 'QDomEntity::QDomEntity(const QDomEntity
-    &entity)', which is called at the first use.
+    Calls Qt's 'QDomEntity::QDomEntity(const QDomEntity &entity)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomentity.html#QDomEntity
 
@@ -212,6 +214,7 @@ class QDomEntity(QDomNode):
     self._noteCreation(QDomEntity, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN10QDomEntityC1ERKS_', self._valueOf(entity),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

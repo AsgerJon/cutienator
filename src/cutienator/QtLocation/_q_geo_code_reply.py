@@ -69,8 +69,8 @@ class QGeoCodeReply(QObject):
   What to expect
   --------------
 
-  - The C++ QGeoCodeReply is created at the first use, not by
-    'QGeoCodeReply(...)'.
+  - The C++ QGeoCodeReply is created by 'QGeoCodeReply(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -436,9 +436,9 @@ class QGeoCodeReply(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGeoCodeReply::QGeoCodeReply(Error error,
-    const QString &errorString, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QGeoCodeReply::QGeoCodeReply(Error error, const QString
+    &errorString, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeocodereply.html#QGeoCodeReply
 
@@ -468,8 +468,8 @@ class QGeoCodeReply(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QGeoCodeReply::QGeoCodeReply(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QGeoCodeReply::QGeoCodeReply(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeocodereply.html#QGeoCodeReply
 
@@ -538,7 +538,11 @@ class QGeoCodeReply(QObject):
 
   @overload(Error)
   @overload(Error, str)
-  def errorOccurred(self, error: Error, errorString: str = '') -> None:
+  def errorOccurred(
+      self,
+      error: Error,
+      errorString: Optional[str] = None,
+  ) -> None:
     """
     Calls Qt's 'void QGeoCodeReply::errorOccurred(QGeoCodeReply::Error error,
     const QString &errorString)'.
@@ -551,9 +555,10 @@ class QGeoCodeReply(QObject):
     error : Error
       Passed on as its number.
 
-    errorString : str
+    errorString : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QGeoCodeReply::errorOccurred(QGeoCodeReply::Error error, const
     #      QString &errorString)

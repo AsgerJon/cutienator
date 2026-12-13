@@ -139,8 +139,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QSGMaterialShader::GraphicsPipelineState is created at the
-      first use, not by 'QSGMaterialShader::GraphicsPipelineState(...)'.
+    - The C++ QSGMaterialShader::GraphicsPipelineState is created by
+      'QSGMaterialShader::GraphicsPipelineState(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -723,10 +725,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         other: QSGMaterialShader.GraphicsPipelineState,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState(const
-      QSGMaterialShader::GraphicsPipelineState &other)', which is called at
-      the first use.
+      QSGMaterialShader::GraphicsPipelineState &other)' at once, as C++ does:
+      Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgmaterialshader-graphicspipelinestate.html
@@ -746,6 +748,7 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
               'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -802,8 +805,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QSGMaterialShader::RenderState is created at the first use, not
-      by 'QSGMaterialShader::RenderState(...)'.
+    - The C++ QSGMaterialShader::RenderState is created by
+      'QSGMaterialShader::RenderState(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1173,10 +1178,9 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGMaterialShader.RenderState) -> None:
       """
-      Notes what was given, for Qt's
-      'QSGMaterialShader::RenderState::RenderState(const
-      QSGMaterialShader::RenderState &other)', which is called at the first
-      use.
+      Calls Qt's 'QSGMaterialShader::RenderState::RenderState(const
+      QSGMaterialShader::RenderState &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#RenderState
@@ -1195,6 +1199,7 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
               'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

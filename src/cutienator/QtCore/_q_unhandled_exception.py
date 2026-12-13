@@ -152,9 +152,9 @@ class QUnhandledException(QException):
   @overload(THIS)
   def __init__(self, other: QUnhandledException) -> None:
     """
-    Notes what was given, for Qt's
-    'QUnhandledException::QUnhandledException(const QUnhandledException
-    &other)', which is called at the first use.
+    Calls Qt's 'QUnhandledException::QUnhandledException(const
+    QUnhandledException &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qunhandledexception.html#QUnhandledException
@@ -172,6 +172,7 @@ class QUnhandledException(QException):
         'QtCore', 'ritual_ZN19QUnhandledExceptionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

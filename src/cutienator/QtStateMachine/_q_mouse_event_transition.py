@@ -333,9 +333,8 @@ class QMouseEventTransition(QEventTransition):
   @overload(NoneType)
   def __init__(self, sourceState: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QMouseEventTransition::QMouseEventTransition(QState *sourceState)',
-    which is called at the first use.
+    Calls Qt's 'QMouseEventTransition::QMouseEventTransition(QState
+    *sourceState)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmouseeventtransition.html#QMouseEventTransition
@@ -367,10 +366,9 @@ class QMouseEventTransition(QEventTransition):
       sourceState: Optional[QState] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QMouseEventTransition::QMouseEventTransition(QObject *object,
-    QEvent::Type type, Qt::MouseButton button, QState *sourceState)', which
-    is called at the first use.
+    Calls Qt's 'QMouseEventTransition::QMouseEventTransition(QObject *object,
+    QEvent::Type type, Qt::MouseButton button, QState *sourceState)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmouseeventtransition.html#QMouseEventTransition

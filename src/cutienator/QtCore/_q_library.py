@@ -60,7 +60,8 @@ class QLibrary(QObject):
   What to expect
   --------------
 
-  - The C++ QLibrary is created at the first use, not by 'QLibrary(...)'.
+  - The C++ QLibrary is created by 'QLibrary(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -364,8 +365,8 @@ class QLibrary(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QLibrary::QLibrary(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QLibrary::QLibrary(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#QLibrary
 
@@ -390,8 +391,8 @@ class QLibrary(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QLibrary::QLibrary(const QString
-    &fileName, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QLibrary::QLibrary(const QString &fileName, QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#QLibrary
 
@@ -421,9 +422,8 @@ class QLibrary(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QLibrary::QLibrary(const QString
-    &fileName, int verNum, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QLibrary::QLibrary(const QString &fileName, int verNum,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#QLibrary
 
@@ -457,9 +457,8 @@ class QLibrary(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QLibrary::QLibrary(const QString
-    &fileName, const QString &version, QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QLibrary::QLibrary(const QString &fileName, const QString
+    &version, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlibrary.html#QLibrary
 

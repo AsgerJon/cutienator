@@ -63,8 +63,10 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaHistoryReadRawRequest is created at the first use, not by
-    'QOpcUaHistoryReadRawRequest(...)'.
+  - The C++ QOpcUaHistoryReadRawRequest is created by
+    'QOpcUaHistoryReadRawRequest(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -474,11 +476,12 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
       returnBounds: bool = False,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaHistoryReadRawRequest::QOpcUaHistoryReadRawRequest(const
     QList<QOpcUaReadItem> &nodesToRead, const QDateTime &startTimestamp,
     const QDateTime &endTimestamp, quint32 numValuesPerNode, bool
-    returnBounds)', which is called at the first use.
+    returnBounds)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuahistoryreadrawrequest.html
@@ -516,6 +519,7 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
         self._valueOf(nodesToRead), self._valueOf(startTimestamp),
         self._valueOf(endTimestamp), numValuesPerNode, returnBounds,
     ))
+    self._getUglySide()
 
   @overload(
       QList[QOpcUaReadItem], QDateTime, QDateTime, QOpcUa.TimestampsToReturn,
@@ -528,11 +532,12 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
       timestampsToReturn: QOpcUa.TimestampsToReturn,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaHistoryReadRawRequest::QOpcUaHistoryReadRawRequest(const
     QList<QOpcUaReadItem> &nodesToRead, const QDateTime &startTimestamp,
     const QDateTime &endTimestamp, QOpcUa::TimestampsToReturn
-    timestampsToReturn)', which is called at the first use.
+    timestampsToReturn)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuahistoryreadrawrequest.html
@@ -567,13 +572,15 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
         self._valueOf(nodesToRead), self._valueOf(startTimestamp),
         self._valueOf(endTimestamp), timestampsToReturn.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryReadRawRequest) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaHistoryReadRawRequest::QOpcUaHistoryReadRawRequest(const
-    QOpcUaHistoryReadRawRequest &other)', which is called at the first use.
+    QOpcUaHistoryReadRawRequest &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuahistoryreadrawrequest.html
@@ -591,6 +598,7 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN27QOpcUaHistoryReadRawRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

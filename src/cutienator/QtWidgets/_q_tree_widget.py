@@ -87,8 +87,8 @@ class QTreeWidget(QTreeView):
   What to expect
   --------------
 
-  - The C++ QTreeWidget is created at the first use, not by
-    'QTreeWidget(...)'.
+  - The C++ QTreeWidget is created by 'QTreeWidget(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1093,8 +1093,8 @@ class QTreeWidget(QTreeView):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QTreeWidget::QTreeWidget(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QTreeWidget::QTreeWidget(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtreewidget.html#QTreeWidget
 

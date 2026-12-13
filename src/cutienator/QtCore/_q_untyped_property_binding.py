@@ -72,8 +72,10 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QUntypedPropertyBinding is created at the first use, not by
-    'QUntypedPropertyBinding(...)'.
+  - The C++ QUntypedPropertyBinding is created by
+    'QUntypedPropertyBinding(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -209,9 +211,9 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QUntypedPropertyBinding) -> None:
     """
-    Notes what was given, for Qt's
-    'QUntypedPropertyBinding::QUntypedPropertyBinding(const
-    QUntypedPropertyBinding &other)', which is called at the first use.
+    Calls Qt's 'QUntypedPropertyBinding::QUntypedPropertyBinding(const
+    QUntypedPropertyBinding &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/quntypedpropertybinding.html
@@ -229,6 +231,7 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN23QUntypedPropertyBindingC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QMetaType, int, object, QPropertyBindingSourceLocation)
   @overload(QMetaType, NoneType, object, QPropertyBindingSourceLocation)
@@ -240,11 +243,10 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
       location: QPropertyBindingSourceLocation,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QUntypedPropertyBinding::QUntypedPropertyBinding(QMetaType metaType,
-    const BindingFunctionVTable *vtable, void *function, const
-    QPropertyBindingSourceLocation &location)', which is called at the first
-    use.
+    Calls Qt's 'QUntypedPropertyBinding::QUntypedPropertyBinding(QMetaType
+    metaType, const BindingFunctionVTable *vtable, void *function, const
+    QPropertyBindingSourceLocation &location)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/quntypedpropertybinding.html
@@ -283,6 +285,7 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
         self._valueOf(metaType), vtable, function[0],
         self._valueOf(location),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

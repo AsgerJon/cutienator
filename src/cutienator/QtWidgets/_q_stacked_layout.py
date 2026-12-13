@@ -70,8 +70,8 @@ class QStackedLayout(QLayout):
   What to expect
   --------------
 
-  - The C++ QStackedLayout is created at the first use, not by
-    'QStackedLayout(...)'.
+  - The C++ QStackedLayout is created by 'QStackedLayout(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -472,8 +472,8 @@ class QStackedLayout(QLayout):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QStackedLayout::QStackedLayout()', which
-    is called at the first use.
+    Calls Qt's 'QStackedLayout::QStackedLayout()' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstackedlayout.html#QStackedLayout
     """
@@ -486,8 +486,8 @@ class QStackedLayout(QLayout):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget]) -> None:
     """
-    Notes what was given, for Qt's 'QStackedLayout::QStackedLayout(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QStackedLayout::QStackedLayout(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstackedlayout.html#QStackedLayout
 
@@ -507,8 +507,8 @@ class QStackedLayout(QLayout):
   @overload(QLayout)
   def __init__(self, parentLayout: Optional[QLayout]) -> None:
     """
-    Notes what was given, for Qt's 'QStackedLayout::QStackedLayout(QLayout
-    *parentLayout)', which is called at the first use.
+    Calls Qt's 'QStackedLayout::QStackedLayout(QLayout *parentLayout)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstackedlayout.html#QStackedLayout
 

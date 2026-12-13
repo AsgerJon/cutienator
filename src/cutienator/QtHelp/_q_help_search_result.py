@@ -53,8 +53,9 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QHelpSearchResult is created at the first use, not by
-    'QHelpSearchResult(...)'.
+  - The C++ QHelpSearchResult is created by 'QHelpSearchResult(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -185,9 +186,8 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHelpSearchResult) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpSearchResult::QHelpSearchResult(const QHelpSearchResult &other)',
-    which is called at the first use.
+    Calls Qt's 'QHelpSearchResult::QHelpSearchResult(const QHelpSearchResult
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpsearchresult.html#QHelpSearchResult
@@ -204,13 +204,14 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
         'QtHelp', 'ritual_ZN17QHelpSearchResultC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QUrl, str, str)
   def __init__(self, url: QUrl, title: str, snippet: str) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpSearchResult::QHelpSearchResult(const QUrl &url, const QString
-    &title, const QString &snippet)', which is called at the first use.
+    Calls Qt's 'QHelpSearchResult::QHelpSearchResult(const QUrl &url, const
+    QString &title, const QString &snippet)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpsearchresult.html#QHelpSearchResult
@@ -233,6 +234,7 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
         'QtHelp', 'ritual_ZN17QHelpSearchResultC1ERK4QUrlRK7QStringS5_',
         self._valueOf(url), title, snippet,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

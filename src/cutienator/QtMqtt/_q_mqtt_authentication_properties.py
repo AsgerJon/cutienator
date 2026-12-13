@@ -60,8 +60,10 @@ class QMqttAuthenticationProperties(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMqttAuthenticationProperties is created at the first use, not by
-    'QMqttAuthenticationProperties(...)'.
+  - The C++ QMqttAuthenticationProperties is created by
+    'QMqttAuthenticationProperties(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -321,9 +323,10 @@ class QMqttAuthenticationProperties(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QMqttAuthenticationProperties) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QMqttAuthenticationProperties::QMqttAuthenticationProperties(const
-    QMqttAuthenticationProperties &a0)', which is called at the first use.
+    QMqttAuthenticationProperties &a0)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmqttauthenticationproperties.html
@@ -342,6 +345,7 @@ class QMqttAuthenticationProperties(CuteMixin, metaclass=MetaCute):
             'QtMqtt', 'ritual_ZN29QMqttAuthenticationPropertiesC1ERKS_',
             self._valueOf(a0),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

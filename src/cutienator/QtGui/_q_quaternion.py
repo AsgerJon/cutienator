@@ -133,8 +133,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QQuaternion::Axes is created at the first use, not by
-      'QQuaternion::Axes(...)'.
+    - The C++ QQuaternion::Axes is created by 'QQuaternion::Axes(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -217,8 +218,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QQuaternion.Axes) -> None:
       """
-      Notes what was given, for Qt's 'QQuaternion::Axes::Axes(const
-      QQuaternion::Axes &other)', which is called at the first use.
+      Calls Qt's 'QQuaternion::Axes::Axes(const QQuaternion::Axes &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qquaternion-axes.html#Axes
 
@@ -234,6 +235,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN11QQuaternion4AxesC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,8 +289,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QQuaternion::Axis is created at the first use, not by
-      'QQuaternion::Axis(...)'.
+    - The C++ QQuaternion::Axis is created by 'QQuaternion::Axis(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -491,8 +494,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QQuaternion.Axis) -> None:
       """
-      Notes what was given, for Qt's 'QQuaternion::Axis::Axis(const
-      QQuaternion::Axis &other)', which is called at the first use.
+      Calls Qt's 'QQuaternion::Axis::Axis(const QQuaternion::Axis &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qquaternion-axis.html#Axis
 
@@ -508,6 +511,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
           'QtGui', 'ritual_ZN11QQuaternion4AxisC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1750,8 +1754,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   @overload(float, QVector3D)
   def __init__(self, scalar: float, vector: QVector3D) -> None:
     """
-    Notes what was given, for Qt's 'QQuaternion::QQuaternion(float scalar,
-    const QVector3D &vector)', which is called at the first use.
+    Calls Qt's 'QQuaternion::QQuaternion(float scalar, const QVector3D
+    &vector)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#QQuaternion
 
@@ -1770,12 +1774,13 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN11QQuaternionC1EfRK9QVector3D',
         scalar, self._valueOf(vector),
     ))
+    self._getUglySide()
 
   @overload(QVector4D)
   def __init__(self, vector: QVector4D) -> None:
     """
-    Notes what was given, for Qt's 'QQuaternion::QQuaternion(const QVector4D
-    &vector)', which is called at the first use.
+    Calls Qt's 'QQuaternion::QQuaternion(const QVector4D &vector)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#QQuaternion
 
@@ -1791,12 +1796,13 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN11QQuaternionC1ERK9QVector4D',
         self._valueOf(vector),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QQuaternion) -> None:
     """
-    Notes what was given, for Qt's 'QQuaternion::QQuaternion(const
-    QQuaternion &other)', which is called at the first use.
+    Calls Qt's 'QQuaternion::QQuaternion(const QQuaternion &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#QQuaternion
 
@@ -1811,6 +1817,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuaternion, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QQuaternionC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

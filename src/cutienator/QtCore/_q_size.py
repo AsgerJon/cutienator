@@ -780,8 +780,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QSize) -> None:
     """
-    Notes what was given, for Qt's 'QSize::QSize(const QSize &other)', which
-    is called at the first use.
+    Calls Qt's 'QSize::QSize(const QSize &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsize.html#QSize
 
@@ -795,6 +795,7 @@ class QSize(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSize, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QSizeC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

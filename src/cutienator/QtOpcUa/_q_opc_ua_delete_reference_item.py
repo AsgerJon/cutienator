@@ -57,8 +57,10 @@ class QOpcUaDeleteReferenceItem(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaDeleteReferenceItem is created at the first use, not by
-    'QOpcUaDeleteReferenceItem(...)'.
+  - The C++ QOpcUaDeleteReferenceItem is created by
+    'QOpcUaDeleteReferenceItem(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -338,9 +340,9 @@ class QOpcUaDeleteReferenceItem(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaDeleteReferenceItem) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaDeleteReferenceItem::QOpcUaDeleteReferenceItem(const
-    QOpcUaDeleteReferenceItem &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaDeleteReferenceItem::QOpcUaDeleteReferenceItem(const
+    QOpcUaDeleteReferenceItem &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuadeletereferenceitem.html
@@ -358,6 +360,7 @@ class QOpcUaDeleteReferenceItem(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN25QOpcUaDeleteReferenceItemC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

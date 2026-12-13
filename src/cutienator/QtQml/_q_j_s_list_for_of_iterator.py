@@ -141,9 +141,9 @@ class QJSListForOfIterator(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QJSListForOfIterator) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSListForOfIterator::QJSListForOfIterator(const QJSListForOfIterator
-    &other)', which is called at the first use.
+    Calls Qt's 'QJSListForOfIterator::QJSListForOfIterator(const
+    QJSListForOfIterator &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjslistforofiterator.html#QJSListForOfIterator
@@ -161,6 +161,7 @@ class QJSListForOfIterator(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN20QJSListForOfIteratorC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

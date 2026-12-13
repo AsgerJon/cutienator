@@ -19,6 +19,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -455,8 +457,8 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QScxmlEvent) -> None:
     """
-    Notes what was given, for Qt's 'QScxmlEvent::QScxmlEvent(const
-    QScxmlEvent &other)', which is called at the first use.
+    Calls Qt's 'QScxmlEvent::QScxmlEvent(const QScxmlEvent &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmlevent.html#QScxmlEvent
 
@@ -471,6 +473,7 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScxmlEvent, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN11QScxmlEventC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

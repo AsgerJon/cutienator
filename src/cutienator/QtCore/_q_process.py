@@ -20,8 +20,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..cute import Signal
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT, Signal
 from ..occult import Rituals
 from . import QIODevice, QIODeviceBase, QObject, QStringList
 
@@ -231,8 +230,10 @@ class QProcess(QIODevice):
     What to expect
     --------------
 
-    - The C++ QProcess::UnixProcessParameters is created at the first use,
-      not by 'QProcess::UnixProcessParameters(...)'.
+    - The C++ QProcess::UnixProcessParameters is created by
+      'QProcess::UnixProcessParameters(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -356,10 +357,10 @@ class QProcess(QIODevice):
     @overload(THIS)
     def __init__(self, other: QProcess.UnixProcessParameters) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QProcess::UnixProcessParameters::UnixProcessParameters(const
-      QProcess::UnixProcessParameters &other)', which is called at the first
-      use.
+      QProcess::UnixProcessParameters &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qprocess-unixprocessparameters.html
@@ -378,6 +379,7 @@ class QProcess(QIODevice):
               'QtCore', 'ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1207,8 +1209,8 @@ class QProcess(QIODevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QProcess::QProcess(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QProcess::QProcess(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qprocess.html#QProcess
 
@@ -1366,7 +1368,7 @@ class QProcess(QIODevice):
   def startDetached(
       program: str,
       arguments: Optional[QStringList] = None,
-      workingDirectory: str = '',
+      workingDirectory: Optional[str] = None,
   ) -> Tuple[bool, int]:
     """
     Calls Qt's 'bool QProcess::startDetached(const QString &program, const
@@ -1386,9 +1388,10 @@ class QProcess(QIODevice):
       an element does not fit. May be left out, as in Qt: a new
       'QStringList()' is then passed on.
 
-    workingDirectory : str
+    workingDirectory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------

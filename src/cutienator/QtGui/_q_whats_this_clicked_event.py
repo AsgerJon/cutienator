@@ -56,8 +56,10 @@ class QWhatsThisClickedEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QWhatsThisClickedEvent is created at the first use, not by
-    'QWhatsThisClickedEvent(...)'.
+  - The C++ QWhatsThisClickedEvent is created by
+    'QWhatsThisClickedEvent(...)' at once where it is handed a cute object, a
+    list, a map or memory, which Qt reads as it is then, as C++ does; else at
+    the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -168,9 +170,9 @@ class QWhatsThisClickedEvent(QEvent):
   @overload(THIS)
   def __init__(self, href: QWhatsThisClickedEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
-    QWhatsThisClickedEvent &a0)', which is called at the first use.
+    Calls Qt's 'QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
+    QWhatsThisClickedEvent &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwhatsthisclickedevent.html#QWhatsThisClickedEvent
@@ -188,6 +190,7 @@ class QWhatsThisClickedEvent(QEvent):
         'QtGui', 'ritual_ZN22QWhatsThisClickedEventC1ERKS_',
         self._valueOf(href),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, href: str) -> None:

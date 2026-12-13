@@ -72,8 +72,9 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
   What to expect
   --------------
 
-  - The C++ QBluetoothDeviceDiscoveryAgent is created at the first use, not
-    by 'QBluetoothDeviceDiscoveryAgent(...)'.
+  - The C++ QBluetoothDeviceDiscoveryAgent is created by
+    'QBluetoothDeviceDiscoveryAgent(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -373,9 +374,9 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QBluetoothDeviceDiscoveryAgent::QBluetoothDeviceDiscoveryAgent(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothdevicediscoveryagent.html
@@ -405,10 +406,10 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QBluetoothDeviceDiscoveryAgent::QBluetoothDeviceDiscoveryAgent(const
-    QBluetoothAddress &deviceAdapter, QObject *parent)', which is called at
-    the first use.
+    QBluetoothAddress &deviceAdapter, QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothdevicediscoveryagent.html

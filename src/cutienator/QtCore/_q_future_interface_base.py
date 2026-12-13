@@ -904,9 +904,9 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QFutureInterfaceBase) -> None:
     """
-    Notes what was given, for Qt's
-    'QFutureInterfaceBase::QFutureInterfaceBase(const QFutureInterfaceBase
-    &other)', which is called at the first use.
+    Calls Qt's 'QFutureInterfaceBase::QFutureInterfaceBase(const
+    QFutureInterfaceBase &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfutureinterfacebase.html#QFutureInterfaceBase
@@ -924,6 +924,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN20QFutureInterfaceBaseC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

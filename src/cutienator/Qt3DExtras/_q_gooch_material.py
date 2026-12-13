@@ -70,8 +70,8 @@ class QGoochMaterial(Qt3DRender.QMaterial):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QGoochMaterial is created at the first use, not by
-    'Qt3DExtras::QGoochMaterial(...)'.
+  - The C++ Qt3DExtras::QGoochMaterial is created by
+    'Qt3DExtras::QGoochMaterial(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -467,9 +467,8 @@ class QGoochMaterial(Qt3DRender.QMaterial):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QGoochMaterial::QGoochMaterial(Qt3DCore::QNode *parent)',
-    which is called at the first use.
+    Calls Qt's 'Qt3DExtras::QGoochMaterial::QGoochMaterial(Qt3DCore::QNode
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qgoochmaterial.html#QGoochMaterial

@@ -503,9 +503,8 @@ class QVariantAnimation(QAbstractAnimation):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QVariantAnimation::QVariantAnimation(QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QVariantAnimation::QVariantAnimation(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvariantanimation.html#QVariantAnimation

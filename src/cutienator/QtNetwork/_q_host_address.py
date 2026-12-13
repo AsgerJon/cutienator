@@ -680,8 +680,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   @overload(QIPv6Address)
   def __init__(self, ip6Addr: QIPv6Address) -> None:
     """
-    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const
-    Q_IPV6ADDR &ip6Addr)', which is called at the first use.
+    Calls Qt's 'QHostAddress::QHostAddress(const Q_IPV6ADDR &ip6Addr)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
 
@@ -697,6 +697,7 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN12QHostAddressC1ERK12QIPv6Address',
         self._valueOf(ip6Addr),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, address: str) -> None:
@@ -720,8 +721,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, copy: QHostAddress) -> None:
     """
-    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const
-    QHostAddress &copy)', which is called at the first use.
+    Calls Qt's 'QHostAddress::QHostAddress(const QHostAddress &copy)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
 
@@ -736,6 +737,7 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHostAddressC1ERKS_', self._valueOf(copy),
     ))
+    self._getUglySide()
 
   @overload(SpecialAddress)
   def __init__(self, address: SpecialAddress) -> None:
@@ -780,8 +782,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   @overload(object)
   def __init__(self, ip6Addr: object) -> None:
     """
-    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const quint8
-    *ip6Addr)', which is called at the first use.
+    Calls Qt's 'QHostAddress::QHostAddress(const quint8 *ip6Addr)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
 
@@ -800,6 +802,7 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -62,8 +62,8 @@ class QAudioListener(QObject):
   What to expect
   --------------
 
-  - The C++ QAudioListener is created at the first use, not by
-    'QAudioListener(...)'.
+  - The C++ QAudioListener is created by 'QAudioListener(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -216,9 +216,8 @@ class QAudioListener(QObject):
   @overload(NoneType)
   def __init__(self, engine: Optional[QAudioEngine]) -> None:
     """
-    Notes what was given, for Qt's
-    'QAudioListener::QAudioListener(QAudioEngine *engine)', which is called
-    at the first use.
+    Calls Qt's 'QAudioListener::QAudioListener(QAudioEngine *engine)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiolistener.html#QAudioListener
 

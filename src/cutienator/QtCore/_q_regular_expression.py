@@ -84,8 +84,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRegularExpression is created at the first use, not by
-    'QRegularExpression(...)'.
+  - The C++ QRegularExpression is created by 'QRegularExpression(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -827,9 +828,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, re: QRegularExpression) -> None:
     """
-    Notes what was given, for Qt's
-    'QRegularExpression::QRegularExpression(const QRegularExpression &re)',
-    which is called at the first use.
+    Calls Qt's 'QRegularExpression::QRegularExpression(const
+    QRegularExpression &re)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qregularexpression.html#QRegularExpression
@@ -845,6 +846,7 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRegularExpression, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QRegularExpressionC1ERKS_', self._valueOf(re),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

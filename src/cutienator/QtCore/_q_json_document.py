@@ -83,8 +83,9 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QJsonDocument is created at the first use, not by
-    'QJsonDocument(...)'.
+  - The C++ QJsonDocument is created by 'QJsonDocument(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -580,8 +581,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   @overload(QJsonObject)
   def __init__(self, object: QJsonObject) -> None:
     """
-    Notes what was given, for Qt's 'QJsonDocument::QJsonDocument(const
-    QJsonObject &object)', which is called at the first use.
+    Calls Qt's 'QJsonDocument::QJsonDocument(const QJsonObject &object)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsondocument.html#QJsonDocument
 
@@ -597,12 +598,13 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN13QJsonDocumentC1ERK11QJsonObject',
         self._valueOf(object),
     ))
+    self._getUglySide()
 
   @overload(QJsonArray)
   def __init__(self, array: QJsonArray) -> None:
     """
-    Notes what was given, for Qt's 'QJsonDocument::QJsonDocument(const
-    QJsonArray &array)', which is called at the first use.
+    Calls Qt's 'QJsonDocument::QJsonDocument(const QJsonArray &array)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsondocument.html#QJsonDocument
 
@@ -618,12 +620,13 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN13QJsonDocumentC1ERK10QJsonArray',
         self._valueOf(array),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QJsonDocument) -> None:
     """
-    Notes what was given, for Qt's 'QJsonDocument::QJsonDocument(const
-    QJsonDocument &other)', which is called at the first use.
+    Calls Qt's 'QJsonDocument::QJsonDocument(const QJsonDocument &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsondocument.html#QJsonDocument
 
@@ -638,6 +641,7 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonDocumentC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

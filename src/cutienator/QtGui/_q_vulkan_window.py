@@ -712,8 +712,8 @@ class QVulkanWindow(QWindow):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWindow] = None) -> None:
     """
-    Notes what was given, for Qt's 'QVulkanWindow::QVulkanWindow(QWindow
-    *parent)', which is called at the first use.
+    Calls Qt's 'QVulkanWindow::QVulkanWindow(QWindow *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qvulkanwindow.html#QVulkanWindow
 

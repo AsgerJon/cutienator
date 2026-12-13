@@ -20,6 +20,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK17QSGSimpleRectNode5colorEv": ["address", "address"],
+    "ritual_take_QSGSimpleRectNode": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QSGSimpleRectNode": ["address"]
   }
 }

@@ -69,8 +69,9 @@ class QCanvasLinearGradient(QCanvasGradient):
   What to expect
   --------------
 
-  - The C++ QCanvasLinearGradient is created at the first use, not by
-    'QCanvasLinearGradient(...)'.
+  - The C++ QCanvasLinearGradient is created by 'QCanvasLinearGradient(...)'
+    at once where it is handed a cute object, a list, a map or memory, which
+    Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -321,9 +322,9 @@ class QCanvasLinearGradient(QCanvasGradient):
   @overload(QPointF, QPointF)
   def __init__(self, start: QPointF, end: QPointF) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasLinearGradient::QCanvasLinearGradient(QPointF start, QPointF
-    end)', which is called at the first use.
+    Calls Qt's 'QCanvasLinearGradient::QCanvasLinearGradient(QPointF start,
+    QPointF end)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaslineargradient.html#QCanvasLinearGradient
@@ -345,13 +346,14 @@ class QCanvasLinearGradient(QCanvasGradient):
         'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1E7QPointFS0_',
         self._valueOf(start), self._valueOf(end),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QCanvasLinearGradient) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasLinearGradient::QCanvasLinearGradient(const QCanvasLinearGradient
-    &a0)', which is called at the first use.
+    Calls Qt's 'QCanvasLinearGradient::QCanvasLinearGradient(const
+    QCanvasLinearGradient &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaslineargradient.html#QCanvasLinearGradient
@@ -369,6 +371,7 @@ class QCanvasLinearGradient(QCanvasGradient):
         'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

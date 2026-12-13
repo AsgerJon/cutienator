@@ -71,8 +71,8 @@ class QWaylandKeyboard(QWaylandObject):
   What to expect
   --------------
 
-  - The C++ QWaylandKeyboard is created at the first use, not by
-    'QWaylandKeyboard(...)'.
+  - The C++ QWaylandKeyboard is created by 'QWaylandKeyboard(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -149,6 +149,11 @@ class QWaylandKeyboard(QWaylandObject):
   #  'explicit'. A call given one of these where a QWaylandKeyboard is taken
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QWaylandSeat',)
+
+  #  A C++ QWaylandKeyboard Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandKeyboard'
 
   #  The functions Qt calls itself that QWaylandKeyboard is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -425,9 +430,8 @@ class QWaylandKeyboard(QWaylandObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandKeyboard::QWaylandKeyboard(QWaylandSeat *seat, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWaylandKeyboard::QWaylandKeyboard(QWaylandSeat *seat,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandkeyboard.html#QWaylandKeyboard

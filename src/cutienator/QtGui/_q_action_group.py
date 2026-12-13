@@ -69,8 +69,8 @@ class QActionGroup(QObject):
   What to expect
   --------------
 
-  - The C++ QActionGroup is created at the first use, not by
-    'QActionGroup(...)'.
+  - The C++ QActionGroup is created by 'QActionGroup(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -375,8 +375,8 @@ class QActionGroup(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QActionGroup::QActionGroup(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QActionGroup::QActionGroup(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qactiongroup.html#QActionGroup
 

@@ -654,9 +654,8 @@ class QItemSelectionModel(QObject):
   @overload(NoneType)
   def __init__(self, model: Optional[QAbstractItemModel] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model)',
-    which is called at the first use.
+    Calls Qt's 'QItemSelectionModel::QItemSelectionModel(QAbstractItemModel
+    *model)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemselectionmodel.html#QItemSelectionModel
@@ -684,9 +683,8 @@ class QItemSelectionModel(QObject):
       parent: Optional[QObject],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QItemSelectionModel::QItemSelectionModel(QAbstractItemModel
+    *model, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qitemselectionmodel.html#QItemSelectionModel

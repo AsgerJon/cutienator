@@ -88,8 +88,8 @@ class QCustom3DVolume(QCustom3DItem):
   What to expect
   --------------
 
-  - The C++ QCustom3DVolume is created at the first use, not by
-    'QCustom3DVolume(...)'.
+  - The C++ QCustom3DVolume is created by 'QCustom3DVolume(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -959,8 +959,8 @@ class QCustom3DVolume(QCustom3DItem):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCustom3DVolume::QCustom3DVolume(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QCustom3DVolume::QCustom3DVolume(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcustom3dvolume.html#QCustom3DVolume
@@ -1016,12 +1016,11 @@ class QCustom3DVolume(QCustom3DItem):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCustom3DVolume::QCustom3DVolume(QVector3D position, QVector3D scaling,
-    const QQuaternion &rotation, int textureWidth, int textureHeight, int
-    textureDepth, QList<uchar> *textureData, QImage::Format textureFormat,
-    const QList<QRgb> &colorTable, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QCustom3DVolume::QCustom3DVolume(QVector3D position,
+    QVector3D scaling, const QQuaternion &rotation, int textureWidth, int
+    textureHeight, int textureDepth, QList<uchar> *textureData,
+    QImage::Format textureFormat, const QList<QRgb> &colorTable, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcustom3dvolume.html#QCustom3DVolume

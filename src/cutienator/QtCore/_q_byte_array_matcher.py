@@ -58,8 +58,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QByteArrayMatcher is created at the first use, not by
-    'QByteArrayMatcher(...)'.
+  - The C++ QByteArrayMatcher is created by 'QByteArrayMatcher(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -232,9 +233,8 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, pattern: QByteArray) -> None:
     """
-    Notes what was given, for Qt's
-    'QByteArrayMatcher::QByteArrayMatcher(const QByteArray &pattern)', which
-    is called at the first use.
+    Calls Qt's 'QByteArrayMatcher::QByteArrayMatcher(const QByteArray
+    &pattern)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbytearraymatcher.html#QByteArrayMatcher
@@ -251,13 +251,13 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QByteArrayMatcherC1ERK10QByteArray',
         self._valueOf(pattern),
     ))
+    self._getUglySide()
 
   @overload(QByteArrayView)
   def __init__(self, pattern: QByteArrayView) -> None:
     """
-    Notes what was given, for Qt's
-    'QByteArrayMatcher::QByteArrayMatcher(QByteArrayView pattern)', which is
-    called at the first use.
+    Calls Qt's 'QByteArrayMatcher::QByteArrayMatcher(QByteArrayView pattern)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbytearraymatcher.html#QByteArrayMatcher
@@ -274,6 +274,7 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QByteArrayMatcherC1E14QByteArrayView',
         self._valueOf(pattern),
     ))
+    self._getUglySide()
 
   @overload(bytes)
   def __init__(self, pattern: bytes) -> None:
@@ -302,9 +303,8 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QByteArrayMatcher) -> None:
     """
-    Notes what was given, for Qt's
-    'QByteArrayMatcher::QByteArrayMatcher(const QByteArrayMatcher &other)',
-    which is called at the first use.
+    Calls Qt's 'QByteArrayMatcher::QByteArrayMatcher(const QByteArrayMatcher
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbytearraymatcher.html#QByteArrayMatcher
@@ -321,6 +321,7 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QByteArrayMatcherC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1090,8 +1090,8 @@ class QPixmap(QPaintDevice):
   @overload(QSize)
   def __init__(self, a0: QSize) -> None:
     """
-    Notes what was given, for Qt's 'QPixmap::QPixmap(const QSize &a0)', which
-    is called at the first use.
+    Calls Qt's 'QPixmap::QPixmap(const QSize &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#QPixmap
 
@@ -1105,6 +1105,7 @@ class QPixmap(QPaintDevice):
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1ERK5QSize', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(str)
   @overload(str, str)
@@ -1150,8 +1151,8 @@ class QPixmap(QPaintDevice):
   @overload(THIS)
   def __init__(self, a0: QPixmap) -> None:
     """
-    Notes what was given, for Qt's 'QPixmap::QPixmap(const QPixmap &a0)',
-    which is called at the first use.
+    Calls Qt's 'QPixmap::QPixmap(const QPixmap &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#QPixmap
 
@@ -1166,12 +1167,13 @@ class QPixmap(QPaintDevice):
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(object)
   def __init__(self, xpm: object) -> None:
     """
-    Notes what was given, for Qt's 'QPixmap::QPixmap(const char *const
-    *xpm)', which is called at the first use.
+    Calls Qt's 'QPixmap::QPixmap(const char *const *xpm)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#QPixmap
 
@@ -1191,6 +1193,7 @@ class QPixmap(QPaintDevice):
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1EPKPKc', xpm[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

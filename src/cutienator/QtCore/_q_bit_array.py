@@ -782,8 +782,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QBitArray) -> None:
     """
-    Notes what was given, for Qt's 'QBitArray::QBitArray(const QBitArray
-    &other)', which is called at the first use.
+    Calls Qt's 'QBitArray::QBitArray(const QBitArray &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#QBitArray
 
@@ -798,6 +798,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBitArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QBitArrayC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,6 +963,17 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QBitArray::truncate(qsizetype pos)
     self.uglySide.call('ritual_ZN9QBitArray8truncateEx', pos)
+
+  @staticmethod
+  def bitLocation(*__, **_) -> Never:
+    """
+    Qt's 'QBitArray::bitLocation': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QBitArray.bitLocation' has no cute function yet. Qt's "
+        "'QBitArray::bitLocation': a template: a pattern and no single "
+        "function.")
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:

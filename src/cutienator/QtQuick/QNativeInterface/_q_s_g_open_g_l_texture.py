@@ -114,8 +114,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QNativeInterface::QSGOpenGLTexture::TypeInfo is created at the
-      first use, not by 'QNativeInterface::QSGOpenGLTexture::TypeInfo(...)'.
+    - The C++ QNativeInterface::QSGOpenGLTexture::TypeInfo is created by
+      'QNativeInterface::QSGOpenGLTexture::TypeInfo(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -204,10 +206,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSGOpenGLTexture.TypeInfo) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo(const
-      QNativeInterface::QSGOpenGLTexture::TypeInfo &other)', which is called
-      at the first use.
+      QNativeInterface::QSGOpenGLTexture::TypeInfo &other)' at once, as C++
+      does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture-typeinfo.html
@@ -227,6 +229,7 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
           'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

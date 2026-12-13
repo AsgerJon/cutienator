@@ -70,8 +70,10 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQuickGraphicsConfiguration is created at the first use, not by
-    'QQuickGraphicsConfiguration(...)'.
+  - The C++ QQuickGraphicsConfiguration is created by
+    'QQuickGraphicsConfiguration(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -558,9 +560,10 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QQuickGraphicsConfiguration) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QQuickGraphicsConfiguration::QQuickGraphicsConfiguration(const
-    QQuickGraphicsConfiguration &other)', which is called at the first use.
+    QQuickGraphicsConfiguration &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickgraphicsconfiguration.html
@@ -578,6 +581,7 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
         'QtQuick', 'ritual_ZN27QQuickGraphicsConfigurationC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

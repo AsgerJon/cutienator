@@ -47,8 +47,9 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
   What to expect
   --------------
 
-  - The C++ QOperatingSystemVersionUnexported is created at the first use,
-    not by 'QOperatingSystemVersionUnexported(...)'.
+  - The C++ QOperatingSystemVersionUnexported is created by
+    'QOperatingSystemVersionUnexported(...)' at once, as C++ creates it: Qt
+    reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -126,10 +127,10 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
   @overload(THIS)
   def __init__(self, other: QOperatingSystemVersionUnexported) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOperatingSystemVersionUnexported::QOperatingSystemVersionUnexported(
-    const QOperatingSystemVersionUnexported &other)', which is called at the
-    first use.
+    const QOperatingSystemVersionUnexported &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoperatingsystemversionunexported.html
@@ -149,13 +150,15 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
             'QtCore', 'ritual_ZN33QOperatingSystemVersionUnexportedC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   @overload(QOperatingSystemVersionBase)
   def __init__(self, other: QOperatingSystemVersionBase) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOperatingSystemVersionUnexported::QOperatingSystemVersionUnexported(
-    QOperatingSystemVersionBase other)', which is called at the first use.
+    QOperatingSystemVersionBase other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoperatingsystemversionunexported.html
@@ -177,6 +180,7 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
             'temVersionBase',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

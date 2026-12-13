@@ -326,7 +326,7 @@ class QSslSocket(QTcpSocket):
   @overload(QSsl.SslProtocol, str)
   def isProtocolSupported(
       protocol: QSsl.SslProtocol,
-      backendName: str = '',
+      backendName: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QSslSocket::isProtocolSupported(QSsl::SslProtocol
@@ -341,9 +341,10 @@ class QSslSocket(QTcpSocket):
     protocol : QSsl.SslProtocol
       Passed on as its number.
 
-    backendName : str
+    backendName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QSslSocket::isProtocolSupported(QSsl::SslProtocol protocol, const
     #      QString &backendName)
@@ -359,7 +360,7 @@ class QSslSocket(QTcpSocket):
   @overload(QSsl.ImplementedClass, str)
   def isClassImplemented(
       cl: QSsl.ImplementedClass,
-      backendName: str = '',
+      backendName: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QSslSocket::isClassImplemented(QSsl::ImplementedClass
@@ -373,9 +374,10 @@ class QSslSocket(QTcpSocket):
     cl : QSsl.ImplementedClass
       Passed on as its number.
 
-    backendName : str
+    backendName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QSslSocket::isClassImplemented(QSsl::ImplementedClass cl, const
     #      QString &backendName)
@@ -391,7 +393,7 @@ class QSslSocket(QTcpSocket):
   @overload(QSsl.SupportedFeature, str)
   def isFeatureSupported(
       feat: QSsl.SupportedFeature,
-      backendName: str = '',
+      backendName: Optional[str] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QSslSocket::isFeatureSupported(QSsl::SupportedFeature
@@ -405,9 +407,10 @@ class QSslSocket(QTcpSocket):
     feat : QSsl.SupportedFeature
       Passed on as its number.
 
-    backendName : str
+    backendName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  bool QSslSocket::isFeatureSupported(QSsl::SupportedFeature feat, const
     #      QString &backendName)
@@ -1210,8 +1213,8 @@ class QSslSocket(QTcpSocket):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSslSocket::QSslSocket(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSslSocket::QSslSocket(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslsocket.html#QSslSocket
 

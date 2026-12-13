@@ -74,8 +74,8 @@ class QDragMoveEvent(QDropEvent):
   What to expect
   --------------
 
-  - The C++ QDragMoveEvent is created at the first use, not by
-    'QDragMoveEvent(...)'.
+  - The C++ QDragMoveEvent is created by 'QDragMoveEvent(...)' at once, as
+    C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -219,8 +219,8 @@ class QDragMoveEvent(QDropEvent):
   @overload(THIS)
   def __init__(self, a0: QDragMoveEvent) -> None:
     """
-    Notes what was given, for Qt's 'QDragMoveEvent::QDragMoveEvent(const
-    QDragMoveEvent &a0)', which is called at the first use.
+    Calls Qt's 'QDragMoveEvent::QDragMoveEvent(const QDragMoveEvent &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdragmoveevent.html#QDragMoveEvent
 
@@ -235,6 +235,7 @@ class QDragMoveEvent(QDropEvent):
     self._noteCreation(QDragMoveEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QDragMoveEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       QPoint, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -262,10 +263,10 @@ class QDragMoveEvent(QDropEvent):
       type: QEvent.Type = QEvent.Type.DragMove,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDragMoveEvent::QDragMoveEvent(const
-    QPoint &pos, Qt::DropActions actions, const QMimeData *data,
-    Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers, Type type)',
-    which is called at the first use.
+    Calls Qt's 'QDragMoveEvent::QDragMoveEvent(const QPoint &pos,
+    Qt::DropActions actions, const QMimeData *data, Qt::MouseButtons buttons,
+    Qt::KeyboardModifiers modifiers, Type type)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdragmoveevent.html#QDragMoveEvent
 
@@ -304,6 +305,7 @@ class QDragMoveEvent(QDropEvent):
         self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value, type.value,
     ))
+    self._getUglySide()
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -331,10 +333,10 @@ class QDragMoveEvent(QDropEvent):
       type: QEvent.Type = QEvent.Type.DragMove,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDragMoveEvent::QDragMoveEvent(QPointF
-    pos, Qt::DropActions actions, const QMimeData *data, Qt::MouseButtons
-    buttons, Qt::KeyboardModifiers modifiers, Type type)', which is called at
-    the first use.
+    Calls Qt's 'QDragMoveEvent::QDragMoveEvent(QPointF pos, Qt::DropActions
+    actions, const QMimeData *data, Qt::MouseButtons buttons,
+    Qt::KeyboardModifiers modifiers, Type type)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdragmoveevent.html#QDragMoveEvent
 
@@ -373,6 +375,7 @@ class QDragMoveEvent(QDropEvent):
         self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value, type.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

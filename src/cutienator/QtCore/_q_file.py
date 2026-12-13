@@ -68,7 +68,8 @@ class QFile(QFileDevice):
   What to expect
   --------------
 
-  - The C++ QFile is created at the first use, not by 'QFile(...)'.
+  - The C++ QFile is created by 'QFile(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -575,8 +576,7 @@ class QFile(QFileDevice):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QFile::QFile()', which is called at the
-    first use.
+    Calls Qt's 'QFile::QFile()' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
     """
@@ -588,8 +588,8 @@ class QFile(QFileDevice):
   @overload(str)
   def __init__(self, name: str) -> None:
     """
-    Notes what was given, for Qt's 'QFile::QFile(const QString &name)', which
-    is called at the first use.
+    Calls Qt's 'QFile::QFile(const QString &name)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
 
@@ -608,8 +608,8 @@ class QFile(QFileDevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QFile::QFile(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QFile::QFile(QObject *parent)' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
 
@@ -629,8 +629,8 @@ class QFile(QFileDevice):
   @overload(str, NoneType)
   def __init__(self, name: str, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QFile::QFile(const QString &name, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QFile::QFile(const QString &name, QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
 

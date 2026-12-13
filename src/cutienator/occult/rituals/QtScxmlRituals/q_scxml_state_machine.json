@@ -136,6 +136,10 @@
     "ritual_ZN18QScxmlStateMachine4stopEv": ["nothing", "address"],
     "ritual_ZN18QScxmlStateMachine4initEv": ["bool", "address"],
     "ritual_ZNK18QScxmlStateMachine8isActiveEi": ["bool", "address", "int"],
+    "ritual_take_QScxmlStateMachine": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QScxmlStateMachine": ["address"],
     "ritual_drop_QScxmlStateMachine__QBindable_bool": ["nothing", "address"],
     "ritual_drop_QScxmlStateMachine__QBindable_QScxmlDataModel": [
       "nothing", "address"

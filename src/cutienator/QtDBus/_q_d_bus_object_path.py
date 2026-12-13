@@ -67,8 +67,9 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDBusObjectPath is created at the first use, not by
-    'QDBusObjectPath(...)'.
+  - The C++ QDBusObjectPath is created by 'QDBusObjectPath(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -241,9 +242,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   @overload(QLatin1String)
   def __init__(self, path: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's
-    'QDBusObjectPath::QDBusObjectPath(QLatin1StringView path)', which is
-    called at the first use.
+    Calls Qt's 'QDBusObjectPath::QDBusObjectPath(QLatin1StringView path)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusobjectpath.html#QDBusObjectPath
@@ -260,12 +260,13 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
         'QtDBus', 'ritual_ZN15QDBusObjectPathC1E13QLatin1String',
         self._valueOf(path),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QDBusObjectPath) -> None:
     """
-    Notes what was given, for Qt's 'QDBusObjectPath::QDBusObjectPath(const
-    QDBusObjectPath &other)', which is called at the first use.
+    Calls Qt's 'QDBusObjectPath::QDBusObjectPath(const QDBusObjectPath
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusobjectpath.html#QDBusObjectPath
@@ -281,6 +282,7 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusObjectPathC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

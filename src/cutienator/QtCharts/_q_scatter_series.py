@@ -71,8 +71,8 @@ class QScatterSeries(QXYSeries):
   What to expect
   --------------
 
-  - The C++ QScatterSeries is created at the first use, not by
-    'QScatterSeries(...)'.
+  - The C++ QScatterSeries is created by 'QScatterSeries(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -435,8 +435,8 @@ class QScatterSeries(QXYSeries):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QScatterSeries::QScatterSeries(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QScatterSeries::QScatterSeries(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qscatterseries.html#QScatterSeries
 

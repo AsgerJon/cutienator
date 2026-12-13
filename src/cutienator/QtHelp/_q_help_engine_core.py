@@ -850,9 +850,9 @@ class QHelpEngineCore(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QHelpEngineCore::QHelpEngineCore(const
-    QString &collectionFile, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QHelpEngineCore::QHelpEngineCore(const QString
+    &collectionFile, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpenginecore.html#QHelpEngineCore
@@ -884,10 +884,9 @@ class QHelpEngineCore(QObject):
       parent: Optional[QObject],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
-    *helpEngineCorePrivate, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
+    *helpEngineCorePrivate, QObject *parent)' at once: Qt watches the object
+    from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpenginecore.html#QHelpEngineCore
@@ -1093,7 +1092,7 @@ class QHelpEngineCore(QObject):
       self,
       namespaceName: str,
       filterAttributes: QStringList,
-      extensionFilter: str = '',
+      extensionFilter: Optional[str] = None,
   ) -> QList[QUrl]:
     """
     Calls Qt's 'QList<QUrl> QHelpEngineCore::files(const QString
@@ -1113,9 +1112,10 @@ class QHelpEngineCore(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
 
-    extensionFilter : str
+    extensionFilter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -1138,7 +1138,7 @@ class QHelpEngineCore(QObject):
       self,
       namespaceName: str,
       filterName: str,
-      extensionFilter: str = '',
+      extensionFilter: Optional[str] = None,
   ) -> QList[QUrl]:
     """
     Calls Qt's 'QList<QUrl> QHelpEngineCore::files(const QString
@@ -1156,9 +1156,10 @@ class QHelpEngineCore(QObject):
     filterName : str
       Passed on as it is: a QString is made of it for the call.
 
-    extensionFilter : str
+    extensionFilter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------

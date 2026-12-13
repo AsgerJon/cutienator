@@ -53,8 +53,10 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
   What to expect
   --------------
 
-  - The C++ QOpcUaX509ExtensionKeyUsage is created at the first use, not by
-    'QOpcUaX509ExtensionKeyUsage(...)'.
+  - The C++ QOpcUaX509ExtensionKeyUsage is created by
+    'QOpcUaX509ExtensionKeyUsage(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -238,9 +240,10 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509ExtensionKeyUsage) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaX509ExtensionKeyUsage::QOpcUaX509ExtensionKeyUsage(const
-    QOpcUaX509ExtensionKeyUsage &a0)', which is called at the first use.
+    QOpcUaX509ExtensionKeyUsage &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuax509extensionkeyusage.html
@@ -258,6 +261,7 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
         'QtOpcUa', 'ritual_ZN27QOpcUaX509ExtensionKeyUsageC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

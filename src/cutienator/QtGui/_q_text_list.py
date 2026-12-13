@@ -67,7 +67,8 @@ class QTextList(QTextBlockGroup):
   What to expect
   --------------
 
-  - The C++ QTextList is created at the first use, not by 'QTextList(...)'.
+  - The C++ QTextList is created by 'QTextList(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -305,8 +306,8 @@ class QTextList(QTextBlockGroup):
   @overload(NoneType)
   def __init__(self, doc: Optional[QTextDocument]) -> None:
     """
-    Notes what was given, for Qt's 'QTextList::QTextList(QTextDocument
-    *doc)', which is called at the first use.
+    Calls Qt's 'QTextList::QTextList(QTextDocument *doc)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextlist.html#QTextList
 

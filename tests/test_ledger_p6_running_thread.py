@@ -324,6 +324,48 @@ class TestLedgerP6RunningThread(TestCase):
     self.assertFalse(self._isHeld(address))
     self.assertTrue(thread.uglySide.isGone())
 
+  def test_exec_and_run_are_refused_outside_the_thread(self) -> None:
+    """'exec' and Qt's own 'run' of a QThread called from another
+    thread are refused in Python: Qt would end the program when two
+    such QThreads are removed, in C++ as well."""
+    from cutienator.QtCore import QThread
+    for name in ('exec', 'run'):
+      for _ in range(2):
+        thread = QThread()
+        with self.assertRaises(RuntimeError) as caught:
+          getattr(thread, name)()
+        self.assertIn("'%s' of a QThread" % name, str(caught.exception))
+
+  def test_exec_and_run_work_in_the_thread(self) -> None:
+    """In the thread of its QThread, from a 'run' written anew, 'exec'
+    runs the loop of events and gives the code 'exit' was given, and
+    'super().run()' runs Qt's own 'run'."""
+    from cutienator.QtCore import QThread
+    codes = []  # type: List[Any]
+
+    class Looping(QThread):
+      """Runs its loop of events itself."""
+
+      def run(self) -> None:
+        """'exit' before 'exec' has 'exec' come back at once."""
+        self.exit(7)
+        codes.append(self.exec())
+
+    class Handing(QThread):
+      """Hands on to Qt's own 'run'."""
+
+      def run(self) -> None:
+        """Qt's own 'run' calls 'exec', which comes back at once."""
+        self.exit(0)
+        super().run()
+        codes.append('handed on')
+
+    for cls in (Looping, Handing):
+      thread = cls()
+      thread.start()
+      self.assertTrue(thread.wait())
+    self.assertEqual(codes, [7, 'handed on'])
+
   def test_started_and_dropped_ends_well(self) -> None:
     """Point 3: a program that started a QThread, dropped it and never
     asked it to quit ends with exit code 0. Before, Qt ended it with

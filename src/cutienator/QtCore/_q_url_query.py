@@ -510,8 +510,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
     """
-    Notes what was given, for Qt's 'QUrlQuery::QUrlQuery(const QUrl &url)',
-    which is called at the first use.
+    Calls Qt's 'QUrlQuery::QUrlQuery(const QUrl &url)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qurlquery.html#QUrlQuery
 
@@ -525,6 +525,7 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUrlQuery, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QUrlQueryC1ERK4QUrl', self._valueOf(url),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, queryString: str) -> None:
@@ -548,8 +549,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QUrlQuery) -> None:
     """
-    Notes what was given, for Qt's 'QUrlQuery::QUrlQuery(const QUrlQuery
-    &other)', which is called at the first use.
+    Calls Qt's 'QUrlQuery::QUrlQuery(const QUrlQuery &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qurlquery.html#QUrlQuery
 
@@ -564,6 +565,7 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUrlQuery, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QUrlQueryC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

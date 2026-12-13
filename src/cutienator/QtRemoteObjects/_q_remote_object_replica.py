@@ -426,9 +426,8 @@ class QRemoteObjectReplica(QObject):
       t: ConstructorType = ConstructorType.DefaultConstructor,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)', which is
-    called at the first use.
+    Calls Qt's 'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType
+    t)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectreplica.html#QRemoteObjectReplica
@@ -669,7 +668,7 @@ class QRemoteObjectReplica(QObject):
   def initializeNode(
       self,
       node: Optional[QRemoteObjectNode],
-      name: str = '',
+      name: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QRemoteObjectReplica::initializeNode(QRemoteObjectNode
@@ -685,9 +684,10 @@ class QRemoteObjectReplica(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QRemoteObjectReplica::initializeNode(QRemoteObjectNode *node,
     #      const QString &name)

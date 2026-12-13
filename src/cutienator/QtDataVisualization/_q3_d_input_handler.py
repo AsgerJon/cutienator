@@ -75,8 +75,8 @@ class Q3DInputHandler(QAbstract3DInputHandler):
   What to expect
   --------------
 
-  - The C++ Q3DInputHandler is created at the first use, not by
-    'Q3DInputHandler(...)'.
+  - The C++ Q3DInputHandler is created by 'Q3DInputHandler(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -326,8 +326,8 @@ class Q3DInputHandler(QAbstract3DInputHandler):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'Q3DInputHandler::Q3DInputHandler(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'Q3DInputHandler::Q3DInputHandler(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/q3dinputhandler.html#Q3DInputHandler

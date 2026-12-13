@@ -17,6 +17,8 @@ from ..occult import Rituals
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QDomAttr, QDomNamedNodeMap, QDomNodeList
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -89,8 +91,9 @@ class QDomElement(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomElement is created at the first use, not by
-    'QDomElement(...)'.
+  - The C++ QDomElement is created by 'QDomElement(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -130,7 +133,7 @@ class QDomElement(QDomNode):
 
   @overload(str)
   @overload(str, str)
-  def attribute(self, name: str, defValue: str = '') -> str:
+  def attribute(self, name: str, defValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QString QDomElement::attribute(const QString &name, const
     QString &defValue) const'.
@@ -143,9 +146,10 @@ class QDomElement(QDomNode):
     name : str
       Passed on as it is: a QString is made of it for the call.
 
-    defValue : str
+    defValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -211,7 +215,7 @@ class QDomElement(QDomNode):
       self,
       nsURI: str,
       localName: str,
-      defValue: str = '',
+      defValue: Optional[str] = None,
   ) -> str:
     """
     Calls Qt's 'QString QDomElement::attributeNS(const QString &nsURI, const
@@ -228,9 +232,10 @@ class QDomElement(QDomNode):
     localName : str
       Passed on as it is: a QString is made of it for the call.
 
-    defValue : str
+    defValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -635,8 +640,8 @@ class QDomElement(QDomNode):
   @overload(THIS)
   def __init__(self, element: QDomElement) -> None:
     """
-    Notes what was given, for Qt's 'QDomElement::QDomElement(const
-    QDomElement &element)', which is called at the first use.
+    Calls Qt's 'QDomElement::QDomElement(const QDomElement &element)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomelement.html#QDomElement
 
@@ -651,6 +656,7 @@ class QDomElement(QDomNode):
     self._noteCreation(QDomElement, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN11QDomElementC1ERKS_', self._valueOf(element),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

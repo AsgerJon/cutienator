@@ -57,8 +57,9 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaLiteralOperand is created at the first use, not by
-    'QOpcUaLiteralOperand(...)'.
+  - The C++ QOpcUaLiteralOperand is created by 'QOpcUaLiteralOperand(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -288,9 +289,9 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaLiteralOperand) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaLiteralOperand::QOpcUaLiteralOperand(const QOpcUaLiteralOperand
-    &a0)', which is called at the first use.
+    Calls Qt's 'QOpcUaLiteralOperand::QOpcUaLiteralOperand(const
+    QOpcUaLiteralOperand &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcualiteraloperand.html#QOpcUaLiteralOperand
@@ -308,6 +309,7 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN20QOpcUaLiteralOperandC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   @overload(QVariant)
   @overload(QVariant, QOpcUa.Types)
@@ -317,9 +319,9 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
       type: QOpcUa.Types = QOpcUa.Types.Undefined,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaLiteralOperand::QOpcUaLiteralOperand(const QVariant &value,
-    QOpcUa::Types type)', which is called at the first use.
+    Calls Qt's 'QOpcUaLiteralOperand::QOpcUaLiteralOperand(const QVariant
+    &value, QOpcUa::Types type)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcualiteraloperand.html#QOpcUaLiteralOperand
@@ -342,6 +344,7 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QOpcUaLiteralOperandC1ERK8QVariantN6QOpcUa5TypesE',
         self._valueOf(value), type.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

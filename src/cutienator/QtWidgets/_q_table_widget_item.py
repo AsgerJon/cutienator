@@ -970,9 +970,9 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   @overload(QIcon, str, int)
   def __init__(self, icon: QIcon, text: str, type: int = 0) -> None:
     """
-    Notes what was given, for Qt's 'QTableWidgetItem::QTableWidgetItem(const
-    QIcon &icon, const QString &text, int type)', which is called at the
-    first use.
+    Calls Qt's 'QTableWidgetItem::QTableWidgetItem(const QIcon &icon, const
+    QString &text, int type)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtablewidgetitem.html#QTableWidgetItem
@@ -995,12 +995,13 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERK5QIconRK7QStringi',
         self._valueOf(icon), text, type,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QTableWidgetItem) -> None:
     """
-    Notes what was given, for Qt's 'QTableWidgetItem::QTableWidgetItem(const
-    QTableWidgetItem &other)', which is called at the first use.
+    Calls Qt's 'QTableWidgetItem::QTableWidgetItem(const QTableWidgetItem
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtablewidgetitem.html#QTableWidgetItem
@@ -1017,6 +1018,7 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

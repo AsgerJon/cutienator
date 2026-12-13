@@ -108,8 +108,10 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QPluginMetaData::ElfNoteHeader is created at the first use, not
-      by 'QPluginMetaData::ElfNoteHeader(...)'.
+    - The C++ QPluginMetaData::ElfNoteHeader is created by
+      'QPluginMetaData::ElfNoteHeader(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -299,10 +301,9 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QPluginMetaData.ElfNoteHeader) -> None:
       """
-      Notes what was given, for Qt's
-      'QPluginMetaData::ElfNoteHeader::ElfNoteHeader(const
-      QPluginMetaData::ElfNoteHeader &other)', which is called at the first
-      use.
+      Calls Qt's 'QPluginMetaData::ElfNoteHeader::ElfNoteHeader(const
+      QPluginMetaData::ElfNoteHeader &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qpluginmetadata-elfnoteheader.html#ElfNoteHeader
@@ -321,6 +322,7 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
               'QtCore', 'ritual_ZN15QPluginMetaData13ElfNoteHeaderC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,8 +372,10 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QPluginMetaData::Header is created at the first use, not by
-      'QPluginMetaData::Header(...)'.
+    - The C++ QPluginMetaData::Header is created by
+      'QPluginMetaData::Header(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -570,8 +574,9 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QPluginMetaData.Header) -> None:
       """
-      Notes what was given, for Qt's 'QPluginMetaData::Header::Header(const
-      QPluginMetaData::Header &other)', which is called at the first use.
+      Calls Qt's 'QPluginMetaData::Header::Header(const
+      QPluginMetaData::Header &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qpluginmetadata-header.html#Header
@@ -589,6 +594,7 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN15QPluginMetaData6HeaderC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,8 +646,10 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QPluginMetaData::MagicHeader is created at the first use, not
-      by 'QPluginMetaData::MagicHeader(...)'.
+    - The C++ QPluginMetaData::MagicHeader is created by
+      'QPluginMetaData::MagicHeader(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -727,10 +735,9 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QPluginMetaData.MagicHeader) -> None:
       """
-      Notes what was given, for Qt's
-      'QPluginMetaData::MagicHeader::MagicHeader(const
-      QPluginMetaData::MagicHeader &other)', which is called at the first
-      use.
+      Calls Qt's 'QPluginMetaData::MagicHeader::MagicHeader(const
+      QPluginMetaData::MagicHeader &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qpluginmetadata-magicheader.html#MagicHeader
@@ -749,6 +756,7 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
               'QtCore', 'ritual_ZN15QPluginMetaData11MagicHeaderC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -891,8 +899,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPluginMetaData) -> None:
     """
-    Notes what was given, for Qt's 'QPluginMetaData::QPluginMetaData(const
-    QPluginMetaData &other)', which is called at the first use.
+    Calls Qt's 'QPluginMetaData::QPluginMetaData(const QPluginMetaData
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpluginmetadata.html#QPluginMetaData
@@ -908,6 +916,7 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPluginMetaData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QPluginMetaDataC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

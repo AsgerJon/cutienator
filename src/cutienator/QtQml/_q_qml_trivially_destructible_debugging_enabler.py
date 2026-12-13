@@ -44,8 +44,10 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlTriviallyDestructibleDebuggingEnabler is created at the first
-    use, not by 'QQmlTriviallyDestructibleDebuggingEnabler(...)'.
+  - The C++ QQmlTriviallyDestructibleDebuggingEnabler is created by
+    'QQmlTriviallyDestructibleDebuggingEnabler(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -156,11 +158,10 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
       other: QQmlTriviallyDestructibleDebuggingEnabler,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlTriviallyDestructibleDebuggingEnabler::
+    Calls Qt's 'QQmlTriviallyDestructibleDebuggingEnabler::
     QQmlTriviallyDestructibleDebuggingEnabler(const
-    QQmlTriviallyDestructibleDebuggingEnabler &other)', which is called at
-    the first use.
+    QQmlTriviallyDestructibleDebuggingEnabler &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmltriviallydestructibledebuggingenabler.html
@@ -182,6 +183,7 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
             'blerC1ERKS0_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

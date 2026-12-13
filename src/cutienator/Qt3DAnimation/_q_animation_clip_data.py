@@ -923,9 +923,9 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QAnimationClipData) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QAnimationClipData::QAnimationClipData(const
-    QAnimationClipData &a0)', which is called at the first use.
+    Calls Qt's 'Qt3DAnimation::QAnimationClipData::QAnimationClipData(const
+    QAnimationClipData &a0)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-qanimationclipdata.html
@@ -944,6 +944,7 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1ERKS0_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -6,9 +6,48 @@
 #include <QtWaylandCompositor/qwaylandresource.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qsize.h>
+#include <cstring>
 #include <QtCore/qmetatype.h>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
+
+//  A QWaylandIviSurface that Python can take functions over in. Every QWaylandIviSurface
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if QT_CONFIG(wayland_compositor_quick)
+typedef void * (*CuteQWaylandIviSurfaceCall0)(const void *, QWaylandQuickShellSurfaceItem *, int *);
+#endif  // QT_CONFIG(wayland_compositor_quick)
+class CuteQWaylandIviSurface : public QWaylandIviSurface {
+public:
+  using QWaylandIviSurface::QWaylandIviSurface;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if QT_CONFIG(wayland_compositor_quick)
+    if (!std::strcmp(key, "_ZN18QWaylandIviSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(wayland_compositor_quick)
+    return false;
+  }
+
+#if QT_CONFIG(wayland_compositor_quick)
+  //  QWaylandQuickShellIntegration
+  //      *QWaylandIviSurface::createIntegration(QWaylandQuickShellSurfaceI
+  //      tem *item)
+  QWaylandQuickShellIntegration *createIntegration(
+      QWaylandQuickShellSurfaceItem *item) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWaylandIviSurfaceCall0 cuteCall = reinterpret_cast<CuteQWaylandIviSurfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandQuickShellIntegration *>(cuteGiven);
+    }
+    return QWaylandIviSurface::createIntegration(item);
+  }
+#endif  // QT_CONFIG(wayland_compositor_quick)
+};
 
 //  const QMetaObject *QWaylandIviSurface::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -98,7 +137,7 @@ void ritual_ZN18QWaylandIviSurface13clearFunctionEP16QQmlListPropertyI7QObjectE(
 //  QWaylandIviSurface::QWaylandIviSurface()
 extern "C" Q_DECL_EXPORT
 QWaylandIviSurface *ritual_ZN18QWaylandIviSurfaceC1Ev() {
-  return new QWaylandIviSurface();
+  return new CuteQWaylandIviSurface();
 }
 
 //  QWaylandIviSurface::QWaylandIviSurface(QWaylandIviApplication
@@ -110,7 +149,7 @@ QWaylandIviSurface *ritual_ZN18QWaylandIviSurfaceC1EP22QWaylandIviApplicationP15
     QWaylandSurface *surface,
     uint iviId,
     const QWaylandResource *resource) {
-  return new QWaylandIviSurface(application, surface, iviId, *resource);
+  return new CuteQWaylandIviSurface(application, surface, iviId, *resource);
 }
 
 //  void QWaylandIviSurface::initialize(QWaylandIviApplication
@@ -197,6 +236,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QWaylandIviSurface12iviIdChangedEv(
     QWaylandIviSurface *self) {
   self->iviIdChanged();
+}
+
+//  a Python function taken by a CuteQWaylandIviSurface, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QWaylandIviSurface(
+    QWaylandIviSurface *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQWaylandIviSurface *>(self)->take(key, call);
 }
 
 //  the QMetaType of QWaylandIviSurface, as QMetaType::fromType gives it

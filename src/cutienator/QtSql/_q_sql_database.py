@@ -80,8 +80,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   What to expect
   --------------
 
-  - The C++ QSqlDatabase is created at the first use, not by
-    'QSqlDatabase(...)'.
+  - The C++ QSqlDatabase is created by 'QSqlDatabase(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -526,7 +527,7 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
 
   @overload()
   @overload(str)
-  def exec(self, query: str = '') -> QSqlQuery:
+  def exec(self, query: Optional[str] = None) -> QSqlQuery:
     """
     Calls Qt's 'QSqlQuery QSqlDatabase::exec(const QString &query) const'.
 
@@ -535,9 +536,10 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     Parameters
     ----------
 
-    query : str
+    query : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -844,7 +846,7 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
 
   @overload()
   @overload(str)
-  def setConnectOptions(self, options: str = '') -> None:
+  def setConnectOptions(self, options: Optional[str] = None) -> None:
     """
     Calls Qt's 'void QSqlDatabase::setConnectOptions(const QString
     &options)'.
@@ -855,9 +857,10 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     Parameters
     ----------
 
-    options : str
+    options : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QSqlDatabase::setConnectOptions(const QString &options)
     self.uglySide.call(
@@ -930,8 +933,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   @overload(THIS)
   def __init__(self, other: QSqlDatabase) -> None:
     """
-    Notes what was given, for Qt's 'QSqlDatabase::QSqlDatabase(const
-    QSqlDatabase &other)', which is called at the first use.
+    Calls Qt's 'QSqlDatabase::QSqlDatabase(const QSqlDatabase &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldatabase.html#QSqlDatabase
 
@@ -946,6 +949,7 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     self._noteCreation(QSqlDatabase, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabaseC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, type: str) -> None:
@@ -970,8 +974,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   @overload(NoneType)
   def __init__(self, driver: Optional[QSqlDriver]) -> None:
     """
-    Notes what was given, for Qt's 'QSqlDatabase::QSqlDatabase(QSqlDriver
-    *driver)', which is called at the first use.
+    Calls Qt's 'QSqlDatabase::QSqlDatabase(QSqlDriver *driver)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqldatabase.html#QSqlDatabase
 
@@ -987,6 +991,7 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
         'QtSql', 'ritual_ZN12QSqlDatabaseC1EP10QSqlDriver',
         self._addressOf(driver),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -67,8 +67,8 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOAuth1Signature is created at the first use, not by
-    'QOAuth1Signature(...)'.
+  - The C++ QOAuth1Signature is created by 'QOAuth1Signature(...)' at once,
+    as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -558,9 +558,10 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
       parameters: Optional[QMultiMap[str, QVariant]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOAuth1Signature::QOAuth1Signature(const
-    QUrl &url, HttpRequestMethod method, const QMultiMap<QString, QVariant>
-    &parameters)', which is called at the first use.
+    Calls Qt's 'QOAuth1Signature::QOAuth1Signature(const QUrl &url,
+    HttpRequestMethod method, const QMultiMap<QString, QVariant>
+    &parameters)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth1signature.html#QOAuth1Signature
@@ -596,6 +597,7 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
         'ltiMapI7QString8QVariantE',
         self._valueOf(url), method.value, self._valueOf(parameters),
     ))
+    self._getUglySide()
 
   @overload(QUrl, str, str)
   @overload(QUrl, str, str, HttpRequestMethod)
@@ -609,10 +611,10 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
       parameters: Optional[QMultiMap[str, QVariant]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOAuth1Signature::QOAuth1Signature(const
-    QUrl &url, const QString &clientSharedKey, const QString &tokenSecret,
-    HttpRequestMethod method, const QMultiMap<QString, QVariant>
-    &parameters)', which is called at the first use.
+    Calls Qt's 'QOAuth1Signature::QOAuth1Signature(const QUrl &url, const
+    QString &clientSharedKey, const QString &tokenSecret, HttpRequestMethod
+    method, const QMultiMap<QString, QVariant> &parameters)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth1signature.html#QOAuth1Signature
@@ -652,12 +654,13 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
         self._valueOf(url), clientSharedKey, tokenSecret, method.value,
         self._valueOf(parameters),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOAuth1Signature) -> None:
     """
-    Notes what was given, for Qt's 'QOAuth1Signature::QOAuth1Signature(const
-    QOAuth1Signature &other)', which is called at the first use.
+    Calls Qt's 'QOAuth1Signature::QOAuth1Signature(const QOAuth1Signature
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth1signature.html#QOAuth1Signature
@@ -674,6 +677,7 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
         'QtNetworkAuth', 'ritual_ZN16QOAuth1SignatureC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4238,8 +4238,8 @@ class QWidget(QObject, QPaintDevice):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QWidget::QWidget(QWidget *parent,
-    Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QWidget::QWidget(QWidget *parent, Qt::WindowFlags f)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwidget.html#QWidget
 

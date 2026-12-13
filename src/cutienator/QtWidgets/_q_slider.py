@@ -73,7 +73,8 @@ class QSlider(QAbstractSlider):
   What to expect
   --------------
 
-  - The C++ QSlider is created at the first use, not by 'QSlider(...)'.
+  - The C++ QSlider is created by 'QSlider(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -327,8 +328,8 @@ class QSlider(QAbstractSlider):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSlider::QSlider(QWidget *parent)', which
-    is called at the first use.
+    Calls Qt's 'QSlider::QSlider(QWidget *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qslider.html#QSlider
 
@@ -354,8 +355,8 @@ class QSlider(QAbstractSlider):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSlider::QSlider(Qt::Orientation
-    orientation, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QSlider::QSlider(Qt::Orientation orientation, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qslider.html#QSlider
 

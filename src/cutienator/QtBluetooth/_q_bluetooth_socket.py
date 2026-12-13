@@ -74,8 +74,8 @@ class QBluetoothSocket(QIODevice):
   What to expect
   --------------
 
-  - The C++ QBluetoothSocket is created at the first use, not by
-    'QBluetoothSocket(...)'.
+  - The C++ QBluetoothSocket is created by 'QBluetoothSocket(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -602,9 +602,10 @@ class QBluetoothSocket(QIODevice):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QBluetoothSocket::QBluetoothSocket(QBluetoothServiceInfo::Protocol
-    socketType, QObject *parent)', which is called at the first use.
+    socketType, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocket.html#QBluetoothSocket
@@ -633,9 +634,8 @@ class QBluetoothSocket(QIODevice):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothSocket::QBluetoothSocket(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QBluetoothSocket::QBluetoothSocket(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocket.html#QBluetoothSocket

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN26QDBusAbstractInterfaceBase11qt_metacallEN11QMetaObject4CallEiPPv": [
       "int", "address", "int", "int", "address"
-    ]
+    ],
+    "ritual_take_QDBusAbstractInterfaceBase": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QDBusAbstractInterfaceBase": ["address"]
   }
 }

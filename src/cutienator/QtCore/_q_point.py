@@ -741,8 +741,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPoint) -> None:
     """
-    Notes what was given, for Qt's 'QPoint::QPoint(const QPoint &other)',
-    which is called at the first use.
+    Calls Qt's 'QPoint::QPoint(const QPoint &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpoint.html#QPoint
 
@@ -757,6 +757,7 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPoint, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QPointC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

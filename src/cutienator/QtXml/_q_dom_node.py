@@ -17,6 +17,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QTextStream
   from . import QDomAttr, QDomCDATASection, QDomCharacterData, QDomComment
   from . import QDomDocument, QDomDocumentFragment, QDomDocumentType
@@ -76,7 +78,9 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDomNode is created at the first use, not by 'QDomNode(...)'.
+  - The C++ QDomNode is created by 'QDomNode(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -826,8 +830,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   @overload(str, str)
   def firstChildElement(
       self,
-      tagName: str = '',
-      namespaceURI: str = '',
+      tagName: Optional[str] = None,
+      namespaceURI: Optional[str] = None,
   ) -> QDomElement:
     """
     Calls Qt's 'QDomElement QDomNode::firstChildElement(const QString
@@ -838,13 +842,15 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    tagName : str
+    tagName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    namespaceURI : str
+    namespaceURI : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -866,8 +872,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   @overload(str, str)
   def lastChildElement(
       self,
-      tagName: str = '',
-      namespaceURI: str = '',
+      tagName: Optional[str] = None,
+      namespaceURI: Optional[str] = None,
   ) -> QDomElement:
     """
     Calls Qt's 'QDomElement QDomNode::lastChildElement(const QString
@@ -878,13 +884,15 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    tagName : str
+    tagName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    namespaceURI : str
+    namespaceURI : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -906,8 +914,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   @overload(str, str)
   def previousSiblingElement(
       self,
-      tagName: str = '',
-      namespaceURI: str = '',
+      tagName: Optional[str] = None,
+      namespaceURI: Optional[str] = None,
   ) -> QDomElement:
     """
     Calls Qt's 'QDomElement QDomNode::previousSiblingElement(const QString
@@ -919,13 +927,15 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    tagName : str
+    tagName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    namespaceURI : str
+    namespaceURI : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -947,8 +957,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   @overload(str, str)
   def nextSiblingElement(
       self,
-      taName: str = '',
-      namespaceURI: str = '',
+      taName: Optional[str] = None,
+      namespaceURI: Optional[str] = None,
   ) -> QDomElement:
     """
     Calls Qt's 'QDomElement QDomNode::nextSiblingElement(const QString
@@ -959,13 +969,15 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    taName : str
+    taName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    namespaceURI : str
+    namespaceURI : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -1131,8 +1143,8 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, node: QDomNode) -> None:
     """
-    Notes what was given, for Qt's 'QDomNode::QDomNode(const QDomNode
-    &node)', which is called at the first use.
+    Calls Qt's 'QDomNode::QDomNode(const QDomNode &node)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnode.html#QDomNode
 
@@ -1147,6 +1159,7 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDomNode, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN8QDomNodeC1ERKS_', self._valueOf(node),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

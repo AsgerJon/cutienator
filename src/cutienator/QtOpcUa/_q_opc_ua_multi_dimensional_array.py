@@ -377,9 +377,10 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaMultiDimensionalArray) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QOpcUaMultiDimensionalArray &other)', which is called at the first use.
+    QOpcUaMultiDimensionalArray &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
@@ -397,6 +398,7 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QList[QVariant], QList['quint32'])
   def __init__(
@@ -405,10 +407,10 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
       arrayDimensions: QList['quint32'],
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QVariantList &valueArray, const QList<quint32> &arrayDimensions)', which
-    is called at the first use.
+    QVariantList &valueArray, const QList<quint32> &arrayDimensions)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
@@ -434,13 +436,15 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
         'jE',
         self._valueOf(valueArray), self._valueOf(arrayDimensions),
     ))
+    self._getUglySide()
 
   @overload(QList['quint32'])
   def __init__(self, arrayDimensions: QList['quint32']) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QList<quint32> &arrayDimensions)', which is called at the first use.
+    QList<quint32> &arrayDimensions)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
@@ -459,6 +463,7 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListIjE',
         self._valueOf(arrayDimensions),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

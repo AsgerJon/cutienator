@@ -67,8 +67,8 @@ class QQmlGrpcClientStreamSender(QObject):
   What to expect
   --------------
 
-  - The C++ QQmlGrpcClientStreamSender is created at the first use, not by
-    'QQmlGrpcClientStreamSender(...)'.
+  - The C++ QQmlGrpcClientStreamSender is created by
+    'QQmlGrpcClientStreamSender(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -203,9 +203,9 @@ class QQmlGrpcClientStreamSender(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QQmlGrpcClientStreamSender::QQmlGrpcClientStreamSender(QGrpcClientStream
-    *stream, QObject *parent)', which is called at the first use.
+    *stream, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlgrpcclientstreamsender.html

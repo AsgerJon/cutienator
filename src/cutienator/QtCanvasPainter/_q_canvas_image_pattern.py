@@ -548,9 +548,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   @overload(QCanvasImage)
   def __init__(self, image: QCanvasImage) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage &image)',
-    which is called at the first use.
+    Calls Qt's 'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage
+    &image)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasimagepattern.html#QCanvasImagePattern
@@ -568,6 +567,7 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImage',
         self._valueOf(image),
     ))
+    self._getUglySide()
 
   @overload(QCanvasImage, QPointF, QSizeF)
   def __init__(
@@ -577,10 +577,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
       imageSize: QSizeF,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage &image,
-    QPointF startPosition, QSizeF imageSize)', which is called at the first
-    use.
+    Calls Qt's 'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage
+    &image, QPointF startPosition, QSizeF imageSize)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasimagepattern.html#QCanvasImagePattern
@@ -608,6 +607,7 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         self._valueOf(image), self._valueOf(startPosition),
         self._valueOf(imageSize),
     ))
+    self._getUglySide()
 
   @overload(QCanvasImage, float, float, float, float)
   def __init__(
@@ -619,10 +619,9 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
       imageHeight: float,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage &image,
-    qreal startX, qreal startY, qreal imageWidth, qreal imageHeight)', which
-    is called at the first use.
+    Calls Qt's 'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImage
+    &image, qreal startX, qreal startY, qreal imageWidth, qreal imageHeight)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasimagepattern.html#QCanvasImagePattern
@@ -653,13 +652,14 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImagedddd',
         self._valueOf(image), startX, startY, imageWidth, imageHeight,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QCanvasImagePattern) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasImagePattern::QCanvasImagePattern(const QCanvasImagePattern
-    &a0)', which is called at the first use.
+    Calls Qt's 'QCanvasImagePattern::QCanvasImagePattern(const
+    QCanvasImagePattern &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasimagepattern.html#QCanvasImagePattern
@@ -677,6 +677,7 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN19QCanvasImagePatternC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

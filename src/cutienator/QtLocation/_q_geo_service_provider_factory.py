@@ -460,9 +460,9 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGeoServiceProviderFactory) -> None:
     """
-    Notes what was given, for Qt's
-    'QGeoServiceProviderFactory::QGeoServiceProviderFactory(const
-    QGeoServiceProviderFactory &other)', which is called at the first use.
+    Calls Qt's 'QGeoServiceProviderFactory::QGeoServiceProviderFactory(const
+    QGeoServiceProviderFactory &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoserviceproviderfactory.html
@@ -480,6 +480,7 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
         'QtLocation', 'ritual_ZN26QGeoServiceProviderFactoryC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

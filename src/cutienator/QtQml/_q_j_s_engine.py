@@ -400,8 +400,8 @@ class QJSEngine(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QJSEngine::QJSEngine()', which is called
-    at the first use.
+    Calls Qt's 'QJSEngine::QJSEngine()' at once: Qt watches the object from
+    then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#QJSEngine
     """
@@ -414,8 +414,8 @@ class QJSEngine(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QJSEngine::QJSEngine(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QJSEngine::QJSEngine(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#QJSEngine
 
@@ -459,7 +459,7 @@ class QJSEngine(QObject):
   def evaluate(
       self,
       program: str,
-      fileName: str = '',
+      fileName: Optional[str] = None,
       lineNumber: int = 1,
       exceptionStackTrace: Optional[int] = None,
   ) -> QJSValue:
@@ -475,9 +475,10 @@ class QJSEngine(QObject):
     program : str
       Passed on as it is: a QString is made of it for the call.
 
-    fileName : str
+    fileName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     lineNumber : int
       Passed on as it is. May be left out, as in Qt: it is then 1.
@@ -677,7 +678,7 @@ class QJSEngine(QObject):
   def newErrorObject(
       self,
       errorType: QJSValue.ErrorType,
-      message: str = '',
+      message: Optional[str] = None,
   ) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSEngine::newErrorObject(QJSValue::ErrorType
@@ -691,9 +692,10 @@ class QJSEngine(QObject):
     errorType : QJSValue.ErrorType
       Passed on as its number.
 
-    message : str
+    message : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -770,7 +772,7 @@ class QJSEngine(QObject):
   def throwError(
       self,
       errorType: QJSValue.ErrorType,
-      message: str = '',
+      message: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QJSEngine::throwError(QJSValue::ErrorType errorType,
@@ -784,9 +786,10 @@ class QJSEngine(QObject):
     errorType : QJSValue.ErrorType
       Passed on as its number.
 
-    message : str
+    message : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QJSEngine::throwError(QJSValue::ErrorType errorType, const
     #      QString &message)

@@ -42,8 +42,10 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QScopedPointerPodDeleter is created at the first use, not by
-    'QScopedPointerPodDeleter(...)'.
+  - The C++ QScopedPointerPodDeleter is created by
+    'QScopedPointerPodDeleter(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -179,9 +181,9 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QScopedPointerPodDeleter) -> None:
     """
-    Notes what was given, for Qt's
-    'QScopedPointerPodDeleter::QScopedPointerPodDeleter(const
-    QScopedPointerPodDeleter &other)', which is called at the first use.
+    Calls Qt's 'QScopedPointerPodDeleter::QScopedPointerPodDeleter(const
+    QScopedPointerPodDeleter &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscopedpointerpoddeleter.html
@@ -199,6 +201,7 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN24QScopedPointerPodDeleterC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

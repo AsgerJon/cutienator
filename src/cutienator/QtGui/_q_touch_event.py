@@ -73,8 +73,8 @@ class QTouchEvent(QPointerEvent):
   What to expect
   --------------
 
-  - The C++ QTouchEvent is created at the first use, not by
-    'QTouchEvent(...)'.
+  - The C++ QTouchEvent is created by 'QTouchEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -332,8 +332,8 @@ class QTouchEvent(QPointerEvent):
   @overload(THIS)
   def __init__(self, a0: QTouchEvent) -> None:
     """
-    Notes what was given, for Qt's 'QTouchEvent::QTouchEvent(const
-    QTouchEvent &a0)', which is called at the first use.
+    Calls Qt's 'QTouchEvent::QTouchEvent(const QTouchEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtouchevent.html#QTouchEvent
 
@@ -348,6 +348,7 @@ class QTouchEvent(QPointerEvent):
     self._noteCreation(QTouchEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTouchEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type)
   @overload(QEvent.Type, QPointingDevice)
@@ -366,10 +367,10 @@ class QTouchEvent(QPointerEvent):
       touchPoints: Optional[QList[QEventPoint]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTouchEvent::QTouchEvent(QEvent::Type
-    eventType, const QPointingDevice *device, Qt::KeyboardModifiers
-    modifiers, const QList<QEventPoint> &touchPoints)', which is called at
-    the first use.
+    Calls Qt's 'QTouchEvent::QTouchEvent(QEvent::Type eventType, const
+    QPointingDevice *device, Qt::KeyboardModifiers modifiers, const
+    QList<QEventPoint> &touchPoints)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtouchevent.html#QTouchEvent
 
@@ -405,6 +406,7 @@ class QTouchEvent(QPointerEvent):
         eventType.value, self._addressOf(device), modifiers.value,
         self._valueOf(touchPoints),
     ))
+    self._getUglySide()
 
   @overload(
       QEvent.Type, QPointingDevice, Qt.KeyboardModifiers, QEventPoint.States,
@@ -427,10 +429,11 @@ class QTouchEvent(QPointerEvent):
       touchPoints: Optional[QList[QEventPoint]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTouchEvent::QTouchEvent(QEvent::Type
-    eventType, const QPointingDevice *device, Qt::KeyboardModifiers
-    modifiers, QEventPoint::States touchPointStates, const QList<QEventPoint>
-    &touchPoints)', which is called at the first use.
+    Calls Qt's 'QTouchEvent::QTouchEvent(QEvent::Type eventType, const
+    QPointingDevice *device, Qt::KeyboardModifiers modifiers,
+    QEventPoint::States touchPointStates, const QList<QEventPoint>
+    &touchPoints)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtouchevent.html#QTouchEvent
 
@@ -468,6 +471,7 @@ class QTouchEvent(QPointerEvent):
         eventType.value, self._addressOf(device), modifiers.value,
         touchPointStates.value, self._valueOf(touchPoints),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

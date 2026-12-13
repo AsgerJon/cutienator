@@ -65,8 +65,10 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpenGLVersionFunctionsFactory is created at the first use, not
-    by 'QOpenGLVersionFunctionsFactory(...)'.
+  - The C++ QOpenGLVersionFunctionsFactory is created by
+    'QOpenGLVersionFunctionsFactory(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -202,10 +204,10 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionFunctionsFactory) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory(const
-    QOpenGLVersionFunctionsFactory &other)', which is called at the first
-    use.
+    QOpenGLVersionFunctionsFactory &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglversionfunctionsfactory.html
@@ -224,6 +226,7 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
             'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

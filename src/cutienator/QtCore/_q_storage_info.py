@@ -66,8 +66,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QStorageInfo is created at the first use, not by
-    'QStorageInfo(...)'.
+  - The C++ QStorageInfo is created by 'QStorageInfo(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -486,8 +487,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
   @overload(QDir)
   def __init__(self, dir: QDir) -> None:
     """
-    Notes what was given, for Qt's 'QStorageInfo::QStorageInfo(const QDir
-    &dir)', which is called at the first use.
+    Calls Qt's 'QStorageInfo::QStorageInfo(const QDir &dir)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstorageinfo.html#QStorageInfo
 
@@ -501,12 +502,13 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QStorageInfoC1ERK4QDir', self._valueOf(dir),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QStorageInfo) -> None:
     """
-    Notes what was given, for Qt's 'QStorageInfo::QStorageInfo(const
-    QStorageInfo &other)', which is called at the first use.
+    Calls Qt's 'QStorageInfo::QStorageInfo(const QStorageInfo &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstorageinfo.html#QStorageInfo
 
@@ -521,6 +523,7 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

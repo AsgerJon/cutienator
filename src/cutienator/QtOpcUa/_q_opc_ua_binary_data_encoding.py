@@ -205,9 +205,8 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, buffer: Optional[QByteArray]) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(QByteArray *buffer)',
-    which is called at the first use.
+    Calls Qt's 'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(QByteArray
+    *buffer)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
@@ -224,13 +223,14 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN24QOpcUaBinaryDataEncodingC1EP10QByteArray',
         self._addressOf(buffer),
     ))
+    self._getUglySide()
 
   @overload(QOpcUaExtensionObject)
   def __init__(self, object: QOpcUaExtensionObject) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(QOpcUaExtensionObject
-    &object)', which is called at the first use.
+    &object)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
@@ -249,13 +249,14 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QOpcUaBinaryDataEncodingC1ER21QOpcUaExtensionObject',
         self._addressOf(object),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOpcUaBinaryDataEncoding) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(const
-    QOpcUaBinaryDataEncoding &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(const
+    QOpcUaBinaryDataEncoding &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
@@ -273,6 +274,7 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,6 +441,18 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
       infoSpec = """The ritual '%s' knows no type '%s'."""
       raise LookupError(infoSpec % (ritual, key))
     return kind._cuteOwning(address), success.value
+
+  @staticmethod
+  def decodeValueArrayOrScalar(*__, **_) -> Never:
+    """
+    Qt's 'QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar': a template: a
+    pattern and no single function.
+    """
+    raise NotImplementedError(
+        "'QOpcUaBinaryDataEncoding.decodeValueArrayOrScalar' has no cute "
+        "function yet. Qt's "
+        "'QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar': a template: "
+        "a pattern and no single function.")
 
   @overload(object)
   @overload(object, object)
@@ -948,3 +962,26 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     if not isinstance(src, made):
       raise refusal
     return CuteMixin._valueOf(src), src
+
+  @staticmethod
+  def encodeValueArrayOrScalar(*__, **_) -> Never:
+    """
+    Qt's 'QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar': a template: a
+    pattern and no single function.
+    """
+    raise NotImplementedError(
+        "'QOpcUaBinaryDataEncoding.encodeValueArrayOrScalar' has no cute "
+        "function yet. Qt's "
+        "'QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar': a template: "
+        "a pattern and no single function.")
+
+  @staticmethod
+  def upperBound(*__, **_) -> Never:
+    """
+    Qt's 'QOpcUaBinaryDataEncoding::upperBound': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QOpcUaBinaryDataEncoding.upperBound' has no cute function yet. "
+        "Qt's 'QOpcUaBinaryDataEncoding::upperBound': a template: a pattern "
+        "and no single function.")

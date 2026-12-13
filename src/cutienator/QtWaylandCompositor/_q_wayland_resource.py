@@ -54,8 +54,9 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandResource is created at the first use, not by
-    'QWaylandResource(...)'.
+  - The C++ QWaylandResource is created by 'QWaylandResource(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -155,8 +156,8 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QWaylandResource) -> None:
     """
-    Notes what was given, for Qt's 'QWaylandResource::QWaylandResource(const
-    QWaylandResource &other)', which is called at the first use.
+    Calls Qt's 'QWaylandResource::QWaylandResource(const QWaylandResource
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandresource.html#QWaylandResource
@@ -173,6 +174,7 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor', 'ritual_ZN16QWaylandResourceC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   @overload(NoneType)

@@ -15,7 +15,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, MetaCute, CuteNum
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 
@@ -166,8 +166,8 @@ class Median(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: Median) -> None:
     """
-    Notes what was given, for Qt's 'QtConcurrent::Median::Median(const
-    QtConcurrent::Median &other)', which is called at the first use.
+    Calls Qt's 'QtConcurrent::Median::Median(const QtConcurrent::Median
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtconcurrent-median.html#Median
 
@@ -183,6 +183,7 @@ class Median(CuteMixin, metaclass=MetaCute):
         'QtConcurrent', 'ritual_ZN12QtConcurrent6MedianC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

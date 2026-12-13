@@ -64,8 +64,9 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QConeGeometryView is created at the first use, not by
-    'Qt3DExtras::QConeGeometryView(...)'.
+  - The C++ Qt3DExtras::QConeGeometryView is created by
+    'Qt3DExtras::QConeGeometryView(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -428,9 +429,9 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DExtras::QConeGeometryView::QConeGeometryView(Qt3DCore::QNode
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qconegeometryview.html

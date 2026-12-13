@@ -62,7 +62,9 @@ class QSslError(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSslError is created at the first use, not by 'QSslError(...)'.
+  - The C++ QSslError is created by 'QSslError(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -316,8 +318,9 @@ class QSslError(CuteMixin, metaclass=MetaCute):
   @overload(SslError, QSslCertificate)
   def __init__(self, error: SslError, certificate: QSslCertificate) -> None:
     """
-    Notes what was given, for Qt's 'QSslError::QSslError(SslError error,
-    const QSslCertificate &certificate)', which is called at the first use.
+    Calls Qt's 'QSslError::QSslError(SslError error, const QSslCertificate
+    &certificate)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslerror.html#QSslError
 
@@ -338,12 +341,13 @@ class QSslError(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QSslErrorC1ENS_8SslErrorERK15QSslCertificate',
         error.value, self._valueOf(certificate),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QSslError) -> None:
     """
-    Notes what was given, for Qt's 'QSslError::QSslError(const QSslError
-    &other)', which is called at the first use.
+    Calls Qt's 'QSslError::QSslError(const QSslError &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsslerror.html#QSslError
 
@@ -358,6 +362,7 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslError, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN9QSslErrorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

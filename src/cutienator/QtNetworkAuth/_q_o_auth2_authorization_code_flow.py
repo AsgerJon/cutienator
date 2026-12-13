@@ -74,8 +74,9 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   What to expect
   --------------
 
-  - The C++ QOAuth2AuthorizationCodeFlow is created at the first use, not by
-    'QOAuth2AuthorizationCodeFlow(...)'.
+  - The C++ QOAuth2AuthorizationCodeFlow is created by
+    'QOAuth2AuthorizationCodeFlow(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -318,10 +319,9 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(
-    QNetworkAccessManager *manager, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(
+    QNetworkAccessManager *manager, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html
@@ -352,9 +352,9 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html
@@ -388,10 +388,10 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(const QString
-    &clientIdentifier, QNetworkAccessManager *manager, QObject *parent)',
-    which is called at the first use.
+    &clientIdentifier, QNetworkAccessManager *manager, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html
@@ -436,10 +436,10 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(const QUrl
     &authorizationUrl, const QUrl &accessTokenUrl, QNetworkAccessManager
-    *manager, QObject *parent)', which is called at the first use.
+    *manager, QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html
@@ -488,11 +488,11 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuth2AuthorizationCodeFlow::QOAuth2AuthorizationCodeFlow(const QString
     &clientIdentifier, const QUrl &authorizationUrl, const QUrl
-    &accessTokenUrl, QNetworkAccessManager *manager, QObject *parent)', which
-    is called at the first use.
+    &accessTokenUrl, QNetworkAccessManager *manager, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html

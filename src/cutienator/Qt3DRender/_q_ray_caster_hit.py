@@ -65,8 +65,10 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ Qt3DRender::QRayCasterHit is created at the first use, not by
-    'Qt3DRender::QRayCasterHit(...)'.
+  - The C++ Qt3DRender::QRayCasterHit is created by
+    'Qt3DRender::QRayCasterHit(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -342,11 +344,11 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
       v3: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DRender::QRayCasterHit::QRayCasterHit(QRayCasterHit::HitType type,
     Qt3DCore::QNodeId id, float distance, const QVector3D &localIntersect,
     const QVector3D &worldIntersect, uint primitiveIndex, uint v1, uint v2,
-    uint v3)', which is called at the first use.
+    uint v3)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qraycasterhit.html#QRayCasterHit
@@ -396,13 +398,13 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
         self._valueOf(localIntersect), self._valueOf(worldIntersect),
         primitiveIndex, v1, v2, v3,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QRayCasterHit) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRayCasterHit::QRayCasterHit(const QRayCasterHit &other)',
-    which is called at the first use.
+    Calls Qt's 'Qt3DRender::QRayCasterHit::QRayCasterHit(const QRayCasterHit
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qraycasterhit.html#QRayCasterHit
@@ -419,6 +421,7 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QRayCasterHitC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -238,8 +238,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCborMap::ConstIterator is created at the first use, not by
-      'QCborMap::ConstIterator(...)'.
+    - The C++ QCborMap::ConstIterator is created by
+      'QCborMap::ConstIterator(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -867,8 +869,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCborMap::Iterator is created at the first use, not by
-      'QCborMap::Iterator(...)'.
+    - The C++ QCborMap::Iterator is created by 'QCborMap::Iterator(...)' at
+      once where it is handed a cute object, a list, a map or memory, which
+      Qt reads as it is then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -3054,8 +3057,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QCborMap) -> None:
     """
-    Notes what was given, for Qt's 'QCborMap::QCborMap(const QCborMap
-    &other)', which is called at the first use.
+    Calls Qt's 'QCborMap::QCborMap(const QCborMap &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#QCborMap
 
@@ -3070,6 +3073,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborMap, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QCborMapC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

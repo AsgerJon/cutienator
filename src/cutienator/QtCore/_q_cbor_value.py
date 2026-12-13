@@ -819,7 +819,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(str)
-  def toString(self, defaultValue: str = '') -> str:
+  def toString(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QString QCborValue::toString(const QString &defaultValue)
     const'.
@@ -829,9 +829,10 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -846,7 +847,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(str)
-  def toStringView(self, defaultValue: str = '') -> str:
+  def toStringView(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QAnyStringView QCborValue::toStringView(QAnyStringView
     defaultValue) const'.
@@ -856,9 +857,10 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------

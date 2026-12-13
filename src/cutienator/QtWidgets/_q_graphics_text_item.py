@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QGraphicsItem, QGraphicsObject
@@ -854,9 +854,8 @@ class QGraphicsTextItem(QGraphicsObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QGraphicsItem] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsTextItem::QGraphicsTextItem(QGraphicsItem *parent)', which is
-    called at the first use.
+    Calls Qt's 'QGraphicsTextItem::QGraphicsTextItem(QGraphicsItem *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicstextitem.html#QGraphicsTextItem
@@ -883,9 +882,8 @@ class QGraphicsTextItem(QGraphicsObject):
       parent: Optional[QGraphicsItem] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsTextItem::QGraphicsTextItem(const QString &text, QGraphicsItem
-    *parent)', which is called at the first use.
+    Calls Qt's 'QGraphicsTextItem::QGraphicsTextItem(const QString &text,
+    QGraphicsItem *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicstextitem.html#QGraphicsTextItem

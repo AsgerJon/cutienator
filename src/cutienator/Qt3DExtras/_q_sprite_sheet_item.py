@@ -60,8 +60,9 @@ class QSpriteSheetItem(Qt3DCore.QNode):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QSpriteSheetItem is created at the first use, not by
-    'Qt3DExtras::QSpriteSheetItem(...)'.
+  - The C++ Qt3DExtras::QSpriteSheetItem is created by
+    'Qt3DExtras::QSpriteSheetItem(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -132,6 +133,11 @@ class QSpriteSheetItem(Qt3DCore.QNode):
   #  The signals Qt declares in Qt3DExtras::QSpriteSheetItem, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('xChanged', 'yChanged', 'widthChanged', 'heightChanged')
+
+  #  A C++ Qt3DExtras::QSpriteSheetItem Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DExtras_QSpriteSheetItem'
 
   #  Fallback Variables
 
@@ -302,9 +308,9 @@ class QSpriteSheetItem(Qt3DCore.QNode):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QSpriteSheetItem::QSpriteSheetItem(Qt3DCore::QNode
-    *parent)', which is called at the first use.
+    Calls Qt's
+    'Qt3DExtras::QSpriteSheetItem::QSpriteSheetItem(Qt3DCore::QNode *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qspritesheetitem.html#QSpriteSheetItem

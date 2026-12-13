@@ -65,8 +65,8 @@ class QRasterWindow(QPaintDeviceWindow):
   What to expect
   --------------
 
-  - The C++ QRasterWindow is created at the first use, not by
-    'QRasterWindow(...)'.
+  - The C++ QRasterWindow is created by 'QRasterWindow(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -241,8 +241,8 @@ class QRasterWindow(QPaintDeviceWindow):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWindow] = None) -> None:
     """
-    Notes what was given, for Qt's 'QRasterWindow::QRasterWindow(QWindow
-    *parent)', which is called at the first use.
+    Calls Qt's 'QRasterWindow::QRasterWindow(QWindow *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qrasterwindow.html#QRasterWindow
 

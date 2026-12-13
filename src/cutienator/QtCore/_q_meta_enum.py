@@ -513,8 +513,8 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMetaEnum) -> None:
     """
-    Notes what was given, for Qt's 'QMetaEnum::QMetaEnum(const QMetaEnum
-    &other)', which is called at the first use.
+    Calls Qt's 'QMetaEnum::QMetaEnum(const QMetaEnum &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#QMetaEnum
 
@@ -529,6 +529,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaEnum, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaEnumC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,3 +610,14 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (metaObject.className(), cls.__name__)
       raise TypeError(' '.join(info.split()))
     return metaObject.enumerator(index)
+
+  @staticmethod
+  def value_helper(*__, **_) -> Never:
+    """
+    Qt's 'QMetaEnum::value_helper': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QMetaEnum.value_helper' has no cute function yet. Qt's "
+        "'QMetaEnum::value_helper': a template: a pattern and no single "
+        "function.")

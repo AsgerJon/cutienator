@@ -66,8 +66,9 @@ class QInputMethodEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QInputMethodEvent is created at the first use, not by
-    'QInputMethodEvent(...)'.
+  - The C++ QInputMethodEvent is created by 'QInputMethodEvent(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -133,8 +134,9 @@ class QInputMethodEvent(QEvent):
     What to expect
     --------------
 
-    - The C++ QInputMethodEvent::Attribute is created at the first use, not
-      by 'QInputMethodEvent::Attribute(...)'.
+    - The C++ QInputMethodEvent::Attribute is created by
+      'QInputMethodEvent::Attribute(...)' at once, as C++ creates it: Qt
+      reads what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -289,10 +291,9 @@ class QInputMethodEvent(QEvent):
     @overload(THIS)
     def __init__(self, other: QInputMethodEvent.Attribute) -> None:
       """
-      Notes what was given, for Qt's
-      'QInputMethodEvent::Attribute::Attribute(const
-      QInputMethodEvent::Attribute &other)', which is called at the first
-      use.
+      Calls Qt's 'QInputMethodEvent::Attribute::Attribute(const
+      QInputMethodEvent::Attribute &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qinputmethodevent-attribute.html#Attribute
@@ -311,6 +312,7 @@ class QInputMethodEvent(QEvent):
               'QtGui', 'ritual_ZN17QInputMethodEvent9AttributeC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,9 +546,8 @@ class QInputMethodEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QInputMethodEvent) -> None:
     """
-    Notes what was given, for Qt's
-    'QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)',
-    which is called at the first use.
+    Calls Qt's 'QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent
+    &a0)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qinputmethodevent.html#QInputMethodEvent
@@ -562,6 +563,7 @@ class QInputMethodEvent(QEvent):
     self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QInputMethodEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   def __init__(self) -> None:
@@ -580,9 +582,9 @@ class QInputMethodEvent(QEvent):
   @overload(str, QList[Attribute])
   def __init__(self, preeditText: str, attributes: QList[Attribute]) -> None:
     """
-    Notes what was given, for Qt's
-    'QInputMethodEvent::QInputMethodEvent(const QString &preeditText, const
-    QList<Attribute> &attributes)', which is called at the first use.
+    Calls Qt's 'QInputMethodEvent::QInputMethodEvent(const QString
+    &preeditText, const QList<Attribute> &attributes)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qinputmethodevent.html#QInputMethodEvent
@@ -605,6 +607,7 @@ class QInputMethodEvent(QEvent):
         'ritual_ZN17QInputMethodEventC1ERK7QStringRK5QListINS_9AttributeEE',
         preeditText, self._valueOf(attributes),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

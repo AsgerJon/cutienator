@@ -371,6 +371,11 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  each a 'Signal'.
   __qt_signals__ = ('surfaceChanged', 'iviIdChanged')
 
+  #  A C++ QWaylandIviSurface Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandIviSurface'
+
   #  The functions Qt calls itself that QWaylandIviSurface is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
   #  A class of a program that writes one of them anew is refused, since Qt

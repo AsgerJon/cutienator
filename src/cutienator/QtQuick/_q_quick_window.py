@@ -118,8 +118,8 @@ class QQuickWindow(QWindow):
   What to expect
   --------------
 
-  - The C++ QQuickWindow is created at the first use, not by
-    'QQuickWindow(...)'.
+  - The C++ QQuickWindow is created by 'QQuickWindow(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -211,8 +211,10 @@ class QQuickWindow(QWindow):
     What to expect
     --------------
 
-    - The C++ QQuickWindow::GraphicsStateInfo is created at the first use,
-      not by 'QQuickWindow::GraphicsStateInfo(...)'.
+    - The C++ QQuickWindow::GraphicsStateInfo is created by
+      'QQuickWindow::GraphicsStateInfo(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -363,10 +365,9 @@ class QQuickWindow(QWindow):
     @overload(THIS)
     def __init__(self, other: QQuickWindow.GraphicsStateInfo) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuickWindow::GraphicsStateInfo::GraphicsStateInfo(const
-      QQuickWindow::GraphicsStateInfo &other)', which is called at the first
-      use.
+      Calls Qt's 'QQuickWindow::GraphicsStateInfo::GraphicsStateInfo(const
+      QQuickWindow::GraphicsStateInfo &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickwindow-graphicsstateinfo.html
@@ -386,6 +387,7 @@ class QQuickWindow(QWindow):
               'ritual_ZN12QQuickWindow17GraphicsStateInfoC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1244,8 +1246,8 @@ class QQuickWindow(QWindow):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWindow] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickWindow::QQuickWindow(QWindow
-    *parent)', which is called at the first use.
+    Calls Qt's 'QQuickWindow::QQuickWindow(QWindow *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#QQuickWindow
 
@@ -1265,9 +1267,8 @@ class QQuickWindow(QWindow):
   @overload(QQuickRenderControl)
   def __init__(self, renderControl: Optional[QQuickRenderControl]) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuickWindow::QQuickWindow(QQuickRenderControl *renderControl)', which
-    is called at the first use.
+    Calls Qt's 'QQuickWindow::QQuickWindow(QQuickRenderControl
+    *renderControl)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#QQuickWindow
 

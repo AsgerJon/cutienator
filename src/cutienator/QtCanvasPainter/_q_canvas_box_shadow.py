@@ -650,8 +650,8 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
     """
-    Notes what was given, for Qt's 'QCanvasBoxShadow::QCanvasBoxShadow(const
-    QRectF &rect)', which is called at the first use.
+    Calls Qt's 'QCanvasBoxShadow::QCanvasBoxShadow(const QRectF &rect)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasboxshadow.html#QCanvasBoxShadow
@@ -668,12 +668,13 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN16QCanvasBoxShadowC1ERK6QRectF',
         self._valueOf(rect),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, p: QCanvasBoxShadow) -> None:
     """
-    Notes what was given, for Qt's 'QCanvasBoxShadow::QCanvasBoxShadow(const
-    QCanvasBoxShadow &a0)', which is called at the first use.
+    Calls Qt's 'QCanvasBoxShadow::QCanvasBoxShadow(const QCanvasBoxShadow
+    &a0)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasboxshadow.html#QCanvasBoxShadow
@@ -690,6 +691,7 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN16QCanvasBoxShadowC1ERKS_',
         self._valueOf(p),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

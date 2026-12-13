@@ -63,8 +63,8 @@ class QCategoryAxis(QValueAxis):
   What to expect
   --------------
 
-  - The C++ QCategoryAxis is created at the first use, not by
-    'QCategoryAxis(...)'.
+  - The C++ QCategoryAxis is created by 'QCategoryAxis(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -203,7 +203,7 @@ class QCategoryAxis(QValueAxis):
 
   @overload()
   @overload(str)
-  def startValue(self, categoryLabel: str = '') -> float:
+  def startValue(self, categoryLabel: Optional[str] = None) -> float:
     """
     Calls Qt's 'qreal QCategoryAxis::startValue(const QString &categoryLabel)
     const'.
@@ -213,9 +213,10 @@ class QCategoryAxis(QValueAxis):
     Parameters
     ----------
 
-    categoryLabel : str
+    categoryLabel : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  qreal QCategoryAxis::startValue(const QString &categoryLabel) const
     return self.uglySide.call(
@@ -333,8 +334,8 @@ class QCategoryAxis(QValueAxis):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCategoryAxis::QCategoryAxis(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QCategoryAxis::QCategoryAxis(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcategoryaxis.html#QCategoryAxis
 

@@ -90,7 +90,8 @@ class Q3DTheme(QObject):
   What to expect
   --------------
 
-  - The C++ Q3DTheme is created at the first use, not by 'Q3DTheme(...)'.
+  - The C++ Q3DTheme is created by 'Q3DTheme(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1019,8 +1020,8 @@ class Q3DTheme(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'Q3DTheme::Q3DTheme(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'Q3DTheme::Q3DTheme(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/q3dtheme.html#Q3DTheme
 
@@ -1046,8 +1047,8 @@ class Q3DTheme(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'Q3DTheme::Q3DTheme(Theme themeType,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'Q3DTheme::Q3DTheme(Theme themeType, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/q3dtheme.html#Q3DTheme
 

@@ -67,8 +67,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCanBusFrame is created at the first use, not by
-    'QCanBusFrame(...)'.
+  - The C++ QCanBusFrame is created by 'QCanBusFrame(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -144,8 +145,10 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QCanBusFrame::TimeStamp is created at the first use, not by
-      'QCanBusFrame::TimeStamp(...)'.
+    - The C++ QCanBusFrame::TimeStamp is created by
+      'QCanBusFrame::TimeStamp(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -302,9 +305,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QCanBusFrame.TimeStamp) -> None:
       """
-      Notes what was given, for Qt's
-      'QCanBusFrame::TimeStamp::TimeStamp(const QCanBusFrame::TimeStamp
-      &other)', which is called at the first use.
+      Calls Qt's 'QCanBusFrame::TimeStamp::TimeStamp(const
+      QCanBusFrame::TimeStamp &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qcanbusframe-timestamp.html#TimeStamp
@@ -322,6 +325,7 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
           'QtSerialBus', 'ritual_ZN12QCanBusFrame9TimeStampC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -808,9 +812,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   @overload(int, QByteArray)
   def __init__(self, identifier: int, data: QByteArray) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanBusFrame::QCanBusFrame(QCanBusFrame::FrameId identifier, const
-    QByteArray &data)', which is called at the first use.
+    Calls Qt's 'QCanBusFrame::QCanBusFrame(QCanBusFrame::FrameId identifier,
+    const QByteArray &data)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusframe.html#QCanBusFrame
 
@@ -830,12 +834,13 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
         'QtSerialBus', 'ritual_ZN12QCanBusFrameC1EjRK10QByteArray',
         identifier, self._valueOf(data),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QCanBusFrame) -> None:
     """
-    Notes what was given, for Qt's 'QCanBusFrame::QCanBusFrame(const
-    QCanBusFrame &other)', which is called at the first use.
+    Calls Qt's 'QCanBusFrame::QCanBusFrame(const QCanBusFrame &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanbusframe.html#QCanBusFrame
 
@@ -851,6 +856,7 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
         'QtSerialBus', 'ritual_ZN12QCanBusFrameC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

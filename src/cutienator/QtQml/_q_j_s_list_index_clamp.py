@@ -41,8 +41,9 @@ class QJSListIndexClamp(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QJSListIndexClamp is created at the first use, not by
-    'QJSListIndexClamp(...)'.
+  - The C++ QJSListIndexClamp is created by 'QJSListIndexClamp(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -154,9 +155,8 @@ class QJSListIndexClamp(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QJSListIndexClamp) -> None:
     """
-    Notes what was given, for Qt's
-    'QJSListIndexClamp::QJSListIndexClamp(const QJSListIndexClamp &other)',
-    which is called at the first use.
+    Calls Qt's 'QJSListIndexClamp::QJSListIndexClamp(const QJSListIndexClamp
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjslistindexclamp.html#QJSListIndexClamp
@@ -172,6 +172,7 @@ class QJSListIndexClamp(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJSListIndexClamp, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSListIndexClampC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

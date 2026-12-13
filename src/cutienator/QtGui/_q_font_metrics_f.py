@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Optional
 
   from ..QtCore import QChar, QRectF, QSizeF
   from . import QFont, QFontMetrics, QPaintDevice, QTextOption
@@ -76,8 +76,8 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QFontMetricsF is created at the first use, not by
-    'QFontMetricsF(...)'.
+  - The C++ QFontMetricsF is created by 'QFontMetricsF(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -457,13 +457,15 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
 
   @overload(QRectF, int, str)
   @overload(QRectF, int, str, int)
+  @overload(QRectF, int, str, int, object)
   def boundingRect(
       self,
       r: QRectF,
       flags: int,
       string: str,
       tabstops: int = 0,
-  ) -> Tuple[QRectF, int]:
+      tabarray: object = None,
+  ) -> QRectF:
     """
     Calls Qt's 'QRectF QFontMetricsF::boundingRect(const QRectF &r, int
     flags, const QString &string, int tabstops, int *tabarray) const'.
@@ -486,33 +488,39 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     tabstops : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
+    tabarray : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
     Returns
     -------
 
-    Tuple[QRectF, int]
-      A new cute QRectF around the copy Qt gave back. Python owns it. Then
-      what Qt left in 'tabarray'.
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QFontMetricsF::boundingRect(const QRectF &r, int flags, const
     #      QString &string, int tabstops, int *tabarray) const
-    tabarray = ctypes.c_int()
+    tabarray = self._memoryOf(tabarray, ctypes.c_int, True)
     address = self.uglySide.call(
         'ritual_ZNK13QFontMetricsF12boundingRectERK6QRectFiRK7QStringiPi',
-        self._valueOf(r), flags, string, tabstops,
-        ctypes.addressof(tabarray),
+        self._valueOf(r), flags, string, tabstops, tabarray[0],
     )
     from ..QtCore import QRectF
-    given = QRectF._cuteOwning(address)
-    return given, tabarray.value
+    return QRectF._cuteOwning(address)
 
   @overload(int, str)
   @overload(int, str, int)
+  @overload(int, str, int, object)
   def size(
       self,
       flags: int,
       str: str,
       tabstops: int = 0,
-  ) -> Tuple[QSizeF, int]:
+      tabarray: object = None,
+  ) -> QSizeF:
     """
     Calls Qt's 'QSizeF QFontMetricsF::size(int flags, const QString &str, int
     tabstops, int *tabarray) const'.
@@ -531,23 +539,28 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     tabstops : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
+    tabarray : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
     Returns
     -------
 
-    Tuple[QSizeF, int]
-      A new cute QSizeF around the copy Qt gave back. Python owns it. Then
-      what Qt left in 'tabarray'.
+    QSizeF
+      A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
     #  QSizeF QFontMetricsF::size(int flags, const QString &str, int
     #      tabstops, int *tabarray) const
-    tabarray = ctypes.c_int()
+    tabarray = self._memoryOf(tabarray, ctypes.c_int, True)
     address = self.uglySide.call(
         'ritual_ZNK13QFontMetricsF4sizeEiRK7QStringiPi',
-        flags, str, tabstops, ctypes.addressof(tabarray),
+        flags, str, tabstops, tabarray[0],
     )
     from ..QtCore import QSizeF
-    given = QSizeF._cuteOwning(address)
-    return given, tabarray.value
+    return QSizeF._cuteOwning(address)
 
   @overload(str)
   def tightBoundingRect(self, text: str) -> QRectF:
@@ -789,8 +802,8 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
   @overload(QFont)
   def __init__(self, font: QFont) -> None:
     """
-    Notes what was given, for Qt's 'QFontMetricsF::QFontMetricsF(const QFont
-    &font)', which is called at the first use.
+    Calls Qt's 'QFontMetricsF::QFontMetricsF(const QFont &font)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontmetricsf.html#QFontMetricsF
 
@@ -804,13 +817,15 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFontMetricsF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontMetricsFC1ERK5QFont', self._valueOf(font),
     ))
+    self._getUglySide()
 
   @overload(QFont, QPaintDevice)
   @overload(QFont, NoneType)
   def __init__(self, font: QFont, pd: Optional[QPaintDevice]) -> None:
     """
-    Notes what was given, for Qt's 'QFontMetricsF::QFontMetricsF(const QFont
-    &font, const QPaintDevice *pd)', which is called at the first use.
+    Calls Qt's 'QFontMetricsF::QFontMetricsF(const QFont &font, const
+    QPaintDevice *pd)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontmetricsf.html#QFontMetricsF
 
@@ -830,12 +845,13 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN13QFontMetricsFC1ERK5QFontPK12QPaintDevice',
         self._valueOf(font), self._addressOf(pd, 'QPaintDevice'),
     ))
+    self._getUglySide()
 
   @overload(QFontMetrics)
   def __init__(self, a0: QFontMetrics) -> None:
     """
-    Notes what was given, for Qt's 'QFontMetricsF::QFontMetricsF(const
-    QFontMetrics &a0)', which is called at the first use.
+    Calls Qt's 'QFontMetricsF::QFontMetricsF(const QFontMetrics &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontmetricsf.html#QFontMetricsF
 
@@ -851,12 +867,13 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN13QFontMetricsFC1ERK12QFontMetrics',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QFontMetricsF) -> None:
     """
-    Notes what was given, for Qt's 'QFontMetricsF::QFontMetricsF(const
-    QFontMetricsF &a0)', which is called at the first use.
+    Calls Qt's 'QFontMetricsF::QFontMetricsF(const QFontMetricsF &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontmetricsf.html#QFontMetricsF
 
@@ -871,6 +888,7 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFontMetricsF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontMetricsFC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

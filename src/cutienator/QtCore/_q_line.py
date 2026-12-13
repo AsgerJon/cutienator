@@ -52,7 +52,9 @@ class QLine(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QLine is created at the first use, not by 'QLine(...)'.
+  - The C++ QLine is created by 'QLine(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -455,8 +457,8 @@ class QLine(CuteMixin, metaclass=MetaCute):
   @overload(QPoint, QPoint)
   def __init__(self, pt1: QPoint, pt2: QPoint) -> None:
     """
-    Notes what was given, for Qt's 'QLine::QLine(const QPoint &pt1, const
-    QPoint &pt2)', which is called at the first use.
+    Calls Qt's 'QLine::QLine(const QPoint &pt1, const QPoint &pt2)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qline.html#QLine
 
@@ -476,6 +478,7 @@ class QLine(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QLineC1ERK6QPointS2_',
         self._valueOf(pt1), self._valueOf(pt2),
     ))
+    self._getUglySide()
 
   @overload(int, int, int, int)
   def __init__(self, x1: int, y1: int, x2: int, y2: int) -> None:
@@ -508,8 +511,8 @@ class QLine(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QLine) -> None:
     """
-    Notes what was given, for Qt's 'QLine::QLine(const QLine &other)', which
-    is called at the first use.
+    Calls Qt's 'QLine::QLine(const QLine &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qline.html#QLine
 
@@ -523,6 +526,7 @@ class QLine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLine, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QLineC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

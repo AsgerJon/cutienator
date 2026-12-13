@@ -4,7 +4,53 @@
 #include <QtQuick/qsgsimplerectnode.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qcolor.h>
+#include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  A QSGSimpleRectNode that Python can take functions over in. Every QSGSimpleRectNode
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef bool (*CuteQSGSimpleRectNodeCall0)(const void *, int *);
+typedef void (*CuteQSGSimpleRectNodeCall1)(const void *, int *);
+class CuteQSGSimpleRectNode : public QSGSimpleRectNode {
+public:
+  using QSGSimpleRectNode::QSGSimpleRectNode;
+  void *taken[2] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+      taken[1] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  bool QSGNode::isSubtreeBlocked() const
+  bool isSubtreeBlocked() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQSGSimpleRectNodeCall0 cuteCall = reinterpret_cast<CuteQSGSimpleRectNodeCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QSGNode::isSubtreeBlocked();
+  }
+
+  //  void QSGNode::preprocess()
+  void preprocess() override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQSGSimpleRectNodeCall1 cuteCall = reinterpret_cast<CuteQSGSimpleRectNodeCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QSGNode::preprocess();
+  }
+};
 
 //  QSGSimpleRectNode::QSGSimpleRectNode(const QRectF &rect, const QColor
 //      &color)
@@ -12,13 +58,13 @@ extern "C" Q_DECL_EXPORT
 QSGSimpleRectNode *ritual_ZN17QSGSimpleRectNodeC1ERK6QRectFRK6QColor(
     const QRectF *rect,
     const QColor *color) {
-  return new QSGSimpleRectNode(*rect, *color);
+  return new CuteQSGSimpleRectNode(*rect, *color);
 }
 
 //  QSGSimpleRectNode::QSGSimpleRectNode()
 extern "C" Q_DECL_EXPORT
 QSGSimpleRectNode *ritual_ZN17QSGSimpleRectNodeC1Ev() {
-  return new QSGSimpleRectNode();
+  return new CuteQSGSimpleRectNode();
 }
 
 //  void QSGSimpleRectNode::setRect(const QRectF &rect)
@@ -59,6 +105,16 @@ extern "C" Q_DECL_EXPORT
 QColor *ritual_ZNK17QSGSimpleRectNode5colorEv(
     const QSGSimpleRectNode *self) {
   return new QColor(self->color());
+}
+
+//  a Python function taken by a CuteQSGSimpleRectNode, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QSGSimpleRectNode(
+    QSGSimpleRectNode *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQSGSimpleRectNode *>(self)->take(key, call);
 }
 
 //  the QMetaType of QSGSimpleRectNode, as QMetaType::fromType gives it

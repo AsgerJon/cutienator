@@ -66,7 +66,8 @@ class QMoveEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QMoveEvent is created at the first use, not by 'QMoveEvent(...)'.
+  - The C++ QMoveEvent is created by 'QMoveEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -250,8 +251,8 @@ class QMoveEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QMoveEvent) -> None:
     """
-    Notes what was given, for Qt's 'QMoveEvent::QMoveEvent(const QMoveEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QMoveEvent::QMoveEvent(const QMoveEvent &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmoveevent.html#QMoveEvent
 
@@ -266,12 +267,13 @@ class QMoveEvent(QEvent):
     self._noteCreation(QMoveEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QMoveEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QPoint, QPoint)
   def __init__(self, pos: QPoint, oldPos: QPoint) -> None:
     """
-    Notes what was given, for Qt's 'QMoveEvent::QMoveEvent(const QPoint &pos,
-    const QPoint &oldPos)', which is called at the first use.
+    Calls Qt's 'QMoveEvent::QMoveEvent(const QPoint &pos, const QPoint
+    &oldPos)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmoveevent.html#QMoveEvent
 
@@ -291,6 +293,7 @@ class QMoveEvent(QEvent):
         'QtGui', 'ritual_ZN10QMoveEventC1ERK6QPointS2_',
         self._valueOf(pos), self._valueOf(oldPos),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

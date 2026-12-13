@@ -64,8 +64,8 @@ class QVCandlestickModelMapper(QCandlestickModelMapper):
   What to expect
   --------------
 
-  - The C++ QVCandlestickModelMapper is created at the first use, not by
-    'QVCandlestickModelMapper(...)'.
+  - The C++ QVCandlestickModelMapper is created by
+    'QVCandlestickModelMapper(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -445,9 +445,8 @@ class QVCandlestickModelMapper(QCandlestickModelMapper):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QVCandlestickModelMapper::QVCandlestickModelMapper(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QVCandlestickModelMapper::QVCandlestickModelMapper(QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvcandlestickmodelmapper.html

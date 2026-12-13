@@ -55,8 +55,9 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNativeIpcKey is created at the first use, not by
-    'QNativeIpcKey(...)'.
+  - The C++ QNativeIpcKey is created by 'QNativeIpcKey(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -411,8 +412,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QNativeIpcKey) -> None:
     """
-    Notes what was given, for Qt's 'QNativeIpcKey::QNativeIpcKey(const
-    QNativeIpcKey &other)', which is called at the first use.
+    Calls Qt's 'QNativeIpcKey::QNativeIpcKey(const QNativeIpcKey &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qnativeipckey.html#QNativeIpcKey
 
@@ -427,6 +428,7 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNativeIpcKey, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QNativeIpcKeyC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

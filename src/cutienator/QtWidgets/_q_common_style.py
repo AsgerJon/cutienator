@@ -81,8 +81,8 @@ class QCommonStyle(QStyle):
   What to expect
   --------------
 
-  - The C++ QCommonStyle is created at the first use, not by
-    'QCommonStyle(...)'.
+  - The C++ QCommonStyle is created by 'QCommonStyle(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -783,8 +783,8 @@ class QCommonStyle(QStyle):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QCommonStyle::QCommonStyle()', which is
-    called at the first use.
+    Calls Qt's 'QCommonStyle::QCommonStyle()' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcommonstyle.html#QCommonStyle
     """

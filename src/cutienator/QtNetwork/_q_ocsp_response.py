@@ -20,6 +20,8 @@ from ..QtCore import QList
 from . import QOcspCertificateStatus, QOcspRevocationReason
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QSslCertificate
 
 
@@ -263,8 +265,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOcspResponse) -> None:
     """
-    Notes what was given, for Qt's 'QOcspResponse::QOcspResponse(const
-    QOcspResponse &other)', which is called at the first use.
+    Calls Qt's 'QOcspResponse::QOcspResponse(const QOcspResponse &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qocspresponse.html#QOcspResponse
 
@@ -279,6 +281,7 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOcspResponse, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN13QOcspResponseC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

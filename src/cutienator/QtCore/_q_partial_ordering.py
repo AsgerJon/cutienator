@@ -264,9 +264,8 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['Qt.partial_ordering'])
   def __init__(self, order: Qt.partial_ordering) -> None:
     """
-    Notes what was given, for Qt's
-    'QPartialOrdering::QPartialOrdering(Qt::partial_ordering order)', which
-    is called at the first use.
+    Calls Qt's 'QPartialOrdering::QPartialOrdering(Qt::partial_ordering
+    order)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
@@ -283,13 +282,13 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QPartialOrderingC1EN2Qt16partial_orderingE',
         self._valueOf(order),
     ))
+    self._getUglySide()
 
   @overload(WAIT['Qt.weak_ordering'])
   def __init__(self, stdorder: Qt.weak_ordering) -> None:
     """
-    Notes what was given, for Qt's
-    'QPartialOrdering::QPartialOrdering(Qt::weak_ordering stdorder)', which
-    is called at the first use.
+    Calls Qt's 'QPartialOrdering::QPartialOrdering(Qt::weak_ordering
+    stdorder)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
@@ -306,13 +305,13 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QPartialOrderingC1EN2Qt13weak_orderingE',
         self._valueOf(stdorder),
     ))
+    self._getUglySide()
 
   @overload(WAIT['Qt.strong_ordering'])
   def __init__(self, stdorder: Qt.strong_ordering) -> None:
     """
-    Notes what was given, for Qt's
-    'QPartialOrdering::QPartialOrdering(Qt::strong_ordering stdorder)', which
-    is called at the first use.
+    Calls Qt's 'QPartialOrdering::QPartialOrdering(Qt::strong_ordering
+    stdorder)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
@@ -329,12 +328,13 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QPartialOrderingC1EN2Qt15strong_orderingE',
         self._valueOf(stdorder),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QPartialOrdering) -> None:
     """
-    Notes what was given, for Qt's 'QPartialOrdering::QPartialOrdering(const
-    QPartialOrdering &other)', which is called at the first use.
+    Calls Qt's 'QPartialOrdering::QPartialOrdering(const QPartialOrdering
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
@@ -350,6 +350,7 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QPartialOrderingC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

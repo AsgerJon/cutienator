@@ -315,9 +315,8 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasPainterWidget::QCanvasPainterWidget(QWidget *parent)', which is
-    called at the first use.
+    Calls Qt's 'QCanvasPainterWidget::QCanvasPainterWidget(QWidget *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaspainterwidget.html#QCanvasPainterWidget

@@ -48,8 +48,9 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGenericPluginFactory is created at the first use, not by
-    'QGenericPluginFactory(...)'.
+  - The C++ QGenericPluginFactory is created by 'QGenericPluginFactory(...)'
+    at once where it is handed a cute object, a list, a map or memory, which
+    Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -187,9 +188,9 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGenericPluginFactory) -> None:
     """
-    Notes what was given, for Qt's
-    'QGenericPluginFactory::QGenericPluginFactory(const QGenericPluginFactory
-    &other)', which is called at the first use.
+    Calls Qt's 'QGenericPluginFactory::QGenericPluginFactory(const
+    QGenericPluginFactory &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgenericpluginfactory.html#QGenericPluginFactory
@@ -207,6 +208,7 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN21QGenericPluginFactoryC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

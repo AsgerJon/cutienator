@@ -231,7 +231,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   @overload(str, str, UserInputResolutionOptions)
   def fromUserInput(
       userInput: str,
-      workingDirectory: str = '',
+      workingDirectory: Optional[str] = None,
       options: UserInputResolutionOptions = (
           UserInputResolutionOptions.DefaultResolution),
   ) -> QUrl:
@@ -247,9 +247,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     userInput : str
       Passed on as it is: a QString is made of it for the call.
 
-    workingDirectory : str
+    workingDirectory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     options : UserInputResolutionOptions
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1561,8 +1562,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, copy: QUrl) -> None:
     """
-    Notes what was given, for Qt's 'QUrl::QUrl(const QUrl &copy)', which is
-    called at the first use.
+    Calls Qt's 'QUrl::QUrl(const QUrl &copy)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qurl.html#QUrl
 
@@ -1576,6 +1577,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUrl, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN4QUrlC1ERKS_', self._valueOf(copy),
     ))
+    self._getUglySide()
 
   @overload(str)
   @overload(str, ParsingMode)

@@ -45,7 +45,9 @@ class QSGSimpleRectNode(QSGGeometryNode):
   --------------
 
   - The C++ QSGSimpleRectNode is created at the first use, not by
-    'QSGSimpleRectNode(...)'.
+    'QSGSimpleRectNode(...)': Python never removes it, and what its
+    destructor undoes would last for good. Qt reads what it was handed as
+    that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -65,6 +67,11 @@ class QSGSimpleRectNode(QSGGeometryNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGSimpleRectNode'
+
+  #  A C++ QSGSimpleRectNode Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QSGSimpleRectNode'
 
   #  Fallback Variables
 

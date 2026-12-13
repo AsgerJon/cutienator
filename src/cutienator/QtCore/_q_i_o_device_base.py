@@ -40,8 +40,9 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QIODeviceBase is created at the first use, not by
-    'QIODeviceBase(...)'.
+  - The C++ QIODeviceBase is created by 'QIODeviceBase(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -146,8 +147,8 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QIODeviceBase) -> None:
     """
-    Notes what was given, for Qt's 'QIODeviceBase::QIODeviceBase(const
-    QIODeviceBase &other)', which is called at the first use.
+    Calls Qt's 'QIODeviceBase::QIODeviceBase(const QIODeviceBase &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qiodevicebase.html#QIODeviceBase
 
@@ -163,6 +164,7 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN13QIODeviceBaseC1ERKS_',
         self._valueOf(other, 'QIODeviceBase'),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

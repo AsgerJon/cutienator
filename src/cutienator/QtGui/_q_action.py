@@ -994,8 +994,8 @@ class QAction(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QAction::QAction(QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QAction::QAction(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#QAction
 
@@ -1016,8 +1016,8 @@ class QAction(QObject):
   @overload(str, NoneType)
   def __init__(self, text: str, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QAction::QAction(const QString &text,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QAction::QAction(const QString &text, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#QAction
 
@@ -1047,8 +1047,8 @@ class QAction(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAction::QAction(const QIcon &icon, const
-    QString &text, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QAction::QAction(const QIcon &icon, const QString &text,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#QAction
 

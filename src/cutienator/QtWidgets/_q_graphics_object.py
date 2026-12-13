@@ -70,8 +70,8 @@ class QGraphicsObject(QObject, QGraphicsItem):
   What to expect
   --------------
 
-  - The C++ QGraphicsObject is created at the first use, not by
-    'QGraphicsObject(...)'.
+  - The C++ QGraphicsObject is created by 'QGraphicsObject(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -209,9 +209,8 @@ class QGraphicsObject(QObject, QGraphicsItem):
   @overload(NoneType)
   def __init__(self, parent: Optional[QGraphicsItem] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsObject::QGraphicsObject(QGraphicsItem *parent)', which is
-    called at the first use.
+    Calls Qt's 'QGraphicsObject::QGraphicsObject(QGraphicsItem *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsobject.html#QGraphicsObject

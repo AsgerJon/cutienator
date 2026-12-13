@@ -466,10 +466,10 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
       definition: QOpcUaStructureDefinition,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaGenericStructValue::QOpcUaGenericStructValue(const QString
-    &typeName, const QString &typeId, const QOpcUaStructureDefinition
-    &definition)', which is called at the first use.
+    Calls Qt's 'QOpcUaGenericStructValue::QOpcUaGenericStructValue(const
+    QString &typeName, const QString &typeId, const QOpcUaStructureDefinition
+    &definition)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuagenericstructvalue.html
@@ -496,6 +496,7 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
         'tureDefinition',
         typeName, typeId, self._valueOf(definition),
     ))
+    self._getUglySide()
 
   @overload(str, str, QOpcUaStructureDefinition, QHash[str, QVariant])
   def __init__(
@@ -506,11 +507,10 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
       fields: QHash[str, QVariant],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaGenericStructValue::QOpcUaGenericStructValue(const QString
-    &typeName, const QString &typeId, const QOpcUaStructureDefinition
-    &definition, const QHash<QString, QVariant> &fields)', which is called at
-    the first use.
+    Calls Qt's 'QOpcUaGenericStructValue::QOpcUaGenericStructValue(const
+    QString &typeName, const QString &typeId, const QOpcUaStructureDefinition
+    &definition, const QHash<QString, QVariant> &fields)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuagenericstructvalue.html
@@ -542,13 +542,14 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
         'tureDefinitionRK5QHashIS0_8QVariantE',
         typeName, typeId, self._valueOf(definition), self._valueOf(fields),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOpcUaGenericStructValue) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaGenericStructValue::QOpcUaGenericStructValue(const
-    QOpcUaGenericStructValue &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaGenericStructValue::QOpcUaGenericStructValue(const
+    QOpcUaGenericStructValue &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuagenericstructvalue.html
@@ -566,6 +567,7 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN24QOpcUaGenericStructValueC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

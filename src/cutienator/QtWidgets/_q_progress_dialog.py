@@ -78,8 +78,8 @@ class QProgressDialog(QDialog):
   What to expect
   --------------
 
-  - The C++ QProgressDialog is created at the first use, not by
-    'QProgressDialog(...)'.
+  - The C++ QProgressDialog is created by 'QProgressDialog(...)' at once, as
+    Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -534,8 +534,8 @@ class QProgressDialog(QDialog):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QProgressDialog::QProgressDialog(QWidget
-    *parent, Qt::WindowFlags flags)', which is called at the first use.
+    Calls Qt's 'QProgressDialog::QProgressDialog(QWidget *parent,
+    Qt::WindowFlags flags)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprogressdialog.html#QProgressDialog
@@ -574,10 +574,10 @@ class QProgressDialog(QDialog):
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QProgressDialog::QProgressDialog(const
-    QString &labelText, const QString &cancelButtonText, int minimum, int
-    maximum, QWidget *parent, Qt::WindowFlags flags)', which is called at the
-    first use.
+    Calls Qt's 'QProgressDialog::QProgressDialog(const QString &labelText,
+    const QString &cancelButtonText, int minimum, int maximum, QWidget
+    *parent, Qt::WindowFlags flags)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprogressdialog.html#QProgressDialog

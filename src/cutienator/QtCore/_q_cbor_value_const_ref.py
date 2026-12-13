@@ -936,7 +936,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(str)
-  def toString(self, defaultValue: str = '') -> str:
+  def toString(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QString QCborValueConstRef::toString(const QString
     &defaultValue) const'.
@@ -946,9 +946,10 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -964,7 +965,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(str)
-  def toStringView(self, defaultValue: str = '') -> str:
+  def toStringView(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QAnyStringView
     QCborValueConstRef::toStringView(QAnyStringView defaultValue) const'.
@@ -975,9 +976,10 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -1883,9 +1885,9 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QCborValueConstRef) -> None:
     """
-    Notes what was given, for Qt's
-    'QCborValueConstRef::QCborValueConstRef(const QCborValueConstRef &a0)',
-    which is called at the first use.
+    Calls Qt's 'QCborValueConstRef::QCborValueConstRef(const
+    QCborValueConstRef &a0)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcborvalueconstref.html#QCborValueConstRef
@@ -1901,6 +1903,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRefC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload()
   def __init__(self) -> None:

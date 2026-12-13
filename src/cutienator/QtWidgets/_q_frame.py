@@ -75,7 +75,8 @@ class QFrame(QWidget):
   What to expect
   --------------
 
-  - The C++ QFrame is created at the first use, not by 'QFrame(...)'.
+  - The C++ QFrame is created by 'QFrame(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -454,8 +455,8 @@ class QFrame(QWidget):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QFrame::QFrame(QWidget *parent,
-    Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QFrame::QFrame(QWidget *parent, Qt::WindowFlags f)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qframe.html#QFrame
 

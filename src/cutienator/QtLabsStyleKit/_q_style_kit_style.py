@@ -83,8 +83,8 @@ class QStyleKitStyle(QCommonStyle):
   What to expect
   --------------
 
-  - The C++ QStyleKitStyle is created at the first use, not by
-    'QStyleKitStyle(...)'.
+  - The C++ QStyleKitStyle is created by 'QStyleKitStyle(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -683,8 +683,8 @@ class QStyleKitStyle(QCommonStyle):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QStyleKitStyle::QStyleKitStyle()', which
-    is called at the first use.
+    Calls Qt's 'QStyleKitStyle::QStyleKitStyle()' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstylekitstyle.html#QStyleKitStyle
     """
@@ -696,8 +696,8 @@ class QStyleKitStyle(QCommonStyle):
   @overload(str)
   def __init__(self, filePath: str) -> None:
     """
-    Notes what was given, for Qt's 'QStyleKitStyle::QStyleKitStyle(const
-    QString &filePath)', which is called at the first use.
+    Calls Qt's 'QStyleKitStyle::QStyleKitStyle(const QString &filePath)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qstylekitstyle.html#QStyleKitStyle
 

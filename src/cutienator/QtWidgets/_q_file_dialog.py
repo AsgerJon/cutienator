@@ -236,9 +236,9 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, str, str, NoneType, Options)
   def getOpenFileName(
       parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      filter: str = '',
+      caption: Optional[str] = None,
+      dir: Optional[str] = None,
+      filter: Optional[str] = None,
       selectedFilter: Optional[QString] = None,
       options: Options = Options(),
   ) -> str:
@@ -256,17 +256,20 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    dir : str
+    dir : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -317,9 +320,9 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, QUrl, str, NoneType, Options, QStringList)
   def getOpenFileUrl(
       parent: Optional[QWidget] = None,
-      caption: str = '',
+      caption: Optional[str] = None,
       dir: Optional[QUrl] = None,
-      filter: str = '',
+      filter: Optional[str] = None,
       selectedFilter: Optional[QString] = None,
       options: Options = Options(),
       supportedSchemes: Optional[QStringList] = None,
@@ -338,17 +341,19 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
       May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -410,9 +415,9 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, str, str, NoneType, Options)
   def getSaveFileName(
       parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      filter: str = '',
+      caption: Optional[str] = None,
+      dir: Optional[str] = None,
+      filter: Optional[str] = None,
       selectedFilter: Optional[QString] = None,
       options: Options = Options(),
   ) -> str:
@@ -430,17 +435,20 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    dir : str
+    dir : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -491,9 +499,9 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, QUrl, str, NoneType, Options, QStringList)
   def getSaveFileUrl(
       parent: Optional[QWidget] = None,
-      caption: str = '',
+      caption: Optional[str] = None,
       dir: Optional[QUrl] = None,
-      filter: str = '',
+      filter: Optional[str] = None,
       selectedFilter: Optional[QString] = None,
       options: Options = Options(),
       supportedSchemes: Optional[QStringList] = None,
@@ -512,17 +520,19 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
       May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -576,8 +586,8 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, str, Options)
   def getExistingDirectory(
       parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
+      caption: Optional[str] = None,
+      dir: Optional[str] = None,
       options: Options = Options.ShowDirsOnly,
   ) -> str:
     """
@@ -594,13 +604,15 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    dir : str
+    dir : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     options : Options
       Passed on as its number. May be left out, as in Qt: it is then
@@ -635,7 +647,7 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, QUrl, Options, QStringList)
   def getExistingDirectoryUrl(
       parent: Optional[QWidget] = None,
-      caption: str = '',
+      caption: Optional[str] = None,
       dir: Optional[QUrl] = None,
       options: Options = Options.ShowDirsOnly,
       supportedSchemes: Optional[QStringList] = None,
@@ -655,9 +667,10 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -717,9 +730,9 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, str, str, NoneType, Options)
   def getOpenFileNames(
       parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      filter: str = '',
+      caption: Optional[str] = None,
+      dir: Optional[str] = None,
+      filter: Optional[str] = None,
       selectedFilter: Optional[QString] = None,
       options: Options = Options(),
   ) -> QStringList:
@@ -737,17 +750,20 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    dir : str
+    dir : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -799,9 +815,9 @@ class QFileDialog(QDialog):
   @overload(NoneType, str, QUrl, str, NoneType, Options, QStringList)
   def getOpenFileUrls(
       parent: Optional[QWidget] = None,
-      caption: str = '',
+      caption: Optional[str] = None,
       dir: Optional[QUrl] = None,
-      filter: str = '',
+      filter: Optional[str] = None,
       selectedFilter: Optional[QString] = None,
       options: Options = Options(),
       supportedSchemes: Optional[QStringList] = None,
@@ -820,17 +836,19 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     dir : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
       May be left out, as in Qt: a new 'QUrl()' is then passed on.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1822,8 +1840,8 @@ class QFileDialog(QDialog):
   @overload(NoneType, Qt.WindowFlags)
   def __init__(self, parent: Optional[QWidget], f: Qt.WindowFlags) -> None:
     """
-    Notes what was given, for Qt's 'QFileDialog::QFileDialog(QWidget *parent,
-    Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QFileDialog::QFileDialog(QWidget *parent, Qt::WindowFlags f)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfiledialog.html#QFileDialog
 
@@ -1856,14 +1874,14 @@ class QFileDialog(QDialog):
   def __init__(
       self,
       parent: Optional[QWidget] = None,
-      caption: str = '',
-      directory: str = '',
-      filter: str = '',
+      caption: Optional[str] = None,
+      directory: Optional[str] = None,
+      filter: Optional[str] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QFileDialog::QFileDialog(QWidget *parent,
-    const QString &caption, const QString &directory, const QString
-    &filter)', which is called at the first use.
+    Calls Qt's 'QFileDialog::QFileDialog(QWidget *parent, const QString
+    &caption, const QString &directory, const QString &filter)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qfiledialog.html#QFileDialog
 
@@ -1874,17 +1892,20 @@ class QFileDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    caption : str
+    caption : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    directory : str
+    directory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    filter : str
+    filter : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QFileDialog::QFileDialog(QWidget *parent, const QString &caption,
     #      const QString &directory, const QString &filter)

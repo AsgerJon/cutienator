@@ -70,8 +70,8 @@ class QMouseEvent(QSinglePointEvent):
   What to expect
   --------------
 
-  - The C++ QMouseEvent is created at the first use, not by
-    'QMouseEvent(...)'.
+  - The C++ QMouseEvent is created by 'QMouseEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -321,8 +321,8 @@ class QMouseEvent(QSinglePointEvent):
   @overload(THIS)
   def __init__(self, a0: QMouseEvent) -> None:
     """
-    Notes what was given, for Qt's 'QMouseEvent::QMouseEvent(const
-    QMouseEvent &a0)', which is called at the first use.
+    Calls Qt's 'QMouseEvent::QMouseEvent(const QMouseEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmouseevent.html#QMouseEvent
 
@@ -337,6 +337,7 @@ class QMouseEvent(QSinglePointEvent):
     self._noteCreation(QMouseEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QMouseEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       QEvent.Type, QPointF, Qt.MouseButton, Qt.MouseButtons,
@@ -360,10 +361,10 @@ class QMouseEvent(QSinglePointEvent):
       device: Optional[QPointingDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMouseEvent::QMouseEvent(Type type, const
-    QPointF &localPos, Qt::MouseButton button, Qt::MouseButtons buttons,
-    Qt::KeyboardModifiers modifiers, const QPointingDevice *device)', which
-    is called at the first use.
+    Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
+    Qt::MouseButton button, Qt::MouseButtons buttons, Qt::KeyboardModifiers
+    modifiers, const QPointingDevice *device)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmouseevent.html#QMouseEvent
 
@@ -404,6 +405,7 @@ class QMouseEvent(QSinglePointEvent):
         type.value, self._valueOf(localPos), button.value, buttons.value,
         modifiers.value, self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(
       QEvent.Type, QPointF, QPointF, Qt.MouseButton, Qt.MouseButtons,
@@ -428,10 +430,10 @@ class QMouseEvent(QSinglePointEvent):
       device: Optional[QPointingDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMouseEvent::QMouseEvent(Type type, const
-    QPointF &localPos, const QPointF &globalPos, Qt::MouseButton button,
-    Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers, const
-    QPointingDevice *device)', which is called at the first use.
+    Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
+    const QPointF &globalPos, Qt::MouseButton button, Qt::MouseButtons
+    buttons, Qt::KeyboardModifiers modifiers, const QPointingDevice *device)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmouseevent.html#QMouseEvent
 
@@ -478,6 +480,7 @@ class QMouseEvent(QSinglePointEvent):
         button.value, buttons.value, modifiers.value,
         self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(
       QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
@@ -503,11 +506,11 @@ class QMouseEvent(QSinglePointEvent):
       device: Optional[QPointingDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMouseEvent::QMouseEvent(Type type, const
-    QPointF &localPos, const QPointF &scenePos, const QPointF &globalPos,
-    Qt::MouseButton button, Qt::MouseButtons buttons, Qt::KeyboardModifiers
-    modifiers, const QPointingDevice *device)', which is called at the first
-    use.
+    Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
+    const QPointF &scenePos, const QPointF &globalPos, Qt::MouseButton
+    button, Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers, const
+    QPointingDevice *device)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmouseevent.html#QMouseEvent
 
@@ -558,6 +561,7 @@ class QMouseEvent(QSinglePointEvent):
         self._valueOf(globalPos), button.value, buttons.value,
         modifiers.value, self._addressOf(device),
     ))
+    self._getUglySide()
 
   @overload(
       QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
@@ -585,11 +589,11 @@ class QMouseEvent(QSinglePointEvent):
       device: Optional[QPointingDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMouseEvent::QMouseEvent(Type type, const
-    QPointF &localPos, const QPointF &scenePos, const QPointF &globalPos,
-    Qt::MouseButton button, Qt::MouseButtons buttons, Qt::KeyboardModifiers
-    modifiers, Qt::MouseEventSource source, const QPointingDevice *device)',
-    which is called at the first use.
+    Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
+    const QPointF &scenePos, const QPointF &globalPos, Qt::MouseButton
+    button, Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers,
+    Qt::MouseEventSource source, const QPointingDevice *device)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmouseevent.html#QMouseEvent
 
@@ -644,6 +648,7 @@ class QMouseEvent(QSinglePointEvent):
         self._valueOf(globalPos), button.value, buttons.value,
         modifiers.value, source.value, self._addressOf(device),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

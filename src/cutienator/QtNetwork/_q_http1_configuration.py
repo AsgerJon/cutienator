@@ -56,8 +56,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QHttp1Configuration is created at the first use, not by
-    'QHttp1Configuration(...)'.
+  - The C++ QHttp1Configuration is created by 'QHttp1Configuration(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -241,9 +242,9 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QHttp1Configuration) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttp1Configuration::QHttp1Configuration(const QHttp1Configuration
-    &other)', which is called at the first use.
+    Calls Qt's 'QHttp1Configuration::QHttp1Configuration(const
+    QHttp1Configuration &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttp1configuration.html#QHttp1Configuration
@@ -261,6 +262,7 @@ class QHttp1Configuration(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN19QHttp1ConfigurationC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

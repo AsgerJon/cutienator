@@ -59,8 +59,8 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlSA::FixSuggestion is created at the first use, not by
-    'QQmlSA::FixSuggestion(...)'.
+  - The C++ QQmlSA::FixSuggestion is created by 'QQmlSA::FixSuggestion(...)'
+    at once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -323,10 +323,10 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
       documentEdit: QQmlSA.DocumentEdit,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlSA::FixSuggestion::FixSuggestion(const QString &description, const
-    QQmlSA::SourceLocation &location, const DocumentEdit &documentEdit)',
-    which is called at the first use.
+    Calls Qt's 'QQmlSA::FixSuggestion::FixSuggestion(const QString
+    &description, const QQmlSA::SourceLocation &location, const DocumentEdit
+    &documentEdit)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-fixsuggestion.html#FixSuggestion
@@ -354,6 +354,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
         'RKNS_12DocumentEditE',
         description, self._valueOf(location), self._valueOf(documentEdit),
     ))
+    self._getUglySide()
 
   @overload(str, WAIT['QQmlSA.SourceLocation'])
   @overload(
@@ -366,10 +367,10 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
       documentEdits: Optional[QList[QQmlSA.DocumentEdit]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlSA::FixSuggestion::FixSuggestion(const QString &description, const
-    QQmlSA::SourceLocation &location, const QList<DocumentEdit>
-    &documentEdits)', which is called at the first use.
+    Calls Qt's 'QQmlSA::FixSuggestion::FixSuggestion(const QString
+    &description, const QQmlSA::SourceLocation &location, const
+    QList<DocumentEdit> &documentEdits)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-fixsuggestion.html#FixSuggestion
@@ -401,13 +402,13 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
         'RK5QListINS_12DocumentEditEE',
         description, self._valueOf(location), self._valueOf(documentEdits),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: FixSuggestion) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlSA::FixSuggestion::FixSuggestion(const FixSuggestion &a0)', which is
-    called at the first use.
+    Calls Qt's 'QQmlSA::FixSuggestion::FixSuggestion(const FixSuggestion
+    &a0)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-fixsuggestion.html#FixSuggestion
@@ -424,6 +425,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
         'QtQmlCompiler', 'ritual_ZN6QQmlSA13FixSuggestionC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

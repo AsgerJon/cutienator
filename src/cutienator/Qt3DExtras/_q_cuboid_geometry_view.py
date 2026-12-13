@@ -70,8 +70,9 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::QCuboidGeometryView is created at the first use, not
-    by 'Qt3DExtras::QCuboidGeometryView(...)'.
+  - The C++ Qt3DExtras::QCuboidGeometryView is created by
+    'Qt3DExtras::QCuboidGeometryView(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -439,9 +440,9 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'Qt3DExtras::QCuboidGeometryView::QCuboidGeometryView(Qt3DCore::QNode
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometryview.html

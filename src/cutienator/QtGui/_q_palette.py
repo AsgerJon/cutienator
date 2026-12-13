@@ -76,7 +76,9 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPalette is created at the first use, not by 'QPalette(...)'.
+  - The C++ QPalette is created by 'QPalette(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1116,8 +1118,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   @overload(QColor)
   def __init__(self, button: QColor) -> None:
     """
-    Notes what was given, for Qt's 'QPalette::QPalette(const QColor
-    &button)', which is called at the first use.
+    Calls Qt's 'QPalette::QPalette(const QColor &button)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpalette.html#QPalette
 
@@ -1132,6 +1134,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPalette, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPaletteC1ERK6QColor', self._valueOf(button),
     ))
+    self._getUglySide()
 
   @overload(Qt.GlobalColor)
   def __init__(self, button: Qt.GlobalColor) -> None:
@@ -1155,8 +1158,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   @overload(QColor, QColor)
   def __init__(self, button: QColor, window: QColor) -> None:
     """
-    Notes what was given, for Qt's 'QPalette::QPalette(const QColor &button,
-    const QColor &window)', which is called at the first use.
+    Calls Qt's 'QPalette::QPalette(const QColor &button, const QColor
+    &window)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpalette.html#QPalette
 
@@ -1176,6 +1179,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN8QPaletteC1ERK6QColorS2_',
         self._valueOf(button), self._valueOf(window),
     ))
+    self._getUglySide()
 
   @overload(
       QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush,
@@ -1193,11 +1197,11 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       window: QBrush,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPalette::QPalette(const QBrush
-    &windowText, const QBrush &button, const QBrush &light, const QBrush
-    &dark, const QBrush &mid, const QBrush &text, const QBrush &bright_text,
-    const QBrush &base, const QBrush &window)', which is called at the first
-    use.
+    Calls Qt's 'QPalette::QPalette(const QBrush &windowText, const QBrush
+    &button, const QBrush &light, const QBrush &dark, const QBrush &mid,
+    const QBrush &text, const QBrush &bright_text, const QBrush &base, const
+    QBrush &window)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpalette.html#QPalette
 
@@ -1251,6 +1255,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
         self._valueOf(text), self._valueOf(bright_text), self._valueOf(base),
         self._valueOf(window),
     ))
+    self._getUglySide()
 
   @overload(QColor, QColor, QColor, QColor, QColor, QColor, QColor)
   def __init__(
@@ -1264,10 +1269,10 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       base: QColor,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPalette::QPalette(const QColor
-    &windowText, const QColor &window, const QColor &light, const QColor
-    &dark, const QColor &mid, const QColor &text, const QColor &base)', which
-    is called at the first use.
+    Calls Qt's 'QPalette::QPalette(const QColor &windowText, const QColor
+    &window, const QColor &light, const QColor &dark, const QColor &mid,
+    const QColor &text, const QColor &base)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpalette.html#QPalette
 
@@ -1311,12 +1316,13 @@ class QPalette(CuteMixin, metaclass=MetaCute):
         self._valueOf(light), self._valueOf(dark), self._valueOf(mid),
         self._valueOf(text), self._valueOf(base),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, palette: QPalette) -> None:
     """
-    Notes what was given, for Qt's 'QPalette::QPalette(const QPalette
-    &palette)', which is called at the first use.
+    Calls Qt's 'QPalette::QPalette(const QPalette &palette)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpalette.html#QPalette
 
@@ -1331,6 +1337,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPalette, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPaletteC1ERKS_', self._valueOf(palette),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

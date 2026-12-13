@@ -81,8 +81,9 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTextFormat is created at the first use, not by
-    'QTextFormat(...)'.
+  - The C++ QTextFormat is created by 'QTextFormat(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1159,8 +1160,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QTextFormat) -> None:
     """
-    Notes what was given, for Qt's 'QTextFormat::QTextFormat(const
-    QTextFormat &rhs)', which is called at the first use.
+    Calls Qt's 'QTextFormat::QTextFormat(const QTextFormat &rhs)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextformat.html#QTextFormat
 
@@ -1175,6 +1176,7 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextFormatC1ERKS_', self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

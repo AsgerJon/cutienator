@@ -159,9 +159,8 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QIncompatibleFlag) -> None:
     """
-    Notes what was given, for Qt's
-    'QIncompatibleFlag::QIncompatibleFlag(const QIncompatibleFlag &other)',
-    which is called at the first use.
+    Calls Qt's 'QIncompatibleFlag::QIncompatibleFlag(const QIncompatibleFlag
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qincompatibleflag.html#QIncompatibleFlag
@@ -178,6 +177,7 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN17QIncompatibleFlagC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

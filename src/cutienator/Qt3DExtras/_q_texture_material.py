@@ -17,8 +17,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
-from .. import Qt3DRender
-from .. import Qt3DExtras
+from .. import Qt3DExtras, Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -345,9 +344,9 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QTextureMaterial::QTextureMaterial(Qt3DCore::QNode
-    *parent)', which is called at the first use.
+    Calls Qt's
+    'Qt3DExtras::QTextureMaterial::QTextureMaterial(Qt3DCore::QNode *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qtexturematerial.html#QTextureMaterial

@@ -71,8 +71,9 @@ class QGeoRectangle(QGeoShape):
   What to expect
   --------------
 
-  - The C++ QGeoRectangle is created at the first use, not by
-    'QGeoRectangle(...)'.
+  - The C++ QGeoRectangle is created by 'QGeoRectangle(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -631,9 +632,9 @@ class QGeoRectangle(QGeoShape):
       degreesHeight: float,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRectangle::QGeoRectangle(const
-    QGeoCoordinate &center, double degreesWidth, double degreesHeight)',
-    which is called at the first use.
+    Calls Qt's 'QGeoRectangle::QGeoRectangle(const QGeoCoordinate &center,
+    double degreesWidth, double degreesHeight)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#QGeoRectangle
 
@@ -656,6 +657,7 @@ class QGeoRectangle(QGeoShape):
         'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERK14QGeoCoordinatedd',
         self._valueOf(center), degreesWidth, degreesHeight,
     ))
+    self._getUglySide()
 
   @overload(QGeoCoordinate, QGeoCoordinate)
   def __init__(
@@ -664,9 +666,9 @@ class QGeoRectangle(QGeoShape):
       bottomRight: QGeoCoordinate,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRectangle::QGeoRectangle(const
-    QGeoCoordinate &topLeft, const QGeoCoordinate &bottomRight)', which is
-    called at the first use.
+    Calls Qt's 'QGeoRectangle::QGeoRectangle(const QGeoCoordinate &topLeft,
+    const QGeoCoordinate &bottomRight)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#QGeoRectangle
 
@@ -687,12 +689,14 @@ class QGeoRectangle(QGeoShape):
         'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERK14QGeoCoordinateS2_',
         self._valueOf(topLeft), self._valueOf(bottomRight),
     ))
+    self._getUglySide()
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, coordinates: QList[QGeoCoordinate]) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRectangle::QGeoRectangle(const
-    QList<QGeoCoordinate> &coordinates)', which is called at the first use.
+    Calls Qt's 'QGeoRectangle::QGeoRectangle(const QList<QGeoCoordinate>
+    &coordinates)' at once, as C++ does: Qt reads what it is handed as it is
+    now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#QGeoRectangle
 
@@ -710,12 +714,13 @@ class QGeoRectangle(QGeoShape):
         'ritual_ZN13QGeoRectangleC1ERK5QListI14QGeoCoordinateE',
         self._valueOf(coordinates),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QGeoRectangle) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRectangle::QGeoRectangle(const
-    QGeoRectangle &other)', which is called at the first use.
+    Calls Qt's 'QGeoRectangle::QGeoRectangle(const QGeoRectangle &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#QGeoRectangle
 
@@ -731,12 +736,13 @@ class QGeoRectangle(QGeoShape):
         'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRectangle::QGeoRectangle(const
-    QGeoShape &other)', which is called at the first use.
+    Calls Qt's 'QGeoRectangle::QGeoRectangle(const QGeoShape &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#QGeoRectangle
 
@@ -752,6 +758,7 @@ class QGeoRectangle(QGeoShape):
         'QtPositioning', 'ritual_ZN13QGeoRectangleC1ERK9QGeoShape',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

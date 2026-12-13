@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,13 +54,14 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 13 functions Qt declares: 1 a template.
+  3 of the 13 functions Qt declares: 2 not a gap; 1 a template.
 
   What to expect
   --------------
 
-  - The C++ QLatin1StringMatcher is created at the first use, not by
-    'QLatin1StringMatcher(...)'.
+  - The C++ QLatin1StringMatcher is created by 'QLatin1StringMatcher(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -70,6 +69,9 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1StringMatcher back gives a copy the ritual
     made for Python, in a new cute QLatin1StringMatcher.
+  - Each name of Qt's QLatin1StringMatcher that has no cute function yet,
+    'indexIn_helper', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,9 +289,9 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
       cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QLatin1StringMatcher::QLatin1StringMatcher(QLatin1StringView pattern,
-    Qt::CaseSensitivity cs)', which is called at the first use.
+    Calls Qt's 'QLatin1StringMatcher::QLatin1StringMatcher(QLatin1StringView
+    pattern, Qt::CaseSensitivity cs)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlatin1stringmatcher.html#QLatin1StringMatcher
@@ -313,13 +315,14 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         'vityE',
         self._valueOf(pattern), cs.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QLatin1StringMatcher) -> None:
     """
-    Notes what was given, for Qt's
-    'QLatin1StringMatcher::QLatin1StringMatcher(const QLatin1StringMatcher
-    &other)', which is called at the first use.
+    Calls Qt's 'QLatin1StringMatcher::QLatin1StringMatcher(const
+    QLatin1StringMatcher &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlatin1stringmatcher.html#QLatin1StringMatcher
@@ -337,6 +340,7 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN20QLatin1StringMatcherC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,3 +361,14 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def indexIn_helper(*__, **_) -> Never:
+    """
+    Qt's 'QLatin1StringMatcher::indexIn_helper': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QLatin1StringMatcher.indexIn_helper' has no cute function yet. "
+        "Qt's 'QLatin1StringMatcher::indexIn_helper': a template: a pattern "
+        "and no single function.")

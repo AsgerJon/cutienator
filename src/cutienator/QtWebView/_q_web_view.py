@@ -374,8 +374,8 @@ class QWebView(QWindow):
   @overload(NoneType)
   def __init__(self, screen: Optional[QScreen] = None) -> None:
     """
-    Notes what was given, for Qt's 'QWebView::QWebView(QScreen *screen)',
-    which is called at the first use.
+    Calls Qt's 'QWebView::QWebView(QScreen *screen)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebview.html#QWebView
 
@@ -395,8 +395,8 @@ class QWebView(QWindow):
   @overload(QWindow)
   def __init__(self, parent: Optional[QWindow]) -> None:
     """
-    Notes what was given, for Qt's 'QWebView::QWebView(QWindow *parent)',
-    which is called at the first use.
+    Calls Qt's 'QWebView::QWebView(QWindow *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebview.html#QWebView
 

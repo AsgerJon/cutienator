@@ -78,7 +78,8 @@ class QSplitter(QFrame):
   What to expect
   --------------
 
-  - The C++ QSplitter is created at the first use, not by 'QSplitter(...)'.
+  - The C++ QSplitter is created by 'QSplitter(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -577,8 +578,8 @@ class QSplitter(QFrame):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSplitter::QSplitter(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSplitter::QSplitter(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsplitter.html#QSplitter
 
@@ -604,8 +605,8 @@ class QSplitter(QFrame):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSplitter::QSplitter(Qt::Orientation a0,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QSplitter::QSplitter(Qt::Orientation a0, QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsplitter.html#QSplitter
 

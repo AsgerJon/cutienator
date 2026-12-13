@@ -55,8 +55,9 @@ class QStyleOptionComboBox(QStyleOptionComplex):
   What to expect
   --------------
 
-  - The C++ QStyleOptionComboBox is created at the first use, not by
-    'QStyleOptionComboBox(...)'.
+  - The C++ QStyleOptionComboBox is created by 'QStyleOptionComboBox(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -354,9 +355,9 @@ class QStyleOptionComboBox(QStyleOptionComplex):
   @overload(THIS)
   def __init__(self, other: QStyleOptionComboBox) -> None:
     """
-    Notes what was given, for Qt's
-    'QStyleOptionComboBox::QStyleOptionComboBox(const QStyleOptionComboBox
-    &other)', which is called at the first use.
+    Calls Qt's 'QStyleOptionComboBox::QStyleOptionComboBox(const
+    QStyleOptionComboBox &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstyleoptioncombobox.html#QStyleOptionComboBox
@@ -374,6 +375,7 @@ class QStyleOptionComboBox(QStyleOptionComplex):
         'QtWidgets', 'ritual_ZN20QStyleOptionComboBoxC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, version: int) -> None:

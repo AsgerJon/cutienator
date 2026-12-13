@@ -1365,9 +1365,8 @@ class QStandardItemModel(QAbstractItemModel):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QStandardItemModel::QStandardItemModel(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QStandardItemModel::QStandardItemModel(QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstandarditemmodel.html#QStandardItemModel
@@ -1395,9 +1394,8 @@ class QStandardItemModel(QAbstractItemModel):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QStandardItemModel::QStandardItemModel(int rows, int columns, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QStandardItemModel::QStandardItemModel(int rows, int columns,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstandarditemmodel.html#QStandardItemModel

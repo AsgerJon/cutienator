@@ -55,7 +55,8 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QFontInfo is created at the first use, not by 'QFontInfo(...)'.
+  - The C++ QFontInfo is created by 'QFontInfo(...)' at once, as C++ creates
+    it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -320,8 +321,8 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
   @overload(QFont)
   def __init__(self, a0: QFont) -> None:
     """
-    Notes what was given, for Qt's 'QFontInfo::QFontInfo(const QFont &a0)',
-    which is called at the first use.
+    Calls Qt's 'QFontInfo::QFontInfo(const QFont &a0)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontinfo.html#QFontInfo
 
@@ -335,12 +336,13 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFontInfo, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QFontInfoC1ERK5QFont', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QFontInfo) -> None:
     """
-    Notes what was given, for Qt's 'QFontInfo::QFontInfo(const QFontInfo
-    &a0)', which is called at the first use.
+    Calls Qt's 'QFontInfo::QFontInfo(const QFontInfo &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfontinfo.html#QFontInfo
 
@@ -355,6 +357,7 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFontInfo, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QFontInfoC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

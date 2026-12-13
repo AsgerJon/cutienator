@@ -75,8 +75,8 @@ class QCustom3DLabel(QCustom3DItem):
   What to expect
   --------------
 
-  - The C++ QCustom3DLabel is created at the first use, not by
-    'QCustom3DLabel(...)'.
+  - The C++ QCustom3DLabel is created by 'QCustom3DLabel(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -443,8 +443,8 @@ class QCustom3DLabel(QCustom3DItem):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QCustom3DLabel::QCustom3DLabel(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QCustom3DLabel::QCustom3DLabel(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcustom3dlabel.html#QCustom3DLabel
 
@@ -474,10 +474,10 @@ class QCustom3DLabel(QCustom3DItem):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QCustom3DLabel::QCustom3DLabel(const
-    QString &text, const QFont &font, const QVector3D &position, const
-    QVector3D &scaling, const QQuaternion &rotation, QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QCustom3DLabel::QCustom3DLabel(const QString &text, const
+    QFont &font, const QVector3D &position, const QVector3D &scaling, const
+    QQuaternion &rotation, QObject *parent)' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcustom3dlabel.html#QCustom3DLabel
 

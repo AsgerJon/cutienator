@@ -62,7 +62,9 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRegExp is created at the first use, not by 'QRegExp(...)'.
+  - The C++ QRegExp is created by 'QRegExp(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -845,8 +847,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rx: QRegExp) -> None:
     """
-    Notes what was given, for Qt's 'QRegExp::QRegExp(const QRegExp &rx)',
-    which is called at the first use.
+    Calls Qt's 'QRegExp::QRegExp(const QRegExp &rx)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qregexp.html#QRegExp
 
@@ -861,6 +863,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRegExp, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN7QRegExpC1ERKS_', self._valueOf(rx),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

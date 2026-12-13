@@ -435,3 +435,18 @@ std::pair<QString, QString> *ritual_cute_o_auth1_pair_make(
 }
 
 #endif  // !defined(QT_NO_HTTP)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_HTTP)
+
+//  the method list moc wrote for QOAuth1, for the extra method lists of the
+//      classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOAuth1() {
+  return &QOAuth1::staticMetaObject;
+}
+
+#endif  // !defined(QT_NO_HTTP)

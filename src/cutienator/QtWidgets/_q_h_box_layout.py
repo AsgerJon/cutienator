@@ -64,8 +64,8 @@ class QHBoxLayout(QBoxLayout):
   What to expect
   --------------
 
-  - The C++ QHBoxLayout is created at the first use, not by
-    'QHBoxLayout(...)'.
+  - The C++ QHBoxLayout is created by 'QHBoxLayout(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -186,8 +186,8 @@ class QHBoxLayout(QBoxLayout):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QHBoxLayout::QHBoxLayout()', which is
-    called at the first use.
+    Calls Qt's 'QHBoxLayout::QHBoxLayout()' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qhboxlayout.html#QHBoxLayout
     """
@@ -200,8 +200,8 @@ class QHBoxLayout(QBoxLayout):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget]) -> None:
     """
-    Notes what was given, for Qt's 'QHBoxLayout::QHBoxLayout(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QHBoxLayout::QHBoxLayout(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qhboxlayout.html#QHBoxLayout
 

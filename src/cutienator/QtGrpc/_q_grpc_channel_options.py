@@ -94,8 +94,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGrpcChannelOptions is created at the first use, not by
-    'QGrpcChannelOptions(...)'.
+  - The C++ QGrpcChannelOptions is created by 'QGrpcChannelOptions(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -846,9 +847,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QGrpcChannelOptions) -> None:
     """
-    Notes what was given, for Qt's
-    'QGrpcChannelOptions::QGrpcChannelOptions(const QGrpcChannelOptions
-    &other)', which is called at the first use.
+    Calls Qt's 'QGrpcChannelOptions::QGrpcChannelOptions(const
+    QGrpcChannelOptions &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpcchanneloptions.html#QGrpcChannelOptions
@@ -866,6 +867,7 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
         'QtGrpc', 'ritual_ZN19QGrpcChannelOptionsC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

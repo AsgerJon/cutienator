@@ -296,7 +296,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   @overload(QList[WAIT['QSslCertificate']], str)
   def verify(
       certificateChain: QList[QSslCertificate],
-      hostName: str = '',
+      hostName: Optional[str] = None,
   ) -> QList[QSslError]:
     """
     Calls Qt's 'QList<QSslError> QSslCertificate::verify(const
@@ -312,9 +312,10 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
 
-    hostName : str
+    hostName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -1000,9 +1001,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
       format: QSsl.EncodingFormat = QSsl.EncodingFormat.Pem,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QSslCertificate::QSslCertificate(QIODevice *device, QSsl::EncodingFormat
-    format)', which is called at the first use.
+    Calls Qt's 'QSslCertificate::QSslCertificate(QIODevice *device,
+    QSsl::EncodingFormat format)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslcertificate.html#QSslCertificate
@@ -1025,6 +1026,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QSslCertificateC1EP9QIODeviceN4QSsl14EncodingFormatE',
         self._addressOf(device), format.value,
     ))
+    self._getUglySide()
 
   @overload()
   @overload(QByteArray)
@@ -1035,9 +1037,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
       format: QSsl.EncodingFormat = QSsl.EncodingFormat.Pem,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSslCertificate::QSslCertificate(const
-    QByteArray &data, QSsl::EncodingFormat format)', which is called at the
-    first use.
+    Calls Qt's 'QSslCertificate::QSslCertificate(const QByteArray &data,
+    QSsl::EncodingFormat format)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslcertificate.html#QSslCertificate
@@ -1063,12 +1065,13 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QSslCertificateC1ERK10QByteArrayN4QSsl14EncodingFormatE',
         self._valueOf(data), format.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QSslCertificate) -> None:
     """
-    Notes what was given, for Qt's 'QSslCertificate::QSslCertificate(const
-    QSslCertificate &other)', which is called at the first use.
+    Calls Qt's 'QSslCertificate::QSslCertificate(const QSslCertificate
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslcertificate.html#QSslCertificate
@@ -1085,6 +1088,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN15QSslCertificateC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

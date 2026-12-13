@@ -59,8 +59,8 @@ class QDBusAbstractAdaptor(QObject):
   What to expect
   --------------
 
-  - The C++ QDBusAbstractAdaptor is created at the first use, not by
-    'QDBusAbstractAdaptor(...)'.
+  - The C++ QDBusAbstractAdaptor is created by 'QDBusAbstractAdaptor(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -216,9 +216,8 @@ class QDBusAbstractAdaptor(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
-    'QDBusAbstractAdaptor::QDBusAbstractAdaptor(QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QDBusAbstractAdaptor::QDBusAbstractAdaptor(QObject *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbusabstractadaptor.html#QDBusAbstractAdaptor

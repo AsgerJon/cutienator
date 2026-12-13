@@ -55,8 +55,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QLibraryInfo is created at the first use, not by
-    'QLibraryInfo(...)'.
+  - The C++ QLibraryInfo is created by 'QLibraryInfo(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -316,8 +316,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QLibraryInfo) -> None:
     """
-    Notes what was given, for Qt's 'QLibraryInfo::QLibraryInfo(const
-    QLibraryInfo &other)', which is called at the first use.
+    Calls Qt's 'QLibraryInfo::QLibraryInfo(const QLibraryInfo &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlibraryinfo.html#QLibraryInfo
 
@@ -332,6 +332,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLibraryInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QLibraryInfoC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

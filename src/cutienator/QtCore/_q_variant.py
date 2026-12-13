@@ -490,8 +490,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QVariant.Private) -> None:
       """
-      Notes what was given, for Qt's 'QVariant::Private::Private(const
-      QVariant::Private &other)', which is called at the first use.
+      Calls Qt's 'QVariant::Private::Private(const QVariant::Private &other)'
+      at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words: https://doc.qt.io/qt-6/qvariant-private.html#Private
 
@@ -507,6 +507,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN8QVariant7PrivateC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,8 +667,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QVariant::PrivateShared is created at the first use, not by
-      'QVariant::PrivateShared(...)'.
+    - The C++ QVariant::PrivateShared is created by
+      'QVariant::PrivateShared(...)' at once, as C++ creates it: Qt reads
+      what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -922,9 +924,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QVariant.PrivateShared) -> None:
       """
-      Notes what was given, for Qt's
-      'QVariant::PrivateShared::PrivateShared(const QVariant::PrivateShared
-      &other)', which is called at the first use.
+      Calls Qt's 'QVariant::PrivateShared::PrivateShared(const
+      QVariant::PrivateShared &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qvariant-privateshared.html#PrivateShared
@@ -942,6 +944,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN8QVariant13PrivateSharedC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2130,8 +2133,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QVariant) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QVariant
-    &other)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QVariant &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2146,6 +2149,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -2207,8 +2211,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   @overload(QChar)
   def __init__(self, qchar: QChar) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QChar qchar)', which
-    is called at the first use.
+    Calls Qt's 'QVariant::QVariant(QChar qchar)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2222,12 +2226,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QChar', self._valueOf(qchar),
     ))
+    self._getUglySide()
 
   @overload(QDate)
   def __init__(self, date: QDate) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QDate date)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QDate date)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2241,12 +2246,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QDate', self._valueOf(date),
     ))
+    self._getUglySide()
 
   @overload(QTime)
   def __init__(self, time: QTime) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QTime time)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QTime time)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2260,12 +2266,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QTime', self._valueOf(time),
     ))
+    self._getUglySide()
 
   @overload(QBitArray)
   def __init__(self, bitarray: QBitArray) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QBitArray
-    &bitarray)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QBitArray &bitarray)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2281,12 +2288,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK9QBitArray',
         self._valueOf(bitarray),
     ))
+    self._getUglySide()
 
   @overload(QByteArray)
   def __init__(self, bytearray: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QByteArray
-    &bytearray)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QByteArray &bytearray)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2302,12 +2310,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK10QByteArray',
         self._valueOf(bytearray),
     ))
+    self._getUglySide()
 
   @overload(QDateTime)
   def __init__(self, datetime: QDateTime) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QDateTime
-    &datetime)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QDateTime &datetime)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2323,12 +2332,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK9QDateTime',
         self._valueOf(datetime),
     ))
+    self._getUglySide()
 
   @overload(QHash[str, WAIT['QVariant']])
   def __init__(self, hash: QHash[str, QVariant]) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QHash<QString,
-    QVariant> &hash)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QHash<QString, QVariant> &hash)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2345,12 +2355,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK5QHashI7QStringS_E',
         self._valueOf(hash),
     ))
+    self._getUglySide()
 
   @overload(QJsonArray)
   def __init__(self, jsonArray: QJsonArray) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QJsonArray
-    &jsonArray)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QJsonArray &jsonArray)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2366,12 +2377,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK10QJsonArray',
         self._valueOf(jsonArray),
     ))
+    self._getUglySide()
 
   @overload(QJsonObject)
   def __init__(self, jsonObject: QJsonObject) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QJsonObject
-    &jsonObject)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QJsonObject &jsonObject)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2387,12 +2399,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK11QJsonObject',
         self._valueOf(jsonObject),
     ))
+    self._getUglySide()
 
   @overload(QList[WAIT['QVariant']])
   def __init__(self, list: QList[QVariant]) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QList<QVariant>
-    &list)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QList<QVariant> &list)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2408,12 +2421,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK5QListIS_E', self._valueOf(list),
     ))
+    self._getUglySide()
 
   @overload(QLocale)
   def __init__(self, locale: QLocale) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QLocale
-    &locale)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QLocale &locale)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2428,12 +2442,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK7QLocale', self._valueOf(locale),
     ))
+    self._getUglySide()
 
   @overload(QMap[str, WAIT['QVariant']])
   def __init__(self, map: QMap[str, QVariant]) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QMap<QString,
-    QVariant> &map)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QMap<QString, QVariant> &map)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2450,12 +2465,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK4QMapI7QStringS_E',
         self._valueOf(map),
     ))
+    self._getUglySide()
 
   @overload(QRegularExpression)
   def __init__(self, re: QRegularExpression) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const
-    QRegularExpression &re)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QRegularExpression &re)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2471,6 +2487,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK18QRegularExpression',
         self._valueOf(re),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -2494,8 +2511,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   @overload(QStringList)
   def __init__(self, stringlist: QStringList) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QStringList
-    &stringlist)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QStringList &stringlist)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2512,12 +2529,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK5QListI7QStringE',
         self._valueOf(stringlist),
     ))
+    self._getUglySide()
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QUrl &url)',
-    which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QUrl &url)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2531,12 +2549,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK4QUrl', self._valueOf(url),
     ))
+    self._getUglySide()
 
   @overload(QJsonValue)
   def __init__(self, jsonValue: QJsonValue) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QJsonValue
-    &jsonValue)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QJsonValue &jsonValue)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2552,12 +2571,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK10QJsonValue',
         self._valueOf(jsonValue),
     ))
+    self._getUglySide()
 
   @overload(QModelIndex)
   def __init__(self, modelIndex: QModelIndex) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QModelIndex
-    &modelIndex)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QModelIndex &modelIndex)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2573,12 +2593,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK11QModelIndex',
         self._valueOf(modelIndex),
     ))
+    self._getUglySide()
 
   @overload(QUuid)
   def __init__(self, uuid: QUuid) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QUuid uuid)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QUuid uuid)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2592,12 +2613,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QUuid', self._valueOf(uuid),
     ))
+    self._getUglySide()
 
   @overload(QSize)
   def __init__(self, size: QSize) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QSize size)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QSize size)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2611,12 +2633,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QSize', self._valueOf(size),
     ))
+    self._getUglySide()
 
   @overload(QSizeF)
   def __init__(self, size: QSizeF) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QSizeF size)', which
-    is called at the first use.
+    Calls Qt's 'QVariant::QVariant(QSizeF size)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2631,12 +2654,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E6QSizeF', self._valueOf(size),
     ))
+    self._getUglySide()
 
   @overload(QPoint)
   def __init__(self, pt: QPoint) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QPoint pt)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QPoint pt)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2651,12 +2675,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E6QPoint', self._valueOf(pt),
     ))
+    self._getUglySide()
 
   @overload(QPointF)
   def __init__(self, pt: QPointF) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QPointF pt)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QPointF pt)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2671,12 +2696,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E7QPointF', self._valueOf(pt),
     ))
+    self._getUglySide()
 
   @overload(QLine)
   def __init__(self, line: QLine) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QLine line)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QLine line)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2690,12 +2716,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QLine', self._valueOf(line),
     ))
+    self._getUglySide()
 
   @overload(QLineF)
   def __init__(self, line: QLineF) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QLineF line)', which
-    is called at the first use.
+    Calls Qt's 'QVariant::QVariant(QLineF line)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2710,12 +2737,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E6QLineF', self._valueOf(line),
     ))
+    self._getUglySide()
 
   @overload(QRect)
   def __init__(self, rect: QRect) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QRect rect)', which is
-    called at the first use.
+    Calls Qt's 'QVariant::QVariant(QRect rect)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2729,12 +2757,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E5QRect', self._valueOf(rect),
     ))
+    self._getUglySide()
 
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QRectF rect)', which
-    is called at the first use.
+    Calls Qt's 'QVariant::QVariant(QRectF rect)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2749,12 +2778,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E6QRectF', self._valueOf(rect),
     ))
+    self._getUglySide()
 
   @overload(QEasingCurve)
   def __init__(self, easing: QEasingCurve) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QEasingCurve
-    &easing)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QEasingCurve &easing)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2770,12 +2800,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK12QEasingCurve',
         self._valueOf(easing),
     ))
+    self._getUglySide()
 
   @overload(QJsonDocument)
   def __init__(self, jsonDocument: QJsonDocument) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const QJsonDocument
-    &jsonDocument)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QJsonDocument &jsonDocument)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2791,12 +2822,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK13QJsonDocument',
         self._valueOf(jsonDocument),
     ))
+    self._getUglySide()
 
   @overload(QPersistentModelIndex)
   def __init__(self, modelIndex: QPersistentModelIndex) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(const
-    QPersistentModelIndex &modelIndex)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(const QPersistentModelIndex &modelIndex)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2812,6 +2844,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1ERK21QPersistentModelIndex',
         self._valueOf(modelIndex),
     ))
+    self._getUglySide()
 
   @overload(NoneType)
   def __init__(self, str: Optional[str]) -> None:
@@ -2835,8 +2868,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   @overload(QLatin1String)
   def __init__(self, string: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QLatin1StringView
-    string)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(QLatin1StringView string)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2852,6 +2885,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1E13QLatin1String',
         self._valueOf(string),
     ))
+    self._getUglySide()
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -2876,8 +2910,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   @overload(QMetaType, object)
   def __init__(self, type: QMetaType, copy: object = None) -> None:
     """
-    Notes what was given, for Qt's 'QVariant::QVariant(QMetaType type, const
-    void *copy)', which is called at the first use.
+    Calls Qt's 'QVariant::QVariant(QMetaType type, const void *copy)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2901,6 +2935,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QVariantC1E9QMetaTypePKv',
         self._valueOf(type), copy[0],
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3169,6 +3204,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN8QVariant8data_ptrEv')
     return QVariant.Private._cuteInside(address, self)
 
+  @staticmethod
+  def canGetTypeFromVariant(*__, **_) -> Never:
+    """
+    Qt's 'QVariant::canGetTypeFromVariant': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QVariant.canGetTypeFromVariant' has no cute function yet. Qt's "
+        "'QVariant::canGetTypeFromVariant': a template: a pattern and no "
+        "single function.")
+
   def emplace(self, *args: Any) -> Any:
     """
     Puts a new value of a class in the place of what the QVariant holds,
@@ -3327,6 +3373,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     return self._findInPlace(cls)
 
   @staticmethod
+  def emplaceImpl(*__, **_) -> Never:
+    """
+    Qt's 'QVariant::emplaceImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QVariant.emplaceImpl' has no cute function yet. Qt's "
+        "'QVariant::emplaceImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
   def fromStdVariant(value: Any) -> QVariant:
     """
     Gives a new QVariant of the value a 'std::variant' of C++ holds, as
@@ -3366,6 +3423,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if value is None:
       return QVariant()
     return QVariant.fromValue(value)
+
+  @staticmethod
+  def fromStdVariantImpl(*__, **_) -> Never:
+    """
+    Qt's 'QVariant::fromStdVariantImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QVariant.fromStdVariantImpl' has no cute function yet. Qt's "
+        "'QVariant::fromStdVariantImpl': a template: a pattern and no "
+        "single function.")
 
   @staticmethod
   def fromValue(value: Any) -> QVariant:
@@ -3477,6 +3545,16 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if cls in self.__number_places__:
       return self.__number_places__[cls].from_address(self.data())
     return cls._cuteInside(self.data(), self)
+
+  @staticmethod
+  def typedData(*__, **_) -> Never:
+    """
+    Qt's 'QVariant::typedData': a template: a pattern and no single function.
+    """
+    raise NotImplementedError(
+        "'QVariant.typedData' has no cute function yet. Qt's "
+        "'QVariant::typedData': a template: a pattern and no single "
+        "function.")
 
   def value(self, cls: Optional[type] = None) -> Any:
     """
@@ -3699,6 +3777,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       infoSpec = """QVariant requires that the type is destructible, and
       a '%s' cannot be removed."""
       raise TypeError(' '.join((infoSpec % metaType.name()).split()))
+
+  @staticmethod
+  def verifySuitableForEmplace(*__, **_) -> Never:
+    """
+    Qt's 'QVariant::verifySuitableForEmplace': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QVariant.verifySuitableForEmplace' has no cute function yet. Qt's "
+        "'QVariant::verifySuitableForEmplace': a template: a pattern and no "
+        "single function.")
 
 
 #  Qt's 'QList<QVariant>': the list of QVariant, which 'QList[QVariant]'

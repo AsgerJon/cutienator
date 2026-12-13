@@ -58,7 +58,9 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPdfLink is created at the first use, not by 'QPdfLink(...)'.
+  - The C++ QPdfLink is created by 'QPdfLink(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -262,8 +264,8 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPdfLink) -> None:
     """
-    Notes what was given, for Qt's 'QPdfLink::QPdfLink(const QPdfLink
-    &other)', which is called at the first use.
+    Calls Qt's 'QPdfLink::QPdfLink(const QPdfLink &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdflink.html#QPdfLink
 
@@ -278,6 +280,7 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN8QPdfLinkC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

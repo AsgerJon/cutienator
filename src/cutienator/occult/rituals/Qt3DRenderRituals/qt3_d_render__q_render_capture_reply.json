@@ -48,6 +48,10 @@
     "ritual_list_meta_type_Qt3DRender__QRenderCaptureReply_ptr": ["address"],
     "ritual_list_meta_sequence_Qt3DRender__QRenderCaptureReply_ptr": [
       "address"
-    ]
+    ],
+    "ritual_take_Qt3DRender_QRenderCaptureReply": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DRender_QRenderCaptureReply": ["address"]
   }
 }

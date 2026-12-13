@@ -559,7 +559,7 @@ class QWebEngineView(QWidget):
   def setContent(
       self,
       data: QByteArray,
-      mimeType: str = '',
+      mimeType: Optional[str] = None,
       baseUrl: Optional[QUrl] = None,
   ) -> None:
     """
@@ -575,9 +575,10 @@ class QWebEngineView(QWidget):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    mimeType : str
+    mimeType : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     baseUrl : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -645,8 +646,8 @@ class QWebEngineView(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QWebEngineView::QWebEngineView(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWebEngineView::QWebEngineView(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebengineview.html#QWebEngineView
 
@@ -674,9 +675,8 @@ class QWebEngineView(QWidget):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineView::QWebEngineView(QWebEngineProfile *profile, QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWebEngineView::QWebEngineView(QWebEngineProfile *profile,
+    QWidget *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebengineview.html#QWebEngineView
 
@@ -708,9 +708,8 @@ class QWebEngineView(QWidget):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineView::QWebEngineView(QWebEnginePage *page, QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QWebEngineView::QWebEngineView(QWebEnginePage *page, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebengineview.html#QWebEngineView
 

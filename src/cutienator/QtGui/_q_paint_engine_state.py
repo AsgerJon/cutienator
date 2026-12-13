@@ -80,6 +80,7 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintEngineState'
+
   #  An eldritch class (written by hand on 2026-12-13, the ledger's P4): a
   #  program may use a QPaintEngineState and may not make one. Qt's QPainter
   #  alone makes them, and hands them to a paint engine. Qt reads one a
@@ -483,9 +484,8 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPaintEngineState) -> None:
     """
-    Notes what was given, for Qt's
-    'QPaintEngineState::QPaintEngineState(const QPaintEngineState &other)',
-    which is called at the first use.
+    Calls Qt's 'QPaintEngineState::QPaintEngineState(const QPaintEngineState
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpaintenginestate.html#QPaintEngineState
@@ -501,6 +501,7 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPaintEngineState, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QPaintEngineStateC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -67,8 +67,9 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWebEngineUrlScheme is created at the first use, not by
-    'QWebEngineUrlScheme(...)'.
+  - The C++ QWebEngineUrlScheme is created by 'QWebEngineUrlScheme(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -457,9 +458,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, name: QByteArray) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineUrlScheme::QWebEngineUrlScheme(const QByteArray &name)', which
-    is called at the first use.
+    Calls Qt's 'QWebEngineUrlScheme::QWebEngineUrlScheme(const QByteArray
+    &name)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineurlscheme.html#QWebEngineUrlScheme
@@ -476,13 +476,14 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
         'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1ERK10QByteArray',
         self._valueOf(name),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, that: QWebEngineUrlScheme) -> None:
     """
-    Notes what was given, for Qt's
-    'QWebEngineUrlScheme::QWebEngineUrlScheme(const QWebEngineUrlScheme
-    &that)', which is called at the first use.
+    Calls Qt's 'QWebEngineUrlScheme::QWebEngineUrlScheme(const
+    QWebEngineUrlScheme &that)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineurlscheme.html#QWebEngineUrlScheme
@@ -500,6 +501,7 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
         'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1ERKS_',
         self._valueOf(that),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,8 +108,8 @@ class QMessageBox(QDialog):
   What to expect
   --------------
 
-  - The C++ QMessageBox is created at the first use, not by
-    'QMessageBox(...)'.
+  - The C++ QMessageBox is created by 'QMessageBox(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -377,8 +377,8 @@ class QMessageBox(QDialog):
       title: str,
       text: str,
       button0Text: str,
-      button1Text: str = '',
-      button2Text: str = '',
+      button1Text: Optional[str] = None,
+      button2Text: Optional[str] = None,
       defaultButtonNumber: int = 0,
       escapeButtonNumber: int = -1,
   ) -> int:
@@ -406,13 +406,15 @@ class QMessageBox(QDialog):
     button0Text : str
       Passed on as it is: a QString is made of it for the call.
 
-    button1Text : str
+    button1Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    button2Text : str
+    button2Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     defaultButtonNumber : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -560,8 +562,8 @@ class QMessageBox(QDialog):
       title: str,
       text: str,
       button0Text: str,
-      button1Text: str = '',
-      button2Text: str = '',
+      button1Text: Optional[str] = None,
+      button2Text: Optional[str] = None,
       defaultButtonNumber: int = 0,
       escapeButtonNumber: int = -1,
   ) -> int:
@@ -589,13 +591,15 @@ class QMessageBox(QDialog):
     button0Text : str
       Passed on as it is: a QString is made of it for the call.
 
-    button1Text : str
+    button1Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    button2Text : str
+    button2Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     defaultButtonNumber : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -740,8 +744,8 @@ class QMessageBox(QDialog):
       title: str,
       text: str,
       button0Text: str,
-      button1Text: str = '',
-      button2Text: str = '',
+      button1Text: Optional[str] = None,
+      button2Text: Optional[str] = None,
       defaultButtonNumber: int = 0,
       escapeButtonNumber: int = -1,
   ) -> int:
@@ -769,13 +773,15 @@ class QMessageBox(QDialog):
     button0Text : str
       Passed on as it is: a QString is made of it for the call.
 
-    button1Text : str
+    button1Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    button2Text : str
+    button2Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     defaultButtonNumber : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -920,8 +926,8 @@ class QMessageBox(QDialog):
       title: str,
       text: str,
       button0Text: str,
-      button1Text: str = '',
-      button2Text: str = '',
+      button1Text: Optional[str] = None,
+      button2Text: Optional[str] = None,
       defaultButtonNumber: int = 0,
       escapeButtonNumber: int = -1,
   ) -> int:
@@ -949,13 +955,15 @@ class QMessageBox(QDialog):
     button0Text : str
       Passed on as it is: a QString is made of it for the call.
 
-    button1Text : str
+    button1Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    button2Text : str
+    button2Text : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     defaultButtonNumber : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -1009,7 +1017,10 @@ class QMessageBox(QDialog):
   @overload(NoneType)
   @overload(QWidget, str)
   @overload(NoneType, str)
-  def aboutQt(parent: Optional[QWidget], title: str = '') -> None:
+  def aboutQt(
+      parent: Optional[QWidget],
+      title: Optional[str] = None,
+  ) -> None:
     """
     Calls Qt's 'void QMessageBox::aboutQt(QWidget *parent, const QString
     &title)'.
@@ -1023,9 +1034,10 @@ class QMessageBox(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    title : str
+    title : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QMessageBox::aboutQt(QWidget *parent, const QString &title)
     Rituals.callFrom(
@@ -1860,8 +1872,8 @@ class QMessageBox(QDialog):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QMessageBox::QMessageBox(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QMessageBox::QMessageBox(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmessagebox.html#QMessageBox
 
@@ -1896,9 +1908,9 @@ class QMessageBox(QDialog):
           Qt.WindowFlags.MSWindowsFixedSizeDialogHint),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMessageBox::QMessageBox(Icon icon, const
-    QString &title, const QString &text, StandardButtons buttons, QWidget
-    *parent, Qt::WindowFlags flags)', which is called at the first use.
+    Calls Qt's 'QMessageBox::QMessageBox(Icon icon, const QString &title,
+    const QString &text, StandardButtons buttons, QWidget *parent,
+    Qt::WindowFlags flags)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmessagebox.html#QMessageBox
 
@@ -1956,10 +1968,9 @@ class QMessageBox(QDialog):
           Qt.WindowFlags.MSWindowsFixedSizeDialogHint),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QMessageBox::QMessageBox(const QString
-    &title, const QString &text, Icon icon, int button0, int button1, int
-    button2, QWidget *parent, Qt::WindowFlags f)', which is called at the
-    first use.
+    Calls Qt's 'QMessageBox::QMessageBox(const QString &title, const QString
+    &text, Icon icon, int button0, int button1, int button2, QWidget *parent,
+    Qt::WindowFlags f)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qmessagebox.html#QMessageBox
 

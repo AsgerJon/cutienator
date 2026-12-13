@@ -401,8 +401,8 @@ class QTextFrame(QTextObject):
     @overload(THIS)
     def __init__(self, other: QTextFrame.iterator) -> None:
       """
-      Notes what was given, for Qt's 'QTextFrame::iterator::iterator(const
-      QTextFrame::iterator &other)', which is called at the first use.
+      Calls Qt's 'QTextFrame::iterator::iterator(const QTextFrame::iterator
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qtextframe-iterator.html#iterator
@@ -419,6 +419,7 @@ class QTextFrame(QTextObject):
           'QtGui', 'ritual_ZN10QTextFrame8iteratorC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -735,14 +736,6 @@ class QTextFrame(QTextObject):
         self._addressOf(data),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def __iter__(self) -> QTextFrame.iterator:
     """
     Gives an iterator standing at the first of what the frame holds, as
@@ -781,6 +774,14 @@ class QTextFrame(QTextObject):
     return iter(children)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -788,8 +789,8 @@ class QTextFrame(QTextObject):
   @overload(NoneType)
   def __init__(self, doc: Optional[QTextDocument]) -> None:
     """
-    Notes what was given, for Qt's 'QTextFrame::QTextFrame(QTextDocument
-    *doc)', which is called at the first use.
+    Calls Qt's 'QTextFrame::QTextFrame(QTextDocument *doc)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextframe.html#QTextFrame
 

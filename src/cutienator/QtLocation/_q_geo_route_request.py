@@ -72,8 +72,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGeoRouteRequest is created at the first use, not by
-    'QGeoRouteRequest(...)'.
+  - The C++ QGeoRouteRequest is created by 'QGeoRouteRequest(...)' at once,
+    as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -717,8 +717,9 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
       waypoints: Optional[QList[QGeoCoordinate]] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRouteRequest::QGeoRouteRequest(const
-    QList<QGeoCoordinate> &waypoints)', which is called at the first use.
+    Calls Qt's 'QGeoRouteRequest::QGeoRouteRequest(const
+    QList<QGeoCoordinate> &waypoints)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeorouterequest.html#QGeoRouteRequest
@@ -742,6 +743,7 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QGeoRouteRequestC1ERK5QListI14QGeoCoordinateE',
         self._valueOf(waypoints),
     ))
+    self._getUglySide()
 
   @overload(QGeoCoordinate, QGeoCoordinate)
   def __init__(
@@ -750,9 +752,9 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
       destination: QGeoCoordinate,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRouteRequest::QGeoRouteRequest(const
-    QGeoCoordinate &origin, const QGeoCoordinate &destination)', which is
-    called at the first use.
+    Calls Qt's 'QGeoRouteRequest::QGeoRouteRequest(const QGeoCoordinate
+    &origin, const QGeoCoordinate &destination)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeorouterequest.html#QGeoRouteRequest
@@ -774,12 +776,13 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
         'QtLocation', 'ritual_ZN16QGeoRouteRequestC1ERK14QGeoCoordinateS2_',
         self._valueOf(origin), self._valueOf(destination),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteRequest) -> None:
     """
-    Notes what was given, for Qt's 'QGeoRouteRequest::QGeoRouteRequest(const
-    QGeoRouteRequest &other)', which is called at the first use.
+    Calls Qt's 'QGeoRouteRequest::QGeoRouteRequest(const QGeoRouteRequest
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeorouterequest.html#QGeoRouteRequest
@@ -796,6 +799,7 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
         'QtLocation', 'ritual_ZN16QGeoRouteRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -111,8 +111,8 @@ class QOpcUaClient(QObject):
   What to expect
   --------------
 
-  - The C++ QOpcUaClient is created at the first use, not by
-    'QOpcUaClient(...)'.
+  - The C++ QOpcUaClient is created by 'QOpcUaClient(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C

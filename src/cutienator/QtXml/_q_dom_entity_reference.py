@@ -53,8 +53,9 @@ class QDomEntityReference(QDomNode):
   What to expect
   --------------
 
-  - The C++ QDomEntityReference is created at the first use, not by
-    'QDomEntityReference(...)'.
+  - The C++ QDomEntityReference is created by 'QDomEntityReference(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -158,9 +159,9 @@ class QDomEntityReference(QDomNode):
   @overload(THIS)
   def __init__(self, entityReference: QDomEntityReference) -> None:
     """
-    Notes what was given, for Qt's
-    'QDomEntityReference::QDomEntityReference(const QDomEntityReference
-    &entityReference)', which is called at the first use.
+    Calls Qt's 'QDomEntityReference::QDomEntityReference(const
+    QDomEntityReference &entityReference)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdomentityreference.html#QDomEntityReference
@@ -178,6 +179,7 @@ class QDomEntityReference(QDomNode):
         'QtXml', 'ritual_ZN19QDomEntityReferenceC1ERKS_',
         self._valueOf(entityReference),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

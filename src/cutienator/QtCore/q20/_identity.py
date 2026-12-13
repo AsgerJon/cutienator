@@ -45,8 +45,9 @@ class identity(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ q20::identity is created at the first use, not by
-    'q20::identity(...)'.
+  - The C++ q20::identity is created by 'q20::identity(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -85,8 +86,10 @@ class identity(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ q20::identity::is_transparent is created at the first use, not
-      by 'q20::identity::is_transparent(...)'.
+    - The C++ q20::identity::is_transparent is created by
+      'q20::identity::is_transparent(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -171,10 +174,9 @@ class identity(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: identity.is_transparent) -> None:
       """
-      Notes what was given, for Qt's
-      'q20::identity::is_transparent::is_transparent(const
-      q20::identity::is_transparent &other)', which is called at the first
-      use.
+      Calls Qt's 'q20::identity::is_transparent::is_transparent(const
+      q20::identity::is_transparent &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/q20-identity-is_transparent.html#is_transparent
@@ -192,6 +194,7 @@ class identity(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN3q208identity14is_transparentC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,8 +288,8 @@ class identity(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: identity) -> None:
     """
-    Notes what was given, for Qt's 'q20::identity::identity(const
-    q20::identity &other)', which is called at the first use.
+    Calls Qt's 'q20::identity::identity(const q20::identity &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/q20-identity.html#identity
 
@@ -301,6 +304,7 @@ class identity(CuteMixin, metaclass=MetaCute):
     self._noteCreation(identity, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN3q208identityC1ERKS0_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -26,6 +26,7 @@ NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Optional
+
   from . import QDBusConnection, QDBusMessage
 
 
@@ -238,8 +239,8 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QDBusContext) -> None:
     """
-    Notes what was given, for Qt's 'QDBusContext::QDBusContext(const
-    QDBusContext &other)', which is called at the first use.
+    Calls Qt's 'QDBusContext::QDBusContext(const QDBusContext &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbuscontext.html#QDBusContext
 
@@ -254,6 +255,7 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusContext, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN12QDBusContextC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   def _servedCall(self, name: str) -> Any:
     """

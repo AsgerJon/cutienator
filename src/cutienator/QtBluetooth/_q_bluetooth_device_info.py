@@ -69,8 +69,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QBluetoothDeviceInfo is created at the first use, not by
-    'QBluetoothDeviceInfo(...)'.
+  - The C++ QBluetoothDeviceInfo is created by 'QBluetoothDeviceInfo(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -946,10 +947,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
       classOfDevice: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothDeviceInfo::QBluetoothDeviceInfo(const QBluetoothAddress
-    &address, const QString &name, quint32 classOfDevice)', which is called
-    at the first use.
+    Calls Qt's 'QBluetoothDeviceInfo::QBluetoothDeviceInfo(const
+    QBluetoothAddress &address, const QString &name, quint32 classOfDevice)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#QBluetoothDeviceInfo
@@ -974,6 +974,7 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QBluetoothDeviceInfoC1ERK17QBluetoothAddressRK7QStringj',
         self._valueOf(address), name, classOfDevice,
     ))
+    self._getUglySide()
 
   @overload(QBluetoothUuid, str, int)
   def __init__(
@@ -983,10 +984,9 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
       classOfDevice: int,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothDeviceInfo::QBluetoothDeviceInfo(const QBluetoothUuid &uuid,
-    const QString &name, quint32 classOfDevice)', which is called at the
-    first use.
+    Calls Qt's 'QBluetoothDeviceInfo::QBluetoothDeviceInfo(const
+    QBluetoothUuid &uuid, const QString &name, quint32 classOfDevice)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#QBluetoothDeviceInfo
@@ -1011,13 +1011,14 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QBluetoothDeviceInfoC1ERK14QBluetoothUuidRK7QStringj',
         self._valueOf(uuid), name, classOfDevice,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QBluetoothDeviceInfo) -> None:
     """
-    Notes what was given, for Qt's
-    'QBluetoothDeviceInfo::QBluetoothDeviceInfo(const QBluetoothDeviceInfo
-    &other)', which is called at the first use.
+    Calls Qt's 'QBluetoothDeviceInfo::QBluetoothDeviceInfo(const
+    QBluetoothDeviceInfo &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#QBluetoothDeviceInfo
@@ -1035,6 +1036,7 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
         'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfoC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

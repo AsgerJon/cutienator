@@ -76,8 +76,8 @@ class QRubberBand(QWidget):
   What to expect
   --------------
 
-  - The C++ QRubberBand is created at the first use, not by
-    'QRubberBand(...)'.
+  - The C++ QRubberBand is created by 'QRubberBand(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -288,8 +288,8 @@ class QRubberBand(QWidget):
   @overload(Shape, NoneType)
   def __init__(self, s: Shape, p: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QRubberBand::QRubberBand(Shape a0,
-    QWidget *a1)', which is called at the first use.
+    Calls Qt's 'QRubberBand::QRubberBand(Shape a0, QWidget *a1)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qrubberband.html#QRubberBand
 

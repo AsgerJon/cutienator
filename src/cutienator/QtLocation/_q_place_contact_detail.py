@@ -57,8 +57,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPlaceContactDetail is created at the first use, not by
-    'QPlaceContactDetail(...)'.
+  - The C++ QPlaceContactDetail is created by 'QPlaceContactDetail(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -273,9 +274,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPlaceContactDetail) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlaceContactDetail::QPlaceContactDetail(const QPlaceContactDetail
-    &other)', which is called at the first use.
+    Calls Qt's 'QPlaceContactDetail::QPlaceContactDetail(const
+    QPlaceContactDetail &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplacecontactdetail.html#QPlaceContactDetail
@@ -293,6 +294,7 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
         'QtLocation', 'ritual_ZN19QPlaceContactDetailC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

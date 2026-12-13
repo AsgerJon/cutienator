@@ -76,8 +76,8 @@ class QTabletEvent(QSinglePointEvent):
   What to expect
   --------------
 
-  - The C++ QTabletEvent is created at the first use, not by
-    'QTabletEvent(...)'.
+  - The C++ QTabletEvent is created by 'QTabletEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -443,8 +443,8 @@ class QTabletEvent(QSinglePointEvent):
   @overload(THIS)
   def __init__(self, a0: QTabletEvent) -> None:
     """
-    Notes what was given, for Qt's 'QTabletEvent::QTabletEvent(const
-    QTabletEvent &a0)', which is called at the first use.
+    Calls Qt's 'QTabletEvent::QTabletEvent(const QTabletEvent &a0)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtabletevent.html#QTabletEvent
 
@@ -459,6 +459,7 @@ class QTabletEvent(QSinglePointEvent):
     self._noteCreation(QTabletEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QTabletEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       QEvent.Type, QPointingDevice, QPointF, QPointF, float, float, float,
@@ -486,11 +487,12 @@ class QTabletEvent(QSinglePointEvent):
       buttons: Qt.MouseButtons,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QTabletEvent::QTabletEvent(Type t, const
-    QPointingDevice *device, const QPointF &pos, const QPointF &globalPos,
-    qreal pressure, float xTilt, float yTilt, float tangentialPressure, qreal
-    rotation, float z, Qt::KeyboardModifiers keyState, Qt::MouseButton
-    button, Qt::MouseButtons buttons)', which is called at the first use.
+    Calls Qt's 'QTabletEvent::QTabletEvent(Type t, const QPointingDevice
+    *device, const QPointF &pos, const QPointF &globalPos, qreal pressure,
+    float xTilt, float yTilt, float tangentialPressure, qreal rotation, float
+    z, Qt::KeyboardModifiers keyState, Qt::MouseButton button,
+    Qt::MouseButtons buttons)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtabletevent.html#QTabletEvent
 
@@ -553,6 +555,7 @@ class QTabletEvent(QSinglePointEvent):
         self._valueOf(globalPos), pressure, xTilt, yTilt, tangentialPressure,
         rotation, z, keyState.value, button.value, buttons.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

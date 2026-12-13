@@ -289,8 +289,8 @@ class QTaskTree(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QtTaskTree::QTaskTree::QTaskTree()',
-    which is called at the first use.
+    Calls Qt's 'QtTaskTree::QTaskTree::QTaskTree()' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qtasktree.html#QTaskTree
@@ -304,8 +304,8 @@ class QTaskTree(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QtTaskTree::QTaskTree::QTaskTree(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::QTaskTree::QTaskTree(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qtasktree.html#QTaskTree
@@ -332,8 +332,8 @@ class QTaskTree(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QtTaskTree::QTaskTree::QTaskTree(const
-    Group &recipe, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QtTaskTree::QTaskTree::QTaskTree(const Group &recipe, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qttasktree-qtasktree.html#QTaskTree
@@ -608,3 +608,14 @@ class QTaskTree(QObject):
         "'QtTaskTree::QTaskTree::onStorageSetup<StorageStruct, Handler>' "
         "takes a 'QtTaskTree::Storage<StorageStruct>', a class template no "
         "cute class stands for yet; see the docstring.")
+
+  @staticmethod
+  def wrapHandler(*__, **_) -> Never:
+    """
+    Qt's 'QtTaskTree::QTaskTree::wrapHandler': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QtTaskTree.QTaskTree.wrapHandler' has no cute function yet. Qt's "
+        "'QtTaskTree::QTaskTree::wrapHandler': a template: a pattern and no "
+        "single function.")

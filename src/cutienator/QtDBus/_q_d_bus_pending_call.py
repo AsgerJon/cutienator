@@ -63,8 +63,8 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QDBusPendingCall is created at the first use, not by
-    'QDBusPendingCall(...)'.
+  - The C++ QDBusPendingCall is created by 'QDBusPendingCall(...)' at once,
+    as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -268,8 +268,8 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QDBusPendingCall) -> None:
     """
-    Notes what was given, for Qt's 'QDBusPendingCall::QDBusPendingCall(const
-    QDBusPendingCall &other)', which is called at the first use.
+    Calls Qt's 'QDBusPendingCall::QDBusPendingCall(const QDBusPendingCall
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdbuspendingcall.html#QDBusPendingCall
@@ -286,6 +286,7 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
         'QtDBus', 'ritual_ZN16QDBusPendingCallC1ERKS_',
         self._valueOf(other, 'QDBusPendingCall'),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -68,8 +68,9 @@ class QBluetoothUuid(QUuid):
   What to expect
   --------------
 
-  - The C++ QBluetoothUuid is created at the first use, not by
-    'QBluetoothUuid(...)'.
+  - The C++ QBluetoothUuid is created by 'QBluetoothUuid(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -828,8 +829,8 @@ class QBluetoothUuid(QUuid):
   @overload(THIS)
   def __init__(self, uuid: QBluetoothUuid) -> None:
     """
-    Notes what was given, for Qt's 'QBluetoothUuid::QBluetoothUuid(const
-    QBluetoothUuid &uuid)', which is called at the first use.
+    Calls Qt's 'QBluetoothUuid::QBluetoothUuid(const QBluetoothUuid &uuid)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbluetoothuuid.html#QBluetoothUuid
 
@@ -845,12 +846,13 @@ class QBluetoothUuid(QUuid):
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ERKS_',
         self._valueOf(uuid),
     ))
+    self._getUglySide()
 
   @overload(QUuid)
   def __init__(self, uuid: QUuid) -> None:
     """
-    Notes what was given, for Qt's 'QBluetoothUuid::QBluetoothUuid(const
-    QUuid &uuid)', which is called at the first use.
+    Calls Qt's 'QBluetoothUuid::QBluetoothUuid(const QUuid &uuid)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbluetoothuuid.html#QBluetoothUuid
 
@@ -865,6 +867,7 @@ class QBluetoothUuid(QUuid):
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ERK5QUuid',
         self._valueOf(uuid),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

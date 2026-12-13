@@ -357,8 +357,8 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaArgument) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaArgument::QOpcUaArgument(const
-    QOpcUaArgument &rhs)', which is called at the first use.
+    Calls Qt's 'QOpcUaArgument::QOpcUaArgument(const QOpcUaArgument &rhs)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaargument.html#QOpcUaArgument
 
@@ -373,6 +373,7 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaArgument, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN14QOpcUaArgumentC1ERKS_', self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   @overload(str, str, int, QList['quint32'], QOpcUaLocalizedText)
   def __init__(
@@ -384,10 +385,10 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
       description: QOpcUaLocalizedText,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaArgument::QOpcUaArgument(const
-    QString &name, const QString &dataTypeId, qint32 valueRank, const
-    QList<quint32> &arrayDimensions, const QOpcUaLocalizedText
-    &description)', which is called at the first use.
+    Calls Qt's 'QOpcUaArgument::QOpcUaArgument(const QString &name, const
+    QString &dataTypeId, qint32 valueRank, const QList<quint32>
+    &arrayDimensions, const QOpcUaLocalizedText &description)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaargument.html#QOpcUaArgument
 
@@ -422,6 +423,7 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
         name, dataTypeId, valueRank, self._valueOf(arrayDimensions),
         self._valueOf(description),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

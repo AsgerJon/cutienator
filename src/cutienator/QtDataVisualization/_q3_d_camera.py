@@ -74,7 +74,8 @@ class Q3DCamera(Q3DObject):
   What to expect
   --------------
 
-  - The C++ Q3DCamera is created at the first use, not by 'Q3DCamera(...)'.
+  - The C++ Q3DCamera is created by 'Q3DCamera(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -520,8 +521,8 @@ class Q3DCamera(Q3DObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'Q3DCamera::Q3DCamera(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'Q3DCamera::Q3DCamera(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/q3dcamera.html#Q3DCamera
 

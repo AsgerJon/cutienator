@@ -41,8 +41,9 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTextFrameLayoutData is created at the first use, not by
-    'QTextFrameLayoutData(...)'.
+  - The C++ QTextFrameLayoutData is created by 'QTextFrameLayoutData(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -127,9 +128,9 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QTextFrameLayoutData) -> None:
     """
-    Notes what was given, for Qt's
-    'QTextFrameLayoutData::QTextFrameLayoutData(const QTextFrameLayoutData
-    &other)', which is called at the first use.
+    Calls Qt's 'QTextFrameLayoutData::QTextFrameLayoutData(const
+    QTextFrameLayoutData &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtextframelayoutdata.html#QTextFrameLayoutData
@@ -147,6 +148,7 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN20QTextFrameLayoutDataC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

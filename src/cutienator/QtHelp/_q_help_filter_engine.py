@@ -69,8 +69,8 @@ class QHelpFilterEngine(QObject):
   What to expect
   --------------
 
-  - The C++ QHelpFilterEngine is created at the first use, not by
-    'QHelpFilterEngine(...)'.
+  - The C++ QHelpFilterEngine is created by 'QHelpFilterEngine(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -467,9 +467,8 @@ class QHelpFilterEngine(QObject):
   @overload(NoneType)
   def __init__(self, helpEngine: Optional[QHelpEngineCore]) -> None:
     """
-    Notes what was given, for Qt's
-    'QHelpFilterEngine::QHelpFilterEngine(QHelpEngineCore *helpEngine)',
-    which is called at the first use.
+    Calls Qt's 'QHelpFilterEngine::QHelpFilterEngine(QHelpEngineCore
+    *helpEngine)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhelpfilterengine.html#QHelpFilterEngine

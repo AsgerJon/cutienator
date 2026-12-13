@@ -217,9 +217,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool operator==(const QLatin1Char &lhs, const char &rhs)
+    if len(rhs) != 1:
+      raise ValueError("'rhs' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -267,9 +269,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool operator!=(const QLatin1Char &lhs, const char &rhs)
+    if len(rhs) != 1:
+      raise ValueError("'rhs' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -317,9 +321,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool operator<(const QLatin1Char &lhs, const char &rhs)
+    if len(rhs) != 1:
+      raise ValueError("'rhs' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -367,9 +373,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool operator>(const QLatin1Char &lhs, const char &rhs)
+    if len(rhs) != 1:
+      raise ValueError("'rhs' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -417,9 +425,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool operator<=(const QLatin1Char &lhs, const char &rhs)
+    if len(rhs) != 1:
+      raise ValueError("'rhs' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -467,9 +477,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  bool operator>=(const QLatin1Char &lhs, const char &rhs)
+    if len(rhs) != 1:
+      raise ValueError("'rhs' takes a 'str' of one letter.")
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -501,9 +513,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it.
+      for it. Other text is refused with ValueError.
     """
     #  QLatin1Char::QLatin1Char(char c)
+    if len(c) != 1:
+      raise ValueError("'c' takes a 'str' of one letter.")
     self._noteCreation(QLatin1Char, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QLatin1CharC1Ec', c.encode('latin-1'),
     ))
@@ -511,8 +525,8 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QLatin1Char) -> None:
     """
-    Notes what was given, for Qt's 'QLatin1Char::QLatin1Char(const
-    QLatin1Char &other)', which is called at the first use.
+    Calls Qt's 'QLatin1Char::QLatin1Char(const QLatin1Char &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#QLatin1Char
 
@@ -527,6 +541,7 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLatin1Char, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QLatin1CharC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

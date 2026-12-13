@@ -67,8 +67,8 @@ class QPieLegendMarker(QLegendMarker):
   What to expect
   --------------
 
-  - The C++ QPieLegendMarker is created at the first use, not by
-    'QPieLegendMarker(...)'.
+  - The C++ QPieLegendMarker is created by 'QPieLegendMarker(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -220,9 +220,9 @@ class QPieLegendMarker(QLegendMarker):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPieLegendMarker::QPieLegendMarker(QPieSeries *series, QPieSlice *slice,
-    QLegend *legend, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QPieLegendMarker::QPieLegendMarker(QPieSeries *series,
+    QPieSlice *slice, QLegend *legend, QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpielegendmarker.html#QPieLegendMarker

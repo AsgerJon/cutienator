@@ -54,8 +54,10 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
   What to expect
   --------------
 
-  - The C++ QOpcUaX509ExtensionBasicConstraints is created at the first use,
-    not by 'QOpcUaX509ExtensionBasicConstraints(...)'.
+  - The C++ QOpcUaX509ExtensionBasicConstraints is created by
+    'QOpcUaX509ExtensionBasicConstraints(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -238,10 +240,10 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509ExtensionBasicConstraints) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaX509ExtensionBasicConstraints::
+    Calls Qt's 'QOpcUaX509ExtensionBasicConstraints::
     QOpcUaX509ExtensionBasicConstraints(const
-    QOpcUaX509ExtensionBasicConstraints &a0)', which is called at the first
-    use.
+    QOpcUaX509ExtensionBasicConstraints &a0)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuax509extensionbasicconstraints.html
@@ -262,6 +264,7 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
             'ritual_ZN35QOpcUaX509ExtensionBasicConstraintsC1ERKS_',
             self._valueOf(rhs),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

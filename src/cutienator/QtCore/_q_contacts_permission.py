@@ -56,8 +56,9 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QContactsPermission is created at the first use, not by
-    'QContactsPermission(...)'.
+  - The C++ QContactsPermission is created by 'QContactsPermission(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -194,9 +195,9 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QContactsPermission) -> None:
     """
-    Notes what was given, for Qt's
-    'QContactsPermission::QContactsPermission(const QContactsPermission
-    &other)', which is called at the first use.
+    Calls Qt's 'QContactsPermission::QContactsPermission(const
+    QContactsPermission &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcontactspermission.html#QContactsPermission
@@ -214,6 +215,7 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN19QContactsPermissionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

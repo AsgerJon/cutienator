@@ -70,8 +70,8 @@ class QRadioButton(QAbstractButton):
   What to expect
   --------------
 
-  - The C++ QRadioButton is created at the first use, not by
-    'QRadioButton(...)'.
+  - The C++ QRadioButton is created by 'QRadioButton(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -268,8 +268,8 @@ class QRadioButton(QAbstractButton):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QRadioButton::QRadioButton(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QRadioButton::QRadioButton(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qradiobutton.html#QRadioButton
 
@@ -291,8 +291,8 @@ class QRadioButton(QAbstractButton):
   @overload(str, NoneType)
   def __init__(self, text: str, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QRadioButton::QRadioButton(const QString
-    &text, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QRadioButton::QRadioButton(const QString &text, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qradiobutton.html#QRadioButton
 

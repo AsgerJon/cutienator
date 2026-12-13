@@ -61,8 +61,9 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaEnumDefinition is created at the first use, not by
-    'QOpcUaEnumDefinition(...)'.
+  - The C++ QOpcUaEnumDefinition is created by 'QOpcUaEnumDefinition(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -253,9 +254,9 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaEnumDefinition) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaEnumDefinition::QOpcUaEnumDefinition(const QOpcUaEnumDefinition
-    &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaEnumDefinition::QOpcUaEnumDefinition(const
+    QOpcUaEnumDefinition &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaenumdefinition.html#QOpcUaEnumDefinition
@@ -273,6 +274,7 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN20QOpcUaEnumDefinitionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

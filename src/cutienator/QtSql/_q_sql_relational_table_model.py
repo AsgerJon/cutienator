@@ -73,8 +73,8 @@ class QSqlRelationalTableModel(QSqlTableModel):
   What to expect
   --------------
 
-  - The C++ QSqlRelationalTableModel is created at the first use, not by
-    'QSqlRelationalTableModel(...)'.
+  - The C++ QSqlRelationalTableModel is created by
+    'QSqlRelationalTableModel(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -489,9 +489,9 @@ class QSqlRelationalTableModel(QSqlTableModel):
       db: Optional[QSqlDatabase] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QSqlRelationalTableModel::QSqlRelationalTableModel(QObject *parent,
-    const QSqlDatabase &db)', which is called at the first use.
+    Calls Qt's 'QSqlRelationalTableModel::QSqlRelationalTableModel(QObject
+    *parent, const QSqlDatabase &db)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsqlrelationaltablemodel.html

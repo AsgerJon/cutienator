@@ -75,8 +75,9 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPlaceSearchRequest is created at the first use, not by
-    'QPlaceSearchRequest(...)'.
+  - The C++ QPlaceSearchRequest is created by 'QPlaceSearchRequest(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -583,9 +584,9 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPlaceSearchRequest) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlaceSearchRequest::QPlaceSearchRequest(const QPlaceSearchRequest
-    &other)', which is called at the first use.
+    Calls Qt's 'QPlaceSearchRequest::QPlaceSearchRequest(const
+    QPlaceSearchRequest &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplacesearchrequest.html#QPlaceSearchRequest
@@ -603,6 +604,7 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
         'QtLocation', 'ritual_ZN19QPlaceSearchRequestC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

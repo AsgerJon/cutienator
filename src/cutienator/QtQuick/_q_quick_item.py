@@ -261,8 +261,10 @@ class QQuickItem(QObject, QQmlParserStatus):
     What to expect
     --------------
 
-    - The C++ QQuickItem::ItemChangeData is created at the first use, not by
-      'QQuickItem::ItemChangeData(...)'.
+    - The C++ QQuickItem::ItemChangeData is created by
+      'QQuickItem::ItemChangeData(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -460,9 +462,8 @@ class QQuickItem(QObject, QQmlParserStatus):
     @overload(NoneType)
     def __init__(self, v: Optional[QQuickItem]) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuickItem::ItemChangeData::ItemChangeData(QQuickItem *v)', which is
-      called at the first use.
+      Calls Qt's 'QQuickItem::ItemChangeData::ItemChangeData(QQuickItem *v)'
+      at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickitem-itemchangedata.html#ItemChangeData
@@ -479,13 +480,13 @@ class QQuickItem(QObject, QQmlParserStatus):
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1EPS_',
           self._addressOf(v),
       ))
+      self._getUglySide()
 
     @overload(QQuickWindow)
     def __init__(self, v: Optional[QQuickWindow]) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuickItem::ItemChangeData::ItemChangeData(QQuickWindow *v)', which is
-      called at the first use.
+      Calls Qt's 'QQuickItem::ItemChangeData::ItemChangeData(QQuickWindow
+      *v)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickitem-itemchangedata.html#ItemChangeData
@@ -503,6 +504,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_ZN10QQuickItem14ItemChangeDataC1EP12QQuickWindow',
           self._addressOf(v),
       ))
+      self._getUglySide()
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -549,9 +551,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     @overload(THIS)
     def __init__(self, other: QQuickItem.ItemChangeData) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuickItem::ItemChangeData::ItemChangeData(const
-      QQuickItem::ItemChangeData &other)', which is called at the first use.
+      Calls Qt's 'QQuickItem::ItemChangeData::ItemChangeData(const
+      QQuickItem::ItemChangeData &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickitem-itemchangedata.html#ItemChangeData
@@ -569,6 +571,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,8 +626,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     What to expect
     --------------
 
-    - The C++ QQuickItem::UpdatePaintNodeData is created at the first use,
-      not by 'QQuickItem::UpdatePaintNodeData(...)'.
+    - The C++ QQuickItem::UpdatePaintNodeData is created by
+      'QQuickItem::UpdatePaintNodeData(...)' at once, as C++ creates it: Qt
+      reads what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -734,10 +738,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     @overload(THIS)
     def __init__(self, other: QQuickItem.UpdatePaintNodeData) -> None:
       """
-      Notes what was given, for Qt's
-      'QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData(const
-      QQuickItem::UpdatePaintNodeData &other)', which is called at the first
-      use.
+      Calls Qt's 'QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData(const
+      QQuickItem::UpdatePaintNodeData &other)' at once, as C++ does: Qt reads
+      what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qquickitem-updatepaintnodedata.html
@@ -757,6 +760,7 @@ class QQuickItem(QObject, QQmlParserStatus):
               'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3194,8 +3198,8 @@ class QQuickItem(QObject, QQmlParserStatus):
   @overload(NoneType)
   def __init__(self, parent: Optional[QQuickItem] = None) -> None:
     """
-    Notes what was given, for Qt's 'QQuickItem::QQuickItem(QQuickItem
-    *parent)', which is called at the first use.
+    Calls Qt's 'QQuickItem::QQuickItem(QQuickItem *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#QQuickItem
 

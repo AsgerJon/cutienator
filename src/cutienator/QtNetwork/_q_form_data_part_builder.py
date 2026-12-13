@@ -64,8 +64,9 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QFormDataPartBuilder is created at the first use, not by
-    'QFormDataPartBuilder(...)'.
+  - The C++ QFormDataPartBuilder is created by 'QFormDataPartBuilder(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -114,8 +115,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   def setBody(
       self,
       data: QByteArrayView,
-      fileName: str = '',
-      mimeType: str = '',
+      fileName: Optional[str] = None,
+      mimeType: Optional[str] = None,
   ) -> QFormDataPartBuilder:
     """
     Calls Qt's 'QFormDataPartBuilder
@@ -131,13 +132,15 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
       Python's own.
 
-    fileName : str
+    fileName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    mimeType : str
+    mimeType : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -164,8 +167,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   def setBodyDevice(
       self,
       body: Optional[QIODevice],
-      fileName: str = '',
-      mimeType: str = '',
+      fileName: Optional[str] = None,
+      mimeType: Optional[str] = None,
   ) -> QFormDataPartBuilder:
     """
     Calls Qt's 'QFormDataPartBuilder
@@ -182,13 +185,15 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    fileName : str
+    fileName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    mimeType : str
+    mimeType : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -279,9 +284,9 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QFormDataPartBuilder) -> None:
     """
-    Notes what was given, for Qt's
-    'QFormDataPartBuilder::QFormDataPartBuilder(const QFormDataPartBuilder
-    &other)', which is called at the first use.
+    Calls Qt's 'QFormDataPartBuilder::QFormDataPartBuilder(const
+    QFormDataPartBuilder &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qformdatapartbuilder.html#QFormDataPartBuilder
@@ -299,6 +304,7 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN20QFormDataPartBuilderC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

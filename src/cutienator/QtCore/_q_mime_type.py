@@ -54,7 +54,9 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMimeType is created at the first use, not by 'QMimeType(...)'.
+  - The C++ QMimeType is created by 'QMimeType(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -399,8 +401,8 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMimeType) -> None:
     """
-    Notes what was given, for Qt's 'QMimeType::QMimeType(const QMimeType
-    &other)', which is called at the first use.
+    Calls Qt's 'QMimeType::QMimeType(const QMimeType &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmimetype.html#QMimeType
 
@@ -415,6 +417,7 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMimeType, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMimeTypeC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

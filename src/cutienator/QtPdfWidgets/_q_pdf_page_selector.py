@@ -66,8 +66,8 @@ class QPdfPageSelector(QWidget):
   What to expect
   --------------
 
-  - The C++ QPdfPageSelector is created at the first use, not by
-    'QPdfPageSelector(...)'.
+  - The C++ QPdfPageSelector is created by 'QPdfPageSelector(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -280,8 +280,8 @@ class QPdfPageSelector(QWidget):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QPdfPageSelector::QPdfPageSelector()',
-    which is called at the first use.
+    Calls Qt's 'QPdfPageSelector::QPdfPageSelector()' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpdfpageselector.html#QPdfPageSelector
@@ -295,9 +295,8 @@ class QPdfPageSelector(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget]) -> None:
     """
-    Notes what was given, for Qt's
-    'QPdfPageSelector::QPdfPageSelector(QWidget *parent)', which is called at
-    the first use.
+    Calls Qt's 'QPdfPageSelector::QPdfPageSelector(QWidget *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpdfpageselector.html#QPdfPageSelector

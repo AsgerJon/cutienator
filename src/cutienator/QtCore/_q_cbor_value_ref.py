@@ -518,7 +518,7 @@ class QCborValueRef(QCborValueConstRef):
 
   @overload()
   @overload(str)
-  def toString(self, defaultValue: str = '') -> str:
+  def toString(self, defaultValue: Optional[str] = None) -> str:
     """
     Calls Qt's 'QString QCborValueRef::toString(const QString &defaultValue)
     const'.
@@ -528,9 +528,10 @@ class QCborValueRef(QCborValueConstRef):
     Parameters
     ----------
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -976,8 +977,8 @@ class QCborValueRef(QCborValueConstRef):
   @overload(THIS)
   def __init__(self, a0: QCborValueRef) -> None:
     """
-    Notes what was given, for Qt's 'QCborValueRef::QCborValueRef(const
-    QCborValueRef &a0)', which is called at the first use.
+    Calls Qt's 'QCborValueRef::QCborValueRef(const QCborValueRef &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#QCborValueRef
 
@@ -992,6 +993,7 @@ class QCborValueRef(QCborValueConstRef):
     self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRefC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

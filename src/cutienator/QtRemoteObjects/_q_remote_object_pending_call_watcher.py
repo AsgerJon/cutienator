@@ -67,8 +67,9 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
   What to expect
   --------------
 
-  - The C++ QRemoteObjectPendingCallWatcher is created at the first use, not
-    by 'QRemoteObjectPendingCallWatcher(...)'.
+  - The C++ QRemoteObjectPendingCallWatcher is created by
+    'QRemoteObjectPendingCallWatcher(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -233,10 +234,10 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QRemoteObjectPendingCallWatcher::QRemoteObjectPendingCallWatcher(const
-    QRemoteObjectPendingCall &call, QObject *parent)', which is called at the
-    first use.
+    QRemoteObjectPendingCall &call, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpendingcallwatcher.html

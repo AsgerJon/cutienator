@@ -65,8 +65,9 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
   What to expect
   --------------
 
-  - The C++ QScxmlStaticScxmlServiceFactory is created at the first use, not
-    by 'QScxmlStaticScxmlServiceFactory(...)'.
+  - The C++ QScxmlStaticScxmlServiceFactory is created by
+    'QScxmlStaticScxmlServiceFactory(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -223,12 +224,12 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QScxmlStaticScxmlServiceFactory::QScxmlStaticScxmlServiceFactory(const
     QMetaObject *metaObject, const QScxmlExecutableContent::InvokeInfo
     &invokeInfo, const QList<QScxmlExecutableContent::StringId> &nameList,
     const QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmlstaticscxmlservicefactory.html

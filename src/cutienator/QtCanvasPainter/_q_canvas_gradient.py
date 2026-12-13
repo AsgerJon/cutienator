@@ -490,8 +490,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
     """
-    Notes what was given, for Qt's 'QCanvasGradient::QCanvasGradient(const
-    QCanvasBrush &brush)', which is called at the first use.
+    Calls Qt's 'QCanvasGradient::QCanvasGradient(const QCanvasBrush &brush)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasgradient.html#QCanvasGradient
@@ -508,12 +508,13 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN15QCanvasGradientC1ERK12QCanvasBrush',
         self._valueOf(brush),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QCanvasGradient) -> None:
     """
-    Notes what was given, for Qt's 'QCanvasGradient::QCanvasGradient(const
-    QCanvasGradient &a0)', which is called at the first use.
+    Calls Qt's 'QCanvasGradient::QCanvasGradient(const QCanvasGradient &a0)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasgradient.html#QCanvasGradient
@@ -530,6 +531,7 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN15QCanvasGradientC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

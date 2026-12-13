@@ -57,8 +57,8 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QItemSelection is created at the first use, not by
-    'QItemSelection(...)'.
+  - The C++ QItemSelection is created by 'QItemSelection(...)' at once, as
+    C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -204,9 +204,9 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
   @overload(QModelIndex, QModelIndex)
   def __init__(self, topLeft: QModelIndex, bottomRight: QModelIndex) -> None:
     """
-    Notes what was given, for Qt's 'QItemSelection::QItemSelection(const
-    QModelIndex &topLeft, const QModelIndex &bottomRight)', which is called
-    at the first use.
+    Calls Qt's 'QItemSelection::QItemSelection(const QModelIndex &topLeft,
+    const QModelIndex &bottomRight)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qitemselection.html#QItemSelection
 
@@ -227,12 +227,13 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN14QItemSelectionC1ERK11QModelIndexS2_',
         self._valueOf(topLeft), self._valueOf(bottomRight),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QItemSelection) -> None:
     """
-    Notes what was given, for Qt's 'QItemSelection::QItemSelection(const
-    QItemSelection &other)', which is called at the first use.
+    Calls Qt's 'QItemSelection::QItemSelection(const QItemSelection &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qitemselection.html#QItemSelection
 
@@ -247,6 +248,7 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QItemSelection, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QItemSelectionC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

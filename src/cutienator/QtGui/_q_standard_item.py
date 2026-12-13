@@ -1405,8 +1405,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   @overload(QIcon, str)
   def __init__(self, icon: QIcon, text: str) -> None:
     """
-    Notes what was given, for Qt's 'QStandardItem::QStandardItem(const QIcon
-    &icon, const QString &text)', which is called at the first use.
+    Calls Qt's 'QStandardItem::QStandardItem(const QIcon &icon, const QString
+    &text)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#QStandardItem
 
@@ -1424,6 +1424,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN13QStandardItemC1ERK5QIconRK7QString',
         self._valueOf(icon), text,
     ))
+    self._getUglySide()
 
   @overload(int)
   @overload(int, int)
@@ -1451,8 +1452,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QStandardItem) -> None:
     """
-    Notes what was given, for Qt's 'QStandardItem::QStandardItem(const
-    QStandardItem &other)', which is called at the first use.
+    Calls Qt's 'QStandardItem::QStandardItem(const QStandardItem &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#QStandardItem
 
@@ -1467,6 +1468,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QStandardItemC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

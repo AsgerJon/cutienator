@@ -889,8 +889,8 @@ class QLabel(QFrame):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QLabel::QLabel(QWidget *parent,
-    Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QLabel::QLabel(QWidget *parent, Qt::WindowFlags f)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlabel.html#QLabel
 
@@ -924,8 +924,8 @@ class QLabel(QFrame):
       f: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QLabel::QLabel(const QString &text,
-    QWidget *parent, Qt::WindowFlags f)', which is called at the first use.
+    Calls Qt's 'QLabel::QLabel(const QString &text, QWidget *parent,
+    Qt::WindowFlags f)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlabel.html#QLabel
 

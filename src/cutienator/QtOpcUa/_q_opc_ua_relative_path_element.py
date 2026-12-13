@@ -60,8 +60,10 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaRelativePathElement is created at the first use, not by
-    'QOpcUaRelativePathElement(...)'.
+  - The C++ QOpcUaRelativePathElement is created by
+    'QOpcUaRelativePathElement(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -390,10 +392,9 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
   @overload(QOpcUaQualifiedName, str)
   def __init__(self, target: QOpcUaQualifiedName, refType: str) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
-    QOpcUaQualifiedName &target, const QString &refType)', which is called at
-    the first use.
+    Calls Qt's 'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
+    QOpcUaQualifiedName &target, const QString &refType)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuarelativepathelement.html
@@ -416,6 +417,7 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
         'String',
         self._valueOf(target), refType,
     ))
+    self._getUglySide()
 
   @overload(QOpcUaQualifiedName, QOpcUa.ReferenceTypeId)
   def __init__(
@@ -424,10 +426,9 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
       refType: QOpcUa.ReferenceTypeId,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
-    QOpcUaQualifiedName &target, QOpcUa::ReferenceTypeId refType)', which is
-    called at the first use.
+    Calls Qt's 'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
+    QOpcUaQualifiedName &target, QOpcUa::ReferenceTypeId refType)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuarelativepathelement.html
@@ -450,13 +451,14 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
         'pcUa15ReferenceTypeIdE',
         self._valueOf(target), refType.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaRelativePathElement) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
-    QOpcUaRelativePathElement &a0)', which is called at the first use.
+    Calls Qt's 'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
+    QOpcUaRelativePathElement &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuarelativepathelement.html
@@ -474,6 +476,7 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN25QOpcUaRelativePathElementC1ERKS_',
         self._valueOf(rhs),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

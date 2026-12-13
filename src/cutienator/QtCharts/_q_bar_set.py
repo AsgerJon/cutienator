@@ -78,7 +78,8 @@ class QBarSet(QObject):
   What to expect
   --------------
 
-  - The C++ QBarSet is created at the first use, not by 'QBarSet(...)'.
+  - The C++ QBarSet is created by 'QBarSet(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -614,8 +615,8 @@ class QBarSet(QObject):
   @overload(str, NoneType)
   def __init__(self, label: str, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QBarSet::QBarSet(const QString label,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QBarSet::QBarSet(const QString label, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qbarset.html#QBarSet
 

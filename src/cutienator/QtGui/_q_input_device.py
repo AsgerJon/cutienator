@@ -203,7 +203,9 @@ class QInputDevice(QObject):
   @staticmethod
   @overload()
   @overload(str)
-  def primaryKeyboard(seatName: str = '') -> Optional[QInputDevice]:
+  def primaryKeyboard(
+      seatName: Optional[str] = None,
+  ) -> Optional[QInputDevice]:
     """
     Calls Qt's 'const QInputDevice *QInputDevice::primaryKeyboard(const
     QString &seatName)'.
@@ -213,9 +215,10 @@ class QInputDevice(QObject):
     Parameters
     ----------
 
-    seatName : str
+    seatName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -448,8 +451,8 @@ class QInputDevice(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QInputDevice::QInputDevice(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QInputDevice::QInputDevice(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#QInputDevice
 
@@ -475,13 +478,13 @@ class QInputDevice(QObject):
       name: str,
       systemId: int,
       type: DeviceType,
-      seatName: str = '',
+      seatName: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QInputDevice::QInputDevice(const QString
-    &name, qint64 systemId, DeviceType type, const QString &seatName, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QInputDevice::QInputDevice(const QString &name, qint64
+    systemId, DeviceType type, const QString &seatName, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#QInputDevice
 
@@ -497,9 +500,10 @@ class QInputDevice(QObject):
     type : DeviceType
       Passed on as its number.
 
-    seatName : str
+    seatName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

@@ -69,8 +69,8 @@ class QDragEnterEvent(QDragMoveEvent):
   What to expect
   --------------
 
-  - The C++ QDragEnterEvent is created at the first use, not by
-    'QDragEnterEvent(...)'.
+  - The C++ QDragEnterEvent is created by 'QDragEnterEvent(...)' at once, as
+    C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -165,8 +165,8 @@ class QDragEnterEvent(QDragMoveEvent):
   @overload(THIS)
   def __init__(self, a0: QDragEnterEvent) -> None:
     """
-    Notes what was given, for Qt's 'QDragEnterEvent::QDragEnterEvent(const
-    QDragEnterEvent &a0)', which is called at the first use.
+    Calls Qt's 'QDragEnterEvent::QDragEnterEvent(const QDragEnterEvent &a0)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdragenterevent.html#QDragEnterEvent
@@ -182,6 +182,7 @@ class QDragEnterEvent(QDragMoveEvent):
     self._noteCreation(QDragEnterEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QDragEnterEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       QPoint, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -200,10 +201,10 @@ class QDragEnterEvent(QDragMoveEvent):
       modifiers: Qt.KeyboardModifiers,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDragEnterEvent::QDragEnterEvent(const
-    QPoint &pos, Qt::DropActions actions, const QMimeData *data,
-    Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers)', which is
-    called at the first use.
+    Calls Qt's 'QDragEnterEvent::QDragEnterEvent(const QPoint &pos,
+    Qt::DropActions actions, const QMimeData *data, Qt::MouseButtons buttons,
+    Qt::KeyboardModifiers modifiers)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdragenterevent.html#QDragEnterEvent
@@ -238,6 +239,7 @@ class QDragEnterEvent(QDragMoveEvent):
         self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value,
     ))
+    self._getUglySide()
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -256,10 +258,10 @@ class QDragEnterEvent(QDragMoveEvent):
       modifiers: Qt.KeyboardModifiers,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDragEnterEvent::QDragEnterEvent(QPointF
-    pos, Qt::DropActions actions, const QMimeData *data, Qt::MouseButtons
-    buttons, Qt::KeyboardModifiers modifiers)', which is called at the first
-    use.
+    Calls Qt's 'QDragEnterEvent::QDragEnterEvent(QPointF pos, Qt::DropActions
+    actions, const QMimeData *data, Qt::MouseButtons buttons,
+    Qt::KeyboardModifiers modifiers)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdragenterevent.html#QDragEnterEvent
@@ -294,6 +296,7 @@ class QDragEnterEvent(QDragMoveEvent):
         self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value,
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -394,8 +394,8 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QTypeRevision) -> None:
     """
-    Notes what was given, for Qt's 'QTypeRevision::QTypeRevision(const
-    QTypeRevision &other)', which is called at the first use.
+    Calls Qt's 'QTypeRevision::QTypeRevision(const QTypeRevision &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtyperevision.html#QTypeRevision
 
@@ -410,6 +410,7 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTypeRevision, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QTypeRevisionC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

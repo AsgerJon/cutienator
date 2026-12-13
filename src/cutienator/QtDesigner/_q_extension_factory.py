@@ -67,8 +67,8 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
   What to expect
   --------------
 
-  - The C++ QExtensionFactory is created at the first use, not by
-    'QExtensionFactory(...)'.
+  - The C++ QExtensionFactory is created by 'QExtensionFactory(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -143,6 +143,11 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
       'QAbstractExtensionFactory':
           'ritual_cast_QExtensionFactory_QAbstractExtensionFactory',
   }
+
+  #  A C++ QExtensionFactory Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QExtensionFactory'
 
   #  The functions Qt calls itself that QExtensionFactory is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -326,9 +331,8 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
   @overload(NoneType)
   def __init__(self, parent: Optional[QExtensionManager] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QExtensionFactory::QExtensionFactory(QExtensionManager *parent)', which
-    is called at the first use.
+    Calls Qt's 'QExtensionFactory::QExtensionFactory(QExtensionManager
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qextensionfactory.html#QExtensionFactory

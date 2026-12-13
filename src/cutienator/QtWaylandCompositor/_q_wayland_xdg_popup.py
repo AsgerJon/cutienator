@@ -67,8 +67,8 @@ class QWaylandXdgPopup(QObject):
   What to expect
   --------------
 
-  - The C++ QWaylandXdgPopup is created at the first use, not by
-    'QWaylandXdgPopup(...)'.
+  - The C++ QWaylandXdgPopup is created by 'QWaylandXdgPopup(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -158,6 +158,11 @@ class QWaylandXdgPopup(QObject):
   #  The signals Qt declares in QWaylandXdgPopup, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = ('configuredGeometryChanged',)
+
+  #  A C++ QWaylandXdgPopup Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandXdgPopup'
 
   #  Fallback Variables
 

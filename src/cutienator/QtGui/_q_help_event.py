@@ -62,7 +62,8 @@ class QHelpEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QHelpEvent is created at the first use, not by 'QHelpEvent(...)'.
+  - The C++ QHelpEvent is created by 'QHelpEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -225,8 +226,8 @@ class QHelpEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QHelpEvent) -> None:
     """
-    Notes what was given, for Qt's 'QHelpEvent::QHelpEvent(const QHelpEvent
-    &a0)', which is called at the first use.
+    Calls Qt's 'QHelpEvent::QHelpEvent(const QHelpEvent &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhelpevent.html#QHelpEvent
 
@@ -241,6 +242,7 @@ class QHelpEvent(QEvent):
     self._noteCreation(QHelpEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QHelpEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QEvent.Type, QPoint, QPoint)
   def __init__(
@@ -250,8 +252,9 @@ class QHelpEvent(QEvent):
       globalPos: QPoint,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QHelpEvent::QHelpEvent(Type type, const
-    QPoint &pos, const QPoint &globalPos)', which is called at the first use.
+    Calls Qt's 'QHelpEvent::QHelpEvent(Type type, const QPoint &pos, const
+    QPoint &globalPos)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qhelpevent.html#QHelpEvent
 
@@ -275,6 +278,7 @@ class QHelpEvent(QEvent):
         'QtGui', 'ritual_ZN10QHelpEventC1EN6QEvent4TypeERK6QPointS4_',
         type.value, self._valueOf(pos), self._valueOf(globalPos),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

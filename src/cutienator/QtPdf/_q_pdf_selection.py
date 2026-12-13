@@ -59,8 +59,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPdfSelection is created at the first use, not by
-    'QPdfSelection(...)'.
+  - The C++ QPdfSelection is created by 'QPdfSelection(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -208,8 +208,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QPdfSelection) -> None:
     """
-    Notes what was given, for Qt's 'QPdfSelection::QPdfSelection(const
-    QPdfSelection &other)', which is called at the first use.
+    Calls Qt's 'QPdfSelection::QPdfSelection(const QPdfSelection &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdfselection.html#QPdfSelection
 
@@ -224,6 +224,7 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN13QPdfSelectionC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

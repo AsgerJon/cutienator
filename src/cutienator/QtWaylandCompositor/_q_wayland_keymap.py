@@ -497,43 +497,48 @@ class QWaylandKeymap(QObject):
   @overload(str, str, str, str, str, NoneType)
   def __init__(
       self,
-      layout: str = '',
-      variant: str = '',
-      options: str = '',
-      model: str = '',
-      rules: str = '',
+      layout: Optional[str] = None,
+      variant: Optional[str] = None,
+      options: Optional[str] = None,
+      model: Optional[str] = None,
+      rules: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QWaylandKeymap::QWaylandKeymap(const
-    QString &layout, const QString &variant, const QString &options, const
-    QString &model, const QString &rules, QObject *parent)', which is called
-    at the first use.
+    Calls Qt's 'QWaylandKeymap::QWaylandKeymap(const QString &layout, const
+    QString &variant, const QString &options, const QString &model, const
+    QString &rules, QObject *parent)' at once: Qt watches the object from
+    then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#QWaylandKeymap
 
     Parameters
     ----------
 
-    layout : str
+    layout : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    variant : str
+    variant : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    options : str
+    options : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    model : str
+    model : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    rules : str
+    rules : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

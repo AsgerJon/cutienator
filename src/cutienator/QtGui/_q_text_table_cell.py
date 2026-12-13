@@ -60,8 +60,9 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QTextTableCell is created at the first use, not by
-    'QTextTableCell(...)'.
+  - The C++ QTextTableCell is created by 'QTextTableCell(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -390,8 +391,8 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, o: QTextTableCell) -> None:
     """
-    Notes what was given, for Qt's 'QTextTableCell::QTextTableCell(const
-    QTextTableCell &o)', which is called at the first use.
+    Calls Qt's 'QTextTableCell::QTextTableCell(const QTextTableCell &o)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttablecell.html#QTextTableCell
 
@@ -406,6 +407,7 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QTextTableCellC1ERKS_', self._valueOf(o),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

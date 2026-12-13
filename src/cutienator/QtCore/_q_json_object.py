@@ -246,8 +246,10 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QJsonObject::const_iterator is created at the first use, not by
-      'QJsonObject::const_iterator(...)'.
+    - The C++ QJsonObject::const_iterator is created by
+      'QJsonObject::const_iterator(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -773,9 +775,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int)
     def __init__(self, obj: Optional[QJsonObject], index: int) -> None:
       """
-      Notes what was given, for Qt's
-      'QJsonObject::const_iterator::const_iterator(const QJsonObject *obj,
-      qsizetype index)', which is called at the first use.
+      Calls Qt's 'QJsonObject::const_iterator::const_iterator(const
+      QJsonObject *obj, qsizetype index)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonobject-const_iterator.html#const_iterator
@@ -797,13 +799,14 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
               'QtCore', 'ritual_ZN11QJsonObject14const_iteratorC1EPKS_x',
               self._addressOf(obj), index,
           ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QJsonObject.const_iterator) -> None:
       """
-      Notes what was given, for Qt's
-      'QJsonObject::const_iterator::const_iterator(const const_iterator
-      &other)', which is called at the first use.
+      Calls Qt's 'QJsonObject::const_iterator::const_iterator(const
+      const_iterator &other)' at once, as C++ does: Qt reads what it is
+      handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonobject-const_iterator.html#const_iterator
@@ -822,6 +825,7 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
               'QtCore', 'ritual_ZN11QJsonObject14const_iteratorC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -928,8 +932,10 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QJsonObject::iterator is created at the first use, not by
-      'QJsonObject::iterator(...)'.
+    - The C++ QJsonObject::iterator is created by
+      'QJsonObject::iterator(...)' at once where it is handed a cute object,
+      a list, a map or memory, which Qt reads as it is then, as C++ does;
+      else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -1423,9 +1429,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int)
     def __init__(self, obj: Optional[QJsonObject], index: int) -> None:
       """
-      Notes what was given, for Qt's
-      'QJsonObject::iterator::iterator(QJsonObject *obj, qsizetype index)',
-      which is called at the first use.
+      Calls Qt's 'QJsonObject::iterator::iterator(QJsonObject *obj, qsizetype
+      index)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonobject-iterator.html#iterator
@@ -1445,12 +1450,13 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QJsonObject8iteratorC1EPS_x',
           self._addressOf(obj), index,
       ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QJsonObject.iterator) -> None:
       """
-      Notes what was given, for Qt's 'QJsonObject::iterator::iterator(const
-      iterator &other)', which is called at the first use.
+      Calls Qt's 'QJsonObject::iterator::iterator(const iterator &other)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qjsonobject-iterator.html#iterator
@@ -1467,6 +1473,7 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
           'QtCore', 'ritual_ZN11QJsonObject8iteratorC1ERKS0_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2181,8 +2188,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QJsonObject) -> None:
     """
-    Notes what was given, for Qt's 'QJsonObject::QJsonObject(const
-    QJsonObject &other)', which is called at the first use.
+    Calls Qt's 'QJsonObject::QJsonObject(const QJsonObject &other)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonobject.html#QJsonObject
 
@@ -2197,6 +2204,7 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJsonObject, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QJsonObjectC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2537,6 +2545,27 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "x.value(key). The road is in the docstring.")
 
   @staticmethod
+  def atImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::atImpl': a template: a pattern and no single function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.atImpl' has no cute function yet. Qt's "
+        "'QJsonObject::atImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def constFindImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::constFindImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.constFindImpl' has no cute function yet. Qt's "
+        "'QJsonObject::constFindImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
   def constKeyValueBegin(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QJsonObject::constKeyValueBegin() const':
@@ -2601,6 +2630,50 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "QKeyValueIterator, which has no cute class: Python goes through "
         "the keys with a for loop over x and reads each value with "
         "x.value(key). The road is in the docstring.")
+
+  @staticmethod
+  def containsImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::containsImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.containsImpl' has no cute function yet. Qt's "
+        "'QJsonObject::containsImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def findImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::findImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.findImpl' has no cute function yet. Qt's "
+        "'QJsonObject::findImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def insertAt(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::insertAt': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.insertAt' has no cute function yet. Qt's "
+        "'QJsonObject::insertAt': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def insertImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::insertImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.insertImpl' has no cute function yet. Qt's "
+        "'QJsonObject::insertImpl': a template: a pattern and no single "
+        "function.")
 
   @staticmethod
   def keyValueBegin(*__, **_) -> Never:
@@ -2675,3 +2748,36 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "QKeyValueIterator, which has no cute class: Python goes through "
         "the keys with a for loop over x and reads each value with "
         "x.value(key). The road is in the docstring.")
+
+  @staticmethod
+  def removeImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::removeImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.removeImpl' has no cute function yet. Qt's "
+        "'QJsonObject::removeImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def takeImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::takeImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.takeImpl' has no cute function yet. Qt's "
+        "'QJsonObject::takeImpl': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
+  def valueImpl(*__, **_) -> Never:
+    """
+    Qt's 'QJsonObject::valueImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QJsonObject.valueImpl' has no cute function yet. Qt's "
+        "'QJsonObject::valueImpl': a template: a pattern and no single "
+        "function.")

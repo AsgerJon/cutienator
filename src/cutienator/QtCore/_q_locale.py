@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Never, Optional, Tuple
 
   from . import QCalendar, QDate, QDateTime, QTime
 else:
@@ -3477,7 +3477,11 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
   @overload(int)
   @overload(int, str)
-  def toCurrencyString(self, value: int, symbol: str = '') -> str:
+  def toCurrencyString(
+      self,
+      value: int,
+      symbol: Optional[str] = None,
+  ) -> str:
     """
     Calls Qt's 'QString QLocale::toCurrencyString(qlonglong a0, const QString
     &symbol) const'.
@@ -3490,9 +3494,10 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     value : int
       Passed on as it is.
 
-    symbol : str
+    symbol : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     Returns
     -------
@@ -3512,7 +3517,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   def toCurrencyString(
       self,
       value: float,
-      symbol: str = '',
+      symbol: Optional[str] = None,
       precision: int = -1,
   ) -> str:
     """
@@ -3527,9 +3532,10 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     value : float
       Passed on as it is.
 
-    symbol : str
+    symbol : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -3914,8 +3920,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QLocale) -> None:
     """
-    Notes what was given, for Qt's 'QLocale::QLocale(const QLocale &other)',
-    which is called at the first use.
+    Calls Qt's 'QLocale::QLocale(const QLocale &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#QLocale
 
@@ -3930,6 +3936,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocaleC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

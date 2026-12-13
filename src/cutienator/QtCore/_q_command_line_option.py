@@ -16,6 +16,9 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 from . import QList, QStringList
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   """
@@ -50,8 +53,9 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCommandLineOption is created at the first use, not by
-    'QCommandLineOption(...)'.
+  - The C++ QCommandLineOption is created by 'QCommandLineOption(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -347,9 +351,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   @overload(QStringList)
   def __init__(self, names: QStringList) -> None:
     """
-    Notes what was given, for Qt's
-    'QCommandLineOption::QCommandLineOption(const QStringList &names)', which
-    is called at the first use.
+    Calls Qt's 'QCommandLineOption::QCommandLineOption(const QStringList
+    &names)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommandlineoption.html#QCommandLineOption
@@ -367,6 +370,7 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringE',
         self._valueOf(names),
     ))
+    self._getUglySide()
 
   @overload(str, str)
   @overload(str, str, str)
@@ -375,8 +379,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
       self,
       name: str,
       description: str,
-      valueName: str = '',
-      defaultValue: str = '',
+      valueName: Optional[str] = None,
+      defaultValue: Optional[str] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -396,13 +400,15 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     description : str
       Passed on as it is: a QString is made of it for the call.
 
-    valueName : str
+    valueName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QCommandLineOption::QCommandLineOption(const QString &name, const
     #      QString &description, const QString &valueName, const QString
@@ -419,14 +425,14 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
       self,
       names: QStringList,
       description: str,
-      valueName: str = '',
-      defaultValue: str = '',
+      valueName: Optional[str] = None,
+      defaultValue: Optional[str] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCommandLineOption::QCommandLineOption(const QStringList &names, const
-    QString &description, const QString &valueName, const QString
-    &defaultValue)', which is called at the first use.
+    Calls Qt's 'QCommandLineOption::QCommandLineOption(const QStringList
+    &names, const QString &description, const QString &valueName, const
+    QString &defaultValue)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommandlineoption.html#QCommandLineOption
@@ -442,13 +448,15 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     description : str
       Passed on as it is: a QString is made of it for the call.
 
-    valueName : str
+    valueName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    defaultValue : str
+    defaultValue : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QCommandLineOption::QCommandLineOption(const QStringList &names, const
     #      QString &description, const QString &valueName, const QString
@@ -458,13 +466,14 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringERKS1_S6_S6_',
         self._valueOf(names), description, valueName, defaultValue,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QCommandLineOption) -> None:
     """
-    Notes what was given, for Qt's
-    'QCommandLineOption::QCommandLineOption(const QCommandLineOption
-    &other)', which is called at the first use.
+    Calls Qt's 'QCommandLineOption::QCommandLineOption(const
+    QCommandLineOption &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommandlineoption.html#QCommandLineOption
@@ -482,6 +491,7 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN18QCommandLineOptionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

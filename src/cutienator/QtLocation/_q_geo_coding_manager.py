@@ -70,8 +70,8 @@ class QGeoCodingManager(QObject):
   What to expect
   --------------
 
-  - The C++ QGeoCodingManager is created at the first use, not by
-    'QGeoCodingManager(...)'.
+  - The C++ QGeoCodingManager is created by 'QGeoCodingManager(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -444,7 +444,7 @@ class QGeoCodingManager(QObject):
       self,
       reply: Optional[QGeoCodeReply],
       error: QGeoCodeReply.Error,
-      errorString: str = '',
+      errorString: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QGeoCodingManager::errorOccurred(QGeoCodeReply *reply,
@@ -463,9 +463,10 @@ class QGeoCodingManager(QObject):
     error : QGeoCodeReply.Error
       Passed on as its number.
 
-    errorString : str
+    errorString : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QGeoCodingManager::errorOccurred(QGeoCodeReply *reply,
     #      QGeoCodeReply::Error error, const QString &errorString)

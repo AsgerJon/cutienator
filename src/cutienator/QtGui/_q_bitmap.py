@@ -70,7 +70,9 @@ class QBitmap(QPixmap):
   What to expect
   --------------
 
-  - The C++ QBitmap is created at the first use, not by 'QBitmap(...)'.
+  - The C++ QBitmap is created by 'QBitmap(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -298,8 +300,8 @@ class QBitmap(QPixmap):
   @overload(THIS)
   def __init__(self, other: QBitmap) -> None:
     """
-    Notes what was given, for Qt's 'QBitmap::QBitmap(const QBitmap &other)',
-    which is called at the first use.
+    Calls Qt's 'QBitmap::QBitmap(const QBitmap &other)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#QBitmap
 
@@ -314,12 +316,13 @@ class QBitmap(QPixmap):
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBitmapC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QPixmap)
   def __init__(self, a0: QPixmap) -> None:
     """
-    Notes what was given, for Qt's 'QBitmap::QBitmap(const QPixmap &a0)',
-    which is called at the first use.
+    Calls Qt's 'QBitmap::QBitmap(const QPixmap &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#QBitmap
 
@@ -334,6 +337,7 @@ class QBitmap(QPixmap):
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBitmapC1ERK7QPixmap', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -360,8 +364,8 @@ class QBitmap(QPixmap):
   @overload(QSize)
   def __init__(self, a0: QSize) -> None:
     """
-    Notes what was given, for Qt's 'QBitmap::QBitmap(const QSize &a0)', which
-    is called at the first use.
+    Calls Qt's 'QBitmap::QBitmap(const QSize &a0)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#QBitmap
 
@@ -375,6 +379,7 @@ class QBitmap(QPixmap):
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBitmapC1ERK5QSize', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(str)
   @overload(str, str)

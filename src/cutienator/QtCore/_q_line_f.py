@@ -65,7 +65,9 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QLineF is created at the first use, not by 'QLineF(...)'.
+  - The C++ QLineF is created by 'QLineF(...)' at once where it is handed a
+    cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -727,8 +729,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   @overload(QPointF, QPointF)
   def __init__(self, pt1: QPointF, pt2: QPointF) -> None:
     """
-    Notes what was given, for Qt's 'QLineF::QLineF(const QPointF &pt1, const
-    QPointF &pt2)', which is called at the first use.
+    Calls Qt's 'QLineF::QLineF(const QPointF &pt1, const QPointF &pt2)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlinef.html#QLineF
 
@@ -748,6 +750,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN6QLineFC1ERK7QPointFS2_',
         self._valueOf(pt1), self._valueOf(pt2),
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float)
   def __init__(self, x1: float, y1: float, x2: float, y2: float) -> None:
@@ -780,8 +783,8 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   @overload(QLine)
   def __init__(self, line: QLine) -> None:
     """
-    Notes what was given, for Qt's 'QLineF::QLineF(const QLine &line)', which
-    is called at the first use.
+    Calls Qt's 'QLineF::QLineF(const QLine &line)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlinef.html#QLineF
 
@@ -795,12 +798,13 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLineF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QLineFC1ERK5QLine', self._valueOf(line),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QLineF) -> None:
     """
-    Notes what was given, for Qt's 'QLineF::QLineF(const QLineF &other)',
-    which is called at the first use.
+    Calls Qt's 'QLineF::QLineF(const QLineF &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qlinef.html#QLineF
 
@@ -815,6 +819,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLineF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QLineFC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

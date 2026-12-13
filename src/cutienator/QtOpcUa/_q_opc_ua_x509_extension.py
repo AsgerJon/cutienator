@@ -55,8 +55,9 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaX509Extension is created at the first use, not by
-    'QOpcUaX509Extension(...)'.
+  - The C++ QOpcUaX509Extension is created by 'QOpcUaX509Extension(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -200,9 +201,9 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, a0: QOpcUaX509Extension) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaX509Extension::QOpcUaX509Extension(const QOpcUaX509Extension
-    &a0)', which is called at the first use.
+    Calls Qt's 'QOpcUaX509Extension::QOpcUaX509Extension(const
+    QOpcUaX509Extension &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuax509extension.html#QOpcUaX509Extension
@@ -220,6 +221,7 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN19QOpcUaX509ExtensionC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(int)
   @overload(NoneType)

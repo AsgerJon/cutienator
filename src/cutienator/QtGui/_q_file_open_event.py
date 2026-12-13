@@ -63,8 +63,9 @@ class QFileOpenEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QFileOpenEvent is created at the first use, not by
-    'QFileOpenEvent(...)'.
+  - The C++ QFileOpenEvent is created by 'QFileOpenEvent(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -217,8 +218,8 @@ class QFileOpenEvent(QEvent):
   @overload(THIS)
   def __init__(self, a0: QFileOpenEvent) -> None:
     """
-    Notes what was given, for Qt's 'QFileOpenEvent::QFileOpenEvent(const
-    QFileOpenEvent &a0)', which is called at the first use.
+    Calls Qt's 'QFileOpenEvent::QFileOpenEvent(const QFileOpenEvent &a0)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfileopenevent.html#QFileOpenEvent
 
@@ -233,6 +234,7 @@ class QFileOpenEvent(QEvent):
     self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QFileOpenEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -256,8 +258,8 @@ class QFileOpenEvent(QEvent):
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
     """
-    Notes what was given, for Qt's 'QFileOpenEvent::QFileOpenEvent(const QUrl
-    &url)', which is called at the first use.
+    Calls Qt's 'QFileOpenEvent::QFileOpenEvent(const QUrl &url)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qfileopenevent.html#QFileOpenEvent
 
@@ -271,6 +273,7 @@ class QFileOpenEvent(QEvent):
     self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QFileOpenEventC1ERK4QUrl', self._valueOf(url),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

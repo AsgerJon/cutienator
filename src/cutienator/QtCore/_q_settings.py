@@ -71,7 +71,8 @@ class QSettings(QObject):
   What to expect
   --------------
 
-  - The C++ QSettings is created at the first use, not by 'QSettings(...)'.
+  - The C++ QSettings is created by 'QSettings(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -707,13 +708,13 @@ class QSettings(QObject):
   def __init__(
       self,
       organization: str,
-      application: str = '',
+      application: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSettings::QSettings(const QString
-    &organization, const QString &application, QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QSettings::QSettings(const QString &organization, const
+    QString &application, QObject *parent)' at once: Qt watches the object
+    from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettings.html#QSettings
 
@@ -723,9 +724,10 @@ class QSettings(QObject):
     organization : str
       Passed on as it is: a QString is made of it for the call.
 
-    application : str
+    application : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -746,13 +748,13 @@ class QSettings(QObject):
       self,
       scope: Scope,
       organization: str,
-      application: str = '',
+      application: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSettings::QSettings(Scope scope, const
-    QString &organization, const QString &application, QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSettings::QSettings(Scope scope, const QString
+    &organization, const QString &application, QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettings.html#QSettings
 
@@ -765,9 +767,10 @@ class QSettings(QObject):
     organization : str
       Passed on as it is: a QString is made of it for the call.
 
-    application : str
+    application : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -789,13 +792,13 @@ class QSettings(QObject):
       format: Format,
       scope: Scope,
       organization: str,
-      application: str = '',
+      application: Optional[str] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSettings::QSettings(Format format, Scope
-    scope, const QString &organization, const QString &application, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QSettings::QSettings(Format format, Scope scope, const
+    QString &organization, const QString &application, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettings.html#QSettings
 
@@ -811,9 +814,10 @@ class QSettings(QObject):
     organization : str
       Passed on as it is: a QString is made of it for the call.
 
-    application : str
+    application : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -838,9 +842,8 @@ class QSettings(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QSettings::QSettings(const QString
-    &fileName, Format format, QObject *parent)', which is called at the first
-    use.
+    Calls Qt's 'QSettings::QSettings(const QString &fileName, Format format,
+    QObject *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettings.html#QSettings
 
@@ -869,8 +872,8 @@ class QSettings(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSettings::QSettings(QObject *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSettings::QSettings(QObject *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettings.html#QSettings
 
@@ -891,8 +894,8 @@ class QSettings(QObject):
   @overload(Scope, NoneType)
   def __init__(self, scope: Scope, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSettings::QSettings(Scope scope, QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QSettings::QSettings(Scope scope, QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettings.html#QSettings
 

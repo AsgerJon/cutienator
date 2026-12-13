@@ -75,7 +75,9 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QRawFont is created at the first use, not by 'QRawFont(...)'.
+  - The C++ QRawFont is created by 'QRawFont(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -441,13 +443,14 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
         layoutFlags.value,
     )
 
-  @overload(QChar, int)
-  @overload(NoneType, int)
+  @overload(QChar, int, object)
+  @overload(NoneType, int, object)
   def glyphIndexesForChars(
       self,
       chars: Optional[QChar],
       numChars: int,
-  ) -> Tuple[bool, int, int]:
+      glyphIndexes: object,
+  ) -> Tuple[bool, int]:
     """
     Calls Qt's 'bool QRawFont::glyphIndexesForChars(const QChar *chars, int
     numChars, quint32 *glyphIndexes, int *numGlyphs) const'.
@@ -464,22 +467,29 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     numChars : int
       Passed on as it is.
 
+    glyphIndexes : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
     Returns
     -------
 
-    Tuple[bool, int, int]
-      What Qt gave back. Then what Qt left in 'glyphIndexes' and 'numGlyphs'.
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'numGlyphs'.
     """
     #  bool QRawFont::glyphIndexesForChars(const QChar *chars, int numChars,
     #      quint32 *glyphIndexes, int *numGlyphs) const
-    glyphIndexes = ctypes.c_uint()
+    glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, True)
     numGlyphs = ctypes.c_int()
     given = self.uglySide.call(
         'ritual_ZNK8QRawFont20glyphIndexesForCharsEPK5QChariPjPi',
-        self._addressOf(chars), numChars, ctypes.addressof(glyphIndexes),
+        self._addressOf(chars), numChars, glyphIndexes[0],
         ctypes.addressof(numGlyphs),
     )
-    return given, glyphIndexes.value, numGlyphs.value
+    return given, numGlyphs.value
 
   @overload(int)
   @overload(int, AntialiasingType)
@@ -995,9 +1005,9 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
           QFont.HintingPreference.PreferDefaultHinting),
   ) -> None:
     """
-    Notes what was given, for Qt's 'QRawFont::QRawFont(const QByteArray
-    &fontData, qreal pixelSize, QFont::HintingPreference hintingPreference)',
-    which is called at the first use.
+    Calls Qt's 'QRawFont::QRawFont(const QByteArray &fontData, qreal
+    pixelSize, QFont::HintingPreference hintingPreference)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrawfont.html#QRawFont
 
@@ -1022,12 +1032,13 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QRawFontC1ERK10QByteArraydN5QFont17HintingPreferenceE',
         self._valueOf(fontData), pixelSize, hintingPreference.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QRawFont) -> None:
     """
-    Notes what was given, for Qt's 'QRawFont::QRawFont(const QRawFont
-    &other)', which is called at the first use.
+    Calls Qt's 'QRawFont::QRawFont(const QRawFont &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qrawfont.html#QRawFont
 
@@ -1042,6 +1053,7 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRawFont, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QRawFontC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

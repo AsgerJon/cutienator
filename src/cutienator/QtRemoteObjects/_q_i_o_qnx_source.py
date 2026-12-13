@@ -251,8 +251,8 @@ class QIOQnxSource(QIODevice):
   @overload(int, NoneType)
   def __init__(self, rcvid: int, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QIOQnxSource::QIOQnxSource(int rcvid,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QIOQnxSource::QIOQnxSource(int rcvid, QObject *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qioqnxsource.html#QIOQnxSource
 

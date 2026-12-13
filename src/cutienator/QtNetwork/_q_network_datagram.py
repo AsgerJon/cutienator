@@ -68,8 +68,9 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QNetworkDatagram is created at the first use, not by
-    'QNetworkDatagram(...)'.
+  - The C++ QNetworkDatagram is created by 'QNetworkDatagram(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -420,9 +421,9 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
       port: int = 0,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkDatagram::QNetworkDatagram(const
-    QByteArray &data, const QHostAddress &destinationAddress, quint16 port)',
-    which is called at the first use.
+    Calls Qt's 'QNetworkDatagram::QNetworkDatagram(const QByteArray &data,
+    const QHostAddress &destinationAddress, quint16 port)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkdatagram.html#QNetworkDatagram
@@ -452,12 +453,13 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QNetworkDatagramC1ERK10QByteArrayRK12QHostAddresst',
         self._valueOf(data), self._valueOf(destinationAddress), port,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QNetworkDatagram) -> None:
     """
-    Notes what was given, for Qt's 'QNetworkDatagram::QNetworkDatagram(const
-    QNetworkDatagram &other)', which is called at the first use.
+    Calls Qt's 'QNetworkDatagram::QNetworkDatagram(const QNetworkDatagram
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkdatagram.html#QNetworkDatagram
@@ -474,6 +476,7 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN16QNetworkDatagramC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -76,8 +76,9 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
   What to expect
   --------------
 
-  - The C++ QOAuth2DeviceAuthorizationFlow is created at the first use, not
-    by 'QOAuth2DeviceAuthorizationFlow(...)'.
+  - The C++ QOAuth2DeviceAuthorizationFlow is created by
+    'QOAuth2DeviceAuthorizationFlow(...)' at once, as Qt watches it from then
+    on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -306,9 +307,9 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow()', which
-    is called at the first use.
+    Calls Qt's
+    'QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow()' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2deviceauthorizationflow.html
@@ -330,10 +331,10 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow(
-    QNetworkAccessManager *manager, QObject *parent)', which is called at the
-    first use.
+    QNetworkAccessManager *manager, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2deviceauthorizationflow.html
@@ -363,9 +364,9 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow(QObject
-    *parent)', which is called at the first use.
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoauth2deviceauthorizationflow.html

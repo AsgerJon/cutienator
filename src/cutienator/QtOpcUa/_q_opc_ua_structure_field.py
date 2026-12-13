@@ -64,8 +64,9 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaStructureField is created at the first use, not by
-    'QOpcUaStructureField(...)'.
+  - The C++ QOpcUaStructureField is created by 'QOpcUaStructureField(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -473,9 +474,9 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaStructureField) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaStructureField::QOpcUaStructureField(const QOpcUaStructureField
-    &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaStructureField::QOpcUaStructureField(const
+    QOpcUaStructureField &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuastructurefield.html#QOpcUaStructureField
@@ -493,6 +494,7 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN20QOpcUaStructureFieldC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

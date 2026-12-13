@@ -800,9 +800,9 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   @overload(QModelIndex)
   def __init__(self, index: QModelIndex) -> None:
     """
-    Notes what was given, for Qt's
-    'QPersistentModelIndex::QPersistentModelIndex(const QModelIndex &index)',
-    which is called at the first use.
+    Calls Qt's 'QPersistentModelIndex::QPersistentModelIndex(const
+    QModelIndex &index)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpersistentmodelindex.html#QPersistentModelIndex
@@ -819,13 +819,14 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN21QPersistentModelIndexC1ERK11QModelIndex',
         self._valueOf(index),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QPersistentModelIndex) -> None:
     """
-    Notes what was given, for Qt's
-    'QPersistentModelIndex::QPersistentModelIndex(const QPersistentModelIndex
-    &other)', which is called at the first use.
+    Calls Qt's 'QPersistentModelIndex::QPersistentModelIndex(const
+    QPersistentModelIndex &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpersistentmodelindex.html#QPersistentModelIndex
@@ -843,6 +844,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN21QPersistentModelIndexC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

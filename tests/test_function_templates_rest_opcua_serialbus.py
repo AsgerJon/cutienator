@@ -95,12 +95,15 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     from cutienator.QtSerialBus import (QModbusPdu, QModbusRequest,
                                         QModbusResponse)
     code = QModbusPdu.FunctionCode.ReadHoldingRegisters
-    request = QModbusRequest(code, QByteArray())
+    #  Made at once, as its constructor is handed an object: a machine
+    #  without QtSerialBus says so here.
+    request = self._orSkip(lambda: QModbusRequest(code, QByteArray()))
     self._orSkip(lambda: request.encodeData(quint16(0x6b), quint16(3)))
     self.assertEqual(bytes(request.data()), bytes.fromhex('006b0003'))
     self.assertTrue(request.isValid())
     self.assertEqual(request.decodeData(quint16, quint16), (0x6b, 3))
-    response = QModbusResponse(code, QByteArray(bytes([4, 0, 10, 1, 2])))
+    response = self._orSkip(lambda: QModbusResponse(
+        code, QByteArray(bytes([4, 0, 10, 1, 2]))))
     self.assertEqual(response.decodeData(quint8, quint16, quint16),
                      (4, 10, 258))
 
@@ -170,7 +173,9 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     from cutienator.QtOpcUa import (QOpcUa, QOpcUaBinaryDataEncoding,
                                     QOpcUaDataValue, QOpcUaRange)
     buffer = QByteArray()
-    coding = QOpcUaBinaryDataEncoding(buffer)
+    #  Made at once, as its constructor is handed an object: a machine
+    #  without QtOpcUa says so here.
+    coding = self._orSkip(lambda: QOpcUaBinaryDataEncoding(buffer))
     for wrong in ((object,), ('int',), (complex,), (QList[int],),
                   (int, QOpcUa.Types.NodeId), (str, QOpcUa.Types.Guid),
                   (str, 16)):
@@ -210,7 +215,9 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     from cutienator.QtCore import QByteArray
     from cutienator.QtOpcUa import QOpcUaBinaryDataEncoding
     buffer = QByteArray()
-    coding = QOpcUaBinaryDataEncoding(buffer)
+    #  Made at once, as its constructor is handed an object: a machine
+    #  without QtOpcUa says so here.
+    coding = self._orSkip(lambda: QOpcUaBinaryDataEncoding(buffer))
     self.assertTrue(self._orSkip(lambda: coding.encode(5)))
     self.assertEqual(bytes(buffer), b'\x05\x00\x00\x00')
     values = ((True, None), (quint8(200), None), (qint16(-300), None),
@@ -244,7 +251,9 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     from cutienator.QtOpcUa import (QOpcUa, QOpcUaBinaryDataEncoding,
                                     QOpcUaQualifiedName)
     buffer = QByteArray()
-    coding = QOpcUaBinaryDataEncoding(buffer)
+    #  Made at once, as its constructor is handed an object: a machine
+    #  without QtOpcUa says so here.
+    coding = self._orSkip(lambda: QOpcUaBinaryDataEncoding(buffer))
     self.assertTrue(self._orSkip(lambda: coding.encode('text æ')))
     nodeId = QOpcUa.Types.NodeId
     self.assertTrue(coding.encode('ns=1;i=5', str, nodeId))
@@ -279,7 +288,9 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     from cutienator.QtCore import QByteArray, QList, QStringList
     from cutienator.QtOpcUa import QOpcUaBinaryDataEncoding
     buffer = QByteArray()
-    coding = QOpcUaBinaryDataEncoding(buffer)
+    #  Made at once, as its constructor is handed an object: a machine
+    #  without QtOpcUa says so here.
+    coding = self._orSkip(lambda: QOpcUaBinaryDataEncoding(buffer))
     self.assertTrue(
         self._orSkip(lambda: coding.encodeArray([1, 2, 65535], quint16)))
     self.assertEqual(bytes(buffer), bytes.fromhex('0300000001000200ffff'))

@@ -78,8 +78,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlProperty is created at the first use, not by
-    'QQmlProperty(...)'.
+  - The C++ QQmlProperty is created by 'QQmlProperty(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -864,8 +865,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, a0: Optional[QObject]) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0)',
-    which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(QObject *a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -880,6 +881,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObject', self._addressOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QObject, QQmlContext)
   @overload(QObject, NoneType)
@@ -891,8 +893,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       a1: Optional[QQmlContext],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0,
-    QQmlContext *a1)', which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(QObject *a0, QQmlContext *a1)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -912,6 +914,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP11QQmlContext',
         self._addressOf(obj), self._addressOf(a1),
     ))
+    self._getUglySide()
 
   @overload(QObject, QQmlEngine)
   @overload(NoneType, QQmlEngine)
@@ -921,8 +924,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       a1: Optional[QQmlEngine],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0,
-    QQmlEngine *a1)', which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(QObject *a0, QQmlEngine *a1)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -942,13 +945,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP10QQmlEngine',
         self._addressOf(obj), self._addressOf(a1),
     ))
+    self._getUglySide()
 
   @overload(QObject, str)
   @overload(NoneType, str)
   def __init__(self, obj: Optional[QObject], a1: str) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0,
-    const QString &a1)', which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -967,6 +971,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QString',
         self._addressOf(obj), a1,
     ))
+    self._getUglySide()
 
   @overload(QObject, str, QQmlContext)
   @overload(QObject, str, NoneType)
@@ -979,8 +984,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       a2: Optional[QQmlContext],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0,
-    const QString &a1, QQmlContext *a2)', which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(QObject *a0, const QString &a1,
+    QQmlContext *a2)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -1005,6 +1011,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP11QQmlContext',
         self._addressOf(obj), name, self._addressOf(a2),
     ))
+    self._getUglySide()
 
   @overload(QObject, str, QQmlEngine)
   @overload(NoneType, str, QQmlEngine)
@@ -1015,8 +1022,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
       a2: Optional[QQmlEngine],
   ) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0,
-    const QString &a1, QQmlEngine *a2)', which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(QObject *a0, const QString &a1,
+    QQmlEngine *a2)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -1041,12 +1049,13 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP10QQmlEngine',
         self._addressOf(obj), name, self._addressOf(a2),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QQmlProperty) -> None:
     """
-    Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(const
-    QQmlProperty &a0)', which is called at the first use.
+    Calls Qt's 'QQmlProperty::QQmlProperty(const QQmlProperty &a0)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#QQmlProperty
 
@@ -1061,6 +1070,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

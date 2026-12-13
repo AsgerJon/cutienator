@@ -553,9 +553,8 @@ class QWaylandXdgOutputV1(QObject):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandXdgOutputV1::QWaylandXdgOutputV1()', which is called at the
-    first use.
+    Calls Qt's 'QWaylandXdgOutputV1::QWaylandXdgOutputV1()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#QWaylandXdgOutputV1
@@ -575,9 +574,9 @@ class QWaylandXdgOutputV1(QObject):
       manager: Optional[QWaylandXdgOutputManagerV1],
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandXdgOutputV1::QWaylandXdgOutputV1(QWaylandOutput *output,
-    QWaylandXdgOutputManagerV1 *manager)', which is called at the first use.
+    Calls Qt's 'QWaylandXdgOutputV1::QWaylandXdgOutputV1(QWaylandOutput
+    *output, QWaylandXdgOutputManagerV1 *manager)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandxdgoutputv1.html#QWaylandXdgOutputV1

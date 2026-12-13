@@ -212,9 +212,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: Binding.Bindings) -> None:
       """
-      Notes what was given, for Qt's
-      'QQmlSA::Binding::Bindings::Bindings(const Bindings &a0)', which is
-      called at the first use.
+      Calls Qt's 'QQmlSA::Binding::Bindings::Bindings(const Bindings &a0)' at
+      once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qqmlsa-binding-bindings.html#Bindings
@@ -231,6 +230,7 @@ class Binding(CuteMixin, metaclass=MetaCute):
           'QtQmlCompiler', 'ritual_ZN6QQmlSA7Binding8BindingsC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -759,8 +759,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: Binding) -> None:
     """
-    Notes what was given, for Qt's 'QQmlSA::Binding::Binding(const Binding
-    &a0)', which is called at the first use.
+    Calls Qt's 'QQmlSA::Binding::Binding(const Binding &a0)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-binding.html#Binding
 
@@ -776,6 +776,7 @@ class Binding(CuteMixin, metaclass=MetaCute):
         'QtQmlCompiler', 'ritual_ZN6QQmlSA7BindingC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

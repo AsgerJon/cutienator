@@ -546,8 +546,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       bs: Qt.BrushStyle = Qt.BrushStyle.SolidPattern,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(const QColor &color,
-    Qt::BrushStyle bs)', which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(const QColor &color, Qt::BrushStyle bs)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -567,6 +567,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN6QBrushC1ERK6QColorN2Qt10BrushStyleE',
         self._valueOf(color), bs.value,
     ))
+    self._getUglySide()
 
   @overload(Qt.GlobalColor)
   @overload(Qt.GlobalColor, Qt.BrushStyle)
@@ -600,8 +601,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   @overload(QColor, QPixmap)
   def __init__(self, color: QColor, pixmap: QPixmap) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(const QColor &color, const
-    QPixmap &pixmap)', which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(const QColor &color, const QPixmap &pixmap)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -621,12 +622,13 @@ class QBrush(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN6QBrushC1ERK6QColorRK7QPixmap',
         self._valueOf(color), self._valueOf(pixmap),
     ))
+    self._getUglySide()
 
   @overload(Qt.GlobalColor, QPixmap)
   def __init__(self, color: Qt.GlobalColor, pixmap: QPixmap) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(Qt::GlobalColor color,
-    const QPixmap &pixmap)', which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(Qt::GlobalColor color, const QPixmap &pixmap)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -645,12 +647,13 @@ class QBrush(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN6QBrushC1EN2Qt11GlobalColorERK7QPixmap',
         color.value, self._valueOf(pixmap),
     ))
+    self._getUglySide()
 
   @overload(QPixmap)
   def __init__(self, pixmap: QPixmap) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(const QPixmap &pixmap)',
-    which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(const QPixmap &pixmap)' at once, as C++ does:
+    Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -665,12 +668,13 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1ERK7QPixmap', self._valueOf(pixmap),
     ))
+    self._getUglySide()
 
   @overload(QImage)
   def __init__(self, image: QImage) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(const QImage &image)',
-    which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(const QImage &image)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -685,12 +689,13 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1ERK6QImage', self._valueOf(image),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, brush: QBrush) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(const QBrush &brush)',
-    which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(const QBrush &brush)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -705,12 +710,13 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1ERKS_', self._valueOf(brush),
     ))
+    self._getUglySide()
 
   @overload(QGradient)
   def __init__(self, gradient: QGradient) -> None:
     """
-    Notes what was given, for Qt's 'QBrush::QBrush(const QGradient
-    &gradient)', which is called at the first use.
+    Calls Qt's 'QBrush::QBrush(const QGradient &gradient)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#QBrush
 
@@ -725,6 +731,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1ERK9QGradient', self._valueOf(gradient),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

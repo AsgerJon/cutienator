@@ -61,8 +61,8 @@ class QCoreSettings(Qt3DCore.QComponent):
   What to expect
   --------------
 
-  - The C++ Qt3DCore::QCoreSettings is created at the first use, not by
-    'Qt3DCore::QCoreSettings(...)'.
+  - The C++ Qt3DCore::QCoreSettings is created by
+    'Qt3DCore::QCoreSettings(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -228,9 +228,8 @@ class QCoreSettings(Qt3DCore.QComponent):
   @overload(NoneType)
   def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DCore::QCoreSettings::QCoreSettings(Qt3DCore::QNode *parent)', which
-    is called at the first use.
+    Calls Qt's 'Qt3DCore::QCoreSettings::QCoreSettings(Qt3DCore::QNode
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qcoresettings.html#QCoreSettings

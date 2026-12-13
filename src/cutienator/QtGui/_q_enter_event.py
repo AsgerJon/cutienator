@@ -69,8 +69,8 @@ class QEnterEvent(QSinglePointEvent):
   What to expect
   --------------
 
-  - The C++ QEnterEvent is created at the first use, not by
-    'QEnterEvent(...)'.
+  - The C++ QEnterEvent is created by 'QEnterEvent(...)' at once, as C++
+    creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -284,8 +284,8 @@ class QEnterEvent(QSinglePointEvent):
   @overload(THIS)
   def __init__(self, a0: QEnterEvent) -> None:
     """
-    Notes what was given, for Qt's 'QEnterEvent::QEnterEvent(const
-    QEnterEvent &a0)', which is called at the first use.
+    Calls Qt's 'QEnterEvent::QEnterEvent(const QEnterEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qenterevent.html#QEnterEvent
 
@@ -300,6 +300,7 @@ class QEnterEvent(QSinglePointEvent):
     self._noteCreation(QEnterEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QEnterEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(QPointF, QPointF, QPointF)
   @overload(QPointF, QPointF, QPointF, QPointingDevice)
@@ -312,9 +313,9 @@ class QEnterEvent(QSinglePointEvent):
       device: Optional[QPointingDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QEnterEvent::QEnterEvent(const QPointF
-    &localPos, const QPointF &scenePos, const QPointF &globalPos, const
-    QPointingDevice *device)', which is called at the first use.
+    Calls Qt's 'QEnterEvent::QEnterEvent(const QPointF &localPos, const
+    QPointF &scenePos, const QPointF &globalPos, const QPointingDevice
+    *device)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qenterevent.html#QEnterEvent
 
@@ -350,6 +351,7 @@ class QEnterEvent(QSinglePointEvent):
         self._valueOf(localPos), self._valueOf(scenePos),
         self._valueOf(globalPos), self._addressOf(device),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

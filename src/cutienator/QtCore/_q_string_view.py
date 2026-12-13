@@ -2562,6 +2562,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'QStringView::arg', self, args)
 
   @staticmethod
+  def castHelper(*__, **_) -> Never:
+    """
+    Qt's 'QStringView::castHelper': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QStringView.castHelper' has no cute function yet. Qt's "
+        "'QStringView::castHelper': a template: a pattern and no single "
+        "function.")
+
+  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QStringView::crbegin() const': gives
@@ -2680,6 +2691,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     view = QStringView._cuteOwning(made)
     view.__kept_bytes__ = (keeper,)
     return view
+
+  @staticmethod
+  def lengthHelperPointer(*__, **_) -> Never:
+    """
+    Qt's 'QStringView::lengthHelperPointer': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QStringView.lengthHelperPointer' has no cute function yet. Qt's "
+        "'QStringView::lengthHelperPointer': a template: a pattern and no "
+        "single function.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

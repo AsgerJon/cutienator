@@ -208,8 +208,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QNoDebug) -> None:
     """
-    Notes what was given, for Qt's 'QNoDebug::QNoDebug(const QNoDebug
-    &other)', which is called at the first use.
+    Calls Qt's 'QNoDebug::QNoDebug(const QNoDebug &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#QNoDebug
 
@@ -224,6 +224,7 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNoDebug, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QNoDebugC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

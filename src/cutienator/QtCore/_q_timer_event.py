@@ -66,8 +66,9 @@ class QTimerEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QTimerEvent is created at the first use, not by
-    'QTimerEvent(...)'.
+  - The C++ QTimerEvent is created by 'QTimerEvent(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -231,8 +232,8 @@ class QTimerEvent(QEvent):
   @overload(THIS)
   def __init__(self, timerId: QTimerEvent) -> None:
     """
-    Notes what was given, for Qt's 'QTimerEvent::QTimerEvent(const
-    QTimerEvent &a0)', which is called at the first use.
+    Calls Qt's 'QTimerEvent::QTimerEvent(const QTimerEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qtimerevent.html#QTimerEvent
 
@@ -247,6 +248,7 @@ class QTimerEvent(QEvent):
     self._noteCreation(QTimerEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QTimerEventC1ERKS_', self._valueOf(timerId),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, timerId: int) -> None:

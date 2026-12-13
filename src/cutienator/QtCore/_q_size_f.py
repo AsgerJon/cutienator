@@ -818,8 +818,8 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   @overload(QSize)
   def __init__(self, sz: QSize) -> None:
     """
-    Notes what was given, for Qt's 'QSizeF::QSizeF(const QSize &sz)', which
-    is called at the first use.
+    Calls Qt's 'QSizeF::QSizeF(const QSize &sz)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsizef.html#QSizeF
 
@@ -833,6 +833,7 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSizeF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QSizeFC1ERK5QSize', self._valueOf(sz),
     ))
+    self._getUglySide()
 
   @overload(float, float)
   def __init__(self, w: float, h: float) -> None:
@@ -859,8 +860,8 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QSizeF) -> None:
     """
-    Notes what was given, for Qt's 'QSizeF::QSizeF(const QSizeF &other)',
-    which is called at the first use.
+    Calls Qt's 'QSizeF::QSizeF(const QSizeF &other)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsizef.html#QSizeF
 
@@ -875,6 +876,7 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSizeF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QSizeFC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

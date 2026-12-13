@@ -16,7 +16,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 from worktoy.keenum import Kee
 
-from ..cute import WAIT, CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QSinglePointEvent
@@ -392,8 +392,8 @@ class QWheelEvent(QSinglePointEvent):
   @overload(THIS)
   def __init__(self, a0: QWheelEvent) -> None:
     """
-    Notes what was given, for Qt's 'QWheelEvent::QWheelEvent(const
-    QWheelEvent &a0)', which is called at the first use.
+    Calls Qt's 'QWheelEvent::QWheelEvent(const QWheelEvent &a0)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qwheelevent.html#QWheelEvent
 
@@ -408,6 +408,7 @@ class QWheelEvent(QSinglePointEvent):
     self._noteCreation(QWheelEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QWheelEventC1ERKS_', self._valueOf(a0),
     ))
+    self._getUglySide()
 
   @overload(
       QPointF, QPointF, QPoint, QPoint, Qt.MouseButtons,
@@ -442,11 +443,11 @@ class QWheelEvent(QSinglePointEvent):
       device: Optional[QPointingDevice] = ...,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QWheelEvent::QWheelEvent(const QPointF
-    &pos, const QPointF &globalPos, QPoint pixelDelta, QPoint angleDelta,
-    Qt::MouseButtons buttons, Qt::KeyboardModifiers modifiers,
-    Qt::ScrollPhase phase, bool inverted, Qt::MouseEventSource source, const
-    QPointingDevice *device)', which is called at the first use.
+    Calls Qt's 'QWheelEvent::QWheelEvent(const QPointF &pos, const QPointF
+    &globalPos, QPoint pixelDelta, QPoint angleDelta, Qt::MouseButtons
+    buttons, Qt::KeyboardModifiers modifiers, Qt::ScrollPhase phase, bool
+    inverted, Qt::MouseEventSource source, const QPointingDevice *device)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qwheelevent.html#QWheelEvent
 
@@ -508,6 +509,7 @@ class QWheelEvent(QSinglePointEvent):
         modifiers.value, phase.value, inverted, source.value,
         self._addressOf(device),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

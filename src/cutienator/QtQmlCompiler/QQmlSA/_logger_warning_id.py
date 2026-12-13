@@ -42,8 +42,10 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QQmlSA::LoggerWarningId is created at the first use, not by
-    'QQmlSA::LoggerWarningId(...)'.
+  - The C++ QQmlSA::LoggerWarningId is created by
+    'QQmlSA::LoggerWarningId(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -219,9 +221,9 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: LoggerWarningId) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlSA::LoggerWarningId::LoggerWarningId(const QQmlSA::LoggerWarningId
-    &other)', which is called at the first use.
+    Calls Qt's 'QQmlSA::LoggerWarningId::LoggerWarningId(const
+    QQmlSA::LoggerWarningId &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-loggerwarningid.html#LoggerWarningId
@@ -239,6 +241,7 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
         'QtQmlCompiler', 'ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

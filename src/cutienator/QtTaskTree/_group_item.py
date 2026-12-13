@@ -148,8 +148,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QtTaskTree::GroupItem::GroupData is created at the first use,
-      not by 'QtTaskTree::GroupItem::GroupData(...)'.
+    - The C++ QtTaskTree::GroupItem::GroupData is created by
+      'QtTaskTree::GroupItem::GroupData(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -275,10 +277,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: GroupItem.GroupData) -> None:
       """
-      Notes what was given, for Qt's
-      'QtTaskTree::GroupItem::GroupData::GroupData(const
-      QtTaskTree::GroupItem::GroupData &other)', which is called at the first
-      use.
+      Calls Qt's 'QtTaskTree::GroupItem::GroupData::GroupData(const
+      QtTaskTree::GroupItem::GroupData &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qttasktree-groupitem-groupdata.html#GroupData
@@ -296,6 +297,7 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
           'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItem9GroupDataC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,8 +347,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QtTaskTree::GroupItem::GroupHandler is created at the first
-      use, not by 'QtTaskTree::GroupItem::GroupHandler(...)'.
+    - The C++ QtTaskTree::GroupItem::GroupHandler is created by
+      'QtTaskTree::GroupItem::GroupHandler(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -467,10 +471,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: GroupItem.GroupHandler) -> None:
       """
-      Notes what was given, for Qt's
-      'QtTaskTree::GroupItem::GroupHandler::GroupHandler(const
-      QtTaskTree::GroupItem::GroupHandler &other)', which is called at the
-      first use.
+      Calls Qt's 'QtTaskTree::GroupItem::GroupHandler::GroupHandler(const
+      QtTaskTree::GroupItem::GroupHandler &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qttasktree-groupitem-grouphandler.html
@@ -489,6 +492,7 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
           'ritual_ZN10QtTaskTree9GroupItem12GroupHandlerC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,8 +542,10 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QtTaskTree::GroupItem::TaskHandler is created at the first use,
-      not by 'QtTaskTree::GroupItem::TaskHandler(...)'.
+    - The C++ QtTaskTree::GroupItem::TaskHandler is created by
+      'QtTaskTree::GroupItem::TaskHandler(...)' at once where it is handed a
+      cute object, a list, a map or memory, which Qt reads as it is then, as
+      C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -660,10 +666,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: GroupItem.TaskHandler) -> None:
       """
-      Notes what was given, for Qt's
-      'QtTaskTree::GroupItem::TaskHandler::TaskHandler(const
-      QtTaskTree::GroupItem::TaskHandler &other)', which is called at the
-      first use.
+      Calls Qt's 'QtTaskTree::GroupItem::TaskHandler::TaskHandler(const
+      QtTaskTree::GroupItem::TaskHandler &other)' at once, as C++ does: Qt
+      reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qttasktree-groupitem-taskhandler.html
@@ -682,6 +687,7 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
           'ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1ERKS1_',
           self._valueOf(other),
       ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

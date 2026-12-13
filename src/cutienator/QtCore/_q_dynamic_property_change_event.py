@@ -65,8 +65,9 @@ class QDynamicPropertyChangeEvent(QEvent):
   What to expect
   --------------
 
-  - The C++ QDynamicPropertyChangeEvent is created at the first use, not by
-    'QDynamicPropertyChangeEvent(...)'.
+  - The C++ QDynamicPropertyChangeEvent is created by
+    'QDynamicPropertyChangeEvent(...)' at once, as C++ creates it: Qt reads
+    what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -185,9 +186,10 @@ class QDynamicPropertyChangeEvent(QEvent):
   @overload(THIS)
   def __init__(self, name: QDynamicPropertyChangeEvent) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
-    QDynamicPropertyChangeEvent &a0)', which is called at the first use.
+    QDynamicPropertyChangeEvent &a0)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdynamicpropertychangeevent.html
@@ -205,13 +207,15 @@ class QDynamicPropertyChangeEvent(QEvent):
         'QtCore', 'ritual_ZN27QDynamicPropertyChangeEventC1ERKS_',
         self._valueOf(name),
     ))
+    self._getUglySide()
 
   @overload(QByteArray)
   def __init__(self, name: QByteArray) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
-    QByteArray &name)', which is called at the first use.
+    QByteArray &name)' at once, as C++ does: Qt reads what it is handed as it
+    is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdynamicpropertychangeevent.html
@@ -229,6 +233,7 @@ class QDynamicPropertyChangeEvent(QEvent):
         'QtCore', 'ritual_ZN27QDynamicPropertyChangeEventC1ERK10QByteArray',
         self._valueOf(name),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

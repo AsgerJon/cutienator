@@ -56,8 +56,10 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
   What to expect
   --------------
 
-  - The C++ QOperatingSystemVersion is created at the first use, not by
-    'QOperatingSystemVersion(...)'.
+  - The C++ QOperatingSystemVersion is created by
+    'QOperatingSystemVersion(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -211,9 +213,9 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
   @overload(THIS)
   def __init__(self, other: QOperatingSystemVersion) -> None:
     """
-    Notes what was given, for Qt's
-    'QOperatingSystemVersion::QOperatingSystemVersion(const
-    QOperatingSystemVersion &other)', which is called at the first use.
+    Calls Qt's 'QOperatingSystemVersion::QOperatingSystemVersion(const
+    QOperatingSystemVersion &other)' at once, as C++ does: Qt reads what it
+    is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoperatingsystemversion.html
@@ -231,14 +233,14 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
         'QtCore', 'ritual_ZN23QOperatingSystemVersionC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(QOperatingSystemVersionBase)
   def __init__(self, osversion: QOperatingSystemVersionBase) -> None:
     """
-    Notes what was given, for Qt's
-    'QOperatingSystemVersion::QOperatingSystemVersion(const
-    QOperatingSystemVersionBase &osversion)', which is called at the first
-    use.
+    Calls Qt's 'QOperatingSystemVersion::QOperatingSystemVersion(const
+    QOperatingSystemVersionBase &osversion)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qoperatingsystemversion.html
@@ -258,6 +260,7 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
         'se',
         self._valueOf(osversion),
     ))
+    self._getUglySide()
 
   @overload(OSType, int)
   @overload(OSType, int, int)

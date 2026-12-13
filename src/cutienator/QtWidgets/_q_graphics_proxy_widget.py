@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, WAIT, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from . import QGraphicsItem, QGraphicsWidget
@@ -451,9 +451,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
       wFlags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QGraphicsProxyWidget::QGraphicsProxyWidget(QGraphicsItem *parent,
-    Qt::WindowFlags wFlags)', which is called at the first use.
+    Calls Qt's 'QGraphicsProxyWidget::QGraphicsProxyWidget(QGraphicsItem
+    *parent, Qt::WindowFlags wFlags)' at once: Qt watches the object from
+    then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsproxywidget.html#QGraphicsProxyWidget

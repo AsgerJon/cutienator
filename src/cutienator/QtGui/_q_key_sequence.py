@@ -832,10 +832,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
       k4: Optional[QKeyCombination] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QKeySequence::QKeySequence(QKeyCombination k1, QKeyCombination k2,
-    QKeyCombination k3, QKeyCombination k4)', which is called at the first
-    use.
+    Calls Qt's 'QKeySequence::QKeySequence(QKeyCombination k1,
+    QKeyCombination k2, QKeyCombination k3, QKeyCombination k4)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#QKeySequence
 
@@ -846,17 +845,17 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
       Python's own.
 
-    k2 : QKeyCombination
+    k2 : Optional[QKeyCombination]
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
       Python's own. May be left out, as in Qt: what
       'QKeyCombination.fromCombined(0)' gives is then passed on.
 
-    k3 : QKeyCombination
+    k3 : Optional[QKeyCombination]
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
       Python's own. May be left out, as in Qt: what
       'QKeyCombination.fromCombined(0)' gives is then passed on.
 
-    k4 : QKeyCombination
+    k4 : Optional[QKeyCombination]
       Passed on as a value: Qt reads the C++ QKeyCombination, which stays
       Python's own. May be left out, as in Qt: what
       'QKeyCombination.fromCombined(0)' gives is then passed on.
@@ -877,12 +876,13 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
         self._valueOf(k1), self._valueOf(k2), self._valueOf(k3),
         self._valueOf(k4),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, ks: QKeySequence) -> None:
     """
-    Notes what was given, for Qt's 'QKeySequence::QKeySequence(const
-    QKeySequence &ks)', which is called at the first use.
+    Calls Qt's 'QKeySequence::QKeySequence(const QKeySequence &ks)' at once,
+    as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#QKeySequence
 
@@ -897,6 +897,7 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QKeySequenceC1ERKS_', self._valueOf(ks),
     ))
+    self._getUglySide()
 
   @overload(StandardKey)
   def __init__(self, key: StandardKey) -> None:

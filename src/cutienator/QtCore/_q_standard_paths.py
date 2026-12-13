@@ -44,7 +44,9 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   --------------
 
   - The C++ QStandardPaths is created at the first use, not by
-    'QStandardPaths(...)'.
+    'QStandardPaths(...)': Python never removes it, and what its destructor
+    undoes would last for good. Qt reads what it was handed as that is at the
+    first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C

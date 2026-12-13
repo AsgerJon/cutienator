@@ -272,9 +272,8 @@ class QKeyEventTransition(QEventTransition):
   @overload(NoneType)
   def __init__(self, sourceState: Optional[QState] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QKeyEventTransition::QKeyEventTransition(QState *sourceState)', which is
-    called at the first use.
+    Calls Qt's 'QKeyEventTransition::QKeyEventTransition(QState
+    *sourceState)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qkeyeventtransition.html#QKeyEventTransition
@@ -306,9 +305,9 @@ class QKeyEventTransition(QEventTransition):
       sourceState: Optional[QState] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QKeyEventTransition::QKeyEventTransition(QObject *object, QEvent::Type
-    type, int key, QState *sourceState)', which is called at the first use.
+    Calls Qt's 'QKeyEventTransition::QKeyEventTransition(QObject *object,
+    QEvent::Type type, int key, QState *sourceState)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qkeyeventtransition.html#QKeyEventTransition

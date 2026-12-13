@@ -105,8 +105,8 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   What to expect
   --------------
 
-  - The C++ QGraphsTheme is created at the first use, not by
-    'QGraphsTheme(...)'.
+  - The C++ QGraphsTheme is created by 'QGraphsTheme(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1441,8 +1441,8 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QGraphsTheme::QGraphsTheme(QObject
-    *parent)', which is called at the first use.
+    Calls Qt's 'QGraphsTheme::QGraphsTheme(QObject *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphstheme.html#QGraphsTheme
 

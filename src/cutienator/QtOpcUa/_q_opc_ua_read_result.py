@@ -58,8 +58,9 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QOpcUaReadResult is created at the first use, not by
-    'QOpcUaReadResult(...)'.
+  - The C++ QOpcUaReadResult is created by 'QOpcUaReadResult(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -413,8 +414,8 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaReadResult) -> None:
     """
-    Notes what was given, for Qt's 'QOpcUaReadResult::QOpcUaReadResult(const
-    QOpcUaReadResult &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaReadResult::QOpcUaReadResult(const QOpcUaReadResult
+    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuareadresult.html#QOpcUaReadResult
@@ -431,6 +432,7 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN16QOpcUaReadResultC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

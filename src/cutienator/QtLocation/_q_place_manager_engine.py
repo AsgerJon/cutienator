@@ -84,8 +84,8 @@ class QPlaceManagerEngine(QObject):
   What to expect
   --------------
 
-  - The C++ QPlaceManagerEngine is created at the first use, not by
-    'QPlaceManagerEngine(...)'.
+  - The C++ QPlaceManagerEngine is created by 'QPlaceManagerEngine(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -641,9 +641,9 @@ class QPlaceManagerEngine(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QPlaceManagerEngine::QPlaceManagerEngine(const QVariantMap &parameters,
-    QObject *parent)', which is called at the first use.
+    Calls Qt's 'QPlaceManagerEngine::QPlaceManagerEngine(const QVariantMap
+    &parameters, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplacemanagerengine.html#QPlaceManagerEngine
@@ -1063,7 +1063,7 @@ class QPlaceManagerEngine(QObject):
       self,
       a0: Optional[QPlaceReply],
       error: QPlaceReply.Error,
-      errorString: str = '',
+      errorString: Optional[str] = None,
   ) -> None:
     """
     Calls Qt's 'void QPlaceManagerEngine::errorOccurred(QPlaceReply *a0,
@@ -1082,9 +1082,10 @@ class QPlaceManagerEngine(QObject):
     error : QPlaceReply.Error
       Passed on as its number.
 
-    errorString : str
+    errorString : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QPlaceManagerEngine::errorOccurred(QPlaceReply *a0,
     #      QPlaceReply::Error error, const QString &errorString)

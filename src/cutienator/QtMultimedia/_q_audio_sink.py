@@ -423,8 +423,8 @@ class QAudioSink(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAudioSink::QAudioSink(const QAudioFormat
-    &format, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QAudioSink::QAudioSink(const QAudioFormat &format, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiosink.html#QAudioSink
 
@@ -460,9 +460,9 @@ class QAudioSink(QObject):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QAudioSink::QAudioSink(const QAudioDevice
-    &audioDeviceInfo, const QAudioFormat &format, QObject *parent)', which is
-    called at the first use.
+    Calls Qt's 'QAudioSink::QAudioSink(const QAudioDevice &audioDeviceInfo,
+    const QAudioFormat &format, QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiosink.html#QAudioSink
 
@@ -779,3 +779,14 @@ class QAudioSink(QObject):
     self.uglySide.call(
         'ritual_ZN10QAudioSink12stateChangedEN6QAudio5StateE', state.value,
     )
+
+  @staticmethod
+  def startImpl(*__, **_) -> Never:
+    """
+    Qt's 'QAudioSink::startImpl': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QAudioSink.startImpl' has no cute function yet. Qt's "
+        "'QAudioSink::startImpl': a template: a pattern and no single "
+        "function.")

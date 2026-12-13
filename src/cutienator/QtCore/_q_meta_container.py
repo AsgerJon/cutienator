@@ -54,8 +54,9 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMetaContainer is created at the first use, not by
-    'QMetaContainer(...)'.
+  - The C++ QMetaContainer is created by 'QMetaContainer(...)' at once where
+    it is handed a cute object, a list, a map or memory, which Qt reads as it
+    is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -494,8 +495,8 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMetaContainer) -> None:
     """
-    Notes what was given, for Qt's 'QMetaContainer::QMetaContainer(const
-    QMetaContainer &other)', which is called at the first use.
+    Calls Qt's 'QMetaContainer::QMetaContainer(const QMetaContainer &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#QMetaContainer
 
@@ -510,6 +511,7 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaContainer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QMetaContainerC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

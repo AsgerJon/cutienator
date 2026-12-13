@@ -67,8 +67,8 @@ class QQuickImageProvider(QQmlImageProviderBase):
   What to expect
   --------------
 
-  - The C++ QQuickImageProvider is created at the first use, not by
-    'QQuickImageProvider(...)'.
+  - The C++ QQuickImageProvider is created by 'QQuickImageProvider(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -275,9 +275,8 @@ class QQuickImageProvider(QQmlImageProviderBase):
       flags: QQmlImageProviderBase.Flags = QQmlImageProviderBase.Flags(),
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QQuickImageProvider::QQuickImageProvider(ImageType type, Flags flags)',
-    which is called at the first use.
+    Calls Qt's 'QQuickImageProvider::QQuickImageProvider(ImageType type,
+    Flags flags)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickimageprovider.html#QQuickImageProvider

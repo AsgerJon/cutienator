@@ -68,7 +68,8 @@ class QSvgWidget(QWidget):
   What to expect
   --------------
 
-  - The C++ QSvgWidget is created at the first use, not by 'QSvgWidget(...)'.
+  - The C++ QSvgWidget is created by 'QSvgWidget(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -270,8 +271,8 @@ class QSvgWidget(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSvgWidget::QSvgWidget(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QSvgWidget::QSvgWidget(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgwidget.html#QSvgWidget
 
@@ -293,8 +294,8 @@ class QSvgWidget(QWidget):
   @overload(str, NoneType)
   def __init__(self, file: str, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QSvgWidget::QSvgWidget(const QString
-    &file, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QSvgWidget::QSvgWidget(const QString &file, QWidget *parent)'
+    at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgwidget.html#QSvgWidget
 

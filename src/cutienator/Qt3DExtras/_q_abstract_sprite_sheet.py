@@ -16,8 +16,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
-from .. import Qt3DRender
-from .. import Qt3DExtras
+from .. import Qt3DExtras, Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional

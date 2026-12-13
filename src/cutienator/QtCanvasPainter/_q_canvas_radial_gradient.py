@@ -71,8 +71,9 @@ class QCanvasRadialGradient(QCanvasGradient):
   What to expect
   --------------
 
-  - The C++ QCanvasRadialGradient is created at the first use, not by
-    'QCanvasRadialGradient(...)'.
+  - The C++ QCanvasRadialGradient is created by 'QCanvasRadialGradient(...)'
+    at once where it is handed a cute object, a list, a map or memory, which
+    Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -458,9 +459,9 @@ class QCanvasRadialGradient(QCanvasGradient):
       outerRadius: float,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasRadialGradient::QCanvasRadialGradient(QPointF centerPosition,
-    qreal innerRadius, qreal outerRadius)', which is called at the first use.
+    Calls Qt's 'QCanvasRadialGradient::QCanvasRadialGradient(QPointF
+    centerPosition, qreal innerRadius, qreal outerRadius)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasradialgradient.html#QCanvasRadialGradient
@@ -484,6 +485,7 @@ class QCanvasRadialGradient(QCanvasGradient):
         'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1E7QPointFdd',
         self._valueOf(centerPosition), innerRadius, outerRadius,
     ))
+    self._getUglySide()
 
   @overload(float, float, float, float, float, float)
   def __init__(
@@ -543,10 +545,10 @@ class QCanvasRadialGradient(QCanvasGradient):
       outerRadius: float,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasRadialGradient::QCanvasRadialGradient(QPointF
+    Calls Qt's 'QCanvasRadialGradient::QCanvasRadialGradient(QPointF
     innerCenterPosition, qreal innerRadius, QPointF outerCenterPosition,
-    qreal outerRadius)', which is called at the first use.
+    qreal outerRadius)' at once, as C++ does: Qt reads what it is handed as
+    it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasradialgradient.html#QCanvasRadialGradient
@@ -577,13 +579,14 @@ class QCanvasRadialGradient(QCanvasGradient):
         self._valueOf(innerCenterPosition), innerRadius,
         self._valueOf(outerCenterPosition), outerRadius,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QCanvasRadialGradient) -> None:
     """
-    Notes what was given, for Qt's
-    'QCanvasRadialGradient::QCanvasRadialGradient(const QCanvasRadialGradient
-    &a0)', which is called at the first use.
+    Calls Qt's 'QCanvasRadialGradient::QCanvasRadialGradient(const
+    QCanvasRadialGradient &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvasradialgradient.html#QCanvasRadialGradient
@@ -601,6 +604,7 @@ class QCanvasRadialGradient(QCanvasGradient):
         'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

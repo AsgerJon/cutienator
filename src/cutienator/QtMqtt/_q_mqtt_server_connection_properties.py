@@ -56,8 +56,10 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
   What to expect
   --------------
 
-  - The C++ QMqttServerConnectionProperties is created at the first use, not
-    by 'QMqttServerConnectionProperties(...)'.
+  - The C++ QMqttServerConnectionProperties is created by
+    'QMqttServerConnectionProperties(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -382,9 +384,10 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
   @overload(THIS)
   def __init__(self, rhs: QMqttServerConnectionProperties) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QMqttServerConnectionProperties::QMqttServerConnectionProperties(const
-    QMqttServerConnectionProperties &a0)', which is called at the first use.
+    QMqttServerConnectionProperties &a0)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmqttserverconnectionproperties.html
@@ -403,6 +406,7 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
             'QtMqtt', 'ritual_ZN31QMqttServerConnectionPropertiesC1ERKS_',
             self._valueOf(rhs),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

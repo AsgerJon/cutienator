@@ -73,8 +73,8 @@ class Qt3DWindow(QWindow):
   What to expect
   --------------
 
-  - The C++ Qt3DExtras::Qt3DWindow is created at the first use, not by
-    'Qt3DExtras::Qt3DWindow(...)'.
+  - The C++ Qt3DExtras::Qt3DWindow is created by
+    'Qt3DExtras::Qt3DWindow(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -352,9 +352,8 @@ class Qt3DWindow(QWindow):
       api: Qt3DRender.API = Qt3DRender.API.RHI,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'Qt3DExtras::Qt3DWindow::Qt3DWindow(QScreen *screen, Qt3DRender::API
-    a1)', which is called at the first use.
+    Calls Qt's 'Qt3DExtras::Qt3DWindow::Qt3DWindow(QScreen *screen,
+    Qt3DRender::API a1)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dextras-qt3dwindow.html#Qt3DWindow

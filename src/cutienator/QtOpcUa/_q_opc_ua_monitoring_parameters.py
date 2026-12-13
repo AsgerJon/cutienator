@@ -193,8 +193,10 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     What to expect
     --------------
 
-    - The C++ QOpcUaMonitoringParameters::DataChangeFilter is created at the
-      first use, not by 'QOpcUaMonitoringParameters::DataChangeFilter(...)'.
+    - The C++ QOpcUaMonitoringParameters::DataChangeFilter is created by
+      'QOpcUaMonitoringParameters::DataChangeFilter(...)' at once where it is
+      handed a cute object, a list, a map or memory, which Qt reads as it is
+      then, as C++ does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -488,9 +490,10 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
         rhs: QOpcUaMonitoringParameters.DataChangeFilter,
     ) -> None:
       """
-      Notes what was given, for Qt's
+      Calls Qt's
       'QOpcUaMonitoringParameters::DataChangeFilter::DataChangeFilter(const
-      DataChangeFilter &a0)', which is called at the first use.
+      DataChangeFilter &a0)' at once, as C++ does: Qt reads what it is handed
+      as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qopcuamonitoringparameters-datachangefilter.html
@@ -513,6 +516,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
               'S0_',
               self._valueOf(rhs),
           ))
+      self._getUglySide()
 
     @overload(DataChangeTrigger, DeadbandType, float)
     def __init__(
@@ -935,9 +939,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, rhs: QOpcUaMonitoringParameters.EventFilter) -> None:
       """
-      Notes what was given, for Qt's
-      'QOpcUaMonitoringParameters::EventFilter::EventFilter(const EventFilter
-      &a0)', which is called at the first use.
+      Calls Qt's 'QOpcUaMonitoringParameters::EventFilter::EventFilter(const
+      EventFilter &a0)' at once, as C++ does: Qt reads what it is handed as
+      it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qopcuamonitoringparameters-eventfilter.html
@@ -957,6 +961,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
               'ritual_ZN26QOpcUaMonitoringParameters11EventFilterC1ERKS0_',
               self._valueOf(rhs),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1899,9 +1904,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QOpcUaMonitoringParameters) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpcUaMonitoringParameters::QOpcUaMonitoringParameters(const
-    QOpcUaMonitoringParameters &other)', which is called at the first use.
+    Calls Qt's 'QOpcUaMonitoringParameters::QOpcUaMonitoringParameters(const
+    QOpcUaMonitoringParameters &other)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuamonitoringparameters.html
@@ -1919,6 +1924,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
         'QtOpcUa', 'ritual_ZN26QOpcUaMonitoringParametersC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -54,8 +54,9 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
   What to expect
   --------------
 
-  - The C++ QStyleOptionTitleBar is created at the first use, not by
-    'QStyleOptionTitleBar(...)'.
+  - The C++ QStyleOptionTitleBar is created by 'QStyleOptionTitleBar(...)' at
+    once where it is handed a cute object, a list, a map or memory, which Qt
+    reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -270,9 +271,9 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
   @overload(THIS)
   def __init__(self, other: QStyleOptionTitleBar) -> None:
     """
-    Notes what was given, for Qt's
-    'QStyleOptionTitleBar::QStyleOptionTitleBar(const QStyleOptionTitleBar
-    &other)', which is called at the first use.
+    Calls Qt's 'QStyleOptionTitleBar::QStyleOptionTitleBar(const
+    QStyleOptionTitleBar &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstyleoptiontitlebar.html#QStyleOptionTitleBar
@@ -290,6 +291,7 @@ class QStyleOptionTitleBar(QStyleOptionComplex):
         'QtWidgets', 'ritual_ZN20QStyleOptionTitleBarC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(int)
   def __init__(self, version: int) -> None:

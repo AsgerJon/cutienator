@@ -71,8 +71,8 @@ class QNearFieldTarget(QObject):
   What to expect
   --------------
 
-  - The C++ QNearFieldTarget is created at the first use, not by
-    'QNearFieldTarget(...)'.
+  - The C++ QNearFieldTarget is created by 'QNearFieldTarget(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -173,8 +173,10 @@ class QNearFieldTarget(QObject):
     What to expect
     --------------
 
-    - The C++ QNearFieldTarget::RequestId is created at the first use, not by
-      'QNearFieldTarget::RequestId(...)'.
+    - The C++ QNearFieldTarget::RequestId is created by
+      'QNearFieldTarget::RequestId(...)' at once where it is handed a cute
+      object, a list, a map or memory, which Qt reads as it is then, as C++
+      does; else at the first use.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - None is taken wherever Qt takes an object by its address, or text as C
@@ -380,9 +382,8 @@ class QNearFieldTarget(QObject):
     @overload(THIS)
     def __init__(self, other: QNearFieldTarget.RequestId) -> None:
       """
-      Notes what was given, for Qt's
-      'QNearFieldTarget::RequestId::RequestId(const RequestId &other)', which
-      is called at the first use.
+      Calls Qt's 'QNearFieldTarget::RequestId::RequestId(const RequestId
+      &other)' at once, as C++ does: Qt reads what it is handed as it is now.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qnearfieldtarget-requestid.html#RequestId
@@ -400,6 +401,7 @@ class QNearFieldTarget(QObject):
               'QtNfc', 'ritual_ZN16QNearFieldTarget9RequestIdC1ERKS0_',
               self._valueOf(other),
           ))
+      self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,9 +636,8 @@ class QNearFieldTarget(QObject):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QNearFieldTarget::QNearFieldTarget(QObject *parent)', which is called at
-    the first use.
+    Calls Qt's 'QNearFieldTarget::QNearFieldTarget(QObject *parent)' at once:
+    Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnearfieldtarget.html#QNearFieldTarget

@@ -16,6 +16,9 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QSqlError(CuteMixin, metaclass=MetaCute):
   """
@@ -49,7 +52,9 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSqlError is created at the first use, not by 'QSqlError(...)'.
+  - The C++ QSqlError is created by 'QSqlError(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -284,10 +289,10 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   @overload(str, str, ErrorType, str)
   def __init__(
       self,
-      driverText: str = '',
-      databaseText: str = '',
+      driverText: Optional[str] = None,
+      databaseText: Optional[str] = None,
       type: ErrorType = ErrorType.NoError,
-      nativeErrorCode: str = '',
+      nativeErrorCode: Optional[str] = None,
   ) -> None:
     """
     Notes what was given, for Qt's 'QSqlError::QSqlError(const QString
@@ -299,21 +304,24 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    driverText : str
+    driverText : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    databaseText : str
+    databaseText : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     type : ErrorType
       Passed on as its number. May be left out, as in Qt: it is then
       ErrorType.NoError.
 
-    nativeErrorCode : str
+    nativeErrorCode : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  QSqlError::QSqlError(const QString &driverText, const QString
     #      &databaseText, ErrorType type, const QString &nativeErrorCode)
@@ -325,8 +333,8 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QSqlError) -> None:
     """
-    Notes what was given, for Qt's 'QSqlError::QSqlError(const QSqlError
-    &other)', which is called at the first use.
+    Calls Qt's 'QSqlError::QSqlError(const QSqlError &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlerror.html#QSqlError
 
@@ -341,6 +349,7 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSqlError, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlErrorC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

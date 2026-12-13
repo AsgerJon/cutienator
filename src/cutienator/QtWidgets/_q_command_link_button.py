@@ -69,8 +69,8 @@ class QCommandLinkButton(QPushButton):
   What to expect
   --------------
 
-  - The C++ QCommandLinkButton is created at the first use, not by
-    'QCommandLinkButton(...)'.
+  - The C++ QCommandLinkButton is created by 'QCommandLinkButton(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -295,9 +295,8 @@ class QCommandLinkButton(QPushButton):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QCommandLinkButton::QCommandLinkButton(QWidget *parent)', which is
-    called at the first use.
+    Calls Qt's 'QCommandLinkButton::QCommandLinkButton(QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommandlinkbutton.html#QCommandLinkButton
@@ -320,9 +319,8 @@ class QCommandLinkButton(QPushButton):
   @overload(str, NoneType)
   def __init__(self, text: str, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's
-    'QCommandLinkButton::QCommandLinkButton(const QString &text, QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QCommandLinkButton::QCommandLinkButton(const QString &text,
+    QWidget *parent)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommandlinkbutton.html#QCommandLinkButton
@@ -354,10 +352,9 @@ class QCommandLinkButton(QPushButton):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QCommandLinkButton::QCommandLinkButton(const QString &text, const
-    QString &description, QWidget *parent)', which is called at the first
-    use.
+    Calls Qt's 'QCommandLinkButton::QCommandLinkButton(const QString &text,
+    const QString &description, QWidget *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommandlinkbutton.html#QCommandLinkButton

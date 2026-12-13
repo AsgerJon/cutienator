@@ -77,8 +77,10 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QGrpcSerializationFormat is created at the first use, not by
-    'QGrpcSerializationFormat(...)'.
+  - The C++ QGrpcSerializationFormat is created by
+    'QGrpcSerializationFormat(...)' at once where it is handed a cute object,
+    a list, a map or memory, which Qt reads as it is then, as C++ does; else
+    at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -328,10 +330,10 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
       serializer: Optional[QAbstractProtobufSerializer],
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QGrpcSerializationFormat::QGrpcSerializationFormat(QByteArrayView
-    suffix, std::shared_ptr<QAbstractProtobufSerializer> serializer)', which
-    is called at the first use.
+    suffix, std::shared_ptr<QAbstractProtobufSerializer> serializer)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpcserializationformat.html
@@ -358,13 +360,14 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
         self._valueOf(suffix), self._sharedOf(serializer, 'QtGrpc',
         'QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer'),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, a0: QGrpcSerializationFormat) -> None:
     """
-    Notes what was given, for Qt's
-    'QGrpcSerializationFormat::QGrpcSerializationFormat(const
-    QGrpcSerializationFormat &a0)', which is called at the first use.
+    Calls Qt's 'QGrpcSerializationFormat::QGrpcSerializationFormat(const
+    QGrpcSerializationFormat &a0)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpcserializationformat.html
@@ -382,6 +385,7 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
         'QtGrpc', 'ritual_ZN24QGrpcSerializationFormatC1ERKS_',
         self._valueOf(a0),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -75,8 +75,9 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QMetaProperty is created at the first use, not by
-    'QMetaProperty(...)'.
+  - The C++ QMetaProperty is created by 'QMetaProperty(...)' at once where it
+    is handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -700,8 +701,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMetaProperty) -> None:
     """
-    Notes what was given, for Qt's 'QMetaProperty::QMetaProperty(const
-    QMetaProperty &other)', which is called at the first use.
+    Calls Qt's 'QMetaProperty::QMetaProperty(const QMetaProperty &other)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetaproperty.html#QMetaProperty
 
@@ -716,6 +717,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaProperty, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QMetaPropertyC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

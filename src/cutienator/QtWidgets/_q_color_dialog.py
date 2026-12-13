@@ -70,8 +70,8 @@ class QColorDialog(QDialog):
   What to expect
   --------------
 
-  - The C++ QColorDialog is created at the first use, not by
-    'QColorDialog(...)'.
+  - The C++ QColorDialog is created by 'QColorDialog(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -159,7 +159,7 @@ class QColorDialog(QDialog):
   def getColor(
       initial: Optional[QColor] = None,
       parent: Optional[QWidget] = None,
-      title: str = '',
+      title: Optional[str] = None,
       options: ColorDialogOptions = ColorDialogOptions(),
   ) -> QColor:
     """
@@ -180,9 +180,10 @@ class QColorDialog(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    title : str
+    title : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     options : ColorDialogOptions
       Passed on as its number. May be left out, as in Qt: it is then
@@ -545,8 +546,8 @@ class QColorDialog(QDialog):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QColorDialog::QColorDialog(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QColorDialog::QColorDialog(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolordialog.html#QColorDialog
 
@@ -572,8 +573,8 @@ class QColorDialog(QDialog):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QColorDialog::QColorDialog(const QColor
-    &initial, QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QColorDialog::QColorDialog(const QColor &initial, QWidget
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qcolordialog.html#QColorDialog
 

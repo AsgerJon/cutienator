@@ -222,15 +222,15 @@ class QDBusInterface(QDBusAbstractInterface):
       self,
       service: str,
       path: str,
-      interface: str = '',
+      interface: Optional[str] = None,
       connection: Optional[QDBusConnection] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QDBusInterface::QDBusInterface(const
-    QString &service, const QString &path, const QString &interface, const
-    QDBusConnection &connection, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QDBusInterface::QDBusInterface(const QString &service, const
+    QString &path, const QString &interface, const QDBusConnection
+    &connection, QObject *parent)' at once: Qt watches the object from then
+    on.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusinterface.html#QDBusInterface
 
@@ -243,11 +243,12 @@ class QDBusInterface(QDBusAbstractInterface):
     path : str
       Passed on as it is: a QString is made of it for the call.
 
-    interface : str
+    interface : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
-    connection : QDBusConnection
+    connection : Optional[QDBusConnection]
       Passed on as a value: Qt reads the C++ QDBusConnection, which stays
       Python's own. May be left out, as in Qt: what
       'QDBusConnection.sessionBus()' gives is then passed on.

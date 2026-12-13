@@ -28,6 +28,10 @@
     ],
     "ritual_ZN10Qt3DRender14QRenderCapture14requestCaptureERK5QRect": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_take_Qt3DRender_QRenderCapture": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DRender_QRenderCapture": ["address"]
   }
 }

@@ -2097,8 +2097,8 @@ class QWindow(QObject, QSurface):
   @overload(NoneType)
   def __init__(self, screen: Optional[QScreen] = None) -> None:
     """
-    Notes what was given, for Qt's 'QWindow::QWindow(QScreen *screen)', which
-    is called at the first use.
+    Calls Qt's 'QWindow::QWindow(QScreen *screen)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwindow.html#QWindow
 
@@ -2117,8 +2117,8 @@ class QWindow(QObject, QSurface):
   @overload(THIS)
   def __init__(self, parent: Optional[QWindow]) -> None:
     """
-    Notes what was given, for Qt's 'QWindow::QWindow(QWindow *parent)', which
-    is called at the first use.
+    Calls Qt's 'QWindow::QWindow(QWindow *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwindow.html#QWindow
 

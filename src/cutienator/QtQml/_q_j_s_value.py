@@ -83,7 +83,9 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QJSValue is created at the first use, not by 'QJSValue(...)'.
+  - The C++ QJSValue is created by 'QJSValue(...)' at once where it is handed
+    a cute object, a list, a map or memory, which Qt reads as it is then, as
+    C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -855,8 +857,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QJSValue) -> None:
     """
-    Notes what was given, for Qt's 'QJSValue::QJSValue(const QJSValue
-    &other)', which is called at the first use.
+    Calls Qt's 'QJSValue::QJSValue(const QJSValue &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsvalue.html#QJSValue
 
@@ -871,6 +873,7 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QJSValueC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(bool)
   def __init__(self, value: bool) -> None:
@@ -951,8 +954,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   @overload(QLatin1String)
   def __init__(self, value: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's 'QJSValue::QJSValue(const QLatin1String
-    &value)', which is called at the first use.
+    Calls Qt's 'QJSValue::QJSValue(const QLatin1String &value)' at once, as
+    C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsvalue.html#QJSValue
 
@@ -968,6 +971,7 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN8QJSValueC1ERK13QLatin1String',
         self._valueOf(value),
     ))
+    self._getUglySide()
 
   @overload(NoneType)
   def __init__(self, str: Optional[str]) -> None:

@@ -111,7 +111,8 @@ class QLineEdit(QWidget):
   What to expect
   --------------
 
-  - The C++ QLineEdit is created at the first use, not by 'QLineEdit(...)'.
+  - The C++ QLineEdit is created by 'QLineEdit(...)' at once, as Qt watches
+    it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1050,8 +1051,8 @@ class QLineEdit(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QLineEdit::QLineEdit(QWidget *parent)',
-    which is called at the first use.
+    Calls Qt's 'QLineEdit::QLineEdit(QWidget *parent)' at once: Qt watches
+    the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlineedit.html#QLineEdit
 
@@ -1077,8 +1078,8 @@ class QLineEdit(QWidget):
       parent: Optional[QWidget] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QLineEdit::QLineEdit(const QString &a0,
-    QWidget *parent)', which is called at the first use.
+    Calls Qt's 'QLineEdit::QLineEdit(const QString &a0, QWidget *parent)' at
+    once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qlineedit.html#QLineEdit
 

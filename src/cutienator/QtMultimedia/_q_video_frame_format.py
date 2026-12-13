@@ -86,8 +86,9 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QVideoFrameFormat is created at the first use, not by
-    'QVideoFrameFormat(...)'.
+  - The C++ QVideoFrameFormat is created by 'QVideoFrameFormat(...)' at once
+    where it is handed a cute object, a list, a map or memory, which Qt reads
+    as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -975,9 +976,9 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
   @overload(QSize, PixelFormat)
   def __init__(self, size: QSize, pixelFormat: PixelFormat) -> None:
     """
-    Notes what was given, for Qt's
-    'QVideoFrameFormat::QVideoFrameFormat(const QSize &size, PixelFormat
-    pixelFormat)', which is called at the first use.
+    Calls Qt's 'QVideoFrameFormat::QVideoFrameFormat(const QSize &size,
+    PixelFormat pixelFormat)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvideoframeformat.html#QVideoFrameFormat
@@ -998,13 +999,13 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QVideoFrameFormatC1ERK5QSizeNS_11PixelFormatE',
         self._valueOf(size), pixelFormat.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, format: QVideoFrameFormat) -> None:
     """
-    Notes what was given, for Qt's
-    'QVideoFrameFormat::QVideoFrameFormat(const QVideoFrameFormat &format)',
-    which is called at the first use.
+    Calls Qt's 'QVideoFrameFormat::QVideoFrameFormat(const QVideoFrameFormat
+    &format)' at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvideoframeformat.html#QVideoFrameFormat
@@ -1021,6 +1022,7 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
         'QtMultimedia', 'ritual_ZN17QVideoFrameFormatC1ERKS_',
         self._valueOf(format),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

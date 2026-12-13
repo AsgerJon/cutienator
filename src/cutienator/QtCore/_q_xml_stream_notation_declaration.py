@@ -45,8 +45,10 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QXmlStreamNotationDeclaration is created at the first use, not by
-    'QXmlStreamNotationDeclaration(...)'.
+  - The C++ QXmlStreamNotationDeclaration is created by
+    'QXmlStreamNotationDeclaration(...)' at once where it is handed a cute
+    object, a list, a map or memory, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -250,9 +252,10 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QXmlStreamNotationDeclaration) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration(const
-    QXmlStreamNotationDeclaration &other)', which is called at the first use.
+    QXmlStreamNotationDeclaration &other)' at once, as C++ does: Qt reads
+    what it is handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qxmlstreamnotationdeclaration.html
@@ -271,6 +274,7 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
             'QtCore', 'ritual_ZN29QXmlStreamNotationDeclarationC1ERKS_',
             self._valueOf(other),
         ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

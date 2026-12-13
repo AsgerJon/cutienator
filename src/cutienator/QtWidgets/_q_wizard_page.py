@@ -70,8 +70,8 @@ class QWizardPage(QWidget):
   What to expect
   --------------
 
-  - The C++ QWizardPage is created at the first use, not by
-    'QWizardPage(...)'.
+  - The C++ QWizardPage is created by 'QWizardPage(...)' at once, as Qt
+    watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -539,8 +539,8 @@ class QWizardPage(QWidget):
   @overload(NoneType)
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """
-    Notes what was given, for Qt's 'QWizardPage::QWizardPage(QWidget
-    *parent)', which is called at the first use.
+    Calls Qt's 'QWizardPage::QWizardPage(QWidget *parent)' at once: Qt
+    watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qwizardpage.html#QWizardPage
 

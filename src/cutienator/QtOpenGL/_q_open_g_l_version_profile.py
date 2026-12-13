@@ -310,9 +310,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   @overload(QSurfaceFormat)
   def __init__(self, format: QSurfaceFormat) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLVersionProfile::QOpenGLVersionProfile(const QSurfaceFormat
-    &format)', which is called at the first use.
+    Calls Qt's 'QOpenGLVersionProfile::QOpenGLVersionProfile(const
+    QSurfaceFormat &format)' at once, as C++ does: Qt reads what it is handed
+    as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglversionprofile.html#QOpenGLVersionProfile
@@ -330,13 +330,14 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
         'QtOpenGL', 'ritual_ZN21QOpenGLVersionProfileC1ERK14QSurfaceFormat',
         self._valueOf(format),
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionProfile) -> None:
     """
-    Notes what was given, for Qt's
-    'QOpenGLVersionProfile::QOpenGLVersionProfile(const QOpenGLVersionProfile
-    &other)', which is called at the first use.
+    Calls Qt's 'QOpenGLVersionProfile::QOpenGLVersionProfile(const
+    QOpenGLVersionProfile &other)' at once, as C++ does: Qt reads what it is
+    handed as it is now.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglversionprofile.html#QOpenGLVersionProfile
@@ -354,6 +355,7 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
         'QtOpenGL', 'ritual_ZN21QOpenGLVersionProfileC1ERKS_',
         self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

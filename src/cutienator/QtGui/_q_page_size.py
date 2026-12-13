@@ -18,6 +18,8 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QRect, QRectF, QSize, QSizeF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -63,7 +65,9 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QPageSize is created at the first use, not by 'QPageSize(...)'.
+  - The C++ QPageSize is created by 'QPageSize(...)' at once where it is
+    handed a cute object, a list, a map or memory, which Qt reads as it is
+    then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -1076,13 +1080,13 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
   def __init__(
       self,
       pointSize: QSize,
-      name: str = '',
+      name: Optional[str] = None,
       matchPolicy: SizeMatchPolicy = SizeMatchPolicy.FuzzyMatch,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPageSize::QPageSize(const QSize
-    &pointSize, const QString &name, SizeMatchPolicy matchPolicy)', which is
-    called at the first use.
+    Calls Qt's 'QPageSize::QPageSize(const QSize &pointSize, const QString
+    &name, SizeMatchPolicy matchPolicy)' at once, as C++ does: Qt reads what
+    it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpagesize.html#QPageSize
 
@@ -1092,9 +1096,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     pointSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     matchPolicy : SizeMatchPolicy
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1107,6 +1112,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QPageSizeC1ERK5QSizeRK7QStringNS_15SizeMatchPolicyE',
         self._valueOf(pointSize), name, matchPolicy.value,
     ))
+    self._getUglySide()
 
   @overload(QSizeF, Unit)
   @overload(QSizeF, Unit, str)
@@ -1115,13 +1121,13 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       self,
       size: QSizeF,
       units: Unit,
-      name: str = '',
+      name: Optional[str] = None,
       matchPolicy: SizeMatchPolicy = SizeMatchPolicy.FuzzyMatch,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QPageSize::QPageSize(const QSizeF &size,
-    Unit units, const QString &name, SizeMatchPolicy matchPolicy)', which is
-    called at the first use.
+    Calls Qt's 'QPageSize::QPageSize(const QSizeF &size, Unit units, const
+    QString &name, SizeMatchPolicy matchPolicy)' at once, as C++ does: Qt
+    reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpagesize.html#QPageSize
 
@@ -1135,9 +1141,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     units : Unit
       Passed on as its number.
 
-    name : str
+    name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
 
     matchPolicy : SizeMatchPolicy
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1151,12 +1158,13 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         'licyE',
         self._valueOf(size), units.value, name, matchPolicy.value,
     ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QPageSize) -> None:
     """
-    Notes what was given, for Qt's 'QPageSize::QPageSize(const QPageSize
-    &other)', which is called at the first use.
+    Calls Qt's 'QPageSize::QPageSize(const QPageSize &other)' at once, as C++
+    does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qpagesize.html#QPageSize
 
@@ -1171,6 +1179,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPageSize, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSizeC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
