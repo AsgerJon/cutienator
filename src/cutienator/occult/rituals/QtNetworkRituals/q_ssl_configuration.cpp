@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qsslconfiguration.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qsslconfiguration.h, Qt 6.12.0. Edited by hand on 2026-12-13
+//  (the ledger's P61): the line reading Qt's private header
+//  <QtNetwork/private/qsslconfiguration_p.h> taken out, as nothing here
+//  needs it: the file compiles and links without it. Kept as it is when the
+//  generator runs again.
 #include <QtNetwork/qtnetworkglobal.h>
 #if !defined(QT_NO_SSL)
 #include <QtNetwork/qsslconfiguration.h>
@@ -20,7 +24,6 @@
 #endif
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/private/qsslconfiguration_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <QtCore/QMap>

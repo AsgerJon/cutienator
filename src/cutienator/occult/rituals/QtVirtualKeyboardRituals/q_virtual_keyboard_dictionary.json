@@ -29,6 +29,10 @@
     ],
     "ritual_ZN26QVirtualKeyboardDictionary15contentsChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QVirtualKeyboardDictionary": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QVirtualKeyboardDictionary": ["address"]
   }
 }

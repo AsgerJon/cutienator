@@ -105,14 +105,30 @@
     "ritual_ZN7QOAuth127generateAuthorizationHeaderERK4QMapI7QString8QVariantE": [
       "address", "address"
     ],
+    "ritual_take_QOAuth1": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOAuth1": ["address"],
     "ritual_own_ZN7QOAuth114prepareRequestEP15QNetworkRequestRK10QByteArrayS4_": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN7QOAuth14headERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN7QOAuth13getERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN7QOAuth14postERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN7QOAuth13putERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN7QOAuth114deleteResourceERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
     ],
     "ritual_own_ZN7QOAuth15grantEv": ["nothing", "address"],
     "ritual_drop_QOAuth1__std_pair_QString_QString": ["nothing", "address"],
     "ritual_cute_o_auth1_pair_first": ["text", "address"],
     "ritual_cute_o_auth1_pair_second": ["text", "address"],
-    "ritual_cute_o_auth1_pair_make": ["address", "text", "text"],
-    "ritual_method_list_QOAuth1": ["address"]
+    "ritual_cute_o_auth1_pair_make": ["address", "text", "text"]
   }
 }

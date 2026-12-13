@@ -47,6 +47,10 @@
     "ritual_ZN13Qt3DAnimation18QAbstractAnimation15durationChangedEf": [
       "nothing", "address", "float"
     ],
+    "ritual_take_Qt3DAnimation_QAbstractAnimation": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DAnimation_QAbstractAnimation": ["address"],
     "ritual_list_make_Qt3DAnimation__QAbstractAnimation_ptr": ["address"],
     "ritual_list_add_Qt3DAnimation__QAbstractAnimation_ptr": [
       "nothing", "address", "address"

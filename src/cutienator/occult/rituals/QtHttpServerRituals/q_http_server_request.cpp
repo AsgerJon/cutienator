@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtHttpServer/qhttpserverrequest.h, Qt 6.12.0. Changes made here are lost.
+//  QtHttpServer/qhttpserverrequest.h, Qt 6.12.0. Edited by hand on
+//  2026-12-13 (the ledger's P61): the line reading Qt's private header
+//  <QtHttpServer/private/qhttpserverparser_p.h> taken out, as nothing here
+//  needs it: the file compiles and links without it. Kept as it is when the
+//  generator runs again.
 #include <QtNetwork/qtnetworkglobal.h>
 #include <QtHttpServer/qhttpserverrequest.h>
 #include <QtCore/qbytearray.h>
@@ -11,7 +15,6 @@
 #include <QtCore/qdebug.h>
 #include <QtHttpServer/QtHttpServer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHttpServer/private/qhttpserverparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QHttpServerRequest::QHttpServerRequest()

@@ -5,7 +5,8 @@ QPen binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qpen.h, Qt
 #  6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written by
-#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-12, and '__eq__', '__ne__', written by hand on 2026-12-13,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -75,14 +76,10 @@ class QPen(CuteMixin, metaclass=MetaCute):
     Python what 'bool operator==(const QPen &lhs, const QColor &rhs)' takes.
   - Qt's 'bool operator!=(const QColor &lhs, const QPen &rhs)': takes in
     Python what 'bool operator!=(const QPen &lhs, const QColor &rhs)' takes.
-  - Qt's 'bool operator==(const QPen &lhs, const Qt::PenStyle &rhs)': names
-    'Qt::PenStyle', which has no cute class yet.
-  - Qt's 'bool operator!=(const QPen &lhs, const Qt::PenStyle &rhs)': names
-    'Qt::PenStyle', which has no cute class yet.
-  - Qt's 'bool operator==(const Qt::PenStyle &lhs, const QPen &rhs)': names
-    'Qt::PenStyle', which has no cute class yet.
-  - Qt's 'bool operator!=(const Qt::PenStyle &lhs, const QPen &rhs)': names
-    'Qt::PenStyle', which has no cute class yet.
+  - Qt's 'bool operator==(const Qt::PenStyle &lhs, const QPen &rhs)' and
+    'bool operator!=(const Qt::PenStyle &lhs, const QPen &rhs)', the member
+    on the left: Python asks the member first, which answers as its number
+    does. 'pen == style' and 'pen != style' call Qt; see '__eq__'.
   - Qt's 'DataPtr &QPen::data_ptr()', which Qt marks internal: gives
     'QExplicitlySharedDataPointer<QPenPrivate>', of Qt's private header
     'qpen_p.h', outside Qt's public API, which cutienator binds alone; see
@@ -106,6 +103,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
     a new cute QPen.
   - Each name of Qt's QPen that has no cute function yet, 'data_ptr', holds a
     function that raises 'NotImplementedError', and its docstring says why.
+  - 'pen == style' and 'pen != style', with a member of Qt.PenStyle, are
+    written by hand: Qt takes the member by reference; see '__eq__'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,6 +545,38 @@ class QPen(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(Qt.PenStyle)
+  def __eq__(self, rhs: Qt.PenStyle) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QPen &lhs, const Qt::PenStyle &rhs)'.
+    Written by hand on 2026-12-13 (the ledger's P72): Qt takes the member by
+    reference, and the ritual RitualGenerator writes takes it by its address,
+    'const Qt::PenStyle *'. It is called here with the address of a number of
+    C holding the number of the member: C++ keeps a Qt::PenStyle, an enum
+    with no type of its own named, in a number of four bytes on every system,
+    here a C 'int'.
+
+    'x == member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpen.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : Qt.PenStyle
+      A member of Qt.PenStyle, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(rhs.value)
+    #  bool operator==(const QPen &lhs, const Qt::PenStyle &rhs)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK4QPenRKN2Qt8PenStyleE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
+    )
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -589,6 +620,38 @@ class QPen(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK4QPenRK6QColor',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(Qt.PenStyle)
+  def __ne__(self, rhs: Qt.PenStyle) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QPen &lhs, const Qt::PenStyle &rhs)'.
+    Written by hand on 2026-12-13 (the ledger's P72): Qt takes the member by
+    reference, and the ritual RitualGenerator writes takes it by its address,
+    'const Qt::PenStyle *'. It is called here with the address of a number of
+    C holding the number of the member: C++ keeps a Qt::PenStyle, an enum
+    with no type of its own named, in a number of four bytes on every system,
+    here a C 'int'.
+
+    'x != member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpen.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : Qt.PenStyle
+      A member of Qt.PenStyle, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(rhs.value)
+    #  bool operator!=(const QPen &lhs, const Qt::PenStyle &rhs)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK4QPenRKN2Qt8PenStyleE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
     )
 
   @overload.fallback

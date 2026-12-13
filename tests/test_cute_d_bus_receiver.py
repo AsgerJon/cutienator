@@ -143,6 +143,11 @@ class TestCuteDBusReceiver(BaseTest):
     from cutienator.QtDBus import QDBusConnection
     _makeApp()
     bus = QDBusConnection.sessionBus()
+    if not bus.isConnected():
+      #  The variable may name a socket that is not there, as inside a
+      #  sandbox: Qt then has no bus, and 'connect' gives False.
+      self.skipTest('the session bus cannot be reached: %s' % (
+          bus.lastError().message(),))
     got = []  # type: List[Any]
 
     class Receiver(QObject):

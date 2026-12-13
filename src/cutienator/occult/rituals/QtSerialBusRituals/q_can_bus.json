@@ -20,6 +20,8 @@
     ],
     "ritual_ZNK7QCanBus12createDeviceERK7QStringS2_PS0_": [
       "address", "address", "text", "text", "address"
-    ]
+    ],
+    "ritual_take_QCanBus": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCanBus": ["address"]
   }
 }

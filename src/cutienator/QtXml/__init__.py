@@ -99,6 +99,9 @@ else:
       ('_q_dom_document',
        'QDomDocument.ParseResult'):
           'QDomDocument.ParseResult',
+      ('_q_dom_node_list',
+       'QDomNodeList.const_iterator'):
+          'QDomNodeList.const_iterator',
   }
 
 

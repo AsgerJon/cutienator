@@ -4,7 +4,9 @@ QGrpcStatus binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpcstatus.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpcstatus.h, Qt 6.12.0. Changes made here are lost, save
+#  '__eq__', '__ne__', '__doc__', written by hand on 2026-12-13 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -58,18 +60,11 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcStatus::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'bool operator==(const QGrpcStatus &lhs, const QtGrpc::StatusCode
-    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
-    be named here.
-  - Qt's 'bool operator!=(const QGrpcStatus &lhs, const QtGrpc::StatusCode
-    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
-    be named here.
   - Qt's 'bool operator==(const QtGrpc::StatusCode &lhs, const QGrpcStatus
-    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
-    be named here.
-  - Qt's 'bool operator!=(const QtGrpc::StatusCode &lhs, const QGrpcStatus
-    &rhs)': names the enum 'const QtGrpc::StatusCode &', whose class cannot
-    be named here.
+    &rhs)' and 'bool operator!=(const QtGrpc::StatusCode &lhs, const
+    QGrpcStatus &rhs)', the member on the left: Python asks the member
+    first, which answers as its number does. 'status == code' and 'status
+    != code' call Qt; see '__eq__'. Written by hand.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QGrpcStatus &status)': an
     operator between other classes, written inside this one.
 
@@ -208,6 +203,38 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(QtGrpc.StatusCode)
+  def __eq__(self, rhs: QtGrpc.StatusCode) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QGrpcStatus &lhs, const
+    QtGrpc::StatusCode &rhs)'. Written by hand on 2026-12-13 (the ledger's
+    P72): Qt takes the member by reference, and the ritual RitualGenerator
+    writes takes it by its address, 'const QtGrpc::StatusCode *'. It is
+    called here with the address of a number of C holding the number of the
+    member: Qt declares StatusCode an 'enum class' of 'quint8', one byte on
+    every system, here a C 'uint8_t'.
+
+    'x == member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : QtGrpc.StatusCode
+      A member of QtGrpc.StatusCode, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_uint8(rhs.value)
+    #  bool operator==(const QGrpcStatus &lhs, const QtGrpc::StatusCode &rhs)
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZeqRK11QGrpcStatusRKN6QtGrpc10StatusCodeE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
+    )
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -236,6 +263,38 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZneRK11QGrpcStatusS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(QtGrpc.StatusCode)
+  def __ne__(self, rhs: QtGrpc.StatusCode) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QGrpcStatus &lhs, const
+    QtGrpc::StatusCode &rhs)'. Written by hand on 2026-12-13 (the ledger's
+    P72): Qt takes the member by reference, and the ritual RitualGenerator
+    writes takes it by its address, 'const QtGrpc::StatusCode *'. It is
+    called here with the address of a number of C holding the number of the
+    member: Qt declares StatusCode an 'enum class' of 'quint8', one byte on
+    every system, here a C 'uint8_t'.
+
+    'x != member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : QtGrpc.StatusCode
+      A member of QtGrpc.StatusCode, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_uint8(rhs.value)
+    #  bool operator!=(const QGrpcStatus &lhs, const QtGrpc::StatusCode &rhs)
+    return Rituals.callFrom(
+        'QtGrpc', 'ritual_ZneRK11QGrpcStatusRKN6QtGrpc10StatusCodeE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
     )
 
   @overload.fallback

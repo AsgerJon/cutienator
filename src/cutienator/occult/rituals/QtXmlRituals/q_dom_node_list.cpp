@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtXml/qdom.h,
-//  Qt 6.12.0. Changes made here are lost.
+//  Qt 6.12.0. Edited by hand on 2026-12-13 (the ledger's P3), after the
+//  ritual removing a const_reverse_iterator:
+//  ritual_cute_dom_node_list_iterator_at, _equal, _step and _plus, for
+//  QDomNodeList.const_iterator. Kept as it is when the generator runs
+//  again.
+#include <iterator>
 #include <QtXml/qtxmlglobal.h>
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
@@ -172,6 +177,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator(
     QDomNodeList::const_reverse_iterator *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-13 (the ledger's P3), for the cute class
+//  QDomNodeList.const_iterator, Python's side of Qt's
+//  'QDomNodeList::const_iterator', which begin, end, cbegin, cend,
+//  constBegin and constEnd give: the class Qt writes as 'It' in a private
+//  part of QDomNodeList and names in its public part 'using
+//  const_iterator = It;'. It stands at a node of the list and steps one
+//  node at a time, on or back: Qt writes 'operator*', 'operator++',
+//  'operator--' and 'operator==' on it, and no 'operator[]', 'operator+'
+//  or 'operator+='. Each ritual is one of those operators, or the function
+//  of the C++ standard library that runs them a number of times, on one
+//  the rituals of begin and the like made with 'new', which
+//  'ritual_drop_QDomNodeList__QDomNodeList_const_iterator' removes; each
+//  names the class by its public name only.
+
+//  reference const_iterator::operator*() const, on 'std::next(it, n)':
+//  the node 'n' steps on from where the iterator stands, back with 'n'
+//  below 0; with 0, C++'s '*it'. A copy for Python, which
+//  'ritual_ZN8QDomNodeD1Ev' removes.
+extern "C" Q_DECL_EXPORT
+QDomNode *ritual_cute_dom_node_list_iterator_at(
+    const QDomNodeList::const_iterator *self,
+    qsizetype n) {
+  return new QDomNode(*std::next(*self, n));
+}
+
+//  bool operator==(const const_iterator &lhs, const const_iterator &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_dom_node_list_iterator_equal(
+    const QDomNodeList::const_iterator *x,
+    const QDomNodeList::const_iterator *y) {
+  return *x == *y;
+}
+
+//  const_iterator &const_iterator::operator++() and operator--(), by
+//  'std::advance(it, n)': 'n' steps on, back with 'n' below 0; '++' is
+//  1, '--' is -1.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_dom_node_list_iterator_step(
+    QDomNodeList::const_iterator *self,
+    qsizetype n) {
+  std::advance(*self, n);
+}
+
+//  'std::next(it, n)': a new iterator 'n' steps on, back with 'n' below
+//  0; with 0, a copy of the iterator. It is one
+//  'ritual_drop_QDomNodeList__QDomNodeList_const_iterator' removes.
+extern "C" Q_DECL_EXPORT
+QDomNodeList::const_iterator *ritual_cute_dom_node_list_iterator_plus(
+    const QDomNodeList::const_iterator *self,
+    qsizetype n) {
+  return new QDomNodeList::const_iterator(std::next(*self, n));
 }
 
 #endif  // QT_CONFIG(dom)

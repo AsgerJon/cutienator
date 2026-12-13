@@ -86,6 +86,10 @@ class TestOccultWindows(BaseTest):
     """Objective-C++ is not built on Windows."""
     self.assertIs(Windows().buildsObjectiveC(), False)
 
+  def test_opening_mode(self) -> None:
+    """A built file is opened in the usual mode, which is 0."""
+    self.assertEqual(Windows().getOpeningMode(), 0)
+
   def test_linker_flags(self) -> None:
     """The linker is told nothing beyond what every system tells it."""
     self.assertEqual(Windows().getLinkerFlags('C:\\Qt\\lib'), ())

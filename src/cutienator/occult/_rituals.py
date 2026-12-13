@@ -1230,9 +1230,13 @@ class Rituals:
     qtFiles = (*cls._findSharedObjects(seen),
                *(cls._findQmlPlugin(part) for part in seen
                  if cls._findQmlPlugin(part) is not None))
-    System.getHere().prepareOpening(*dict.fromkeys(qtFiles))
+    here = System.getHere()
+    qtFiles = (*dict.fromkeys(qtFiles),)
+    here.prepareOpening(*qtFiles)
     try:
-      opened = ctypes.CDLL(target)
+      #  Opened so that it calls the Qt shared object of its own part,
+      #  where another part defines a class of the same name.
+      opened = ctypes.CDLL(target, mode=here.getOpeningMode(*qtFiles))
     except OSError as refusal:
       #  A target file built against a later Qt than this machine runs
       #  needs a name its QtCore lacks, so it is refused. Then it is said

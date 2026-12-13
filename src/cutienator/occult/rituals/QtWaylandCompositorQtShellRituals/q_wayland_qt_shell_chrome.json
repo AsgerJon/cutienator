@@ -1,0 +1,192 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWaylandCompositorQtShell/qwaylandqtshellchrome.h, Qt 6.12.0.",
+    "Changes made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK21QWaylandQtShellChrome10metaObjectEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN21QWaylandQtShellChromeC1EP10QQuickItem": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChromeD1Ev": ["nothing", "address"],
+    "ritual_ZNK21QWaylandQtShellChrome11hasTitleBarEv": ["bool", "address"],
+    "ritual_ZNK21QWaylandQtShellChrome14hasDecorationsEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome18currentWindowStateEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome18currentWindowFlagsEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome16setMaximizedRectERK5QRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome13maximizedRectEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome19setShellSurfaceItemEP29QWaylandQuickShellSurfaceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome16shellSurfaceItemEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome11setTitleBarEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome8titleBarEv": ["address", "address"],
+    "ritual_ZN21QWaylandQtShellChrome19setLeftResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome16leftResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome20setRightResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome17rightResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome18setTopResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome15topResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome21setBottomResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome18bottomResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome22setTopLeftResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome19topLeftResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome25setBottomLeftResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome22bottomLeftResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome23setTopRightResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome20topRightResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome26setBottomRightResizeHandleEP10QQuickItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome23bottomRightResizeHandleEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome15frameMarginLeftEv": [
+      "int", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome18setFrameMarginLeftEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome16frameMarginRightEv": [
+      "int", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome19setFrameMarginRightEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome14frameMarginTopEv": [
+      "int", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome17setFrameMarginTopEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK21QWaylandQtShellChrome17frameMarginBottomEv": [
+      "int", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome20setFrameMarginBottomEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome25currentWindowStateChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome25currentWindowFlagsChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome21windowMetaInfoChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome23shellSurfaceItemChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome20maximizedRectChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome15titleBarChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome23leftResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome24rightResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome22topResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome25bottomResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome26topLeftResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome29bottomLeftResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome27topRightResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome30bottomRightResizeHandleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome9activatedEv": ["nothing", "address"],
+    "ritual_ZN21QWaylandQtShellChrome11deactivatedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome15clientDestroyedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome18frameMarginChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome5raiseEv": ["nothing", "address"],
+    "ritual_ZN21QWaylandQtShellChrome5lowerEv": ["nothing", "address"],
+    "ritual_ZN21QWaylandQtShellChrome15toggleMaximizedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome15toggleMinimizedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome16toggleFullScreenEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QWaylandQtShellChrome8activateEv": ["nothing", "address"],
+    "ritual_ZN21QWaylandQtShellChrome10deactivateEv": ["nothing", "address"],
+    "ritual_take_QWaylandQtShellChrome": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QWaylandQtShellChrome": ["address"]
+  }
+}

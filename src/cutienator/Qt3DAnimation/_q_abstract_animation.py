@@ -62,8 +62,9 @@ class QAbstractAnimation(QObject):
   What to expect
   --------------
 
-  - The C++ Qt3DAnimation::QAbstractAnimation is created at the first use,
-    not by 'Qt3DAnimation::QAbstractAnimation(...)'.
+  - The C++ Qt3DAnimation::QAbstractAnimation is created by
+    'Qt3DAnimation::QAbstractAnimation(...)' at once, as Qt watches it from
+    then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -151,6 +152,11 @@ class QAbstractAnimation(QObject):
   __qt_signals__ = (
       'animationNameChanged', 'positionChanged', 'durationChanged',
   )
+
+  #  A C++ Qt3DAnimation::QAbstractAnimation Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DAnimation_QAbstractAnimation'
 
   #  Fallback Variables
 

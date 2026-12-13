@@ -63,6 +63,11 @@ class TestOccultMacOS(BaseTest):
     """Objective-C++ is built on macOS."""
     self.assertIs(MacOS().buildsObjectiveC(), True)
 
+  def test_opening_mode(self) -> None:
+    """A built file is opened in the usual mode of 'ctypes'."""
+    import ctypes
+    self.assertEqual(MacOS().getOpeningMode(), ctypes.DEFAULT_MODE)
+
   def test_linker_flags(self) -> None:
     """The linker finds Qt where it is, and joins Apple's frameworks the
     Objective-C++ rituals call."""

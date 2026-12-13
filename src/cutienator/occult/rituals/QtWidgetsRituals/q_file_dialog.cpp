@@ -1,7 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qfiledialog.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_file_dialog_get_open_file_content, written by hand on
-//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt. Edited by
+//  hand on 2026-12-13 (the ledger's P61): the line reading Qt's private
+//  header <QtWidgets/private/qfiledialog_p.h> taken out, as nothing here
+//  needs it: the file compiles and links without it. Kept as it is when the
+//  generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
@@ -16,7 +20,6 @@
 #if QT_CONFIG(filedialog)
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/private/qfiledialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #include <QtCore/qsize.h>

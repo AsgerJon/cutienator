@@ -1,0 +1,169 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK22QWaylandQtShellSurface10metaObjectEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface4dataEv": ["address", "address"],
+    "ritual_ZN22QWaylandQtShellSurface14appendFunctionEP16QQmlListPropertyI7QObjectEPS1_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface13countFunctionEP16QQmlListPropertyI7QObjectE": [
+      "long long", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface10atFunctionEP16QQmlListPropertyI7QObjectEx": [
+      "address", "address", "long long"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface13clearFunctionEP16QQmlListPropertyI7QObjectE": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurfaceC1Ev": ["address"],
+    "ritual_ZN22QWaylandQtShellSurfaceC1EP15QWaylandQtShellP15QWaylandSurfaceRK16QWaylandResource": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface10initializeEP15QWaylandQtShellP15QWaylandSurfaceRK16QWaylandResource": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface7surfaceEv": ["address", "address"],
+    "ritual_ZN22QWaylandQtShellSurface9interfaceEv": ["address"],
+    "ritual_ZN22QWaylandQtShellSurface13interfaceNameEv": ["address"],
+    "ritual_ZN22QWaylandQtShellSurface4roleEv": ["address"],
+    "ritual_ZN22QWaylandQtShellSurface12fromResourceEP11wl_resource": [
+      "address", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface14windowGeometryEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface17setWindowPositionERK6QPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface14windowPositionEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface21requestWindowGeometryEjRK5QRect": [
+      "nothing", "address", "unsigned int", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface11minimumSizeEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface11maximumSizeEv": [
+      "address", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface15setFrameMarginsERK8QMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface15frameMarginLeftEv": [
+      "int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18setFrameMarginLeftEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface16frameMarginRightEv": [
+      "int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface19setFrameMarginRightEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface14frameMarginTopEv": [
+      "int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface17setFrameMarginTopEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface17frameMarginBottomEv": [
+      "int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface20setFrameMarginBottomEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface17positionAutomaticEv": [
+      "bool", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface6activeEv": ["bool", "address"],
+    "ritual_ZN22QWaylandQtShellSurface9setActiveEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface11windowTitleEv": ["text", "address"],
+    "ritual_ZNK22QWaylandQtShellSurface11windowFlagsEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface9sendCloseEv": ["nothing", "address"],
+    "ritual_ZNK22QWaylandQtShellSurface11windowStateEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK22QWaylandQtShellSurface12capabilitiesEv": ["int", "address"],
+    "ritual_ZN22QWaylandQtShellSurface15setCapabilitiesE6QFlagsINS_14CapabilityFlagEE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface14surfaceChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18windowFlagsChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18windowStateChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface21windowGeometryChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18minimumSizeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18maximumSizeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface24positionAutomaticChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface9startMoveEv": ["nothing", "address"],
+    "ritual_ZN22QWaylandQtShellSurface11startResizeE6QFlagsIN2Qt4EdgeEE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18windowTitleChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface18frameMarginChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface14raiseRequestedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface14lowerRequestedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface13activeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QWaylandQtShellSurface19capabilitiesChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_take_QWaylandQtShellSurface": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandQtShellSurface": ["address"],
+    "ritual_method_list_QWaylandQtShellSurface": ["address"],
+    "ritual_own_ZN22QWaylandQtShellSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [
+      "address", "address", "address"
+    ],
+    "ritual_drop_QWaylandQtShellSurface__QQmlListProperty_QObject": [
+      "nothing", "address"
+    ]
+  }
+}

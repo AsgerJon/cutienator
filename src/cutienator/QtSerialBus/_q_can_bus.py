@@ -63,7 +63,8 @@ class QCanBus(QObject):
   What to expect
   --------------
 
-  - The C++ QCanBus is created at the first use, not by 'QCanBus(...)'.
+  - The C++ QCanBus is created by 'QCanBus(...)' at once, as Qt watches it
+    from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -146,6 +147,11 @@ class QCanBus(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanBus'
+
+  #  A C++ QCanBus Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QCanBus'
 
   #  Fallback Variables
 

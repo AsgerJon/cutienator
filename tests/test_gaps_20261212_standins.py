@@ -4,9 +4,10 @@ hand on 2026-12-12: the plugin classes Qt3DQuick3DRenderPlugin of
 Qt3DQuickRender and QtQuickScene2DPlugin of Qt3DQuickScene2D, cute classes
 now on hand ritual files that carry the class, moc's output and its one
 function from Qt's source, as no Qt installs their headers; and the four
-classes of QtWaylandCompositorQtShell, which stay stand-ins, saying why: no
-Qt installs that part, which Qt builds as a QML plugin alone. They run
-against the real target files. A check whose ritual cannot run on this
+classes of QtWaylandCompositorQtShell, which stayed stand-ins that day,
+as no Qt installs that part, which Qt builds as a QML plugin alone, and
+are cute classes since 2026-12-13 (the ledger's P63). They run against
+the real target files. A check whose ritual cannot run on this
 machine yet is skipped, saying why: its part is not installed here, as
 where Qt3D is not, or Summon has not built its target file, or built it
 before the ritual file last changed. A ritual Summon left out of a target
@@ -293,34 +294,64 @@ class TestGaps20261212Standins(BaseTest):
     self._checkRefused('QtQuickScene2DPlugin')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  The stand-ins of QtWaylandCompositorQtShell  # # # # # # # # # # # # # #
+  #  The classes of QtWaylandCompositorQtShell  # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_qt_shell_stand_ins_say_why(self) -> None:
-    """The four classes of QtWaylandCompositorQtShell stay stand-ins: made
-    or asked for a function, each raises NotImplementedError saying that
-    no Qt installs the part, which Qt builds as a QML plugin alone, and
-    the road; and no sigil file of the part lists a ritual."""
-    from cutienator.cute import UnsupportedMeta
+  def test_qt_shell_classes_are_cute_classes(self) -> None:
+    """The four classes of QtWaylandCompositorQtShell, stand-ins until
+    2026-12-13 (the ledger's P63), are cute classes: the package lists
+    the four, none is a stand-in, and the sigil files of the part list
+    the take ritual of each."""
+    from cutienator.cute import MetaCute, UnsupportedMeta
     from cutienator.occult import Rituals
     from cutienator import QtWaylandCompositorQtShell as part
     names = ('QWaylandQtShell', 'QWaylandQtShellSurface',
              'QWaylandQtShellChrome', 'QWaylandQtShellQuickExtension')
     self.assertEqual(sorted(part.__all__), sorted(names))
+    sigils = Rituals.getSigils('QtWaylandCompositorQtShell')
+    self.assertGreater(len(sigils), 150)
     for name in names:
       cls = getattr(part, name)
-      self.assertIsInstance(cls, UnsupportedMeta)
+      self.assertNotIsInstance(cls, UnsupportedMeta)
+      self.assertIsInstance(cls, MetaCute)
       self.assertEqual(cls.__dict__['__qt_class__'], name)
-      for call in (cls, lambda: cls.initialize):
-        with self.assertRaises(NotImplementedError) as caught:
-          call()
-        said = str(caught.exception)
-        for words in ("Qt's class '%s'" % name, 'no Qt installs that part',
-                      'as a QML plugin alone',
-                      'libwaylandcompositorqtshellplugin.so', 'The road:',
-                      'RitualGenerator writes the ritual files'):
-          self.assertIn(words, said)
-    self.assertEqual(Rituals.getSigils('QtWaylandCompositorQtShell'), {})
+      self.assertEqual(
+          cls.__dict__['__take_ritual__'], 'ritual_take_%s' % name)
+      self.assertIn('ritual_take_%s' % name, sigils)
+    self.assertTrue(issubclass(
+        part.QWaylandQtShellQuickExtension, part.QWaylandQtShell))
+
+  def test_qt_shell_classes_are_made_and_answer(self) -> None:
+    """Where the Qt of the machine has the QML plugin of the part, each
+    of the four classes is made from Python and answers, and a signal of
+    one reaches a Python function; elsewhere the check is skipped."""
+    from cutienator import QtWaylandCompositorQtShell as part
+
+    def make() -> Any:
+      """Makes one of each, C++ objects and all."""
+      made = (part.QWaylandQtShell(), part.QWaylandQtShellQuickExtension(),
+              part.QWaylandQtShellSurface(), part.QWaylandQtShellChrome())
+      for one in made:
+        one._getUglySide()
+      return made
+
+    shell, extension, surface, chrome = self._orSkip(make)
+    for one, name in (
+        (shell, 'QWaylandQtShell'),
+        (extension, 'QWaylandQtShellQuickExtension'),
+        (surface, 'QWaylandQtShellSurface'),
+        (chrome, 'QWaylandQtShellChrome')):
+      self.assertEqual(one.metaObject().className(), name)
+    self.assertIsInstance(extension, part.QWaylandQtShell)
+    self.assertEqual(str(surface.windowTitle()), '')
+    self.assertIs(surface.active(), False)
+    self.assertIs(chrome.hasTitleBar(), True)
+    self.assertIs(chrome.hasDecorations(), True)
+    self.assertIsNone(chrome.titleBar())
+    seen = []  # type: List[Any]
+    surface.windowTitleChanged.connect(lambda *args: seen.append(args))
+    surface.windowTitleChanged.emit()
+    self.assertEqual(len(seen), 1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  The skip of these tests  # # # # # # # # # # # # # # # # # # # # # # # #

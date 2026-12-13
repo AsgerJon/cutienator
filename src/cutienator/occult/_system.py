@@ -56,6 +56,9 @@ class System:
     into, which a ritual file carrying a copy of Qt's code calls too.
   - 'prepareOpening': what has to be done in Python before a built file
     is opened.
+  - 'getOpeningMode': how a built file is opened, so that it calls the
+    library of Qt it was built against where two of them define a class
+    of one name, as QtCharts and QtGraphs do.
 
   What to expect
   --------------
@@ -488,6 +491,24 @@ class System:
       says Qt is.
     """
     raise self._refuse('prepareOpening')
+
+  @abstractmethod
+  def getOpeningMode(self, *qtFiles: str) -> int:
+    """
+    Gives how the shared object of rituals of a part is opened on this
+    system: what 'ctypes.CDLL' is handed as its 'mode'. 'Rituals' asks
+    it as it opens one. Two parts of Qt may define classes of one name,
+    as QtCharts and QtGraphs both define 'QLineSeries': the mode is the
+    one by which a built file calls the library of Qt it was built
+    against, whichever of the two the process opened first.
+
+    Parameters
+    ----------
+
+    *qtFiles : str
+      What 'prepareOpening' was handed for the same part.
+    """
+    raise self._refuse('getOpeningMode')
 
   @abstractmethod
   def getUsualQtFolders(self) -> Paths:

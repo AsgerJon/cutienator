@@ -8,7 +8,9 @@ QDomNodeList binding of the Qt C++
 #  'begin', 'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend',
 #  'end', 'rbegin', 'rend', written by hand on 2026-12-05 (the docstrings and
 #  messages of 'crbegin', 'crend', 'rbegin' and 'rend' written anew by hand
-#  on 2026-12-12) and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-12; 'begin', 'cbegin', 'cend', 'constBegin', 'constEnd' and
+#  'end' again on 2026-12-13), and 'const_iterator', written by hand on
+#  2026-12-13, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -83,7 +85,400 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QDomNodeList that has no cute function yet,
     'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's 'begin', 'end', 'cbegin', 'cend', 'constBegin' and 'constEnd' are
+    written by hand: each gives a cute 'QDomNodeList.const_iterator', the
+    class Qt writes as 'It' and names 'const_iterator' in its public part,
+    on rituals written by hand, as below. It holds the QDomNodeList.
   """
+
+  class const_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QDomNodeList::const_iterator: a plain Python
+    object standing in front of one, which stands at a node of a
+    QDomNodeList and steps from the first node to the last, or back.
+    'begin', 'cbegin', 'constBegin', 'end', 'cend' and 'constEnd' give it.
+    Qt writes the class as 'It' in a private part of QDomNodeList, and names
+    it in its public part, 'using const_iterator = It;': Python names it by
+    that public name only, as the rituals do. Written by hand on
+    2026-12-13, on rituals written by hand; no class run writes it.
+
+    A C++ QDomNodeList::const_iterator behind a cute one is Python's own,
+    made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes. It holds the
+    QDomNodeList that gave it, which so lives at least as long.
+
+    Qt writes four operators on it: '*it', the node it stands at; '++it'
+    and '--it', one step on and one step back; and 'it == other'. Python
+    has no '*it' and no '++', so they go by the names every cute iterator
+    written by hand has: 'it[0]' and 'it += 1'.
+
+    What exists
+    -----------
+
+    - 'it[0]', C++'s '*it': the node the iterator stands at, a QDomNode,
+      as 'QDomNodeList.at' gives it. 'it[n]' is the node 'n' steps on,
+      back with 'n' below 0, as C++'s '*std::next(it, n)'.
+    - 'it += n' and 'it -= n' step this one, 'n' times Qt's '++it' or
+      '--it', as C++'s 'std::advance(it, n)': C++'s '++it' is 'it += 1' and
+      '--it' is 'it -= 1'.
+    - 'it + n', 'n + it' and 'it - n': a new iterator 'n' steps on, or
+      back, as C++'s 'std::next(it, n)'; 'it + 0' is a copy of the
+      iterator.
+    - 'it == other' and 'it != other', as C++ compares them: whether both
+      stand at the same node.
+    - 'for node in it': each node from the one it stands at to the last,
+      as C++'s 'for (; it != x.cend(); ++it)' reads them; the iterator
+      itself stays where it stands.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QDomNodeList gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - Qt's iterator steps one node at a time, so it has no 'it - other'
+      and no 'it < other': Qt writes neither. 'x.size()' is the count.
+    - As in C++, the iterator reads the QDomNodeList it came from, and the
+      nodes of the document by their place: no step past the last node or
+      before the first is checked. One step on from where 'end' stands is
+      the first node again; one step back from the first is no node at
+      all, where 'it[0]' gives a QDomNode whose 'isNull()' is True. A node
+      taken out of the document while an iterator stands at it leaves the
+      iterator reading what is gone: walk it before changing the document.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QDomNodeList::const_iterator'
+
+    #  The ritual removing a C++ QDomNodeList::const_iterator a ritual made
+    #  for Python. Naming it makes Python own every one behind a cute one.
+    __delete_ritual__ = (
+        'ritual_drop_QDomNodeList__QDomNodeList_const_iterator')
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __getitem__(self, n: int) -> QDomNode:
+      """
+      Calls Qt's 'reference QDomNodeList::const_iterator::operator*()
+      const', by a ritual written by hand: the node 'n' steps on from where
+      the iterator stands, back with 'n' below 0, as C++'s
+      '*std::next(it, n)'; 'it[0]' is the one it stands at, C++'s '*it'. As
+      in C++, no step past the nodes of the QDomNodeList is checked.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QDomNode
+        A new cute QDomNode around the copy Qt gave back. Python owns it.
+        Where the iterator stands at no node, its 'isNull()' is True.
+      """
+      #  reference const_iterator::operator*() const
+      address = self.uglySide.call(
+          'ritual_cute_dom_node_list_iterator_at', n,
+      )
+      from . import QDomNode
+      return QDomNode._cuteOwning(address)
+
+    @overload(THIS)
+    def __eq__(self, other: QDomNodeList.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator==(const const_iterator &lhs, const
+      const_iterator &rhs)' of QDomNodeList::const_iterator, by a ritual
+      written by hand: whether both stand at the same node.
+
+      Parameters
+      ----------
+
+      other : QDomNodeList.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator==(const const_iterator &lhs, const const_iterator
+      #      &rhs)
+      return self.uglySide.call(
+          'ritual_cute_dom_node_list_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QDomNodeList.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool operator!=(const const_iterator &lhs, const
+      const_iterator &rhs)' of QDomNodeList::const_iterator, which is
+      '!(lhs == rhs)': on the ritual of '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QDomNodeList.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      #  bool operator!=(const const_iterator &lhs, const const_iterator
+      #      &rhs), as !(lhs == rhs)
+      return not self.uglySide.call(
+          'ritual_cute_dom_node_list_iterator_equal',
+          self._valueOf(other),
+      )
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __add__(self, n: int) -> QDomNodeList.const_iterator:
+      """
+      Gives a new iterator 'n' steps on, towards the last node, back with
+      'n' below 0, as C++'s 'std::next(it, n)', which runs Qt's
+      'operator++()' or 'operator--()' of QDomNodeList::const_iterator 'n'
+      times on a copy: by a ritual written by hand. 'it + 0' is a copy of
+      the iterator. It holds the QDomNodeList this one holds.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QDomNodeList.const_iterator
+        A new cute QDomNodeList::const_iterator around the one the ritual
+        made. Python owns it.
+      """
+      #  std::next(it, n), on const_iterator &const_iterator::operator++()
+      #      and operator--()
+      address = self.uglySide.call(
+          'ritual_cute_dom_node_list_iterator_plus', n,
+      )
+      made = QDomNodeList.const_iterator._cuteOwning(address)
+      made._standOn(*(self.__stands_on__ or ()))
+      return made
+
+    @overload.fallback
+    def __add__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __radd__(self, n: int) -> QDomNodeList.const_iterator:
+      """
+      As '__add__': 'n + it' is 'it + n'.
+      """
+      return self + n
+
+    @overload.fallback
+    def __radd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __sub__(self, n: int) -> QDomNodeList.const_iterator:
+      """
+      Gives a new iterator 'n' steps back, as C++'s 'std::prev(it, n)': as
+      '__add__' with '-n'. Qt writes no 'it - other' for two iterators:
+      its iterator steps one node at a time.
+      """
+      return self + -n
+
+    @overload.fallback
+    def __sub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __iadd__(self, n: int) -> QDomNodeList.const_iterator:
+      """
+      Steps this iterator 'n' nodes on, towards the last, back with 'n'
+      below 0, as C++'s 'std::advance(it, n)', which runs Qt's
+      'const_iterator &QDomNodeList::const_iterator::operator++()' or
+      'operator--()' 'n' times: by a ritual written by hand. C++'s '++it'
+      is 'it += 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as it is.
+      """
+      #  std::advance(it, n), on const_iterator
+      #      &const_iterator::operator++() and operator--()
+      self.uglySide.call(
+          'ritual_cute_dom_node_list_iterator_step', n,
+      )
+      return self
+
+    @overload.fallback
+    def __iadd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __isub__(self, n: int) -> QDomNodeList.const_iterator:
+      """
+      Steps this iterator 'n' nodes back, as '__iadd__' with '-n': on the
+      ritual of '__iadd__'; C++'s '--it' is 'it -= 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        Passed on as its negative.
+      """
+      #  std::advance(it, -n), on const_iterator
+      #      &const_iterator::operator--() and operator++()
+      self.uglySide.call(
+          'ritual_cute_dom_node_list_iterator_step', -n,
+      )
+      return self
+
+    @overload.fallback
+    def __isub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(self) -> Iterator[QDomNode]:
+      """
+      Gives each node from the one this iterator stands at to the last of
+      the QDomNodeList, as C++'s 'for (; it != x.cend(); ++it)' reads
+      them, as 'for node in x.begin()'. Written by hand: a copy of the
+      iterator, 'it + 0', steps on by '+= 1' until it equals 'cend()' of
+      the QDomNodeList the iterator holds, and '[0]' reads each; the
+      iterator itself stays where it stands. The walk ends as well where
+      the copy stands at no node at all, as Qt's 'begin()' does for a node
+      that has no children, and one stepped back past the first node:
+      Qt's '++it' leaves such an iterator where it is, so C++'s loop
+      would not end. As in C++, the document must not change while the
+      walk goes on.
+
+      Returns
+      -------
+
+      Iterator[QDomNode]
+        Each node, as '__getitem__' gives it.
+
+      Raises
+      ------
+
+      TypeError
+        The iterator holds no QDomNodeList: no function of one gave it.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QDomNodeList):
+          break
+      else:
+        infoSpec = """This const_iterator holds no %s, so where it
+        ends is not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'QDomNodeList').split()))
+      walker = self + 0
+      end = owner.cend()
+
+      def walk() -> Iterator[QDomNode]:
+        """Reads each, from where the iterator stands."""
+        while walker != end:
+          node = walker[0]
+          if node.isNull():
+            return
+          yield node
+          #  'walker += 1' would bind a name of this function.
+          walker.__iadd__(1)
+
+      return walk()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,9 +624,8 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   def __iter__(self) -> Iterator[QDomNode]:
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
-    count 'size' gives. Qt goes through them by 'begin()' and 'end()'; their
-    cute 'QDomNodeList.It' has no Python name for Qt's '++' and '*', so this
-    stands in for them.
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()', and
+    so does 'for node in x.begin()'; this is Python's word for it.
     """
     for index in range(self.size()):
       yield self.at(index)
@@ -363,90 +757,115 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def begin(self) -> QDomNodeList.It:
+  def begin(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QDomNodeList::begin() const'.
+    Calls Qt's 'const_iterator QDomNodeList::begin() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QDomNodeList.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#begin
 
     Returns
     -------
 
-    QDomNodeList.It
-      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
-      it.
+    const_iterator
+      A new cute QDomNodeList::const_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QDomNodeList.
     """
     #  const_iterator QDomNodeList::begin() const
     address = self.uglySide.call('ritual_ZNK12QDomNodeList5beginEv')
-    return QDomNodeList.It._cuteOwning(address)
+    iterator = QDomNodeList.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDomNodeList as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def cbegin(self) -> QDomNodeList.It:
+  def cbegin(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QDomNodeList::cbegin() const'.
+    Calls Qt's 'const_iterator QDomNodeList::cbegin() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QDomNodeList.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#cbegin
 
     Returns
     -------
 
-    QDomNodeList.It
-      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
-      it.
+    const_iterator
+      A new cute QDomNodeList::const_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QDomNodeList.
     """
     #  const_iterator QDomNodeList::cbegin() const
     address = self.uglySide.call('ritual_ZNK12QDomNodeList6cbeginEv')
-    return QDomNodeList.It._cuteOwning(address)
+    iterator = QDomNodeList.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDomNodeList as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def cend(self) -> QDomNodeList.It:
+  def cend(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QDomNodeList::cend() const'.
+    Calls Qt's 'const_iterator QDomNodeList::cend() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QDomNodeList.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#cend
 
     Returns
     -------
 
-    QDomNodeList.It
-      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
-      it.
+    const_iterator
+      A new cute QDomNodeList::const_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QDomNodeList.
     """
     #  const_iterator QDomNodeList::cend() const
     address = self.uglySide.call('ritual_ZNK12QDomNodeList4cendEv')
-    return QDomNodeList.It._cuteOwning(address)
+    iterator = QDomNodeList.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDomNodeList as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def constBegin(self) -> QDomNodeList.It:
+  def constBegin(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QDomNodeList::constBegin() const'.
+    Calls Qt's 'const_iterator QDomNodeList::constBegin() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QDomNodeList.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#constBegin
 
     Returns
     -------
 
-    QDomNodeList.It
-      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
-      it.
+    const_iterator
+      A new cute QDomNodeList::const_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QDomNodeList.
     """
     #  const_iterator QDomNodeList::constBegin() const
     address = self.uglySide.call('ritual_ZNK12QDomNodeList10constBeginEv')
-    return QDomNodeList.It._cuteOwning(address)
+    iterator = QDomNodeList.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDomNodeList as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
-  def constEnd(self) -> QDomNodeList.It:
+  def constEnd(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QDomNodeList::constEnd() const'.
+    Calls Qt's 'const_iterator QDomNodeList::constEnd() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QDomNodeList.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#constEnd
 
     Returns
     -------
 
-    QDomNodeList.It
-      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
-      it.
+    const_iterator
+      A new cute QDomNodeList::const_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QDomNodeList.
     """
     #  const_iterator QDomNodeList::constEnd() const
     address = self.uglySide.call('ritual_ZNK12QDomNodeList8constEndEv')
-    return QDomNodeList.It._cuteOwning(address)
+    iterator = QDomNodeList.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDomNodeList as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @staticmethod
   def crbegin(*__, **_) -> Never:
@@ -510,22 +929,27 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
         "its line in '__late_names__' of QtXml/__init__.py; see the "
         "docstring.")
 
-  def end(self) -> QDomNodeList.It:
+  def end(self) -> const_iterator:
     """
-    Calls Qt's 'const_iterator QDomNodeList::end() const'.
+    Calls Qt's 'const_iterator QDomNodeList::end() const'. Written by
+    hand: the iterator, the class Qt writes as 'It' and names
+    'const_iterator', is the cute QDomNodeList.const_iterator.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#end
 
     Returns
     -------
 
-    QDomNodeList.It
-      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
-      it.
+    const_iterator
+      A new cute QDomNodeList::const_iterator around the copy Qt gave back.
+      Python owns it, and it holds this QDomNodeList.
     """
     #  const_iterator QDomNodeList::end() const
     address = self.uglySide.call('ritual_ZNK12QDomNodeList3endEv')
-    return QDomNodeList.It._cuteOwning(address)
+    iterator = QDomNodeList.const_iterator._cuteOwning(address)
+    #  The iterator reads this QDomNodeList as long as it lives.
+    iterator._standOn(self)
+    return iterator
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

@@ -5,7 +5,8 @@ QWebEngineHttpRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginehttprequest.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', '__doc__', written by hand on 2026-12-13 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,6 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
   from ..QtCore import QByteArray, QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -44,14 +46,11 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   Python can call so far, 15 names in all: 'postRequest', 'swap', '__eq__',
   '__ne__', 'method', 'setMethod', 'url', 'setUrl', 'postData',
   'setPostData', 'hasHeader', 'headers', 'header', 'setHeader',
-  'unsetHeader'. It can be made from Python, in 1 way; see '__init__'.
+  'unsetHeader'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QWebEngineHttpRequest::QWebEngineHttpRequest(const QUrl &url, const
-    QWebEngineHttpRequest::Method &method)': names the enum 'const
-    QWebEngineHttpRequest::Method &', whose class cannot be named here.
   - Qt's 'QWebEngineHttpRequest::~QWebEngineHttpRequest()': the destructor:
     Python removes its C++ QWebEngineHttpRequest by it, and has no other use
     for it.
@@ -465,6 +464,56 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  @overload(QUrl)
+  @overload(QUrl, Method)
+  def __init__(
+      self,
+      url: Optional[QUrl] = None,
+      method: Optional[Method] = None,
+  ) -> None:
+    """
+    Calls Qt's 'QWebEngineHttpRequest::QWebEngineHttpRequest(const QUrl &url,
+    const QWebEngineHttpRequest::Method &method)' at once, as C++ does: Qt
+    reads what it is handed as it is now. Written by hand on 2026-12-13 (the
+    ledger's P72): Qt takes the member by reference, and the ritual
+    RitualGenerator writes takes it by its address, 'const
+    QWebEngineHttpRequest::Method *'. It is called here with the address of
+    a C 'int' holding the number of the member: C++ keeps a Method, an enum
+    with no type of its own named, in a number of four bytes on every
+    system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehttprequest.html#QWebEngineHttpRequest
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+      May be left out, as in Qt: it is then 'QUrl()'.
+
+    method : Method
+      A member of QWebEngineHttpRequest.Method, passed on as its number. May
+      be left out, as in Qt: it is then QWebEngineHttpRequest.Method.Get.
+    """
+    import ctypes
+    if url is None:
+      from ..QtCore import QUrl as urlClass
+      url = urlClass()
+    if method is None:
+      method = QWebEngineHttpRequest.Method.Get
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(method.value)
+    #  QWebEngineHttpRequest::QWebEngineHttpRequest(const QUrl &url, const
+    #      QWebEngineHttpRequest::Method &method)
+    self._noteCreation(QWebEngineHttpRequest, lambda: Rituals.callFrom(
+        'QtWebEngineCore',
+        'ritual_ZN21QWebEngineHttpRequestC1ERK4QUrlRKNS_6MethodE',
+        self._valueOf(url), ctypes.addressof(number),
+    ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, other: QWebEngineHttpRequest) -> None:

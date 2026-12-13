@@ -66,8 +66,8 @@ class QHelpIndexWidget(QListView):
   What to expect
   --------------
 
-  - The C++ QHelpIndexWidget is created at the first use, not by
-    'QHelpIndexWidget(...)'.
+  - The C++ QHelpIndexWidget is created by 'QHelpIndexWidget(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -139,6 +139,11 @@ class QHelpIndexWidget(QListView):
       'linkActivated', 'linksActivated', 'documentActivated',
       'documentsActivated',
   )
+
+  #  A C++ QHelpIndexWidget Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QHelpIndexWidget'
 
   #  Fallback Variables
 
@@ -326,7 +331,11 @@ class QHelpIndexWidget(QListView):
 
   @overload(str)
   @overload(str, str)
-  def filterIndices(self, filter: str, wildcard: str = '') -> None:
+  def filterIndices(
+      self,
+      filter: str,
+      wildcard: Optional[str] = None,
+  ) -> None:
     """
     Calls Qt's 'void QHelpIndexWidget::filterIndices(const QString &filter,
     const QString &wildcard)'.
@@ -340,9 +349,10 @@ class QHelpIndexWidget(QListView):
     filter : str
       Passed on as it is: a QString is made of it for the call.
 
-    wildcard : str
+    wildcard : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      out, as in Qt: it is then None, passed on as a null QString, as Qt's
+      'QString()' is, which Qt may tell from an empty one.
     """
     #  void QHelpIndexWidget::filterIndices(const QString &filter, const
     #      QString &wildcard)

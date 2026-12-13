@@ -5,8 +5,9 @@ Qt3DRender::QTextureData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qtexturedata.h, Qt 6.12.0. Changes made here are lost, save
-#  'addImageData', 'imageData', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'addImageData', 'imageData', written by hand on 2026-12-06, and
+#  '__copy__', '__deepcopy__', '__init__', written by hand on 2026-12-13,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -78,6 +79,10 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     QTextureImageDataPtr is the cute image data itself, as
     'addImageData(data)', and the QList of them 'imageData()' gives is a
     list of cute image data.
+  - A Qt3DRender::QTextureData cannot be copied: 'copy.copy(x)',
+    'copy.deepcopy(x)' and 'QTextureData(x)' raise 'TypeError'. Qt writes
+    no copy constructor for it, and the one C++ writes itself ends the
+    program; see '__copy__'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -748,17 +753,34 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __copy__(self) -> QTextureData:
+  def __copy__(self) -> Never:
     """
-    Gives a new Qt3DRender::QTextureData made by Qt's copy constructor: a C++
-    Qt3DRender::QTextureData of its own, which Python owns, holding what this
-    one holds.
-    """
-    return QTextureData(self)
+    Refuses to copy a Qt3DRender::QTextureData. Written by hand on
+    2026-12-13 (the ledger's P83). Qt writes no copy constructor for the
+    class, so C++ writes one itself, which copies only the address of the
+    data the QTextureData holds. The copy and the original would then both
+    remove that one piece of data as they go, and the program ends with
+    'free(): double free'. A program of C++ alone ends the same way, so the
+    fault is Qt's own, and Python does not go there.
 
-  def __deepcopy__(self, memo: dict) -> QTextureData:
-    """As '__copy__': C++ copies a Qt3DRender::QTextureData whole."""
-    return QTextureData(self)
+    Raises
+    ------
+
+    TypeError
+      Always.
+    """
+    infoSpec = """A Qt3DRender.QTextureData cannot be copied. Qt writes no
+    copy constructor for it, and the one C++ writes itself copies only the
+    address of its data, which the copy and the original would both
+    remove as they go: that ends the program. Make a new QTextureData and
+    set it up as this one, with 'addImageData' for each image data of
+    'imageData()'."""
+    raise TypeError(' '.join(infoSpec.split()))
+
+  def __deepcopy__(self, memo: dict) -> Never:
+    """As '__copy__': a Qt3DRender::QTextureData cannot be copied, and
+    'TypeError' says so."""
+    return self.__copy__()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -782,27 +804,26 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QTextureData) -> None:
     """
-    Calls Qt's 'Qt3DRender::QTextureData::QTextureData(const
-    Qt3DRender::QTextureData &other)' at once, as C++ does: Qt reads what it
-    is handed as it is now.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtexturedata.html#QTextureData
+    Refuses 'QTextureData(other)', the copy of a Qt3DRender::QTextureData,
+    as '__copy__' does and for its reason: the constructor C++ writes
+    itself, 'Qt3DRender::QTextureData::QTextureData(const
+    Qt3DRender::QTextureData &other)', which Qt does not write, ends the
+    program when both objects go. Written by hand on 2026-12-13 (the
+    ledger's P83); nothing reaches C++.
 
     Parameters
     ----------
 
     other : QTextureData
-      Passed on as a value: Qt reads the C++ Qt3DRender::QTextureData, which
-      stays Python's own.
+      Not read.
+
+    Raises
+    ------
+
+    TypeError
+      Always.
     """
-    #  Qt3DRender::QTextureData::QTextureData(const Qt3DRender::QTextureData
-    #      &other)
-    self._noteCreation(QTextureData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_',
-        self._valueOf(other),
-    ))
-    self._getUglySide()
+    other.__copy__()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

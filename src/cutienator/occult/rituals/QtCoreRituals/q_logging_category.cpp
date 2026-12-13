@@ -1,10 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qloggingcategory.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qloggingcategory.h, Qt 6.12.0. Edited by hand on 2026-12-13 (the
+//  ledger's P61): the line reading Qt's private header
+//  <QtCore/private/qloggingcategory_p.h> taken out, as nothing here needs
+//  it: the file compiles and links without it. Kept as it is when the
+//  generator runs again.
 #include <QtCore/qloggingcategory.h>
 #include <QtCore/qstring.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/private/qloggingcategory_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QLoggingCategory>
 

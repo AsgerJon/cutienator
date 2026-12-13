@@ -7,8 +7,9 @@ QLocale binding of the Qt C++
 #  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost, save
 #  '_takeTerritory', 'territory', 'codeToTerritory', written by hand on
 #  2026-12-01, and '_createDayOfWeekList', 'weekdays', written by hand on
-#  2026-12-07, and 'toString', written by hand on 2026-12-12, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-07, and 'toString', written by hand on 2026-12-12, and '__eq__',
+#  '__ne__', '__doc__', written by hand on 2026-12-13, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -184,14 +185,11 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - Qt's 'QString QLocale::quoteString(QStringView str, QuotationStyle style)
     const': takes in Python what 'QString QLocale::quoteString(const QString
     &str, QuotationStyle style) const' takes.
-  - Qt's 'bool operator==(const QLocale &lhs, const Language &rhs)': names
-    'QLocale::Language', which has no cute class yet.
-  - Qt's 'bool operator!=(const QLocale &lhs, const Language &rhs)': names
-    'QLocale::Language', which has no cute class yet.
-  - Qt's 'bool operator==(const Language &lhs, const QLocale &rhs)': names
-    'QLocale::Language', which has no cute class yet.
-  - Qt's 'bool operator!=(const Language &lhs, const QLocale &rhs)': names
-    'QLocale::Language', which has no cute class yet.
+  - Qt's 'bool operator==(const Language &lhs, const QLocale &rhs)' and
+    'bool operator!=(const Language &lhs, const QLocale &rhs)', the member
+    on the left: Python asks the member first, which answers as its number
+    does. 'locale == language' and 'locale != language' call Qt; see
+    '__eq__'. Written by hand.
 
   What has no ritual
   ------------------
@@ -3784,6 +3782,37 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(Language)
+  def __eq__(self, rhs: Language) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QLocale &lhs, const Language &rhs)'.
+    Written by hand on 2026-12-13 (the ledger's P72): Qt takes the member by
+    reference, and the ritual RitualGenerator writes takes it by its address,
+    'const QLocale::Language *'. It is called here with the address of a
+    number of C holding the number of the member: Qt declares Language an
+    enum of 'ushort', two bytes on every system, here a C 'unsigned short'.
+
+    'x == member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : Language
+      A member of Language, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_ushort(rhs.value)
+    #  bool operator==(const QLocale &lhs, const Language &rhs)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZeqRK7QLocaleRKNS_8LanguageE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
+    )
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -3811,6 +3840,37 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK7QLocaleS1_',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(Language)
+  def __ne__(self, rhs: Language) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QLocale &lhs, const Language &rhs)'.
+    Written by hand on 2026-12-13 (the ledger's P72): Qt takes the member by
+    reference, and the ritual RitualGenerator writes takes it by its address,
+    'const QLocale::Language *'. It is called here with the address of a
+    number of C holding the number of the member: Qt declares Language an
+    enum of 'ushort', two bytes on every system, here a C 'unsigned short'.
+
+    'x != member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : Language
+      A member of Language, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_ushort(rhs.value)
+    #  bool operator!=(const QLocale &lhs, const Language &rhs)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZneRK7QLocaleRKNS_8LanguageE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
     )
 
   @overload.fallback

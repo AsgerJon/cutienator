@@ -236,6 +236,11 @@ class QOAuth1(QAbstractOAuth):
       'tokenCredentialsUrlChanged',
   )
 
+  #  A C++ QOAuth1 Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QOAuth1'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -550,8 +555,8 @@ class QOAuth1(QAbstractOAuth):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOAuth1::QOAuth1(QNetworkAccessManager
-    *manager, QObject *parent)', which is called at the first use.
+    Calls Qt's 'QOAuth1::QOAuth1(QNetworkAccessManager *manager, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qoauth1.html#QOAuth1
 
@@ -578,8 +583,8 @@ class QOAuth1(QAbstractOAuth):
   @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Notes what was given, for Qt's 'QOAuth1::QOAuth1(QObject *parent)', which
-    is called at the first use.
+    Calls Qt's 'QOAuth1::QOAuth1(QObject *parent)' at once: Qt watches the
+    object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qoauth1.html#QOAuth1
 
@@ -610,10 +615,9 @@ class QOAuth1(QAbstractOAuth):
       parent: Optional[QObject] = None,
   ) -> None:
     """
-    Notes what was given, for Qt's 'QOAuth1::QOAuth1(const QString
-    &clientIdentifier, const QString &clientSharedSecret,
-    QNetworkAccessManager *manager, QObject *parent)', which is called at the
-    first use.
+    Calls Qt's 'QOAuth1::QOAuth1(const QString &clientIdentifier, const
+    QString &clientSharedSecret, QNetworkAccessManager *manager, QObject
+    *parent)' at once: Qt watches the object from then on.
 
     Qt's own words: https://doc.qt.io/qt-6/qoauth1.html#QOAuth1
 

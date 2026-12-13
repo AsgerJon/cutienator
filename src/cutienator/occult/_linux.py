@@ -141,6 +141,14 @@ class Linux(System):
       'libc.so.', 'libm.so.', 'libstdc++.so.', 'libgcc_s.so.', 'ld-linux',
       'libc++.so.', 'libc++abi.so.', 'libunwind.so.', 'libpthread.so.',
       'libdl.so.', 'librt.so.')
+  #  The parts of Qt whose shared object defines names of the same
+  #  spelling as that of another part. Measured on Qt 6.12.0, on the
+  #  names each of the 172 shared objects of Qt's own kit defines for
+  #  others to call: QtGraphs defines 389 names QtCharts defines too, as
+  #  those of 'QLineSeries', and 675 QtDataVisualization defines too, as
+  #  those of 'QBar3DSeries'; no other two share one. See
+  #  'getOpeningMode'.
+  __name_sharing_parts__ = ('QtCharts', 'QtDataVisualization', 'QtGraphs')
 
   #  Fallback Variables
 
@@ -354,8 +362,69 @@ class Linux(System):
     A static library is joined into the built file, and is passed over.
     """
     for qtFile in qtFiles:
-      if not qtFile.endswith('.a'):
-        ctypes.CDLL(qtFile, mode=ctypes.RTLD_GLOBAL)
+      if qtFile.endswith('.a'):
+        continue
+      mode = ctypes.RTLD_GLOBAL
+      if self._sharesNames(qtFile):
+        #  Its own names first: see 'getOpeningMode'.
+        mode |= getattr(os, 'RTLD_DEEPBIND', 0)
+      ctypes.CDLL(qtFile, mode=mode)
+
+  def _sharesNames(self, qtFile: str) -> bool:
+    """
+    Says whether a Qt shared object is that of a part of
+    '__name_sharing_parts__', or names one of them as needed, as that
+    of QtGraphsWidgets names that of QtGraphs: it calls names another
+    shared object of Qt defines too. A file that cannot be read as a
+    shared object shares none.
+    """
+    sharing = {
+        self.getQtFileName(part) for part in self.__name_sharing_parts__}
+    try:
+      needed, ownName = self.readDynamicNames(qtFile)
+    except (OSError, ValueError, struct.error):
+      return False
+    return ownName in sharing or any(name in sharing for name in needed)
+
+  def getOpeningMode(self, *qtFiles: str) -> int:
+    """
+    Gives 'os.RTLD_DEEPBIND' for the built file of a part that has one
+    of '__name_sharing_parts__' among its Qt shared objects, and the
+    usual mode of 'ctypes' for every other. A file opened with
+    'RTLD_DEEPBIND' looks each name it calls up in itself and in the
+    shared objects it names as needed, before it asks what else the
+    process has open.
+
+    QtCharts and QtGraphs each define 'QLineSeries', and QtGraphs and
+    QtDataVisualization each define 'QBar3DSeries'. Linux has one list
+    of names for the whole process, and 'prepareOpening' opens each Qt
+    shared object for all of it, so a file gets the first of a name the
+    process opened. With QtCharts opened first, the rituals of QtGraphs
+    ran the code of QtCharts on objects of QtGraphs, and the program
+    ended in a crash. The shared objects of Qt's own kit look their own
+    tables up the same way, the table of the functions of a class and
+    its list of methods: an object of QtGraphs then called through the
+    table of QtCharts. So 'prepareOpening' opens the Qt shared objects
+    of those parts with 'RTLD_DEEPBIND' as well, and each calls itself.
+    Every other part is opened as it always was.
+
+    What cutienator does not open, it does not mend: a QML plugin of one
+    of these parts, which Qt opens itself, may still meet the other.
+
+    A Python built against a C library that has no such mode, as musl,
+    has no 'os.RTLD_DEEPBIND': the mode is then the usual one of
+    'ctypes', and two such parts in one process stay as they were.
+
+    Parameters
+    ----------
+
+    *qtFiles : str
+      What 'prepareOpening' was handed for the same part.
+    """
+    if any(self._sharesNames(qtFile) for qtFile in qtFiles
+           if not qtFile.endswith('.a')):
+      return getattr(os, 'RTLD_DEEPBIND', ctypes.DEFAULT_MODE)
+    return ctypes.DEFAULT_MODE
 
   def getUsualQtFolders(self) -> Paths:
     """

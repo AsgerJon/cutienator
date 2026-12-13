@@ -4,7 +4,9 @@ QXmlInputSource binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
+#  '__copy__', '__deepcopy__', '__init__', written by hand on 2026-12-13
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QChar, QIODevice
 else:
@@ -45,7 +47,7 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QXmlInputSource that has a ritual and that Python
   can call so far, 6 names in all: 'setData', 'fetchData', 'data', 'next',
-  'reset', 'fromRawData'. It can be made from Python, in 3 ways; see
+  'reset', 'fromRawData'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -72,6 +74,10 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QXmlInputSource back gives a copy the ritual made for
     Python, in a new cute QXmlInputSource.
+  - A QXmlInputSource cannot be copied: 'copy.copy(x)', 'copy.deepcopy(x)'
+    and 'QXmlInputSource(x)' raise 'TypeError'. Qt writes no copy
+    constructor for it, and the one C++ writes itself ends the program; see
+    '__copy__'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,17 +230,33 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __copy__(self) -> QXmlInputSource:
+  def __copy__(self) -> Never:
     """
-    Gives a new QXmlInputSource made by Qt's copy constructor: a C++
-    QXmlInputSource of its own, which Python owns, holding what this one
-    holds.
-    """
-    return QXmlInputSource(self)
+    Refuses to copy a QXmlInputSource. Written by hand on 2026-12-13 (the
+    ledger's P83). Qt writes no copy constructor for the class, so C++
+    writes one itself, which copies only the address of the data the
+    QXmlInputSource holds. The copy and the original would then both remove
+    that one piece of data as they go, and the program ends with 'free():
+    double free'. A program of C++ alone ends the same way, so the fault is
+    Qt's own, and Python does not go there.
 
-  def __deepcopy__(self, memo: dict) -> QXmlInputSource:
-    """As '__copy__': C++ copies a QXmlInputSource whole."""
-    return QXmlInputSource(self)
+    Raises
+    ------
+
+    TypeError
+      Always.
+    """
+    infoSpec = """A QXmlInputSource cannot be copied. Qt writes no copy
+    constructor for it, and the one C++ writes itself copies only the
+    address of its data, which the copy and the original would both
+    remove as they go: that ends the program. Make a new QXmlInputSource
+    of the same device, or hand it the same text with 'setData'."""
+    raise TypeError(' '.join(infoSpec.split()))
+
+  def __deepcopy__(self, memo: dict) -> Never:
+    """As '__copy__': a QXmlInputSource cannot be copied, and
+    'TypeError' says so."""
+    return self.__copy__()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,25 +303,25 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QXmlInputSource) -> None:
     """
-    Calls Qt's 'QXmlInputSource::QXmlInputSource(const QXmlInputSource
-    &other)' at once, as C++ does: Qt reads what it is handed as it is now.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qxmlinputsource.html#QXmlInputSource
+    Refuses 'QXmlInputSource(other)', the copy of a QXmlInputSource, as
+    '__copy__' does and for its reason: the constructor C++ writes itself,
+    'QXmlInputSource::QXmlInputSource(const QXmlInputSource &other)', which
+    Qt does not write, ends the program when both objects go. Written by
+    hand on 2026-12-13 (the ledger's P83); nothing reaches C++.
 
     Parameters
     ----------
 
     other : QXmlInputSource
-      Passed on as a value: Qt reads the C++ QXmlInputSource, which stays
-      Python's own.
+      Not read.
+
+    Raises
+    ------
+
+    TypeError
+      Always.
     """
-    #  QXmlInputSource::QXmlInputSource(const QXmlInputSource &other)
-    self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1ERKS_',
-        self._valueOf(other),
-    ))
-    self._getUglySide()
+    other.__copy__()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by dev_tooling.RitualGenerator from the records of",
+    "QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes",
+    "made here are lost."
+  ],
+  "sigils": {
+    "ritual_ZNK15QWaylandQtShell10metaObjectEv": ["address", "address"],
+    "ritual_ZN15QWaylandQtShell11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN15QWaylandQtShell11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN15QWaylandQtShell2trEPKcS1_i": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_ZN15QWaylandQtShellC1Ev": ["address"],
+    "ritual_ZN15QWaylandQtShellC1EP18QWaylandCompositor": [
+      "address", "address"
+    ],
+    "ritual_ZN15QWaylandQtShell10initializeEv": ["nothing", "address"],
+    "ritual_ZN15QWaylandQtShell9interfaceEv": ["address"],
+    "ritual_ZN15QWaylandQtShell13interfaceNameEv": ["address"],
+    "ritual_ZN15QWaylandQtShell14registerChromeEP21QWaylandQtShellChrome": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN15QWaylandQtShell16unregisterChromeEP21QWaylandQtShellChrome": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN15QWaylandQtShell23qtShellSurfaceRequestedEP15QWaylandSurfaceRK16QWaylandResource": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN15QWaylandQtShell21qtShellSurfaceCreatedEP22QWaylandQtShellSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_take_QWaylandQtShell": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QWaylandQtShell": ["address"],
+    "ritual_method_list_QWaylandQtShell": ["address"],
+    "ritual_own_ZN15QWaylandQtShell10initializeEv": ["nothing", "address"]
+  }
+}

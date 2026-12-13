@@ -7,10 +7,16 @@
     "ritual_ZN16QHelpIndexWidget11qt_metacastEPKc": [
       "address", "address", "chars"
     ],
+    "ritual_ZN16QHelpIndexWidget11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
     "ritual_ZN16QHelpIndexWidget2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
     "ritual_ZN16QHelpIndexWidget13linkActivatedERK4QUrlRK7QString": [
+      "nothing", "address", "address", "text"
+    ],
+    "ritual_ZN16QHelpIndexWidget14linksActivatedERK9QMultiMapI7QString4QUrlERKS1_": [
       "nothing", "address", "address", "text"
     ],
     "ritual_ZN16QHelpIndexWidget17documentActivatedERK9QHelpLinkRK7QString": [
@@ -24,6 +30,8 @@
     ],
     "ritual_ZN16QHelpIndexWidget19activateCurrentItemEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QHelpIndexWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHelpIndexWidget": ["address"]
   }
 }

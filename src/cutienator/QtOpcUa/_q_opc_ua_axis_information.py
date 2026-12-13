@@ -5,7 +5,8 @@ QOpcUaAxisInformation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuaaxisinformation.h, Qt 6.12.0. Changes made here are lost,
-#  save 'axisStepsRef', written by hand on 2026-12-07 and kept by hand; see
+#  save 'axisStepsRef', written by hand on 2026-12-07, and '__init__',
+#  '__doc__', written by hand on 2026-12-13, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -48,16 +49,11 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: '__eq__', 'engineeringUnits',
   'setEngineeringUnits', 'eURange', 'setEURange', 'title', 'setTitle',
   'axisScaleType', 'setAxisScaleType', 'axisSteps', 'setAxisSteps',
-  'axisStepsRef'. It can be made from Python, in 2 ways; see '__init__'.
+  'axisStepsRef'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOpcUaAxisInformation::QOpcUaAxisInformation(const
-    QOpcUaEUInformation &engineeringUnits, const QOpcUaRange &eURange, const
-    QOpcUaLocalizedText &title, const QOpcUa::AxisScale &axisScaleType, const
-    QList<double> &axisSteps)': names 'QOpcUa::AxisScale', which has no cute
-    class yet.
   - Qt's 'QOpcUaAxisInformation &QOpcUaAxisInformation::operator=(const
     QOpcUaAxisInformation &a0)': assignment: Python binds a name and has no
     operator for it.
@@ -409,6 +405,72 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN21QOpcUaAxisInformationC1Ev',
     ))
+
+  @overload(
+      QOpcUaEUInformation, QOpcUaRange, QOpcUaLocalizedText,
+      QOpcUa.AxisScale, QList[float])
+  def __init__(
+      self,
+      engineeringUnits: QOpcUaEUInformation,
+      eURange: QOpcUaRange,
+      title: QOpcUaLocalizedText,
+      axisScaleType: QOpcUa.AxisScale,
+      axisSteps: QList[float],
+  ) -> None:
+    """
+    Calls Qt's 'QOpcUaAxisInformation::QOpcUaAxisInformation(const
+    QOpcUaEUInformation &engineeringUnits, const QOpcUaRange &eURange, const
+    QOpcUaLocalizedText &title, const QOpcUa::AxisScale &axisScaleType, const
+    QList<double> &axisSteps)' at once, as C++ does: Qt reads what it is
+    handed as it is now. Written by hand on 2026-12-13 (the ledger's P72):
+    Qt takes the member by reference, and the ritual RitualGenerator writes
+    takes it by its address, 'const QOpcUa::AxisScale *'. It is called here
+    with the address of a C 'uint32_t' holding the number of the member: Qt
+    declares AxisScale an 'enum class' of 'quint32', four bytes on every
+    system.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaaxisinformation.html#QOpcUaAxisInformation
+
+    Parameters
+    ----------
+
+    engineeringUnits : QOpcUaEUInformation
+      Passed on as a value: Qt reads the C++ QOpcUaEUInformation, which stays
+      Python's own.
+
+    eURange : QOpcUaRange
+      Passed on as a value: Qt reads the C++ QOpcUaRange, which stays
+      Python's own.
+
+    title : QOpcUaLocalizedText
+      Passed on as a value: Qt reads the C++ QOpcUaLocalizedText, which stays
+      Python's own.
+
+    axisScaleType : QOpcUa.AxisScale
+      A member of QOpcUa.AxisScale, passed on as its number.
+
+    axisSteps : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_uint32(axisScaleType.value)
+    #  QOpcUaAxisInformation::QOpcUaAxisInformation(const QOpcUaEUInformation
+    #      &engineeringUnits, const QOpcUaRange &eURange, const
+    #      QOpcUaLocalizedText &title, const QOpcUa::AxisScale
+    #      &axisScaleType, const QList<double> &axisSteps)
+    self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.callFrom(
+        'QtOpcUa',
+        'ritual_ZN21QOpcUaAxisInformationC1ERK19QOpcUaEUInformationRK11QOpc'
+        'UaRangeRK19QOpcUaLocalizedTextRKN6QOpcUa9AxisScaleERK5QListIdE',
+        self._valueOf(engineeringUnits), self._valueOf(eURange),
+        self._valueOf(title), ctypes.addressof(number),
+        self._valueOf(axisSteps),
+    ))
+    self._getUglySide()
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaAxisInformation) -> None:

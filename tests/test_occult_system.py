@@ -129,6 +129,7 @@ class TestOccultSystem(BaseTest):
         getLinkerFlags=('/qt',), buildsObjectiveC=(),
         readOutsideLibraries=('/qt/libQt6Core.so.6',),
         prepareOpening=('/qt/libQt6Core.so.6',), getUsualQtFolders=(),
+        getOpeningMode=(),
     )
     for name, args in asked.items():
       with self.subTest(name=name):

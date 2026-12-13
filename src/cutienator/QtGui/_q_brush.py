@@ -5,8 +5,8 @@ QBrush binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
 #  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__',
-#  written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, and '__eq__', '__ne__', written by hand on
+#  2026-12-13, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -74,22 +74,13 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator!=(const QColor &lhs, const QBrush &rhs)': takes in
     Python what 'bool operator!=(const QBrush &lhs, const QColor &rhs)'
     takes.
-  - Qt's 'bool operator==(const QBrush &lhs, const Qt::GlobalColor &rhs)':
-    names 'Qt::GlobalColor', which has no cute class yet.
-  - Qt's 'bool operator!=(const QBrush &lhs, const Qt::GlobalColor &rhs)':
-    names 'Qt::GlobalColor', which has no cute class yet.
-  - Qt's 'bool operator==(const Qt::GlobalColor &lhs, const QBrush &rhs)':
-    names 'Qt::GlobalColor', which has no cute class yet.
-  - Qt's 'bool operator!=(const Qt::GlobalColor &lhs, const QBrush &rhs)':
-    names 'Qt::GlobalColor', which has no cute class yet.
-  - Qt's 'bool operator==(const QBrush &lhs, const Qt::BrushStyle &rhs)':
-    names 'Qt::BrushStyle', which has no cute class yet.
-  - Qt's 'bool operator!=(const QBrush &lhs, const Qt::BrushStyle &rhs)':
-    names 'Qt::BrushStyle', which has no cute class yet.
-  - Qt's 'bool operator==(const Qt::BrushStyle &lhs, const QBrush &rhs)':
-    names 'Qt::BrushStyle', which has no cute class yet.
-  - Qt's 'bool operator!=(const Qt::BrushStyle &lhs, const QBrush &rhs)':
-    names 'Qt::BrushStyle', which has no cute class yet.
+  - Qt's 'bool operator==(const Qt::GlobalColor &lhs, const QBrush &rhs)',
+    'bool operator!=(const Qt::GlobalColor &lhs, const QBrush &rhs)', 'bool
+    operator==(const Qt::BrushStyle &lhs, const QBrush &rhs)' and 'bool
+    operator!=(const Qt::BrushStyle &lhs, const QBrush &rhs)', the member on
+    the left: Python asks the member first, which answers as its number
+    does, and a number alone does not say which of the two enums it is of.
+    'brush == member' and 'brush != member' call Qt; see '__eq__'.
   - Qt's 'DataPtr &QBrush::data_ptr()', which Qt marks internal: gives
     the brush's own 'std::unique_ptr<QBrushData,
     QBrushDataPointerDeleter>', the inside of the class, which the ledger's
@@ -114,6 +105,11 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     in a new cute QBrush.
   - Each name of Qt's QBrush that has no cute function yet, 'data_ptr', holds
     a function that raises 'NotImplementedError', and its docstring says why.
+  - 'brush == member' and 'brush != member', with a member of Qt.GlobalColor
+    or of Qt.BrushStyle, are written by hand: Qt takes the member by
+    reference; see '__eq__'. As in C++, a brush equals a style where it is
+    as 'QBrush(style)' is, black included, and a colour where it is as
+    'QBrush(colour)' is.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,6 +443,70 @@ class QBrush(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
+  @overload(Qt.GlobalColor)
+  def __eq__(self, rhs: Qt.GlobalColor) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QBrush &lhs, const Qt::GlobalColor
+    &rhs)'. Written by hand on 2026-12-13 (the ledger's P72): Qt takes the
+    member by reference, and the ritual RitualGenerator writes takes it by
+    its address, 'const Qt::GlobalColor *'. It is called here with the
+    address of a number of C holding the number of the member: C++ keeps a
+    Qt::GlobalColor, an enum with no type of its own named, in a number of
+    four bytes on every system, here a C 'int'.
+
+    'x == member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : Qt.GlobalColor
+      A member of Qt.GlobalColor, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(rhs.value)
+    #  bool operator==(const QBrush &lhs, const Qt::GlobalColor &rhs)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK6QBrushRKN2Qt11GlobalColorE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
+    )
+
+  @overload(Qt.BrushStyle)
+  def __eq__(self, rhs: Qt.BrushStyle) -> bool:
+    """
+    Calls Qt's 'bool operator==(const QBrush &lhs, const Qt::BrushStyle
+    &rhs)'. Written by hand on 2026-12-13 (the ledger's P72): Qt takes the
+    member by reference, and the ritual RitualGenerator writes takes it by
+    its address, 'const Qt::BrushStyle *'. It is called here with the address
+    of a number of C holding the number of the member: C++ keeps a
+    Qt::BrushStyle, an enum with no type of its own named, in a number of
+    four bytes on every system, here a C 'int'.
+
+    'x == member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator==
+
+    Parameters
+    ----------
+
+    rhs : Qt.BrushStyle
+      A member of Qt.BrushStyle, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(rhs.value)
+    #  bool operator==(const QBrush &lhs, const Qt::BrushStyle &rhs)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZeqRK6QBrushRKN2Qt10BrushStyleE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
+    )
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -491,6 +551,70 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK6QBrushRK6QColor',
         CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
+
+  @overload(Qt.GlobalColor)
+  def __ne__(self, rhs: Qt.GlobalColor) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QBrush &lhs, const Qt::GlobalColor
+    &rhs)'. Written by hand on 2026-12-13 (the ledger's P72): Qt takes the
+    member by reference, and the ritual RitualGenerator writes takes it by
+    its address, 'const Qt::GlobalColor *'. It is called here with the
+    address of a number of C holding the number of the member: C++ keeps a
+    Qt::GlobalColor, an enum with no type of its own named, in a number of
+    four bytes on every system, here a C 'int'.
+
+    'x != member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : Qt.GlobalColor
+      A member of Qt.GlobalColor, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(rhs.value)
+    #  bool operator!=(const QBrush &lhs, const Qt::GlobalColor &rhs)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK6QBrushRKN2Qt11GlobalColorE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
+    )
+
+  @overload(Qt.BrushStyle)
+  def __ne__(self, rhs: Qt.BrushStyle) -> bool:
+    """
+    Calls Qt's 'bool operator!=(const QBrush &lhs, const Qt::BrushStyle
+    &rhs)'. Written by hand on 2026-12-13 (the ledger's P72): Qt takes the
+    member by reference, and the ritual RitualGenerator writes takes it by
+    its address, 'const Qt::BrushStyle *'. It is called here with the address
+    of a number of C holding the number of the member: C++ keeps a
+    Qt::BrushStyle, an enum with no type of its own named, in a number of
+    four bytes on every system, here a C 'int'.
+
+    'x != member' asks this function. With the member on the left, Python
+    asks the member first, which answers as its number does; see
+    'CuteNum.__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator!=
+
+    Parameters
+    ----------
+
+    rhs : Qt.BrushStyle
+      A member of Qt.BrushStyle, passed on as its number.
+    """
+    import ctypes
+    #  The member as C++ keeps it, held here until the ritual has run.
+    number = ctypes.c_int(rhs.value)
+    #  bool operator!=(const QBrush &lhs, const Qt::BrushStyle &rhs)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_ZneRK6QBrushRKN2Qt10BrushStyleE',
+        CuteMixin._valueOf(self), ctypes.addressof(number),
     )
 
   @overload.fallback

@@ -1,40 +1,433 @@
 """
-QWaylandQtShell stands in for the class 'QWaylandQtShell' of Qt, which has no
-cute class yet.
+QWaylandQtShell binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes made here
-#  are lost, save '__doc__', written by hand on 2026-12-12 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  are lost.
 from __future__ import annotations
 
-from ..cute import UnsupportedMeta
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from . import QWaylandQtShellChrome, QWaylandQtShellSurface
+  from ..QtCore import QByteArray, QMetaObject
+  from ..QtWaylandCompositor import QWaylandCompositor, QWaylandResource
+  from ..QtWaylandCompositor import QWaylandSurface
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWaylandCompositor = WAIT['QWaylandCompositor']
+  QWaylandQtShellChrome = WAIT['QWaylandQtShellChrome']
+  QWaylandQtShellSurface = WAIT['QWaylandQtShellSurface']
+  QWaylandResource = WAIT['QWaylandResource']
+  QWaylandSurface = WAIT['QWaylandSurface']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
-class QWaylandQtShell(metaclass=UnsupportedMeta):
+class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
   """
-  Qt's class 'QWaylandQtShell' of QtWaylandCompositorQtShell: no Qt installs
-  that part. Qt builds QtWaylandCompositorQtShell as a QML plugin alone
-  (qt_internal_add_qml_module whose PLUGIN_TARGET is the part itself,
-  qtwayland/src/imports/compositor-extensions/qtshell/CMakeLists.txt): a Qt
-  has no header folder 'QtWaylandCompositorQtShell' and no
-  'libQt6WaylandCompositorQtShell' to join a target file to, only the plugin
-  'qml/QtWayland/Compositor/QtShell/libwaylandcompositorqtshellplugin.so', on
-  Linux alone, as the Qt of macOS and Windows has no QtWayland. Qt documents
-  it only as the C++ side of the QML type 'QtShell', which its
-  QWaylandQtShellQuickExtension registers. Summon builds no target file of a
-  part that is not installed, so cutienator ships no ritual file of the part,
-  and the class has no cute class. The road: Summon finds such a part by its
-  QML plugin in Qt's QML folder and joins the target file to it, which offers
-  the functions of the class by name (Qt declares it
-  Q_WAYLANDCOMPOSITOR_EXPORT), though, as a plugin, under no SONAME;
-  RitualGenerator writes the ritual files of the four classes of the part,
-  some 150 rituals, each carrying the text of Qt's 'qwaylandqtshell.h' in the
-  place of its include, as no Qt installs it; and ClassGenerator then writes
-  the cute class.
+  The cute side of Qt's QWaylandQtShell: a plain Python object standing in
+  front of one C++ QWaylandQtShell.
+
+  What exists
+  -----------
+
+  Every function of Qt's QWaylandQtShell that has a ritual and that Python
+  can call so far, 9 names in all: 'metaObject', 'tr', 'initialize',
+  'interface', 'interfaceName', 'registerChrome', 'unregisterChrome',
+  'qtShellSurfaceRequested', 'qtShellSurfaceCreated'. It can be made from
+  Python, in 2 ways; see '__init__'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'void *QWaylandQtShell::qt_metacast(const char *a0)': one of Qt's
+    own inner workings.
+  - Qt's 'int QWaylandQtShell::qt_metacall(QMetaObject::Call a0, int a1, void
+    **a2)': one of Qt's own inner workings.
+
+  What has no ritual
+  ------------------
+
+  7 of the 20 functions Qt declares: 7 not a gap.
+
+  What to expect
+  --------------
+
+  - The C++ QWaylandQtShell is created at the first use, not by
+    'QWaylandQtShell(...)': Python never removes it, and what its destructor
+    undoes would last for good. Qt reads what it was handed as that is at the
+    first use.
+  - A wrong argument is refused in Python, with 'DispatchException', and
+    never reaches C++.
+  - None is taken wherever Qt takes an object by its address, or text as C
+    has it, and is passed on as nothing. Whether Qt can do with nothing there
+    is as in C++.
+  - Python never removes the C++ QWaylandQtShell.
   """
 
-  #  The class of Qt this class stands in for.
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  @overload(NoneType)
+  @overload(str, str)
+  @overload(str, NoneType)
+  @overload(NoneType, str)
+  @overload(NoneType, NoneType)
+  @overload(str, str, int)
+  @overload(str, NoneType, int)
+  @overload(NoneType, str, int)
+  @overload(NoneType, NoneType, int)
+  def tr(s: Optional[str], c: Optional[str] = None, n: int = -1) -> str:
+    """
+    Calls Qt's 'QString QWaylandQtShell::tr(const char *s, const char *c, int
+    n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandqtshell.html#tr
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    c : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    n : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QWaylandQtShell::tr(const char *s, const char *c, int n)
+    return Rituals.callFrom(
+        'QtWaylandCompositorQtShell',
+        'ritual_ZN15QWaylandQtShell2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  def interface() -> Optional[int]:
+    """
+    Calls Qt's 'const struct wl_interface *QWaylandQtShell::interface()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandqtshell.html#interface
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'const struct wl_interface *', as a number;
+      None when Qt gave back no address.
+    """
+    #  const struct wl_interface *QWaylandQtShell::interface()
+    return Rituals.callFrom(
+        'QtWaylandCompositorQtShell',
+        'ritual_ZN15QWaylandQtShell9interfaceEv',
+    )
+
+  @staticmethod
+  def interfaceName() -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QWaylandQtShell::interfaceName()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandqtshell.html#interfaceName
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QWaylandQtShell::interfaceName()
+    address = Rituals.callFrom(
+        'QtWaylandCompositorQtShell',
+        'ritual_ZN15QWaylandQtShell13interfaceNameEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQtShell'
+  #  The signals Qt declares in QWaylandQtShell, by name; 'MetaCute' makes
+  #  each a 'Signal'.
+  __qt_signals__ = ('qtShellSurfaceRequested', 'qtShellSurfaceCreated')
+
+  #  What C++ makes a QWaylandQtShell of, unasked, where a QWaylandQtShell is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWaylandQtShell is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWaylandCompositor',)
+
+  #  A C++ QWaylandQtShell Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QWaylandQtShell'
+
+  #  The functions Qt calls itself that QWaylandQtShell is the first to
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
+      'initialize': (
+          ('_ZN15QWaylandQtShell10initializeEv',
+           ('nothing', 'nothing', ''),
+           ()),
+      ),
+  }
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def metaObject(self) -> Optional[QMetaObject]:
+    """
+    Calls Qt's 'const QMetaObject *QWaylandQtShell::metaObject() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandqtshell.html#metaObject
+
+    Returns
+    -------
+
+    Optional[QMetaObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QMetaObject *QWaylandQtShell::metaObject() const
+    address = self.uglySide.call('ritual_ZNK15QWaylandQtShell10metaObjectEv')
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QWaylandQtShell::QWaylandQtShell()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtshell.html#QWaylandQtShell
+    """
+    #  QWaylandQtShell::QWaylandQtShell()
+    self._noteCreation(QWaylandQtShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositorQtShell', 'ritual_ZN15QWaylandQtShellC1Ev',
+    ))
+
+  @overload(QWaylandCompositor)
+  @overload(NoneType)
+  def __init__(self, compositor: Optional[QWaylandCompositor]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandQtShell::QWaylandQtShell(QWaylandCompositor *compositor)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtshell.html#QWaylandQtShell
+
+    Parameters
+    ----------
+
+    compositor : Optional[QWaylandCompositor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QWaylandQtShell::QWaylandQtShell(QWaylandCompositor *compositor)
+    self._noteCreation(QWaylandQtShell, lambda: Rituals.callFrom(
+        'QtWaylandCompositorQtShell',
+        'ritual_ZN15QWaylandQtShellC1EP18QWaylandCompositor',
+        self._addressOf(compositor),
+    ))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def initialize(self) -> None:
+    """
+    Calls Qt's 'void QWaylandQtShell::initialize()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandqtshell.html#initialize
+    """
+    #  void QWaylandQtShell::initialize()
+    ritual = 'ritual_ZN15QWaylandQtShell10initializeEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QWaylandQtShell10initializeEv'
+    self.uglySide.call(ritual)
+
+  @overload(QWaylandQtShellChrome)
+  @overload(NoneType)
+  def registerChrome(self, chrome: Optional[QWaylandQtShellChrome]) -> None:
+    """
+    Calls Qt's 'void QWaylandQtShell::registerChrome(QWaylandQtShellChrome
+    *chrome)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtshell.html#registerChrome
+
+    Parameters
+    ----------
+
+    chrome : Optional[QWaylandQtShellChrome]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandQtShell::registerChrome(QWaylandQtShellChrome *chrome)
+    self.uglySide.call(
+        'ritual_ZN15QWaylandQtShell14registerChromeEP21QWaylandQtShellChrom'
+        'e',
+        self._addressOf(chrome),
+    )
+
+  @overload(QWaylandQtShellChrome)
+  @overload(NoneType)
+  def unregisterChrome(
+      self,
+      chrome: Optional[QWaylandQtShellChrome],
+  ) -> None:
+    """
+    Calls Qt's 'void QWaylandQtShell::unregisterChrome(QWaylandQtShellChrome
+    *chrome)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtshell.html#unregisterChrome
+
+    Parameters
+    ----------
+
+    chrome : Optional[QWaylandQtShellChrome]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandQtShell::unregisterChrome(QWaylandQtShellChrome *chrome)
+    self.uglySide.call(
+        'ritual_ZN15QWaylandQtShell16unregisterChromeEP21QWaylandQtShellChr'
+        'ome',
+        self._addressOf(chrome),
+    )
+
+  @overload(QWaylandSurface, QWaylandResource)
+  @overload(NoneType, QWaylandResource)
+  def qtShellSurfaceRequested(
+      self,
+      surface: Optional[QWaylandSurface],
+      resource: QWaylandResource,
+  ) -> None:
+    """
+    Calls Qt's 'void QWaylandQtShell::qtShellSurfaceRequested(QWaylandSurface
+    *surface, const QWaylandResource &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtshell.html#qtShellSurfaceRequested
+
+    Parameters
+    ----------
+
+    surface : Optional[QWaylandSurface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resource : QWaylandResource
+      Passed on as a value: Qt reads the C++ QWaylandResource, which stays
+      Python's own.
+    """
+    #  void QWaylandQtShell::qtShellSurfaceRequested(QWaylandSurface
+    #      *surface, const QWaylandResource &resource)
+    self.uglySide.call(
+        'ritual_ZN15QWaylandQtShell23qtShellSurfaceRequestedEP15QWaylandSur'
+        'faceRK16QWaylandResource',
+        self._addressOf(surface), self._valueOf(resource),
+    )
+
+  @overload(QWaylandQtShellSurface)
+  @overload(NoneType)
+  def qtShellSurfaceCreated(
+      self,
+      qtShellSurface: Optional[QWaylandQtShellSurface],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWaylandQtShell::qtShellSurfaceCreated(QWaylandQtShellSurface
+    *qtShellSurface)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandqtshell.html#qtShellSurfaceCreated
+
+    Parameters
+    ----------
+
+    qtShellSurface : Optional[QWaylandQtShellSurface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWaylandQtShell::qtShellSurfaceCreated(QWaylandQtShellSurface
+    #      *qtShellSurface)
+    self.uglySide.call(
+        'ritual_ZN15QWaylandQtShell21qtShellSurfaceCreatedEP22QWaylandQtShe'
+        'llSurface',
+        self._addressOf(qtShellSurface),
+    )

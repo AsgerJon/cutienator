@@ -151,6 +151,65 @@ class TestOccultLinux(BaseTest):
     """Objective-C++ is not built on Linux."""
     self.assertIs(Linux().buildsObjectiveC(), False)
 
+  def test_opening_mode(self) -> None:
+    """The built file of a part that has QtCharts, QtGraphs or
+    QtDataVisualization among its Qt shared objects is opened so that it
+    looks a name up in what it names as needed first; every other built
+    file in the usual mode of 'ctypes'."""
+    names = {
+      '/qt/libQt6Core.so.6': ((), 'libQt6Core.so.6'),
+      '/qt/libQt6Gui.so.6': (('libQt6Core.so.6',), 'libQt6Gui.so.6'),
+      '/qt/libQt6Graphs.so.6': (('libQt6Gui.so.6',), 'libQt6Graphs.so.6'),
+      '/qt/libQt6Charts.so.6': (('libQt6Gui.so.6',), 'libQt6Charts.so.6'),
+      '/qt/libQt6DataVisualization.so.6': (
+        ('libQt6Gui.so.6',), 'libQt6DataVisualization.so.6'),
+      '/qt/libQt6GraphsWidgets.so.6': (
+        ('libQt6Graphs.so.6',), 'libQt6GraphsWidgets.so.6'),
+    }
+    reading = mock.patch.object(
+        Linux, 'readDynamicNames', side_effect=lambda path: names[path])
+    deep = mock.patch.object(os, 'RTLD_DEEPBIND', 8, create=True)
+    core, gui = '/qt/libQt6Core.so.6', '/qt/libQt6Gui.so.6'
+    with reading, deep:
+      linux = Linux()
+      self.assertEqual(linux.getOpeningMode(), ctypes.DEFAULT_MODE)
+      self.assertEqual(
+          linux.getOpeningMode(core, gui), ctypes.DEFAULT_MODE)
+      for sharing in ('/qt/libQt6Graphs.so.6', '/qt/libQt6Charts.so.6',
+                      '/qt/libQt6DataVisualization.so.6',
+                      '/qt/libQt6GraphsWidgets.so.6'):
+        with self.subTest(sharing=sharing):
+          self.assertEqual(linux.getOpeningMode(core, gui, sharing), 8)
+      #  A static library is passed by, and names nothing.
+      self.assertEqual(
+          linux.getOpeningMode(core, '/qt/libQt6AxServer.a'),
+          ctypes.DEFAULT_MODE)
+
+  def test_opening_mode_without_deep_binding(self) -> None:
+    """A Python that has no 'os.RTLD_DEEPBIND' opens every built file
+    in the usual mode."""
+    reading = mock.patch.object(
+        Linux, 'readDynamicNames',
+        return_value=((), 'libQt6Graphs.so.6'))
+    held = getattr(os, 'RTLD_DEEPBIND', None)
+    if held is not None:
+      del os.RTLD_DEEPBIND
+    try:
+      with reading:
+        self.assertEqual(
+            Linux().getOpeningMode('/qt/libQt6Graphs.so.6'),
+            ctypes.DEFAULT_MODE)
+    finally:
+      if held is not None:
+        os.RTLD_DEEPBIND = held
+
+  def test_a_file_that_is_no_shared_object_shares_no_names(self) -> None:
+    """A file that cannot be read as a shared object shares none."""
+    for refusal in (OSError('gone'), ValueError('no ELF file')):
+      with mock.patch.object(
+          Linux, 'readDynamicNames', side_effect=refusal):
+        self.assertIs(Linux()._sharesNames('/qt/libQt6Graphs.so.6'), False)
+
   def test_linker_flags(self) -> None:
     """The linker refuses a name nothing offers, finds Qt where it is,
     offers only the rituals, and joins only what is used."""
@@ -167,6 +226,29 @@ class TestOccultLinux(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPENING  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_a_name_sharing_shared_object_is_opened_to_itself(self) -> None:
+    """The Qt shared object of QtGraphs, and one that names it as
+    needed, is opened with its own names first as well; QtCore is opened
+    as it always was."""
+    names = {
+      '/qt/libQt6Core.so.6': ((), 'libQt6Core.so.6'),
+      '/qt/libQt6Graphs.so.6': (
+        ('libQt6Core.so.6',), 'libQt6Graphs.so.6'),
+      '/qt/libQt6GraphsWidgets.so.6': (
+        ('libQt6Graphs.so.6',), 'libQt6GraphsWidgets.so.6'),
+    }
+    reading = mock.patch.object(
+        Linux, 'readDynamicNames', side_effect=lambda path: names[path])
+    deep = mock.patch.object(os, 'RTLD_DEEPBIND', 8, create=True)
+    with reading, deep, mock.patch.object(ctypes, 'CDLL') as opened:
+      Linux().prepareOpening(*names)
+    self.assertEqual(opened.call_args_list, [
+        mock.call('/qt/libQt6Core.so.6', mode=ctypes.RTLD_GLOBAL),
+        mock.call('/qt/libQt6Graphs.so.6', mode=ctypes.RTLD_GLOBAL | 8),
+        mock.call(
+            '/qt/libQt6GraphsWidgets.so.6', mode=ctypes.RTLD_GLOBAL | 8),
+    ])
 
   def test_shared_objects_are_opened_for_all(self) -> None:
     """Each shared object is opened with its names for every file after

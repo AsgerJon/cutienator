@@ -229,6 +229,16 @@ class Windows(System):
       known = os.environ.get('PATH', '')
       os.environ['PATH'] = os.pathsep.join((folder, known))
 
+  def getOpeningMode(self, *qtFiles: str) -> int:
+    """
+    Gives 0, the usual mode of 'ctypes', which Windows passes over.
+    Windows notes, for each name a DLL calls, the DLL it was joined
+    against, and looks the name up there alone: the built file of
+    QtGraphs calls the 'QLineSeries' of QtGraphs, whatever else the
+    process has open.
+    """
+    return 0
+
   def getUsualQtFolders(self) -> Paths:
     """
     Gives where a usual install of Qt keeps what the linker is handed on

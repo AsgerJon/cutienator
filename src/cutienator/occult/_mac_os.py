@@ -236,6 +236,15 @@ class MacOS(System):
       if not qtFile.endswith('.a'):
         ctypes.CDLL(qtFile, mode=ctypes.RTLD_GLOBAL)
 
+  def getOpeningMode(self, *qtFiles: str) -> int:
+    """
+    Gives the usual mode of 'ctypes'. macOS notes, for each name a built
+    file calls, the framework it was joined against, and looks the name
+    up there alone: the built file of QtGraphs calls the 'QLineSeries'
+    of QtGraphs, whatever else the process has open.
+    """
+    return ctypes.DEFAULT_MODE
+
   def getUsualQtFolders(self) -> Paths:
     """
     Gives where a usual install of Qt keeps its frameworks on macOS:

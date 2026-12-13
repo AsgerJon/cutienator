@@ -39,6 +39,9 @@
     ],
     "ritual_cute_input_method_control_update_text_input": [
       "nothing", "address"
+    ],
+    "ritual_take_QWaylandInputMethodControl": [
+      "bool", "address", "chars", "address"
     ]
   }
 }
