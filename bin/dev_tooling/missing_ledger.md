@@ -102,11 +102,11 @@ to fix' below, of each gap row in the tables after it.
 |-----|-----------|-------------------------------------------------------------|-------:|-------|
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
-| 16  | gap       | Functions Qt calls that Python cannot take over             |     16 | hand work |
-| 6   | gap       | Function Templates                                          |     15 | hand work |
+| 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them wait for P89 |
+| 6   | gap       | Function Templates                                          |     15 | hand work; 3 of them wait for P90 |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
-| 9   | gap       | Abstract classes with no constructor                        |      7 | hand work; QXmlEntityResolver written 2026-12-14 (P46) |
-| 24  | gap       | Values moved in (&&)                                        |      4 | hand work |
+| 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 wait for P89 |
+| 24  | gap       | Values moved in (&&)                                        |      4 | all 4 wait for P89 |
 | 3   | gap       | Lists, maps, sets of types not made yet                     |      2 | hand work |
 | 19  | gap       | Raw memory (void *, char *)                                 |      2 | hand work |
 | 8   | gap       | Other templates with no cute class                          |      1 | hand work |
@@ -128,8 +128,8 @@ to fix' below, of each gap row in the tables after it.
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P44 | unchecked | QProtobufSerializer made from Python sets its delete ritual (written 2026-12-14) |      2 | a run where QtProtobuf is: gcheap |
 | P46 | unchecked | QXmlEntityResolver: a class of a program writes resolveEntity and is made | 1 | written 2026-12-14, not compiled: Summon of QtCore5Compat, then its 4 tests that skip here |
-| P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work |
-| P48 | unfinished | QQmlAbstractGrpcChannel still a stub                       |      1 | hand work |
+| P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work, larger than it reads: two Cute++ classes, and Qt calls the generator on its own thread; see its entry |
+| P48 | unchecked | QQmlAbstractGrpcChannel: a class of a program writes 'channel' and is made; a channel Python makes is Python's own (written 2026-12-14) | 1 | not compiled: Summon of QtGrpcQuick, then its 4 tests that skip here and the tests of QtGrpc |
 | P49 | decision  | QByteArray.data() and 7 like it give text, cut at a zero byte; bytes as PySide? | 8 | his word; the defaults and the rest done 2026-12-14 |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P52 | unchecked | Two plugin ritual files: the hand's 'ritual_own_' rituals renamed (written 2026-12-14) | 2 | not compiled: Summon of Qt3DQuickRender and Qt3DQuickScene2D |
@@ -144,8 +144,11 @@ to fix' below, of each gap row in the tables after it.
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
+| P89 | decision  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | his word: given up on 2026-12-08; the road is in the class file |
+| P90 | decision  | QFuture.then, onFailed, onCanceled: the shape of the three  | 3 gaps | his yes to the shape the docstrings propose |
 
-In all: 110 gaps in 15 rows, and 29 problems (on 2026-12-14: P85
+In all: 108 gaps in 15 rows, and 31 problems (P89 and P90 new on
+2026-12-14, both waiting for his word; on 2026-12-14: P85
 struck, which was no decision of his; P20, P23, P26, P43, P45, P50,
 P53, P54, P55 and P56 struck, the 4 gaps of P56 out of row 12 and the
 one of P46 out of row 9; P88 new; later that day P27, P28, P29, P30,
@@ -385,9 +388,26 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   after that. Left as it was: a class built on QXmlDefaultHandler
   cannot write 'resolveEntity' anew (its Cute++ class takes no
   function for it; the road is in the docstring of the class).
-- P47 [19]. Qt3DRender::QAbstractTextureImage, and P48 [20]
-  QQmlAbstractGrpcChannel: still stubs, though CuteMixin has 'shared'
-  now.
+- P47 [19]. Qt3DRender::QAbstractTextureImage: still a stub, though
+  CuteMixin has 'shared' now. Looked at on 2026-12-14 and left: it is
+  two classes, not one. The image gives its generator as a shared
+  pointer, and a generator a program writes is a class built on
+  QTextureImageDataGenerator, a stub as well: it needs a Cute++ class
+  of its own taking 'operator()' (which gives a shared pointer to a
+  QTextureImageData), 'operator==' and the 'id' Qt's macro
+  QT3D_FUNCTOR writes. Qt calls the generator on a thread of its
+  render aspect, and only where it draws, which gcheap cannot (no
+  OpenGL there): nothing but the making of the two objects could be
+  run. Not written blind.
+- P48 [20]. Written on 2026-12-14, not compiled yet, see the Log. A
+  class of a program built on QQmlAbstractGrpcChannel writes 'channel'
+  and is made; the Cute++ class hands Qt the channel it gives as a
+  shared pointer. With it: a QGrpcHttp2Channel Python makes is
+  Python's own, so that what takes a channel as a shared pointer takes
+  it over. To do on gcheap: Summon of QtGrpcQuick, the 4 tests of
+  `tests/test_ledger_p48_grpc_channel.py` that skip here, and
+  `tests/test_stubs_by_hand_g11_qtgrpc.py`, changed blind. Struck
+  after that.
 - P49 [21, 22]. Done on 2026-12-14 but for one part, see the Log:
   the defaults Qt has and the cute function lacked, text added to a
   QByteArray, QLatin1String, QPicture.data, QWindow.setParent.
@@ -576,6 +596,24 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P73. For his knowledge: two plugin ritual files read
   'qtmochelpers.h', which Qt installs and marks 'not part of the Qt
   API'.
+- P89. A gRPC channel written in Python, a class of a program built
+  on QAbstractGrpcChannel (a transport of its own), was given up by
+  his decision of 2026-12-08, as Qt declares four of the five
+  functions such a class writes private ('call', 'serverStream',
+  'clientStream', 'bidiStream'). By the ruling of 2026-12-12 a Cute++
+  class may fill in such a function where Qt's own public classes
+  rely on it, as QGrpcHttp2Channel does here, so his decision alone
+  keeps it out. It is 13 of the gaps: the 4 of row 24, 5 of row 16
+  and 4 of row 9. The road is in the docstring of
+  'QAbstractGrpcChannel.__init__'; the kinds it needs are there since
+  P48. His word; suggested: yes.
+- P90. 'QFuture.then', 'onFailed' and 'onCanceled' (3 of row 6) are
+  function templates taking a function of C++. Their stubs propose a
+  shape, "for the owner to say yes to": 'future.then(function)' calls
+  the function of Python with the finished future and gives a
+  QFuture of nothing; 'onFailed' and 'onCanceled' call it with
+  nothing. C++ rituals in `q_future.cpp` and the hand functions of
+  `QtCore/_q_future.py`. His word on the shape.
 - P86. Cause read from the code on 2026-12-14, not run: a cute class
   is built on the cute class of its base in another package only where
   the tree has that package among those its own package needs
@@ -1038,6 +1076,40 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, later still, on his PC, one core (after his commit
+  2d87942eb; gcheap not started).
+  P48 written, not compiled. `QtGrpcQuickRituals/
+  q_qml_abstract_grpc_channel.cpp`, by hand: the Cute++ class takes
+  'channel' over, by its key, and copies the shared pointer the
+  function of Python hands back (a pointer to none where it gives
+  none); `ritual_ZN23QQmlAbstractGrpcChannelC1EP7QObject` makes one.
+  The class file: '__init__(parent)' on that ritual, 'channel' an
+  abstract method ('AbstractCute'), and in '__virtual_functions__' as
+  the first function of the kind 'shared' ('CuteMixin._handShared').
+  With it, as the serializers of P44: both '__init__' of
+  QGrpcHttp2Channel make the channel at once and set its delete
+  ritual. A channel made in Python was nobody's, and what takes a
+  channel as a shared pointer refused it, 'QGrpcOperation' and
+  'QGrpcClientBase.attachChannel' among them, so a program could use
+  no channel it made itself.
+  `tests/test_ledger_p48_grpc_channel.py`, 6 tests: 2 pass here, 4
+  need QtGrpc and QtGrpcQuick. `tests/test_stubs_by_hand_g11_qtgrpc.py`
+  changed blind: its helper no longer shares the channel by hand, and
+  'test_operation_refused' expects a channel Python made to be taken.
+  `tests/test_gaps_20261212_small_parts.py` adapted. Row 9: 7 -> 6;
+  row 16: 16 -> 15 (the sorter's own count of row 16 is 17 on this
+  day and did not agree with the table before: the next full
+  measurement sets it).
+  'data' of QWaylandQtShellSurface and of
+  QWaylandQtShellQuickExtension written by hand, as that of
+  QWaylandXdgSurface: both were stubs saying Python cannot take a
+  'QQmlListProperty<QObject>', which it can since 2026-12-07, and both
+  ritual files had the rituals all along. No C++. The two were in no
+  row of the table (the sorter's row 13, taken for 0 on 2026-12-13).
+  `tests/test_gaps_20261212_standins.py`, 2 tests, one skips here.
+  Stubs measured: 135 (138 before the day's second commit).
+  P47 looked at and left: see its entry. P89 and P90 new: both were
+  written in docstrings as waiting for his word and stood in no row.
 - 2026-12-14, later, on his PC, one core (after his commit 9a611712e;
   gcheap not started): the small rows of hand work, each claim of the
   cleanup checked before a change.

@@ -5,7 +5,8 @@ QWaylandQtShellSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'data', '__doc__', written by hand on 2026-12-14, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -53,7 +54,7 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQtShellSurface that has a ritual and that
-  Python can call so far, 52 names in all: 'metaObject', 'tr',
+  Python can call so far, 53 names in all: 'metaObject', 'tr',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
   'initialize', 'surface', 'interface', 'interfaceName', 'role',
   'fromResource', 'windowGeometry', 'setWindowPosition', 'windowPosition',
@@ -66,8 +67,8 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
   'windowFlagsChanged', 'windowStateChanged', 'windowGeometryChanged',
   'minimumSizeChanged', 'maximumSizeChanged', 'positionAutomaticChanged',
   'startMove', 'startResize', 'windowTitleChanged', 'frameMarginChanged',
-  'raiseRequested', 'lowerRequested', 'activeChanged', 'capabilitiesChanged'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'raiseRequested', 'lowerRequested', 'activeChanged', 'capabilitiesChanged',
+  'data'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,8 +100,11 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QWaylandQtShellSurface.
   - Each name of Qt's QWaylandQtShellSurface that has no cute function yet,
-    'data', 'setWindowState', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setWindowState', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
+  - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the surface
+    alive; see 'QQmlListProperty'.
   """
 
   #  The enums Qt writes inside QWaylandQtShellSurface, each a class in here
@@ -1275,16 +1279,29 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QWaylandQtShellSurface19capabilitiesChangedEv',
     )
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QWaylandQtShellSurface::data()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject> QWaylandQtShellSurface::data()':
+    the children QML declares inside the surface, which Qt's
+    'appendFunction', 'countFunction', 'atFunction' and 'clearFunction' keep.
+    Written by hand on 2026-12-14, as that of QWaylandXdgSurface, on rituals
+    the ritual file had all along: until then a stub.
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this surface alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QWaylandQtShellSurface.data' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QWaylandQtShellSurface::data()': gives "
-        "a type Python has no way to take yet.")
+    from ..QtCore import QObject
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QWaylandQtShellSurface::data()
+    address = self.uglySide.call('ritual_ZN22QWaylandQtShellSurface4dataEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWaylandCompositorQtShell',
+        'ritual_drop_QWaylandQtShellSurface__QQmlListProperty_QObject')
 
   @staticmethod
   def setWindowState(*__, **_) -> Never:

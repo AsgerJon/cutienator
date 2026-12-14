@@ -4,7 +4,9 @@ QGrpcHttp2Channel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpchttp2channel.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpchttp2channel.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '__doc__', written by hand on 2026-12-14, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -48,7 +50,8 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
   ------------------------------------------
 
   - Qt's 'QGrpcHttp2Channel::~QGrpcHttp2Channel()': the destructor: Python
-    never removes a C++ QGrpcHttp2Channel.
+    removes a C++ QGrpcHttp2Channel it made by it, and has no other use for
+    it.
 
   What has no ritual
   ------------------
@@ -59,16 +62,20 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
   What to expect
   --------------
 
-  - The C++ QGrpcHttp2Channel is created at the first use, not by
-    'QGrpcHttp2Channel(...)': Python never removes it, and what its
-    destructor undoes would last for good. Qt reads what it was handed as
-    that is at the first use.
+  - The C++ QGrpcHttp2Channel is created by 'QGrpcHttp2Channel(...)' at
+    once, and is Python's own: it is removed when the cute object goes. By
+    hand since 2026-12-14 (the ledger's P48): until then a channel made
+    here was nobody's, and every function of Qt taking a channel as a
+    shared pointer, as 'QGrpcClientBase.attachChannel', refused it.
+  - A function of Qt taking the channel as a shared pointer takes it over:
+    the pointer removes it when its last copy goes, the one the cute
+    object holds among them, and Python removes it no more.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QGrpcHttp2Channel.
+  - A QGrpcHttp2Channel Qt hands out is Qt's: Python never removes it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,9 +164,12 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
   @overload(QUrl)
   def __init__(self, hostUri: QUrl) -> None:
     """
-    Notes what was given, for Qt's
-    'QGrpcHttp2Channel::QGrpcHttp2Channel(const QUrl &hostUri)', which is
-    called at the first use.
+    Calls Qt's 'QGrpcHttp2Channel::QGrpcHttp2Channel(const QUrl &hostUri)'
+    at once, and makes the channel Python's own: Python removes it when
+    the cute object goes, unless a shared pointer took it over. Written by
+    hand on 2026-12-14 (the ledger's P48): the class names no
+    '__delete_ritual__', since a channel Qt hands out is Qt's, so one made
+    here was nobody's, and what takes a shared pointer refused it.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpchttp2channel.html#QGrpcHttp2Channel
@@ -175,13 +185,16 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
         'QtGrpc', 'ritual_ZN17QGrpcHttp2ChannelC1ERK4QUrl',
         self._valueOf(hostUri),
     ))
+    #  QGrpcHttp2Channel::~QGrpcHttp2Channel()
+    self.uglySide.setDeleteRitual('ritual_ZN17QGrpcHttp2ChannelD1Ev')
 
   @overload(QUrl, QGrpcChannelOptions)
   def __init__(self, hostUri: QUrl, options: QGrpcChannelOptions) -> None:
     """
-    Notes what was given, for Qt's
-    'QGrpcHttp2Channel::QGrpcHttp2Channel(const QUrl &hostUri, const
-    QGrpcChannelOptions &options)', which is called at the first use.
+    Calls Qt's 'QGrpcHttp2Channel::QGrpcHttp2Channel(const QUrl &hostUri,
+    const QGrpcChannelOptions &options)' at once, and makes the channel
+    Python's own, as the constructor taking a QUrl alone does. Written by
+    hand on 2026-12-14 (the ledger's P48).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgrpchttp2channel.html#QGrpcHttp2Channel
@@ -203,6 +216,8 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
         'ritual_ZN17QGrpcHttp2ChannelC1ERK4QUrlRK19QGrpcChannelOptions',
         self._valueOf(hostUri), self._valueOf(options),
     ))
+    #  QGrpcHttp2Channel::~QGrpcHttp2Channel()
+    self.uglySide.setDeleteRitual('ritual_ZN17QGrpcHttp2ChannelD1Ev')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

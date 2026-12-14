@@ -61,17 +61,15 @@ class TestStubsByHandG11QtGrpc(BaseTest):
                     'run: %s' % str(missing)[:120])
 
   def _channel(self) -> Any:
-    """Gives a channel to a port nobody listens on, held by a shared
-    pointer as one Qt gave by 'QGrpcClientBase.channel'. A channel Python
-    made itself holds none: see 'test_operation_refused'."""
+    """Gives a channel to a port nobody listens on, which Python made
+    and owns: what takes it as a shared pointer takes it over (the
+    ledger's P48, 2026-12-14; until then a channel made here was
+    nobody's, and the test shared it by hand)."""
     from cutienator.QtCore import QUrl
     from cutienator.QtGrpc import QGrpcHttp2Channel
-    from cutienator.occult import Rituals
-    channel = QGrpcHttp2Channel(QUrl('http://127.0.0.1:1'))
-    address = self._orSkip(lambda: channel.uglySide.getAddress())
-    tag = 'QGrpcClientBase__ssp_QAbstractGrpcChannel'
-    held = Rituals.callFrom('QtGrpc', 'ritual_share_%s' % tag, address)
-    channel._holdShared('QtGrpc', tag, held)
+    channel = QGrpcHttp2Channel.__new__(QGrpcHttp2Channel)
+    self._orSkip(lambda: channel.__init__(QUrl('http://127.0.0.1:1')))
+    self.assertTrue(channel.uglySide.isOwned())
     return channel
 
   def _operation(self, channel: Any) -> Any:
@@ -129,19 +127,21 @@ class TestStubsByHandG11QtGrpc(BaseTest):
     self.assertEqual(statuses[0].message(), 'Channel is not available')
 
   def test_operation_refused(self) -> None:
-    """What is no channel is refused before C++, and so is a channel
-    Python cannot make a shared pointer of."""
+    """What is no channel is refused before C++. A channel Python made
+    is taken, and the shared pointer takes it over: Python owns it no
+    more, and it holds a copy of the pointer (the ledger's P48; until
+    2026-12-14 such a channel was refused)."""
     from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtCore import QUrl
-    from cutienator.QtGrpc import QGrpcCallOptions, QGrpcHttp2Channel
+    from cutienator.QtGrpc import QGrpcCallOptions
     from cutienator import QtGrpc
     from cutienator.QtGrpc import QGrpcOperation
     with self.assertRaises(DispatchException):
       QGrpcOperation(QtGrpc.RpcDescriptor(), QGrpcCallOptions(), 5)
-    made = QGrpcHttp2Channel(QUrl('http://127.0.0.1:1'))
-    self._orSkip(lambda: made.uglySide.getAddress())
-    with self.assertRaises(TypeError):
-      QGrpcOperation(QtGrpc.RpcDescriptor(), QGrpcCallOptions(), made)
+    made = self._channel()
+    operation = self._operation(made)
+    self.assertIsNotNone(operation)
+    self.assertFalse(made.uglySide.isOwned())
+    self.assertTrue(made.__smart_holds__)
 
   def test_metadata_setters_copy(self) -> None:
     """The metadata setters hand Qt a copy of the map, which stays as it

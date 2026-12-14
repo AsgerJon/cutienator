@@ -5,7 +5,8 @@ QWaylandQtShellQuickExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'data', '__doc__', written by hand on 2026-12-14, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,9 +41,9 @@ class QWaylandQtShellQuickExtension(QWaylandQtShell):
   -----------
 
   Every function of Qt's QWaylandQtShellQuickExtension that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'classBegin', 'componentComplete'. It can be made from Python, in 1 way;
-  see '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'classBegin', 'componentComplete', 'data'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,9 @@ class QWaylandQtShellQuickExtension(QWaylandQtShell):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandQtShellQuickExtension.
-  - Each name of Qt's QWaylandQtShellQuickExtension that has no cute function
-    yet, 'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the extension
+    alive; see 'QQmlListProperty'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,14 +254,28 @@ class QWaylandQtShellQuickExtension(QWaylandQtShell):
           'v')
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QWaylandQtShellQuickExtension::data()':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject>
+    QWaylandQtShellQuickExtension::data()': the objects QML declares inside
+    the extension. Written by hand on 2026-12-14, as that of
+    QWaylandXdgSurface, on rituals the ritual file had all along: until
+    then a stub.
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this extension alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QWaylandQtShellQuickExtension.data' has no cute function yet. "
-        "Qt's 'QQmlListProperty<QObject> "
-        "QWaylandQtShellQuickExtension::data()': gives a type Python has no "
-        "way to take yet.")
+    from ..QtCore import QObject
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QWaylandQtShellQuickExtension::data()
+    address = self.uglySide.call(
+        'ritual_ZN29QWaylandQtShellQuickExtension4dataEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWaylandCompositorQtShell',
+        'ritual_drop_QWaylandQtShellQuickExtension__'
+        'QQmlListProperty_QObject')

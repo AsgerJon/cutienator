@@ -366,6 +366,48 @@ class TestGaps20261212Standins(BaseTest):
     surface.windowTitleChanged.emit()
     self.assertEqual(len(seen), 1)
 
+  def test_qt_shell_data_is_no_stub(self) -> None:
+    """'data' of QWaylandQtShellSurface and of
+    QWaylandQtShellQuickExtension, stubs until 2026-12-14, are functions
+    on the rituals their ritual files list."""
+    from cutienator.occult import Rituals
+    from cutienator import QtWaylandCompositorQtShell as part
+    sigils = Rituals.getSigils('QtWaylandCompositorQtShell')
+    for cls, ritual in (
+        (part.QWaylandQtShellSurface,
+         'ritual_ZN22QWaylandQtShellSurface4dataEv'),
+        (part.QWaylandQtShellQuickExtension,
+         'ritual_ZN29QWaylandQtShellQuickExtension4dataEv')):
+      function = cls.__dict__['data']
+      self.assertNotIsInstance(function, staticmethod)
+      self.assertIn('QQmlListProperty', function.__doc__)
+      self.assertIn(ritual, sigils)
+      self.assertIn('ritual_drop_%s__QQmlListProperty_QObject' % (
+          cls.__name__,), sigils)
+
+  def test_qt_shell_data_gives_the_list(self) -> None:
+    """Where the classes can be made, 'data' gives a QQmlListProperty of
+    QObject, empty at first, which holds what is appended to it."""
+    from cutienator.QtCore import QObject
+    from cutienator.QtQml import QQmlListProperty
+    from cutienator import QtWaylandCompositorQtShell as part
+
+    def make() -> Any:
+      """Makes the two, C++ objects and all, and asks each."""
+      extension = part.QWaylandQtShellQuickExtension()
+      surface = part.QWaylandQtShellSurface()
+      return extension, extension.data(), surface, surface.data()
+
+    extension, declared, surface, children = self._orSkip(make)
+    for listed in (declared, children):
+      self.assertIsInstance(listed, QQmlListProperty)
+      self.assertEqual(len(listed), 0)
+    added = QObject()
+    declared.append(added)
+    self.assertEqual(len(declared), 1)
+    self.assertIs(declared[0], added)
+    self.assertEqual(len(extension.data()), 1)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  The skip of these tests  # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

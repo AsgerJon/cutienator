@@ -5,20 +5,23 @@ QQmlAbstractGrpcChannel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGrpcQuick/qqmlabstractgrpcchannel.h, Qt 6.12.0. Changes made here are
-#  lost, save '__init__', whose docstring and message were written by hand on
-#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save '__init__', 'channel', '__virtual_functions__', '__doc__',
+#  written by hand on 2026-12-14, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
+#  Taken out by hand on 2026-12-14: '__virtual_left_out__', which held the
+#  function channel alone, now among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import AbstractCute, CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGrpc import QAbstractGrpcChannel
@@ -40,9 +43,15 @@ class QQmlAbstractGrpcChannel(QObject):
   -----------
 
   Every function of Qt's QQmlAbstractGrpcChannel that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'channel'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'channel'. It
+  can be made from Python, in 1 way; see '__init__'.
+
+  'channel' is an abstract method, the one function Qt leaves open: a
+  class of a program built on QQmlAbstractGrpcChannel writes it, giving
+  the channel, or None for none, and Qt calls what it wrote. No object is
+  made of a class that leaves it unwritten, so 'QQmlAbstractGrpcChannel()'
+  itself is refused. By hand since 2026-12-14 (the ledger's P48): until
+  then the class could not be made at all.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +66,13 @@ class QQmlAbstractGrpcChannel(QObject):
   What has no ritual
   ------------------
 
-  6 of the 12 functions Qt declares: 5 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  5 of the 12 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
 
-  - The C++ QQmlAbstractGrpcChannel is created at the first use, not by
-    'QQmlAbstractGrpcChannel(...)'.
+  - The C++ QQmlAbstractGrpcChannel is created by
+    'QQmlAbstractGrpcChannel(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -75,9 +82,10 @@ class QQmlAbstractGrpcChannel(QObject):
   - Qt tells when it has removed the C++ QQmlAbstractGrpcChannel. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlAbstractGrpcChannel that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - The channel a class of a program gives from 'channel' is handed to Qt
+    as a shared pointer: one Python made and owns alone, which the pointer
+    then takes over, or one Qt gave as a shared pointer. Any other is
+    refused with 'TypeError'; see 'CuteMixin._sharedOf'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,13 +150,18 @@ class QQmlAbstractGrpcChannel(QObject):
   __take_ritual__ = 'ritual_take_QQmlAbstractGrpcChannel'
 
   #  The functions Qt calls itself that QQmlAbstractGrpcChannel is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  to declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes. 'channel' written by hand on 2026-12-14:
+  #  it gives a shared pointer, 'shared', by the cute class of the channel
+  #  and, after the '|', the part and the tag of the rituals of the pointer.
+  __virtual_functions__ = {
       'channel': (
-          'std::shared_ptr<QAbstractGrpcChannel> '
-          'QQmlAbstractGrpcChannel::channel() const',
+          ('_ZNK23QQmlAbstractGrpcChannel7channelEv',
+           ('address', 'shared',
+            'QtGrpc:QAbstractGrpcChannel|QtGrpcQuick:'
+            'QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel'),
+           ()),
       ),
   }
 
@@ -186,10 +199,20 @@ class QQmlAbstractGrpcChannel(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @AbstractCute
   def channel(self) -> Optional[QAbstractGrpcChannel]:
     """
-    Calls Qt's 'std::shared_ptr<QAbstractGrpcChannel>
-    QQmlAbstractGrpcChannel::channel() const'.
+    Qt's 'std::shared_ptr<QAbstractGrpcChannel>
+    QQmlAbstractGrpcChannel::channel() const', an abstract method: a class
+    built on QQmlAbstractGrpcChannel writes it, and Qt calls what it wrote.
+    No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, as QQmlGrpcHttp2Channel, it calls
+    Qt. Written by hand on 2026-12-14 (the ledger's P48).
+
+    What a class of a program gives is handed to Qt as a shared pointer:
+    a channel Python made and owns alone, which the pointer takes over,
+    or one Qt gave as a shared pointer; None for a pointer to none.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlabstractgrpcchannel.html#channel
@@ -201,9 +224,22 @@ class QQmlAbstractGrpcChannel(QObject):
       The cute object the std::shared_ptr<QAbstractGrpcChannel> Qt gave back
       points at, which holds a copy of it, so the object lives as long as
       Python holds it; None when it points at none.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlAbstractGrpcChannel, as 'super().channel()': Qt has no 'channel'
+      of its own to run.
     """
     #  std::shared_ptr<QAbstractGrpcChannel>
     #      QQmlAbstractGrpcChannel::channel() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlAbstractGrpcChannel has no 'channel' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_ZNK23QQmlAbstractGrpcChannel7channelEv',
     )
@@ -229,35 +265,35 @@ class QQmlAbstractGrpcChannel(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject *parent)':
-    the class is abstract, and its Cute++ class does not fill in 'channel',
-    the one function Qt leaves open, which gives a
-    'std::shared_ptr<QAbstractGrpcChannel>': 'CuteMixin._handBack' has no
-    kind yet that hands C++ a shared pointer a function of Python gives back.
+    Calls Qt's 'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject
+    *parent)' at once: Qt watches the object from then on. Written by hand
+    on 2026-12-14 (the ledger's P48), on a ritual written by hand; until
+    then a stub.
 
-    The road, which needs a file this one is not: a kind 'shared' in
-    'CuteMixin._handBack' (src/cutienator/cute/_cute_mixin.py), handing C++
-    the address of the copy of the pointer the cute object given back holds,
-    as 'CuteMixin._sharedOf' gives it, its third place naming the class and
-    the tag of the rituals of the pointer, here 'QtGrpc:QAbstractGrpcChannel'
-    and 'QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel', whose
-    'ritual_share_' and 'ritual_drop_' are built already. Then, in files of
-    this class alone: in its ritual file, by hand, 'channel' in
-    CuteQQmlAbstractGrpcChannel, copying the pointer handed back, and the
-    constructor 'ritual_ZN23QQmlAbstractGrpcChannelC1EP7QObject' with its
-    sigil; here, 'channel' into '__virtual_functions__', out of
-    '__virtual_left_out__', as worktoy's abstract method, and this function.
-    Written by hand on 2026-12-12.
+    Qt's own words: https://doc.qt.io/qt-6/qqmlabstractgrpcchannel.html
+
+    QQmlAbstractGrpcChannel has one abstract method, 'channel', so worktoy
+    refuses 'QQmlAbstractGrpcChannel()' itself with 'MissingImplementation':
+    only an object of a class built on it that writes 'channel' is made,
+    and the C++ object, of a Cute++ class, calls what it wrote.
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQmlAbstractGrpcChannel.__init__' has no cute function yet. Qt's "
-        "'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject "
-        "*parent)': the class is abstract, and its Cute++ class does not "
-        "fill in 'channel', which gives a shared pointer no kind of "
-        "'CuteMixin' hands back yet; see the docstring.")
+    #  QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject *parent)
+    self._noteCreation(QQmlAbstractGrpcChannel, lambda: Rituals.callFrom(
+        'QtGrpcQuick', 'ritual_ZN23QQmlAbstractGrpcChannelC1EP7QObject',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

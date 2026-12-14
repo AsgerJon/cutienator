@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGrpcQuick/qqmlabstractgrpcchannel.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  QtGrpcQuick/qqmlabstractgrpcchannel.h, Qt 6.12.0. Edited by hand on
+//  2026-12-14 (the ledger's P48): the Cute++ class takes 'channel' over,
+//  the one function Qt leaves open, so it can be made, and has a
+//  constructor ritual; see bin/dev_tooling/by_hand.txt. Kept as it is
+//  when RitualGenerator runs again.
 #include <QtGrpcQuick/QtGrpcQuick>
 #include <QtGrpcQuick/qqmlabstractgrpcchannel.h>
 #include <QtCore/qstring.h>
@@ -33,10 +36,13 @@ typedef void (*CuteQQmlAbstractGrpcChannelCall5)(const void *, const QMetaMethod
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlAbstractGrpcChannelCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Written by hand on 2026-12-14: the function of Python hands back the
+//  address of a copy of the shared pointer its channel holds, or none.
+typedef std::shared_ptr<QAbstractGrpcChannel> *(*CuteQQmlAbstractGrpcChannelCall7)(const void *, int *);
 class CuteQQmlAbstractGrpcChannel : public QQmlAbstractGrpcChannel {
 public:
   using QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_QOBJECT)
@@ -81,7 +87,27 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZNK23QQmlAbstractGrpcChannel7channelEv")) {
+      taken[7] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  std::shared_ptr<QAbstractGrpcChannel>
+  //      QQmlAbstractGrpcChannel::channel() const
+  //  Written by hand on 2026-12-14. Qt leaves the function open, so there
+  //  is none of Qt's own to run: where Python took it and gives a
+  //  channel, the pointer handed back is copied, which shares the
+  //  channel with the copy Python holds; else the pointer is to none.
+  std::shared_ptr<QAbstractGrpcChannel> channel() const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQQmlAbstractGrpcChannelCall7 call = reinterpret_cast<CuteQQmlAbstractGrpcChannelCall7>(taken[7]);
+      std::shared_ptr<QAbstractGrpcChannel> *given = call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return std::shared_ptr<QAbstractGrpcChannel>();
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -325,4 +351,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel(
     std::shared_ptr<QAbstractGrpcChannel> *self) {
   delete self;
+}
+
+//  QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject *parent)
+//  Written by hand on 2026-12-14 (the ledger's P48): the Cute++ class
+//  leaves no function of the class open, so one can be made.
+extern "C" Q_DECL_EXPORT
+QQmlAbstractGrpcChannel *ritual_ZN23QQmlAbstractGrpcChannelC1EP7QObject(
+    QObject *parent) {
+  return new CuteQQmlAbstractGrpcChannel(parent);
 }
