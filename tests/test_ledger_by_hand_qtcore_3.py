@@ -7,10 +7,9 @@ constructors of 'QtSharedPointer.ExternalRefCountData'. They run against
 the real target files. 'QtPrivate.UnwrapHandler.unwrapImpl' stays out, and
 its test checks that it says why.
 
-No QRangeModel can be made from Python: its one constructor Python
-reaches takes Qt's QRangeModelImplBase, which only Qt's class templates
-make, and Qt reads it at once, so a QRangeModel made with None ends the
-process. Its tests check the Python side alone: which ritual each call
+When these tests were written no QRangeModel could be made from Python
+(since 2026-12-14 one can, of a list: 'test_ledger_row6_range_model.py').
+Its tests here check the Python side alone: which ritual each call
 reaches, with which number, through a stand-in for the C++ object that
 notes the call and stops it.
 """

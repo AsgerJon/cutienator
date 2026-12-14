@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qrangemodel.h, Qt 6.12.0. Edited by hand on 2026-12-14: added by
+//  hand, the 16 rituals 'ritual_cute_range_model_of_<name>', for the
+//  constructor of QRangeModel, a function template over the type of the
+//  range. Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(rangemodel)
 #include <QtCore/qrangemodel.h>
@@ -1634,6 +1637,158 @@ bool ritual_own_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent(
   return static_cast<OwnQRangeModel *>(self)->OwnQRangeModel::eventFilter(
       a0,
       a1);
+}
+
+//  Added by hand on 2026-12-14, for the constructor of QRangeModel. Qt's
+//  'template <typename Range> explicit QRangeModel(Range &&range, QObject
+//  *parent)' is a function template over the type of the range, so there
+//  is one ritual for each specialization of QList the cute QRangeModel
+//  takes, named as the rituals of that list are ('ritual_list_make_<name>').
+//  Each hands Qt a copy of the list, as C++ given a value does: the model
+//  owns its range, and the list of Python stays Python's own.
+
+//  QRangeModel::QRangeModel<QList<QString>>(QList<QString> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_QString(
+    const QList<QString> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<QString>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<int>>(QList<int> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_int(
+    const QList<int> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<int>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<qreal>>(QList<qreal> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_qreal(
+    const QList<qreal> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<qreal>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<float>>(QList<float> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_float(
+    const QList<float> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<float>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<quint32>>(QList<quint32> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_quint32(
+    const QList<quint32> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<quint32>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<qint64>>(QList<qint64> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_qint64(
+    const QList<qint64> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<qint64>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<quint64>>(QList<quint64> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_quint64(
+    const QList<quint64> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<quint64>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<qsizetype>>(QList<qsizetype> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_qsizetype(
+    const QList<qsizetype> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<qsizetype>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<qint16>>(QList<qint16> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_qint16(
+    const QList<qint16> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<qint16>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<quint16>>(QList<quint16> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_quint16(
+    const QList<quint16> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<quint16>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<quint8>>(QList<quint8> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_quint8(
+    const QList<quint8> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<quint8>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<qint8>>(QList<qint8> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_qint8(
+    const QList<qint8> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<qint8>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<bool>>(QList<bool> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_bool(
+    const QList<bool> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<bool>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<QVariant>>(QList<QVariant> &&range,
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_QVariant(
+    const QList<QVariant> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<QVariant>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<QList<QString>>>(
+//      QList<QList<QString>> &&range, QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_QList_QString(
+    const QList<QList<QString>> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<QList<QString>>(*range), parent);
+}
+
+//  QRangeModel::QRangeModel<QList<QList<QVariant>>>(
+//      QList<QList<QVariant>> &&range, QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_cute_range_model_of_QList_QVariant(
+    const QList<QList<QVariant>> *range,
+    QObject *parent) {
+  return new CuteQRangeModel(QList<QList<QVariant>>(*range), parent);
 }
 
 #endif  // QT_CONFIG(rangemodel)

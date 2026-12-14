@@ -103,7 +103,7 @@ to fix' below, of each gap row in the tables after it.
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
 | 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them deferred with P89 |
-| 6   | gap       | Function Templates                                          |     12 | hand work; QFuture.then, onFailed and onCanceled written 2026-12-14 (P90) |
+| 6   | gap       | Function Templates                                          |      7 | 4 deferred (QtProtobuf 1, QtRemoteObjects 3); 2 of QtTaskTree need a new cute class and gcheap; 1 a change to RitualGenerator's MetaTypeExpert; QRangeModel's constructor written 2026-12-14 |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
 | 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
 | 24  | gap       | Values moved in (&&)                                        |      4 | all 4 deferred with P89 |
@@ -137,8 +137,11 @@ to fix' below, of each gap row in the tables after it.
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
+| P91 | unchecked | QSensorBackend.setReading: written 2026-12-14, not linked or run |      1 | a Summon of QtSensors and its test, on gcheap |
+| P92 | fault     | Stubs for function templates Qt declares private (RitualGenerator does not look at the access) |     52 | two lines of RitualGenerator and a class run: his word |
 
-In all: 105 gaps in 15 rows, and 22 problems (P21 struck on
+In all: 100 gaps in 15 rows, and 24 problems (on 2026-12-14 the work
+on row 6: 5 of its 12 gaps out of it, P91 and P92 new; P21 struck on
 2026-12-14 by the scrolls of that day; P44, P48, P52 and P61
 struck on 2026-12-14 after a Summon and the tests on gcheap; P49 and
 P90 struck on
@@ -556,6 +559,27 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P90. Struck 2026-12-14: done on his yes ("yes to both", this and
   P49), see the Log. 'QFuture.then', 'onFailed' and 'onCanceled' take
   a function of Python, in the shape their stubs proposed.
+- P91. New 2026-12-14, with the work on row 6.
+  'QSensorBackend.setReading' is written by hand (11 more rituals, the
+  cute function) and neither linked nor run: his PC has no QtSensors.
+  Its ritual file compiles here for syntax against the header folder
+  (`tmp/scratch/cgsplit/work/headers`), with no access to private
+  parts. To strike: a Summon of QtSensors on gcheap, and
+  `tests/test_ledger_row6_set_reading.py` there, whose last test runs
+  a backend written in Python.
+- P92. New 2026-12-14, found measuring row 6. 52 stubs in 25 class
+  files stand for function templates Qt declares private, its own
+  inner steps, as 'QJsonObject.atImpl' and 'QString.removeIf_helper':
+  names no program may call in C++ either. They are no gaps, and were
+  not there before the full class run of 2026-12-13 (247bfd498). The
+  cause: `bin/dev_tooling/_ritual_generator.py`, where it reads the
+  members of a class ('kind == FunctionTemplateDecl', line 1302),
+  notes every function template as "a template: a pattern and no
+  single function" without looking at 'access', which the same loop
+  keeps and a plain function is held to. The sorter counts them as
+  "Function Templates" (53 printed, 1 a gap), so that line is not row
+  6. To mend: that branch leaves out a template under 'private', and
+  a class run writes the 25 class files anew. His word (a generator).
 - P86. Cause read from the code on 2026-12-14, not run: a cute class
   is built on the cute class of its base in another package only where
   the tree has that package among those its own package needs
@@ -1018,6 +1042,68 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, row 6, the Function Templates (his go of that day).
+  Measured first (`tmp/keep/stubs/stubs_detail_20261214_1440.tsv`):
+  the sorter prints "Function Templates: 54", of which 52 are no gaps
+  (P92); the row is the sorter's other 2 and 10 of the unsorted, 12
+  in all: QRangeModel's constructor, 'QVariant.Private.
+  hasAlwaysBeenAbleToUseInternalSpace', the 3 taking QJSList,
+  'QProtobufRepeatedIterator.fromList', 'QRemoteObjectNode.acquire',
+  'registerType' of QtROClientFactory and of QtROServerFactory,
+  'QSensorBackend.setReading', and 'onStorageSetup' and
+  'onStorageDone' of QTaskTree. 5 are out of the row (12 to 7; 100
+  gaps in all):
+  1. QRangeModel's constructor, written and run on his PC. Qt's
+     constructor is a function template over the type of the range;
+     the type is taken from the list handed. 16 rituals by hand in
+     `q_range_model.cpp`, 'ritual_cute_range_model_of_<name>', named
+     as the rituals of each list are: a list of text, of each of the
+     12 numbers and of QVariant is a model of one column,
+     'QList[QStringList]' and 'QList[QList[QVariant]]' a table. A list
+     or tuple of Python is made into a list of QVariant, of rows into
+     a table of QVariant. Qt copies the list, as C++ handed a value
+     does; the form working on a list in place (C++'s '&list') is not
+     offered, and the two tree forms, which take a protocol of C++,
+     stay out. A class of Python built on QRangeModel takes functions
+     over, as its Cute++ class inherits the constructor template.
+  2. 'QSensorBackend.setReading', written, not linked or run (P91).
+     Taken out on 2026-12-08 as reaching Qt's private 'setReadings':
+     that was a mistake of mine. The ritual calls Qt's public template
+     alone, inside which Qt makes that call itself, and compiles with
+     no access to private parts. 11 rituals more, so one for each of
+     Qt's 16 reading classes; T is taken from the class of the
+     reading, or named after None: 'setReading(None, QTiltReading)'.
+  3. The 3 stubs taking QJSList are no gaps (row 33): qjslist.h says
+     of itself 'This file is not part of the Qt API'. Their docstrings
+     say so now in RitualGenerator's words, so the sorter counts them
+     there (47 to 50). The two classes that hold them,
+     QJSListForInIterator and QJSListForOfIterator, are of the same
+     header and still have class files: not moved.
+  Left, 7: 'QProtobufRepeatedIterator.fromList' (QtProtobuf) and the
+  3 of QtRemoteObjects, deferred as the esoteric functionality his
+  word of 2026-12-14 names, each with Python's way in its docstring
+  ('acquireDynamic', 'registerExternalSchema'); the 2 of QTaskTree,
+  which need a new cute class 'QtTaskTree.Storage' and can be
+  compiled and run on gcheap alone, so not written blind;
+  'QVariant.Private.hasAlwaysBeenAbleToUseInternalSpace', which only
+  RitualGenerator's MetaTypeExpert could cover (over 100 rituals, his
+  word), and which no program needs.
+  Found on the way: a ritual file of a package his PC has not is
+  compiled for syntax here against the header folder ('clang++
+  -fsyntax-only -Itmp/scratch/cgsplit/work/headers ...', 2 seconds).
+  Checked on his PC, one core: 'q_range_model.cpp' compiles; a Summon
+  of QtCore (31 seconds, verdict OK, nothing left out), after which
+  its target file has exactly the 16 rituals more ('nm');
+  `tests/test_ledger_row6_range_model.py` 11 of 11;
+  `tests/test_ledger_row6_set_reading.py` 5 of 6, the sixth, the real
+  run, skipped (no QtSensors here); the keep check says "same text
+  True" for the four class files. Stubs measured: 130 (132 before).
+  The whole suite, each test file in a program of its own: 182 of 182
+  test files pass (51 skip something). The five example checks pass.
+  Three older tests named the two stubs and were corrected
+  (`test_gaps_20261212_core1.py`, `test_gaps_20261212_sensors_remote.py`,
+  `test_ledger_by_hand_qtcore_3.py`).
+  Not done: a Summon of QtSensors (gcheap); no class run.
 - 2026-12-14, the scrolls of the four horsemen he ran that day
   (`tmp/scrolls-20261214-1211-*.zip`, read on his word; the reports
   are in `tmp/scratch/scrolls_20261214_1211/`). They ran on his commit

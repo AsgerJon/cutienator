@@ -67,6 +67,39 @@
     ],
     "ritual_ZN14QSensorBackend10setReadingI17QProximityReadingEEPT_S3_": [
       "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI20QAmbientLightReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI26QAmbientTemperatureReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI15QCompassReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI16QHumidityReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI19QIRProximityReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI11QLidReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI19QOrientationReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI16QPressureReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI16QRotationReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI11QTapReadingEEPT_S3_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN14QSensorBackend10setReadingI12QTiltReadingEEPT_S3_": [
+      "address", "address", "address"
     ]
   }
 }

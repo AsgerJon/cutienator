@@ -15,10 +15,12 @@ written by hand on 2026-12-12, which the target file of QtCore here does
 not offer yet because it was made before its ritual file, it is skipped,
 naming that ritual: Summon makes the target file again. Any other
 NotImplementedError fails the test: a ritual the compiler refused ('was
-left out of'), a ritual no sigil file lists, and a stub. No QRangeModel can be made from Python (its constructors are templates), so
-no QRangeModelImplBase Qt filled in reaches a test: the functions it
-fills in are checked on the Python side, through a stand-in for the C++
-object that notes each ritual called, and on a QRangeModelImplBase
+left out of'), a ritual no sigil file lists, and a stub. When these
+tests were written no QRangeModel could be made from Python (since
+2026-12-14 one can, of a list: 'test_ledger_row6_range_model.py'), so
+no QRangeModelImplBase Qt filled in reaches a test here: the functions
+it fills in are checked on the Python side, through a stand-in for the
+C++ object that notes each ritual called, and on a QRangeModelImplBase
 Python made, which they refuse.
 """
 #  Apache-2.0 license
@@ -598,11 +600,9 @@ class TestGaps20261212Core1(BaseTest):
   def test_stubs_say_what_would_cover_them(self) -> None:
     """The items that stay stubs raise NotImplementedError saying what
     would cover them."""
-    from cutienator.QtCore import (QBitArray, QRangeModel,
-                                   QRangeModelImplBase, QVariant)
+    from cutienator.QtCore import (QBitArray, QRangeModelImplBase,
+                                   QVariant)
     for call, word in (
-        (lambda: QRangeModel(), 'What would cover it'),
-        (lambda: QRangeModel(), "'QRangeModel(QList[str](...))'"),
         (lambda: QVariant.Private.hasAlwaysBeenAbleToUseInternalSpace(
             int), 'What would cover it'),
         (lambda: QRangeModelImplBase.blockDataChangedDispatch(),

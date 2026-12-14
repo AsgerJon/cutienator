@@ -5,24 +5,31 @@ QSensorBackend binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensors/qsensorbackend.h, Qt 6.12.0. Changes made here are lost, save
-#  the docstring of the stub 'setReading', written by hand on 2026-12-12 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setReading', '_readingRitual' and '__kept_reading__', written by hand
+#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import importlib
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
-from ..cute import AbstractCute, CuteMixin
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QSensor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QSensorReading
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSensorReading = WAIT['QSensorReading']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -60,7 +67,9 @@ class QSensorBackend(QObject):
   What has no ritual
   ------------------
 
-  8 of the 27 functions Qt declares: 5 not a gap; 2 forbidden; 1 a template.
+  8 of the 27 functions Qt declares: 5 not a gap; 2 forbidden; 1 a template,
+  'setReading', which is written by hand, on a ritual for each of Qt's 16
+  reading classes.
 
   What to expect
   --------------
@@ -76,9 +85,9 @@ class QSensorBackend(QObject):
   - Qt tells when it has removed the C++ QSensorBackend. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSensorBackend that has no cute function yet,
-    'setReading', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'setReading' takes the class T, which C++ writes in angle brackets,
+    from the class of the reading handed, or as a second argument after
+    None: 'setReading(None, QTiltReading)'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +144,11 @@ class QSensorBackend(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSensorBackend'
+
+  #  The reading a program handed to 'setReading', which the sensor reads
+  #  from then on: kept for as long as the backend. Written by hand on
+  #  2026-12-14.
+  __kept_reading__ = None
 
   #  A C++ QSensorBackend Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -515,41 +529,128 @@ class QSensorBackend(QObject):
     #  void QSensorBackend::sensorError(int error)
     self.uglySide.call('ritual_ZN14QSensorBackend11sensorErrorEi', error)
 
-  @staticmethod
-  def setReading(*__, **_) -> Never:
+  @classmethod
+  def _readingRitual(cls, readingClass: type) -> tuple:
     """
-    Qt's 'template <typename T> T *QSensorBackend::setReading(T
-    *readingClass)': a function template that makes the reading where none is
-    handed, and hands it and two more readings of the class T, made with 'new
-    T(this)', to QSensorBackend's private 'setReadings'. That call is made
-    inside Qt's public template, so a ritual calling 'setReading<T>' stays
-    within Qt's public API; the ritual file of QSensorBackend has five such
-    rituals already, for QAccelerometerReading, QGyroscopeReading,
-    QMagnetometerReading, QLightReading and QProximityReading. The cute
-    function was taken out on 2026-12-08, so a sensor backend written in
-    Python cannot give its sensor readings yet. The road: a ritual calling
-    'setReading<T>' for each of the 11 other reading classes of Qt; then
-    'setReading(reading)', picking the ritual by the class of the reading,
-    and 'setReading(None, QAccelerometerReading)', the class after the value
-    as C++ writes it in angle brackets. A reading class written in Python can
-    never be T: Qt makes more of T itself with 'new'.
+    Gives the class T of Qt's 'setReading<T>' for a class of readings,
+    and the ritual of that T. Written by hand on 2026-12-14. T is the
+    first of Qt's 16 reading classes the class is, or is built on: Qt
+    makes more readings of T itself, with 'new T(this)', so a class of
+    Python built on QTiltReading is taken as QTiltReading.
+
+    Raises
+    ------
+
+    TypeException
+      The class is none of Qt's 16 reading classes and built on none.
     """
-    raise NotImplementedError(
-        "'QSensorBackend.setReading' has no cute function yet. Qt's "
-        "'template <typename T> T *QSensorBackend::setReading(T "
-        "*readingClass)': a function template that makes the reading where "
-        "none is handed, and hands it and two more readings of the class T, "
-        "made with 'new T(this)', to QSensorBackend's private "
-        "'setReadings'. That call is made inside Qt's public template, so a "
-        "ritual calling 'setReading<T>' stays within Qt's public API; the "
-        "ritual file of QSensorBackend has five such rituals already, for "
-        "QAccelerometerReading, QGyroscopeReading, QMagnetometerReading, "
-        "QLightReading and QProximityReading. The cute function was taken "
-        "out on 2026-12-08, so a sensor backend written in Python cannot "
-        "give its sensor readings yet. The road: a ritual calling "
-        "'setReading<T>' for each of the 11 other reading classes of Qt; "
-        "then 'setReading(reading)', picking the ritual by the class of the "
-        "reading, and 'setReading(None, QAccelerometerReading)', the class "
-        "after the value as C++ writes it in angle brackets. A reading "
-        "class written in Python can never be T: Qt makes more of T itself "
-        "with 'new'.")
+    names = (
+        'QAccelerometerReading', 'QAmbientLightReading',
+        'QAmbientTemperatureReading', 'QCompassReading',
+        'QGyroscopeReading', 'QHumidityReading', 'QIRProximityReading',
+        'QLidReading', 'QLightReading', 'QMagnetometerReading',
+        'QOrientationReading', 'QPressureReading', 'QProximityReading',
+        'QRotationReading', 'QTapReading', 'QTiltReading',
+    )
+    for one in getattr(readingClass, '__mro__', ()):
+      name = one.__dict__.get('__qt_class__', None)
+      if name in names:
+        ritual = 'ritual_ZN14QSensorBackend10setReadingI%d%sEEPT_S3_'
+        return one, ritual % (len(name), name)
+    package = importlib.import_module(__package__)
+    classes = [getattr(package, name) for name in names]
+    raise TypeException('readingClass', readingClass, *classes)
+
+  @overload(QSensorReading)
+  def setReading(self, readingClass: QSensorReading) -> QSensorReading:
+    """
+    Calls Qt's 'template <typename T> T *QSensorBackend::setReading(T
+    *readingClass)' with a reading the backend made itself, as C++'s
+    'setReading<QTiltReading>(&m_reading)'. Written by hand on 2026-12-14
+    (a stub before): T, which C++ writes in angle brackets, is taken from
+    the class of the reading; see '_readingRitual'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#setReading
+
+    Qt's template is public, and hands the reading and two more of the
+    class T, which it makes with 'new T(this)', to QSensorBackend's
+    private 'setReadings' itself. A backend calls this once, before it
+    tells of a first reading with 'newReadingAvailable'.
+
+    Parameters
+    ----------
+
+    readingClass : QSensorReading
+      Passed on as the address of its C++ object, which the sensor reads
+      from then on. The backend keeps the cute object for as long as it
+      lives.
+
+    Returns
+    -------
+
+    QSensorReading
+      The reading handed, as Qt gives it back.
+
+    Raises
+    ------
+
+    TypeException
+      The reading is of none of Qt's 16 reading classes.
+    """
+    #  T *QSensorBackend::setReading<T>(T *readingClass)
+    _, ritual = self._readingRitual(type(readingClass))
+    self.uglySide.call(ritual, self._addressOf(readingClass))
+    self.__kept_reading__ = readingClass
+    return readingClass
+
+  @overload(NoneType, type)
+  @overload(QSensorReading, type)
+  def setReading(
+      self,
+      readingClass: Optional[QSensorReading],
+      T: type,
+  ) -> QSensorReading:
+    """
+    Calls Qt's 'template <typename T> T *QSensorBackend::setReading(T
+    *readingClass)' with the class T named, after the value, where C++
+    writes it in angle brackets: 'setReading(None, QTiltReading)' is
+    C++'s 'setReading<QTiltReading>(nullptr)', for which Qt makes the
+    reading. Written by hand on 2026-12-14 (a stub before).
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#setReading
+
+    Parameters
+    ----------
+
+    readingClass : Optional[QSensorReading]
+      Passed on as the address of its C++ object. None is passed on as no
+      object: Qt then makes a reading of the class T, which the backend
+      of C++ owns.
+
+    T : type
+      One of Qt's 16 reading classes, as 'QTiltReading', or a class built
+      on one, which is taken as that one.
+
+    Returns
+    -------
+
+    QSensorReading
+      The reading handed, or the cute object standing for the reading Qt
+      made, of the class T: the one the backend writes its values into.
+
+    Raises
+    ------
+
+    TypeException
+      T is none of Qt's 16 reading classes and built on none, or the
+      reading handed is no reading of the class T.
+    """
+    #  T *QSensorBackend::setReading<T>(T *readingClass)
+    cuteClass, ritual = self._readingRitual(T)
+    if readingClass is None:
+      return cuteClass._cuteAt(self.uglySide.call(ritual, None))
+    if not isinstance(readingClass, cuteClass):
+      raise TypeException('readingClass', readingClass, cuteClass)
+    self.uglySide.call(ritual, self._addressOf(readingClass))
+    self.__kept_reading__ = readingClass
+    return readingClass

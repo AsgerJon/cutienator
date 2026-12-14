@@ -585,10 +585,10 @@ class TestGaps20261212SensorsRemote(BaseTest):
     self._checkStub(QtROServerFactory.registerType, '2026-12-08',
                     'addHostSideConnection', 'The road')
 
-  def test_set_reading_stays(self) -> None:
-    """QSensorBackend.setReading: taken out on 2026-12-08; its road, on
-    Qt's public template, is a ritual for each reading class."""
+  def test_set_reading_is_no_stub_any_more(self) -> None:
+    """QSensorBackend.setReading, a stub when these tests were written,
+    is written by hand since 2026-12-14, on Qt's public template; its
+    tests are in 'test_ledger_row6_set_reading.py'."""
     from cutienator.QtSensors import QSensorBackend
-    self._checkStub(QSensorBackend.setReading, '2026-12-08',
-                    "'setReadings'", 'The road', "'setReading<T>'",
-                    '11 other reading classes')
+    self.assertNotIsInstance(
+        QSensorBackend.__dict__['setReading'], staticmethod)

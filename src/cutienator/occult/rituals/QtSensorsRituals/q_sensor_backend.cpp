@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSensors/qsensorbackend.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand, instances of templates of the class: 5. Kept as it is when
-//  the generator runs again.
+//  the generator runs again. Edited by hand on 2026-12-14: 11 more
+//  instances of 'setReading<T>', one for each other reading class of Qt.
 #include <QtSensors/qsensorbackend.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -11,6 +12,17 @@
 #include <QtSensors/qmagnetometer.h>
 #include <QtSensors/qlightsensor.h>
 #include <QtSensors/qproximitysensor.h>
+#include <QtSensors/qambientlightsensor.h>
+#include <QtSensors/qambienttemperaturesensor.h>
+#include <QtSensors/qcompass.h>
+#include <QtSensors/qhumiditysensor.h>
+#include <QtSensors/qirproximitysensor.h>
+#include <QtSensors/qlidsensor.h>
+#include <QtSensors/qorientationsensor.h>
+#include <QtSensors/qpressuresensor.h>
+#include <QtSensors/qrotationsensor.h>
+#include <QtSensors/qtapsensor.h>
+#include <QtSensors/qtiltsensor.h>
 
 //  A QSensorBackend that Python can take functions over in. Every QSensorBackend
 //  Python makes is one. Each function below asks the Python
@@ -489,4 +501,103 @@ QProximityReading *ritual_ZN14QSensorBackend10setReadingI17QProximityReadingEEPT
     QSensorBackend *self,
     QProximityReading *readingClass) {
   return self->setReading<QProximityReading>(readingClass);
+}
+
+//  QAmbientLightReading *QSensorBackend::setReading<QAmbientLightReading>(
+//      QAmbientLightReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QAmbientLightReading *ritual_ZN14QSensorBackend10setReadingI20QAmbientLightReadingEEPT_S3_(
+    QSensorBackend *self,
+    QAmbientLightReading *readingClass) {
+  return self->setReading<QAmbientLightReading>(readingClass);
+}
+
+//  QAmbientTemperatureReading *QSensorBackend::setReading<QAmbientTemperatureReading>(
+//      QAmbientTemperatureReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QAmbientTemperatureReading *ritual_ZN14QSensorBackend10setReadingI26QAmbientTemperatureReadingEEPT_S3_(
+    QSensorBackend *self,
+    QAmbientTemperatureReading *readingClass) {
+  return self->setReading<QAmbientTemperatureReading>(readingClass);
+}
+
+//  QCompassReading *QSensorBackend::setReading<QCompassReading>(
+//      QCompassReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QCompassReading *ritual_ZN14QSensorBackend10setReadingI15QCompassReadingEEPT_S3_(
+    QSensorBackend *self,
+    QCompassReading *readingClass) {
+  return self->setReading<QCompassReading>(readingClass);
+}
+
+//  QHumidityReading *QSensorBackend::setReading<QHumidityReading>(
+//      QHumidityReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QHumidityReading *ritual_ZN14QSensorBackend10setReadingI16QHumidityReadingEEPT_S3_(
+    QSensorBackend *self,
+    QHumidityReading *readingClass) {
+  return self->setReading<QHumidityReading>(readingClass);
+}
+
+//  QIRProximityReading *QSensorBackend::setReading<QIRProximityReading>(
+//      QIRProximityReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QIRProximityReading *ritual_ZN14QSensorBackend10setReadingI19QIRProximityReadingEEPT_S3_(
+    QSensorBackend *self,
+    QIRProximityReading *readingClass) {
+  return self->setReading<QIRProximityReading>(readingClass);
+}
+
+//  QLidReading *QSensorBackend::setReading<QLidReading>(
+//      QLidReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QLidReading *ritual_ZN14QSensorBackend10setReadingI11QLidReadingEEPT_S3_(
+    QSensorBackend *self,
+    QLidReading *readingClass) {
+  return self->setReading<QLidReading>(readingClass);
+}
+
+//  QOrientationReading *QSensorBackend::setReading<QOrientationReading>(
+//      QOrientationReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QOrientationReading *ritual_ZN14QSensorBackend10setReadingI19QOrientationReadingEEPT_S3_(
+    QSensorBackend *self,
+    QOrientationReading *readingClass) {
+  return self->setReading<QOrientationReading>(readingClass);
+}
+
+//  QPressureReading *QSensorBackend::setReading<QPressureReading>(
+//      QPressureReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QPressureReading *ritual_ZN14QSensorBackend10setReadingI16QPressureReadingEEPT_S3_(
+    QSensorBackend *self,
+    QPressureReading *readingClass) {
+  return self->setReading<QPressureReading>(readingClass);
+}
+
+//  QRotationReading *QSensorBackend::setReading<QRotationReading>(
+//      QRotationReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QRotationReading *ritual_ZN14QSensorBackend10setReadingI16QRotationReadingEEPT_S3_(
+    QSensorBackend *self,
+    QRotationReading *readingClass) {
+  return self->setReading<QRotationReading>(readingClass);
+}
+
+//  QTapReading *QSensorBackend::setReading<QTapReading>(
+//      QTapReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QTapReading *ritual_ZN14QSensorBackend10setReadingI11QTapReadingEEPT_S3_(
+    QSensorBackend *self,
+    QTapReading *readingClass) {
+  return self->setReading<QTapReading>(readingClass);
+}
+
+//  QTiltReading *QSensorBackend::setReading<QTiltReading>(
+//      QTiltReading *readingClass)
+extern "C" Q_DECL_EXPORT
+QTiltReading *ritual_ZN14QSensorBackend10setReadingI12QTiltReadingEEPT_S3_(
+    QSensorBackend *self,
+    QTiltReading *readingClass) {
+  return self->setReading<QTiltReading>(readingClass);
 }

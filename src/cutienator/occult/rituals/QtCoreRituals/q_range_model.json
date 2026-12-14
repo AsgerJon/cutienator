@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qrangemodel.h, Qt 6.12.0. Edited by hand on 2026-12-14:",
+    "the 16 sigils of 'ritual_cute_range_model_of_<name>'."
   ],
   "sigils": {
     "ritual_ZNK11QRangeModel10metaObjectEv": ["address", "address"],
@@ -228,6 +229,54 @@
     ],
     "ritual_own_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_QString": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_int": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_qreal": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_float": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_quint32": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_qint64": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_quint64": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_qsizetype": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_qint16": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_quint16": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_quint8": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_qint8": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_bool": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_QVariant": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_QList_QString": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_range_model_of_QList_QVariant": [
+      "address", "address", "address"
     ]
   }
 }

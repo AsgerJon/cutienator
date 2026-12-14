@@ -6,14 +6,16 @@ QRangeModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost, save 'data',
 #  'match', 'setSortRole', 'sortRoleChanged', written by hand on 2026-12-07,
-#  and the docstring of the stub '__init__', written by hand on 2026-12-12,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__init__', '_getRangeRituals', '_rangeRitual' and '_variantRange',
+#  written by hand on 2026-12-14, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -21,7 +23,7 @@ from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from . import QByteArray, QCollator, QEvent, QMetaObject, QMimeData
   from . import QModelIndex, QModelRoleDataSpan, QSize, QVariant
@@ -71,8 +73,8 @@ class QRangeModel(QAbstractItemModel):
   'autoConnectPolicy', 'setAutoConnectPolicy', 'roleNamesChanged',
   'autoConnectPolicyChanged', 'sortRoleChanged', 'sortCollatorChanged',
   'supportedDragActionsChanged', 'supportedDropActionsChanged',
-  'resetInternalData', 'event', 'eventFilter'. It can be made from Python, in
-  1 way; see '__init__'.
+  'resetInternalData', 'event', 'eventFilter'. It can be made from Python,
+  of a list of Qt or of a list of Python; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +90,9 @@ class QRangeModel(QAbstractItemModel):
   ------------------
 
   9 of the 74 functions Qt declares: 4 forbidden; 3 a template; 2 not a gap.
+  Of the 3 templates, Qt's constructors, the one for a list or a table is
+  written by hand, on a ritual for each specialization of QList it takes;
+  the two for a tree, which take a protocol of C++, are not.
 
   What to expect
   --------------
@@ -1294,47 +1299,194 @@ class QRangeModel(QAbstractItemModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @classmethod
+  def _getRangeRituals(cls) -> dict:
+    """
+    Gives the specializations of QList a QRangeModel is made of, each
+    with its ritual. Written by hand on 2026-12-14: Qt's constructor is a
+    function template over the type of the range, so each specialization
+    has a ritual of its own, 'ritual_cute_range_model_of_<name>', named as
+    the rituals of its list are.
+    """
+    from . import QVariant
+    names = {
+        QStringList: 'QString',
+        QList[int]: 'int',
+        QList[float]: 'qreal',
+        QList[QVariant]: 'QVariant',
+        QList[QStringList]: 'QList_QString',
+        QList[QList[QVariant]]: 'QList_QVariant',
+    }
+    numbers = ('float', 'quint32', 'qint64', 'quint64', 'qsizetype',
+               'qint16', 'quint16', 'quint8', 'qint8', 'bool')
+    for number in numbers:
+      names[QList[number]] = number
+    return {specialization: 'ritual_cute_range_model_of_%s' % name
+            for specialization, name in names.items()}
+
+  @classmethod
+  def _rangeRitual(cls, range: QList) -> str:
+    """
+    Gives the ritual that makes a QRangeModel of a list of Qt. Written by
+    hand on 2026-12-14.
+
+    Raises
+    ------
+
+    TypeException
+      The list is of a specialization QRangeModel has no ritual for.
+    """
+    rituals = cls._getRangeRituals()
+    for specialization, ritual in rituals.items():
+      if isinstance(range, specialization):
+        return ritual
+    raise TypeException('range', range, *rituals)
+
   @staticmethod
-  def __init__(*__, **_) -> Never:
+  def _variantRange(range: Any) -> QList:
     """
-    Qt's 'QRangeModel::QRangeModel': a template: a pattern and no single
-    function. Edited by hand on 2026-12-12: the docstring says why and
-    what would cover it.
+    Gives the list of Qt a list or tuple of Python is made into for a
+    QRangeModel: a list of QVariant, or, of rows, each a list or tuple, a
+    table of QVariant. An element that is no QVariant is made into one,
+    as 'QVariant(element)' makes it. Written by hand on 2026-12-14.
 
-    Qt's three constructors, 'template <typename Range> explicit
-    QRangeModel(Range &&range, QObject *parent)' for a table or a list,
-    the same for a tree, and 'template <typename Range, typename Protocol>
-    explicit QRangeModel(Range &&range, Protocol &&protocol, QObject
-    *parent)', are function templates over the type of the range: the
-    compiler writes a QRangeModelImpl of its own for each type of range it
-    is given, and hands it to Qt's one constructor of a single function,
-    which takes that implementation, 'QRangeModel(QRangeModelImplBase
-    *impl, QObject *parent)'. A QRangeModelImplBase Python made itself is
-    no implementation (see 'QRangeModelImplBase._requireFilledIn'), so
-    that one cannot stand in.
+    Raises
+    ------
 
-    What would cover it, by the rule of the Function Templates that the
-    type is taken from the value: 'QRangeModel(QList[str](...))' is
-    'QRangeModel<QList<QString>>'. A ritual for each specialization of
-    QList Python has, written by hand in the ritual file of QRangeModel
-    and named after the specialization, making 'new
-    QRangeModel(QList<T>(*range), parent)', where the model keeps its own
-    copy of the list, as C++ given a value does; and one taking the list
-    by its address, 'new QRangeModel(range, parent)' with 'QList<T>
-    *range', for a model working on the list of Python in place, which
-    then stands on it. A list of lists, as 'QList[QList[QVariant]]', is a
-    table. The tree forms take a protocol of C++ (functions on the rows)
-    and stay out until a protocol of Python is designed.
+    TypeError
+      Rows and other elements are mixed, or the rows are not all as long
+      as the first, which gives the table its columns.
     """
-    raise NotImplementedError(
-        "'QRangeModel.__init__' has no cute function yet. Qt's "
-        "'QRangeModel::QRangeModel': a template: a pattern and no single "
-        "function: the compiler writes a QRangeModelImpl of its own for "
-        "each type of range. What would cover it: the type taken from the "
-        "value, 'QRangeModel(QList[str](...))', on a ritual for each "
-        "specialization of QList making 'new QRangeModel(QList<T>(*range), "
-        "parent)', and one taking the list by its address for a model "
-        "working on it in place.")
+    from . import QVariant
+
+    def variantOf(element: Any) -> QVariant:
+      """Gives an element as a QVariant."""
+      if isinstance(element, QVariant):
+        return element
+      return QVariant(element)
+
+    elements = [*range]
+    rows = [isinstance(element, (list, tuple)) for element in elements]
+    if not any(rows):
+      return QList[QVariant]([variantOf(element) for element in elements])
+    if not all(rows):
+      infoSpec = """A QRangeModel is made of a list of values or of a list
+      of rows, each a list or tuple, and this list holds both."""
+      raise TypeError(' '.join(infoSpec.split()))
+    for row in elements:
+      if len(row) != len(elements[0]):
+        infoSpec = """The rows of a table are all as long as the first,
+        which has %d elements, and one has %d."""
+        info = infoSpec % (len(elements[0]), len(row))
+        raise TypeError(' '.join(info.split()))
+    return QList[QList[QVariant]](
+        [[variantOf(cell) for cell in row] for row in elements])
+
+  @overload(QList)
+  @overload(QList, QObject)
+  @overload(QList, NoneType)
+  def __init__(
+      self,
+      range: QList,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Calls Qt's 'template <typename Range> explicit
+    QRangeModel::QRangeModel(Range &&range, QObject *parent)' at once: Qt
+    watches the object from then on. Written by hand on 2026-12-14: Qt's
+    constructor is a function template over the type of the range, and
+    Python takes that type from the list it is handed, as
+    'QRangeModel(QList[str]([...]))' is C++'s
+    'QRangeModel(QList<QString>{...})'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#QRangeModel
+
+    A list of values is a model of one column: 'QList[str]',
+    'QList[int]', 'QList[float]', a list of any other number, as
+    "QList['quint8']", and 'QList[QVariant]'. A list of lists is a table,
+    each inner list a row: 'QList[QStringList]' and
+    'QList[QList[QVariant]]'. The model can be changed through its own
+    functions, as 'setData', 'insertRows' and 'removeRows'.
+
+    Not taken, as no ritual is written for them: a list of any other
+    class of Qt, for which a 'QList[QVariant]' holding the values stands
+    in; and Qt's forms for a tree, which take a protocol of C++, functions
+    on the rows.
+
+    Parameters
+    ----------
+
+    range : QList
+      Passed on as a list of Qt, of which Qt makes a copy of its own, as
+      C++ handed a value does: the list stays Python's own, and changing
+      it afterwards changes nothing in the model. What the model holds is
+      read through the model, as 'model.data(model.index(row, column))'.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    TypeException
+      The list is of a specialization QRangeModel has no ritual for.
+    """
+    #  QRangeModel::QRangeModel<QList<T>>(QList<T> &&range, QObject *parent)
+    ritual = self._rangeRitual(range)
+    self._noteCreation(QRangeModel, lambda: Rituals.callFrom(
+        'QtCore', ritual, self._valueOf(range), self._addressOf(parent),
+    ))
+
+  @overload(list)
+  @overload(list, QObject)
+  @overload(list, NoneType)
+  @overload(tuple)
+  @overload(tuple, QObject)
+  @overload(tuple, NoneType)
+  def __init__(
+      self,
+      range: Any,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Makes a QRangeModel of a list or tuple of Python, as
+    'QRangeModel(['a', 'b'])' and 'QRangeModel([('Ada', 36), ('Bo',
+    41)])'. Written by hand on 2026-12-14.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#QRangeModel
+
+    The type C++ takes from the range is, for a list of Python, always a
+    list of QVariant, as Python's lists hold anything: a list of values
+    is made into a 'QList[QVariant]', a model of one column, and a list of
+    rows, each a list or tuple, into a 'QList[QList[QVariant]]', a table.
+    For a model of one type, hand the list of Qt:
+    'QRangeModel(QList[int]([1, 2]))'.
+
+    Parameters
+    ----------
+
+    range : Union[list, tuple]
+      Made into a list of Qt first, each element as 'QVariant(element)'
+      makes it, of which Qt makes a copy of its own.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    TypeError
+      Rows and other elements are mixed, the rows are not all as long as
+      the first, or an element is nothing a QVariant is made of.
+    """
+    #  QRangeModel::QRangeModel<QList<T>>(QList<T> &&range, QObject *parent)
+    made = self._variantRange(range)
+    ritual = self._rangeRitual(made)
+    self._noteCreation(QRangeModel, lambda: Rituals.callFrom(
+        'QtCore', ritual, self._valueOf(made), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

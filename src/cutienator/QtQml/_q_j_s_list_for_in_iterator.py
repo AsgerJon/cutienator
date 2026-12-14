@@ -204,20 +204,19 @@ class QJSListForInIterator(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def init(*__, **_) -> Never:
     """
-    Qt's 'void QJSListForInIterator::init<List, Value>(const
-    QJSList<List, Value> &list)': a function for each specialization of
-    QJSList, the class template of qjslist.h whose heading says 'This file is
-    not part of the Qt API': it serves the C++ that qmlcachegen writes from
-    QML, and cutienator has no cute class of it, so there is no QJSList to
-    hand over.
+    Qt's 'void QJSListForInIterator::init<List, Value>(const QJSList<List,
+    Value> &list)': not a gap: names 'QJSList', which Qt keeps out of its
+    public API: the heading of qjslist.h says 'This file is not part of the
+    Qt API', and the class template serves the C++ that qmlcachegen writes
+    from QML alone. cutienator covers Qt's public API alone, so it has no
+    cute class of QJSList, and there is no QJSList to hand over.
 
-    The road: his ruling first, as qjslist.h is no part of Qt's API by Qt's
-    own word, which 'Qt's public API alone' keeps out. Given it: cute
+    The road, should QJSList ever be taken in, which is his to rule: cute
     specializations of QJSList, as of 'QJSList<QList<QString>, QString>' and
     of 'QJSList<QQmlListProperty<QObject>, QObject *>', each on rituals
     written by hand in this part, and in this class's ritual file an instance
     of this template for each of them; then this function, taking such a
-    list. Written by hand on 2026-12-12.
+    list. Written by hand on 2026-12-12, and worded as no gap on 2026-12-14.
     """
     raise NotImplementedError(
         "'QJSListForInIterator.init' has no cute function yet. Qt's "
