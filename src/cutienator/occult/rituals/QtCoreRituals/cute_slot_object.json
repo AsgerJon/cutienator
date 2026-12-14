@@ -20,7 +20,6 @@
     "ritual_cute_method_offset": ["int", "address"],
     "ritual_cute_set_class_meta": ["bool", "address", "address"],
     "ritual_cute_emit": ["nothing", "address", "int", "address"],
-    "ritual_cute_text_new": ["address", "chars"],
     "ritual_cute_value_free": ["nothing", "address", "int"],
     "ritual_cute_connection_made": ["bool", "address"]
   }

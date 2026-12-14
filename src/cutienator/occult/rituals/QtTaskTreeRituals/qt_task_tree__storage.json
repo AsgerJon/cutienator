@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QtTaskTree's Storage, a class template; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_storage_make": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_storage_copy": ["address", "address"],
+    "ritual_cute_storage_drop": ["nothing", "address"],
+    "ritual_cute_storage_active": ["address", "address"],
+    "ritual_cute_storage_item": ["address", "address"],
+    "ritual_cute_on_storage_setup": [
+      "nothing", "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_on_storage_done": [
+      "nothing", "address", "address", "address", "address", "address"
+    ]
+  }
+}

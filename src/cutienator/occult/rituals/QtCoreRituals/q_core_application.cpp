@@ -1,8 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: ritual_cute_request_permission, for
-//  QCoreApplication.requestPermission.
+//  QCoreApplication.requestPermission. Edited by hand on 2026-12-14:
+//  ritual_cute_send_posted_events, for 'CuteMixin._finishDeletes'.
 #include <QtCore/qcoreapplication.h>
+#include <QtCore/qcoreevent.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qdeadlinetimer.h>
 #include <QtCore/qpermissions.h>
@@ -899,3 +901,39 @@ void ritual_cute_request_permission(
       [call, held](const QPermission &given) { call(held.get(), &given); });
 }
 #endif  // QT_CONFIG(permissions) || defined(Q_QDOC)
+
+//  Added by hand on 2026-12-14 (the ledger's P6), for
+//  'CuteMixin._finishDeletes': Qt's 'void
+//  QCoreApplication::sendPostedEvents(QObject *receiver, int event_type)',
+//  which gives nothing, with how many events of that type it handed out,
+//  counted by a filter the application has for the time of the call. So
+//  Python can go on having Qt run the removals 'deleteLater' posted until
+//  Qt has none left: those Qt posts itself as it removes an object are
+//  among them, as that of the render aspect of a Qt3DWindow, which Qt
+//  would otherwise run as the program ends, after what the aspect needs
+//  is gone.
+namespace {
+class CutePostedCounter : public QObject {
+public:
+  explicit CutePostedCounter(int type) : m_type(type) {}
+  bool eventFilter(QObject *, QEvent *event) override {
+    if (event->type() == m_type)
+      ++m_seen;
+    return false;
+  }
+  int m_type;
+  int m_seen = 0;
+};
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_send_posted_events(QObject *receiver, int event_type) {
+  QCoreApplication *application = QCoreApplication::instance();
+  if (!application)
+    return 0;
+  CutePostedCounter counter(event_type);
+  application->installEventFilter(&counter);
+  QCoreApplication::sendPostedEvents(receiver, event_type);
+  application->removeEventFilter(&counter);
+  return counter.m_seen;
+}

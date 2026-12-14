@@ -6,8 +6,9 @@ QtTaskTree::GroupItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  'groupHandler', written by hand on 2026-12-06, and 'addChildren',
-#  written by hand on 2026-12-07, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and '__init__' (its form taking a
+#  storage) and '__implicit_from__', written by hand on 2026-12-14, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -721,6 +722,13 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::GroupItem'
 
+  #  What C++ makes a QtTaskTree::GroupItem of, unasked, where one is
+  #  taken: written by hand on 2026-12-14, a QtTaskTree::Storage, by Qt's
+  #  constructor template 'GroupItem(const Storage<StorageStruct>
+  #  &storage)'. A call given one where a QtTaskTree::GroupItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtTaskTree::Storage',)
+
   #  Written by hand on 2026-12-07: Qt's '~QtTaskTree::GroupItem()', which
   #  RitualGenerator wrote no ritual of, by the ritual written by hand for
   #  it in the ritual file of QtTaskTree::Group. Naming it makes this a
@@ -798,6 +806,32 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GroupItem, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKS0_',
         self._valueOf(other),
+    ))
+
+  @overload(WAIT['QtTaskTree.Storage'])
+  def __init__(self, storage: QtTaskTree.Storage) -> None:
+    """
+    Notes what was given, for Qt's 'template <typename StorageStruct>
+    QtTaskTree::GroupItem::GroupItem(const Storage<StorageStruct>
+    &storage)', which is called at the first use: the item that puts a
+    storage into a group, as 'Group([GroupItem(storage), task])'. Written
+    by hand on 2026-12-14, with 'QtTaskTree.Storage', on a ritual written
+    by hand in 'qt_task_tree__storage.cpp'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-groupitem.html#GroupItem
+
+    Parameters
+    ----------
+
+    storage : QtTaskTree.Storage
+      Passed on as a value: Qt reads the C++ storage, which stays Python's
+      own. The item stands for the same storage.
+    """
+    #  QtTaskTree::GroupItem::GroupItem<StorageStruct>(const
+    #      Storage<StorageStruct> &storage)
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_cute_storage_item', self._valueOf(storage),
     ))
 
   @overload(WAIT['QtTaskTree.Iterator'])

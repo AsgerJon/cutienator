@@ -7,8 +7,8 @@ QtTaskTree::Group binding of the Qt C++
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  '_ownGroupItem', 'onGroupDone', 'onGroupSetup', 'wrapGroupDone',
 #  'wrapGroupSetup', written by hand on 2026-12-06, and '__init__',
-#  written by hand on 2026-12-07, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07 (its form taking a list of items on
+#  2026-12-14), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -18,6 +18,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
+from ..QtCore import QList
 from .. import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,15 +43,12 @@ class Group(QtTaskTree.ExecutableItem):
 
   Every function of Qt's QtTaskTree::Group that has a ritual and that Python
   can call so far, 2 names in all: 'onGroupSetup', 'onGroupDone'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways, of a list of items among them; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': names a list
-    of 'QtTaskTree::GroupItem', 'QList[QtTaskTree.GroupItem]', whose rituals
-    are written by hand since 2026-12-07; this constructor is not written
-    on it yet.
   - Qt's 'QtTaskTree::Group::Group(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'QtTaskTree::Group::~Group()': the destructor: Python removes its
@@ -196,6 +194,33 @@ class Group(QtTaskTree.ExecutableItem):
     self._noteCreation(Group, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree5GroupC1ERKS0_',
         self._valueOf(other),
+    ))
+
+  @overload(QList[QtTaskTree.GroupItem])
+  def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
+    """
+    Notes what was given, for Qt's 'QtTaskTree::Group::Group(const
+    GroupItems &children)', which is called at the first use: the group
+    of a list of items, as C++'s 'Group { first, second }'. Written by
+    hand on 2026-12-14, on the ritual RitualGenerator wrote for it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-group.html#Group
+
+    Parameters
+    ----------
+
+    children : QList[QtTaskTree.GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays
+      Python's own. A list or tuple of Python is made into one first, and
+      refused when an element is no item: a task, a group, what
+      'onGroupSetup' and its like give, and 'GroupItem(storage)' for a
+      storage.
+    """
+    #  QtTaskTree::Group::Group(const GroupItems &children)
+    self._noteCreation(Group, lambda: Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTree5GroupC1ERK5QListINS_9GroupItemEE',
+        self._valueOf(children),
     ))
 
   @overload(QtTaskTree.Forever)

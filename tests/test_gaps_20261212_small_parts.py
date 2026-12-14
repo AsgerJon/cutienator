@@ -914,10 +914,12 @@ class TestGaps20261212SmallParts(BaseTest):
     self._assertRoad(QJSListForInIterator, 'init', 'QJSListForInIterator')
     self._assertRoad(QJSListForOfIterator, 'hasNext', 'QJSListForOfIterator')
     self._assertRoad(QJSListForOfIterator, 'next', 'QJSListForOfIterator')
-    self._assertRoad(QtTaskTree.QTaskTree, 'onStorageDone',
-                     'QtTaskTree.QTaskTree')
-    self._assertRoad(QtTaskTree.QTaskTree, 'onStorageSetup',
-                     'QtTaskTree.QTaskTree')
+    #  'onStorageDone' and 'onStorageSetup' of QTaskTree are written
+    #  since 2026-12-14 (the ledger's row 6); see
+    #  'tests/test_ledger_row6_task_tree_storage.py'.
+    for name in ('onStorageDone', 'onStorageSetup'):
+      self.assertNotIsInstance(
+          QtTaskTree.QTaskTree.__dict__[name], staticmethod)
     self._assertRoad(QtTaskTree.When, 'kickerForSignal', 'QtTaskTree.When')
     self._assertRoad(QCanDbcFileParser, 'messageValueDescriptions',
                      'QCanDbcFileParser')

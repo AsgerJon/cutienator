@@ -28,6 +28,7 @@ __all__ = (
     'QSingleTaskTreeRunner',
     'QTaskTreeTaskAdapter',
     'QTimeoutTaskAdapter',
+    'Storage',
     'StorageBase',
     'Then',
     'ThenItem',
@@ -75,6 +76,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_single_task_tree_runner import QSingleTaskTreeRunner
   from ._q_task_tree_task_adapter import QTaskTreeTaskAdapter
   from ._q_timeout_task_adapter import QTimeoutTaskAdapter
+  from ._storage import Storage
   from ._storage_base import StorageBase
   from ._then import Then
   from ._then_item import ThenItem
@@ -124,6 +126,7 @@ else:
       'QSingleTaskTreeRunner': '_q_single_task_tree_runner',
       'QTaskTreeTaskAdapter': '_q_task_tree_task_adapter',
       'QTimeoutTaskAdapter': '_q_timeout_task_adapter',
+      'Storage': '_storage',
       'StorageBase': '_storage_base',
       'Then': '_then',
       'ThenItem': '_then_item',
@@ -232,6 +235,7 @@ else:
        'QTimeoutTaskAdapter'):
           'QtTaskTree.QTimeoutTaskAdapter',
       ('_repeat_iterator', 'RepeatIterator'): 'QtTaskTree.RepeatIterator',
+      ('_storage', 'Storage'): 'QtTaskTree.Storage',
       ('_storage_base', 'StorageBase'): 'QtTaskTree.StorageBase',
       ('_then', 'Then'): 'QtTaskTree.Then',
       ('_then_item', 'ThenItem'): 'QtTaskTree.ThenItem',

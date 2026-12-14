@@ -772,6 +772,39 @@ class TestCuteCuteMixin(BaseTest):
       CuteMixin._finishDeletes()
     self.assertEqual(rounds, [1, 0])
 
+  def test_the_removals_go_on_while_qt_runs_any(self) -> None:
+    """A round in which Qt ran a removal, as one Qt posted itself while
+    it removed an object, is followed by another, until Qt ran none
+    (the ledger's P6)."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    self.calls.answers[application] = self._address()
+    ran = [2, 1, 0, 0]
+    self.calls.answers[posted] = lambda *_: ran.pop(0)
+    CuteMixin._finishDeletes()
+    self.assertEqual(self.calls.names().count(posted), 3)
+    self.assertEqual(ran, [0])
+    self.assertEqual(self.calls.seen[-1], (posted, None, 52))
+
+  def test_an_older_target_file_has_qts_own_run(self) -> None:
+    """Where the target file of QtCore has not the ritual that counts
+    the removals yet, Qt's own is run, which tells nothing, and the
+    rounds end as they did."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    plain = CuteMixin.__posted_plain_ritual__
+    self.assertNotEqual(posted, plain)
+    self.calls.answers[application] = self._address()
+
+    def missing(*_: object) -> None:
+      raise NotImplementedError('made before the ritual was written')
+
+    self.calls.answers[posted] = missing
+    self.assertEqual(CuteMixin._runPostedRemovals(), 0)
+    self.assertEqual(self.calls.seen[-1], (plain, None, 52))
+    CuteMixin._finishDeletes()
+    self.assertEqual(self.calls.names().count(plain), 2)
+
   def test_removals_without_end_are_refused(self) -> None:
     """Rounds that each let go of a QObject, '__finish_rounds__' of
     them, raise RuntimeError, with what a round raised as its cause."""

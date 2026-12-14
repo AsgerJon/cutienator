@@ -299,12 +299,6 @@ void ritual_cute_emit(QObject *object, int methodIndex, void **argv) {
                         argv);
 }
 
-//  Gives a new QString of the bytes of UTF-8 text, for an argument.
-extern "C" Q_DECL_EXPORT
-QString *ritual_cute_text_new(const char *text) {
-  return new QString(QString::fromUtf8(text));
-}
-
 //  Destroys a value of a meta-type that a ritual here made.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_value_free(void *value, int typeId) {

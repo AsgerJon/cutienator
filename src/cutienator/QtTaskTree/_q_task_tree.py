@@ -5,11 +5,11 @@ QtTaskTree::QTaskTree binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
-#  'onStorageDone', 'onStorageSetup', whose docstrings and messages were
-#  written by hand on 2026-12-12, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'onStorageDone', 'onStorageSetup' and '_keepStorageHandler', written by
+#  hand on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -70,7 +70,9 @@ class QTaskTree(QObject):
   What has no ritual
   ------------------
 
-  8 of the 33 functions Qt declares: 5 not a gap; 3 a template.
+  8 of the 33 functions Qt declares: 5 not a gap; 3 a template. Of the
+  templates, 'onStorageSetup' and 'onStorageDone' are written by hand, on
+  a ritual each of 'qt_task_tree__storage.cpp'.
 
   What to expect
   --------------
@@ -87,8 +89,11 @@ class QTaskTree(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QtTaskTree::QTaskTree that has no cute function yet,
-    'onStorageDone', 'onStorageSetup', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'wrapHandler', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
+  - 'onStorageSetup' and 'onStorageDone' take a 'QtTaskTree.Storage' and
+    any callable of Python, which Qt has called with the object of Python
+    the tree made for the storage. Written by hand.
   - Qt's QtTaskTree::QTaskTree has static functions beside functions of the
     object at 'runBlocking'. Through an object, as in C++, a call only a
     static function takes is handed to it, through the class.
@@ -550,64 +555,99 @@ class QTaskTree(QObject):
       ritual = 'ritual_own_ZN10QtTaskTree9QTaskTree5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
-  @staticmethod
-  def onStorageDone(*__, **_) -> Never:
+  @overload(WAIT['QtTaskTree.Storage'], Callable)
+  def onStorageDone(
+      self,
+      storage: QtTaskTree.Storage,
+      handler: Callable,
+  ) -> None:
     """
-    Qt's 'void QtTaskTree::QTaskTree::onStorageDone<StorageStruct,
-    Handler>(const Storage<StorageStruct> &storage, Handler &&handler)': a
-    function for each StorageStruct and each handler, taking a
-    'QtTaskTree::Storage<StorageStruct>', a class template no cute class
-    stands for, and calling the handler with the struct of C++ the storage
-    holds while the tree runs. Its ritual of 2026-12-06 ran Qt's private
-    'setupStorageHandler', and was taken out on 2026-12-08 (Qt's public API
-    alone).
+    Calls Qt's 'template <typename StorageStruct, typename Handler> void
+    QtTaskTree::QTaskTree::onStorageDone(const Storage<StorageStruct>
+    &storage, Handler &&handler)'. Written by hand on 2026-12-14 (a stub
+    before), with 'QtTaskTree.Storage': a ritual written by hand runs Qt's
+    template with a functor of C++ that calls the handler.
 
-    The road: a cute class template 'QtTaskTree.Storage', of which Python
-    makes a specialization for a struct of C++ that holds an object of
-    Python, one C++ struct for all of them, as
-    'QtTaskTree::Storage<CuteStorageStruct>', made, copied and removed by
-    rituals written by hand; its line in QtTaskTree/__init__.py, which
-    PackageGenerator writes; and in this class's ritual file an instance of
-    this template for that one struct, around a function of C Python hands
-    over, as 'ritual_cute_on_group_setup' is for 'Group.onGroupSetup'; then
-    this function, the handler given the object of Python the struct holds.
-    Written by hand on 2026-12-12.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.QTaskTree.onStorageDone' has no cute function yet. "
-        "Qt's template 'QtTaskTree::QTaskTree::onStorageDone<StorageStruct, "
-        "Handler>' takes a 'QtTaskTree::Storage<StorageStruct>', a class "
-        "template no cute class stands for yet; see the docstring.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qtasktree.html#onStorageDone
 
-  @staticmethod
-  def onStorageSetup(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::QTaskTree::onStorageSetup<StorageStruct,
-    Handler>(const Storage<StorageStruct> &storage, Handler &&handler)': a
-    function for each StorageStruct and each handler, taking a
-    'QtTaskTree::Storage<StorageStruct>', a class template no cute class
-    stands for, and calling the handler with the struct of C++ the storage
-    holds while the tree runs. Its ritual of 2026-12-06 ran Qt's private
-    'setupStorageHandler', and was taken out on 2026-12-08 (Qt's public API
-    alone).
+    Qt calls the handler as the tree is about to remove the object it
+    made for the storage, when the group holding the storage is done: the
+    place to read what the tasks left there. The tree keeps the handler,
+    and Python holds it as long as the tree does. What the handler raises
+    is raised where Python next comes back from Qt.
 
-    The road: a cute class template 'QtTaskTree.Storage', of which Python
-    makes a specialization for a struct of C++ that holds an object of
-    Python, one C++ struct for all of them, as
-    'QtTaskTree::Storage<CuteStorageStruct>', made, copied and removed by
-    rituals written by hand; its line in QtTaskTree/__init__.py, which
-    PackageGenerator writes; and in this class's ritual file an instance of
-    this template for that one struct, around a function of C Python hands
-    over, as 'ritual_cute_on_group_setup' is for 'Group.onGroupSetup'; then
-    this function, the handler given the object of Python the struct holds.
-    Written by hand on 2026-12-12.
+    Parameters
+    ----------
+
+    storage : QtTaskTree.Storage
+      Passed on as a value: Qt reads the C++ storage, which stays Python's
+      own.
+
+    handler : Callable
+      Called with the object of Python the tree made for the storage, as
+      C++'s handler is handed 'const StorageStruct &'.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QTaskTree.onStorageSetup' has no cute function yet. "
-        "Qt's template "
-        "'QtTaskTree::QTaskTree::onStorageSetup<StorageStruct, Handler>' "
-        "takes a 'QtTaskTree::Storage<StorageStruct>', a class template no "
-        "cute class stands for yet; see the docstring.")
+    #  void QtTaskTree::QTaskTree::onStorageDone<StorageStruct,
+    #      Handler>(const Storage<StorageStruct> &storage, Handler &&handler)
+    self._keepStorageHandler('ritual_cute_on_storage_done', storage, handler)
+
+  @overload(WAIT['QtTaskTree.Storage'], Callable)
+  def onStorageSetup(
+      self,
+      storage: QtTaskTree.Storage,
+      handler: Callable,
+  ) -> None:
+    """
+    Calls Qt's 'template <typename StorageStruct, typename Handler> void
+    QtTaskTree::QTaskTree::onStorageSetup(const Storage<StorageStruct>
+    &storage, Handler &&handler)'. Written by hand on 2026-12-14 (a stub
+    before), with 'QtTaskTree.Storage': a ritual written by hand runs Qt's
+    template with a functor of C++ that calls the handler.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qtasktree.html#onStorageSetup
+
+    Qt calls the handler as the tree has made the object for the storage,
+    when it starts running the group holding the storage and before any
+    task of it: the place to put in what the tasks are to find. The tree
+    keeps the handler, and Python holds it as long as the tree does. What
+    the handler raises is raised where Python next comes back from Qt.
+
+    Parameters
+    ----------
+
+    storage : QtTaskTree.Storage
+      Passed on as a value: Qt reads the C++ storage, which stays Python's
+      own.
+
+    handler : Callable
+      Called with the object of Python the tree made for the storage, as
+      C++'s handler is handed 'StorageStruct &'.
+    """
+    #  void QtTaskTree::QTaskTree::onStorageSetup<StorageStruct,
+    #      Handler>(const Storage<StorageStruct> &storage, Handler &&handler)
+    self._keepStorageHandler(
+        'ritual_cute_on_storage_setup', storage, handler)
+
+  def _keepStorageHandler(
+      self,
+      ritual: str,
+      storage: QtTaskTree.Storage,
+      handler: Callable,
+  ) -> None:
+    """Hands Qt a handler of a storage to keep, for 'onStorageSetup' and
+    'onStorageDone': Qt calls it with the key of the object of Python the
+    tree made, and the handler is called with that object. Written by
+    hand on 2026-12-14; see 'ExecutableItem._keepForQt'."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    objectOf = QtTaskTree.Storage._objectOf
+    QtTaskTree.ExecutableItem._keepForQt(
+        ritual, lambda key: handler(objectOf(key)), None,
+        (None, ctypes.c_void_p), self.uglySide.getAddress(),
+        self._valueOf(storage))
 
   @staticmethod
   def wrapHandler(*__, **_) -> Never:

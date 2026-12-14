@@ -1310,11 +1310,14 @@ class CuteMixin(BaseObject):
   #  and tell the removal of. True in the cute QObject and so in every
   #  class built on it.
   __watched_by_qt__: bool = False
-  #  The two rituals of Qt's QCoreApplication that give the application,
-  #  or nothing, and that run the events posted to objects; and the
-  #  number of the event 'deleteLater' posts. See '_finishDeletes'.
+  #  The ritual of Qt's QCoreApplication that gives the application, or
+  #  nothing; the ritual written by hand that runs the events posted to
+  #  objects and gives how many it ran, and Qt's own, which gives nothing,
+  #  for a target file that has not the first yet; and the number of the
+  #  event 'deleteLater' posts. See '_finishDeletes'.
   __application_ritual__ = 'ritual_ZN16QCoreApplication8instanceEv'
-  __posted_ritual__ = (
+  __posted_ritual__ = 'ritual_cute_send_posted_events'
+  __posted_plain_ritual__ = (
       'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti')
   __deferred_delete__ = 52
   #  The types of C of the numbers Qt hands a function it calls by
@@ -1785,6 +1788,13 @@ class CuteMixin(BaseObject):
     which no removal was posted. What a round raises, as a function
     connected to 'destroyed', is raised once the rounds are done.
 
+    Qt posts removals itself as it removes an object: a Qt3DWindow
+    removed has the removal of its render aspect posted. Left to Qt,
+    that one runs as the program itself ends, after what the aspect
+    needs is gone, which ended one such program in five badly (the
+    ledger's P6). So a round in which Qt ran any removal is followed by
+    another as well, until Qt has none left; see '_runPostedRemovals'.
+
     Raises
     ------
 
@@ -1801,14 +1811,13 @@ class CuteMixin(BaseObject):
     rounds = CuteMixin.__finish_rounds__ + len(Ugly.__by_address__)
     for _ in range(rounds):
       before = CuteMixin.__let_go_count__
+      ran = 0
       try:
-        Rituals.callFrom(
-            'QtCore', CuteMixin.__posted_ritual__, None,
-            CuteMixin.__deferred_delete__)
+        ran = CuteMixin._runPostedRemovals()
       except Exception as exception:
         raised = exception if raised is None else raised
       gc.collect()
-      if CuteMixin.__let_go_count__ == before:
+      if CuteMixin.__let_go_count__ == before and not ran:
         break
     else:
       infoSpec = """Python ends, and Qt's removals posted by
@@ -1819,6 +1828,26 @@ class CuteMixin(BaseObject):
       raise RuntimeError(' '.join(info.split())) from raised
     if raised is not None:
       raise raised
+
+  @staticmethod
+  def _runPostedRemovals() -> int:
+    """
+    Has Qt run the removals 'deleteLater' posted, once, and gives how
+    many it ran: those Python asked for and those Qt posted itself. A
+    target file of QtCore made before the ritual that counts them was
+    written has Qt's own run, which tells nothing: 0 is given then, and
+    the removals Qt posts itself are left to Qt, as before.
+    """
+    try:
+      ran = Rituals.callFrom(
+          'QtCore', CuteMixin.__posted_ritual__, None,
+          CuteMixin.__deferred_delete__)
+    except NotImplementedError:
+      Rituals.callFrom(
+          'QtCore', CuteMixin.__posted_plain_ritual__, None,
+          CuteMixin.__deferred_delete__)
+      return 0
+    return ran or 0
 
   def _createUglySide(self, ) -> None:
     """

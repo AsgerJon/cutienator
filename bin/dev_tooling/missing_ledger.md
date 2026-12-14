@@ -103,7 +103,7 @@ to fix' below, of each gap row in the tables after it.
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
 | 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them deferred with P89 |
-| 6   | gap       | Function Templates                                          |      7 | 4 deferred (QtProtobuf 1, QtRemoteObjects 3); 2 of QtTaskTree need a new cute class and gcheap; 1 a change to RitualGenerator's MetaTypeExpert; QRangeModel's constructor written 2026-12-14 |
+| 6   | gap       | Function Templates                                          |      5 | 4 deferred (QtProtobuf 1, QtRemoteObjects 3); 1 a change to RitualGenerator's MetaTypeExpert; the 2 of QTaskTree written 2026-12-14 |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
 | 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
 | 24  | gap       | Values moved in (&&)                                        |      4 | all 4 deferred with P89 |
@@ -116,18 +116,15 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P6  | fault     | Programs that end badly as Python goes (the 2 Qt3D windows) |  2 | narrowed 2026-12-13: a window made and dropped at once, removed as Python ends; C++ alone ends well; cause not found (no debugger on gcheap, no Qt3D on his PC) |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
-| P12 | test      | One test ending its program ends 'unittest discover' whole  |      - | a script in the repository |
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
 | P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
-| P25 | unchecked | Defects the cleanup mended, read by no second reader        |     11 | a second reading |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work, larger than it reads: two Cute++ classes, and Qt calls the generator on its own thread; see its entry |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
-| P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
+| P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
@@ -137,10 +134,13 @@ to fix' below, of each gap row in the tables after it.
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
-| P91 | unchecked | QSensorBackend.setReading: written 2026-12-14, not linked or run |      1 | a Summon of QtSensors and its test, on gcheap |
 | P92 | fault     | Stubs for function templates Qt declares private (RitualGenerator does not look at the access) |     52 | two lines of RitualGenerator and a class run: his word |
+| P93 | unfinished | QtTaskTree: Forever, Do, Then, Else and GroupItem cannot be made of a list of items |      5 | hand work, as Group on 2026-12-14; then gcheap |
+| P94 | fault     | QAnyStringView.arg of a QStringRef gave other text, once in 37 runs |      1 | cause not found |
 
-In all: 100 gaps in 15 rows, and 24 problems (on 2026-12-14 the work
+In all: 98 gaps in 15 rows, and 22 problems (on the afternoon of
+2026-12-14 the 2 of QTaskTree out of row 6, P6, P12, P25 and P91
+struck, P93 and P94 new; earlier on 2026-12-14 the work
 on row 6: 5 of its 12 gaps out of it, P91 and P92 new; P21 struck on
 2026-12-14 by the scrolls of that day; P44, P48, P52 and P61
 struck on 2026-12-14 after a Summon and the tests on gcheap; P49 and
@@ -233,7 +233,8 @@ calls). Neither has a name from him yet.
   new 'std::unique_ptr' where the class file takes the object itself;
   written by hand as SmartPointerExpert writes them, Summon of
   QtNetwork and QtGrpc on gcheap.
-- P6. Two programs end badly as Python goes, after every call came
+- P6. Struck 2026-12-14: cause found and mended, see the Log. As
+  it stood: Two programs end badly as Python goes, after every call came
   back: the class files of Qt3DExtras::Quick::Qt3DQuickWindow
   ('corrupted double-linked list') and of Qt3DExtras::Qt3DWindow, in
   the test of every class on gcheap. The first does so in every run
@@ -281,7 +282,8 @@ calls). Neither has a name from him yet.
 - P10. Struck 2026-12-13: the six tests are skipped as "HTTP,
   deferred" by his word; they come back with P60.
 - P11. Struck 2026-12-13: done, see the Log.
-- P12. 'python -m unittest discover' is ended whole by one test that
+- P12. Struck 2026-12-14: `bin/check_tests.py`, see the Log. As it
+  stood: 'python -m unittest discover' is ended whole by one test that
   ends its program, as happened on 2026-12-12; the suite was run with
   each test file in a program of its own. No script in the repository
   does that yet (the one used is on gcheap, `d12_each.sh`).
@@ -304,7 +306,8 @@ calls). Neither has a name from him yet.
   address for a function declared 'const &' that gives a map, so a
   class run on a new such function brings the fault back. No test
   names the eleven; the test of every class covers two.
-- P25. The cleanup of 2026-12-12 was stopped. Of its largest group, 11
+- P25. Struck 2026-12-14: read a second time, nothing wrong found,
+  see the Log. As it stood: The cleanup of 2026-12-12 was stopped. Of its largest group, 11
   defects were mended and read by no second reader (compressEvent
   taken out again; QCborMap's pairs and iterators holding the map; the
   docstring of QAssociativeIterator.value; QHttpServerResponder moved from;
@@ -381,7 +384,9 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
 - P56. Struck 2026-12-14: done, see the Log.
 - P57. Struck 2026-12-14: done but for two that are no faults, see
   the Log.
-- P58. Signal and Property, C++ that waits (the cleanup's last group,
+- P58. On 2026-12-14 the last of its four, 'ritual_cute_text_new',
+  was taken out; three are left. As it stood: Signal and Property,
+  C++ that waits (the cleanup's last group,
   never begun): a meta-type for a Python object so that
   'Signal(object)' carries any; class infos of more than one line;
   Python properties in Qt's property system; 'ritual_cute_text_new',
@@ -559,7 +564,19 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P90. Struck 2026-12-14: done on his yes ("yes to both", this and
   P49), see the Log. 'QFuture.then', 'onFailed' and 'onCanceled' take
   a function of Python, in the shape their stubs proposed.
-- P91. New 2026-12-14, with the work on row 6.
+- P91. Struck 2026-12-14, the same afternoon: linked and run on
+  gcheap, 6 of 6. As it stood: New 2026-12-14, with the work on row
+  6.
+- P93. New 2026-12-14, found writing 'QtTaskTree.Storage'. The cute
+  Forever, Do, Then, Else and GroupItem of QtTaskTree cannot be made
+  of a list of items from Python, as C++'s 'Forever { first, second
+  }': RitualGenerator wrote the ritual of each constructor taking
+  'const GroupItems &', and the class files leave it out ("not
+  written on it yet", the list's rituals being by hand since
+  2026-12-07), or have the copying constructor alone. Group had the
+  same and is written by hand since 2026-12-14. Hand work, one form
+  of '__init__' each, then a run on gcheap; a class run would write
+  them, and raises on 4 classes of QtTaskTree (P82).
   'QSensorBackend.setReading' is written by hand (11 more rituals, the
   cute function) and neither linked nor run: his PC has no QtSensors.
   Its ritual file compiles here for syntax against the header folder
@@ -1041,6 +1058,102 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-14 afternoon, on his word "You are free to start gcheap.
+  Please fix the other problems that do not require my input".
+  1. Row 6, the 2 of QTaskTree, written and run (7 to 5; 98 gaps in
+     all). 'QtTaskTree.Storage', the cute class of Qt's class template
+     'Storage<StorageStruct>', by hand (`QtTaskTree/_storage.py`):
+     'Storage[Data]' is the class of the storages of a class of
+     Python, as C++ writes 'Storage<Data>'; Qt has 'Data(...)' called
+     anew for each run of a tree, 'activeStorage()' gives the object
+     of the running tree. One specialization of C++ stands behind all
+     of them, 'Storage<CuteStorageStruct>', whose struct holds the key
+     of an object of Python (`qt_task_tree__storage.cpp`, 7 rituals by
+     hand, Qt's public templates alone). 'onStorageSetup' and
+     'onStorageDone' of QTaskTree take a storage and any callable.
+     With them, as a storage is of no use without: 'GroupItem(storage)'
+     and 'Group(children)'. No cute class could make a group of a list
+     of items before, though RitualGenerator had written the ritual:
+     the class file left the constructor out as "not written on it
+     yet". P93 new: the same holds for four more classes.
+  2. P91 struck: 'QSensorBackend.setReading' linked and run on gcheap,
+     a backend written in Python giving its readings to a QTiltSensor.
+  3. P6 struck, cause found and mended. Found with a stack printer
+     preloaded into the program (`tmp/keep/p6/bt.c`, as gcheap has no
+     debugger): the program ends inside '~QRenderAspectPrivate',
+     reached from Qt's own 'sendPostedEvents' in the C exit, after
+     Python. Qt posts the removal of the render aspect itself, as the
+     Qt3DWindow is removed in 'CuteMixin._finishDeletes'; that stopped
+     as soon as a round posted no removal of a cute object, left Qt's
+     own in the queue, and Qt ran it as the program ended, after what
+     the aspect needs was gone. The mend: 'ritual_cute_send_posted_
+     events' in `q_core_application.cpp`, by hand, runs Qt's posted
+     events of a type and gives how many it ran (a filter of the
+     application counts them, Qt's public API alone), and
+     '_finishDeletes' goes on until Qt ran none
+     ('CuteMixin._runPostedRemovals'; a target file made before has
+     Qt's own run, as it was). The program of a window made and
+     dropped: 16 of 20 runs ended well before, 40 of 40 after; six
+     runs of the test of every class over Qt3DExtras, no program ends
+     badly.
+  4. P12 struck: `bin/check_tests.py` runs every test file in a
+     program of its own, with a line of progress, a log and the last
+     lines of a file that fails ('--jobs N' for more than one at a
+     time).
+  5. P25 struck: the 11 defects read a second time, by me, against
+     their lines in by_hand.txt: the four sequential iterators raise
+     RuntimeError; QCborMap's iterators and references stand on the
+     map, and what an iterator gives stands where it stood;
+     'QUntypedBindable.observe' refuses None and an observer with no
+     handler; QTreeWidgetItemIterator refuses None and an item in no
+     tree; 'relations' and 'stationary' take the hand ritual only on
+     a class of Python that writes the function itself;
+     QHttpServerResponder tells the Ugly it moved from; 'insertWidget'
+     takes the cell as a tuple; 'compressEvent' is left out. Nothing
+     wrong found. The docstrings of QAssociativeIterator and of
+     QRemoteObject's two signals were text alone.
+  6. P58, one of its 4 things: 'ritual_cute_text_new', which nothing
+     called, taken out of `cute_slot_object.cpp` and its sigil file.
+     The 3 left are designs of Signal and Property: shown to him
+     first.
+  Checked on gcheap (15:26 to 15:50, stopped): Summon of every
+  package, 75 of 75 target files, 2,123 ritual files, nothing left
+  out, verdict OK; every test file in a program of its own, 184 of 184
+  pass (23 skip something), the new ones in full there:
+  `test_ledger_row6_task_tree_storage.py` 11 of 11,
+  `test_ledger_row6_set_reading.py` 6 of 6,
+  `test_ledger_p6_posted_removals.py` 3 of 3; the test of every class,
+  9 of 10 checks, the one failing naming 'sendResponse' of
+  QtHttpServer alone (HTTP, deferred). The target files of QtSensors
+  and QtTaskTree are brought home.
+  Checked on his PC, one core: three Summons of QtCore (the 16 rituals
+  of QRangeModel stay, 'ritual_cute_text_new' gone,
+  'ritual_cute_send_posted_events' new, by 'nm', nothing else);
+  `qt_task_tree__storage.cpp` compiles for syntax against the header
+  folder; the keep check says "same text True" for the three class
+  files of QtTaskTree changed. The whole suite by `bin/check_tests.py`:
+  183 of 184 test files pass (53 skip something). The one,
+  `test_ledger_by_hand_conv_text.py`, failed in one test of 17, once:
+  P94. The five example checks pass. Stubs measured: 128.
+  P94 new: 'QAnyStringView('%1').arg(ref)', 'ref' a QStringRef of
+  'two', gave ' \\x00' once in that run, and 'two' in each of 36 runs
+  of the test after it, and on gcheap. The thing tested is wrong, a
+  rare read of memory let go; where is not found. Nothing of the day
+  touches it.
+- 2026-12-14, the scrolls of the four horsemen run on his commit
+  faabb0d4b (`tmp/scrolls-20261214-1312-*.zip`, read on his word; the
+  reports are in `tmp/scratch/scrolls_20261214_1312/`): every one of
+  the four systems says OK, with no ritual left out. Linux 75 of 75
+  target files (2,122 ritual files), macOS and Intel Mac 73 of 73
+  (2,069), Windows 75 of 75 (2,082). The tests of the bridges: 47
+  pass on each (3 skipped on Linux); Linux's real D-Bus programs 27
+  of 27. So the two things the scrolls of 12:11 named are mended on
+  the systems themselves: the Bluetooth line (P61) and the two
+  code-only ritual files of QtQuickNativeStyle, which macOS, Intel
+  Mac and Windows no longer build a target file for. The run was
+  before the work on row 6 below, which no system but Linux, here,
+  has compiled yet.
 
 - 2026-12-14, row 6, the Function Templates (his go of that day).
   Measured first (`tmp/keep/stubs/stubs_detail_20261214_1440.tsv`):
