@@ -610,14 +610,3 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (metaObject.className(), cls.__name__)
       raise TypeError(' '.join(info.split()))
     return metaObject.enumerator(index)
-
-  @staticmethod
-  def value_helper(*__, **_) -> Never:
-    """
-    Qt's 'QMetaEnum::value_helper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.value_helper' has no cute function yet. Qt's "
-        "'QMetaEnum::value_helper': a template: a pattern and no single "
-        "function.")

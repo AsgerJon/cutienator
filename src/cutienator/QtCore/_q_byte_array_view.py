@@ -2098,17 +2098,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN14QByteArrayView4chopEx', n)
 
   @staticmethod
-  def castHelper(*__, **_) -> Never:
-    """
-    Qt's 'QByteArrayView::castHelper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.castHelper' has no cute function yet. Qt's "
-        "'QByteArrayView::castHelper': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives
@@ -2243,17 +2232,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  that of its text: what holds them lives as long as the cute object.
     view.__kept_bytes__ = (held,)
     return view
-
-  @staticmethod
-  def lengthHelperContainer(*__, **_) -> Never:
-    """
-    Qt's 'QByteArrayView::lengthHelperContainer': a template: a pattern and
-    no single function.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.lengthHelperContainer' has no cute function yet. "
-        "Qt's 'QByteArrayView::lengthHelperContainer': a template: a "
-        "pattern and no single function.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

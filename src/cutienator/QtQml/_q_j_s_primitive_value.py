@@ -1022,28 +1022,6 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  void *QJSPrimitiveValue::data()
     return self.uglySide.call('ritual_ZN17QJSPrimitiveValue4dataEv')
 
-  @staticmethod
-  def operate(*__, **_) -> Never:
-    """
-    Qt's 'QJSPrimitiveValue::operate': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.operate' has no cute function yet. Qt's "
-        "'QJSPrimitiveValue::operate': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def operateOnIntegers(*__, **_) -> Never:
-    """
-    Qt's 'QJSPrimitiveValue::operateOnIntegers': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.operateOnIntegers' has no cute function yet. "
-        "Qt's 'QJSPrimitiveValue::operateOnIntegers': a template: a pattern "
-        "and no single function.")
-
   def to(self, type: QJSPrimitiveValue.Type) -> QJSPrimitiveValue:
     """
     Gives the value as a primitive value of another type, as JavaScript

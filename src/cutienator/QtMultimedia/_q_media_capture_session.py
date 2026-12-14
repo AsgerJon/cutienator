@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QAudioBufferInput, QAudioInput, QAudioOutput, QCamera
@@ -80,7 +80,7 @@ class QMediaCaptureSession(QObject):
   What has no ritual
   ------------------
 
-  8 of the 49 functions Qt declares: 5 not a gap; 2 forbidden; 1 a template.
+  8 of the 49 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -96,9 +96,6 @@ class QMediaCaptureSession(QObject):
   - Qt tells when it has removed the C++ QMediaCaptureSession. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QMediaCaptureSession that has no cute function yet,
-    'setObject', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -925,14 +922,3 @@ class QMediaCaptureSession(QObject):
     self.uglySide.call(
         'ritual_ZN20QMediaCaptureSession18audioOutputChangedEv',
     )
-
-  @staticmethod
-  def setObject(*__, **_) -> Never:
-    """
-    Qt's 'QMediaCaptureSession::setObject': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QMediaCaptureSession.setObject' has no cute function yet. Qt's "
-        "'QMediaCaptureSession::setObject': a template: a pattern and no "
-        "single function.")

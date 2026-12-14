@@ -779,14 +779,3 @@ class QAudioSink(QObject):
     self.uglySide.call(
         'ritual_ZN10QAudioSink12stateChangedEN6QAudio5StateE', state.value,
     )
-
-  @staticmethod
-  def startImpl(*__, **_) -> Never:
-    """
-    Qt's 'QAudioSink::startImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QAudioSink.startImpl' has no cute function yet. Qt's "
-        "'QAudioSink::startImpl': a template: a pattern and no single "
-        "function.")

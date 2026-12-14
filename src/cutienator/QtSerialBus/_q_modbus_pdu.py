@@ -423,16 +423,6 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def decode(*__, **_) -> Never:
-    """
-    Qt's 'QModbusPdu::decode': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QModbusPdu.decode' has no cute function yet. Qt's "
-        "'QModbusPdu::decode': a template: a pattern and no single function."
-    )
-
   def decodeData(self, *newData: Any) -> Tuple[Any, ...]:
     """
     Reads numbers from the data of the QModbusPdu, as Qt's template 'void
@@ -498,16 +488,6 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
         found.append(cls(0))
       place = min(place + size, len(data))
     return (*found,)
-
-  @staticmethod
-  def encode(*__, **_) -> Never:
-    """
-    Qt's 'QModbusPdu::encode': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QModbusPdu.encode' has no cute function yet. Qt's "
-        "'QModbusPdu::encode': a template: a pattern and no single function."
-    )
 
   def encodeData(self, *newData: Any) -> None:
     """

@@ -5550,17 +5550,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       raise raised[0]
     return self
 
-  @staticmethod
-  def removeIf_helper(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray::removeIf_helper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QByteArray.removeIf_helper' has no cute function yet. Qt's "
-        "'QByteArray::removeIf_helper': a template: a pattern and no single "
-        "function.")
-
   def rend(self) -> const_reverse_iterator:
     """
     Calls Qt's 'const_reverse_iterator QByteArray::rend() const': an

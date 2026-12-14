@@ -767,14 +767,3 @@ class QAudioSource(QObject):
     self.uglySide.call(
         'ritual_ZN12QAudioSource12stateChangedEN6QAudio5StateE', state.value,
     )
-
-  @staticmethod
-  def startImpl(*__, **_) -> Never:
-    """
-    Qt's 'QAudioSource::startImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QAudioSource.startImpl' has no cute function yet. Qt's "
-        "'QAudioSource::startImpl': a template: a pattern and no single "
-        "function.")

@@ -3204,17 +3204,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN8QVariant8data_ptrEv')
     return QVariant.Private._cuteInside(address, self)
 
-  @staticmethod
-  def canGetTypeFromVariant(*__, **_) -> Never:
-    """
-    Qt's 'QVariant::canGetTypeFromVariant': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QVariant.canGetTypeFromVariant' has no cute function yet. Qt's "
-        "'QVariant::canGetTypeFromVariant': a template: a pattern and no "
-        "single function.")
-
   def emplace(self, *args: Any) -> Any:
     """
     Puts a new value of a class in the place of what the QVariant holds,
@@ -3373,17 +3362,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     return self._findInPlace(cls)
 
   @staticmethod
-  def emplaceImpl(*__, **_) -> Never:
-    """
-    Qt's 'QVariant::emplaceImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QVariant.emplaceImpl' has no cute function yet. Qt's "
-        "'QVariant::emplaceImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def fromStdVariant(value: Any) -> QVariant:
     """
     Gives a new QVariant of the value a 'std::variant' of C++ holds, as
@@ -3423,17 +3401,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if value is None:
       return QVariant()
     return QVariant.fromValue(value)
-
-  @staticmethod
-  def fromStdVariantImpl(*__, **_) -> Never:
-    """
-    Qt's 'QVariant::fromStdVariantImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QVariant.fromStdVariantImpl' has no cute function yet. Qt's "
-        "'QVariant::fromStdVariantImpl': a template: a pattern and no "
-        "single function.")
 
   @staticmethod
   def fromValue(value: Any) -> QVariant:
@@ -3545,16 +3512,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if cls in self.__number_places__:
       return self.__number_places__[cls].from_address(self.data())
     return cls._cuteInside(self.data(), self)
-
-  @staticmethod
-  def typedData(*__, **_) -> Never:
-    """
-    Qt's 'QVariant::typedData': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QVariant.typedData' has no cute function yet. Qt's "
-        "'QVariant::typedData': a template: a pattern and no single "
-        "function.")
 
   def value(self, cls: Optional[type] = None) -> Any:
     """
@@ -3790,17 +3747,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       infoSpec = """QVariant requires that the type is destructible, and
       a '%s' cannot be removed."""
       raise TypeError(' '.join((infoSpec % metaType.name()).split()))
-
-  @staticmethod
-  def verifySuitableForEmplace(*__, **_) -> Never:
-    """
-    Qt's 'QVariant::verifySuitableForEmplace': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QVariant.verifySuitableForEmplace' has no cute function yet. Qt's "
-        "'QVariant::verifySuitableForEmplace': a template: a pattern and no "
-        "single function.")
 
 
 #  Qt's 'QList<QVariant>': the list of QVariant, which 'QList[QVariant]'

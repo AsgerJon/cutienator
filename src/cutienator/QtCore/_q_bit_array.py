@@ -965,17 +965,6 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN9QBitArray8truncateEx', pos)
 
   @staticmethod
-  def bitLocation(*__, **_) -> Never:
-    """
-    Qt's 'QBitArray::bitLocation': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QBitArray.bitLocation' has no cute function yet. Qt's "
-        "'QBitArray::bitLocation': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
     - Qt's 'DataPtr &QBitArray::data_ptr()': gives 'QArrayDataPointer<char>',

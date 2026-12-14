@@ -943,17 +943,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     return view
 
   @staticmethod
-  def encodeType(*__, **_) -> Never:
-    """
-    Qt's 'QAnyStringView::encodeType': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.encodeType' has no cute function yet. Qt's "
-        "'QAnyStringView::encodeType': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def fromArray(string: object) -> QAnyStringView:
     """
     Gives a view of every letter of an array of letters, as Qt's template
@@ -1185,40 +1174,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     view = QAnyStringView._cuteOwning(made)
     view.__kept_bytes__ = (letter, latin)
     return view
-
-  @staticmethod
-  def fromCharInternal(*__, **_) -> Never:
-    """
-    Qt's 'QAnyStringView::fromCharInternal': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.fromCharInternal' has no cute function yet. Qt's "
-        "'QAnyStringView::fromCharInternal': a template: a pattern and no "
-        "single function.")
-
-  @staticmethod
-  def isAsciiOnlyCharsAtCompileTime(*__, **_) -> Never:
-    """
-    Qt's 'QAnyStringView::isAsciiOnlyCharsAtCompileTime': a template: a
-    pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.isAsciiOnlyCharsAtCompileTime' has no cute "
-        "function yet. Qt's "
-        "'QAnyStringView::isAsciiOnlyCharsAtCompileTime': a template: a "
-        "pattern and no single function.")
-
-  @staticmethod
-  def lengthHelperPointer(*__, **_) -> Never:
-    """
-    Qt's 'QAnyStringView::lengthHelperPointer': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.lengthHelperPointer' has no cute function yet. "
-        "Qt's 'QAnyStringView::lengthHelperPointer': a template: a pattern "
-        "and no single function.")
 
   def visit(self, v: Callable[[Any], Any]) -> Any:
     """

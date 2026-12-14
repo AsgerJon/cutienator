@@ -134,11 +134,11 @@ to fix' below, of each gap row in the tables after it.
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
-| P92 | fault     | Stubs for function templates Qt declares private (RitualGenerator does not look at the access) |     52 | two lines of RitualGenerator and a class run: his word |
 | P93 | unfinished | QtTaskTree: Forever, Do, Then, Else and GroupItem cannot be made of a list of items |      5 | hand work, as Group on 2026-12-14; then gcheap |
 | P94 | fault     | QAnyStringView.arg of a QStringRef gave other text, once in 37 runs |      1 | cause not found |
 
-In all: 98 gaps in 15 rows, and 22 problems (on the afternoon of
+In all: 98 gaps in 15 rows, and 21 problems (on the evening of
+2026-12-14 P92 struck, on his word; on the afternoon of
 2026-12-14 the 2 of QTaskTree out of row 6, P6, P12, P25 and P91
 struck, P93 and P94 new; earlier on 2026-12-14 the work
 on row 6: 5 of its 12 gaps out of it, P91 and P92 new; P21 struck on
@@ -584,7 +584,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   parts. To strike: a Summon of QtSensors on gcheap, and
   `tests/test_ledger_row6_set_reading.py` there, whose last test runs
   a backend written in Python.
-- P92. New 2026-12-14, found measuring row 6. 52 stubs in 25 class
+- P92. Struck 2026-12-14, the same evening, on his word "do the
+  stubs.": see the Log. As it stood: New 2026-12-14, found
+  measuring row 6. 52 stubs in 25 class
   files stand for function templates Qt declares private, its own
   inner steps, as 'QJsonObject.atImpl' and 'QString.removeIf_helper':
   names no program may call in C++ either. They are no gaps, and were
@@ -1059,6 +1061,46 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14 evening, P92 struck, on his word "do the stubs.".
+  RitualGenerator's '_createPlan', where it reads a
+  'FunctionTemplateDecl', gives a function template under 'private'
+  the reason of a plain function Qt declares private ("not a gap: Qt
+  declares it private, and cutienator covers Qt's public API alone"),
+  so ClassGenerator writes no stub for it. Not the full class run:
+  ClassGenerator over the 25 classes alone, hand work kept
+  (`tmp/keep/p92/p92_write.py`), on gcheap with the whole tree (148
+  packages, 2,193 classes): 25 class files written, 591 lines out, 9
+  in, the 52 stubs and nothing else (three class files without hand
+  work have their count written anew). It has to be the whole tree:
+  with the 6 packages read on his PC the class files of QByteArray,
+  QMetaType and QVariant lose the lists and maps other packages name.
+  Of the 25 files, 16 are byte for byte what ClassGenerator writes
+  here with the small tree. Before the change ClassGenerator wrote 6
+  of them, asked here, exactly as they were.
+  Stubs measured: 76 (128 before); the sorter's "Function Templates"
+  prints 1, the one of row 6 that only MetaTypeExpert could cover. A
+  class docstring kept by hand still counts such a function under "a
+  template", which stays true of it.
+  My mistake of the evening: to see whether any other class file
+  changes, I asked ClassGenerator on gcheap about every class file, in
+  24 programs at once. Each asks the compiler which classes C++ can
+  copy, package by package, and the machine stood still for 50 minutes
+  until I stopped it (gcheap ran 16:28 to 17:41). So this is not
+  found out: a class file without hand work, of a class with a private
+  function template that had no stub, may have its count worded anew
+  by the next class run. The class run asks the compiler once and
+  keeps the answer; a check of every class file is to be made its way.
+  No test calls the branch of RitualGenerator itself, which is tested
+  through its runs; `tests/test_ledger_p92_private_templates.py` holds
+  the outcome: no class file has a bare stub of a function template.
+  Checked on his PC, one core: the keep check says "same text True"
+  for the 25 class files; the 11 test files that named a stub or its
+  class pass; the whole suite by `bin/check_tests.py`, 185 of 185 test
+  files pass (53 skip something); the five example checks pass. Not
+  run on gcheap after the change: the suite and the test of every
+  class there; the class files changed are of 9 packages, 5 of which
+  his PC has not (QtGrpc, QtOpcUa, QtProtobuf, QtSerialBus,
+  QtTaskTree), where the change is the taking out of stubs alone.
 - 2026-12-14 afternoon, on his word "You are free to start gcheap.
   Please fix the other problems that do not require my input".
   1. Row 6, the 2 of QTaskTree, written and run (7 to 5; 98 gaps in

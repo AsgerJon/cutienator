@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QEventLoop, QThread
 else:
@@ -63,7 +63,7 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 13 functions Qt declares: 3 not a gap; 2 forbidden; 1 a template.
+  6 of the 13 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -79,9 +79,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   - Python removes the C++ QEventLoopLocker a program made when its cute
     object goes, unless Qt was handed its address. One Qt made and handed out
     is Qt's, and stays.
-  - Each name of Qt's QEventLoopLocker that has no cute function yet,
-    'visit', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,14 +226,3 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QEventLoopLocker4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def visit(*__, **_) -> Never:
-    """
-    Qt's 'QEventLoopLocker::visit': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QEventLoopLocker.visit' has no cute function yet. Qt's "
-        "'QEventLoopLocker::visit': a template: a pattern and no single "
-        "function.")

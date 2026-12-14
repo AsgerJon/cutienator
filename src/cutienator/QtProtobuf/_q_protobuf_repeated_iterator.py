@@ -272,17 +272,6 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN25QProtobufRepeatedIterator4pushEv')
 
   @staticmethod
-  def MakeImpl(*__, **_) -> Never:
-    """
-    Qt's 'QProtobufRepeatedIterator::MakeImpl': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QProtobufRepeatedIterator.MakeImpl' has no cute function yet. "
-        "Qt's 'QProtobufRepeatedIterator::MakeImpl': a template: a pattern "
-        "and no single function.")
-
-  @staticmethod
   def fromHash(hash: object) -> QProtobufRepeatedIterator:
     """
     Gives an iterator over a QHash, by which Qt's serializers read and fill

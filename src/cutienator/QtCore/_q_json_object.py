@@ -2545,27 +2545,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "x.value(key). The road is in the docstring.")
 
   @staticmethod
-  def atImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::atImpl': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.atImpl' has no cute function yet. Qt's "
-        "'QJsonObject::atImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def constFindImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::constFindImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.constFindImpl' has no cute function yet. Qt's "
-        "'QJsonObject::constFindImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def constKeyValueBegin(*__, **_) -> Never:
     """
     Qt's 'const_key_value_iterator QJsonObject::constKeyValueBegin() const':
@@ -2630,50 +2609,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "QKeyValueIterator, which has no cute class: Python goes through "
         "the keys with a for loop over x and reads each value with "
         "x.value(key). The road is in the docstring.")
-
-  @staticmethod
-  def containsImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::containsImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.containsImpl' has no cute function yet. Qt's "
-        "'QJsonObject::containsImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def findImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::findImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.findImpl' has no cute function yet. Qt's "
-        "'QJsonObject::findImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def insertAt(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::insertAt': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.insertAt' has no cute function yet. Qt's "
-        "'QJsonObject::insertAt': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def insertImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::insertImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.insertImpl' has no cute function yet. Qt's "
-        "'QJsonObject::insertImpl': a template: a pattern and no single "
-        "function.")
 
   @staticmethod
   def keyValueBegin(*__, **_) -> Never:
@@ -2748,36 +2683,3 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "QKeyValueIterator, which has no cute class: Python goes through "
         "the keys with a for loop over x and reads each value with "
         "x.value(key). The road is in the docstring.")
-
-  @staticmethod
-  def removeImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::removeImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.removeImpl' has no cute function yet. Qt's "
-        "'QJsonObject::removeImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def takeImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::takeImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.takeImpl' has no cute function yet. Qt's "
-        "'QJsonObject::takeImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def valueImpl(*__, **_) -> Never:
-    """
-    Qt's 'QJsonObject::valueImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.valueImpl' has no cute function yet. Qt's "
-        "'QJsonObject::valueImpl': a template: a pattern and no single "
-        "function.")

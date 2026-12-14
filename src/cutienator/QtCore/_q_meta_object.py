@@ -2887,17 +2887,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def invokeMethodCallableHelper(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a pattern and
-    no single function.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.invokeMethodCallableHelper' has no cute function yet. "
-        "Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a "
-        "pattern and no single function.")
-
-  @staticmethod
   @overload(type)
   def staticMetaObject(cls: type) -> QMetaObject:
     """

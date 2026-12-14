@@ -648,14 +648,3 @@ class QTaskTree(QObject):
         ritual, lambda key: handler(objectOf(key)), None,
         (None, ctypes.c_void_p), self.uglySide.getAddress(),
         self._valueOf(storage))
-
-  @staticmethod
-  def wrapHandler(*__, **_) -> Never:
-    """
-    Qt's 'QtTaskTree::QTaskTree::wrapHandler': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.QTaskTree.wrapHandler' has no cute function yet. Qt's "
-        "'QtTaskTree::QTaskTree::wrapHandler': a template: a pattern and no "
-        "single function.")

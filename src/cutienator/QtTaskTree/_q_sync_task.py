@@ -272,14 +272,3 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def wrapHandler(*__, **_) -> Never:
-    """
-    Qt's 'QtTaskTree::QSyncTask::wrapHandler': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.QSyncTask.wrapHandler' has no cute function yet. Qt's "
-        "'QtTaskTree::QSyncTask::wrapHandler': a template: a pattern and no "
-        "single function.")

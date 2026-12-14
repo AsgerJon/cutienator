@@ -1305,6 +1305,12 @@ class RitualGenerator:
           infoSpec = """not a gap: a template moc writes for the
           meta-object's own workings, or Qt declares for the compiler to
           check something, and nobody calls it"""
+        elif access == 'private':
+          #  As a plain function Qt declares private; see '_findReason'.
+          #  A function template is no function Qt calls itself, so none
+          #  of them is one a class of a program writes anew.
+          infoSpec = """not a gap: Qt declares it private, and cutienator
+          covers Qt's public API alone"""
         reason = ' '.join(infoSpec.split())
         unwritten.append((self._showTemplate(member), reason))
         continue

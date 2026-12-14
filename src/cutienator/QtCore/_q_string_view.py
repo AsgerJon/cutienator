@@ -2342,10 +2342,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     from . import QChar
     return QChar._cuteOwning(address)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def __copy__(self) -> QStringView:
     """
     Gives a new QStringView of the same letters, where they are, as C++
@@ -2365,6 +2361,10 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """Gives a new QStringView of letters of its own, the same text: it
     reads nothing this one reads. Written by hand on 2026-12-14."""
     return QStringView(str(self))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload()
   def __init__(self) -> None:
@@ -2598,17 +2598,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'QStringView::arg', self, args)
 
   @staticmethod
-  def castHelper(*__, **_) -> Never:
-    """
-    Qt's 'QStringView::castHelper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QStringView.castHelper' has no cute function yet. Qt's "
-        "'QStringView::castHelper': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QStringView::crbegin() const': gives
@@ -2727,17 +2716,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     view = QStringView._cuteOwning(made)
     view.__kept_bytes__ = (keeper,)
     return view
-
-  @staticmethod
-  def lengthHelperPointer(*__, **_) -> Never:
-    """
-    Qt's 'QStringView::lengthHelperPointer': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QStringView.lengthHelperPointer' has no cute function yet. Qt's "
-        "'QStringView::lengthHelperPointer': a template: a pattern and no "
-        "single function.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

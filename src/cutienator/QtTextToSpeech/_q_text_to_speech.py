@@ -1402,14 +1402,3 @@ class QTextToSpeech(QObject):
         raise TypeError(' '.join((infoSpec % (taker, kind)).split()))
       kinds.append(kind)
     return kinds
-
-  @staticmethod
-  def voiceMatches(*__, **_) -> Never:
-    """
-    Qt's 'QTextToSpeech::voiceMatches': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QTextToSpeech.voiceMatches' has no cute function yet. Qt's "
-        "'QTextToSpeech::voiceMatches': a template: a pattern and no single "
-        "function.")

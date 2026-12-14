@@ -6756,17 +6756,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     given at place %d."""
     raise TypeError(' '.join((infoSpec % (cls.__name__, index)).split()))
 
-  @staticmethod
-  def assign_helper_char8(*__, **_) -> Never:
-    """
-    Qt's 'QString::assign_helper_char8': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QString.assign_helper_char8' has no cute function yet. Qt's "
-        "'QString::assign_helper_char8': a template: a pattern and no "
-        "single function.")
-
   def crbegin(self) -> const_reverse_iterator:
     """
     Calls Qt's 'const_reverse_iterator QString::crbegin() const': an
@@ -7089,17 +7078,6 @@ class QString(CuteMixin, metaclass=MetaCute):
       raise raised[0]
     return Rituals.takeText(self._valueOf(self))
 
-  @staticmethod
-  def removeIf_helper(*__, **_) -> Never:
-    """
-    Qt's 'QString::removeIf_helper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QString.removeIf_helper' has no cute function yet. Qt's "
-        "'QString::removeIf_helper': a template: a pattern and no single "
-        "function.")
-
   def rend(self) -> const_reverse_iterator:
     """
     Calls Qt's 'const_reverse_iterator QString::rend() const': an
@@ -7127,17 +7105,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  The iterator reads this QString as long as it lives.
     iterator._standOn(self)
     return iterator
-
-  @staticmethod
-  def toIntegral_helper(*__, **_) -> Never:
-    """
-    Qt's 'QString::toIntegral_helper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QString.toIntegral_helper' has no cute function yet. Qt's "
-        "'QString::toIntegral_helper': a template: a pattern and no single "
-        "function.")
 
   def toStdString(self) -> bytes:
     """

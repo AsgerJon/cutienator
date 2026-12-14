@@ -2293,17 +2293,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         QMetaType.__converter_functions__, number, source, target)
 
   @staticmethod
-  def registerConverterImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaType::registerConverterImpl': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QMetaType.registerConverterImpl' has no cute function yet. Qt's "
-        "'QMetaType::registerConverterImpl': a template: a pattern and no "
-        "single function.")
-
-  @staticmethod
   @overload(builtins.type, builtins.type, object)
   def registerMutableView(
       fromClass: type,
@@ -2573,17 +2562,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     '_heldFunctionFor'. Written by hand on 2026-12-12."""
     return QMetaType._heldFunctionFor(
         QMetaType.__mutable_view_functions__, number, source, target)
-
-  @staticmethod
-  def registerMutableViewImpl(*__, **_) -> Never:
-    """
-    Qt's 'QMetaType::registerMutableViewImpl': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QMetaType.registerMutableViewImpl' has no cute function yet. Qt's "
-        "'QMetaType::registerMutableViewImpl': a template: a pattern and no "
-        "single function.")
 
   @staticmethod
   @overload(object, THIS)

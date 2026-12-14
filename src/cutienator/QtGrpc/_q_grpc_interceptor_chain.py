@@ -474,17 +474,6 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
       return drop
     return 0 if back is None else back
 
-  @staticmethod
-  def addHelper(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcInterceptorChain::addHelper': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.addHelper' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::addHelper': a template: a pattern and no "
-        "single function.")
-
   def capabilities(self) -> QtGrpc.InterceptorCapabilities:
     """
     Calls Qt's 'QtGrpc::InterceptorCapabilities
@@ -629,14 +618,3 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     #  here, so that this chain lets go of it now.
     other.clear()
     return True
-
-  @staticmethod
-  def setHelper(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcInterceptorChain::setHelper': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.setHelper' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::setHelper': a template: a pattern and no "
-        "single function.")

@@ -442,18 +442,6 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
       raise LookupError(infoSpec % (ritual, key))
     return kind._cuteOwning(address), success.value
 
-  @staticmethod
-  def decodeValueArrayOrScalar(*__, **_) -> Never:
-    """
-    Qt's 'QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar': a template: a
-    pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QOpcUaBinaryDataEncoding.decodeValueArrayOrScalar' has no cute "
-        "function yet. Qt's "
-        "'QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar': a template: "
-        "a pattern and no single function.")
-
   @overload(object)
   @overload(object, object)
   @overload(object, object, object)
@@ -962,26 +950,3 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     if not isinstance(src, made):
       raise refusal
     return CuteMixin._valueOf(src), src
-
-  @staticmethod
-  def encodeValueArrayOrScalar(*__, **_) -> Never:
-    """
-    Qt's 'QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar': a template: a
-    pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QOpcUaBinaryDataEncoding.encodeValueArrayOrScalar' has no cute "
-        "function yet. Qt's "
-        "'QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar': a template: "
-        "a pattern and no single function.")
-
-  @staticmethod
-  def upperBound(*__, **_) -> Never:
-    """
-    Qt's 'QOpcUaBinaryDataEncoding::upperBound': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QOpcUaBinaryDataEncoding.upperBound' has no cute function yet. "
-        "Qt's 'QOpcUaBinaryDataEncoding::upperBound': a template: a pattern "
-        "and no single function.")

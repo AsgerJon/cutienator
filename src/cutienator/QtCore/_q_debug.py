@@ -1019,39 +1019,6 @@ class QDebug(QIODeviceBase):
     return held, target, place
 
   @staticmethod
-  def putTupleLike(*__, **_) -> Never:
-    """
-    Qt's 'QDebug::putTupleLike': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QDebug.putTupleLike' has no cute function yet. Qt's "
-        "'QDebug::putTupleLike': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def putTupleLikeImpl(*__, **_) -> Never:
-    """
-    Qt's 'QDebug::putTupleLikeImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QDebug.putTupleLikeImpl' has no cute function yet. Qt's "
-        "'QDebug::putTupleLikeImpl': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def streamTypeErased(*__, **_) -> Never:
-    """
-    Qt's 'QDebug::streamTypeErased': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QDebug.streamTypeErased' has no cute function yet. Qt's "
-        "'QDebug::streamTypeErased': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def toBytes(object: Any) -> QByteArray:
     """
     Gives a value as the bytes QDebug writes for it, the text in UTF-8, as
