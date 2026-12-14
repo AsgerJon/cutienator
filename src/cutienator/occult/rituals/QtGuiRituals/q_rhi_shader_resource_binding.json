@@ -58,6 +58,9 @@
     ],
     "ritual_cute_rhi_binding_textures": [
       "address", "int", "int", "int", "address"
+    ],
+    "ritual_cute_rhi_binding_serialize_layout_description": [
+      "address", "address", "int"
     ]
   }
 }

@@ -1,0 +1,23 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTextureUploadEntry, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_upload_entry_new": ["address"],
+    "ritual_cute_rhi_upload_entry_new_of": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_rhi_upload_entry_copy": ["address", "address"],
+    "ritual_cute_rhi_upload_entry_drop": ["nothing", "address"],
+    "ritual_cute_rhi_upload_entry_layer": ["int", "address"],
+    "ritual_cute_rhi_upload_entry_set_layer": ["nothing", "address", "int"],
+    "ritual_cute_rhi_upload_entry_level": ["int", "address"],
+    "ritual_cute_rhi_upload_entry_set_level": ["nothing", "address", "int"],
+    "ritual_cute_rhi_upload_entry_description": ["address", "address"],
+    "ritual_cute_rhi_upload_entry_set_description": [
+      "nothing", "address", "address"
+    ]
+  }
+}

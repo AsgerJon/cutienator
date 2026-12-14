@@ -97,6 +97,10 @@ __all__ = (
     'QRhiShaderResourceBindings',
     'QRhiRenderPassDescriptor',
     'QRhiGraphicsPipeline',
+    'QRhiTextureSubresourceUploadDescription',
+    'QRhiTextureUploadEntry',
+    'QRhiTextureUploadDescription',
+    'QRhiTextureCopyDescription',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -344,6 +348,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_shader_resource_bindings import QRhiShaderResourceBindings
   from ._q_rhi_render_pass_descriptor import QRhiRenderPassDescriptor
   from ._q_rhi_graphics_pipeline import QRhiGraphicsPipeline
+  from ._q_rhi_texture_subresource_upload_description import (
+      QRhiTextureSubresourceUploadDescription)
+  from ._q_rhi_texture_upload_entry import QRhiTextureUploadEntry
+  from ._q_rhi_texture_upload_description import (
+      QRhiTextureUploadDescription)
+  from ._q_rhi_texture_copy_description import QRhiTextureCopyDescription
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -597,6 +607,11 @@ else:
       'QRhiShaderResourceBindings': '_q_rhi_shader_resource_bindings',
       'QRhiRenderPassDescriptor': '_q_rhi_render_pass_descriptor',
       'QRhiGraphicsPipeline': '_q_rhi_graphics_pipeline',
+      'QRhiTextureSubresourceUploadDescription':
+          '_q_rhi_texture_subresource_upload_description',
+      'QRhiTextureUploadEntry': '_q_rhi_texture_upload_entry',
+      'QRhiTextureUploadDescription': '_q_rhi_texture_upload_description',
+      'QRhiTextureCopyDescription': '_q_rhi_texture_copy_description',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

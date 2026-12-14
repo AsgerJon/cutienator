@@ -128,3 +128,24 @@ void ritual_cute_rhi_batch_upload_static_buffer_memory(
     const void *data) {
   self->uploadStaticBuffer(buf, data);
 }
+
+//  void QRhiResourceUpdateBatch::uploadTexture(QRhiTexture *tex, const
+//      QRhiTextureUploadDescription &desc)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_batch_upload_texture_description(
+    QRhiResourceUpdateBatch *self,
+    QRhiTexture *tex,
+    const QRhiTextureUploadDescription *desc) {
+  self->uploadTexture(tex, *desc);
+}
+
+//  void QRhiResourceUpdateBatch::copyTexture(QRhiTexture *dst, QRhiTexture
+//      *src, const QRhiTextureCopyDescription &desc)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_batch_copy_texture_description(
+    QRhiResourceUpdateBatch *self,
+    QRhiTexture *dst,
+    QRhiTexture *src,
+    const QRhiTextureCopyDescription *desc) {
+  self->copyTexture(dst, src, *desc);
+}

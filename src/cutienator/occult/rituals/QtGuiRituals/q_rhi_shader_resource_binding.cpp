@@ -5,6 +5,9 @@
 //  'QRhiShaderResourceBindings::setBindings'. The dev tooling writes no
 //  ritual file for a class of that folder.
 #include <QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qvarlengtharray.h>
+#include <iterator>
 
 //  QRhiShaderResourceBinding::QRhiShaderResourceBinding()
 extern "C" Q_DECL_EXPORT
@@ -320,4 +323,28 @@ QRhiShaderResourceBinding *ritual_cute_rhi_binding_textures(
           binding,
           QRhiShaderResourceBinding::StageFlags::fromInt(stage),
           count, tex));
+}
+
+//  template<typename Output> static void
+//      QRhiShaderResourceBinding::serializeLayoutDescription(const
+//      QRhiShaderResourceBinding *first, const QRhiShaderResourceBinding
+//      *last, Output dst)
+//  Python hands the addresses of 'count' bindings in an array. Qt reads
+//  bindings that lie one after the other, so a copy of each goes into
+//  such a row first. Qt writes four numbers for each into the new list,
+//  which Python owns.
+extern "C" Q_DECL_EXPORT
+QList<quint32> *ritual_cute_rhi_binding_serialize_layout_description(
+    const QRhiShaderResourceBinding *const *list,
+    int count) {
+  QVarLengthArray<QRhiShaderResourceBinding, 12> bindings;
+  bindings.reserve(count);
+  for (int i = 0; i < count; ++i)
+    bindings.append(*list[i]);
+  QList<quint32> *numbers = new QList<quint32>();
+  numbers->reserve(qsizetype(count)
+      * QRhiShaderResourceBinding::LAYOUT_DESC_ENTRIES_PER_BINDING);
+  QRhiShaderResourceBinding::serializeLayoutDescription(
+      bindings.cbegin(), bindings.cend(), std::back_inserter(*numbers));
+  return numbers;
 }

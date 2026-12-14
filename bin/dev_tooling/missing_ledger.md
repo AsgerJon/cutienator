@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 35 classes written (10 of them structs inside QRhiGraphicsPipeline, QShaderDescription and QShader), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 39 classes written (10 of them structs inside QRhiGraphicsPipeline, QShaderDescription and QShader), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 23:35 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 00:25 on
+2026-12-15 the four classes that describe an upload into a texture and
+a copy between textures written, under P95, with 'uploadTexture' and
+'copyTexture' taking them and 'serializeLayoutDescription', no count
+changed; at about 23:35 on
 2026-12-14 the nine functions of QShader for what 'qsb' notes for the
 backends written, under P95, with the two structs inside QShader and
 'QMap[int, int]' of QtCore, no count changed; at about 23:00 on
@@ -648,16 +652,21 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'NativeShaderInfo'), each a class inside the cute class, Qt's
   'swap', and 'QMap[int, int]' of QtCore, which the second struct
   holds. Every function Qt's QShader has is there (see the Log).
+  Written 2026-12-15, at about 00:25: the four value classes that
+  describe an upload into a texture and a copy between textures
+  (QRhiTextureSubresourceUploadDescription, QRhiTextureUploadEntry,
+  QRhiTextureUploadDescription, QRhiTextureCopyDescription),
+  'uploadTexture' and 'copyTexture' of QRhiResourceUpdateBatch
+  taking them, and 'serializeLayoutDescription' of
+  QRhiShaderResourceBinding with its number
+  'LAYOUT_DESC_ENTRIES_PER_BINDING' (see the Log).
   Not there yet, known so far. Inside the classes written:
-  'serializeLayoutDescription' of
-  QRhiShaderResourceBinding, a function template over a range of
-  bindings ('QRhiShaderResourceBindings.serializedLayoutDescription'
-  gives the same numbers of a set that is made); 'nativeBuffer',
-  'nativeTexture' and their like.
+  'nativeBuffer' of QRhiBuffer, and 'nativeTexture', 'createFrom' and
+  the four functions of a view format of QRhiTexture, each on a
+  struct Qt writes inside the class.
   Further:
   QRhiReadbackResult, which 'readBackBuffer' and 'readBackTexture'
-  fill; QRhiTextureUploadDescription and QRhiTextureCopyDescription
-  of QRhiResourceUpdateBatch;
+  fill;
   QRhiRenderBuffer, which QRhiWidget and QQuickRhiItemRenderer hand
   out ('msaaColorBuffer', 'depthStencilBuffer'); QRhiSwapChain, with
   'QQuickWindow.swapChain'; QRhiTextureRenderTarget and its
@@ -1177,6 +1186,43 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 00:25, on his "carry on" after a compaction: a
+  program uploads pixels into a part of a texture and copies a part
+  of one texture into another. Written by hand, whole, four value
+  classes of QtGui a program makes, each with its ritual file:
+  QRhiTextureSubresourceUploadDescription (the pixels for one level
+  of one layer, a QImage or bytes, with where they go and which part
+  is taken; 18 rituals; where C++ takes an address and a number of
+  bytes, Python takes any object with the buffer protocol, of which
+  Qt copies the bytes at once), QRhiTextureUploadEntry (a layer, a
+  level and the pixels; 10 rituals), QRhiTextureUploadDescription
+  (the entries of one upload, made of one entry or of a list of
+  Python; 'setEntries', 'entryAt', 'entryCount'; 7 rituals) and
+  QRhiTextureCopyDescription (which part of which layer and level
+  goes where; 17 rituals). In the class file of
+  QRhiResourceUpdateBatch: 'uploadTexture' taking a
+  QRhiTextureUploadDescription and 'copyTexture' taking a
+  QRhiTextureCopyDescription (2 rituals), beside the forms that were
+  there. In the class file of QRhiShaderResourceBinding:
+  'serializeLayoutDescription', Qt's function template over a row of
+  bindings, which takes a list of Python and gives the numbers as a
+  new QList['quint32'] (1 ritual), and the number
+  'LAYOUT_DESC_ENTRIES_PER_BINDING'. The package of QtGui lists the
+  four classes in its three places. 13 by_hand lines.
+  `tests/test_ledger_eldritch_texture_upload.py` (12 tests): every
+  member read and set, wrong values refused before C++, copies of
+  their own, the numbers of a layout held against those an object
+  made with the same bindings gives, and a renderer of a class of
+  Python that uploads by descriptions and copies by a description
+  inside a frame of Qt Quick on the Null backend. Checked on his PC,
+  one core: Summon of QtGui OK (282 ritual files, 55 rituals more,
+  none fewer); keep check "same text True" for the six class files;
+  the suite, 198 of 198 test files pass (54 skip something), 6m41s;
+  the five example checks. Not checked: where the pixels land (no
+  class reads a texture back yet: QRhiReadbackResult is the next),
+  macOS and Windows. The ritual files and class files were laid out
+  by scripts of typed texts (`tmp/keep/eldritch/upload/`).
 
 - 2026-12-14, at about 23:35, on his "carry on" after a compaction: a
   program reads and writes what Qt's tool 'qsb' notes about one form

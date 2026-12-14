@@ -1,0 +1,44 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTextureCopyDescription, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_copy_description_new": ["address"],
+    "ritual_cute_rhi_copy_description_copy": ["address", "address"],
+    "ritual_cute_rhi_copy_description_drop": ["nothing", "address"],
+    "ritual_cute_rhi_copy_description_pixel_size": ["address", "address"],
+    "ritual_cute_rhi_copy_description_set_pixel_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_copy_description_source_layer": ["int", "address"],
+    "ritual_cute_rhi_copy_description_set_source_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_copy_description_source_level": ["int", "address"],
+    "ritual_cute_rhi_copy_description_set_source_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_copy_description_source_top_left": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_copy_description_set_source_top_left": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_copy_description_destination_layer": ["int", "address"],
+    "ritual_cute_rhi_copy_description_set_destination_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_copy_description_destination_level": ["int", "address"],
+    "ritual_cute_rhi_copy_description_set_destination_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_copy_description_destination_top_left": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_copy_description_set_destination_top_left": [
+      "nothing", "address", "address"
+    ]
+  }
+}

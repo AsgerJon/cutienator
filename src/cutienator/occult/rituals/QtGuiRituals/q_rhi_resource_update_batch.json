@@ -33,6 +33,12 @@
     ],
     "ritual_cute_rhi_batch_upload_static_buffer_memory": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_batch_upload_texture_description": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_batch_copy_texture_description": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

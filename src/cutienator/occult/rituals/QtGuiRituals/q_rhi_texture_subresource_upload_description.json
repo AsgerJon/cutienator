@@ -1,0 +1,49 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTextureSubresourceUploadDescription, a value class a program",
+    "makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_subresource_upload_new": ["address"],
+    "ritual_cute_rhi_subresource_upload_new_of_image": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_new_of_memory": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_subresource_upload_new_of_data": ["address", "address"],
+    "ritual_cute_rhi_subresource_upload_copy": ["address", "address"],
+    "ritual_cute_rhi_subresource_upload_drop": ["nothing", "address"],
+    "ritual_cute_rhi_subresource_upload_image": ["address", "address"],
+    "ritual_cute_rhi_subresource_upload_set_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_data": ["address", "address"],
+    "ritual_cute_rhi_subresource_upload_set_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_data_stride": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_set_data_stride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_subresource_upload_destination_top_left": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_set_destination_top_left": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_source_size": ["address", "address"],
+    "ritual_cute_rhi_subresource_upload_set_source_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_source_top_left": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_subresource_upload_set_source_top_left": [
+      "nothing", "address", "address"
+    ]
+  }
+}

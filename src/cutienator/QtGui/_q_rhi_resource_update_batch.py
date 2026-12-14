@@ -27,6 +27,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 QImage = WAIT['QImage']
 QRhiBuffer = WAIT['QRhiBuffer']
 QRhiTexture = WAIT['QRhiTexture']
+QRhiTextureCopyDescription = WAIT['QRhiTextureCopyDescription']
+QRhiTextureUploadDescription = WAIT['QRhiTextureUploadDescription']
 
 
 class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
@@ -45,8 +47,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   -----------
 
   'release', 'merge', 'hasOptimalCapacity', 'updateDynamicBuffer',
-  'uploadStaticBuffer', 'uploadTexture' (of a QImage), 'copyTexture' (the
-  whole of the first level) and 'generateMips'.
+  'uploadStaticBuffer', 'uploadTexture', 'copyTexture' and
+  'generateMips'.
 
   What to expect
   --------------
@@ -61,11 +63,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   What is left out, and why
   -------------------------
 
-  - Qt's 'readBackBuffer': takes a QRhiReadbackResult, a class
-    cutienator does not have yet.
-  - Qt's 'uploadTexture' taking a QRhiTextureUploadDescription,
-    'copyTexture' taking a QRhiTextureCopyDescription and
-    'readBackTexture': classes cutienator does not have yet.
+  - Qt's 'readBackBuffer' and 'readBackTexture': each takes a
+    QRhiReadbackResult, a class cutienator does not have yet.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,6 +442,34 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
         'ritual_cute_rhi_batch_upload_texture_image',
         self._addressOf(tex), self._valueOf(image))
 
+  @overload(QRhiTexture, QRhiTextureUploadDescription)
+  def uploadTexture(
+      self,
+      tex: QRhiTexture,
+      desc: QRhiTextureUploadDescription,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::uploadTexture(QRhiTexture
+    *tex, const QRhiTextureUploadDescription &desc)': when a pass takes
+    the batch, the pixels of each entry of 'desc' go to its layer and
+    level of 'tex'.
+
+    Parameters
+    ----------
+
+    tex : QRhiTexture
+      Passed on as the address of its C++ object.
+
+    desc : QRhiTextureUploadDescription
+      Passed on as a value: Qt copies the C++ object, which stays
+      Python's own.
+    """
+    #  void QRhiResourceUpdateBatch::uploadTexture(QRhiTexture *tex, const
+    #      QRhiTextureUploadDescription &desc)
+    self.uglySide.call(
+        'ritual_cute_rhi_batch_upload_texture_description',
+        self._addressOf(tex), self._valueOf(desc))
+
   @overload(QRhiTexture, QRhiTexture)
   def copyTexture(self, dst: QRhiTexture, src: QRhiTexture) -> None:
     """
@@ -456,6 +483,38 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_batch_copy_texture',
         self._addressOf(dst), self._addressOf(src))
+
+  @overload(QRhiTexture, QRhiTexture, QRhiTextureCopyDescription)
+  def copyTexture(
+      self,
+      dst: QRhiTexture,
+      src: QRhiTexture,
+      desc: QRhiTextureCopyDescription,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::copyTexture(QRhiTexture
+    *dst, QRhiTexture *src, const QRhiTextureCopyDescription &desc)':
+    when a pass takes the batch, the pixels 'desc' names of 'src' go to
+    where it says in 'dst'.
+
+    Parameters
+    ----------
+
+    dst : QRhiTexture
+      Passed on as the address of its C++ object.
+
+    src : QRhiTexture
+      Passed on as the address of its C++ object.
+
+    desc : QRhiTextureCopyDescription
+      Passed on as a value: Qt copies the C++ object, which stays
+      Python's own.
+    """
+    #  void QRhiResourceUpdateBatch::copyTexture(QRhiTexture *dst,
+    #      QRhiTexture *src, const QRhiTextureCopyDescription &desc)
+    self.uglySide.call(
+        'ritual_cute_rhi_batch_copy_texture_description',
+        self._addressOf(dst), self._addressOf(src), self._valueOf(desc))
 
   @overload(QRhiTexture)
   def generateMips(self, tex: QRhiTexture) -> None:

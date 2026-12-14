@@ -19,6 +19,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiBuffer, QRhiSampler, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,9 +47,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   'uniformBuffer', 'uniformBufferWithDynamicOffset', 'sampledTexture',
   'sampledTextures', 'texture', 'textures', 'sampler', 'imageLoad',
   'imageStore', 'imageLoadStore', 'bufferLoad', 'bufferStore',
-  'bufferLoadStore', 'isLayoutCompatible', '__eq__' and '__ne__', and
-  the enumerating classes 'Type' and 'StageFlag'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'bufferLoadStore', 'serializeLayoutDescription',
+  'isLayoutCompatible', '__eq__' and '__ne__', the number
+  'LAYOUT_DESC_ENTRIES_PER_BINDING', and the enumerating classes 'Type'
+  and 'StageFlag'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What to expect
   --------------
@@ -70,6 +73,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     list of textures. Qt takes from 1 to 16 elements, one for each
     element of the shader's array; any other number is refused with
     'ValueError'.
+  - 'serializeLayoutDescription' takes a list of Python of bindings,
+    where C++ takes the addresses of the first of a row of them and of
+    the end of the row, and something to write to. It gives the numbers
+    as a new QList['quint32']: four for each binding, as
+    'LAYOUT_DESC_ENTRIES_PER_BINDING' says.
 
   What is left out, and why
   -------------------------
@@ -526,6 +534,61 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         'ritual_cute_rhi_binding_buffer_load_store_range', binding,
         stage.value, CuteMixin._addressOf(buf), offset, size)
 
+  @staticmethod
+  @overload(list)
+  def serializeLayoutDescription(
+      bindings: List[QRhiShaderResourceBinding],
+  ) -> QList['quint32']:
+    """
+    Calls Qt's 'template<typename Output> static void
+    QRhiShaderResourceBinding::serializeLayoutDescription(const
+    QRhiShaderResourceBinding *first, const QRhiShaderResourceBinding
+    *last, Output dst)': the numbers that describe the layout of a list
+    of bindings, four for each: its binding point, its stages, its type
+    and the size of its array. Two lists give the same numbers exactly
+    when each binding of one is layout compatible with the binding at
+    its place in the other.
+    'QRhiShaderResourceBindings.serializedLayoutDescription' gives the
+    same numbers for an object made with these bindings.
+
+    Parameters
+    ----------
+
+    bindings : List[QRhiShaderResourceBinding]
+      A list of Python, where C++ takes the addresses of the first of a
+      row of bindings and of the end of the row. Qt reads a copy of
+      each element, which stays Python's own.
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list of the numbers, where C++ takes something to
+      write them to. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      An element is no QRhiShaderResourceBinding. Nothing reaches C++
+      then.
+    """
+    #  template<typename Output> static void
+    #      QRhiShaderResourceBinding::serializeLayoutDescription(const
+    #      QRhiShaderResourceBinding *first, const
+    #      QRhiShaderResourceBinding *last, Output dst)
+    addresses = []
+    for item in bindings:
+      if not isinstance(item, QRhiShaderResourceBinding):
+        raise TypeException('binding', item, QRhiShaderResourceBinding)
+      addresses.append(CuteMixin._valueOf(item))
+    #  Held by a name until the ritual has run.
+    held = (ctypes.c_void_p * len(addresses))(*addresses)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_binding_serialize_layout_description',
+        ctypes.addressof(held), len(held))
+    return QList['quint32']._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,6 +601,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   #  this a value class: Python owns every C++ object behind a cute one,
   #  and removes it by this ritual.
   __delete_ritual__ = 'ritual_cute_rhi_binding_drop'
+
+  #  Qt's 'static constexpr int
+  #  QRhiShaderResourceBinding::LAYOUT_DESC_ENTRIES_PER_BINDING': how
+  #  many numbers 'serializeLayoutDescription' gives for one binding.
+  LAYOUT_DESC_ENTRIES_PER_BINDING = 4
 
   #  Fallback Variables
 
