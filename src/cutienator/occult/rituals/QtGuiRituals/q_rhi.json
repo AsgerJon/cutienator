@@ -1,0 +1,50 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of QRhi,",
+    "an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_create_null": ["address", "int"],
+    "ritual_cute_rhi_drop": ["nothing", "address"],
+    "ritual_cute_rhi_backend": ["int", "address"],
+    "ritual_cute_rhi_backend_name": ["chars", "address"],
+    "ritual_cute_rhi_backend_name_of": ["chars", "int"],
+    "ritual_cute_rhi_thread": ["address", "address"],
+    "ritual_cute_rhi_new_texture": [
+      "address", "address", "int", "address", "int", "int"
+    ],
+    "ritual_cute_rhi_new_texture_3d": [
+      "address", "address", "int", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_rhi_new_texture_array": [
+      "address", "address", "int", "int", "address", "int", "int"
+    ],
+    "ritual_cute_rhi_is_recording_frame": ["bool", "address"],
+    "ritual_cute_rhi_current_frame_slot": ["int", "address"],
+    "ritual_cute_rhi_finish": ["int", "address"],
+    "ritual_cute_rhi_next_resource_update_batch": ["address", "address"],
+    "ritual_cute_rhi_supported_sample_counts": ["address", "address"],
+    "ritual_cute_rhi_ubuf_alignment": ["int", "address"],
+    "ritual_cute_rhi_ubuf_aligned": ["int", "address", "int"],
+    "ritual_cute_rhi_mip_levels_for_size": ["int", "address"],
+    "ritual_cute_rhi_size_for_mip_level": ["address", "int", "address"],
+    "ritual_cute_rhi_is_y_up_in_framebuffer": ["bool", "address"],
+    "ritual_cute_rhi_is_y_up_in_ndc": ["bool", "address"],
+    "ritual_cute_rhi_is_clip_depth_zero_to_one": ["bool", "address"],
+    "ritual_cute_rhi_clip_space_corr_matrix": ["address", "address"],
+    "ritual_cute_rhi_is_texture_format_supported": [
+      "bool", "address", "int", "int"
+    ],
+    "ritual_cute_rhi_is_feature_supported": ["bool", "address", "int"],
+    "ritual_cute_rhi_resource_limit": ["int", "address", "int"],
+    "ritual_cute_rhi_make_thread_local_native_context_current": [
+      "bool", "address"
+    ],
+    "ritual_cute_rhi_release_cached_resources": ["nothing", "address"],
+    "ritual_cute_rhi_is_device_lost": ["bool", "address"],
+    "ritual_cute_rhi_pipeline_cache_data": ["address", "address"],
+    "ritual_cute_rhi_set_pipeline_cache_data": [
+      "nothing", "address", "address"
+    ]
+  }
+}

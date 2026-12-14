@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qsurface.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qsurface.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_surface_surface_handle added, for QSurface.surfaceHandle,
+//  which gives a QPlatformSurface, an eldritch class. Kept as it is when
+//  the generator runs again.
 #include <QtGui/qsurface.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
@@ -161,6 +164,14 @@ void ritual_set_8QSurface10m_reserved(
 extern "C" Q_DECL_EXPORT
 bool ritual_take_QSurface(QSurface *self, const char *key, void *call) {
   return static_cast<CuteQSurface *>(self)->take(key, call);
+}
+
+//  QPlatformSurface *QSurface::surfaceHandle() const
+//  Added by hand on 2026-12-14: QPlatformSurface is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformSurface *ritual_cute_surface_surface_handle(const QSurface *self) {
+  return self->surfaceHandle();
 }
 
 //  the QMetaType of QSurface, as QMetaType::fromType gives it

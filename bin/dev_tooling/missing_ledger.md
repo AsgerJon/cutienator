@@ -102,7 +102,7 @@ to fix' below, of each gap row in the tables after it.
 |-----|-----------|-------------------------------------------------------------|-------:|-------|
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
-| 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | looked through 2026-12-14 (see the Log): none to write now; 5 deferred with P89, 6 deferred as niche (4 of the Wayland surfaces, 2 of QWebViewSettings), 4 name classes Qt keeps out of its public API |
+| 16  | gap       | Functions Qt calls that Python cannot take over             |     11 | 4 written 2026-12-14 with the eldritch classes they need ('QSurface.surfaceHandle', 3 of QSGTexture); left: 5 deferred with P89, 6 deferred as niche (4 of the Wayland surfaces, 2 of QWebViewSettings) |
 | 6   | gap       | Function Templates                                          |      5 | 4 deferred (QtProtobuf 1, QtRemoteObjects 3); 1 a change to RitualGenerator's MetaTypeExpert; the 2 of QTaskTree written 2026-12-14 |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
 | 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
@@ -126,6 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 5 written; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -135,7 +136,8 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 98 gaps in 15 rows, and 19 problems (later on the evening
+In all: 94 gaps in 15 rows, and 20 problems (late on the evening of
+2026-12-14 four gaps of row 16 written, P95 new; later on the evening
 of 2026-12-14 P93 and P94 struck; on the evening of
 2026-12-14 P92 struck, on his word; on the afternoon of
 2026-12-14 the 2 of QTaskTree out of row 6, P6, P12, P25 and P91
@@ -563,6 +565,29 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P90. Struck 2026-12-14: done on his yes ("yes to both", this and
   P49), see the Log. 'QFuture.then', 'onFailed' and 'onCanceled' take
   a function of Python, in the shape their stubs proposed.
+- P95. New 2026-12-14, on his order "IMPLEMENT THE MISSING ELDRITCH
+  CLASSES! Those in the archive were made under different
+  assumptions." By his definition of 2026-12-13 a class Qt hands out
+  to a program is eldritch whatever header declares it. The dev
+  tooling ('DependencyTree.isPublicClass') takes a class of Qt's
+  folders 'private', 'qpa' and 'rhi' for no class of the public API,
+  writes no class file for it, and words a function naming it "not a
+  gap". Such a class is written BY HAND, class file and ritual file,
+  never by the generators and never out of `archive/` (his words).
+  Written 2026-12-14: QRhi, QRhiResource, QRhiTexture,
+  QRhiResourceUpdateBatch, QPlatformSurface (see the Log).
+  Not there yet, known so far: the classes those five name and leave
+  out, as QRhiBuffer, QRhiCommandBuffer, QRhiSwapChain, the
+  parameters of the backends that draw (QRhiGles2InitParams and its
+  like), QPlatformScreen; the functions of existing classes that hand
+  out a QRhi, as 'QQuickWindow.rhi()' and 'QRhiWidget.rhi()' (the 3
+  functions of QSGTexture that take or give one are written); and the
+  19 classes the class files call "kept out of Qt's public API" (12
+  'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
+  QRhiCommandBuffer, QSSGRenderGraphObject, QGeoMappingManagerEngine,
+  QJSList, QQmlV4Function): for each, look whether a public function
+  of Qt gives or takes its objects; where one does, it is eldritch
+  and is written by hand.
 - P93. Struck 2026-12-14, the same evening: written by hand and run
   on gcheap, see the Log. As it stood: New 2026-12-14, found writing
   'QtTaskTree.Storage'. The cute
@@ -1064,6 +1089,45 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, late evening, on his order "IMPLEMENT THE MISSING
+  ELDRITCH CLASSES!": five eldritch classes of QtGui written by hand,
+  whole, class file and ritual file each: QRhi, QRhiResource (which
+  QRhiTexture is built on), QRhiTexture, QRhiResourceUpdateBatch and
+  QPlatformSurface. Qt declares them in its folders 'rhi' and 'qpa',
+  for which the dev tooling writes nothing, and hands out their
+  objects through public functions. 62 rituals under 'ritual_cute_'
+  names, one for each function, on Qt's own functions alone. Each
+  class refuses to be made by a program (EldritchError). Functions
+  that give or take a class cutienator does not have yet are left out
+  and named in each class docstring (P95). 'QRhi.create' is written
+  for the Null backend, which draws nothing and needs no graphics
+  card, so the classes run in a test anywhere.
+  'QSurface.surfaceHandle' written by hand with them, one gap of row
+  16: a cute function on one more ritual, and the entry that lets a
+  class of a program built on QSurface write it (the Cute++ class had
+  the place for it all along). It is not declared abstract: the cute
+  QWindow and QOffscreenSurface, built on QSurface, write none in
+  Python (I declared it abstract first, and no QWindow could be made).
+  Summon of QtGui on his PC, one core: OK, 248 ritual files, nothing
+  left out; exactly 63 rituals more than before, none fewer.
+  `tests/test_ledger_eldritch_rhi_surface.py`, 11 tests, with a QRhi
+  of the Null backend and a window of the offscreen platform.
+  A layout helper stamped the banners and laid out two ritual files
+  from my list of rituals (`tmp/keep/eldritch/`); the generators were
+  not touched, and nothing came from `archive/`.
+  Row 16: 15 to 14.
+  Then the 3 of QSGTexture, by hand as well: 'rhiTexture',
+  'removedFromAtlas' and 'commitTextureOperations' are cute functions,
+  on three more rituals in the ritual file of QSGTexture (Qt's own
+  functions through a 'QSGTexture *'; the rituals of Qt's own bodies
+  were there), and a class of a program built on QSGTexture may write
+  each: the Cute++ class had the keys all along. Summon of QtQuick on
+  his PC, one core: OK, 64 ritual files, nothing left out; exactly 3
+  rituals more, none fewer (the target file is built here now, it came
+  from gcheap before). `tests/test_ledger_eldritch_sg_texture.py`, 4
+  tests: Qt's calls, made through the rituals, reach a class of a
+  program with the very cute QRhi and batch. Row 16: 14 to 11, all 11
+  deferred.
 - 2026-12-14 evening, later, on his "carry on": P93 and P94 struck.
   P93: the cute Forever, Do, Then, Else and GroupItem of QtTaskTree
   each have a form of '__init__' taking a list of items, by hand, on
@@ -1111,10 +1175,17 @@ here and the gcloud step run again from where it failed.
   'QSurface.surfaceHandle' and 3 of QSGTexture ('rhiTexture',
   'removedFromAtlas', 'commitTextureOperations'): public, and they
   take or give QPlatformSurface, QRhiTexture, QRhi and
-  QRhiResourceUpdateBatch, classes Qt keeps out of its public API, as
-  'QRhiWidget.initialize', which the sorter knows as no gap; these 4
-  are no gaps either, and the sorter will know once their class
-  docstrings say so in RitualGenerator's words (not done);
+  QRhiResourceUpdateBatch. I first called these 4 no gaps, as the
+  classes are declared in headers Qt keeps out of its public API; his
+  question the same evening ("are they Eldritch objects?") set it
+  right: Qt hands out objects of all four through public functions
+  ('QSurface.surfaceHandle', 'QQuickWindow.rhi',
+  'QSGTexture.rhiTexture'), so by his definition of 2026-12-13 they
+  are eldritch classes, whatever header declares them. Their cute
+  classes are in `archive/` since 2026-12-08, five days before that
+  definition. The 4 stay gaps; bringing such classes back waits for
+  his word. 'QRhiWidget.initialize' and 'render', worded "not a gap"
+  for QRhiCommandBuffer, are the same case;
   'initialize()' of the 4 Wayland surfaces (QWaylandIviSurface,
   QWaylandWlShellSurface, QWaylandXdgSurface, QWaylandQtShellSurface),
   written anew by Qt under 'private', and 'doSetAttribute' and

@@ -5,8 +5,10 @@ QSGTexture binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qsgtexture.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'nativeInterface', written by hand on 2026-12-06, and 'rhiTexture',
+#  'removedFromAtlas', 'commitTextureOperations', '__virtual_functions__'
+#  and '__virtual_left_out__', written by hand on 2026-12-14, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,6 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
+  from ..QtGui import QRhi, QRhiResourceUpdateBatch, QRhiTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -192,19 +195,7 @@ class QSGTexture(QObject):
   #  and that cannot be handed to Python yet, each as Qt declares it. A class
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'rhiTexture': (
-          'QRhiTexture *QSGTexture::rhiTexture() const',
-      ),
-      'removedFromAtlas': (
-          'QSGTexture '
-          '*QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch *) const',
-      ),
-      'commitTextureOperations': (
-          'void QSGTexture::commitTextureOperations(QRhi *, '
-          'QRhiResourceUpdateBatch *)',
-      ),
-  }
+  __virtual_left_out__ = {}
 
   #  The functions Qt calls itself that QSGTexture is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -240,6 +231,27 @@ class QSGTexture(QObject):
           ('_ZNK10QSGTexture14isAtlasTextureEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'rhiTexture': (
+          ('_ZNK10QSGTexture10rhiTextureEv',
+           ('address', 'address', 'QtGui:QRhiTexture'),
+           ()),
+      ),
+      'removedFromAtlas': (
+          ('_ZNK10QSGTexture16removedFromAtlasEP23QRhiResourceUpdateBatch',
+           ('address', 'address', 'QtQuick:QSGTexture'),
+           (
+               ('address', 'address', 'QtGui:QRhiResourceUpdateBatch'),
+           )),
+      ),
+      'commitTextureOperations': (
+          ('_ZN10QSGTexture23commitTextureOperationsEP4QRhiP23QRhiResourceUp'
+           'dateBatch',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhi'),
+               ('address', 'address', 'QtGui:QRhiResourceUpdateBatch'),
+           )),
       ),
   }
 
@@ -406,6 +418,103 @@ class QSGTexture(QObject):
     address = self.uglySide.call(ritual)
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
+
+  def rhiTexture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QSGTexture::rhiTexture() const'. Written by
+    hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt hands
+    out here. A class of a program built on QSGTexture writes it anew to
+    give Qt the texture it draws with.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#rhiTexture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute QRhiTexture standing for the texture, or None. Qt's own
+      'rhiTexture' gives none.
+    """
+    #  QRhiTexture *QSGTexture::rhiTexture() const
+    ritual = 'ritual_cute_sg_texture_rhi_texture'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QSGTexture10rhiTextureEv'
+    address = self.uglySide.call(ritual)
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @overload()
+  @overload(NoneType)
+  @overload(WAIT['QRhiResourceUpdateBatch'])
+  def removedFromAtlas(
+      self,
+      resourceUpdates: Optional[QRhiResourceUpdateBatch] = None,
+  ) -> Optional[QSGTexture]:
+    """
+    Calls Qt's 'QSGTexture
+    *QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch
+    *resourceUpdates) const'. Written by hand on 2026-12-14:
+    QRhiResourceUpdateBatch is an eldritch class, which Qt hands in here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgtexture.html#removedFromAtlas
+
+    Parameters
+    ----------
+
+    resourceUpdates : Optional[QRhiResourceUpdateBatch]
+      Passed on as the address of its C++ object. May be left out, as in
+      Qt: it is then nothing.
+
+    Returns
+    -------
+
+    Optional[QSGTexture]
+      The cute QSGTexture standing for the texture Qt gave, or None.
+      Qt's own 'removedFromAtlas' gives none.
+    """
+    #  QSGTexture *QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch
+    #      *resourceUpdates) const
+    ritual = 'ritual_cute_sg_texture_removed_from_atlas'
+    if self.uglySide.isOurs():
+      ritual = ('ritual_own_ZNK10QSGTexture16removedFromAtlasEP23QRhiResour'
+                'ceUpdateBatch')
+    address = self.uglySide.call(ritual, self._addressOf(resourceUpdates))
+    return QSGTexture._cuteAt(address)
+
+  @overload(WAIT['QRhi'], WAIT['QRhiResourceUpdateBatch'])
+  def commitTextureOperations(
+      self,
+      rhi: QRhi,
+      resourceUpdates: QRhiResourceUpdateBatch,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGTexture::commitTextureOperations(QRhi *rhi,
+    QRhiResourceUpdateBatch *resourceUpdates)'. Written by hand on
+    2026-12-14: QRhi and QRhiResourceUpdateBatch are eldritch classes,
+    which Qt hands in here. A class of a program built on QSGTexture
+    writes it anew to put its uploads into the batch.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgtexture.html#commitTextureOperations
+
+    Parameters
+    ----------
+
+    rhi : QRhi
+      Passed on as the address of its C++ object.
+
+    resourceUpdates : QRhiResourceUpdateBatch
+      Passed on as the address of its C++ object.
+    """
+    #  void QSGTexture::commitTextureOperations(QRhi *rhi,
+    #      QRhiResourceUpdateBatch *resourceUpdates)
+    ritual = 'ritual_cute_sg_texture_commit_texture_operations'
+    if self.uglySide.isOurs():
+      ritual = ('ritual_own_ZN10QSGTexture23commitTextureOperationsEP4QRhiP'
+                '23QRhiResourceUpdateBatch')
+    self.uglySide.call(
+        ritual, self._addressOf(rhi), self._addressOf(resourceUpdates))
 
   def isAtlasTexture(self) -> bool:
     """

@@ -689,28 +689,30 @@ class TestGaps20261212QuickScxml3DAnim(BaseTest):
 
     return Texture()
 
-  def test_texture_rhi_functions_left_out(self) -> None:
-    """'rhiTexture', 'removedFromAtlas' and 'commitTextureOperations' stay
-    left out: each names a class of Qt's rhi/ headers, out of Qt's public
-    API (his ruling of 2026-12-08). No ritual hands them across, and a
-    class of Python writing them is refused before C++."""
+  def test_texture_rhi_functions_taken_over(self) -> None:
+    """'rhiTexture', 'removedFromAtlas' and 'commitTextureOperations' are
+    left out no longer: the classes of Qt's rhi/ headers they name are
+    eldritch classes, which Qt hands out, written by hand on 2026-12-14
+    on his order of that day. Until then this test held them left out,
+    by his ruling of 2026-12-08. A class of Python writing them is made,
+    and each has its ritual; `test_ledger_eldritch_sg_texture.py` runs
+    them."""
     from cutienator.occult import Rituals
     from cutienator.QtQuick import QSGTexture
     names = ['commitTextureOperations', 'removedFromAtlas', 'rhiTexture']
     space = vars(QSGTexture)
-    self.assertEqual(sorted(space['__virtual_left_out__']), names)
+    self.assertEqual(space['__virtual_left_out__'], {})
     for name in names:
-      self.assertNotIn(name, space['__virtual_functions__'])
-      self.assertNotIn(name, space)
+      self.assertIn(name, space['__virtual_functions__'])
+      self.assertIn(name, space)
     for one in ('rhi_texture', 'removed_from_atlas',
                 'commit_texture_operations'):
       self.assertEqual(
-          tuple(Rituals.getPartsOf('ritual_cute_sg_texture_' + one)), ())
+          tuple(Rituals.getPartsOf('ritual_cute_sg_texture_' + one)),
+          ('QtQuick',))
     seen = []  # type: List[Any]
-    with self.assertRaises(NotImplementedError) as caught:
-      self._createTexture(seen)
-    self.assertIn("'rhiTexture'", str(caught.exception))
-    self.assertIn('QRhiTexture', str(caught.exception))
+    texture = self._createTexture(seen)
+    self.assertIsInstance(texture, QSGTexture)
     self.assertEqual(seen, [])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

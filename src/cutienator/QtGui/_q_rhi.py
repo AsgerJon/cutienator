@@ -1,0 +1,673 @@
+"""
+QRhi binding of the Qt C++
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by hand on 2026-12-14, whole, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Qt declares QRhi in 'rhi/qrhi.h', a folder
+#  of headers ClassGenerator writes no class file for.
+from __future__ import annotations
+
+import ctypes
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+from worktoy.keenum import Kee
+
+from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
+from ..QtCore import QByteArray, QSize
+from . import QRhiTexture
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QList, QThread
+  from . import QMatrix4x4, QRhiResourceUpdateBatch
+
+#  The class of None, for a signature that takes None in the place of an
+#  object.
+NoneType = type(None)
+
+
+class QRhi(CuteMixin, metaclass=MetaCute):
+  """
+  The cute side of Qt's QRhi: Qt's rendering layer, which draws by
+  Vulkan, Metal, Direct 3D or OpenGL, whichever the computer has.
+
+  An eldritch class: a program cannot make one by calling the class. Qt
+  hands them out, as 'QQuickWindow::rhi()' and to a function it calls, as
+  'QSGTexture.commitTextureOperations'. 'QRhi.create' is Qt's own way of
+  making one, and is there for the Null backend, which draws nothing and
+  needs no graphics card: 'QRhi.create(QRhi.Implementation.Null, None)'.
+  Python removes a QRhi that 'create' made when its cute object goes, and
+  never one Qt handed out.
+
+  What exists
+  -----------
+
+  'create' (the Null backend), 'backend', 'backendName', 'thread',
+  'newTexture', 'newTextureArray', 'nextResourceUpdateBatch',
+  'isRecordingFrame', 'currentFrameSlot', 'finish',
+  'supportedSampleCounts', 'ubufAlignment', 'ubufAligned',
+  'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'makeThreadLocalNativeContextCurrent', 'releaseCachedResources',
+  'isDeviceLost', 'pipelineCacheData', 'setPipelineCacheData', the
+  constant 'MAX_MIP_LEVELS', and the enums 'Implementation', 'Flag',
+  'FrameOpResult', 'Feature', 'EndFrameFlag' and 'ResourceLimit'.
+
+  What is left out, and why
+  -------------------------
+
+  - 'create' for the backends that draw, 'probe' and 'enumerateAdapters':
+    each takes the parameters of its backend, as QRhiGles2InitParams,
+    classes cutienator does not have yet.
+  - 'newBuffer', 'newRenderBuffer', 'newSampler', 'newGraphicsPipeline',
+    'newComputePipeline', 'newShaderResourceBindings',
+    'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain',
+    'beginFrame', 'endFrame', 'beginOffscreenFrame', 'endOffscreenFrame',
+    'driverInfo', 'statistics', 'nativeHandles', 'setQueueSubmitParams'
+    and 'updateSwapChainProxyData': each gives or takes a class of Qt's
+    rendering layer cutienator does not have yet, as QRhiBuffer,
+    QRhiSwapChain and QRhiCommandBuffer.
+  - 'addCleanupCallback' and 'removeCleanupCallback': take a function of
+    C++; not written yet.
+  - 'supportedShadingRates': not written yet.
+  - The enum 'BeginFrameFlag': Qt gives no name in it.
+  """
+
+  class Implementation(CuteNum):
+    """
+    The enum 'QRhi::Implementation' of Qt, with the 6 names Qt gives in
+    it.
+    """
+
+    Null = Kee[int](0)
+    Vulkan = Kee[int](1)
+    OpenGLES2 = Kee[int](2)
+    D3D11 = Kee[int](3)
+    Metal = Kee[int](4)
+    D3D12 = Kee[int](5)
+
+  class Flag(CuteFlags, number='unsigned int'):
+    """
+    The flags enum 'QRhi::Flag' of Qt, with the 5 names Qt gives in it. Qt
+    names the type of its combinations 'QRhi::Flags'.
+    """
+
+    EnableDebugMarkers = 0x1
+    PreferSoftwareRenderer = 0x2
+    EnablePipelineCacheDataSave = 0x4
+    EnableTimestamps = 0x8
+    SuppressSmokeTestWarnings = 0x10
+
+  Flags = Flag
+
+  class FrameOpResult(CuteNum):
+    """
+    The enum 'QRhi::FrameOpResult' of Qt, with the 4 names Qt gives in it.
+    """
+
+    FrameOpSuccess = Kee[int](0)
+    FrameOpError = Kee[int](1)
+    FrameOpSwapChainOutOfDate = Kee[int](2)
+    FrameOpDeviceLost = Kee[int](3)
+
+  class Feature(CuteNum):
+    """
+    The enum 'QRhi::Feature' of Qt, with the 53 names Qt gives in it.
+    """
+
+    MultisampleTexture = Kee[int](1)
+    MultisampleRenderBuffer = Kee[int](2)
+    DebugMarkers = Kee[int](3)
+    Timestamps = Kee[int](4)
+    Instancing = Kee[int](5)
+    CustomInstanceStepRate = Kee[int](6)
+    PrimitiveRestart = Kee[int](7)
+    NonDynamicUniformBuffers = Kee[int](8)
+    NonFourAlignedEffectiveIndexBufferOffset = Kee[int](9)
+    NPOTTextureRepeat = Kee[int](10)
+    RedOrAlpha8IsRed = Kee[int](11)
+    ElementIndexUint = Kee[int](12)
+    Compute = Kee[int](13)
+    WideLines = Kee[int](14)
+    VertexShaderPointSize = Kee[int](15)
+    BaseVertex = Kee[int](16)
+    BaseInstance = Kee[int](17)
+    TriangleFanTopology = Kee[int](18)
+    ReadBackNonUniformBuffer = Kee[int](19)
+    ReadBackNonBaseMipLevel = Kee[int](20)
+    TexelFetch = Kee[int](21)
+    RenderToNonBaseMipLevel = Kee[int](22)
+    IntAttributes = Kee[int](23)
+    ScreenSpaceDerivatives = Kee[int](24)
+    ReadBackAnyTextureFormat = Kee[int](25)
+    PipelineCacheDataLoadSave = Kee[int](26)
+    ImageDataStride = Kee[int](27)
+    RenderBufferImport = Kee[int](28)
+    ThreeDimensionalTextures = Kee[int](29)
+    RenderTo3DTextureSlice = Kee[int](30)
+    TextureArrays = Kee[int](31)
+    Tessellation = Kee[int](32)
+    GeometryShader = Kee[int](33)
+    TextureArrayRange = Kee[int](34)
+    NonFillPolygonMode = Kee[int](35)
+    OneDimensionalTextures = Kee[int](36)
+    OneDimensionalTextureMipmaps = Kee[int](37)
+    HalfAttributes = Kee[int](38)
+    RenderToOneDimensionalTexture = Kee[int](39)
+    ThreeDimensionalTextureMipmaps = Kee[int](40)
+    MultiView = Kee[int](41)
+    TextureViewFormat = Kee[int](42)
+    ResolveDepthStencil = Kee[int](43)
+    VariableRateShading = Kee[int](44)
+    VariableRateShadingMap = Kee[int](45)
+    VariableRateShadingMapWithTexture = Kee[int](46)
+    PerRenderTargetBlending = Kee[int](47)
+    SampleVariables = Kee[int](48)
+    InstanceIndexIncludesBaseInstance = Kee[int](49)
+    DepthClamp = Kee[int](50)
+    DrawIndirect = Kee[int](51)
+    DrawIndirectMulti = Kee[int](52)
+    ShaderDrawParameters = Kee[int](53)
+
+  class EndFrameFlag(CuteFlags, number='unsigned int'):
+    """
+    The flags enum 'QRhi::EndFrameFlag' of Qt, with the 1 name Qt gives in
+    it. Qt names the type of its combinations 'QRhi::EndFrameFlags'.
+    """
+
+    SkipPresent = 0x1
+
+  EndFrameFlags = EndFrameFlag
+
+  class ResourceLimit(CuteNum):
+    """
+    The enum 'QRhi::ResourceLimit' of Qt, with the 15 names Qt gives in
+    it.
+    """
+
+    TextureSizeMin = Kee[int](1)
+    TextureSizeMax = Kee[int](2)
+    MaxColorAttachments = Kee[int](3)
+    FramesInFlight = Kee[int](4)
+    MaxAsyncReadbackFrames = Kee[int](5)
+    MaxThreadGroupsPerDimension = Kee[int](6)
+    MaxThreadsPerThreadGroup = Kee[int](7)
+    MaxThreadGroupX = Kee[int](8)
+    MaxThreadGroupY = Kee[int](9)
+    MaxThreadGroupZ = Kee[int](10)
+    TextureArraySizeMax = Kee[int](11)
+    MaxUniformBufferRange = Kee[int](12)
+    MaxVertexInputs = Kee[int](13)
+    MaxVertexOutputs = Kee[int](14)
+    ShadingRateImageTileSize = Kee[int](15)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
+  __qt_class__ = 'QRhi'
+
+  #  A program may use a QRhi and may not make one by calling the class:
+  #  Qt's constructor of it is closed, and 'QRhi.create' is Qt's way. So
+  #  calling the class raises 'EldritchError'; see 'MetaCute.isEldritch'.
+  __eldritch_class__ = True
+
+  #  Qt's 'static constexpr int QRhi::MAX_MIP_LEVELS'.
+  MAX_MIP_LEVELS = 16
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def backend(self) -> Implementation:
+    """Calls Qt's 'Implementation QRhi::backend() const'."""
+    #  Implementation QRhi::backend() const
+    return QRhi.Implementation(self.uglySide.call(
+        'ritual_cute_rhi_backend',
+    ))
+
+  def thread(self) -> Optional[QThread]:
+    """
+    Calls Qt's 'QThread *QRhi::thread() const'.
+
+    Returns
+    -------
+
+    Optional[QThread]
+      The cute QThread standing for the thread the QRhi was made on, or
+      None.
+    """
+    #  QThread *QRhi::thread() const
+    address = self.uglySide.call('ritual_cute_rhi_thread')
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  def isRecordingFrame(self) -> bool:
+    """Calls Qt's 'bool QRhi::isRecordingFrame() const'."""
+    #  bool QRhi::isRecordingFrame() const
+    return self.uglySide.call('ritual_cute_rhi_is_recording_frame')
+
+  def currentFrameSlot(self) -> int:
+    """Calls Qt's 'int QRhi::currentFrameSlot() const'."""
+    #  int QRhi::currentFrameSlot() const
+    return self.uglySide.call('ritual_cute_rhi_current_frame_slot')
+
+  def ubufAlignment(self) -> int:
+    """Calls Qt's 'int QRhi::ubufAlignment() const'."""
+    #  int QRhi::ubufAlignment() const
+    return self.uglySide.call('ritual_cute_rhi_ubuf_alignment')
+
+  def isYUpInFramebuffer(self) -> bool:
+    """Calls Qt's 'bool QRhi::isYUpInFramebuffer() const'."""
+    #  bool QRhi::isYUpInFramebuffer() const
+    return self.uglySide.call('ritual_cute_rhi_is_y_up_in_framebuffer')
+
+  def isYUpInNDC(self) -> bool:
+    """Calls Qt's 'bool QRhi::isYUpInNDC() const'."""
+    #  bool QRhi::isYUpInNDC() const
+    return self.uglySide.call('ritual_cute_rhi_is_y_up_in_ndc')
+
+  def isClipDepthZeroToOne(self) -> bool:
+    """Calls Qt's 'bool QRhi::isClipDepthZeroToOne() const'."""
+    #  bool QRhi::isClipDepthZeroToOne() const
+    return self.uglySide.call('ritual_cute_rhi_is_clip_depth_zero_to_one')
+
+  def isDeviceLost(self) -> bool:
+    """Calls Qt's 'bool QRhi::isDeviceLost() const'."""
+    #  bool QRhi::isDeviceLost() const
+    return self.uglySide.call('ritual_cute_rhi_is_device_lost')
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhi::supportedSampleCounts() const'.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhi::supportedSampleCounts() const
+    address = self.uglySide.call('ritual_cute_rhi_supported_sample_counts')
+    from ..QtCore import QList
+    return QList[int]._cuteOwning(address)
+
+  def clipSpaceCorrMatrix(self) -> QMatrix4x4:
+    """
+    Calls Qt's 'QMatrix4x4 QRhi::clipSpaceCorrMatrix() const'.
+
+    Returns
+    -------
+
+    QMatrix4x4
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix4x4 QRhi::clipSpaceCorrMatrix() const
+    address = self.uglySide.call('ritual_cute_rhi_clip_space_corr_matrix')
+    from . import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  def pipelineCacheData(self) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QRhi::pipelineCacheData()'.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QRhi::pipelineCacheData()
+    address = self.uglySide.call('ritual_cute_rhi_pipeline_cache_data')
+    return QByteArray._cuteOwning(address)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QByteArray)
+  def setPipelineCacheData(self, data: QByteArray) -> None:
+    """
+    Calls Qt's 'void QRhi::setPipelineCacheData(const QByteArray &data)'.
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays
+      Python's own.
+    """
+    #  void QRhi::setPipelineCacheData(const QByteArray &data)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_pipeline_cache_data', self._valueOf(data))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(Implementation, NoneType)
+  @overload(Implementation, NoneType, Flags)
+  def create(
+      impl: Implementation,
+      params: None,
+      flags: Optional[Flags] = None,
+  ) -> Optional[QRhi]:
+    """
+    Makes a QRhi, as Qt's 'static QRhi *QRhi::create(Implementation impl,
+    QRhiInitParams *params, Flags flags, QRhiNativeHandles
+    *importDevice)' does, for the Null backend:
+    'QRhi.create(QRhi.Implementation.Null, None)'. The Null backend draws
+    nothing and needs no graphics card; its parameters, Qt's
+    QRhiNullInitParams, hold nothing, so None stands for them.
+
+    Parameters
+    ----------
+
+    impl : Implementation
+      The backend: 'Implementation.Null'.
+
+    params : None
+      The parameters of the backend: None, for those of the Null
+      backend.
+
+    flags : Flags
+      Passed on as its number. May be left out, as in Qt: no flag then.
+
+    Returns
+    -------
+
+    Optional[QRhi]
+      A new cute QRhi, which Python owns and removes when the cute
+      object goes; None where Qt made none.
+
+    Raises
+    ------
+
+    NotImplementedError
+      'impl' is a backend that draws: its parameters are a class
+      cutienator does not have yet.
+    """
+    #  static QRhi *QRhi::create(Implementation impl, QRhiInitParams
+    #      *params, Flags flags, QRhiNativeHandles *importDevice)
+    if impl is not QRhi.Implementation.Null:
+      infoSpec = """QRhi.create is written for the Null backend alone so
+      far: the parameters of '%s' are a class cutienator does not have
+      yet."""
+      raise NotImplementedError(' '.join((infoSpec % impl.name).split()))
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_create_null',
+        0 if flags is None else flags.value)
+    if not address:
+      return None
+    rhi = QRhi._cuteAnew(address)
+    rhi.uglySide.setDeleteRitual('ritual_cute_rhi_drop')
+    return rhi
+
+  @overload()
+  def backendName(self) -> str:
+    """Calls Qt's 'const char *QRhi::backendName() const'."""
+    #  const char *QRhi::backendName() const
+    chars = self.uglySide.call('ritual_cute_rhi_backend_name')
+    return ctypes.string_at(chars).decode()
+
+  @staticmethod
+  @overload(Implementation)
+  def backendName(impl: Implementation) -> str:
+    """Calls Qt's 'static const char *QRhi::backendName(Implementation
+    impl)': 'QRhi.backendName(QRhi.Implementation.Vulkan)'."""
+    #  static const char *QRhi::backendName(Implementation impl)
+    chars = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_backend_name_of', impl.value)
+    return ctypes.string_at(chars).decode()
+
+  @overload(QRhiTexture.Format, QSize)
+  @overload(QRhiTexture.Format, QSize, int)
+  @overload(QRhiTexture.Format, QSize, int, QRhiTexture.Flags)
+  def newTexture(
+      self,
+      format: QRhiTexture.Format,
+      pixelSize: QSize,
+      sampleCount: int = 1,
+      flags: Optional[QRhiTexture.Flags] = None,
+  ) -> QRhiTexture:
+    """
+    Calls Qt's 'QRhiTexture *QRhi::newTexture(QRhiTexture::Format format,
+    const QSize &pixelSize, int sampleCount, QRhiTexture::Flags flags)'.
+    The texture has nothing on the graphics card until its 'create()'.
+
+    Parameters
+    ----------
+
+    format : QRhiTexture.Format
+      Passed on as its number.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+
+    sampleCount : int
+      May be left out, as in Qt: it is then 1.
+
+    flags : QRhiTexture.Flags
+      Passed on as its number. May be left out, as in Qt: no flag then.
+
+    Returns
+    -------
+
+    QRhiTexture
+      A new cute QRhiTexture around the texture Qt made. As in C++, the
+      program says when it goes, with 'deleteLater()'. It holds this
+      cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiTexture *QRhi::newTexture(QRhiTexture::Format format, const
+    #      QSize &pixelSize, int sampleCount, QRhiTexture::Flags flags)
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_texture', format.value,
+        self._valueOf(pixelSize), sampleCount,
+        0 if flags is None else flags.value)
+    return self._keptTexture(address)
+
+  @overload(QRhiTexture.Format, int, int, int)
+  @overload(QRhiTexture.Format, int, int, int, int)
+  @overload(QRhiTexture.Format, int, int, int, int, QRhiTexture.Flags)
+  def newTexture(
+      self,
+      format: QRhiTexture.Format,
+      width: int,
+      height: int,
+      depth: int,
+      sampleCount: int = 1,
+      flags: Optional[QRhiTexture.Flags] = None,
+  ) -> QRhiTexture:
+    """
+    Calls Qt's 'QRhiTexture *QRhi::newTexture(QRhiTexture::Format format,
+    int width, int height, int depth, int sampleCount, QRhiTexture::Flags
+    flags)'; see the form taking a QSize.
+    """
+    #  QRhiTexture *QRhi::newTexture(QRhiTexture::Format format, int width,
+    #      int height, int depth, int sampleCount, QRhiTexture::Flags flags)
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_texture_3d', format.value, width, height,
+        depth, sampleCount, 0 if flags is None else flags.value)
+    return self._keptTexture(address)
+
+  @overload(QRhiTexture.Format, int, QSize)
+  @overload(QRhiTexture.Format, int, QSize, int)
+  @overload(QRhiTexture.Format, int, QSize, int, QRhiTexture.Flags)
+  def newTextureArray(
+      self,
+      format: QRhiTexture.Format,
+      arraySize: int,
+      pixelSize: QSize,
+      sampleCount: int = 1,
+      flags: Optional[QRhiTexture.Flags] = None,
+  ) -> QRhiTexture:
+    """
+    Calls Qt's 'QRhiTexture *QRhi::newTextureArray(QRhiTexture::Format
+    format, int arraySize, const QSize &pixelSize, int sampleCount,
+    QRhiTexture::Flags flags)'; see 'newTexture'.
+    """
+    #  QRhiTexture *QRhi::newTextureArray(QRhiTexture::Format format, int
+    #      arraySize, const QSize &pixelSize, int sampleCount,
+    #      QRhiTexture::Flags flags)
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_texture_array', format.value, arraySize,
+        self._valueOf(pixelSize), sampleCount,
+        0 if flags is None else flags.value)
+    return self._keptTexture(address)
+
+  def _keptTexture(self, address: int) -> QRhiTexture:
+    """Gives the new cute QRhiTexture around a texture this QRhi made,
+    holding this cute QRhi for as long as it lives."""
+    texture = QRhiTexture._cuteAnew(address)
+    texture.__kept_rhi__ = self
+    return texture
+
+  def nextResourceUpdateBatch(self) -> QRhiResourceUpdateBatch:
+    """
+    Calls Qt's 'QRhiResourceUpdateBatch *QRhi::nextResourceUpdateBatch()'.
+
+    Returns
+    -------
+
+    QRhiResourceUpdateBatch
+      The cute QRhiResourceUpdateBatch standing for the batch Qt gave,
+      one of the QRhi's own. It holds this cute QRhi.
+    """
+    #  QRhiResourceUpdateBatch *QRhi::nextResourceUpdateBatch()
+    address = self.uglySide.call(
+        'ritual_cute_rhi_next_resource_update_batch')
+    from . import QRhiResourceUpdateBatch
+    batch = QRhiResourceUpdateBatch._cuteAt(address)
+    batch.__kept_rhi__ = self
+    return batch
+
+  def finish(self) -> FrameOpResult:
+    """Calls Qt's 'QRhi::FrameOpResult QRhi::finish()'."""
+    #  QRhi::FrameOpResult QRhi::finish()
+    return QRhi.FrameOpResult(self.uglySide.call('ritual_cute_rhi_finish'))
+
+  @overload(int)
+  def ubufAligned(self, v: int) -> int:
+    """Calls Qt's 'int QRhi::ubufAligned(int v) const'."""
+    #  int QRhi::ubufAligned(int v) const
+    return self.uglySide.call('ritual_cute_rhi_ubuf_aligned', v)
+
+  @staticmethod
+  @overload(QSize)
+  def mipLevelsForSize(size: QSize) -> int:
+    """Calls Qt's 'static int QRhi::mipLevelsForSize(const QSize
+    &size)'."""
+    #  static int QRhi::mipLevelsForSize(const QSize &size)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_mip_levels_for_size',
+        CuteMixin._valueOf(size))
+
+  @staticmethod
+  @overload(int, QSize)
+  def sizeForMipLevel(mipLevel: int, baseLevelSize: QSize) -> QSize:
+    """
+    Calls Qt's 'static QSize QRhi::sizeForMipLevel(int mipLevel, const
+    QSize &baseLevelSize)'.
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+    """
+    #  static QSize QRhi::sizeForMipLevel(int mipLevel, const QSize
+    #      &baseLevelSize)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_size_for_mip_level', mipLevel,
+        CuteMixin._valueOf(baseLevelSize))
+    return QSize._cuteOwning(address)
+
+  @overload(QRhiTexture.Format)
+  @overload(QRhiTexture.Format, QRhiTexture.Flags)
+  def isTextureFormatSupported(
+      self,
+      format: QRhiTexture.Format,
+      flags: Optional[QRhiTexture.Flags] = None,
+  ) -> bool:
+    """Calls Qt's 'bool QRhi::isTextureFormatSupported(QRhiTexture::Format
+    format, QRhiTexture::Flags flags) const'; 'flags' may be left out, as
+    in Qt."""
+    #  bool QRhi::isTextureFormatSupported(QRhiTexture::Format format,
+    #      QRhiTexture::Flags flags) const
+    return self.uglySide.call(
+        'ritual_cute_rhi_is_texture_format_supported', format.value,
+        0 if flags is None else flags.value)
+
+  @overload(Feature)
+  def isFeatureSupported(self, feature: Feature) -> bool:
+    """Calls Qt's 'bool QRhi::isFeatureSupported(QRhi::Feature feature)
+    const'."""
+    #  bool QRhi::isFeatureSupported(QRhi::Feature feature) const
+    return self.uglySide.call(
+        'ritual_cute_rhi_is_feature_supported', feature.value)
+
+  @overload(ResourceLimit)
+  def resourceLimit(self, limit: ResourceLimit) -> int:
+    """Calls Qt's 'int QRhi::resourceLimit(ResourceLimit limit) const'."""
+    #  int QRhi::resourceLimit(ResourceLimit limit) const
+    return self.uglySide.call('ritual_cute_rhi_resource_limit', limit.value)
+
+  def makeThreadLocalNativeContextCurrent(self) -> bool:
+    """Calls Qt's 'bool QRhi::makeThreadLocalNativeContextCurrent()'."""
+    #  bool QRhi::makeThreadLocalNativeContextCurrent()
+    return self.uglySide.call(
+        'ritual_cute_rhi_make_thread_local_native_context_current')
+
+  def releaseCachedResources(self) -> None:
+    """Calls Qt's 'void QRhi::releaseCachedResources()'."""
+    #  void QRhi::releaseCachedResources()
+    self.uglySide.call('ritual_cute_rhi_release_cached_resources')

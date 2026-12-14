@@ -72,6 +72,11 @@ __all__ = (
     'QOpenGLContextGroup',
     'QPixelFormat',
     'QPlatformSurfaceEvent',
+    'QPlatformSurface',
+    'QRhiResource',
+    'QRhiTexture',
+    'QRhiResourceUpdateBatch',
+    'QRhi',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -294,6 +299,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_open_g_l_context_group import QOpenGLContextGroup
   from ._q_pixel_format import QPixelFormat
   from ._q_platform_surface_event import QPlatformSurfaceEvent
+  from ._q_platform_surface import QPlatformSurface
+  from ._q_rhi_resource import QRhiResource
+  from ._q_rhi_texture import QRhiTexture
+  from ._q_rhi_resource_update_batch import QRhiResourceUpdateBatch
+  from ._q_rhi import QRhi
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -522,6 +532,11 @@ else:
       'QOpenGLContextGroup': '_q_open_g_l_context_group',
       'QPixelFormat': '_q_pixel_format',
       'QPlatformSurfaceEvent': '_q_platform_surface_event',
+      'QPlatformSurface': '_q_platform_surface',
+      'QRhiResource': '_q_rhi_resource',
+      'QRhiTexture': '_q_rhi_texture',
+      'QRhiResourceUpdateBatch': '_q_rhi_resource_update_batch',
+      'QRhi': '_q_rhi',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiTexture, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_texture_format": ["int", "address"],
+    "ritual_cute_rhi_texture_set_format": ["nothing", "address", "int"],
+    "ritual_cute_rhi_texture_pixel_size": ["address", "address"],
+    "ritual_cute_rhi_texture_set_pixel_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_texture_depth": ["int", "address"],
+    "ritual_cute_rhi_texture_set_depth": ["nothing", "address", "int"],
+    "ritual_cute_rhi_texture_array_size": ["int", "address"],
+    "ritual_cute_rhi_texture_set_array_size": ["nothing", "address", "int"],
+    "ritual_cute_rhi_texture_array_range_start": ["int", "address"],
+    "ritual_cute_rhi_texture_array_range_length": ["int", "address"],
+    "ritual_cute_rhi_texture_set_array_range": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_cute_rhi_texture_flags": ["int", "address"],
+    "ritual_cute_rhi_texture_set_flags": ["nothing", "address", "int"],
+    "ritual_cute_rhi_texture_sample_count": ["int", "address"],
+    "ritual_cute_rhi_texture_set_sample_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_texture_create": ["bool", "address"],
+    "ritual_cute_rhi_texture_set_native_layout": [
+      "nothing", "address", "int"
+    ]
+  }
+}

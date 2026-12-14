@@ -1,0 +1,234 @@
+//  Written by hand on 2026-12-14, on his order of that day: the rituals
+//  of QRhi, an eldritch class. Qt declares it in 'rhi/qrhi.h' and hands
+//  out its objects through public functions, as 'QQuickWindow::rhi()'.
+//  The dev tooling writes no ritual file for a class of that folder.
+#include <QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi_platform.h>
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qthread.h>
+
+//  static QRhi *QRhi::create(Implementation impl, QRhiInitParams *params,
+//      Flags flags, QRhiNativeHandles *importDevice), for the Null backend,
+//      whose parameters hold nothing
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_cute_rhi_create_null(int flags) {
+  QRhiNullInitParams params;
+  return QRhi::create(QRhi::Null, &params, QRhi::Flags::fromInt(flags));
+}
+
+//  QRhi::~QRhi(), for a QRhi Python made with 'create'
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_drop(QRhi *self) {
+  delete self;
+}
+
+//  Implementation QRhi::backend() const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_backend(const QRhi *self) {
+  return static_cast<int>(self->backend());
+}
+
+//  const char *QRhi::backendName() const
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_rhi_backend_name(const QRhi *self) {
+  return self->backendName();
+}
+
+//  static const char *QRhi::backendName(Implementation impl)
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_rhi_backend_name_of(int impl) {
+  return QRhi::backendName(static_cast<QRhi::Implementation>(impl));
+}
+
+//  QThread *QRhi::thread() const
+extern "C" Q_DECL_EXPORT
+QThread *ritual_cute_rhi_thread(const QRhi *self) {
+  return self->thread();
+}
+
+//  QRhiTexture *QRhi::newTexture(QRhiTexture::Format format, const QSize
+//      &pixelSize, int sampleCount, QRhiTexture::Flags flags)
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_rhi_new_texture(
+    QRhi *self,
+    int format,
+    const QSize *pixelSize,
+    int sampleCount,
+    int flags) {
+  return self->newTexture(
+      static_cast<QRhiTexture::Format>(format), *pixelSize, sampleCount,
+      QRhiTexture::Flags::fromInt(flags));
+}
+
+//  QRhiTexture *QRhi::newTexture(QRhiTexture::Format format, int width,
+//      int height, int depth, int sampleCount, QRhiTexture::Flags flags)
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_rhi_new_texture_3d(
+    QRhi *self,
+    int format,
+    int width,
+    int height,
+    int depth,
+    int sampleCount,
+    int flags) {
+  return self->newTexture(
+      static_cast<QRhiTexture::Format>(format), width, height, depth,
+      sampleCount, QRhiTexture::Flags::fromInt(flags));
+}
+
+//  QRhiTexture *QRhi::newTextureArray(QRhiTexture::Format format, int
+//      arraySize, const QSize &pixelSize, int sampleCount,
+//      QRhiTexture::Flags flags)
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_rhi_new_texture_array(
+    QRhi *self,
+    int format,
+    int arraySize,
+    const QSize *pixelSize,
+    int sampleCount,
+    int flags) {
+  return self->newTextureArray(
+      static_cast<QRhiTexture::Format>(format), arraySize, *pixelSize,
+      sampleCount, QRhiTexture::Flags::fromInt(flags));
+}
+
+//  bool QRhi::isRecordingFrame() const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_recording_frame(const QRhi *self) {
+  return self->isRecordingFrame();
+}
+
+//  int QRhi::currentFrameSlot() const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_current_frame_slot(const QRhi *self) {
+  return self->currentFrameSlot();
+}
+
+//  QRhi::FrameOpResult QRhi::finish()
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_finish(QRhi *self) {
+  return static_cast<int>(self->finish());
+}
+
+//  QRhiResourceUpdateBatch *QRhi::nextResourceUpdateBatch()
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_cute_rhi_next_resource_update_batch(
+    QRhi *self) {
+  return self->nextResourceUpdateBatch();
+}
+
+//  QList<int> QRhi::supportedSampleCounts() const
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_cute_rhi_supported_sample_counts(const QRhi *self) {
+  return new QList<int>(self->supportedSampleCounts());
+}
+
+//  int QRhi::ubufAlignment() const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_ubuf_alignment(const QRhi *self) {
+  return self->ubufAlignment();
+}
+
+//  int QRhi::ubufAligned(int v) const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_ubuf_aligned(const QRhi *self, int v) {
+  return self->ubufAligned(v);
+}
+
+//  static int QRhi::mipLevelsForSize(const QSize &size)
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_mip_levels_for_size(const QSize *size) {
+  return QRhi::mipLevelsForSize(*size);
+}
+
+//  static QSize QRhi::sizeForMipLevel(int mipLevel, const QSize
+//      &baseLevelSize)
+extern "C" Q_DECL_EXPORT
+QSize *ritual_cute_rhi_size_for_mip_level(
+    int mipLevel,
+    const QSize *baseLevelSize) {
+  return new QSize(QRhi::sizeForMipLevel(mipLevel, *baseLevelSize));
+}
+
+//  bool QRhi::isYUpInFramebuffer() const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_y_up_in_framebuffer(const QRhi *self) {
+  return self->isYUpInFramebuffer();
+}
+
+//  bool QRhi::isYUpInNDC() const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_y_up_in_ndc(const QRhi *self) {
+  return self->isYUpInNDC();
+}
+
+//  bool QRhi::isClipDepthZeroToOne() const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_clip_depth_zero_to_one(const QRhi *self) {
+  return self->isClipDepthZeroToOne();
+}
+
+//  QMatrix4x4 QRhi::clipSpaceCorrMatrix() const
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_cute_rhi_clip_space_corr_matrix(const QRhi *self) {
+  return new QMatrix4x4(self->clipSpaceCorrMatrix());
+}
+
+//  bool QRhi::isTextureFormatSupported(QRhiTexture::Format format,
+//      QRhiTexture::Flags flags) const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_texture_format_supported(
+    const QRhi *self,
+    int format,
+    int flags) {
+  return self->isTextureFormatSupported(
+      static_cast<QRhiTexture::Format>(format),
+      QRhiTexture::Flags::fromInt(flags));
+}
+
+//  bool QRhi::isFeatureSupported(QRhi::Feature feature) const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_feature_supported(const QRhi *self, int feature) {
+  return self->isFeatureSupported(static_cast<QRhi::Feature>(feature));
+}
+
+//  int QRhi::resourceLimit(ResourceLimit limit) const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_resource_limit(const QRhi *self, int limit) {
+  return self->resourceLimit(static_cast<QRhi::ResourceLimit>(limit));
+}
+
+//  bool QRhi::makeThreadLocalNativeContextCurrent()
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_make_thread_local_native_context_current(QRhi *self) {
+  return self->makeThreadLocalNativeContextCurrent();
+}
+
+//  void QRhi::releaseCachedResources()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_release_cached_resources(QRhi *self) {
+  self->releaseCachedResources();
+}
+
+//  bool QRhi::isDeviceLost() const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_is_device_lost(const QRhi *self) {
+  return self->isDeviceLost();
+}
+
+//  QByteArray QRhi::pipelineCacheData()
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_cute_rhi_pipeline_cache_data(QRhi *self) {
+  return new QByteArray(self->pipelineCacheData());
+}
+
+//  void QRhi::setPipelineCacheData(const QByteArray &data)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_pipeline_cache_data(
+    QRhi *self,
+    const QByteArray *data) {
+  self->setPipelineCacheData(*data);
+}

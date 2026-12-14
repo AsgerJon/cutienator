@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/qsgtexture.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
-//  hand, instances of templates of the class: 5. Kept as it is when the
-//  generator runs again.
+//  hand, instances of templates of the class: 5. Edited by hand on
+//  2026-12-14: ritual_cute_sg_texture_rhi_texture,
+//  ritual_cute_sg_texture_removed_from_atlas and
+//  ritual_cute_sg_texture_commit_texture_operations. Kept as it is when
+//  the generator runs again.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtQuick/QtQuick>
@@ -571,6 +574,34 @@ bool ritual_take_QSGTexture(QSGTexture *self, const char *key, void *call) {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QSGTexture() {
   return &QSGTexture::staticMetaObject;
+}
+
+//  QRhiTexture *QSGTexture::rhiTexture() const
+//  Added by hand on 2026-12-14, as the two after it: QRhiTexture, QRhi and
+//  QRhiResourceUpdateBatch are eldritch classes, which Qt hands out and
+//  in here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_sg_texture_rhi_texture(const QSGTexture *self) {
+  return self->rhiTexture();
+}
+
+//  QSGTexture *QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch
+//      *resourceUpdates) const
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_cute_sg_texture_removed_from_atlas(
+    const QSGTexture *self,
+    QRhiResourceUpdateBatch *resourceUpdates) {
+  return self->removedFromAtlas(resourceUpdates);
+}
+
+//  void QSGTexture::commitTextureOperations(QRhi *rhi,
+//      QRhiResourceUpdateBatch *resourceUpdates)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_sg_texture_commit_texture_operations(
+    QSGTexture *self,
+    QRhi *rhi,
+    QRhiResourceUpdateBatch *resourceUpdates) {
+  self->commitTextureOperations(rhi, resourceUpdates);
 }
 
 //  QRhiTexture *QSGTexture::rhiTexture() const

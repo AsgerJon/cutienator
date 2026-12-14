@@ -52,6 +52,13 @@
     "ritual_take_QSGTexture": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSGTexture": ["address"],
     "ritual_own_ZNK10QSGTexture10rhiTextureEv": ["address", "address"],
+    "ritual_cute_sg_texture_rhi_texture": ["address", "address"],
+    "ritual_cute_sg_texture_removed_from_atlas": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_sg_texture_commit_texture_operations": [
+      "nothing", "address", "address", "address"
+    ],
     "ritual_own_ZNK10QSGTexture24normalizedTextureSubRectEv": [
       "address", "address"
     ],

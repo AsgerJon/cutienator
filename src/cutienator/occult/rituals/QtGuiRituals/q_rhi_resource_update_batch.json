@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiResourceUpdateBatch, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_batch_release": ["nothing", "address"],
+    "ritual_cute_rhi_batch_merge": ["nothing", "address", "address"],
+    "ritual_cute_rhi_batch_has_optimal_capacity": ["bool", "address"],
+    "ritual_cute_rhi_batch_upload_texture_image": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_batch_copy_texture": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_batch_generate_mips": ["nothing", "address", "address"]
+  }
+}

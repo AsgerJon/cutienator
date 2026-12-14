@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiResource, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_resource_resource_type": ["int", "address"],
+    "ritual_cute_rhi_resource_destroy": ["nothing", "address"],
+    "ritual_cute_rhi_resource_delete_later": ["nothing", "address"],
+    "ritual_cute_rhi_resource_name": ["address", "address"],
+    "ritual_cute_rhi_resource_set_name": ["nothing", "address", "address"],
+    "ritual_cute_rhi_resource_global_resource_id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_resource_rhi": ["address", "address"]
+  }
+}

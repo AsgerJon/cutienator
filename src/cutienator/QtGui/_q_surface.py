@@ -5,8 +5,9 @@ QSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qsurface.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
-#  written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, and 'surfaceHandle',
+#  '__virtual_functions__' and '__virtual_left_out__', written by hand on
+#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QSize
-  from . import QSurfaceFormat
+  from . import QPlatformSurface, QSurfaceFormat
 
 
 class QSurface(CuteMixin, metaclass=MetaCute):
@@ -63,21 +64,11 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSurface.
-  - A class of a program built on QSurface cannot write 'surfaceHandle'
-    anew, and is refused where it does; see '__virtual_left_out__'. Qt's
-    'QPlatformSurface *QSurface::surfaceHandle() const' gives a class of
-    Qt's platform plugins, of the QPA API, which went out of cutienator
-    with Qt's private classes on 2026-12-08 (QWindow's Cute++ class no
-    longer takes it since that day). The Cute++ class gives Qt no platform
-    surface, so Qt makes no context current on such a surface:
-    'QOpenGLContext.makeCurrent' gives False. The road: a pointer to a
-    class of Qt's platform plugins let cross as an address, a whole
-    number, as 'interface_cast' of QAccessibleInterface gives its 'void *';
-    then an entry of '__virtual_functions__' giving 'memory', which the
-    Cute++ class takes already (the key '_ZNK8QSurface13surfaceHandleEv'),
-    and a ritual calling Qt's 'surfaceHandle' through a 'QSurface *' for
-    the cute function of the name, which a class of a program hands on
-    from the QWindow or QOffscreenSurface it draws through.
+  - 'surfaceHandle' gives the QPlatformSurface Qt's platform has behind
+    the surface, an eldritch class: Qt makes it and hands it out. A class
+    of a program built on QSurface writes 'surfaceHandle' itself, and
+    gives back the QPlatformSurface of the QWindow or QOffscreenSurface it
+    draws through, or None. Written by hand on 2026-12-14.
   """
 
   #  The enums Qt writes inside QSurface, each a class in here as in C++, and
@@ -125,11 +116,7 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   #  that cannot be handed to Python yet, each as Qt declares it. A class of
   #  a program that writes one of them anew is refused, since Qt would never
   #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'surfaceHandle': (
-          'QPlatformSurface *QSurface::surfaceHandle() const',
-      ),
-  }
+  __virtual_left_out__ = {}
 
   #  The functions Qt calls itself that QSurface is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -139,6 +126,11 @@ class QSurface(CuteMixin, metaclass=MetaCute):
       'format': (
           ('_ZNK8QSurface6formatEv',
            ('address', 'value', 'QtGui:QSurfaceFormat'),
+           ()),
+      ),
+      'surfaceHandle': (
+          ('_ZNK8QSurface13surfaceHandleEv',
+           ('address', 'address', 'QtGui:QPlatformSurface'),
            ()),
       ),
       'surfaceType': (
@@ -208,6 +200,33 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     return QSurface.SurfaceClass(self._callAs(
         'QSurface', 'ritual_ZNK8QSurface12surfaceClassEv',
     ))
+
+  def surfaceHandle(self) -> Optional[QPlatformSurface]:
+    """
+    Calls Qt's 'QPlatformSurface *QSurface::surfaceHandle() const'.
+    Written by hand on 2026-12-14, on a ritual written by hand.
+
+    Qt's own words: Qt documents the function as its own.
+
+    Returns
+    -------
+
+    Optional[QPlatformSurface]
+      The cute QPlatformSurface standing for what Qt's platform has behind
+      the surface, or None where it has nothing yet, as a QWindow before
+      its 'create()'. Qt owns it.
+
+    For a class of a program built on QSurface that does not write
+    'surfaceHandle' itself, this gives None: Qt leaves the function open,
+    and the cute class has it give nothing. It is not declared abstract
+    here, as 'format' is: the cute QWindow and QOffscreenSurface, built on
+    this class, have Qt's own and write none in Python.
+    """
+    #  QPlatformSurface *QSurface::surfaceHandle() const
+    address = self._callAs(
+        'QSurface', 'ritual_cute_surface_surface_handle')
+    from . import QPlatformSurface
+    return QPlatformSurface._cuteAt(address)
 
   @AbstractCute
   def format(self) -> QSurfaceFormat:
