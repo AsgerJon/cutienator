@@ -2111,3 +2111,12 @@ QtCore QFuture q_future EDITED ritual_cute_future_then, _then_launch, _then_pool
 QtGui QScreen q_screen EDITED ritual_cute_screen_native_xcb, ritual_cute_screen_native_vsp2 and ritual_cute_screen_native_web_os taken out by hand on 2026-12-14 (the ledger's P61; Qt's public API alone), with their sigils and the line reading qpa/qplatformscreen_p.h: Qt declares QNativeInterface::Private::QXcbScreen, QVsp2Screen and QWebOSScreen in that private header alone, and there is no cute class of one
 QtGui QScreen _q_screen EDITED nativeInterface by hand on 2026-12-14 (the ledger's P61): the three native interfaces of QNativeInterface::Private out of its table and its docstring, as their rituals are out of q_screen.cpp; no cute class of one ever was, so no call changes
 QtRemoteObjects QRemoteObjectReplica q_remote_object_replica EDITED the three rituals of a shared pointer of QReplicaImplementationInterface (ritual_get_, ritual_share_ and ritual_drop_QRemoteObjectReplica__qsp_QReplicaImplementationInterface) taken out by hand on 2026-12-14 (the ledger's P61; Qt's public API alone), with their sigils and the line reading qremoteobjectreplica_p.h: no class file calls them
+# The scrolls of 2026-12-14, by hand the same day: the two ritual files
+# of QtQuickNativeStyle, q_q_c2__q_draw_util__source and
+# q_q_c2__q_native_style__source (the two lines above that name them are
+# history), moved to archive/cutienator/occult/rituals. Both held code
+# taken from Qt's source and no ritual, for the ritual files of QQC2's
+# private classes, which are in the archive since 2026-12-08; macOS,
+# Intel Mac and Windows left the second out whole, as the linker found
+# no 'QQC2::QCommonStyle::QCommonStyle()' any more. The package has no
+# ritual file now, and so no target file.

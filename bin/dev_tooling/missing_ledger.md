@@ -121,7 +121,6 @@ to fix' below, of each gap row in the tables after it.
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
 | P12 | test      | One test ending its program ends 'unittest discover' whole  |      - | a script in the repository |
-| P21 | unchecked | Rituals of 2026-12-12 compiled on Linux alone               | 64 files | the four horsemen |
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
 | P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
 | P25 | unchecked | Defects the cleanup mended, read by no second reader        |     11 | a second reading |
@@ -139,7 +138,8 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 105 gaps in 15 rows, and 23 problems (P44, P48, P52 and P61
+In all: 105 gaps in 15 rows, and 22 problems (P21 struck on
+2026-12-14 by the scrolls of that day; P44, P48, P52 and P61
 struck on 2026-12-14 after a Summon and the tests on gcheap; P49 and
 P90 struck on
 2026-12-14, on his yes to both, the 3 gaps of P90 out of row 6; P46
@@ -287,8 +287,9 @@ calls). Neither has a name from him yet.
 ### C. Changed on 2026-12-12 and not checked to the end
 
 - P20. Struck 2026-12-14: stale, he committed all of it (ca4a75cab to 3504f1028).
-- P21. The rituals written on 2026-12-12 (64 ritual files changed or
-  new) are compiled on Linux alone. The four horsemen have not run.
+- P21. Struck 2026-12-14: the four horsemen ran over them that day,
+  and each of the four systems compiled every ritual, none left
+  out; see the Log.
 - P22. Signal: a function connected is not called while an exception
   of a function Qt called is kept (rule 2 of Rituals.keepException,
   new). `test_sync_task_raises_and_lets_go` was changed to say so. A
@@ -1017,6 +1018,43 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, the scrolls of the four horsemen he ran that day
+  (`tmp/scrolls-20261214-1211-*.zip`, read on his word; the reports
+  are in `tmp/scratch/scrolls_20261214_1211/`). They ran on his commit
+  b9ec429e1, so with P49 and P90 and without P61.
+  Linux: 75 of 75 target files built, 2,124 ritual files, nothing left
+  out, verdict OK. macOS and Intel Mac: 74 of 74 built, 2,073 ritual
+  files, no ritual left out, verdict GAPS for two things. Windows: 76
+  of 76 built, 2,086 ritual files, no ritual left out, verdict GAPS for
+  one thing. The tests of the bridges: 47 pass on each of the four (3
+  skipped on Linux, which has D-Bus itself); Linux's real D-Bus
+  programs 27 of 27.
+  So the rituals of 2026-12-12 and after are compiled on all four
+  systems, none left out: P21 struck. By name, each of the four
+  target files of QtCore has the 8 rituals of 'QFuture.then',
+  'onFailed' and 'onCanceled' (P90), each QtQml the 6 of QJSEngine's
+  conversion (P88), each QtGrpcQuick the constructor of
+  QQmlAbstractGrpcChannel (P48), and QtTaskTree is built on each.
+  The two things:
+  1. macOS and Intel Mac: the common header of QtBluetooth was
+     refused and 'q_bluetooth_service_info.cpp' lost its line reading
+     'qbluetoothserviceinfo_p.h' ("'darwin/btraii_p.h' file not
+     found"); known since 2026-12-08. That line is one of those P61
+     took out the same day, after the run: gone at the next run.
+  2. macOS, Intel Mac and Windows: 'q_q_c2__q_native_style__source.cpp'
+     of QtQuickNativeStyle left out whole, as the linker found no
+     'QQC2::QCommonStyle::QCommonStyle()'. The file holds code taken
+     from Qt's source and no ritual; it served the ritual files of
+     QQC2's private classes, which went to the archive on 2026-12-08
+     and took that constructor's code with them. These were the first
+     scrolls since. Nothing uses the file: the package has no cute
+     class, and it and 'q_q_c2__q_draw_util__source.cpp' were the only
+     two ritual files of the library with no ritual. Both moved to
+     `archive/cutienator/occult/rituals/QtQuickNativeStyleRituals/` by
+     hand; the package has no ritual file and no target file now.
+     After it, on his PC: the whole suite, 180 of 180 test files pass.
+  With both mended, the next run of the four horsemen should say OK on
+  each system; that is not seen yet.
 - 2026-12-14, gcheap, on his word ("Do P61 and then gcheap"): started
   13:38, stopped 13:45, announced in the chat both times. The tracked
   tree of that hour (with P61, staged) went to `~/cutienator-d12`; the
