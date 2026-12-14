@@ -6,7 +6,9 @@ flags of different kinds give, joined.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.mcls import BaseObject
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteFlags, CuteJoin, CuteNum
@@ -22,6 +24,20 @@ class _Align(CuteFlags):
   """Flags joined with the members of '_Text', as Qt's AlignmentFlag."""
   Left = 0x1
   Top = 0x20
+
+
+class _Taker(BaseObject):
+  """A class with signatures, as every cute class is. Its '==' takes a
+  member of '_Text', and tells Python of anything else that it has no
+  answer, as every cute class does."""
+
+  @overload(_Text)
+  def __eq__(self, text: _Text) -> bool:
+    return True if text is _Text.Wrap else False
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    return NotImplemented
 
 
 class TestCuteCuteJoin(BaseTest):
@@ -75,6 +91,21 @@ class TestCuteCuteJoin(BaseTest):
     self.assertEqual(CuteJoin(0x1000), _Text.Wrap)
     self.assertTrue(first)
     self.assertFalse(_Text.Wrap & _Align.Left)
+    self.assertTrue(0x1001 == first)
+    self.assertTrue(first == 4097.0)
+
+  def test_an_object_with_signatures_is_asked_itself(self) -> None:
+    """An object of a class with signatures, as a cute object, is asked
+    itself, with the join and not with its number: a join of the number
+    of a member is not that member on the way."""
+    taker = _Taker()
+    self.assertTrue(taker == _Text.Wrap)
+    wrap = _Text.Wrap | _Text.Wrap
+    self.assertEqual(wrap.value, _Text.Wrap.value)
+    self.assertIs(wrap.__eq__(taker), NotImplemented)
+    self.assertFalse(wrap == taker)
+    self.assertFalse(taker == wrap)
+    self.assertTrue(wrap != taker)
 
   def test_its_text_names_what_was_joined(self) -> None:
     """The text of a join by '|' names its parts in order."""

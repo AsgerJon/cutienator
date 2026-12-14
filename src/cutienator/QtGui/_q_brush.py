@@ -78,9 +78,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     'bool operator!=(const Qt::GlobalColor &lhs, const QBrush &rhs)', 'bool
     operator==(const Qt::BrushStyle &lhs, const QBrush &rhs)' and 'bool
     operator!=(const Qt::BrushStyle &lhs, const QBrush &rhs)', the member on
-    the left: Python asks the member first, which answers as its number
-    does, and a number alone does not say which of the two enums it is of.
-    'brush == member' and 'brush != member' call Qt; see '__eq__'.
+    the left: Python asks the member first, which has Python ask the QBrush,
+    so 'member == brush' calls what 'brush == member' calls; see '__eq__'.
   - Qt's 'DataPtr &QBrush::data_ptr()', which Qt marks internal: gives
     the brush's own 'std::unique_ptr<QBrushData,
     QBrushDataPointerDeleter>', the inside of the class, which the ledger's
@@ -454,8 +453,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Qt::GlobalColor, an enum with no type of its own named, in a number of
     four bytes on every system, here a C 'int'.
 
-    'x == member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x == member' asks this function, and so does 'member == x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator==
@@ -486,8 +485,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Qt::BrushStyle, an enum with no type of its own named, in a number of
     four bytes on every system, here a C 'int'.
 
-    'x == member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x == member' asks this function, and so does 'member == x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator==
@@ -564,8 +563,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Qt::GlobalColor, an enum with no type of its own named, in a number of
     four bytes on every system, here a C 'int'.
 
-    'x != member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x != member' asks this function, and so does 'member != x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator!=
@@ -596,8 +595,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Qt::BrushStyle, an enum with no type of its own named, in a number of
     four bytes on every system, here a C 'int'.
 
-    'x != member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x != member' asks this function, and so does 'member != x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbrush.html#operator!=

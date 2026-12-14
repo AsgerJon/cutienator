@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.keenum import KeeMeta
+from worktoy.mcls import BaseMeta
 
 from . import CuteFlags
 
@@ -34,7 +35,9 @@ class CuteJoin:
   - Tolerance, as for the members: '==' answers for the number against
     anything else than a join; two joins are equal when their numbers
     are. The hash follows the number, as it has to. A 'bool' is no
-    number of it. It is true where its number is not 0.
+    number of it. It is true where its number is not 0. A cute object
+    is asked itself, with the join, on either side of '=='; see
+    'CuteNum.__eq__'.
   - Its text names what was joined by '|', as
     '<CuteJoin>.AlignLeft|TextWordWrap'; one made by '&' or '^' is
     shown by its number, and so is such a join where it is joined on
@@ -153,7 +156,9 @@ class CuteJoin:
 
   def __eq__(self, other: Any) -> Any:
     """Two joins are equal when their numbers are; against anything else
-    a join answers as its number does. A 'bool' is no number of it."""
+    a join answers as its number does. A 'bool' is no number of it. A
+    cute object is asked itself, with the join, as by a member of an
+    enum: 'NotImplemented'; see 'CuteNum.__eq__'."""
     if isinstance(other, CuteJoin):
       return self.value == other.value
     if type(other) is bool:
@@ -161,6 +166,8 @@ class CuteJoin:
     found = CuteJoin.findPart(other)
     if found is not None:
       return self.value == found[0]
+    if isinstance(type(other), BaseMeta):
+      return NotImplemented
     return self.value == other
 
   def __hash__(self) -> int:

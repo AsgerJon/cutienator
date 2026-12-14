@@ -63,8 +63,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator==(const QtGrpc::StatusCode &lhs, const QGrpcStatus
     &rhs)' and 'bool operator!=(const QtGrpc::StatusCode &lhs, const
     QGrpcStatus &rhs)', the member on the left: Python asks the member
-    first, which answers as its number does. 'status == code' and 'status
-    != code' call Qt; see '__eq__'. Written by hand.
+    first, which has Python ask the QGrpcStatus, so 'code == status' calls
+    what 'status == code' calls; see '__eq__'. Written by hand.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QGrpcStatus &status)': an
     operator between other classes, written inside this one.
 
@@ -214,8 +214,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     member: Qt declares StatusCode an 'enum class' of 'quint8', one byte on
     every system, here a C 'uint8_t'.
 
-    'x == member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x == member' asks this function, and so does 'member == x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#operator==
@@ -276,8 +276,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     member: Qt declares StatusCode an 'enum class' of 'quint8', one byte on
     every system, here a C 'uint8_t'.
 
-    'x != member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x != member' asks this function, and so does 'member != x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#operator!=

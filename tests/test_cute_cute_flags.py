@@ -10,7 +10,9 @@ import copy
 import pickle
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.mcls import BaseObject
 from worktoy.waitaminute.dispatch import DispatchException
 from worktoy.work_test import BaseTest
 
@@ -44,6 +46,20 @@ class _Signed(CuteFlags, number='signed char'):
 class _Mode(CuteNum):
   """An enum with a member of the number of one of '_Align'."""
   One = Kee[int](1)
+
+
+class _Taker(BaseObject):
+  """A class with signatures, as every cute class is. Its '==' takes a
+  member of '_Mode', and tells Python of anything else that it has no
+  answer, as every cute class does."""
+
+  @overload(_Mode)
+  def __eq__(self, mode: _Mode) -> bool:
+    return True if mode is _Mode.One else False
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    return NotImplemented
 
 
 class TestCuteCuteFlags(BaseTest):
@@ -265,6 +281,20 @@ class TestCuteCuteFlags(BaseTest):
     self.assertEqual(hash(_Align.AlignTop), hash(0x20))
     self.assertEqual(_Align.AlignTop + 1, 0x21)
     self.assertEqual(1 + _Align.AlignTop, 0x21)
+    self.assertTrue(0x20 == _Align.AlignTop)
+    self.assertTrue(_Align.AlignTop == 32.0)
+
+  def test_an_object_with_signatures_is_asked_itself(self) -> None:
+    """An object of a class with signatures, as a cute object, is asked
+    itself, with the value and not with its number: the number 1 of a
+    value of flags is no member of the enum that object takes."""
+    taker = _Taker()
+    self.assertTrue(taker == _Mode.One)
+    self.assertEqual(_Align.AlignLeft.value, _Mode.One.value)
+    self.assertIs(_Align.AlignLeft.__eq__(taker), NotImplemented)
+    self.assertFalse(_Align.AlignLeft == taker)
+    self.assertFalse(taker == _Align.AlignLeft)
+    self.assertTrue(_Align.AlignLeft != taker)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTHING CHANGES A VALUE  # # # # # # # # # # # # # # # # # # # # # # # #

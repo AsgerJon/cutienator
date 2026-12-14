@@ -78,8 +78,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
     Python what 'bool operator!=(const QPen &lhs, const QColor &rhs)' takes.
   - Qt's 'bool operator==(const Qt::PenStyle &lhs, const QPen &rhs)' and
     'bool operator!=(const Qt::PenStyle &lhs, const QPen &rhs)', the member
-    on the left: Python asks the member first, which answers as its number
-    does. 'pen == style' and 'pen != style' call Qt; see '__eq__'.
+    on the left: Python asks the member first, which has Python ask the
+    QPen, so 'style == pen' calls what 'pen == style' calls; see '__eq__'.
   - Qt's 'DataPtr &QPen::data_ptr()', which Qt marks internal: gives
     'QExplicitlySharedDataPointer<QPenPrivate>', of Qt's private header
     'qpen_p.h', outside Qt's public API, which cutienator binds alone; see
@@ -556,8 +556,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
     with no type of its own named, in a number of four bytes on every system,
     here a C 'int'.
 
-    'x == member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x == member' asks this function, and so does 'member == x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpen.html#operator==
@@ -633,8 +633,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
     with no type of its own named, in a number of four bytes on every system,
     here a C 'int'.
 
-    'x != member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x != member' asks this function, and so does 'member != x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpen.html#operator!=

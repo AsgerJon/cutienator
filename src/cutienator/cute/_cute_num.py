@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.keenum import KeeMeta, KeeBase
+from worktoy.mcls import BaseMeta
 
 from . import DoorNumber, CuteFlags, Cute
 
@@ -41,7 +42,8 @@ class CuteNum(Cute.keeNum, strictCase=False):
     'dialog.exec() == DialogCode.Accepted' holds and
     'ItemDataRole.UserRole + 1' is 257, a plain number. The hash
     follows the number, as it has to. Among members A is still A: two
-    members are equal only when they are one.
+    members are equal only when they are one. A cute object is asked
+    itself, with the member, on either side of '=='; see '__eq__'.
   - In a signature, as '@overload(AspectRatioMode)', a member is
     taken, and so is a number or a name that Qt gave a name; any other
     number is said out loud: 'setMode(AspectRatioMode(77))'.
@@ -72,11 +74,28 @@ class CuteNum(Cute.keeNum, strictCase=False):
     it answers as its number does, so
     'dialog.exec() == DialogCode.Accepted' holds. A 'bool' is no number
     of it.
+
+    A cute object is asked itself, with the member: its signatures
+    say which members Qt compares it with, as a QPen a member of
+    'Qt.PenStyle', so 'style == pen' is what 'pen == style' is. The
+    number is not handed to it: the number of a member of one enum
+    must not turn into a member of another on the way, as at the door;
+    see 'DoorNumber'. So is every object of a class worktoy builds
+    signatures for, 'BaseMeta', which cute classes are.
+
+    Returns
+    -------
+
+    Any
+      True or False, or 'NotImplemented' for such an object, which has
+      Python ask the object.
     """
     if isinstance(type(other), KeeMeta) or isinstance(other, CuteFlags):
       return True if self is other else False
     if type(other) is bool:
       return False
+    if isinstance(type(other), BaseMeta):
+      return NotImplemented
     return self.value == other
 
   def __hash__(self) -> int:

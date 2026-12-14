@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import KeeMeta
+from worktoy.mcls import BaseMeta
 
 from . import DoorNumber, MetaCuteFlags
 
@@ -57,7 +58,9 @@ class CuteFlags(metaclass=MetaCuteFlags):
   - Tolerance: '==' and '+' answer for the number, so
     'box.exec() == StandardButton.Yes' holds and a value plus 1 is a
     plain number. The hash follows the number, as it has to. Among
-    values A is still A: values of two classes are never equal.
+    values A is still A: values of two classes are never equal. A cute
+    object is asked itself, with the value, on either side of '=='; see
+    '__eq__'.
   - In a signature, as '@overload(AlignmentFlag)', a value is taken,
     and so is a number or a name that Qt gave a name; any other number
     is said out loud: 'setAlignment(AlignmentFlag(0x21))'.
@@ -387,11 +390,23 @@ class CuteFlags(metaclass=MetaCuteFlags):
     is equal to itself alone. Tolerance: against anything else it
     answers as its number does, so 'box.exec() == StandardButton.Yes'
     holds. A 'bool' is no number of it.
+
+    A cute object is asked itself, with the value, as by a member of an
+    enum; see 'CuteNum.__eq__'.
+
+    Returns
+    -------
+
+    Any
+      True or False, or 'NotImplemented' for a cute object, which has
+      Python ask the object.
     """
     if isinstance(other, CuteFlags) or isinstance(type(other), KeeMeta):
       return True if self is other else False
     if type(other) is bool:
       return False
+    if isinstance(type(other), BaseMeta):
+      return NotImplemented
     return self.value == other
 
   def __hash__(self) -> int:

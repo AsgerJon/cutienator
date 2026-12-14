@@ -154,14 +154,14 @@ to fix' below, of each gap row in the tables after it.
 | P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 23 | 8 mended 2026-12-13; 4 need it; 19 name what it declares: hand work, file by file |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |     11 | hand work |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
-| P85 | decision  | A member on the left of '==' with a cute object answers as its number | - | his word (CuteNum is his design) |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | not looked at: ClassGenerator, or by hand |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 
-In all: 115 gaps in 15 rows, and 45 problems (on 2026-12-13: rows 34
+In all: 115 gaps in 15 rows, and 44 problems (on 2026-12-14: P85
+struck, which was no decision of his; on 2026-12-13: rows 34
 and 26 closed; P1, P3, P4, P5, P10, P11, P13, P40, P62, P63, P64, P66,
 P67, P69, P70, P71, P72, P74, P75 and P80 struck; P76, P77, P81, P83
 and P84 new and struck the same day; P78, P79, P82, P85 and P86 new;
@@ -549,23 +549,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   PackageGenerator over every package on gcheap, which is to give the
   186 files as they are.
 - P72. Struck 2026-12-13: done by hand, see the Log.
-- P85. His design, so his word. A member of an enumerating class on the
-  left of '==' with a cute object, as 'Qt.BrushStyle.Dense1Pattern ==
-  brush': Python asks the member first, and 'CuteNum.__eq__' answers
-  anything but a member as its number does, so the cute object is asked
-  with a number, never with the member. For a QPen and a QLocale that
-  comes out right, as the number names one member of the one
-  enumerating class their '__eq__' takes. For a QBrush it comes out
-  wrong, as its '__eq__' takes two enumerating classes and a number
-  does not say which: 'Qt.BrushStyle.Dense1Pattern ==
-  QBrush(Qt.BrushStyle.Dense1Pattern)' is False where
-  'QBrush(Qt.BrushStyle.Dense1Pattern) == Qt.BrushStyle.Dense1Pattern'
-  is True. For the same reason a member of another enumerating class
-  with the same number compares equal: 'pen == Qt.BrushStyle
-  .Dense1Pattern' is True for a pen of Qt.PenStyle.DashLine, both being
-  2. Suggested: a member asked about a cute object lets that object
-  answer first, with the member itself, and answers as its number only
-  where the object has no answer. Seen with P72; nothing is changed.
+- P85. Struck 2026-12-14: mended, see the Log.
 - P73. For his knowledge: two plugin ritual files read
   'qtmochelpers.h', which Qt installs and marks 'not part of the Qt
   API'.
@@ -1019,6 +1003,53 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, on his PC, one core (gcheap not started): P85 struck. It
+  was no decision of his: I had filed it so without reading worktoy's
+  keenum or the history of 'CuteNum'. Read first, on his word: worktoy
+  core, dispatch, desc, mcls, its keenum whole (14 files), the
+  enumerating classes of `src/cutienator/cute/`, and the talk of
+  2026-11-18 they were made in.
+  Why 'CuteNum' answers '==' as it does. worktoy's 'KeeNum' is "a is
+  a": a member is equal to itself alone, and 'member == 1' is False.
+  'CuteNum' keeps that among members, and adds what he asked for that
+  evening for those used to other bindings of Qt, his word "tolerance"
+  ("can we just implement __add__ and __eq__ so as to show tolerance?"):
+  against anything that is no member it answers as its number does, so
+  'dialog.exec() == QDialog.Accepted' holds, 'Qt.UserRole + 1' is 257,
+  and the hash follows the number. That stays as it is.
+  Where the odd answers came from. The tolerance handed the number on as
+  a plain 'int', also to a cute object: 'member == brush' asked the
+  QBrush about the number 2, and its signatures take a plain number as
+  the member of the first enumerating class that has it, here the
+  colour black. That is the hole the door closes for every other call
+  ('DoorNumber': the number of a member of one enumerating class must
+  not turn into a member of another), open at '==' since a cute class
+  writes a fallback of its own there and so has no door. It showed only
+  once cute objects took members at '==' (P72, 2026-12-13).
+  The mend, in 'CuteNum.__eq__', 'CuteFlags.__eq__' and
+  'CuteJoin.__eq__', two lines each: an object of a class with
+  signatures (worktoy's 'BaseMeta', which every cute class is built by)
+  is asked itself, with the member: 'NotImplemented', Python's word
+  for "ask the other side". Against everything else the answer is as
+  before. Now 'Qt.BrushStyle.Dense1Pattern == brush' is what
+  'brush == Qt.BrushStyle.Dense1Pattern' is, True, and
+  'pen == Qt.BrushStyle.Dense1Pattern' is False on either side. The
+  docstrings of the four class files of P72 that said "answers as its
+  number does" say what happens now (by hand, names kept already).
+  Not changed, the rule of signatures as it stands: a plain number or
+  a name Qt named is taken where a member is, so 'pen == 2' and
+  "pen == 'DashLine'" are True, and 'brush == 2' asks about the colour
+  black, the first of the two enumerating classes its '==' takes.
+  One thing less than before: a member compared with a cute object
+  whose '==' takes a plain 'int' (QByteArray, QByteArrayView, qfloat16)
+  is not equal now, where its number was handed over.
+  Checked here: the new tests fail on the committed code and pass with
+  the mend (`tests/test_cute_cute_num.py`, `_flags.py`, `_join.py`, 3
+  tests more and lines in 3; `tests/test_ledger_p72_members_by_
+  reference.py`, 2 tests more); 44 test files that touch enumerating
+  classes or comparisons, 523 tests, all pass; the five example checks
+  pass; ClassGenerator keeps the four class files as they are. Not run:
+  the whole suite and the test of every class, which are gcheap's.
 - 2026-12-13 night, on his PC and on gcheap (started 22:19, on his
   word of the evening, taken up after his "/compact"): the owed work in
   its order.

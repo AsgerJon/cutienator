@@ -187,9 +187,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     &str, QuotationStyle style) const' takes.
   - Qt's 'bool operator==(const Language &lhs, const QLocale &rhs)' and
     'bool operator!=(const Language &lhs, const QLocale &rhs)', the member
-    on the left: Python asks the member first, which answers as its number
-    does. 'locale == language' and 'locale != language' call Qt; see
-    '__eq__'. Written by hand.
+    on the left: Python asks the member first, which has Python ask the
+    QLocale, so 'language == locale' calls what 'locale == language' calls;
+    see '__eq__'. Written by hand.
 
   What has no ritual
   ------------------
@@ -3792,8 +3792,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     number of C holding the number of the member: Qt declares Language an
     enum of 'ushort', two bytes on every system, here a C 'unsigned short'.
 
-    'x == member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x == member' asks this function, and so does 'member == x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#operator==
@@ -3852,8 +3852,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     number of C holding the number of the member: Qt declares Language an
     enum of 'ushort', two bytes on every system, here a C 'unsigned short'.
 
-    'x != member' asks this function. With the member on the left, Python
-    asks the member first, which answers as its number does; see
+    'x != member' asks this function, and so does 'member != x': Python
+    asks the member first, which has Python ask the cute object; see
     'CuteNum.__eq__'.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#operator!=

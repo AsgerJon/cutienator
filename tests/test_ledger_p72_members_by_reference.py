@@ -46,6 +46,52 @@ class TestLedgerP72MembersByReference(TestCase):
     self.assertFalse(pen == 'no style')
     self.assertFalse(pen == None)  # noqa: E711, the operator is tested
 
+  def test_the_member_on_the_left(self) -> None:
+    """With the member on the left the answer is the same: the member
+    has Python ask the cute object, with the member itself."""
+    from cutienator.QtCore import QLocale, Qt
+    from cutienator.QtGui import QBrush, QPen
+    pen = QPen(Qt.PenStyle.DashLine)
+    styled = QBrush(Qt.BrushStyle.Dense1Pattern)
+    red = QBrush(Qt.GlobalColor.red)
+    locale = QLocale(QLocale.Language.Danish, QLocale.Country.Denmark)
+    for member, cute, other in (
+        (Qt.PenStyle.DashLine, pen, Qt.PenStyle.DotLine),
+        (Qt.BrushStyle.Dense1Pattern, styled, Qt.BrushStyle.Dense2Pattern),
+        (Qt.GlobalColor.red, red, Qt.GlobalColor.blue),
+        (QLocale.Language.Danish, locale, QLocale.Language.German),
+    ):
+      with self.subTest(member=member):
+        self.assertTrue(member == cute)
+        self.assertFalse(member != cute)
+        self.assertFalse(other == cute)
+        self.assertTrue(other != cute)
+
+  def test_a_member_of_another_class_with_the_same_number(self) -> None:
+    """A member of another enumerating class is not equal, on either
+    side, though it has the number of a member that is: the number of
+    'Dense1Pattern' is that of 'DashLine' and of the colour black."""
+    from cutienator.QtCore import Qt
+    from cutienator.QtGui import QBrush, QPen
+    pen = QPen(Qt.PenStyle.DashLine)
+    self.assertEqual(
+        Qt.BrushStyle.Dense1Pattern.value, Qt.PenStyle.DashLine.value)
+    self.assertFalse(pen == Qt.BrushStyle.Dense1Pattern)
+    self.assertFalse(Qt.BrushStyle.Dense1Pattern == pen)
+    self.assertTrue(pen != Qt.BrushStyle.Dense1Pattern)
+    self.assertTrue(Qt.BrushStyle.Dense1Pattern != pen)
+    #  A join of members is no member either.
+    joined = Qt.PenStyle.DashLine | Qt.PenStyle.DashLine
+    self.assertFalse(joined == pen)
+    self.assertFalse(pen == joined)
+    #  A black brush of a style is asked about the style, not about the
+    #  colour that has the number of the style.
+    self.assertEqual(
+        Qt.GlobalColor.black.value, Qt.BrushStyle.Dense1Pattern.value)
+    styled = QBrush(Qt.BrushStyle.Dense1Pattern)
+    self.assertTrue(Qt.BrushStyle.Dense1Pattern == styled)
+    self.assertFalse(Qt.GlobalColor.black == styled)
+
   def test_brush_and_colour(self) -> None:
     """A QBrush equals a colour where it is as 'QBrush(colour)' is."""
     from cutienator.QtCore import Qt
