@@ -2,7 +2,11 @@
 //  QtRemoteObjects/qremoteobjectreplica.h, Qt 6.12.0. Changes made here are
 //  lost.
 //  Edited by hand on 2026-12-06: ritual_cute_replica_set_properties, for
-//  QRemoteObjectReplica.setProperties.
+//  QRemoteObjectReplica.setProperties. Edited by hand on 2026-12-14 (the
+//  ledger's P61): the three rituals of a shared pointer of
+//  QReplicaImplementationInterface taken out, which no class file calls,
+//  and with them the line reading Qt's private header
+//  qremoteobjectreplica_p.h (Qt's public API alone).
 #include <QtRemoteObjects/qremoteobjectreplica.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -549,30 +553,11 @@ void ritual_list_drop_QRemoteObjectReplica_ptr(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtRemoteObjects/QtRemoteObjects>
-#include <QtRemoteObjects/private/qremoteobjectreplica_p.h>
 
 
 
-//  a QSharedPointer<QReplicaImplementationInterface> Python holds (get)
-extern "C" Q_DECL_EXPORT
-QReplicaImplementationInterface *ritual_get_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
-    QSharedPointer<QReplicaImplementationInterface> *self) {
-  return self->get();
-}
 
-//  a QSharedPointer<QReplicaImplementationInterface> Python holds (share)
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QReplicaImplementationInterface> *ritual_share_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
-    QReplicaImplementationInterface *self) {
-  return new QSharedPointer<QReplicaImplementationInterface>(self);
-}
 
-//  a QSharedPointer<QReplicaImplementationInterface> Python holds (drop)
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
-    QSharedPointer<QReplicaImplementationInterface> *self) {
-  delete self;
-}
 
 //  void QRemoteObjectReplica::setProperties(QVariantList &&a0), written
 //  by hand on 2026-12-06, for QRemoteObjectReplica.setProperties: where

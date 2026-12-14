@@ -2090,3 +2090,24 @@ QtWaylandCompositorQtShell QWaylandQtShellQuickExtension _q_wayland_qt_shell_qui
 QtCore QByteArray _q_byte_array EDITED data, constData, begin, cbegin, constBegin, end, cend and constEnd by hand on 2026-12-14 (the ledger's P49, his yes of that day): the first five give every byte of the array as bytes, as many as size() says, zero bytes too (they gave text, read to the first zero byte and as UTF-8); the last three give b'' (they read past the end); the class docstring names constData beside bytes(a); CutiePy's _ide_window.py reads its layout by bytes(...).decode()
 QtCore QFuture _q_future EDITED then, onFailed, onCanceled (stubs before), _futureGoOn, _futureKeep, _futureCallForQt, _futureLetGoForQt, the three class variables __future_functions__, __future_keys__ and __future_calls__, the lines at the top bringing in, and the class docstring by hand on 2026-12-14 (the ledger's P90, his yes of that day to the shape the stubs proposed): each runs Qt's function template on a QFuture<void> made of the state of the future, with a functor of C++ that calls the function of Python; then is called with the cute QFuture, onFailed and onCanceled with nothing; each gives a QFuture<void>; the forms with a QObject context, a QtFuture.Launch and a QThreadPool first; unwrap stays a stub
 QtCore QFuture q_future EDITED ritual_cute_future_then, _then_launch, _then_pool, _then_context, ritual_cute_future_on_failed, _on_failed_context, ritual_cute_future_on_canceled and _on_canceled_context added by hand on 2026-12-14 (the ledger's P90; sigils in q_future.json): Qt's public function templates QFuture<void>::then, onFailed and onCanceled with a functor around two functions of C that Python hands over, as ritual_cute_future_set_continuation of q_future_interface_base.cpp
+
+# The ledger's P61, 2026-12-14, by hand, on his PC
+# (tmp/keep/p61/p61_take_out_20261214.py). The five ritual files named in
+# this comment are NOT marked as hand work, so that the finishing class
+# run writes each anew: out of q_bluetooth_service_info,
+# q_low_energy_characteristic, q_low_energy_descriptor and
+# q_low_energy_service of QtBluetooth came the three rituals of a shared
+# pointer of a private class, 'ritual_get_', 'ritual_share_' and
+# 'ritual_drop_<Class>__qsp_<Private>', and out of q_graphs_theme of
+# QtGraphs the two 'ritual_drop_QGraphsTheme__QQmlListProperty_' of
+# QQuickGraphsColor and QQuickGradient, with their sigils and the lines
+# reading Qt's private headers. No class file calls them, and
+# RitualGenerator writes none of them now; while a file shipped them,
+# RetakeExpert took it for hand work. Moved to
+# archive/cutienator/occult/rituals: q_pixmap_cache__key_data of QtGui and
+# q_near_field_target__request_id_private of QtNfc, the ritual files of
+# two classes Qt declares in private headers alone, which have no cute
+# class.
+QtGui QScreen q_screen EDITED ritual_cute_screen_native_xcb, ritual_cute_screen_native_vsp2 and ritual_cute_screen_native_web_os taken out by hand on 2026-12-14 (the ledger's P61; Qt's public API alone), with their sigils and the line reading qpa/qplatformscreen_p.h: Qt declares QNativeInterface::Private::QXcbScreen, QVsp2Screen and QWebOSScreen in that private header alone, and there is no cute class of one
+QtGui QScreen _q_screen EDITED nativeInterface by hand on 2026-12-14 (the ledger's P61): the three native interfaces of QNativeInterface::Private out of its table and its docstring, as their rituals are out of q_screen.cpp; no cute class of one ever was, so no call changes
+QtRemoteObjects QRemoteObjectReplica q_remote_object_replica EDITED the three rituals of a shared pointer of QReplicaImplementationInterface (ritual_get_, ritual_share_ and ritual_drop_QRemoteObjectReplica__qsp_QReplicaImplementationInterface) taken out by hand on 2026-12-14 (the ledger's P61; Qt's public API alone), with their sigils and the line reading qremoteobjectreplica_p.h: no class file calls them

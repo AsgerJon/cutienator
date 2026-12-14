@@ -104,15 +104,6 @@
     "ritual_drop_QBluetoothServiceInfo__QList_quint16": [
       "nothing", "address"
     ],
-    "ritual_get_QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate": [
-      "address", "address"
-    ],
-    "ritual_share_QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate": [
-      "address", "address"
-    ],
-    "ritual_drop_QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate": [
-      "nothing", "address"
-    ],
     "ritual_meta_type_QBluetoothServiceInfo": ["address"],
     "ritual_list_meta_type_QBluetoothServiceInfo": ["address"],
     "ritual_list_meta_sequence_QBluetoothServiceInfo": ["address"]

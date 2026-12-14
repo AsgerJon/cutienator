@@ -122,6 +122,32 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
     if sys.platform.startswith('linux'):
       self.assertIsNot(found, NotImplemented)
 
+  def test_screen_has_no_private_native_interface(self) -> None:
+    """The native interfaces of a QScreen that Qt declares in a private
+    header alone (the ledger's P61) have no ritual and no place in
+    'nativeInterface': no sigil file of QtGui lists one, the ritual file
+    of QScreen reads no private header of Qt, and what is refused names
+    the public ones alone."""
+    import os
+    from cutienator import occult
+    from cutienator.occult import Rituals
+    from cutienator.QtGui import QScreen
+    names = [name for name in Rituals.getSigils('QtGui')
+             if name.startswith('ritual_cute_screen_native')]
+    self.assertEqual(names, [])
+    folder = os.path.dirname(os.path.abspath(occult.__file__))
+    path = os.path.join(folder, 'rituals', 'QtGuiRituals', 'q_screen.cpp')
+    with open(path) as file:
+      lines = [line for line in file if line.startswith('#include')]
+    self.assertTrue(lines)
+    self.assertEqual([line for line in lines if '_p.h' in line], [])
+    screen = self.app.primaryScreen()
+    for wrong in (QScreen, int, None, 'QXcbScreen'):
+      with self.assertRaises(TypeError) as caught:
+        screen.nativeInterface(wrong)
+      self.assertIn('QWaylandScreen', str(caught.exception))
+      self.assertNotIn('Private', str(caught.exception))
+
   def test_context(self) -> None:
     """A context has no native interface before 'create', and then that
     of the one way to OpenGL it was made by."""

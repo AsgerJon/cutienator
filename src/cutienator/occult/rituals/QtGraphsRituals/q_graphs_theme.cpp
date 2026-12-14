@@ -6,13 +6,7 @@
 #include <QtGui/qcolor.h>
 #include <QtGui/qbrush.h>
 #include <QtGui/qfont.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/private/qquickgraphscolor_p.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick/QtQuick>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/private/qquickrectangle_p.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -1129,19 +1123,7 @@ void ritual_list_drop_QGraphsTheme_ptr(QList<QGraphsTheme *> *self) {
   delete self;
 }
 
-//  a QQmlListProperty<QQuickGraphsColor> a ritual of QGraphsTheme gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QGraphsTheme__QQmlListProperty_QQuickGraphsColor(
-    QQmlListProperty<QQuickGraphsColor> *self) {
-  delete self;
-}
 
-//  a QQmlListProperty<QQuickGradient> a ritual of QGraphsTheme gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QGraphsTheme__QQmlListProperty_QQuickGradient(
-    QQmlListProperty<QQuickGradient> *self) {
-  delete self;
-}
 
 //  a QQmlListProperty<QObject> a ritual of QGraphsTheme gave
 extern "C" Q_DECL_EXPORT

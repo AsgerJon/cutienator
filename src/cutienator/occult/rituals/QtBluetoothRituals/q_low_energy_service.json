@@ -83,15 +83,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QLowEnergyService_ptr": ["nothing", "address"],
-    "ritual_get_QLowEnergyService__qsp_QLowEnergyServicePrivate": [
-      "address", "address"
-    ],
-    "ritual_share_QLowEnergyService__qsp_QLowEnergyServicePrivate": [
-      "address", "address"
-    ],
-    "ritual_drop_QLowEnergyService__qsp_QLowEnergyServicePrivate": [
-      "nothing", "address"
-    ],
     "ritual_list_meta_type_QLowEnergyService_ptr": ["address"],
     "ritual_list_meta_sequence_QLowEnergyService_ptr": ["address"]
   }

@@ -40,15 +40,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QLowEnergyCharacteristic": ["nothing", "address"],
-    "ritual_get_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate": [
-      "address", "address"
-    ],
-    "ritual_share_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate": [
-      "address", "address"
-    ],
-    "ritual_drop_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate": [
-      "nothing", "address"
-    ],
     "ritual_meta_type_QLowEnergyCharacteristic": ["address"],
     "ritual_list_meta_type_QLowEnergyCharacteristic": ["address"],
     "ritual_list_meta_sequence_QLowEnergyCharacteristic": ["address"]

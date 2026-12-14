@@ -342,30 +342,11 @@ void ritual_drop_QBluetoothServiceInfo__QList_quint16(QList<quint16> *self) {
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtBluetooth/QtBluetooth>
-#include <QtBluetooth/private/qbluetoothserviceinfo_p.h>
 
 
 
-//  a QSharedPointer<QBluetoothServiceInfoPrivate> Python holds (get)
-extern "C" Q_DECL_EXPORT
-QBluetoothServiceInfoPrivate *ritual_get_QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate(
-    QSharedPointer<QBluetoothServiceInfoPrivate> *self) {
-  return self->get();
-}
 
-//  a QSharedPointer<QBluetoothServiceInfoPrivate> Python holds (share)
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QBluetoothServiceInfoPrivate> *ritual_share_QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate(
-    QBluetoothServiceInfoPrivate *self) {
-  return new QSharedPointer<QBluetoothServiceInfoPrivate>(self);
-}
 
-//  a QSharedPointer<QBluetoothServiceInfoPrivate> Python holds (drop)
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate(
-    QSharedPointer<QBluetoothServiceInfoPrivate> *self) {
-  delete self;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

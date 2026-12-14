@@ -115,7 +115,7 @@ to fix' below, of each gap row in the tables after it.
 | 23  | gap       | Pointers to pointers                                        |      1 | hand work |
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
-| P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; of the 4 rituals written 2026-12-14, 3 are compiled and walked on his PC, the one of QtTaskTree waits for a Summon where that package is |
+| P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
 | P6  | fault     | Programs that end badly as Python goes (the 2 Qt3D windows) |  2 | narrowed 2026-12-13: a window made and dropped at once, removed as Python ends; C++ alone ends well; cause not found (no debugger on gcheap, no Qt3D on his PC) |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
@@ -126,15 +126,11 @@ to fix' below, of each gap row in the tables after it.
 | P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
 | P25 | unchecked | Defects the cleanup mended, read by no second reader        |     11 | a second reading |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
-| P44 | unchecked | QProtobufSerializer made from Python sets its delete ritual (written 2026-12-14) |      2 | a run where QtProtobuf is: gcheap |
 | P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work, larger than it reads: two Cute++ classes, and Qt calls the generator on its own thread; see its entry |
-| P48 | unchecked | QQmlAbstractGrpcChannel: a class of a program writes 'channel' and is made; a channel Python makes is Python's own (written 2026-12-14) | 1 | not compiled: Summon of QtGrpcQuick, then its 4 tests that skip here and the tests of QtGrpc |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
-| P52 | unchecked | Two plugin ritual files: the hand's 'ritual_own_' rituals renamed (written 2026-12-14) | 2 | not compiled: Summon of Qt3DQuickRender and Qt3DQuickScene2D |
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 22 | 8 mended 2026-12-13, QWindow's on 2026-12-14; 4 need it; 18 name what it declares: hand work, file by file |
-| P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14; the 4 of QWindowsMimeConverter left: Windows alone |
+| P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
@@ -143,7 +139,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 105 gaps in 15 rows, and 27 problems (P49 and P90 struck on
+In all: 105 gaps in 15 rows, and 23 problems (P44, P48, P52 and P61
+struck on 2026-12-14 after a Summon and the tests on gcheap; P49 and
+P90 struck on
 2026-12-14, on his yes to both, the 3 gaps of P90 out of row 6; P46
 and P88 struck on
 2026-12-14, compiled and run on his PC; P89 and P90 new on
@@ -218,8 +216,9 @@ calls). Neither has a name from him yet.
   until that night, 7 until 2026-12-14. Of the other 6, by hand on
   2026-12-14: QStandardPaths cannot be made and says so;
   QJSEngine.toManagedValue stands on Qt's public template (P88); and 4
-  rituals are written with their sigils and wait for a Summon, not
-  compiled yet: the copy constructors of QStaticByteArrayMatcherBase
+  rituals are written with their sigils, compiled since (three on his
+  PC, the one of QtTaskTree on gcheap, 2026-12-14), and no test of
+  every class names them any more: the copy constructors of QStaticByteArrayMatcherBase
   (QtCore) and QtTaskTree::GroupItem::GroupData (QtTaskTree), Qt's own
   'fixup' for a QValidator a program made (QtGui), and the constructor
   of QVideoFrame taking a QAbstractVideoBuffer (QtMultimedia).
@@ -329,10 +328,9 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
 - P41. Struck 2026-12-14: stale, see the Log.
 - P42 [33]. The 82 calls of P2: QtStateMachine and 28 more class files.
 - P43. Struck 2026-12-14: done, see the Log.
-- P44 [16]. Written by hand on 2026-12-14: each of the two '__init__'
-  makes the serializer at once and sets its delete ritual. Run nowhere
-  yet: his PC has no QtProtobuf; the test skips there
-  (`tests/test_ledger_cleanup_20261214.py`).
+- P44 [16]. Struck 2026-12-14: written that day, and run on gcheap,
+  where QtProtobuf is (`tests/test_ledger_cleanup_20261214.py`, 5 of
+  5); see the Log.
 - P45. Struck 2026-12-14: done, see the Log.
 - P46. Struck 2026-12-14: compiled and run on his PC, see the Log.
   Left as it was: a class built on QXmlDefaultHandler cannot write
@@ -349,15 +347,10 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   render aspect, and only where it draws, which gcheap cannot (no
   OpenGL there): nothing but the making of the two objects could be
   run. Not written blind.
-- P48 [20]. Written on 2026-12-14, not compiled yet, see the Log. A
-  class of a program built on QQmlAbstractGrpcChannel writes 'channel'
-  and is made; the Cute++ class hands Qt the channel it gives as a
-  shared pointer. With it: a QGrpcHttp2Channel Python makes is
-  Python's own, so that what takes a channel as a shared pointer takes
-  it over. To do on gcheap: Summon of QtGrpcQuick, the 4 tests of
-  `tests/test_ledger_p48_grpc_channel.py` that skip here, and
-  `tests/test_stubs_by_hand_g11_qtgrpc.py`, changed blind. Struck
-  after that.
+- P48 [20]. Struck 2026-12-14: written that day, compiled on gcheap
+  with nothing left out, and run there
+  (`tests/test_ledger_p48_grpc_channel.py`, 6 of 6;
+  `tests/test_stubs_by_hand_g11_qtgrpc.py`, 4 of 4); see the Log.
 - P49 [21, 22]. Struck 2026-12-14: done, see the Log (two entries:
   the defaults and the text; then, on his yes, the bytes 'data' and
   the seven like it of QByteArray give).
@@ -375,11 +368,9 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   class run write that file anew, so it is done with one, on gcheap,
   where what it writes can be seen. Apart, and left: 73 lines name
   class files that are in `archive/` since 2026-12-08, their record.
-- P52 [25, 26]. Written on 2026-12-14, not compiled yet, see the Log:
-  the false clause of the comment is mended, and the two hand rituals
-  have a hand's name. To do on gcheap: Summon of Qt3DQuickRender and
-  Qt3DQuickScene2D, then `tests/test_gaps_20261212_standins.py`.
-  Struck after that.
+- P52 [25, 26]. Struck 2026-12-14: written that day, compiled on
+  gcheap with nothing left out, and run there
+  (`tests/test_gaps_20261212_standins.py`, 19 of 19); see the Log.
 - P53. Struck 2026-12-14: done, see the Log.
 - P54. Struck 2026-12-14: done, see the Log.
 - P55. Struck 2026-12-14: done, see the Log.
@@ -421,6 +412,17 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   names QQuickGradient; ...); 12 name nothing it declares, so they read
   it for a whole type or for nothing, which only a compile without the
   line tells: on gcheap.
+  Done by hand on 2026-12-14, see the Log: of the 68 ritual files that
+  read a private header that day, 14 read a '...global_p.h' for a
+  feature switch, 40 hold code taken from Qt's source, and 14 were
+  left. Of those 14, 7 lost the line with the rituals that needed it,
+  which no class file called; 2 were whole ritual files of private
+  classes and went to the archive; 5 keep it, each for a reason:
+  `cute_slot_object.cpp` (Signal and Slot, his exception),
+  `q_variant__private_shared.cpp` (the code of four functions) and the
+  three `cute_namespace_meta_objects.cpp` (a namespace the header
+  declares). `q_remote_object_replica.cpp` compiled on gcheap the same
+  day, nothing left out. Struck 2026-12-14.
 - P62. Struck 2026-12-13: done for all 35 classes, see the Log.
 - P63. Struck 2026-12-13: done, see the Log.
 - P64. Struck 2026-12-13: done, see the Log; what it left is P79.
@@ -435,7 +437,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QDesignerPromotionInterface.promotedClasses,
   QGrpcInitialMetadataInterceptor.onInitialMetadata and
   QGrpcTrailingMetadataInterceptor.onTrailingMetadata (the two of
-  QtGrpc run nowhere yet). 7 more raise it for good: Qt declares them
+  QtGrpc ran on gcheap on 2026-12-14). 7 more raise it for good: Qt declares them
   private, so nothing but Qt calls them. Done by hand on 2026-12-13:
   QValidator.validate, which the validator of a QSpinBox now answers.
 - P80. Struck 2026-12-13: done, see the Log (the full class run on
@@ -1015,6 +1017,85 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, gcheap, on his word ("Do P61 and then gcheap"): started
+  13:38, stopped 13:45, announced in the chat both times. The tracked
+  tree of that hour (with P61, staged) went to `~/cutienator-d12`; the
+  four ritual files gone from the repository were removed there by
+  name. A Summon of every package: 75 of 75 target files built, 2,122
+  ritual files, nothing left out, verdict OK. So what was written and
+  not compiled is compiled: the Cute++ class of
+  QQmlAbstractGrpcChannel (P48), the two plugin ritual files of
+  Qt3DQuickRender and Qt3DQuickScene2D (P52), the ritual of
+  QtTaskTree (P2), `q_remote_object_replica.cpp` (P61).
+  Every test file in a program of its own: 180 of 180 pass, 23 of
+  them skipping something (51 on his PC). Those that skip on his PC
+  run whole there: `tests/test_ledger_p48_grpc_channel.py` 6 of 6,
+  `tests/test_stubs_by_hand_g11_qtgrpc.py` 4 of 4 (changed blind
+  twice), `tests/test_ledger_cleanup_20261214.py` 5 of 5 (P44),
+  `tests/test_gaps_20261212_standins.py` 19 of 19 (P52 and 'data' of
+  the Qt shell), `tests/test_stubs_by_hand_g31_qtwaylandcompositor.py`
+  5 of 5 (changed blind for P49), `tests/test_ledger_p79_abstract_calls.py`
+  8 of 8 (the two interceptors of QtGrpc).
+  The test of every class over the whole library, 30 at once, 200
+  seconds: 9 of its 10 checks pass; the one that fails names one
+  ritual, 'sendResponse' of QtHttpServer (HTTP, deferred).
+  P44, P48, P52 and P61 struck. The reports are in
+  `tmp/keep/gcheap_checks_20261214/`. The 75 target files came home
+  (`tmp/keep/gcheap_libs_20261214/`): 60 of the 65 his PC did not
+  summon itself are byte for byte what it had; the other 5 (the
+  packages named above, none of which his PC can open) are put in
+  place, what they replaced in `tmp/keep/libs_backup_20261214c/`.
+  Not done there, as it was not what he was asked for:
+  PackageGenerator, the full class run, a finishing class run (P51,
+  and the 5 ritual files of P61 it writes anew), P6.
+- 2026-12-14, P61, on his word ("Do P61 and then gcheap"), by hand, on
+  his PC. 68 ritual files read a private header of Qt: 14 a
+  '...global_p.h' for a feature switch, 40 hold code taken from Qt's
+  source, 14 were left, 4 of them known to need it since 2026-12-13.
+  The other 10 name something the private header declares, and all
+  but one for rituals no class file, test or tool calls:
+  the 4 of QtBluetooth (q_bluetooth_service_info,
+  q_low_energy_characteristic, q_low_energy_descriptor,
+  q_low_energy_service) and q_remote_object_replica held the three
+  rituals of a shared pointer of a private class Python would hold;
+  q_graphs_theme two rituals removing a QQmlListProperty of a private
+  QML class; q_screen the three rituals of 2026-12-06 for the native
+  interfaces Qt declares in 'qpa/qplatformscreen_p.h', of which there
+  never was a cute class. Each lost those rituals, their sigils and
+  the line reading the header (`tmp/keep/p61/p61_take_out_20261214.py`,
+  on 'RetakeExpert.takeOut'); 'QScreen.nativeInterface' lost the three
+  from its table. Two were whole ritual files of classes Qt declares
+  in private headers alone, with no cute class: q_pixmap_cache__key_data
+  (QtGui) and q_near_field_target__request_id_private (QtNfc) went to
+  `archive/cutienator/occult/rituals/`, as the private classes did on
+  2026-12-08. The tenth, `cute_slot_object.cpp`, keeps its header:
+  Signal and Slot, his exception.
+  Why the leftovers stayed until now, read in RetakeExpert:
+  RitualGenerator writes none of those rituals any more (asked in
+  memory for QLowEnergyDescriptor and QBluetoothServiceInfo, on the
+  readings his PC has), and a shipped ritual RitualGenerator neither
+  writes nor leaves out marks its file as hand work, which is then
+  never written anew. So the 5 generated files are not marked as hand
+  work now (a comment in `by_hand.txt` says what was done): the next
+  finishing class run writes them anew. q_screen and
+  q_remote_object_replica were hand work before and stay so.
+  Checked: each of the 6 changed ritual files his PC can compile
+  compiles by itself; a Summon of QtGui, QtBluetooth, QtGraphs and
+  QtNfc, one core, 72 seconds, verdict OK, nothing left out; by 'nm'
+  each new target file lacks the rituals taken out and nothing else
+  (QtGui 13, QtBluetooth 12, QtGraphs 2, QtNfc 4). The old ones are in
+  `tmp/keep/libs_backup_20261214b/`. The whole suite: 180 of 180 test
+  files pass, one test more
+  (`tests/test_function_templates_rest_gui_qml.py`). The test of every
+  class over the four packages (330 class files): 8 of its 10 checks
+  pass, and the 2 that fail name what they named before, HTTP
+  (deferred) and the 29 rituals of QtPdf his PC cannot compile (the
+  machine: its QtPdf is version 6.140.0). The five example checks
+  pass. Not compiled: q_remote_object_replica, as his PC has no
+  QtRemoteObjects; P61 stays 'unchecked' for it until gcheap.
+  A lesson: Qt's source is on his PC, whole, in
+  `tmp/keep/qt_source/everywhere/`, with the readings of 44 packages
+  in `tmp/scratch/cgsplit/work`: RitualGenerator can be asked there.
 - 2026-12-14, P49 and P90, on his word of that day to both ("yes to
   both"), by hand, on his PC.
   P49 struck. 'data', 'constData', 'begin', 'cbegin' and 'constBegin'
