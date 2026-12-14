@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 33 classes written (8 of them structs inside QRhiGraphicsPipeline and QShaderDescription), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 35 classes written (10 of them structs inside QRhiGraphicsPipeline, QShaderDescription and QShader), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 23:00 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 23:35 on
+2026-12-14 the nine functions of QShader for what 'qsb' notes for the
+backends written, under P95, with the two structs inside QShader and
+'QMap[int, int]' of QtCore, no count changed; at about 23:00 on
 2026-12-14 QShaderDescription written, under P95, with the six structs
 inside it and 'description' and 'setDescription' of QShader, no count
 changed; at about 22:25 on
@@ -635,12 +638,18 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'BuiltinVariable'), each a class inside the cute class with the
   list of them; and 'description' and 'setDescription' of QShader: a
   program reads what a baked shader reads and writes (see the Log).
-  Not there yet, known so far. Inside the classes written: the nine
-  functions of
-  QShader for what 'qsb' notes for the backends of Direct3D, Metal
-  and OpenGL ('nativeResourceBindingMap', the
-  'separateToCombinedImageSamplerMappingList' and 'nativeShaderInfo',
-  each with its setter and its remover); 'serializeLayoutDescription' of
+  Written 2026-12-14, at about 23:35: the nine functions of QShader
+  for what 'qsb' notes about one form of a shader for the backends
+  of Direct3D, Metal and OpenGL ('nativeResourceBindingMap', the
+  'separateToCombinedImageSamplerMappingList' and
+  'nativeShaderInfo', each with its setter and its remover), the two
+  structs Qt writes inside QShader for them
+  ('SeparateToCombinedImageSamplerMapping' with the list of them,
+  'NativeShaderInfo'), each a class inside the cute class, Qt's
+  'swap', and 'QMap[int, int]' of QtCore, which the second struct
+  holds. Every function Qt's QShader has is there (see the Log).
+  Not there yet, known so far. Inside the classes written:
+  'serializeLayoutDescription' of
   QRhiShaderResourceBinding, a function template over a range of
   bindings ('QRhiShaderResourceBindings.serializedLayoutDescription'
   gives the same numbers of a set that is made); 'nativeBuffer',
@@ -1169,6 +1178,78 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, at about 23:35, on his "carry on" after a compaction: a
+  program reads and writes what Qt's tool 'qsb' notes about one form
+  of a baked shader for the backends of Direct3D, Metal and OpenGL.
+  Written by hand in the class file of QShader (QtGui):
+  'nativeResourceBindingMap', 'setResourceBindingMap',
+  'removeResourceBindingMap' (where each binding of the shader's
+  source went in the form a key names);
+  'separateToCombinedImageSamplerMappingList' with its setter and
+  its remover (for a form in OpenGL's language, which texture and
+  which sampler of the source each sampler of the form stands for);
+  'nativeShaderInfo' with its setter and its remover (what the
+  translation added, as the buffers a tessellation shader needs in
+  Metal's language); and Qt's 'swap'. The two structs Qt writes
+  inside QShader, each a value class inside the cute QShader with
+  Qt's data members as attributes and a ritual file of its own:
+  'SeparateToCombinedImageSamplerMapping' (3 data members, 14
+  rituals, the last five those of the list of them) and
+  'NativeShaderInfo' (2 data members, 7 rituals). 10 rituals more in
+  QShader's ritual file. In QtCore: Qt's 'QMap<int, int>', which
+  'NativeShaderInfo' holds and no class file named before, as the
+  specialization 'QMap[int, int]': 10 rituals beside those of
+  'QHash<int, int>' in the hand-written ritual file of the maps of
+  numbers and text, completed at the end of QMap's class file. Every
+  function Qt's QShader has is there now.
+  Choices of mine in them, each after what cutienator already does:
+  - Qt's 'NativeResourceBindingMap' is a 'QMap<int, std::pair<int,
+    int>>', and a std::pair has no cute class: the map is a dict of
+    Python, at each binding a tuple of two numbers, and
+    'setResourceBindingMap' takes such a dict. So had the hand work
+    of 2026-12-07 on the class file of that time it (the by_hand
+    line of that day), and so gives 'QUrlQuery.queryItems' its pairs
+    as tuples. A key or a number that is no int (a bool among them)
+    and a value that is no pair are refused with TypeError, a number
+    C++'s 'int' cannot hold with OverflowError, before C++.
+  - The list is the cute 'QList' of the struct, and the map of
+    'NativeShaderInfo' the cute 'QMap[int, int]', read in place; a
+    list of Python and a dict of Python are taken where one is
+    written.
+  - Qt writes no '==' for the two structs, so they have none: one is
+    equal to itself alone, as Python has it.
+  - Qt's declaration leaves the two numbers of a
+    'SeparateToCombinedImageSamplerMapping' unset; one made from
+    Python has 0 in both.
+  - The keys of 'NativeShaderInfo.extraBufferBindings' are numbers
+    Qt names only in a header it keeps out of its public API
+    ('qshader_p.h'): a program reads them as numbers.
+  Layout helpers used, in `tmp/keep/eldritch/native/`:
+  `map_int_int.py` (the three files of QtCore), `native_classes.py`
+  (the class file of QShader and the package, exact texts), and
+  `append_rituals.py` for the rituals of QShader; the two new ritual
+  files and sigil files were typed by hand. Nothing went through
+  ClassGenerator, RitualGenerator or DependencyTree.
+  Summon of QtCore and QtGui on his PC, one core: OK (590 ritual
+  files, nothing left out); 10 rituals more in QtCore and 31 in
+  QtGui than before, none fewer. Keep check "same text True" for the
+  two class files. `tests/test_ledger_eldritch_shader_native.py` (16
+  tests), on two shaders 'qsb' baked for it with forms for OpenGL,
+  Direct3D and Metal (a fragment shader with a sampler and with a
+  texture and a sampler apart; a tessellation control shader): each
+  of the three is read with what 'qsb' really noted (the bindings
+  of Direct3D and Metal, the one sampler OpenGL makes of two, the
+  four buffers Metal adds), set, removed and refused; what is set
+  goes through 'serialized' and 'fromSerialized' and comes back.
+  Two older tests held "the rituals QShader's class file names are
+  those of its one sigil file" and take the sigil files of the two
+  structs now (`test_ledger_eldritch_triangle.py`,
+  `test_ledger_eldritch_shader_forms.py`). The suite: 197 of 197 test files pass (54 skip something), 6m59s. The five
+  example checks pass.
+  NOT checked: macOS and Windows have compiled none of these ritual
+  files; no shader of the test has run on a graphics card; whether
+  a backend of Qt reads what a program sets (the Null backend reads
+  none of the three).
 - 2026-12-14, at about 23:00, on his "carry on" after a compaction:
   a program reads what a baked shader reads and writes.
   QShaderDescription of QtGui written by hand, whole, class file and

@@ -1,5 +1,6 @@
 //  Written by hand: the rituals of Qt's maps of text and numbers alone,
-//  as 'QMap<QString, QString>' and 'QHash<int, int>'. Neither side is a
+//  as 'QMap<QString, QString>', 'QMap<int, int>' (added 2026-12-14 for
+//  'QShader::NativeShaderInfo') and 'QHash<int, int>'. Neither side is a
 //  class the dev tooling writes a cute class for, so no ritual file of a
 //  class holds these, as 'q_variant.cpp' holds those of 'QMap<int,
 //  QVariant>'. Text goes by the address of a QString, a new one going
@@ -188,6 +189,61 @@ void ritual_map_drop_QHash_qsizetype_qsizetype(
   delete self;
 }
 
+//  QMap<int, int>: QMap<int, int>::QMap()
+extern "C" Q_DECL_EXPORT
+QMap<int, int> *ritual_map_make_QMap_int_int() {
+  return new QMap<int, int>();
+}
+
+//  QMap<int, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_int_int(
+    QMap<int, int> *self,
+    int key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QMap<int, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_int_int(const QMap<int, int> *self) {
+  return self->size();
+}
+
+//  QMap<int, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QMap_int_int(
+    const QMap<int, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<int, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QMap_int_int(
+    const QMap<int, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<int, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_int_int(const QMap<int, int> *self, int key) {
+  return self->contains(key);
+}
+
+//  QMap<int, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QMap_int_int(const QMap<int, int> *self, int key) {
+  return self->value(key);
+}
+
+//  QMap<int, int>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_int_int(QMap<int, int> *self) {
+  delete self;
+}
+
 //  QMap<QString, QString>: QMap<QString, QString>::QMap()
 extern "C" Q_DECL_EXPORT
 QMap<QString, QString> *ritual_map_make_QMap_QString_QString() {
@@ -332,6 +388,12 @@ QMetaType *ritual_map_meta_type_QHash_qsizetype_qsizetype() {
   return new QMetaType(QMetaType::fromType<QHash<qsizetype, qsizetype>>());
 }
 
+//  the QMetaType of QMap<int, int>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_int() {
+  return new QMetaType(QMetaType::fromType<QMap<int, int>>());
+}
+
 //  the QMetaType of QMap<QString, QString>
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_map_meta_type_QMap_QString_QString() {
@@ -360,6 +422,13 @@ QMetaAssociation *ritual_map_meta_association_QHash_int_QString() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_qsizetype_qsizetype() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<qsizetype, qsizetype>>());
+}
+
+//  the QMetaAssociation of QMap<int, int>
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_int() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QMap<int, int>>());
 }
 
 //  the QMetaAssociation of QMap<QString, QString>

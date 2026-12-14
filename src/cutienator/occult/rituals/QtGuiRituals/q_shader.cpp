@@ -113,3 +113,115 @@ void ritual_cute_shader_set_description(
     const QShaderDescription *desc) {
   self->setDescription(*desc);
 }
+
+//  QShader::NativeResourceBindingMap QShader::nativeResourceBindingMap(
+//      const QShaderKey &key) const
+//  Qt's map is a 'QMap<int, std::pair<int, int>>', and a std::pair has no
+//  cute class: the map goes back as one list of numbers, three for each
+//  entry (the binding, then the two numbers of its pair), in the order of
+//  the bindings, of which Python makes a dict.
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_cute_shader_native_resource_binding_map(
+    const QShader *self,
+    const QShaderKey *key) {
+  const QShader::NativeResourceBindingMap map =
+      self->nativeResourceBindingMap(*key);
+  QList<int> *flat = new QList<int>();
+  flat->reserve(3 * map.size());
+  for (auto it = map.cbegin(); it != map.cend(); ++it) {
+    flat->append(it.key());
+    flat->append(it.value().first);
+    flat->append(it.value().second);
+  }
+  return flat;
+}
+
+//  void QShader::setResourceBindingMap(const QShaderKey &key, const
+//      NativeResourceBindingMap &map)
+//  Takes the map as one list of numbers, three for each entry, as
+//  'ritual_cute_shader_native_resource_binding_map' gives it. Python
+//  hands over whole entries alone.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_set_resource_binding_map(
+    QShader *self,
+    const QShaderKey *key,
+    const QList<int> *flat) {
+  QShader::NativeResourceBindingMap map;
+  for (qsizetype i = 0; i + 2 < flat->size(); i += 3) {
+    map.insert(flat->at(i), {flat->at(i + 1), flat->at(i + 2)});
+  }
+  self->setResourceBindingMap(*key, map);
+}
+
+//  void QShader::removeResourceBindingMap(const QShaderKey &key)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_remove_resource_binding_map(
+    QShader *self,
+    const QShaderKey *key) {
+  self->removeResourceBindingMap(*key);
+}
+
+//  QShader::SeparateToCombinedImageSamplerMappingList
+//      QShader::separateToCombinedImageSamplerMappingList(const QShaderKey
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QShader::SeparateToCombinedImageSamplerMappingList *
+ritual_cute_shader_separate_to_combined_list(
+    const QShader *self,
+    const QShaderKey *key) {
+  return new QShader::SeparateToCombinedImageSamplerMappingList(
+      self->separateToCombinedImageSamplerMappingList(*key));
+}
+
+//  void QShader::setSeparateToCombinedImageSamplerMappingList(const
+//      QShaderKey &key, const SeparateToCombinedImageSamplerMappingList
+//      &list)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_set_separate_to_combined_list(
+    QShader *self,
+    const QShaderKey *key,
+    const QShader::SeparateToCombinedImageSamplerMappingList *list) {
+  self->setSeparateToCombinedImageSamplerMappingList(*key, *list);
+}
+
+//  void QShader::removeSeparateToCombinedImageSamplerMappingList(const
+//      QShaderKey &key)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_remove_separate_to_combined_list(
+    QShader *self,
+    const QShaderKey *key) {
+  self->removeSeparateToCombinedImageSamplerMappingList(*key);
+}
+
+//  QShader::NativeShaderInfo QShader::nativeShaderInfo(const QShaderKey
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QShader::NativeShaderInfo *ritual_cute_shader_native_shader_info(
+    const QShader *self,
+    const QShaderKey *key) {
+  return new QShader::NativeShaderInfo(self->nativeShaderInfo(*key));
+}
+
+//  void QShader::setNativeShaderInfo(const QShaderKey &key, const
+//      NativeShaderInfo &info)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_set_native_shader_info(
+    QShader *self,
+    const QShaderKey *key,
+    const QShader::NativeShaderInfo *info) {
+  self->setNativeShaderInfo(*key, *info);
+}
+
+//  void QShader::removeNativeShaderInfo(const QShaderKey &key)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_remove_native_shader_info(
+    QShader *self,
+    const QShaderKey *key) {
+  self->removeNativeShaderInfo(*key);
+}
+
+//  void QShader::swap(QShader &other)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_swap(QShader *self, QShader *other) {
+  self->swap(*other);
+}

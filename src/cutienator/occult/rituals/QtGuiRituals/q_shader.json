@@ -21,6 +21,34 @@
     ],
     "ritual_cute_shader_remove_shader": ["nothing", "address", "address"],
     "ritual_cute_shader_description": ["address", "address"],
-    "ritual_cute_shader_set_description": ["nothing", "address", "address"]
+    "ritual_cute_shader_set_description": ["nothing", "address", "address"],
+    "ritual_cute_shader_native_resource_binding_map": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_shader_set_resource_binding_map": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_shader_remove_resource_binding_map": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_separate_to_combined_list": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_shader_set_separate_to_combined_list": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_shader_remove_separate_to_combined_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_native_shader_info": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_shader_set_native_shader_info": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_shader_remove_native_shader_info": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_swap": ["nothing", "address", "address"]
   }
 }

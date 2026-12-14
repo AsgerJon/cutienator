@@ -32,7 +32,9 @@ class QMap(CuteMap):
   Qt has a name of its own for one specialization: 'QVariantMap' is
   'QMap[str, QVariant]'.
   The specialization of text alone, 'QMap[str, str]', is completed here, its
-  rituals being QtCore's by hand ('q_map_of_numbers_and_text.cpp').
+  rituals being QtCore's by hand ('q_map_of_numbers_and_text.cpp'), and
+  so is that of numbers alone, 'QMap[int, int]', which
+  'QShader.NativeShaderInfo' of QtGui holds.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -57,4 +59,20 @@ QMap.createSpecialization(
     has='ritual_map_has_QMap_QString_QString',
     get='ritual_map_get_QMap_QString_QString',
     drop='ritual_map_drop_QMap_QString_QString',
+)
+
+
+#  Qt's 'QMap<int, int>', whose rituals QtCore has by hand (added
+#  2026-12-14): neither side is a class. Qt holds one in the struct
+#  'QShader::NativeShaderInfo' of QtGui.
+QMap.createSpecialization(
+    int, int, 'number',
+    make='ritual_map_make_QMap_int_int',
+    put='ritual_map_put_QMap_int_int',
+    size='ritual_map_size_QMap_int_int',
+    key='ritual_map_key_QMap_int_int',
+    value='ritual_map_value_QMap_int_int',
+    has='ritual_map_has_QMap_int_int',
+    get='ritual_map_get_QMap_int_int',
+    drop='ritual_map_drop_QMap_int_int',
 )

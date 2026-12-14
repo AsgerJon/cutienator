@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShader::SeparateToCombinedImageSamplerMapping, a struct of data",
+    "members a program makes, and of the list of them; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_sampler_mapping_new": ["address"],
+    "ritual_cute_shader_sampler_mapping_copy": ["address", "address"],
+    "ritual_cute_shader_sampler_mapping_drop": ["nothing", "address"],
+    "ritual_cute_shader_sampler_mapping_combined_sampler_name": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_sampler_mapping_set_combined_sampler_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_sampler_mapping_texture_binding": [
+      "int", "address"
+    ],
+    "ritual_cute_shader_sampler_mapping_set_texture_binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_sampler_mapping_sampler_binding": [
+      "int", "address"
+    ],
+    "ritual_cute_shader_sampler_mapping_set_sampler_binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_sampler_mapping_list_make": ["address"],
+    "ritual_cute_shader_sampler_mapping_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_sampler_mapping_list_size": [
+      "long long", "address"
+    ],
+    "ritual_cute_shader_sampler_mapping_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_shader_sampler_mapping_list_drop": ["nothing", "address"]
+  }
+}

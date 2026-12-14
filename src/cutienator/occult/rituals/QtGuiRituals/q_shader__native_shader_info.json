@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShader::NativeShaderInfo, a struct of data members a program",
+    "makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_native_info_new": ["address"],
+    "ritual_cute_shader_native_info_copy": ["address", "address"],
+    "ritual_cute_shader_native_info_drop": ["nothing", "address"],
+    "ritual_cute_shader_native_info_flags": ["int", "address"],
+    "ritual_cute_shader_native_info_set_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_native_info_extra_buffer_bindings": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_native_info_set_extra_buffer_bindings": [
+      "nothing", "address", "address"
+    ]
+  }
+}

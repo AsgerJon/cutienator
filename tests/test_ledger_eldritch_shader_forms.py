@@ -23,12 +23,15 @@ from worktoy.work_test import BaseTest
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any
 
-#  The class, the stem of its class file and of its ritual file.
+#  The class, the stem of its class file and of its ritual file; for
+#  QShader also those of the two structs Qt writes inside it.
 _CLASSES = (
   ('QShaderVersion', '_q_shader_version', 'q_shader_version'),
   ('QShaderCode', '_q_shader_code', 'q_shader_code'),
   ('QShaderKey', '_q_shader_key', 'q_shader_key'),
-  ('QShader', '_q_shader', 'q_shader'),
+  ('QShader', '_q_shader', 'q_shader',
+   'q_shader__separate_to_combined_image_sampler_mapping',
+   'q_shader__native_shader_info'),
 )
 
 #  A fragment shader as Qt's tool 'qsb' baked it, of this source:
@@ -73,7 +76,7 @@ class TestLedgerEldritchShaderForms(BaseTest):
     QtGui a program makes, each going by Qt's name."""
     import cutienator.QtGui as QtGui
     from cutienator.cute import CuteMixin
-    for name, _, __ in _CLASSES:
+    for name, *_ in _CLASSES:
       cls = getattr(QtGui, name)
       self.assertTrue(issubclass(cls, CuteMixin), name)
       self.assertEqual(cls.__qt_class__, name)
@@ -83,20 +86,22 @@ class TestLedgerEldritchShaderForms(BaseTest):
     self.assertIs(QtGui.QShaderVersion.Flags, QtGui.QShaderVersion.Flag)
 
   def test_every_ritual_named_has_a_sigil(self) -> None:
-    """Every ritual the four class files name is in the sigil file of
+    """Every ritual the four class files name is in a sigil file of
     its class, and every sigil there is named by the class file."""
     here = os.path.dirname(os.path.abspath(__file__))
     package = os.path.join(here, '..', 'src', 'cutienator')
     count = 0
-    for name, classStem, ritualStem in _CLASSES:
+    for name, classStem, *ritualStems in _CLASSES:
       path = os.path.join(package, 'QtGui', '%s.py' % classStem)
       with open(path) as file:
         named = set(re.findall(r"'(ritual_cute_\w+)'", file.read()))
-      path = os.path.join(
-          package, 'occult', 'rituals', 'QtGuiRituals',
-          '%s.json' % ritualStem)
-      with open(path) as file:
-        sigils = set(json.load(file)['sigils'])
+      sigils = set()
+      for ritualStem in ritualStems:
+        path = os.path.join(
+            package, 'occult', 'rituals', 'QtGuiRituals',
+            '%s.json' % ritualStem)
+        with open(path) as file:
+          sigils |= set(json.load(file)['sigils'])
       self.assertTrue(named, name)
       self.assertEqual(named, sigils, name)
       count += len(named)

@@ -813,6 +813,10 @@ else:
       ('_q_rhi_graphics_pipeline',
        'QRhiGraphicsPipeline.TargetBlend'):
           'QRhiGraphicsPipeline.TargetBlend',
+      ('_q_shader', 'QShader.NativeShaderInfo'): 'QShader.NativeShaderInfo',
+      ('_q_shader',
+       'QShader.SeparateToCombinedImageSamplerMapping'):
+          'QShader.SeparateToCombinedImageSamplerMapping',
       ('_q_shader_description',
        'QShaderDescription.BlockVariable'):
           'QShaderDescription.BlockVariable',

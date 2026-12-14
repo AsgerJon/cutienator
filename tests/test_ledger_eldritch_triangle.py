@@ -34,7 +34,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  class with classes written inside it, the stems of their ritual files
 #  after it.
 _CLASSES = (
-  ('QShader', '_q_shader', 'q_shader'),
+  ('QShader', '_q_shader', 'q_shader',
+   'q_shader__separate_to_combined_image_sampler_mapping',
+   'q_shader__native_shader_info'),
   ('QRhiShaderStage', '_q_rhi_shader_stage', 'q_rhi_shader_stage'),
   ('QRhiVertexInputBinding', '_q_rhi_vertex_input_binding',
    'q_rhi_vertex_input_binding'),
