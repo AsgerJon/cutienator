@@ -102,11 +102,11 @@ to fix' below, of each gap row in the tables after it.
 |-----|-----------|-------------------------------------------------------------|-------:|-------|
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
-| 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them wait for P89 |
+| 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them deferred with P89 |
 | 6   | gap       | Function Templates                                          |     15 | hand work; 3 of them wait for P90 |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
-| 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 wait for P89 |
-| 24  | gap       | Values moved in (&&)                                        |      4 | all 4 wait for P89 |
+| 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
+| 24  | gap       | Values moved in (&&)                                        |      4 | all 4 deferred with P89 |
 | 3   | gap       | Lists, maps, sets of types not made yet                     |      2 | hand work |
 | 19  | gap       | Raw memory (void *, char *)                                 |      2 | hand work |
 | 8   | gap       | Other templates with no cute class                          |      1 | hand work |
@@ -115,7 +115,7 @@ to fix' below, of each gap row in the tables after it.
 | 23  | gap       | Pointers to pointers                                        |      1 | hand work |
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
-| P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; 4 rituals written 2026-12-14 wait for a Summon |
+| P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; of the 4 rituals written 2026-12-14, 3 are compiled and walked on his PC, the one of QtTaskTree waits for a Summon where that package is |
 | P6  | fault     | Programs that end badly as Python goes (the 2 Qt3D windows) |  2 | narrowed 2026-12-13: a window made and dropped at once, removed as Python ends; C++ alone ends well; cause not found (no debugger on gcheap, no Qt3D on his PC) |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
@@ -127,7 +127,6 @@ to fix' below, of each gap row in the tables after it.
 | P25 | unchecked | Defects the cleanup mended, read by no second reader        |     11 | a second reading |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P44 | unchecked | QProtobufSerializer made from Python sets its delete ritual (written 2026-12-14) |      2 | a run where QtProtobuf is: gcheap |
-| P46 | unchecked | QXmlEntityResolver: a class of a program writes resolveEntity and is made | 1 | written 2026-12-14, not compiled: Summon of QtCore5Compat, then its 4 tests that skip here |
 | P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work, larger than it reads: two Cute++ classes, and Qt calls the generator on its own thread; see its entry |
 | P48 | unchecked | QQmlAbstractGrpcChannel: a class of a program writes 'channel' and is made; a channel Python makes is Python's own (written 2026-12-14) | 1 | not compiled: Summon of QtGrpcQuick, then its 4 tests that skip here and the tests of QtGrpc |
 | P49 | decision  | QByteArray.data() and 7 like it give text, cut at a zero byte; bytes as PySide? | 8 | his word; the defaults and the rest done 2026-12-14 |
@@ -135,20 +134,21 @@ to fix' below, of each gap row in the tables after it.
 | P52 | unchecked | Two plugin ritual files: the hand's 'ritual_own_' rituals renamed (written 2026-12-14) | 2 | not compiled: Summon of Qt3DQuickRender and Qt3DQuickScene2D |
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 22 | 8 mended 2026-12-13, QWindow's on 2026-12-14 (not compiled); 4 need it; 18 name what it declares: hand work, file by file |
+| P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 22 | 8 mended 2026-12-13, QWindow's on 2026-12-14; 4 need it; 18 name what it declares: hand work, file by file |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
-| P88 | unchecked | QJSEngine's templates: 6 rituals on Qt's private conversion, his exception of 2026-12-14 |      6 | written 2026-12-14, not compiled: Summon of QtQml on gcheap, then its 4 tests that skip here |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
-| P89 | decision  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | his word: given up on 2026-12-08; the road is in the class file |
+| P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 | P90 | decision  | QFuture.then, onFailed, onCanceled: the shape of the three  | 3 gaps | his yes to the shape the docstrings propose |
 
-In all: 108 gaps in 15 rows, and 31 problems (P89 and P90 new on
-2026-12-14, both waiting for his word; on 2026-12-14: P85
+In all: 108 gaps in 15 rows, and 29 problems (P46 and P88 struck on
+2026-12-14, compiled and run on his PC; P89 and P90 new on
+2026-12-14: P89 deferred by his word the same day, P90 waiting for
+it; on 2026-12-14: P85
 struck, which was no decision of his; P20, P23, P26, P43, P45, P50,
 P53, P54, P55 and P56 struck, the 4 gaps of P56 out of row 12 and the
 one of P46 out of row 9; P88 new; later that day P27, P28, P29, P30,
@@ -317,51 +317,7 @@ calls). Neither has a name from him yet.
 - P29. Struck 2026-12-14: not a fault that can be shown, see the Log.
 - P30. Struck 2026-12-14: done, see the Log; what it left is under P61
   (QWindow's ritual file, not compiled yet).
-- P88. Written on 2026-12-14, not compiled yet. The templates of
-  QJSEngine written by hand on 2026-12-06 ('toScriptValue',
-  'toPrimitiveValue', 'toManagedValue', 'fromScriptValue',
-  'fromManagedValue', 'fromPrimitiveValue', 'fromVariant',
-  'coerceValue') called Qt's private functions, as Qt's own templates
-  do in its public header; their cute functions and rituals left on
-  2026-12-08 (Qt's public API alone, e4673c6ec), and no test called
-  the templates, so since then nearly every call raised AttributeError
-  or MissingVariable.
-  First mend, 2026-12-14, on Qt's public API (8ac6419db): each
-  template has a ritual for 'int', 'double', 'bool', 'QString' and
-  'QVariant', and Qt reads through a QVariant to what it holds, so a
-  QVariant stood for every other class; what only QML's own code
-  converts was refused.
-  His word the same night: "Implement the QML necessary privates like
-  for Signal/Slot." So, his second exception to Qt's public API alone
-  (the first is Signal and Slot): six rituals by hand at the end of
-  `occult/rituals/QtQmlRituals/q_j_s_engine.cpp`, on Qt's private
-  'convertV2', 'convertManaged', 'convertPrimitive', 'convertString',
-  'convertVariant' and 'convertMetaType', which Qt's public templates
-  call: `ritual_cute_js_engine_convert_v2`, `_convert_managed`,
-  `_convert_primitive`, `_convert_string`, `_convert_variant`,
-  `_convert_meta_type` (named so that the finishing class run does not
-  take them out; the comment over them says whose exception). The
-  exception is these six and no more.
-  The hand functions of `QtQml/_q_j_s_engine.py` go Qt's order again
-  for a class that is none of the five: a new value of the class by
-  its QMetaType, Qt's private conversion, then the QVariant of the
-  value (the three readers) or Qt's public 'QMetaType.convert'
-  ('fromVariant', 'coerceValue'). The five keep the rituals of Qt's
-  public templates, and 'toScriptValue', 'toPrimitiveValue' and
-  'toManagedValue' stay on a QVariant, which gives what Qt's template
-  gives.
-  Until the target file of QtQml is summoned again and brought home, a
-  conversion for a class that is none of the five raises
-  NotImplementedError naming the ritual, on his PC too: such a
-  conversion worked by a QVariant between the two mends, for one night.
-  `tests/test_ledger_p88_js_engine_templates.py`, 13 tests: 9 pass
-  here, 3 of them new and failing without the change (the six are
-  listed; Qt's order, seen with the six saying no); 4 stand on the six
-  and skip here (a QPoint read back, a JavaScript array as a
-  'QList[int]', a JavaScript object as a dict, a text as a QDate).
-  To do on gcheap: Summon of QtQml, the 4 tests, and what Qt gives for
-  a text read as a QPoint (the test expects TypeError). Struck after
-  that.
+- P88. Struck 2026-12-14: compiled and run on his PC, see the Log.
 
 ### D. Defects the cleanup listed and nobody began
 
@@ -379,15 +335,10 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   yet: his PC has no QtProtobuf; the test skips there
   (`tests/test_ledger_cleanup_20261214.py`).
 - P45. Struck 2026-12-14: done, see the Log.
-- P46 [18]. Written on 2026-12-14, not compiled yet; see the Log. A
-  class of a program built on QXmlEntityResolver writes 'errorString'
-  and 'resolveEntity' and is made: the Cute++ class takes
-  'resolveEntity' over, by hand, and has a constructor ritual. To do
-  on gcheap: Summon of QtCore5Compat and the 4 tests of
-  `tests/test_ledger_p46_entity_resolver.py` that skip here. Struck
-  after that. Left as it was: a class built on QXmlDefaultHandler
-  cannot write 'resolveEntity' anew (its Cute++ class takes no
-  function for it; the road is in the docstring of the class).
+- P46. Struck 2026-12-14: compiled and run on his PC, see the Log.
+  Left as it was: a class built on QXmlDefaultHandler cannot write
+  'resolveEntity' anew (its Cute++ class takes no function for it;
+  the road is in the docstring of the class).
 - P47 [19]. Qt3DRender::QAbstractTextureImage: still a stub, though
   CuteMixin has 'shared' now. Looked at on 2026-12-14 and left: it is
   two classes, not one. The image gives its generator as a shared
@@ -606,7 +557,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   keeps it out. It is 13 of the gaps: the 4 of row 24, 5 of row 16
   and 4 of row 9. The road is in the docstring of
   'QAbstractGrpcChannel.__init__'; the kinds it needs are there since
-  P48. His word; suggested: yes.
+  P48. Deferred by his word of 2026-12-14 ("Defer those esoteric
+  functionalities like http this or bluetoth that"), as HTTP (P60) and
+  Bluetooth (P78).
 - P90. 'QFuture.then', 'onFailed' and 'onCanceled' (3 of row 6) are
   function templates taking a function of C++. Their stubs propose a
   shape, "for the owner to say yes to": 'future.then(function)' calls
@@ -1076,6 +1029,56 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, a Summon on his PC, one core (his word, asked whether to
+  start gcheap: "If you can manage with One core on my machine, please
+  do"). `bin/check_summon.py` through
+  `tmp/keep/summon_local/summon_one_core.py`, which has 'os.cpu_count'
+  answer 1, under 'taskset -c 7' and 'nice'. His PC has Qt 6.12.0 with
+  its private headers and clang 23.1.5, and 5 of the 9 packages whose
+  ritual files changed in the night: QtCore5Compat (20 ritual files, 7
+  seconds), QtQml (42), QtMultimedia (36), QtCore (312) and QtGui (244),
+  654 ritual files in about five minutes, each target file built with
+  nothing left out. The old target files are in
+  `tmp/keep/libs_backup_20261214/`.
+  His PC has no Vulkan headers, so QtGui first lost its 169 Vulkan
+  rituals; compiled again with 'CPLUS_INCLUDE_PATH' naming
+  `tmp/scratch/vulkan_headers/include` (the tarball the workflows
+  fetch) it has them. By 'nm', each of the five new target files
+  differs from the one it replaces by the rituals of the night alone:
+  QtQml the six of P88, QtCore5Compat the constructor of P46, QtCore
+  the copy constructor of QStaticByteArrayMatcherBase, QtGui Qt's own
+  'fixup' more and the two 'nativeInterface' rituals of P30 less,
+  QtMultimedia the constructor of QVideoFrame.
+  P88 struck: `tests/test_ledger_p88_js_engine_templates.py`, 13 of 13
+  pass, the 4 on Qt's private conversion among them (a QPoint read
+  back, a JavaScript array as a 'QList[int]', an object as a dict, a
+  text as a QDate; a text read as a QPoint raises TypeError, as the
+  test expected). P46 struck: `tests/test_ledger_p46_entity_resolver.py`,
+  7 of 7.
+  The whole suite, each test file in a program of its own
+  (`tmp/keep/summon_local/each_test_file.sh`), five minutes on one
+  core: 179 of 179 test files pass (51 of them skip something, for
+  packages his PC has not).
+  The test of every class, 'CUTIE_WALK_WORKERS=1', over the five
+  packages (699 class files, 17 minutes) and over QtWidgets, QtDesigner,
+  QtScxml, QtPositioning, QtPdf and QtGraphsWidgets (281 class files, 9
+  minutes): no call ends a program, none hangs, none raises
+  unexpectedly, every program ends well. What it names: the ritual of
+  'QHttpServer.sendResponse' (HTTP, deferred), and 29 rituals of QtPdf
+  left out on his PC (below).
+  Found by it, of his PC alone: two target files from gcheap did not
+  open here. QtGraphsWidgets asked for libQt6DataVisualization, which
+  his PC has not; compiled here it opens, with all 288 rituals. QtPdf
+  asked for a function his Qt has not: his PC's QtPdf and QtWebEngine
+  are version 6.140.0 beside a Qt 6.12.0. Compiled here it opens with
+  165 of its 206 rituals; the ritual files of QPdfLink and
+  QPdfSelection read a private header that lies under another version
+  there, and are left out. Not forced: they hold code taken from the
+  source of Qt 6.12.
+  Still waiting for a Summon where the packages are (gcheap): QtTaskTree
+  (P2), QtGrpcQuick (P48), Qt3DQuickRender and Qt3DQuickScene2D (P52);
+  and to run there: P44 (QtProtobuf), the tests of QtGrpc, 'data' of
+  the Qt shell. The four horsemen have not run (P21).
 - 2026-12-14, later still, on his PC, one core (after his commit
   2d87942eb; gcheap not started).
   P48 written, not compiled. `QtGrpcQuickRituals/
