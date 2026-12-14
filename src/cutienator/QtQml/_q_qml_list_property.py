@@ -33,7 +33,10 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
     transforms = item.transform()
     len(transforms), transforms[0]
     for transform in transforms: ...
-    transforms.append(QQuickRotation())
+    transforms.append(Tilt())
+
+  'Tilt' stands for a class of the program built on QQuickTransform: Qt
+  keeps its own transforms, as QQuickRotation, out of its public API.
 
   Qt's 'QQmlListProperty<T>' is one struct for every T: the object the
   list belongs to, a data pointer, and six function pointers the object

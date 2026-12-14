@@ -12,8 +12,10 @@ QDirListing binding of the Qt C++
 #  of it, also by hand, and '__iter__' and 'const_iterator.__iter__',
 #  written by hand on 2026-12-12, and '__delete_ritual__', 'swap' and
 #  'DirEntry.__init__', written by hand on 2026-12-12 so that Python
-#  removes the C++ QDirListing it made, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  removes the C++ QDirListing it made, and kept by hand, and
+#  'DirEntry.__doc__', which says since 2026-12-14 that an entry holds its
+#  listing, also by hand; see bin/dev_tooling/by_hand.txt. Taken out by
+#  hand on 2026-12-12:
 #  'const_iterator.atEnd', 'DirEntry.dirListPtr' and
 #  'DirEntry._getDirListPtr', Qt's private members, on rituals no ritual
 #  file holds.
@@ -164,6 +166,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QDirListing::DirEntry back gives a copy the ritual
       made for Python, in a new cute QDirListing::DirEntry.
+    - A QDirListing::DirEntry that a walk of a QDirListing gives, and a
+      copy made of one, holds that QDirListing: the C++ entry reads what
+      the listing keeps, so the listing lives as long as the entry does.
     """
 
     #  The cute classes this class names and is not built on. Each waits

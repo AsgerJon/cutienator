@@ -209,10 +209,10 @@ class TestGaps20261212SmallParts(BaseTest):
       except NotImplementedError as missing:
         if not self._isNotHere(missing):
           raise
-        notHere.append(made.__name__)
+        notHere.append('%s: %s' % (made.__name__, str(missing)[:160]))
     if notHere:
-      self.skipTest('none refused; %s need the target files of the next '
-                    'four horsemen run' % ', '.join(notHere))
+      self.skipTest('none refused; not made on this machine, by what '
+                    'Rituals says of each: %s' % '; '.join(notHere))
 
   def test_thread_engine_base(self) -> None:
     """ThreadEngineBase(pool) and 'asynchronousFinish', which Qt declares

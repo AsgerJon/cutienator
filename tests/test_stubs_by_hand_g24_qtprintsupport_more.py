@@ -1,11 +1,11 @@
 """
-TestStubsByHandG24 tests the stubs of group g24 written by hand on
+TestStubsByHandG24 tests a stub of group g24 written by hand on
 2026-12-06: 'QProtobufMessage.constructByName', whose std::unique_ptr is
-held by the cute object it gives, and 'QQmlSA.PassManager.
-bindingsByLocation', whose std::unordered_map is a dict. They run against
-the real target files. Where a check stands on a ritual the target files
-here do not have yet (one written by hand on 2026-12-06), it is skipped,
-saying so: the four horsemen build them.
+held by the cute object it gives. It runs against the real target files.
+Where a check stands on a ritual the target files here do not have yet
+(one written by hand on 2026-12-06), it is skipped, saying so: the four
+horsemen build them. 'QQmlSA.PassManager.bindingsByLocation', the other
+of the group, is a stub again since 2026-12-08 and has no test here.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen

@@ -220,7 +220,7 @@ class TestIntegrate20261212Other8(TestCase):
         'ritual_take_%s' % className,
         'ritual_ZN%d%sC1Ev' % (len(className), className))
       done = self._retake('QtSensors', className, stem, leave, [])
-      self.assertIn(done['did'], ('changed', 'kept'), done)
+      self.assertEqual(done['did'], 'kept', done)
       self.assertIn('the take table would lose', done.get('why', ''))
 
   def test_filters_once_the_destructor_is_skipped(self) -> None:
@@ -232,8 +232,25 @@ class TestIntegrate20261212Other8(TestCase):
       keys = [one for one in self._handKeys('QtSensors', stem)
               if one != SENSOR_FILTER_KEY]
       done = self._retake('QtSensors', className, stem, (), keys)
-      self.assertIn(done['did'], ('changed', 'kept'), done)
+      self.assertEqual(done['did'], 'kept', done)
       self.assertIn(SENSOR_FILTER_KEY, done.get('why', ''))
+
+  def test_a_hand_file_with_no_cute_class_names_what_is_left(self) -> None:
+    """A ritual file edited by hand that ships no Cute++ class, where
+    RitualGenerator would write one, stays as it is, and what RetakeExpert
+    did names the functions that class would take over, for a hand to
+    add (the ledger's P27)."""
+    keys = ['_ZN18QCryptographicHash5resetEv',
+            '_ZN18QCryptographicHash4fakeEv']
+    done = self._retake(
+      'QtCore', 'QCryptographicHash', 'q_cryptographic_hash', (), keys)
+    self.assertEqual(done['did'], 'kept', done)
+    self.assertEqual(done.get('why'), 'no Cute++ class shipped', done)
+    self.assertEqual(done.get('keysLeft'), sorted(keys), done)
+    done = self._retake(
+      'QtCore', 'QCryptographicHash', 'q_cryptographic_hash', (), [])
+    self.assertEqual(done['did'], 'same', done)
+    self.assertNotIn('keysLeft', done)
 
   def test_filters_once_the_take_says_yes_to_all(self) -> None:
     """With a Cute++ class whose take says yes to the three keys of the

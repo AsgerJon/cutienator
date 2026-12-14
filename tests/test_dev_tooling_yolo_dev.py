@@ -6,7 +6,6 @@ the tests write into a folder of their own."""
 from __future__ import annotations
 
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -103,8 +102,13 @@ class TestYolo(unittest.TestCase):
 
   @classmethod
   def tearDownClass(cls) -> None:
-    """Removes the folder of the scripts."""
-    shutil.rmtree(cls.here)
+    """Removes the folder of the scripts, file by file."""
+    for here, dirs, names in os.walk(cls.here, topdown=False):
+      for name in names:
+        os.remove(os.path.join(here, name))
+      for name in dirs:
+        os.rmdir(os.path.join(here, name))
+    os.rmdir(cls.here)
 
   def _run(self, script: str, *args: str) -> Tuple[int, str]:
     """Runs a script of the folder with the arguments, and gives its

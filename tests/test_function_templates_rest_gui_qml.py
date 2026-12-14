@@ -15,7 +15,10 @@ a stub is checked to say so, and 'toGenericMatrix(3, 3)', which no
 longer is one, to give a QMatrix3x3. The tests of QWindow, of the
 native interfaces of a screen in QNativeInterface::Private, and of
 QPlatformIntegration's 'call' stood on Qt's private API, out since
-2026-12-08: they are in archive/tests/removed_20261212.py.
+2026-12-08: they are in archive/tests/removed_20261212.py. A QWindow
+has no native interface in Qt's public API, so 'nativeInterface' of
+QWindow refuses every class, and no ritual of it is shipped (the
+ledger's P30, 2026-12-14).
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -157,6 +160,40 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
       with self.assertRaises(TypeError) as caught:
         surface.nativeInterface(wrong)
       self.assertIn('QAndroidOffscreenSurface', str(caught.exception))
+
+  def test_window(self) -> None:
+    """Qt declares the native interfaces of a QWindow in a private
+    header alone, so every class is refused, saying so, before and after
+    'create'; and no sigil file lists a ritual of the template for a
+    class of 'QNativeInterface::Private', nor does the ritual file of
+    QWindow read a private header of Qt."""
+    import os
+    from cutienator import occult
+    from cutienator.occult import Rituals
+    from cutienator.QtGui import QNativeInterface, QWindow
+    window = QWindow()
+    wrongs = (QNativeInterface.QWaylandScreen, QNativeInterface.QEGLContext,
+              QWindow, int, None, 'QXcbWindow')
+    for created in (False, True):
+      if created:
+        window.create()
+      for wrong in wrongs:
+        with self.assertRaises(TypeError) as caught:
+          window.nativeInterface(wrong)
+        said = str(caught.exception)
+        self.assertIn('private header', said)
+        self.assertIn("outside its public API", said)
+    with self.assertRaises(TypeError):
+      window.nativeInterface()
+    private = [name for name in Rituals.getSigils('QtGui')
+               if 'nativeInterfaceIN16QNativeInterface7Private' in name]
+    self.assertEqual(private, [])
+    folder = os.path.dirname(os.path.abspath(occult.__file__))
+    path = os.path.join(folder, 'rituals', 'QtGuiRituals', 'q_window.cpp')
+    with open(path) as file:
+      lines = [line for line in file if line.startswith('#include')]
+    self.assertTrue(lines)
+    self.assertEqual([line for line in lines if '_p.h' in line], [])
 
   def test_texture(self) -> None:
     """A texture has a native interface for each way of drawing the Qt

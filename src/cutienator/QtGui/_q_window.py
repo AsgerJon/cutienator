@@ -148,14 +148,11 @@ class QWindow(QObject, QSurface):
   - Qt tells when it has removed the C++ QWindow. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Qt's templates choosing a type at the call, 'nativeInterface', are
-    written by hand: the type is an argument, as
-    'nativeInterface<QNativeInterface::Private::QXcbWindow>()' is
-    'nativeInterface(QNativeInterface.Private.QXcbWindow)'. It gives the
-    cute object of that class standing for Qt's own native interface, or
-    None where the window has none of that class. A class that is no native
-    interface Qt declares for a QWindow is refused with 'TypeError', and
-    never reaches C++.
+  - Qt's template choosing a type at the call, 'nativeInterface', is
+    written by hand: the type is an argument. Qt declares the native
+    interfaces of a QWindow in a private header alone, outside its public
+    API, so cutienator has no cute class of one: every class is refused
+    with 'TypeError', and never reaches C++.
   """
 
   #  The enums Qt writes inside QWindow, each a class in here as in C++, and
@@ -3223,13 +3220,15 @@ class QWindow(QObject, QSurface):
 
   def nativeInterface(self, cls: type) -> Optional[Any]:
     """
-    Gives the native interface of one class that the window has, or None
-    where it has none of that class, as Qt's template 'NativeInterface
-    *QWindow::nativeInterface<NativeInterface>() const':
-    'nativeInterface<QNativeInterface::Private::QXcbWindow>()' is
-    'nativeInterface(QNativeInterface.Private.QXcbWindow)'. Written by
-    hand, on the rituals of the template for each native interface Qt
-    declares for a QWindow, written by hand on 2026-11-25.
+    Qt's template 'NativeInterface
+    *QWindow::nativeInterface<NativeInterface>() const', the type as an
+    argument. Written by hand. It refuses every class: Qt declares the
+    native interfaces of a QWindow in its private header
+    'qpa/qplatformwindow_p.h' alone, as
+    'QNativeInterface::Private::QXcbWindow', and so outside its public
+    API. So cutienator has no cute class of one (out since 2026-12-08)
+    and no ritual of the template for one (out since 2026-12-14), and
+    nothing can be written in the angle brackets.
 
     Qt's own words: https://doc.qt.io/qt-6/qwindow.html#nativeInterface
 
@@ -3237,64 +3236,28 @@ class QWindow(QObject, QSurface):
     ----------
 
     cls : type
-      The cute class of a native interface Qt declares for a QWindow. In
-      'cutienator.QtGui.QNativeInterface' these are 'Private.QXcbWindow'
-      and 'Private.QWaylandWindow'.
+      The cute class of a native interface Qt declares for a QWindow, of
+      which there is none in Qt's public API.
 
     Returns
     -------
 
     Optional[Any]
-      The cute object of 'cls' standing for the native interface, which
-      is Qt's own: Python never removes it. None where the window has no
-      native interface of that class: none at all before 'create', and
-      none of a platform the program does not run on, as a QXcbWindow
-      under Wayland. It is a part of what Qt made for the window on the
-      platform, and goes with it at 'destroy': it is not to be used after
-      that, as in C++.
+      Nothing: every call raises.
 
     Raises
     ------
 
     TypeError
-      'cls' is no cute class of a native interface Qt declares for a
-      QWindow, which the C++ compiler refuses as well.
-
-    NotImplementedError
-      Qt declares that native interface on another system only, so the
-      target file of this machine has no ritual for it.
+      Always: 'cls' is no cute class of a native interface Qt declares
+      for a QWindow in its public API, where it declares none.
     """
-    #  The native interfaces Qt declares for a QWindow, each by the name
-    #  C++ has for it, with the ritual of Qt's template for it; all but
-    #  QOhosWindow, of OpenHarmony alone, which has no ritual and no cute
-    #  class.
-    rituals = {
-        'QNativeInterface::Private::QXcbWindow': (
-            'ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private'
-            '10QXcbWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v'),
-        'QNativeInterface::Private::QWaylandWindow': (
-            'ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private'
-            '14QWaylandWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v'),
-        'QNativeInterface::Private::QWindowsWindow': (
-            'ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private'
-            '14QWindowsWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v'),
-        'QNativeInterface::Private::QCocoaWindow': (
-            'ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private'
-            '12QCocoaWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v'),
-        'QNativeInterface::Private::QWasmWindow': (
-            'ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private'
-            '11QWasmWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v'),
-    }
-    name = None
-    if isinstance(cls, type):
-      name = vars(cls).get('__qt_class__', None)
-    if name not in rituals:
-      infoSpec = """Qt's 'QWindow::nativeInterface' takes the cute class
-      of a native interface Qt declares for a QWindow (%s), not %r."""
-      known = ', '.join("'%s'" % key for key in rituals)
-      raise TypeError(' '.join((infoSpec % (known, cls)).split()))
-    address = self.uglySide.call(rituals[name])
-    return cls._cuteAt(address)
+    infoSpec = """Qt's 'QWindow::nativeInterface' takes a native
+    interface Qt declares for a QWindow, and Qt declares each of them in
+    a private header alone, outside its public API, as
+    'QNativeInterface::Private::QXcbWindow': so there is no cute class of
+    one, and %r is none."""
+    raise TypeError(' '.join((infoSpec % (cls,)).split()))
 
 
 #  Qt's 'QList<QWindow *>': the list of QWindow, which 'QList[QWindow]'

@@ -424,7 +424,9 @@ class RetakeExpert(RitualExpert):
     'byHand' is True for a file a hand worked on. 'keysLeft', with
     'kept' or 'changed', names the functions the Cute++ class of a file
     edited by hand would take over more and does not, for a hand to
-    add; they are never under 'keys'. 'drifted' names the shipped
+    add; they are never under 'keys'. A file edited by hand that ships
+    no Cute++ class, where RitualGenerator writes one, names every
+    function of that class so. 'drifted' names the shipped
     rituals that differ from what RitualGenerator writes now in a way
     the class file notices, and were kept as they are, for a hand to
     look at; see the class.
@@ -618,6 +620,12 @@ class RetakeExpert(RitualExpert):
             text, plan['ritualName'], self.ownTextOf(plan), cppPath)
         changed.append(plan)
     if begin < 0 or end < 3:
+      if done.get('byHand') and newKeys:
+        #  A file edited by hand that ships no Cute++ class gets none
+        #  here, as its constructors may be a hand's; see above. The
+        #  functions the Cute++ class RitualGenerator writes would take
+        #  over are named under 'keysLeft', for a hand to add, as below.
+        done = dict(done, keysLeft=sorted(set(newKeys) - set(oldKeys)))
       return self._appendRituals(
           done, cppPath, text, jsonPath, jsonText, [], newLists, changed,
           why='no Cute++ class shipped')

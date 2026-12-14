@@ -472,9 +472,13 @@ const QMetaObject *ritual_method_list_QtQuickScene2DPlugin() {
   return &QtQuickScene2DPlugin::staticMetaObject;
 }
 
+//  The ritual below was 'ritual_own_...registerTypes...' until
+//  2026-12-14 (the ledger's P52): RetakeExpert takes a ritual of that
+//  name out of a file a hand wrote where RitualGenerator writes none, so
+//  it has a hand's name, as every ritual a hand adds.
 //  void QtQuickScene2DPlugin::registerTypes(const char *uri)
 extern "C" Q_DECL_EXPORT
-void ritual_own_ZN20QtQuickScene2DPlugin13registerTypesEPKc(
+void ritual_cute_quick_scene2d_plugin_register_types_own(
     QtQuickScene2DPlugin *self,
     const char *uri) {
   self->QtQuickScene2DPlugin::registerTypes(uri);

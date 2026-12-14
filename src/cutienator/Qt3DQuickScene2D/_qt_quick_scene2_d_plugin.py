@@ -259,5 +259,5 @@ class QtQuickScene2DPlugin(QQmlExtensionPlugin):
     #  void QtQuickScene2DPlugin::registerTypes(const char *uri)
     ritual = 'ritual_ZN20QtQuickScene2DPlugin13registerTypesEPKc'
     if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN20QtQuickScene2DPlugin13registerTypesEPKc'
+      ritual = 'ritual_cute_quick_scene2d_plugin_register_types_own'
     self.uglySide.call(ritual, self._bytesOf(uri))

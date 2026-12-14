@@ -30,7 +30,7 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_Qt3DQuick3DRenderPlugin": ["address"],
-    "ritual_own_ZN23Qt3DQuick3DRenderPlugin13registerTypesEPKc": [
+    "ritual_cute_quick3d_render_plugin_register_types_own": [
       "nothing", "address", "chars"
     ]
   }

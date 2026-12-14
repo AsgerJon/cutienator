@@ -482,6 +482,33 @@ class CallFromTest(unittest.TestCase):
       self.assertNotIn("'%s' is neither called" % name, said)
     self.assertEqual(len(faults), 8, said)
 
+  def test_starred_call_has_no_count(self) -> None:
+    """A call with a starred argument hands over a number of things
+    known only when it is made: its count is None, and no fault says how
+    many things it hands the ritual (the ledger's P28)."""
+    source = textwrap.dedent('''
+        class QThing:
+          def grab(self, given, held):
+            return self.uglySide.call('ritual_width', *given, *held)
+          def made(self, more):
+            return Rituals.callFrom('QtCore', 'ritual_maker', 1, *more)
+    ''')
+    tree = ast.parse(source)
+    found = ClassTester._findCalls(tree)
+    self.assertIn(('ritual_width', None, True, ''), found)
+    self.assertIn(('ritual_maker', None, False, 'QtCore'), found)
+    call = tree.body[0].body[0].body[0].value
+    self.assertIsNone(ClassTester._countHanded(call.args))
+    self.assertEqual(ClassTester._countHanded([]), 0)
+    with self.assertRaises(TypeError):
+      ClassTester._countHanded((1, 2))
+    faults = []  # type: List[str]
+    tester = self._tester(self.sigils, self.folder.name)
+    tester._checkCalls(tree, faults)
+    said = '\n'.join(faults)
+    self.assertNotIn("hands the ritual 'ritual_width'", said)
+    self.assertNotIn("hands the ritual 'ritual_maker'", said)
+
   def test_no_folder(self) -> None:
     """With no package folder set, a ritual of another ritual file
     cannot be checked, and that is a fault, never passed over."""

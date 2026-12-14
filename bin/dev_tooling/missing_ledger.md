@@ -125,23 +125,17 @@ to fix' below, of each gap row in the tables after it.
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
 | P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
 | P25 | unchecked | Defects the cleanup mended, read by no second reader        |     11 | a second reading |
-| P27 | fault     | RetakeExpert's summary no longer names some hand files      |      1 | hand work |
-| P28 | untested  | ClassTester: starred calls, test in the scratch folder alone |     1 | move the test |
-| P29 | fault     | Two wrong counts in the Log entry of 2026-12-12             |      2 | hand work |
-| P30 | fault     | Stale texts (archive, QQmlListProperty, QWindow.nativeInterface) |  3 | hand work |
-| P41 | fault     | QtQmlCompiler: a hand edit the class run takes back         |      2 | hand work |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P44 | unchecked | QProtobufSerializer made from Python sets its delete ritual (written 2026-12-14) |      2 | a run where QtProtobuf is: gcheap |
 | P46 | unchecked | QXmlEntityResolver: a class of a program writes resolveEntity and is made | 1 | written 2026-12-14, not compiled: Summon of QtCore5Compat, then its 4 tests that skip here |
 | P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work |
 | P48 | unfinished | QQmlAbstractGrpcChannel still a stub                       |      1 | hand work |
 | P49 | decision  | QByteArray.data() and 7 like it give text, cut at a zero byte; bytes as PySide? | 8 | his word; the defaults and the rest done 2026-12-14 |
-| P51 | fault     | by_hand.txt has false or stale lines                        |      - | hand work |
-| P52 | fault     | Two plugin ritual files: a false comment; lost at the finishing class run | 2 | hand work |
-| P57 | fault     | Small: a docstring, skips, order of tests, wording, nits    |    ~20 | hand work |
+| P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
+| P52 | unchecked | Two plugin ritual files: the hand's 'ritual_own_' rituals renamed (written 2026-12-14) | 2 | not compiled: Summon of Qt3DQuickRender and Qt3DQuickScene2D |
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 23 | 8 mended 2026-12-13; 4 need it; 19 name what it declares: hand work, file by file |
+| P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 22 | 8 mended 2026-12-13, QWindow's on 2026-12-14 (not compiled); 4 need it; 18 name what it declares: hand work, file by file |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -151,10 +145,11 @@ to fix' below, of each gap row in the tables after it.
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 
-In all: 110 gaps in 15 rows, and 35 problems (on 2026-12-14: P85
+In all: 110 gaps in 15 rows, and 29 problems (on 2026-12-14: P85
 struck, which was no decision of his; P20, P23, P26, P43, P45, P50,
 P53, P54, P55 and P56 struck, the 4 gaps of P56 out of row 12 and the
-one of P46 out of row 9; P88 new; on 2026-12-13: rows 34
+one of P46 out of row 9; P88 new; later that day P27, P28, P29, P30,
+P41 and P57 struck; on 2026-12-13: rows 34
 and 26 closed; P1, P3, P4, P5, P10, P11, P13, P40, P62, P63, P64, P66,
 P67, P69, P70, P71, P72, P74, P75 and P80 struck; P76, P77, P81, P83
 and P84 new and struck the same day; P78, P79, P82, P85 and P86 new;
@@ -314,21 +309,11 @@ calls). Neither has a name from him yet.
   QDesignerLayoutDecorationExtension.insertWidget; RuntimeError of the
   sequential iterators). Their tests pass on gcheap.
 - P26. Struck 2026-12-14: done, see the Log.
-- P27. RetakeExpert: a ritual file edited by hand that ships no Cute++
-  class, where RitualGenerator would write one, is no longer named by
-  the summary of the finishing class run ('keysLeft' missing in
-  'retake', l.620-623); `test_integrate_20261212_other8` l.223 and
-  l.235 take both 'changed' and 'kept'.
-- P28. ClassTester no longer counts the arguments of a call with a
-  starred argument; its test is in the scratch folder alone and is
-  lost with it (goes into `test_dev_tooling_classgen.py`).
-- P29. The Log entry of 2026-12-12 in this file has two counts one too
-  low (row 33: 46, not 45; row 3: 9 -> 1, not 8 -> 1).
-- P30. `archive/tests/removed_20261212.py` l.10-14, the example in the
-  docstring of `QtQml/_q_qml_list_property.py` l.36
-  ('QQuickRotation()', a class that is gone) and the TypeError of
-  QWindow.nativeInterface (names 'QNativeInterface::Private::...',
-  which is gone) are stale.
+- P27. Struck 2026-12-14: done, see the Log.
+- P28. Struck 2026-12-14: done, see the Log.
+- P29. Struck 2026-12-14: not a fault that can be shown, see the Log.
+- P30. Struck 2026-12-14: done, see the Log; what it left is under P61
+  (QWindow's ritual file, not compiled yet).
 - P88. Written on 2026-12-14, not compiled yet. The templates of
   QJSEngine written by hand on 2026-12-06 ('toScriptValue',
   'toPrimitiveValue', 'toManagedValue', 'fromScriptValue',
@@ -383,9 +368,7 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
 'g1', by the number in brackets.
 
 - P40. Struck 2026-12-13: done with P70, see there.
-- P41 [14]. `QtQmlCompiler/_q_qml_s_a__binding.py` and `..._method.py`:
-  a hand edit of the names brought in ('Never') that the class run
-  takes back.
+- P41. Struck 2026-12-14: stale, see the Log.
 - P42 [33]. The 82 calls of P2: QtStateMachine and 28 more class files.
 - P43. Struck 2026-12-14: done, see the Log.
 - P44 [16]. Written by hand on 2026-12-14: each of the two '__init__'
@@ -418,20 +401,30 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   become 'bytes(...).decode()'. 'bytes(array)' gives the bytes today.
   Suggested: bytes.
 - P50. Struck 2026-12-14: done, see the Log.
-- P51 [24]. `by_hand.txt` has false or stale lines (l.61-62, l.1605
-  and more).
-- P52 [25, 26]. The two plugin ritual files of Qt3DQuickRender and
-  Qt3DQuickScene2D: a false clause in a comment; and RetakeExpert
-  would take their hand rituals 'ritual_own_' out at the finishing
-  class run.
+- P51 [24]. Looked at on 2026-12-14, see the Log: every line the
+  cleanup named is gone or has its correcting line already. Left: a
+  line of `by_hand.txt` marks the file it names as hand work for
+  RetakeExpert, which then writes that ritual file never anew and
+  brings it fewer new rituals; lines of 2026-12-05 name a ritual
+  file's stem for work on its class file. 7 ritual files so marked
+  hold no hand work: 'q_cbor_array', 'q_dir_listing' and
+  'q_latin1_string' of QtCore, and the four streams of QtGrpc, whose
+  hand ritual went on 2026-12-08. How many more of the lines of that
+  day are such is not counted. Clearing a mark has the finishing
+  class run write that file anew, so it is done with one, on gcheap,
+  where what it writes can be seen. Apart, and left: 73 lines name
+  class files that are in `archive/` since 2026-12-08, their record.
+- P52 [25, 26]. Written on 2026-12-14, not compiled yet, see the Log:
+  the false clause of the comment is mended, and the two hand rituals
+  have a hand's name. To do on gcheap: Summon of Qt3DQuickRender and
+  Qt3DQuickScene2D, then `tests/test_gaps_20261212_standins.py`.
+  Struck after that.
 - P53. Struck 2026-12-14: done, see the Log.
 - P54. Struck 2026-12-14: done, see the Log.
 - P55. Struck 2026-12-14: done, see the Log.
 - P56. Struck 2026-12-14: done, see the Log.
-- P57 [27-31]. Small: the docstring of QDirListing.DirEntry; skips in
-  two test files that hide a refusal; five test files whose order of
-  running matters; 'build' said for Summon in eight docstrings of
-  tests; three test nits.
+- P57. Struck 2026-12-14: done but for two that are no faults, see
+  the Log.
 - P58. Signal and Property, C++ that waits (the cleanup's last group,
   never begun): a meta-type for a Python object so that
   'Signal(object)' carries any; class infos of more than one line;
@@ -1045,6 +1038,77 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, later, on his PC, one core (after his commit 9a611712e;
+  gcheap not started): the small rows of hand work, each claim of the
+  cleanup checked before a change.
+  P30 done. Three stale texts: the heading of
+  `archive/tests/removed_20261212.py` (the Vulkan numbers); the example
+  of the class docstring of QQmlListProperty, which appended a
+  QQuickRotation, a class that is gone (a class of the program built on
+  QQuickTransform now, run); and QWindow.nativeInterface, which was
+  more than a text: Qt declares every native interface of a QWindow in
+  its private header 'qpa/qplatformwindow_p.h' (six classes of
+  'QNativeInterface::Private'), so since 2026-12-08 no class could be
+  handed to it, and its ritual file still shipped five rituals of the
+  template for those private classes and read that header. The five
+  rituals, their sigils and the line reading the header are out, by
+  hand (Qt's public API alone; one file of P61); the cute function
+  refuses every class with TypeError and says why. Not compiled:
+  Summon of QtGui, which waits for one already.
+  `tests/test_function_templates_rest_gui_qml.py`, 'test_window'.
+  P57 done but for two that are no faults. Done: the docstring of
+  QDirListing.DirEntry says an entry holds its listing; the skip of
+  `test_gaps_20261212_standins.py` no longer hides a part Summon tried
+  and refused; the application helpers of three more gap test modules
+  make a QApplication (the other three did already); the stale
+  docstring of `test_stubs_by_hand_g24_qtprintsupport_more.py`;
+  `test_dev_tooling_yolo_dev.py` removes its folder file by file; the
+  skip of 'test_qt_own_subclasses_made' says what Rituals said of each
+  class. No faults: "built" said of Summon's work in docstrings of
+  tests (CLAUDE.md itself says Summon builds the target files, and
+  Rituals' own messages say so); and the made-up heading of
+  `test_integrate_20261212_other5.py` saying "the generator", which
+  copies the sentence 113 shipped ritual files carry in their
+  heading, written by hand in each and by no tool.
+  P41 struck, stale: the full class run of 2026-12-13 (247bfd498)
+  wrote both class files of QQmlSA and left the line that brings in
+  'Iterator, List' as the hand left it.
+  P29 struck: see the note added to the entry of 2026-12-12.
+  P51 looked at, not struck: see its entry.
+  P52 written, not compiled: the two hand rituals are
+  `ritual_cute_quick3d_render_plugin_register_types_own` and
+  `ritual_cute_quick_scene2d_plugin_register_types_own`, in the ritual
+  files, the sigil files, the class files and the test; the comment
+  over 'registerTypes' of the first says that Rituals opens
+  libQt63DQuickRender itself on Linux.
+  P27 done: `RetakeExpert.retake` names, under 'keysLeft', the
+  functions the Cute++ class RitualGenerator writes would take over,
+  also for a ritual file edited by hand that ships no Cute++ class
+  (220 of the ritual files by_hand.txt marks ship none); it named them
+  only where one was shipped. A change of what the tool reports, none
+  of what it writes. `tests/test_integrate_20261212_other8.py`, one
+  test new, and its two tests that took 'changed' or 'kept' take
+  'kept' alone.
+  P28 done: the test of a call with a starred argument is in
+  `tests/test_dev_tooling_classgen.py`
+  ('test_starred_call_has_no_count'); the one in the scratch folder
+  was lost.
+  Seen with P53, and done: 'clone' of QTreeWidgetItem,
+  QListWidgetItem, QTableWidgetItem and QStandardItem gave a copy
+  that belonged to nobody and was never removed. Qt leaves the copy
+  to the caller, so it is Python's own now ('Ugly.takeBack') and is
+  removed when its cute object goes; handed to Qt, as to a widget or
+  a model, it is left to Qt, as any item. Where Qt calls the 'clone'
+  of a class of a program, what it gives is left to Qt, as before.
+  `tests/test_ledger_clone_items.py`, 5 tests, each in a process of
+  its own.
+  Seen on the way, in no row yet, and belonging with P65 (who removes
+  an item): an item of a class of a program that is left to Qt and
+  that the program keeps no name for loses its cute object. After
+  'table.setItem(0, 0, Mine())', 'table.item(0, 0)' gives a plain
+  QTableWidgetItem; the same for a QTreeWidgetItem, and for what a
+  program's 'clone' gives Qt. A program that keeps the item sees its
+  own object.
 - 2026-12-14, on his PC, one core (gcheap not started): P85 struck. It
   was no decision of his: I had filed it so without reading worktoy's
   keenum or the history of 'CuteNum'. Read first, on his word: worktoy
@@ -1854,6 +1918,12 @@ here and the gcloud step run again from where it failed.
   (QAbstractFormBuilder.layoutInfo, 'int *'): 37 + 7 + 1 = 45. The stub
   of QAbstractFormBuilder.applyProperties ("not a gap") leaves
   'Unsorted'.
+  (Added 2026-12-14, P29: a reader of that evening took row 33 for 46
+  and row 3 for 9 -> 1. Neither can be shown any more: both sums of
+  this entry give 45, 39 + 4 + 1 + 1 and 37 + 7 + 1, and the class
+  files of that afternoon are gone; sorted again on the class files of
+  2026-12-14 the same measurement gives 46, on files changed since.
+  The measurement of 2026-12-13 set every row anew.)
   Row 34 new (finding 40 of the headers review, DependencyTree.
   getAnonymousRecords): 20 public constants with the 44 parts read here
   (QGraphicsItem.Type and UserType, the Type of 13 more QGraphics

@@ -8,8 +8,13 @@
 #  of OpenGL, private in qopenglversionfunctions.h).
 #
 #  The numbers of Vulkan the tests of test_stubs_by_hand_g25_qtquick.py
-#  below name, as vulkan_core.h has them (the module keeps the others):
+#  below name, as vulkan_core.h has them (the module has the last four
+#  again, with the tests that came back to it; the first two are named
+#  here alone):
+#  VK_NULL_HANDLE = 0
 #  VK_IMAGE_LAYOUT_UNDEFINED = 0
+#  VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL = 2
+#  VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL = 5
 #  VK_FORMAT_R8G8B8A8_UNORM = 37
 #  VK_FORMAT_R8G8B8A8_SRGB = 43
 

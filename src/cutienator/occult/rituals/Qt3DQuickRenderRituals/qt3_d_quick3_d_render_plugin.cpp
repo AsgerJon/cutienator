@@ -133,10 +133,14 @@ QT_WARNING_POP
 //  Qt3DQuickRender calls into libQt63DQuickRender, so on Linux, where the
 //  target file is linked with '-Wl,--as-needed', and on Windows, where an
 //  import library joins only what is called, the target file is not
-//  joined to libQt63DQuickRender, and making this object from Python does
-//  not load it; on macOS the target file is joined to it all the same.
-//  Nothing here needs it: a QML engine that imports 'Qt3D.Render' loads
-//  Qt's plugin, and with it that library.
+//  joined to libQt63DQuickRender; on macOS it is joined to it all the
+//  same. Rituals opens libQt63DQuickRender itself on Linux, before the
+//  target file ('Rituals._createOpened', 'Linux.prepareOpening'), so
+//  there, as on macOS, the first call of a ritual of this part loads it
+//  and its own registrations run, as they do when Qt's plugin loads it;
+//  on Windows it stays unloaded. Nothing here needs it: a QML engine
+//  that imports 'Qt3D.Render' loads Qt's plugin, and with it that
+//  library.
 //  Run, Qt's body does nothing, and so does this one.
 QT_BEGIN_NAMESPACE
 
@@ -478,9 +482,13 @@ const QMetaObject *ritual_method_list_Qt3DQuick3DRenderPlugin() {
   return &Qt3DQuick3DRenderPlugin::staticMetaObject;
 }
 
+//  The ritual below was 'ritual_own_...registerTypes...' until
+//  2026-12-14 (the ledger's P52): RetakeExpert takes a ritual of that
+//  name out of a file a hand wrote where RitualGenerator writes none, so
+//  it has a hand's name, as every ritual a hand adds.
 //  void Qt3DQuick3DRenderPlugin::registerTypes(const char *uri)
 extern "C" Q_DECL_EXPORT
-void ritual_own_ZN23Qt3DQuick3DRenderPlugin13registerTypesEPKc(
+void ritual_cute_quick3d_render_plugin_register_types_own(
     Qt3DQuick3DRenderPlugin *self,
     const char *uri) {
   self->Qt3DQuick3DRenderPlugin::registerTypes(uri);

@@ -5,8 +5,8 @@ QStandardItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', 'setData', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'data', 'setData', written by hand on 2026-12-07, and 'clone', written
+#  by hand on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -725,15 +725,23 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QStandardItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for the copy Qt made, which is Python's
+      own, as Qt leaves it to the caller: it is removed when the cute
+      object goes, unless it was handed to Qt before, as to a widget or a
+      model, which then holds it. None when Qt gave back no object.
     """
     #  QStandardItem *QStandardItem::clone() const
     ritual = 'ritual_ZNK13QStandardItem5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QStandardItem5cloneEv'
     address = self.uglySide.call(ritual)
-    return QStandardItem._cuteAt(address)
+    made = QStandardItem._cuteAt(address)
+    if made is not None:
+      #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
+      #  so it is Python's own until it is handed to Qt; see
+      #  'Ugly.takeBack'.
+      made.uglySide.takeBack(type(made).__delete_ritual__)
+    return made
 
   def type(self) -> int:
     """

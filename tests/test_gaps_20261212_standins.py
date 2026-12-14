@@ -28,20 +28,27 @@ from worktoy.work_test import BaseTest
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
 
-#  For each plugin class: its part, and its name in the mangled names of
-#  its rituals.
+#  For each plugin class: its part, its name in the mangled names of
+#  its rituals, and the hand's name of the ritual running Qt's own
+#  'registerTypes' for a class of a program (named 'ritual_own_...'
+#  until 2026-12-14, a name RetakeExpert takes out of a hand's file).
 _PLUGINS = {
     'Qt3DQuick3DRenderPlugin': (
-        'Qt3DQuickRender', '23Qt3DQuick3DRenderPlugin'),
-    'QtQuickScene2DPlugin': ('Qt3DQuickScene2D', '20QtQuickScene2DPlugin'),
+        'Qt3DQuickRender', '23Qt3DQuick3DRenderPlugin',
+        'ritual_cute_quick3d_render_plugin_register_types_own'),
+    'QtQuickScene2DPlugin': (
+        'Qt3DQuickScene2D', '20QtQuickScene2DPlugin',
+        'ritual_cute_quick_scene2d_plugin_register_types_own'),
 }
 
 #  What Rituals says, raising NotImplementedError, where a ritual cannot
-#  run on this machine yet, each with what the skip says of it.
+#  run on this machine yet, each with what the skip says of it. A part
+#  Summon tried here and refused says 'was not built here:' too, with
+#  Summon's reason after it: that is no skip, and fails.
 _NOT_YET = (
     ('which is not installed here',
      'the part of the ritual is not installed here'),
-    ('was not built here:',
+    ('was not built here: it has not been summoned here',
      'the target file of the ritual was not built here; Summon builds it'),
     ('which was built before its ritual file',
      'the target file was built before the ritual file last changed; '
@@ -54,11 +61,14 @@ _LEFT_OUT = re.compile(r"its ritual '[^']*' was left out of '")
 
 
 def _app() -> Any:
-  """Gives the QCoreApplication of the tests, made once."""
+  """Gives the application of the tests, made once: a QApplication where
+  none is made yet, as the tests of widgets run after these in the same
+  process want one."""
   from cutienator.QtCore import QCoreApplication
   found = QCoreApplication.instance()
   if found is None:
-    found = QCoreApplication(sys.argv[:1])
+    from cutienator.QtWidgets import QApplication
+    found = QApplication(sys.argv[:1])
   return found
 
 
@@ -76,7 +86,8 @@ def _pluginClass(name: str) -> type:
 
 def _expectedSigils(name: str) -> Dict[str, Tuple[str, ...]]:
   """Gives each ritual of a plugin class with its sigil, as RitualGenerator
-  writes those of a QQmlExtensionPlugin, from the mangled names."""
+  writes those of a QQmlExtensionPlugin, from the mangled names, and the
+  hand's own ritual of 'registerTypes'. No name begins 'ritual_own_'."""
   mangled = _PLUGINS[name][1]
   return {
       'ritual_ZNK%s10metaObjectEv' % mangled: ('address', 'address'),
@@ -90,8 +101,7 @@ def _expectedSigils(name: str) -> Dict[str, Tuple[str, ...]]:
           'nothing', 'address', 'chars'),
       'ritual_take_%s' % name: ('bool', 'address', 'chars', 'address'),
       'ritual_method_list_%s' % name: ('address',),
-      'ritual_own_ZN%s13registerTypesEPKc' % mangled: (
-          'nothing', 'address', 'chars'),
+      _PLUGINS[name][2]: ('nothing', 'address', 'chars'),
   }
 
 
@@ -145,6 +155,9 @@ class TestGaps20261212Standins(BaseTest):
       self.assertIn(ritual, sigils)
       self.assertEqual(tuple(sigils[ritual]), sigil)
       self.assertEqual(Rituals.getPartsOf(ritual), (_PLUGINS[name][0],))
+    mangled = _PLUGINS[name][1]
+    self.assertEqual([one for one in sigils if mangled in one
+                      and one.startswith('ritual_own_')], [])
 
   def _checkMade(self, name: str) -> None:
     """An object made from Python is of the class, its meta-object moc's

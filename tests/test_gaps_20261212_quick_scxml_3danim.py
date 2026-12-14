@@ -79,13 +79,15 @@ VK_IMAGE_LAYOUT_PRESENT_SRC_KHR = 1000001002
 
 
 def _app() -> Any:
-  """Gives the application of the tests, made once: a QGuiApplication
-  when none is made yet, which the scene graph classes want."""
+  """Gives the application of the tests, made once: a QApplication where
+  none is made yet. The scene graph classes want a QGuiApplication, which
+  it is, and the tests of widgets run after these in the same process
+  want a QApplication."""
   from cutienator.QtCore import QCoreApplication
   found = QCoreApplication.instance()
   if found is None:
-    from cutienator.QtGui import QGuiApplication
-    found = QGuiApplication(sys.argv[:1])
+    from cutienator.QtWidgets import QApplication
+    found = QApplication(sys.argv[:1])
   return found
 
 

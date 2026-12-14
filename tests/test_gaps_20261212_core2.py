@@ -39,11 +39,14 @@ NOT_BUILT = ('is not offered by', 'which is not installed here',
 
 
 def _app() -> Any:
-  """Gives the QCoreApplication of the tests, made once."""
+  """Gives the application of the tests, made once: a QApplication where
+  none is made yet, as the tests of widgets run after these in the same
+  process want one."""
   from cutienator.QtCore import QCoreApplication
   found = QCoreApplication.instance()
   if found is None:
-    found = QCoreApplication(sys.argv[:1])
+    from cutienator.QtWidgets import QApplication
+    found = QApplication(sys.argv[:1])
   return found
 
 

@@ -258,5 +258,5 @@ class Qt3DQuick3DRenderPlugin(QQmlExtensionPlugin):
     #  void Qt3DQuick3DRenderPlugin::registerTypes(const char *uri)
     ritual = 'ritual_ZN23Qt3DQuick3DRenderPlugin13registerTypesEPKc'
     if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN23Qt3DQuick3DRenderPlugin13registerTypesEPKc'
+      ritual = 'ritual_cute_quick3d_render_plugin_register_types_own'
     self.uglySide.call(ritual, self._bytesOf(uri))

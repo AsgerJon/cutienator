@@ -35,7 +35,7 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QtQuickScene2DPlugin": ["address"],
-    "ritual_own_ZN20QtQuickScene2DPlugin13registerTypesEPKc": [
+    "ritual_cute_quick_scene2d_plugin_register_types_own": [
       "nothing", "address", "chars"
     ]
   }

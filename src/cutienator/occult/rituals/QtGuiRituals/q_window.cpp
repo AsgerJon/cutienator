@@ -6,6 +6,12 @@
 //  no longer overrides surfaceHandle, which the class overrides privately
 //  and which gives a type of Qt's platform plugins (QPlatformSurface); its
 //  key and typedef went with it, and its slot stays, unused.
+//  Edited by hand on 2026-12-14 (Qt's public API alone; the ledger's P30
+//  and P61): the 5 instances of the template 'nativeInterface' went. Each
+//  was for a class of 'QNativeInterface::Private', which Qt declares in
+//  its private header 'qpa/qplatformwindow_p.h' alone, so the line that
+//  read that header went with them. Qt declares no native interface of a
+//  QWindow in its public API.
 #include <QtGui/qwindow.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
@@ -20,7 +26,6 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
-#include <QtGui/qpa/qplatformwindow_p.h>
 
 //  Only a class built on QWindow may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -2029,61 +2034,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QWindow_ptr(QList<QWindow *> *self) {
   delete self;
 }
-
-#if QT_CONFIG(xcb)
-//  QNativeInterface::Private::QXcbWindow *
-//      QWindow::nativeInterface<
-//      QNativeInterface::Private::QXcbWindow>() const
-extern "C" Q_DECL_EXPORT
-QNativeInterface::Private::QXcbWindow *ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private10QXcbWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v(
-    const QWindow *self) {
-  return self->nativeInterface<QNativeInterface::Private::QXcbWindow>();
-}
-#endif  // QT_CONFIG(xcb)
-
-#if QT_CONFIG(wayland)
-//  QNativeInterface::Private::QWaylandWindow *
-//      QWindow::nativeInterface<
-//      QNativeInterface::Private::QWaylandWindow>() const
-extern "C" Q_DECL_EXPORT
-QNativeInterface::Private::QWaylandWindow *ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private14QWaylandWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v(
-    const QWindow *self) {
-  return self->nativeInterface<QNativeInterface::Private::QWaylandWindow>();
-}
-#endif  // QT_CONFIG(wayland)
-
-#if defined(Q_OS_WIN)
-//  QNativeInterface::Private::QWindowsWindow *
-//      QWindow::nativeInterface<
-//      QNativeInterface::Private::QWindowsWindow>() const
-extern "C" Q_DECL_EXPORT
-QNativeInterface::Private::QWindowsWindow *ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private14QWindowsWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v(
-    const QWindow *self) {
-  return self->nativeInterface<QNativeInterface::Private::QWindowsWindow>();
-}
-#endif  // defined(Q_OS_WIN)
-
-#if defined(Q_OS_MACOS)
-//  QNativeInterface::Private::QCocoaWindow *
-//      QWindow::nativeInterface<
-//      QNativeInterface::Private::QCocoaWindow>() const
-extern "C" Q_DECL_EXPORT
-QNativeInterface::Private::QCocoaWindow *ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private12QCocoaWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v(
-    const QWindow *self) {
-  return self->nativeInterface<QNativeInterface::Private::QCocoaWindow>();
-}
-#endif  // defined(Q_OS_MACOS)
-
-#if defined(Q_OS_WASM)
-//  QNativeInterface::Private::QWasmWindow *
-//      QWindow::nativeInterface<
-//      QNativeInterface::Private::QWasmWindow>() const
-extern "C" Q_DECL_EXPORT
-QNativeInterface::Private::QWasmWindow *ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private11QWasmWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v(
-    const QWindow *self) {
-  return self->nativeInterface<QNativeInterface::Private::QWasmWindow>();
-}
-#endif  // defined(Q_OS_WASM)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
