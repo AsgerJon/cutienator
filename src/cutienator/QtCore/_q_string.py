@@ -15,9 +15,9 @@ QString binding of the Qt C++
 #  'fromStdU32String', 'fromStdWString', 'toStdString', 'toStdU16String',
 #  'toStdU32String', 'toStdWString', written by hand on 2026-12-06,
 #  '__str__', written by hand on 2026-12-07, 'assign', its form taking an
-#  iterable written by hand on 2026-12-08, and '__copy__', '__deepcopy__',
-#  written by hand on 2026-12-12, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  iterable written by hand on 2026-12-08, '__copy__', '__deepcopy__',
+#  written by hand on 2026-12-12, and 'number', 'setNum', written by hand
+#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1364,12 +1364,16 @@ class QString(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom('QtCore', 'ritual_ZN7QString6numberEii', n, base)
 
   @staticmethod
+  @overload(float)
   @overload(float, str)
   @overload(float, str, int)
-  def number(n: float, format: str, precision: int = 6) -> str:
+  def number(n: float, format: str = 'g', precision: int = 6) -> str:
     """
     Calls Qt's 'QString QString::number(double a0, char format, int
     precision)'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'format' may be left
+    out, as Qt lets it; 'number(2.5)' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#number
 
@@ -1381,7 +1385,8 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then 'g'.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -3909,12 +3914,21 @@ class QString(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN7QString6setNumEsi', n, base)
     return Rituals.takeText(address)
 
+  @overload(float)
   @overload(float, str)
   @overload(float, str, int)
-  def setNum(self, n: float, format: str, precision: int = 6) -> str:
+  def setNum(
+      self,
+      n: float,
+      format: str = 'g',
+      precision: int = 6,
+  ) -> str:
     """
     Calls Qt's 'QString &QString::setNum(float a0, char format, int
     precision)'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'format' may be left
+    out, as Qt lets it; 'setNum(2.5)' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#setNum
 
@@ -3926,7 +3940,8 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then 'g'.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.

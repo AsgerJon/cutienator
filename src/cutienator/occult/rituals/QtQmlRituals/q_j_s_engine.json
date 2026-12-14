@@ -1,7 +1,10 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQml/qjsengine.h, Qt 6.12.0. Edited by hand: see the ritual file."
+    "QtQml/qjsengine.h, Qt 6.12.0. Edited by hand: see the ritual file.",
+    "The six 'ritual_cute_js_engine_convert_...' are on private",
+    "functions of QJSEngine that Qt's public templates call: his",
+    "exception of 2026-12-14 to Qt's public API alone."
   ],
   "sigils": {
     "ritual_ZNK9QJSEngine10metaObjectEv": ["address", "address"],
@@ -191,6 +194,24 @@
     ],
     "ritual_ZN9QJSEngine11coerceValueI8QVariant7QStringEET0_RKT_": [
       "text", "address", "address"
+    ],
+    "ritual_cute_js_engine_convert_v2": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_js_engine_convert_managed": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_js_engine_convert_primitive": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_js_engine_convert_string": [
+      "bool", "text", "address", "address"
+    ],
+    "ritual_cute_js_engine_convert_variant": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_cute_js_engine_convert_meta_type": [
+      "bool", "address", "address", "address", "address", "address"
     ]
   }
 }

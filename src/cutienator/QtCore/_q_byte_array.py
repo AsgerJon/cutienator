@@ -9,9 +9,13 @@ QByteArray binding of the Qt C++
 #  2026-12-07, '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend',
 #  written by hand on 2026-12-05 (the last four again on 2026-12-12),
 #  'fromStdString', 'removeIf', 'toStdString', written by hand on
-#  2026-12-06, and 'fromRawData', 'setRawData', 'const_reverse_iterator'
+#  2026-12-06, 'fromRawData', 'setRawData', 'const_reverse_iterator'
 #  and 'data_ptr' (its docstring and message), written by hand on
-#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and '__iadd__', 'append', 'fromPercentEncoding',
+#  'leftJustified', 'number', 'percentDecoded', 'prepend', 'push_back',
+#  'push_front', 'rightJustified', 'setNum', 'toHex', 'toPercentEncoding',
+#  written by hand on 2026-12-14, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1138,12 +1142,20 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
+  @overload(float)
   @overload(float, str)
   @overload(float, str, int)
-  def number(n: float, format: str, precision: int = 6) -> QByteArray:
+  def number(
+      n: float,
+      format: str = 'g',
+      precision: int = 6,
+  ) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::number(double a0, char format, int
     precision)'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'format' may be left
+    out, as Qt lets it; 'number(2.5)' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#number
 
@@ -1155,7 +1167,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then 'g'.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -1320,14 +1333,18 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
+  @overload(THIS)
   @overload(THIS, str)
   def fromPercentEncoding(
       pctEncoded: QByteArray,
-      percent: str,
+      percent: str = '%',
   ) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::fromPercentEncoding(const QByteArray
     &pctEncoded, char percent)'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'percent' may be left
+    out, as Qt lets it; with one argument the call was refused.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbytearray.html#fromPercentEncoding
@@ -1341,7 +1358,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     percent : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then '%'.
 
     Returns
     -------
@@ -2152,17 +2170,21 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNKR10QByteArray10simplifiedEv')
     return QByteArray._cuteOwning(address)
 
+  @overload(int)
   @overload(int, str)
   @overload(int, str, bool)
   def leftJustified(
       self,
       width: int,
-      fill: str,
+      fill: str = ' ',
       truncate: bool = False,
   ) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::leftJustified(qsizetype width, char
     fill, bool truncate) const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'fill' may be left out,
+    as Qt lets it; 'leftJustified(5)' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#leftJustified
 
@@ -2174,7 +2196,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     fill : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then a space.
 
     truncate : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
@@ -2195,17 +2218,21 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteOwning(address)
 
+  @overload(int)
   @overload(int, str)
   @overload(int, str, bool)
   def rightJustified(
       self,
       width: int,
-      fill: str,
+      fill: str = ' ',
       truncate: bool = False,
   ) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::rightJustified(qsizetype width, char
     fill, bool truncate) const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'fill' may be left out,
+    as Qt lets it; 'rightJustified(5)' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#rightJustified
 
@@ -2217,7 +2244,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     fill : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then a space.
 
     truncate : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
@@ -2577,10 +2605,14 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteOwning(address)
 
+  @overload()
   @overload(str)
-  def toHex(self, separator: str) -> QByteArray:
+  def toHex(self, separator: str = '\x00') -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::toHex(char separator) const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'separator' may be left
+    out, as Qt lets it; 'toHex()' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toHex
 
@@ -2589,7 +2621,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     separator : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then the letter of the number 0, with which Qt puts nothing
+      between the bytes.
 
     Returns
     -------
@@ -2605,33 +2639,40 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteOwning(address)
 
+  @overload()
+  @overload(THIS)
+  @overload(THIS, THIS)
   @overload(THIS, THIS, str)
   def toPercentEncoding(
       self,
-      exclude: QByteArray,
-      include: QByteArray,
-      percent: str,
+      exclude: Optional[QByteArray] = None,
+      include: Optional[QByteArray] = None,
+      percent: str = '%',
   ) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::toPercentEncoding(const QByteArray
     &exclude, const QByteArray &include, char percent) const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): each argument may be
+    left out, as Qt lets it; 'toPercentEncoding()' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toPercentEncoding
 
     Parameters
     ----------
 
-    exclude : QByteArray
+    exclude : Optional[QByteArray]
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
 
-    include : QByteArray
+    include : Optional[QByteArray]
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
 
     percent : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then '%'.
 
     Returns
     -------
@@ -2643,6 +2684,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #      const QByteArray &include, char percent) const
     if len(percent) != 1:
       raise ValueError("'percent' takes a 'str' of one letter.")
+    if exclude is None:
+      exclude = QByteArray()
+    if include is None:
+      include = QByteArray()
     address = self.uglySide.call(
         'ritual_ZNK10QByteArray17toPercentEncodingERKS_S1_c',
         self._valueOf(exclude), self._valueOf(include),
@@ -2650,10 +2695,14 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteOwning(address)
 
+  @overload()
   @overload(str)
-  def percentDecoded(self, percent: str) -> QByteArray:
+  def percentDecoded(self, percent: str = '%') -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::percentDecoded(char percent) const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'percent' may be left
+    out, as Qt lets it; 'percentDecoded()' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#percentDecoded
 
@@ -2662,7 +2711,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     percent : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then '%'.
 
     Returns
     -------
@@ -2859,17 +2909,21 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN10QByteArray6setNumEsi', n, base)
     return QByteArray._cuteAt(address)
 
+  @overload(float)
   @overload(float, str)
   @overload(float, str, int)
   def setNum(
       self,
       n: float,
-      format: str,
+      format: str = 'g',
       precision: int = 6,
   ) -> Optional[QByteArray]:
     """
     Calls Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
     precision)'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): 'format' may be left
+    out, as Qt lets it; 'setNum(2.5)' was refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#setNum
 
@@ -2881,7 +2935,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     format : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. Other text is refused with ValueError. May be left out, as in
+      Qt: it is then 'g'.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -3029,18 +3084,25 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'QByteArray &QByteArray::operator+=(char c)'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): text of more than one
+    letter is taken as well, as C++ takes it, by Qt's function of the same
+    name taking 'const char *'; it was refused.
+
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator+=
 
     Parameters
     ----------
 
     c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Text. A single letter is passed on as the one byte C has for it, by
+      Qt's function taking a 'char'; other text as its bytes, by Qt's
+      function of the same name taking 'const char *'.
     """
     #  QByteArray &QByteArray::operator+=(char c)
     if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+      #  QByteArray &QByteArray::operator+=(const char *s)
+      self.uglySide.call('ritual_ZN10QByteArraypLEPKc', self._bytesOf(c))
+      return self
     self.uglySide.call('ritual_ZN10QByteArraypLEc', c.encode('latin-1'))
     return self
 
@@ -4035,14 +4097,19 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'QByteArray &QByteArray::prepend(char c)'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): text of more than one
+    letter is taken as well, as C++ takes it, by Qt's function of the same
+    name taking 'const char *'; it was refused.
+
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
 
     Parameters
     ----------
 
     c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Text. A single letter is passed on as the one byte C has for it, by
+      Qt's function taking a 'char'; other text as its bytes, by Qt's
+      function of the same name taking 'const char *'.
 
     Returns
     -------
@@ -4053,7 +4120,11 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray &QByteArray::prepend(char c)
     if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+      #  QByteArray &QByteArray::prepend(const char *s)
+      address = self.uglySide.call(
+          'ritual_ZN10QByteArray7prependEPKc', self._bytesOf(c),
+      )
+      return QByteArray._cuteAt(address)
     address = self.uglySide.call(
         'ritual_ZN10QByteArray7prependEc', c.encode('latin-1'),
     )
@@ -4204,14 +4275,19 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'QByteArray &QByteArray::append(char c)'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): text of more than one
+    letter is taken as well, as C++ takes it, by Qt's function of the same
+    name taking 'const char *'; it was refused.
+
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
 
     Parameters
     ----------
 
     c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Text. A single letter is passed on as the one byte C has for it, by
+      Qt's function taking a 'char'; other text as its bytes, by Qt's
+      function of the same name taking 'const char *'.
 
     Returns
     -------
@@ -4222,7 +4298,11 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray &QByteArray::append(char c)
     if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+      #  QByteArray &QByteArray::append(const char *s)
+      address = self.uglySide.call(
+          'ritual_ZN10QByteArray6appendEPKc', self._bytesOf(c),
+      )
+      return QByteArray._cuteAt(address)
     address = self.uglySide.call(
         'ritual_ZN10QByteArray6appendEc', c.encode('latin-1'),
     )
@@ -4927,18 +5007,27 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'void QByteArray::push_back(char c)'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): text of more than one
+    letter is taken as well, as C++ takes it, by Qt's function of the same
+    name taking 'const char *'; it was refused.
+
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#push_back
 
     Parameters
     ----------
 
     c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Text. A single letter is passed on as the one byte C has for it, by
+      Qt's function taking a 'char'; other text as its bytes, by Qt's
+      function of the same name taking 'const char *'.
     """
     #  void QByteArray::push_back(char c)
     if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+      #  void QByteArray::push_back(const char *s)
+      self.uglySide.call(
+          'ritual_ZN10QByteArray9push_backEPKc', self._bytesOf(c),
+      )
+      return
     self.uglySide.call(
         'ritual_ZN10QByteArray9push_backEc', c.encode('latin-1'),
     )
@@ -5004,18 +5093,27 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'void QByteArray::push_front(char c)'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): text of more than one
+    letter is taken as well, as C++ takes it, by Qt's function of the same
+    name taking 'const char *'; it was refused.
+
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#push_front
 
     Parameters
     ----------
 
     c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Text. A single letter is passed on as the one byte C has for it, by
+      Qt's function taking a 'char'; other text as its bytes, by Qt's
+      function of the same name taking 'const char *'.
     """
     #  void QByteArray::push_front(char c)
     if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+      #  void QByteArray::push_front(const char *c)
+      self.uglySide.call(
+          'ritual_ZN10QByteArray10push_frontEPKc', self._bytesOf(c),
+      )
+      return
     self.uglySide.call(
         'ritual_ZN10QByteArray10push_frontEc', c.encode('latin-1'),
     )

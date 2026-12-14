@@ -21,12 +21,11 @@ import ctypes
 import re
 import sys
 from typing import TYPE_CHECKING
-from unittest import mock
 
 from worktoy.work_test import BaseTest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Dict, List, Tuple
+  from typing import Any, Callable, List, Tuple
 
 #  What the tests hold until the process ends: objects Qt may still call.
 _KEPT = []  # type: List[Any]
@@ -47,6 +46,11 @@ _NMEA_KEY = (
 _NMEA_RITUAL = (
     'ritual_ZN24QNmeaSatelliteInfoSource26parseSatelliteInfoFromNmeaEPK'
     'ciR5QListI17QGeoSatelliteInfoERNS3_15SatelliteSystemE')
+#  The same of 'parseSatellitesInUseFromNmea'.
+_IN_USE_KEY = (
+    '_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaEPKciR5QL'
+    'istIiE')
+_IN_USE_RITUAL = 'ritual%s' % _IN_USE_KEY
 
 
 def _app() -> Any:
@@ -85,27 +89,67 @@ class TestIntegrate20261212Other2(BaseTest):
   #  'list reference' and 'enum reference'  # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _nmeaTables(self) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """The table of QNmeaSatelliteInfoSource with
-    'parseSatelliteInfoFromNmea' in it, as its class file will have it,
-    and its left-out table without it."""
+  def _called(self, call: Callable[[], Any]) -> Any:
+    """Gives what 'call' gives, or what it raised, as C++ calling a
+    function a program wrote; skips the test where the ritual it stands
+    on is not offered here, as '_orSkip'."""
+    try:
+      return call()
+    except NotImplementedError as missing:
+      if _NOT_HERE.match(str(missing)) is None:
+        return missing
+      self.skipTest('not offered here: %s' % str(missing)[:200])
+    except Exception as exception:
+      return exception
+
+  def test_the_table_of_the_nmea_source(self) -> None:
+    """The class file names both functions Qt calls among those a
+    program can write anew, by the key C++ knows each by, and leaves
+    none out (the ledger's P45, by hand on 2026-12-14)."""
     from cutienator.QtPositioning import QNmeaSatelliteInfoSource
-    status = ('QtPositioning:QNmeaSatelliteInfoSource.'
-              'SatelliteInfoParseStatus')
-    system = 'int|QtPositioning:QGeoSatelliteInfo.SatelliteSystem'
-    table = {'parseSatelliteInfoFromNmea': (
-        (_NMEA_KEY, ('int', 'enum', status), (
-            ('address', 'bytes', '1'),
-            ('int', 'length', ''),
-            ('address', 'list reference',
-             'QList|QtPositioning:QGeoSatelliteInfo'),
-            ('address', 'enum reference', system),
-        )),
-    )}
-    leftOut = dict(
-        QNmeaSatelliteInfoSource.__dict__['__virtual_left_out__'])
-    del leftOut['parseSatelliteInfoFromNmea']
-    return table, leftOut
+    own = QNmeaSatelliteInfoSource.__dict__
+    self.assertNotIn('__virtual_left_out__', own)
+    table = own['__virtual_functions__']
+    self.assertEqual(sorted(table), [
+        'parseSatelliteInfoFromNmea', 'parseSatellitesInUseFromNmea'])
+    self.assertEqual(table['parseSatelliteInfoFromNmea'][0][0], _NMEA_KEY)
+    kinds = [how for _, how, _ in table['parseSatelliteInfoFromNmea'][0][2]]
+    self.assertEqual(
+        kinds, ['bytes', 'length', 'list reference', 'enum reference'])
+    self.assertEqual(
+        table['parseSatellitesInUseFromNmea'][0][0], _IN_USE_KEY)
+
+  def test_satellites_in_use_written_by_a_program(self) -> None:
+    """'parseSatellitesInUseFromNmea' of a class of a program is called
+    by C++ with the bytes and the cute list standing for Qt's; what it
+    adds is in Qt's list, and the member it gives is what C++ gets."""
+    from cutienator.QtCore import QList
+    from cutienator.QtPositioning import (QGeoSatelliteInfo,
+                                          QNmeaSatelliteInfoSource)
+    Source = QNmeaSatelliteInfoSource
+    System = QGeoSatelliteInfo.SatelliteSystem
+    seen = []  # type: List[Tuple[Any, ...]]
+
+    class InUse(Source):
+      """Says which satellites are in use."""
+
+      def parseSatellitesInUseFromNmea(
+          self, data: bytes, pnrsInUse: Any) -> Any:
+        """Two satellites of Galileo."""
+        seen.append((data, pnrsInUse.size()))
+        pnrsInUse.append(3)
+        pnrsInUse.append(4)
+        return System.Galileo, pnrsInUse
+
+    source = self._orSkip(lambda: InUse(Source.UpdateMode.SimulationMode))
+    _KEPT.append(source)
+    numbers = QList[int]()
+    data = b'$GPGSA,A,3,03,04,,,,,,,,,,,1.0,1.0,1.0*30\r\n'
+    given = self._called(lambda: source.uglySide.call(
+        _IN_USE_RITUAL, data, len(data), numbers.uglySide.getAddress()))
+    self.assertEqual(seen, [(data, 0)])
+    self.assertEqual(given, System.Galileo.value)
+    self.assertEqual([*numbers], [3, 4])
 
   def _parse(self, written: Callable, filled: int) -> Tuple[Any, ...]:
     """Makes a source of a class of a program that wrote
@@ -119,22 +163,18 @@ class TestIntegrate20261212Other2(BaseTest):
     from cutienator.QtPositioning import (QGeoSatelliteInfo,
                                           QNmeaSatelliteInfoSource)
     Source = QNmeaSatelliteInfoSource
-    table, leftOut = self._nmeaTables()
-    with mock.patch.object(Source, '__virtual_functions__', table,
-                           create=True), \
-        mock.patch.object(Source, '__virtual_left_out__', leftOut):
 
-      class Parsing(Source):
-        """Parses as the test says."""
+    class Parsing(Source):
+      """Parses as the test says."""
 
-        def parseSatelliteInfoFromNmea(
-            self, data: bytes, infos: Any, system: Any) -> Any:
-          """What the test wrote."""
-          return written(data, infos, system)
+      def parseSatelliteInfoFromNmea(
+          self, data: bytes, infos: Any, system: Any) -> Any:
+        """What the test wrote."""
+        return written(data, infos, system)
 
-      source = self._orSkip(
-          lambda: Parsing(Source.UpdateMode.SimulationMode))
-      _KEPT.append(source)
+    source = self._orSkip(
+        lambda: Parsing(Source.UpdateMode.SimulationMode))
+    _KEPT.append(source)
     kind = QList[QGeoSatelliteInfo]._getMadeSpecialization()
     rituals, partName = kind.__list_rituals__, kind._getPartName()
     #  A list of Qt's own, which no cute object stands for, as the one
@@ -148,12 +188,9 @@ class TestIntegrate20261212Other2(BaseTest):
                          info.uglySide.getAddress())
       number = ctypes.c_int(QGeoSatelliteInfo.SatelliteSystem.GPS.value)
       data = b'$GPGSV,1,1,00*79\r\n'
-      try:
-        given = source.uglySide.call(
-            _NMEA_RITUAL, data, len(data), qtList,
-            ctypes.addressof(number))
-      except Exception as exception:
-        given = exception
+      given = self._called(lambda: source.uglySide.call(
+          _NMEA_RITUAL, data, len(data), qtList,
+          ctypes.addressof(number)))
       view = kind._cuteAt(qtList)
       held = [one.satelliteIdentifier() for one in view]
       del view

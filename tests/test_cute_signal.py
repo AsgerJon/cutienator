@@ -1354,6 +1354,47 @@ class TestCuteSignal(BaseTest):
     self.assertEqual(found.typeName, 'Thing')
 
 
+  def test_the_type_a_form_names(self) -> None:
+    """'_findFormType' gives the class of the signal for 'THIS', a class
+    as it is, the class a placeholder of 'WAIT' stands for once it is
+    made, and for one still waiting the type the meta-type says, which
+    makes the class, or the placeholder where the meta-type names none
+    (the ledger's P23)."""
+    from worktoy.core.sentinels import THIS
+    from cutienator.cute import CuteMixin
+    from cutienator.QtCore import QMetaType, QObject, QTime
+    find = Signal._findFormType
+    self.assertIs(find(THIS, QTime, 0), QTime)
+    for plain in (int, str, QObject, type(None), object):
+      self.assertIs(find(plain, QObject, 0), plain)
+    made = MetaCute.WAIT['QObject']
+    self.assertIs(made, QObject)
+    self.assertIs(find(made, QObject, 0), QObject)
+    #  A placeholder read before its class was made is still the
+    #  placeholder after, and stands for the class.
+    waiting = MetaCute.WAIT['FormTypeLateP23']
+    self.assertEqual(
+        MetaCute.findPlaceholderName(waiting), 'FormTypeLateP23')
+    timeId = QMetaType.fromType(QTime).id()
+    with mock.patch.object(
+        Signal, '_findPythonType', side_effect=TypeError('no class')):
+      self.assertIs(find(waiting, QObject, timeId), waiting)
+    with mock.patch.object(
+        Signal, '_findPythonType', return_value=QTime) as asked:
+      self.assertIs(find(waiting, QObject, timeId), QTime)
+    asked.assert_called_once_with(timeId)
+    #  The meta-type itself, with nothing put in its place: QTime.
+    self.assertIs(find(waiting, QObject, timeId), QTime)
+
+    class FormTypeLateP23(CuteMixin, metaclass=MetaCute):
+      """The class the placeholder waited for."""
+
+    self.assertIs(MetaCute.findLateClass(waiting), FormTypeLateP23)
+    with mock.patch.object(Signal, '_findPythonType') as asked:
+      self.assertIs(find(waiting, QObject, timeId), FormTypeLateP23)
+    asked.assert_not_called()
+
+
 class TestCuteSignalWidgets(BaseTest):
   """Signals of QtWidgets handing over objects and forms of one count,
   which want a QApplication; skipped where another application was made

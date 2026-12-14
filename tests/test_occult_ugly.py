@@ -292,6 +292,51 @@ class TestOccultUgly(BaseTest):
       ugly.setDeleteRitual('ritual_drop')
     self.assertIn('set once', str(caught.exception))
 
+  def test_an_object_taken_back_is_removed(self) -> None:
+    """An object disowned and taken back is Python's again, removed once
+    when its Ugly goes; so is one never owned; taking back one Python
+    owns changes nothing; disowned again, it is left to Qt."""
+    call = self._calls()
+    ugly = self._owned('ritual_ZN6QCutieD1Ev')
+    address = ugly.getAddress()
+    ugly.disown()
+    ugly.takeBack('ritual_ZN6QCutieD1Ev')
+    self.assertIs(ugly.isOwned(), True)
+    ugly.takeBack('ritual_other')
+    self.assertEqual(ugly.getDeleteRitual(), 'ritual_ZN6QCutieD1Ev')
+    del ugly
+    gc.collect()
+    call.assert_called_once_with(
+        'QtCore', 'ritual_ZN6QCutieD1Ev', address)
+    call.reset_mock()
+    fresh = self._ugly()
+    fresh.setPartName('QtCore')
+    fresh.takeBack('ritual_ZN6QCutieD1Ev')
+    self.assertIs(fresh.isOwned(), True)
+    fresh.disown()
+    self.assertIs(fresh.isOwned(), False)
+    fresh.takeBack('ritual_ZN6QCutieD1Ev')
+    fresh.disown()
+    del fresh
+    gc.collect()
+    call.assert_not_called()
+
+  def test_taking_back_refused(self) -> None:
+    """A ritual that is no text, an Ugly with no part, and a QObject Qt
+    watches are refused."""
+    self._calls()
+    with self.assertRaises(TypeException):
+      self._ugly().takeBack(None)
+    with self.assertRaises(MissingVariable):
+      self._ugly().takeBack('ritual_drop')
+    ugly = self._ugly()
+    ugly.setPartName('QtCore')
+    with mock.patch.object(Ugly, 'isWatched', return_value=True):
+      with self.assertRaises(RuntimeError) as caught:
+        ugly.takeBack('ritual_drop')
+    self.assertIn('Qt watches', str(caught.exception))
+    self.assertIs(ugly.isOwned(), False)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STANDING ON ANOTHER  # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

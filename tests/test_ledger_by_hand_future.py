@@ -155,13 +155,93 @@ class TestLedgerByHandFuture(BaseTest):
 
   def test_what_is_not_written(self) -> None:
     """Qt's functions of QFuture with no cute function say so;
-    'takeResult' is written since 2026-12-12."""
+    'takeResult' is written since 2026-12-12, 'begin', 'constBegin',
+    'end' and 'constEnd' since 2026-12-14, which a QFuture<void> has
+    none of, as in C++."""
     from cutienator.QtCore import QFuture
     future = QFuture()
-    for name in ('then', 'onFailed', 'onCanceled', 'unwrap', 'begin',
-                 'constBegin', 'end', 'constEnd'):
+    for name in ('then', 'onFailed', 'onCanceled', 'unwrap'):
       with self.assertRaises(NotImplementedError):
         getattr(future, name)()
+    for name in ('begin', 'constBegin', 'end', 'constEnd'):
+      with self.assertRaises(TypeError) as caught:
+        getattr(future, name)()
+      self.assertIn(name, str(caught.exception))
+
+  #  QFuture.const_iterator (the ledger's P56)
+
+  def test_iterator_reads_the_results(self) -> None:
+    """'begin' stands at the first result and 'end' past the last;
+    'it[0]' reads, 'it += 1' and 'it + 1' step, and 'for result in it'
+    gives each result, the iterator staying where it stands."""
+    from cutienator.QtCore import QFuture
+    engine = self._engine('iterate.qhc')
+    future = self._orSkip(lambda: engine.requestIndex(''))
+    begin = self._orSkip(future.begin)
+    end = future.end()
+    self.assertIsInstance(begin, QFuture.const_iterator)
+    self.assertEqual(future.resultCount(), 1)
+    self.assertIs(begin == end, False)
+    self.assertIs(begin != end, True)
+    self.assertEqual(list(begin[0]), list(future.resultAt(0)))
+    self.assertEqual([list(each) for each in begin], [[]])
+    self.assertIs(begin == future.constBegin(), True)
+    self.assertIs(end == future.constEnd(), True)
+    one = begin + 1
+    self.assertIs(one == end, True)
+    self.assertIs(begin == end, False)
+    self.assertIs(1 + begin == end, True)
+    self.assertIs(begin + 0 == begin, True)
+    self.assertIsNot(begin + 0, begin)
+    begin += 1
+    self.assertIs(begin == end, True)
+    begin += 1
+    self.assertIs(begin == end, True)
+    self.assertEqual([*begin], [])
+
+  def test_iterator_refuses(self) -> None:
+    """No result to read is an IndexError; a step back has no ritual
+    and says so; anything that is no iterator is not equal, and adding
+    one is refused by Python."""
+    engine = self._engine('refuse.qhc')
+    future = self._orSkip(lambda: engine.requestIndex(''))
+    begin = self._orSkip(future.begin)
+    with self.assertRaises(IndexError):
+      future.end()[0]
+    with self.assertRaises(IndexError):
+      begin[1]
+    for back in (lambda: begin - 1, lambda: begin[-1],
+                 lambda: begin.__isub__(1), lambda: begin + -1):
+      with self.assertRaises(NotImplementedError) as caught:
+        back()
+      self.assertIn('ritual_cute_future_iterator_back_help_index',
+                    str(caught.exception))
+    self.assertIs(begin - 0 == begin, True)
+    self.assertIs(begin == 5, False)
+    self.assertIs(begin != 'x', True)
+    with self.assertRaises(TypeError):
+      begin + 'x'
+    future.takeResult()
+    with self.assertRaises(IndexError):
+      begin[0]
+
+  def test_iterator_of_each_type(self) -> None:
+    """An iterator of a future of shared pointers gives each as
+    'resultAt' does; iterators of futures of two types are not equal;
+    the iterator keeps its future alive."""
+    from cutienator.QtHelp import QHelpContentItem
+    engine = self._engine('types.qhc')
+    index = self._orSkip(lambda: engine.requestIndex(''))
+    content = self._orSkip(engine.requestContentForCurrentFilter)
+    first = self._orSkip(content.begin)
+    self.assertEqual(
+        [type(each) for each in first], [QHelpContentItem])
+    self.assertIs(first == index.begin(), False)
+    self.assertIs(content.end() == index.end(), False)
+    del content, index
+    gc.collect()
+    self.assertIsInstance(first[0], QHelpContentItem)
+    self.assertIs(first + 1 == first, False)
 
   #  QFutureInterfaceBase.get
 

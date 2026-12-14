@@ -1033,6 +1033,52 @@ class TestCuteCuteMixin(BaseTest):
     self.assertEqual(wasTaken, [1])
     self.assertEqual(raised, [])
 
+  def test_a_function_named_to_turn_what_is_given(self) -> None:
+    """Where the class names another function for one Qt calls
+    ('__virtual_turns__'), C++ calls that one on the object, which
+    calls the function of the program; what is kept of a call still
+    names the function of the program (the ledger's P55)."""
+
+    class Turning(_Painter):
+      """Hands what 'sizeHint' gives to C++ as twice the number."""
+      __virtual_turns__ = {'sizeHint': '_handSizeHint'}
+
+      def sizeHint(self, n: int) -> Any:
+        """What the program wrote."""
+        return [n]
+
+      def _handSizeHint(self, n: int) -> int:
+        """Turns the list the program gave into a number."""
+        return 2 * self.sizeHint(n)[0]
+
+    raised = []
+    for name, new in (
+        ('hasKeptException', lambda: False),
+        ('keepException', raised.append),
+    ):
+      patcher = mock.patch.object(Rituals, name, new)
+      patcher.start()
+      self.addCleanup(patcher.stop)
+    Turning._createTakenCall(
+        'sizeHint', ('int', 'number', ''), (('int', 'number', ''),))
+    called = self.kept[-1][2]
+    turning = self._made(Turning)
+    wasTaken = [0]
+    at = turning.uglySide.getAddress()
+    self.assertEqual(called(at, 21, wasTaken), 42)
+    self.assertEqual(wasTaken, [1])
+    self.assertEqual(raised, [])
+    #  Let go of, the object is missed under the name of the program's
+    #  function, not that of the one turning.
+    del turning
+    gc.collect()
+    self.assertEqual(called(at, 21, [0]), 0)
+    self.assertEqual(len(raised), 1)
+    self.assertIn("'sizeHint'", str(raised[0]))
+    self.assertNotIn('_handSizeHint', str(raised[0]))
+    #  A class with no such table calls the function of the name.
+    self.assertIsNone(_Painter.__virtual_turns__)
+
   def test_while_an_exception_is_kept_nothing_is_taken(self) -> None:
     """With an exception still to be raised, the call is left to Qt:
     0 for a function giving something, None for one giving nothing."""

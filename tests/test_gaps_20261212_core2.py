@@ -390,8 +390,7 @@ class TestGaps20261212Core2(BaseTest):
     """The functions of QFuture left stubs say why and what covers
     each."""
     from cutienator.QtCore import QFuture
-    for name in ('then', 'onFailed', 'onCanceled', 'unwrap', 'begin',
-                 'constBegin', 'end', 'constEnd'):
+    for name in ('then', 'onFailed', 'onCanceled', 'unwrap'):
       self._assertRoad(QFuture, name)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

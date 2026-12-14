@@ -5,6 +5,7 @@
     "file."
   ],
   "sigils": {
+    "ritual_ZN18QXmlEntityResolverC1Ev": ["address"],
     "ritual_ZN18QXmlEntityResolverD1Ev": ["nothing", "address"],
     "ritual_ZNK18QXmlEntityResolver11errorStringEv": ["text", "address"],
     "ritual_take_QXmlEntityResolver": [

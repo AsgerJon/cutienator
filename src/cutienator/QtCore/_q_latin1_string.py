@@ -7,8 +7,10 @@ QLatin1String binding of the Qt C++
 #  QtCore/qlatin1stringview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
 #  hand on 2026-12-05 (the docstrings of the last four again on
-#  2026-12-12), and '_findTokenNeedle', 'arg', 'tokenize', written
-#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12), '_findTokenNeedle', 'arg', 'tokenize', written by hand
+#  on 2026-12-06, and '__init__', '_latin1Of', 'constBegin', 'constData',
+#  'constEnd', 'data', 'latin1', written by hand on 2026-12-14, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -288,17 +290,24 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'const char *QLatin1String::latin1() const'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): the letters of the
+    view, as many as 'size()' says, read as Latin-1. It read on to the
+    first zero byte, past the end of a view of a part, and as UTF-8,
+    which refused a letter above 127.
+
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#latin1
 
     Returns
     -------
 
     Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+      The text of the view. None when Qt gave back no text.
     """
     #  const char *QLatin1String::latin1() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String6latin1Ev')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return None
+    return ctypes.string_at(chars, self.size()).decode('latin-1')
 
   def size(self) -> int:
     """
@@ -313,21 +322,33 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'const char *QLatin1String::data() const'.
 
+    Written by hand on 2026-12-14 (the ledger's P49): the letters of the
+    view, as many as 'size()' says, read as Latin-1. It read on to the
+    first zero byte, past the end of a view of a part, and as UTF-8,
+    which refused a letter above 127.
+
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#data
 
     Returns
     -------
 
     Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+      The text of the view. None when Qt gave back no text.
     """
     #  const char *QLatin1String::data() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String4dataEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return None
+    return ctypes.string_at(chars, self.size()).decode('latin-1')
 
   def constData(self) -> Optional[str]:
     """
     Calls Qt's 'const char *QLatin1String::constData() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): the letters of the
+    view, as many as 'size()' says, read as Latin-1. It read on to the
+    first zero byte, past the end of a view of a part, and as UTF-8,
+    which refused a letter above 127.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#constData
 
@@ -335,15 +356,22 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+      The text of the view. None when Qt gave back no text.
     """
     #  const char *QLatin1String::constData() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String9constDataEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return None
+    return ctypes.string_at(chars, self.size()).decode('latin-1')
 
   def constBegin(self) -> Optional[str]:
     """
     Calls Qt's 'const char *QLatin1String::constBegin() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): the letters of the
+    view, as many as 'size()' says, read as Latin-1. It read on to the
+    first zero byte, past the end of a view of a part, and as UTF-8,
+    which refused a letter above 127.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#constBegin
 
@@ -351,15 +379,22 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+      The text of the view. None when Qt gave back no text.
     """
     #  const char *QLatin1String::constBegin() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String10constBeginEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return None
+    return ctypes.string_at(chars, self.size()).decode('latin-1')
 
   def constEnd(self) -> Optional[str]:
     """
     Calls Qt's 'const char *QLatin1String::constEnd() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    view ends, where none of its letters is, so the text is empty. It
+    read on from there to the first zero byte, memory that is not the
+    view's.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#constEnd
 
@@ -367,11 +402,11 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+      The empty text. None when Qt gave back no text.
     """
     #  const char *QLatin1String::constEnd() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String8constEndEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    return None if not chars else ''
 
   @overload()
   def first(self) -> QLatin1Char:
@@ -2635,6 +2670,26 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @staticmethod
+  def _latin1Of(text: Optional[str]) -> Optional[bytes]:
+    """Gives a text as its bytes in Latin-1, or None for None. Written
+    by hand, for '__init__'.
+
+    Raises
+    ------
+
+    ValueError
+      The text has a letter Latin-1 has not."""
+    if text is None:
+      return None
+    try:
+      return text.encode('latin-1')
+    except UnicodeEncodeError as error:
+      infoSpec = """A QLatin1String holds letters of Latin-1 alone, one
+      byte each, and '%s' has the letter '%s', which Latin-1 has not."""
+      info = infoSpec % (text, text[error.start])
+      raise ValueError(' '.join(info.split())) from error
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2659,17 +2714,29 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Notes what was given, for Qt's 'QLatin1String::QLatin1String(const char
     *s)', which is called at the first use.
 
+    Written by hand on 2026-12-14 (the ledger's P49): the text is handed
+    as its bytes in Latin-1, one a letter, as the class reads them. It
+    was handed in UTF-8, so a letter above 127 came back as two.
+
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
 
     Parameters
     ----------
 
     s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text in Latin-1. None is passed on as
+      no text.
+
+    Raises
+    ------
+
+    ValueError
+      The text has a letter Latin-1 has not.
     """
+    held = QLatin1String._latin1Of(s)
     #  QLatin1String::QLatin1String(const char *s)
     self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QLatin1StringC1EPKc', self._bytesOf(s),
+        'QtCore', 'ritual_ZN13QLatin1StringC1EPKc', held,
     ))
 
   @overload(str, str)
@@ -2678,25 +2745,28 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def __init__(self, f: Optional[str], l: Optional[str]) -> None:
     """
-    Notes what was given, for Qt's 'QLatin1String::QLatin1String(const char
-    *f, const char *l)', which is called at the first use.
+    Qt's 'QLatin1String::QLatin1String(const char *f, const char *l)',
+    which Python does not call: Qt takes where the text begins and where
+    it ends in one piece of memory, and two texts of Python are two
+    pieces. Written by hand on 2026-12-14 (the ledger's P49): it handed
+    Qt the two as one, and the view read whatever lay between them.
+    Python says the same with 'QLatin1String(text)' or
+    'QLatin1String(text, size)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
 
-    Parameters
-    ----------
+    Raises
+    ------
 
-    f : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    l : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    NotImplementedError
+      Always.
     """
-    #  QLatin1String::QLatin1String(const char *f, const char *l)
-    self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QLatin1StringC1EPKcS1_',
-        self._bytesOf(f), self._bytesOf(l),
-    ))
+    infoSpec = """'QLatin1String(f, l)' is not offered: Qt's
+    'QLatin1String(const char *f, const char *l)' takes where a text
+    begins and where it ends in one piece of memory, which two texts of
+    Python are not. 'QLatin1String(text)' or 'QLatin1String(text, size)'
+    says the same."""
+    raise NotImplementedError(' '.join(infoSpec.split()))
 
   @overload(str, int)
   @overload(NoneType, int)
@@ -2705,20 +2775,39 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Notes what was given, for Qt's 'QLatin1String::QLatin1String(const char
     *s, qsizetype sz)', which is called at the first use.
 
+    Written by hand on 2026-12-14 (the ledger's P49): the text is handed
+    as its bytes in Latin-1, one a letter, so 'sz' counts letters, and a
+    count the text has not is refused. It was handed in UTF-8, where a
+    letter above 127 is two bytes, and any count was passed on.
+
     Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
 
     Parameters
     ----------
 
     s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text in Latin-1. None is passed on as
+      no text.
 
     sz : int
-      Passed on as it is.
+      How many letters of the text the view is of.
+
+    Raises
+    ------
+
+    ValueError
+      The text has a letter Latin-1 has not; or 'sz' is below 0, or
+      above the number of letters of the text.
     """
+    held = QLatin1String._latin1Of(s)
+    if sz < 0 or sz > (0 if held is None else len(held)):
+      infoSpec = """'sz' is the number of letters of the text the view
+      is of, from 0 to %d here, but received %d."""
+      info = infoSpec % (0 if held is None else len(held), sz)
+      raise ValueError(' '.join(info.split()))
     #  QLatin1String::QLatin1String(const char *s, qsizetype sz)
     self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QLatin1StringC1EPKcx', self._bytesOf(s), sz,
+        'QtCore', 'ritual_ZN13QLatin1StringC1EPKcx', held, sz,
     ))
 
   @overload(QByteArray)

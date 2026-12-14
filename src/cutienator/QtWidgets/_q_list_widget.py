@@ -4,7 +4,9 @@ QListWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'takeItem', written by hand on 2026-12-14 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1083,6 +1085,11 @@ class QListWidget(QListView):
     """
     Calls Qt's 'QListWidgetItem *QListWidget::takeItem(int row)'.
 
+    Written by hand on 2026-12-14 (the ledger's P53): Qt takes the item
+    out of the list and no longer manages it, and the caller removes it
+    in C++, so the item is Python's again ('Ugly.takeBack') and is
+    removed when its cute object goes. It was left to nobody: a leak.
+
     Qt's own words: https://doc.qt.io/qt-6/qlistwidget.html#takeItem
 
     Parameters
@@ -1095,13 +1102,16 @@ class QListWidget(QListView):
     -------
 
     Optional[QListWidgetItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for what Qt gave back, which Python owns.
+      None when Qt gave back no object.
     """
     #  QListWidgetItem *QListWidget::takeItem(int row)
     address = self.uglySide.call('ritual_ZN11QListWidget8takeItemEi', row)
     from . import QListWidgetItem
-    return QListWidgetItem._cuteAt(address)
+    taken = QListWidgetItem._cuteAt(address)
+    if taken is not None:
+      taken.uglySide.takeBack(type(taken).__delete_ritual__)
+    return taken
 
   @overload()
   @overload(Qt.SortOrder)

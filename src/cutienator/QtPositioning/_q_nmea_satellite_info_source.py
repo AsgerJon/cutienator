@@ -5,8 +5,12 @@ QNmeaSatelliteInfoSource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qnmeasatelliteinfosource.h, Qt 6.12.0. Changes made here are
-#  lost, save 'parseSatelliteInfoFromNmea', written by hand on 2026-12-12
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save 'parseSatelliteInfoFromNmea', written by hand on 2026-12-12,
+#  and '__doc__', '__virtual_functions__' (with the two functions Qt calls
+#  that the class declares), written by hand on 2026-12-14, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-14:
+#  '__virtual_left_out__', whose two functions are among the virtual
+#  functions now.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -88,19 +92,22 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
   - 'parseSatelliteInfoFromNmea' is written by hand: it takes the member of
     QGeoSatelliteInfo.SatelliteSystem Qt may change and gives back the one Qt
     left, after the result and the list, as '(status, infos, system)'.
-  - A class of a program built on QNmeaSatelliteInfoSource cannot write
-    'parseSatellitesInUseFromNmea' or 'parseSatelliteInfoFromNmea' anew yet,
-    and is refused when it does, as '__virtual_left_out__' says: Qt hands
+  - A class of a program built on QNmeaSatelliteInfoSource can write
+    'parseSatellitesInUseFromNmea' and 'parseSatelliteInfoFromNmea' anew,
+    and Qt then calls what it wrote for each sentence it reads. Qt hands
     each a list to fill by reference, and the second a member of
-    QGeoSatelliteInfo.SatelliteSystem to write as well, which the cute
-    functions of the names give back after the result, and 'CuteMixin' has no
-    kind yet that reads what such a function gives back into Qt's list, or
-    into Qt's enum. The road, which needs a file this one is not: a kind
-    'list reference' and a kind 'enum reference' in 'CuteMixin._turnHanded'
-    and 'CuteMixin._writeReferences' (src/cutienator/cute/_cute_mixin.py);
-    then both go into '__virtual_functions__', on the Cute++ class as it
-    stands. Until then Qt runs its own on a source Python made. Written by
-    hand on 2026-12-12.
+    QGeoSatelliteInfo.SatelliteSystem to write as well. So the function
+    of the program is handed the bytes of the sentence, the cute list
+    standing for Qt's own, and for the second the member Qt holds; and it
+    gives back what the cute function of its name gives: the result, then
+    the list, then for the second the member. The list given back is the
+    one it was handed, filled in place, or a list of Python, whose
+    elements are added where Qt's list is empty and which is refused with
+    ValueError where Qt's holds some. Qt calls the forms taking the bytes
+    and their count; the forms taking a QByteArrayView are no functions
+    Qt calls in Qt 6. Written by hand on 2026-12-14 (the ledger's P45),
+    on the kinds 'list reference' and 'enum reference' of 'CuteMixin';
+    until then a class writing one was refused.
   """
 
   #  The enums Qt writes inside QNmeaSatelliteInfoSource, each a class in
@@ -189,20 +196,37 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
   __take_ritual__ = 'ritual_take_QNmeaSatelliteInfoSource'
 
   #  The functions Qt calls itself that QNmeaSatelliteInfoSource is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  to declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes. Written by hand on 2026-12-14: both hand
+  #  Python a list of Qt to fill by reference, the second a member to write
+  #  as well; see the class docstring.
+  __virtual_functions__ = {
       'parseSatellitesInUseFromNmea': (
-          'QGeoSatelliteInfo::SatelliteSystem '
-          'QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const '
-          'char *, int, QList<int> &)',
+          ('_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaEPKc'
+           'iR5QListIiE',
+           ('int', 'enum',
+            'QtPositioning:QGeoSatelliteInfo.SatelliteSystem'),
+           (
+               ('address', 'bytes', '1'),
+               ('int', 'length', ''),
+               ('address', 'list reference', 'QList|number:int'),
+           )),
       ),
       'parseSatelliteInfoFromNmea': (
-          'SatelliteInfoParseStatus '
-          'QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char '
-          '*, int, QList<QGeoSatelliteInfo> &, '
-          'QGeoSatelliteInfo::SatelliteSystem &)',
+          ('_ZN24QNmeaSatelliteInfoSource26parseSatelliteInfoFromNmeaEPKciR5'
+           'QListI17QGeoSatelliteInfoERNS3_15SatelliteSystemE',
+           ('int', 'enum',
+            'QtPositioning:QNmeaSatelliteInfoSource.SatelliteInfoParseStat'
+            'us'),
+           (
+               ('address', 'bytes', '1'),
+               ('int', 'length', ''),
+               ('address', 'list reference',
+                'QList|QtPositioning:QGeoSatelliteInfo'),
+               ('address', 'enum reference',
+                'int|QtPositioning:QGeoSatelliteInfo.SatelliteSystem'),
+           )),
       ),
   }
 
@@ -675,8 +699,9 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     number of the member, which Qt may change: QGeoSatelliteInfo's
     SatelliteSystem is an enum of no type of its own, of members from 0 to
     0x100, which C++ keeps in the four bytes of an 'int' on every system.
-    On a source Python made, it runs Qt's own, which a class of a program
-    cannot write anew yet; see the class docstring.
+    On a source Python made, it runs Qt's own, which 'super()' reaches
+    from a class of a program that writes the function anew; see the class
+    docstring.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnmeasatelliteinfosource.html

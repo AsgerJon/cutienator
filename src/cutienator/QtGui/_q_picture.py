@@ -5,8 +5,8 @@ QPicture binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpicture.h, Qt 6.12.0. Changes made here are lost, save 'data_ptr',
-#  '__doc__', written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__doc__', written by hand on 2026-12-12, and 'data', written by hand on
+#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -180,21 +180,26 @@ class QPicture(QPaintDevice):
     #  uint QPicture::size() const
     return self.uglySide.call('ritual_ZNK8QPicture4sizeEv')
 
-  def data(self) -> Optional[str]:
+  def data(self) -> Optional[bytes]:
     """
     Calls Qt's 'const char *QPicture::data() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): the bytes of the
+    picture, as many as 'size()' says. They are no text: read as one, up
+    to the first zero byte and as UTF-8, they were cut short or refused.
 
     Qt's own words: https://doc.qt.io/qt-6/qpicture.html#data
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    Optional[bytes]
+      A copy of the bytes of the picture. None when Qt gave back none, as
+      for a picture nothing was painted on.
     """
     #  const char *QPicture::data() const
     chars = self.uglySide.call('ritual_ZNK8QPicture4dataEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    return None if not chars else ctypes.string_at(chars, self.size())
 
   def boundingRect(self) -> QRect:
     """

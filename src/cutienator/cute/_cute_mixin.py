@@ -1394,6 +1394,15 @@ class CuteMixin(BaseObject):
   #  each function of that name as Qt declares it. A class of a program
   #  that writes one anew is refused. None in every other class.
   __virtual_left_out__: Optional[Dict[str, Any]] = None
+  #  For a function Qt calls itself whose result 'CuteMixin' has no kind
+  #  to turn into what C++ takes back: the name of a function of the
+  #  class that calls the one the program wrote and turns what it gave,
+  #  as "{'relations': '_handRelationsToQt'}" of QAccessibleInterface,
+  #  whose Qt takes back a QList of std::pair. C++ calls that one in the
+  #  place; what is said of the call names the function of the program.
+  #  A class built on the class has the table too; see
+  #  '_createTakenCall'. None for a class with no such function.
+  __virtual_turns__: Optional[Dict[str, str]] = None
 
   #  Fallback Variables
 
@@ -2159,6 +2168,12 @@ class CuteMixin(BaseObject):
       The Python function has the shape of that cute function; see
       '_turnHanded'.
 
+    Where the class names another function for 'name' in
+    '__virtual_turns__', that one is called on the object in the place
+    of the one the program wrote, which it calls itself, to turn what
+    that gives into what C++ takes back. What is raised and kept on the
+    way still names 'name', the function of the program.
+
     Returns
     -------
 
@@ -2166,6 +2181,7 @@ class CuteMixin(BaseObject):
       The function of C, as 'Rituals.createCall' makes it.
     """
     nothing = None if gives[1] == 'nothing' else 0
+    calledName = (cls.__virtual_turns__ or {}).get(name, name)
 
     def called(selfAddress: int, *handed: Any) -> Any:
       """Called by C++ with the address of the object, what Qt's
@@ -2182,7 +2198,7 @@ class CuteMixin(BaseObject):
       try:
         try:
           turned = CuteMixin._turnHanded(name, takes, handed[:-1], lent)
-          given = getattr(cuteSide, name)(*turned)
+          given = getattr(cuteSide, calledName)(*turned)
         except BaseException:
           CuteMixin._settleLent(name, lent, False)
           raise

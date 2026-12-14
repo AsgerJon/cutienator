@@ -7,9 +7,10 @@ QWindowsMimeConverter binding of the Qt C++
 #  QtGui/qwindowsmimeconverter.h, Qt 6.12.0. Changes made here are lost,
 #  save '__init__', 'canConvertFromMime', 'convertFromMime',
 #  'formatsForMime', 'mimeForFormat', '_handFormatsToQt',
-#  '_createTakenCall', '__virtual_functions__', '__doc__', written by hand
-#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt. Taken
-#  out by hand on 2026-12-12: '__virtual_left_out__', which held
+#  '__virtual_functions__', '__doc__', written by hand on 2026-12-12, and
+#  '__virtual_turns__', written by hand on 2026-12-14, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held
 #  canConvertFromMime, convertFromMime, formatsForMime and mimeForFormat,
 #  now among the virtual functions.
 from __future__ import annotations
@@ -100,7 +101,7 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     address it gives back after its result. See 'CuteMixin._turnHanded'.
     'formatsForMime' gives a list of the bytes of each FORMATETC, which
     '_handFormatsToQt' turns into Qt's QList<FORMATETC>; see
-    '_createTakenCall'.
+    '__virtual_turns__'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +144,16 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindowsMimeConverter'
 
+  #  Written by hand on 2026-12-14 (the ledger's P55): where Qt calls
+  #  'formatsForMime' of a class of a program, C++ calls
+  #  '_handFormatsToQt', which calls what the program wrote and gives the
+  #  address of the QList<FORMATETC> made of what it gave: no cute class
+  #  holds such a list, and 'CuteMixin' has no kind for one; see
+  #  'CuteMixin._createTakenCall'. Until then the class wrote
+  #  '_createTakenCall' anew for it, and what was said of a call named
+  #  '_handFormatsToQt' and not the function of the program.
+  __virtual_turns__ = {'formatsForMime': '_handFormatsToQt'}
+
   #  The functions Qt calls itself that QWindowsMimeConverter is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
@@ -151,7 +162,7 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   #  Cute++ class handing its size after it; 'formatsForMime' is called
   #  through '_handFormatsToQt', which gives the address of the
   #  QList<FORMATETC> made of the bytes the program's function gives; see
-  #  '_createTakenCall'.
+  #  '__virtual_turns__'.
   __virtual_functions__ = {
       'canConvertFromMime': (
           ('_ZNK21QWindowsMimeConverter18canConvertFromMimeERK12tagFORMATET'
@@ -409,7 +420,7 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     Calls the 'formatsForMime' a class of a program wrote, which Qt calls
     through the Cute++ class, and gives the address of a new
     QList<FORMATETC> made of what it gave, which the Cute++ class takes
-    over and removes; see '_createTakenCall'. Written by hand on
+    over and removes; see '__virtual_turns__'. Written by hand on
     2026-12-12, on the hand rituals
     'ritual_cute_windows_mime_formatetc_size',
     'ritual_cute_windows_mime_formats_make' and
@@ -472,32 +483,6 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
           made)
       raise
     return made
-
-  @classmethod
-  def _createTakenCall(
-      cls,
-      name: str,
-      gives: Tuple[str, str, str],
-      takes: Tuple[Tuple[str, str, str], ...],
-  ) -> Any:
-    """
-    Makes the function C++ calls in the place of a function of Qt that a
-    class of a program built on QWindowsMimeConverter wrote anew, as
-    'CuteMixin._createTakenCall' makes it, with one difference, for
-    'formatsForMime': Qt takes back a QList<FORMATETC>, which no cute
-    class holds, and the function the program wrote gives a list of bytes,
-    as its cute function says. So the function C++ calls in its place
-    calls '_handFormatsToQt', which calls the program's 'formatsForMime'
-    and gives the address of the list of C++ made of what it gave, as the
-    'memory' that '__virtual_functions__' names for it. Written by hand on
-    2026-12-12: 'CuteMixin' turns what a function of a program gives into
-    what C++ takes back by the kind of it alone, and has no kind for a
-    list of a struct of Windows.
-    """
-    if name == 'formatsForMime':
-      name = '_handFormatsToQt'
-    return super(QWindowsMimeConverter, cls)._createTakenCall(
-        name, gives, takes)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

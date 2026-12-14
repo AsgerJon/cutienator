@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/qjsengine.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
-//  hand, instances of templates of the class: 42. Kept as it is when the
-//  generator runs again.
+//  hand, instances of templates of the class: 42. Edited by hand on
+//  2026-12-14: six rituals 'ritual_cute_js_engine_convert_...' on the
+//  private functions of QJSEngine that Qt's public templates call, his
+//  exception of that day to "Qt's public API alone"; see the end of
+//  the file. Kept as it is when the generator runs again.
 #include <QtQml/QtQml>
 #include <QtQml/qjsengine.h>
 #include <QtCore/qstring.h>
@@ -858,3 +861,95 @@ QString * ritual_ZN9QJSEngine11coerceValueI8QVariant7QStringEET0_RKT_(
 //  in the place of an address and a count.
 
 
+
+//  Written by hand on 2026-12-14: six private functions of QJSEngine,
+//  the ones Qt's own public templates call. His exception of 2026-12-14
+//  to "Qt's public API alone" (his words: "Implement the QML necessary
+//  privates like for Signal/Slot"; the other exception is Signal and
+//  Slot, 'QtCoreRituals/cute_slot_object.cpp'). Kept as they are when
+//  the generator runs again.
+//
+//  Qt's public header 'qjsengine.h' writes the templates
+//  'fromScriptValue<T>', 'fromManagedValue<T>', 'fromPrimitiveValue<T>',
+//  'fromVariant<T>' and 'coerceValue<From, To>' inline, and the code of
+//  each ends in a call of one of these six: 'qjsvalue_cast<T>' is
+//  'convertV2', 'convertManaged' or 'convertPrimitive' into a new 'T',
+//  'fromVariant<T>' ends in 'convertString' or 'convertVariant', and
+//  'coerceValue<From, To>' in 'convertString' or 'convertMetaType'. A
+//  program of C++ runs them whenever it writes one of the templates. A
+//  template is no single function a ritual can call for every 'T', so
+//  the cute class does in Python what the template does in C++, and
+//  calls these for the step only QML's own code does: a JavaScript
+//  array as a list of numbers, a JavaScript object as a map. Each
+//  writes at 'ptr', where the caller has made a value of the type
+//  'metaType' names ('QMetaType::create'), and says whether it did.
+//
+//  They are named 'ritual_cute_...' and not as the compiler names the
+//  functions: the finishing class run takes a ritual with the
+//  compiler's name of a private function out again. The rituals above
+//  for 'int', 'double', 'bool', 'QString' and 'QVariant' are Qt's
+//  templates themselves and stay as they are. Summon compiles with
+//  '-fno-access-control', which is what lets these six be written.
+
+//  bool QJSEngine::convertV2(const QJSValue &value, QMetaType metaType,
+//      void *ptr)  [private, static]
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_js_engine_convert_v2(
+    const QJSValue *value,
+    const QMetaType *metaType,
+    void *ptr) {
+  return QJSEngine::convertV2(*value, *metaType, ptr);
+}
+
+//  bool QJSEngine::convertManaged(const QJSManagedValue &value, QMetaType
+//      type, void *ptr)  [private, static]
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_js_engine_convert_managed(
+    const QJSManagedValue *value,
+    const QMetaType *type,
+    void *ptr) {
+  return QJSEngine::convertManaged(*value, *type, ptr);
+}
+
+//  bool QJSEngine::convertPrimitive(const QJSPrimitiveValue &value,
+//      QMetaType type, void *ptr)  [private, static]
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_js_engine_convert_primitive(
+    const QJSPrimitiveValue *value,
+    const QMetaType *type,
+    void *ptr) {
+  return QJSEngine::convertPrimitive(*value, *type, ptr);
+}
+
+//  bool QJSEngine::convertString(const QString &string, QMetaType
+//      metaType, void *ptr)  [private, static]
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_js_engine_convert_string(
+    const QString *string,
+    const QMetaType *metaType,
+    void *ptr) {
+  return QJSEngine::convertString(*string, *metaType, ptr);
+}
+
+//  bool QJSEngine::convertVariant(const QVariant &value, QMetaType
+//      metaType, void *ptr)  [private]
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_js_engine_convert_variant(
+    QJSEngine *self,
+    const QVariant *value,
+    const QMetaType *metaType,
+    void *ptr) {
+  return self->convertVariant(*value, *metaType, ptr);
+}
+
+//  bool QJSEngine::convertMetaType(QMetaType fromType, const void *from,
+//      QMetaType toType, void *to)  [private]
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_js_engine_convert_meta_type(
+    QJSEngine *self,
+    const QMetaType *fromType,
+    const void *from,
+    const QMetaType *toType,
+    void *to) {
+  return self->convertMetaType(*fromType, from, *toType, to);
+}

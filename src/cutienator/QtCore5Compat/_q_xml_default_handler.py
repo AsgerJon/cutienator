@@ -4,7 +4,9 @@ QXmlDefaultHandler binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
+#  'resolveEntity', '__virtual_left_out__', '__doc__', written by hand on
+#  2026-12-14 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -56,14 +58,14 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
   -----------
 
   Every function of Qt's QXmlDefaultHandler that has a ritual and that Python
-  can call so far, 27 names in all: 'setDocumentLocator', 'startDocument',
+  can call so far, 28 names in all: 'setDocumentLocator', 'startDocument',
   'endDocument', 'startPrefixMapping', 'endPrefixMapping', 'startElement',
   'endElement', 'characters', 'ignorableWhitespace', 'processingInstruction',
   'skippedEntity', 'warning', 'error', 'fatalError', 'notationDecl',
   'unparsedEntityDecl', 'startDTD', 'endDTD', 'startEntity', 'endEntity',
   'startCDATA', 'endCDATA', 'comment', 'attributeDecl', 'internalEntityDecl',
-  'externalEntityDecl', 'errorString'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'externalEntityDecl', 'errorString', 'resolveEntity'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +76,8 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
   What has no ritual
   ------------------
 
-  3 of the 32 functions Qt declares: 2 forbidden; 1 takes or gives a type
-  that cannot be passed yet.
+  2 of the 32 functions Qt declares: 2 forbidden. 'resolveEntity', which
+  takes a type RitualGenerator cannot pass, is written by hand.
 
   What to expect
   --------------
@@ -88,6 +90,21 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlDefaultHandler.
+  - Qt's 'resolveEntity', which writes the address of an input source into
+    a 'QXmlInputSource *&', is written by hand on 2026-12-14 (the ledger's
+    P46), Qt's own of this class: 'done, source =
+    handler.resolveEntity(publicId, systemId)'. Until then it was the
+    function of the cute QXmlEntityResolver, which is an abstract method
+    there since that day.
+  - A class of a program built on QXmlDefaultHandler cannot write
+    'resolveEntity' anew yet, and is refused when it does, as
+    '__virtual_left_out__' says: the Cute++ class of QXmlDefaultHandler
+    takes no function of Python for it. The road, in the ritual file of
+    this class alone: 'resolveEntity' in CuteQXmlDefaultHandler, by hand,
+    as it stands in CuteQXmlEntityResolver, its key in 'take', and a
+    ritual 'ritual_own_...' running Qt's own; then the name goes out of
+    '__virtual_left_out__', as the table of QXmlEntityResolver has it. A
+    class built on QXmlEntityResolver itself writes it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +138,19 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QXmlDefaultHandler'
 
+  #  The functions Qt calls itself that cannot be handed to Python yet in
+  #  a class built on QXmlDefaultHandler, each as Qt declares it. A class of
+  #  a program that writes one of them anew is refused, since Qt would
+  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'. Written by
+  #  hand on 2026-12-14: the name stood in this table of QXmlEntityResolver
+  #  until a class built on that one could write it.
+  __virtual_left_out__ = {
+      'resolveEntity': (
+          'bool QXmlDefaultHandler::resolveEntity(const QString &, const '
+          'QString &, QXmlInputSource *&)',
+      ),
+  }
+
   #  Fallback Variables
 
   #  Private Variables
@@ -151,6 +181,66 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QXmlDefaultHandler11errorStringEv'
     return self.uglySide.call(ritual)
+
+  def resolveEntity(
+      self,
+      publicId: str,
+      systemId: str,
+  ) -> Tuple[bool, Optional[QXmlInputSource]]:
+    """
+    Calls Qt's 'bool QXmlDefaultHandler::resolveEntity(const QString
+    &publicId, const QString &systemId, QXmlInputSource *&ret)': 'done,
+    source = handler.resolveEntity(publicId, systemId)'. Written by hand
+    on 2026-12-14 (the ledger's P46): the input source Qt writes into
+    'ret' is given back after the bool. Qt's QXmlDefaultHandler writes
+    no address there and gives True, which asks the reader to read the
+    entity by its system identifier itself.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmldefaulthandler.html#resolveEntity
+
+    Parameters
+    ----------
+
+    publicId : str
+      Passed on as text.
+
+    systemId : str
+      Passed on as text.
+
+    Returns
+    -------
+
+    Tuple[bool, Optional[QXmlInputSource]]
+      What Qt gave back, and the input source Qt wrote into 'ret',
+      Python's own, or None where Qt wrote no address.
+
+    Raises
+    ------
+
+    TypeException
+      'publicId' or 'systemId' is no str: C++ takes only text there.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from worktoy.waitaminute import TypeException
+    from . import QXmlInputSource
+    if not isinstance(publicId, str):
+      raise TypeException('publicId', publicId, str)
+    if not isinstance(systemId, str):
+      raise TypeException('systemId', systemId, str)
+    ret = ctypes.c_void_p(None)
+    #  bool QXmlDefaultHandler::resolveEntity(const QString &publicId,
+    #      const QString &systemId, QXmlInputSource *&ret)
+    done = self.uglySide.call(
+        'ritual_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXml'
+        'InputSource',
+        publicId, systemId, ctypes.addressof(ret),
+    )
+    if ret.value is None:
+      return done, None
+    return done, QXmlInputSource._cuteOwning(ret.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,12 +5,12 @@ QAccessibleInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
-#  'relations', written by hand on 2026-12-06 and again on 2026-12-12, and
-#  '_handRelationsToQt', '_createTakenCall', '__virtual_functions__',
-#  '__doc__', written by hand on 2026-12-12, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
-#  '__virtual_left_out__', which held the function relations alone, now
-#  among the virtual functions.
+#  'relations', written by hand on 2026-12-06 and again on 2026-12-12,
+#  '_handRelationsToQt', '__virtual_functions__', '__doc__', written by
+#  hand on 2026-12-12, and '__virtual_turns__', written by hand on
+#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt. Taken
+#  out by hand on 2026-12-12: '__virtual_left_out__', which held the
+#  function relations alone, now among the virtual functions.
 from __future__ import annotations
 
 import builtins
@@ -88,7 +88,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     the relation, as 'for other, relation in interface.relations(): ...'.
     A class of a program writes it anew in the same shape, giving such a
     list, or any iterable of such pairs, and Qt calls what it wrote; see
-    '_handRelationsToQt' and '_createTakenCall'.
+    '_handRelationsToQt' and '__virtual_turns__'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +107,16 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleInterface'
+
+  #  Written by hand on 2026-12-14 (the ledger's P55): where Qt calls
+  #  'relations' of a class of a program, C++ calls '_handRelationsToQt',
+  #  which calls what the program wrote and gives the address of the list
+  #  of C++ made of what it gave: Qt takes back a QList of std::pair, which
+  #  no cute class holds, and 'CuteMixin' has no kind for one; see
+  #  'CuteMixin._createTakenCall'. Until then the class wrote
+  #  '_createTakenCall' anew for it, and what was said of a call named
+  #  '_handRelationsToQt' and not the function of the program.
+  __virtual_turns__ = {'relations': '_handRelationsToQt'}
 
   #  The functions Qt calls itself that QAccessibleInterface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -225,7 +235,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       #  Written by hand on 2026-12-12: the program writes 'relations' in
       #  the shape of its cute function, giving a list of tuples; C++
       #  calls '_handRelationsToQt' in its place, which gives the address
-      #  of the list of C++ made of them; see '_createTakenCall'.
+      #  of the list of C++ made of them; see '__virtual_turns__'.
       'relations': (
           ('_ZNK20QAccessibleInterface9relationsE6QFlagsIN11QAccessible12Re'
            'lationFlagEE',
@@ -1242,7 +1252,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     through the Cute++ class, and gives the address of a new list of C++
     made of what it gave, a 'QList<std::pair<QAccessibleInterface *,
     QAccessible::Relation>>', which the Cute++ class takes over and
-    removes; see '_createTakenCall'. Written by hand, on the hand rituals
+    removes; see '__virtual_turns__'. Written by hand, on the hand rituals
     'ritual_cute_accessible_relations_make' and
     'ritual_cute_accessible_relations_add'.
 
@@ -1302,32 +1312,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
           made)
       raise
     return made
-
-  @classmethod
-  def _createTakenCall(
-      cls,
-      name: str,
-      gives: Tuple[str, str, str],
-      takes: Tuple[Tuple[str, str, str], ...],
-  ) -> Any:
-    """
-    Makes the function C++ calls in the place of a function of Qt that a
-    class of a program built on QAccessibleInterface wrote anew, as
-    'CuteMixin._createTakenCall' makes it, with one difference, for
-    'relations': Qt takes back a QList of std::pair, which no cute class
-    holds, and the function the program wrote gives a list of tuples, as
-    the cute function of the name does. So the function C++ calls in its
-    place calls '_handRelationsToQt', which calls the program's
-    'relations' and gives the address of the list of C++ made of what it
-    gave, as the 'memory' that '__virtual_functions__' names for it.
-    Written by hand on 2026-12-12: 'CuteMixin' turns what a function of a
-    program gives into what C++ takes back by the kind of it alone, and
-    has no kind for a list of pairs.
-    """
-    if name == 'relations':
-      name = '_handRelationsToQt'
-    return super(QAccessibleInterface, cls)._createTakenCall(
-        name, gives, takes)
 
 
 #  Qt's 'QList<QAccessibleInterface *>': the list of QAccessibleInterface,

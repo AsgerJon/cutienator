@@ -5,7 +5,8 @@ QWindow binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qwindow.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06, and 'setParent', written by hand on 2026-12-14, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 #  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
 #  function nativeEvent alone, which '__virtual_functions__' holds as well
 #  and the Cute++ class takes.
@@ -1410,6 +1411,12 @@ class QWindow(QObject, QSurface):
     """
     Calls Qt's 'void QWindow::setParent(QWindow *parent)'.
 
+    Written by hand on 2026-12-14 (the ledger's P49), as 'setParent' of
+    QObject and of QWidget on 2026-12-12: with a parent that is not None,
+    Qt holds the window from here on, so its cute side is kept alive
+    ('Ugly.keepCuteSide'): Qt then goes on calling the functions a class
+    of a program wrote anew, after the program let go of the window.
+
     Qt's own words: https://doc.qt.io/qt-6/qwindow.html#setParent
 
     Parameters
@@ -1423,6 +1430,8 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(
         'ritual_ZN7QWindow9setParentEPS_', self._addressOf(parent),
     )
+    if parent is not None:
+      self.uglySide.keepCuteSide()
 
   @overload(Qt.WindowModality)
   def setModality(self, modality: Qt.WindowModality) -> None:

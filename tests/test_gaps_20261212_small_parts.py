@@ -891,7 +891,7 @@ class TestGaps20261212SmallParts(BaseTest):
     """Each stub that stays raises NotImplementedError naming it, and its
     docstring names the road."""
     from cutienator import Qt3DRender
-    from cutienator.QtCore5Compat import QStringRef, QXmlEntityResolver
+    from cutienator.QtCore5Compat import QStringRef
     from cutienator.QtGrpcQuick import QQmlAbstractGrpcChannel
     from cutienator.QtProtobuf import QProtobufRepeatedIterator
     from cutienator.QtQml import QJSListForInIterator, QJSListForOfIterator
@@ -902,7 +902,6 @@ class TestGaps20261212SmallParts(BaseTest):
     for name in ('rbegin', 'rend', 'crbegin', 'crend'):
       self._assertRoad(QStringRef, name, 'QStringRef')
       self._assertRoad(QDomNodeList, name, 'QDomNodeList')
-    self._assertRoad(QXmlEntityResolver, '__init__', 'QXmlEntityResolver')
     self._assertRoad(Qt3DRender.QAbstractTextureImage, '__init__',
                      'Qt3DRender.QAbstractTextureImage')
     self._assertRoad(Qt3DRender.QTextureImageDataGenerator, '__init__',
@@ -929,7 +928,7 @@ class TestGaps20261212SmallParts(BaseTest):
     docstring with the reason; a class of Python writing one is refused
     as it is made, where the class can be made."""
     from cutienator import Qt3DRender
-    from cutienator.QtCore5Compat import QXmlEntityResolver
+    from cutienator.QtCore5Compat import QXmlDefaultHandler
     from cutienator.QtGrpcQuick import QQmlAbstractGrpcChannel
     from cutienator.QtLocation import QGeoServiceProviderFactory
     from cutienator.QtPositioning import QNmeaSatelliteInfoSource
@@ -938,17 +937,18 @@ class TestGaps20261212SmallParts(BaseTest):
     for owner, names in (
         (QQuick3DObject, ('updateSpatialNode',)),
         (QWebViewSettings, ('doSetAttribute', 'doTestAttribute')),
-        (QNmeaSatelliteInfoSource,
-         ('parseSatellitesInUseFromNmea', 'parseSatelliteInfoFromNmea')),
         (QGeoServiceProviderFactory, ('createMappingManagerEngine',)),
-        (QXmlEntityResolver, ('resolveEntity',)),
+        (QXmlDefaultHandler, ('resolveEntity',)),
         (Qt3DRender.QAbstractTextureImage, ('dataGenerator',)),
         (QQmlAbstractGrpcChannel, ('channel',))):
       self.assertEqual(
           sorted(owner.__dict__['__virtual_left_out__']), sorted(names))
-    for owner in (QQuick3DObject, QWebViewSettings,
-                  QNmeaSatelliteInfoSource):
+    for owner in (QQuick3DObject, QWebViewSettings):
       self.assertIn('road', owner.__doc__.lower())
+    #  The two of QNmeaSatelliteInfoSource are left out no longer (the
+    #  ledger's P45, 2026-12-14): a class of Python writing one is made.
+    self.assertNotIn(
+        '__virtual_left_out__', QNmeaSatelliteInfoSource.__dict__)
 
     class Spatial(QQuick3DObject):
       """Writes the one taking a QSSGRenderGraphObject."""
@@ -967,6 +967,7 @@ class TestGaps20261212SmallParts(BaseTest):
       def parseSatellitesInUseFromNmea(self, *args: Any) -> Any:
         """Gives nothing."""
 
-    with self.assertRaises(NotImplementedError) as caught:
-      Parsing(QNmeaSatelliteInfoSource.UpdateMode.SimulationMode)
-    self.assertIn('parseSatellitesInUseFromNmea', str(caught.exception))
+    made = self._orSkip(lambda: Parsing(
+        QNmeaSatelliteInfoSource.UpdateMode.SimulationMode))
+    _KEPT.append(made)
+    self.assertIsInstance(made, QNmeaSatelliteInfoSource)

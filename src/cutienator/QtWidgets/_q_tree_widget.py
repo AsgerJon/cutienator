@@ -4,7 +4,9 @@ QTreeWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'addTopLevelItems', 'insertTopLevelItems', 'takeTopLevelItem', written
+#  by hand on 2026-12-14 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1187,6 +1189,11 @@ class QTreeWidget(QTreeView):
     """
     Calls Qt's 'QTreeWidgetItem *QTreeWidget::takeTopLevelItem(int index)'.
 
+    Written by hand on 2026-12-14 (the ledger's P53): Qt takes the item
+    out of the tree and hands it to the caller, who removes it in C++, so
+    the item is Python's again ('Ugly.takeBack') and is removed when its
+    cute object goes. It was left to nobody: a leak.
+
     Qt's own words: https://doc.qt.io/qt-6/qtreewidget.html#takeTopLevelItem
 
     Parameters
@@ -1199,15 +1206,18 @@ class QTreeWidget(QTreeView):
     -------
 
     Optional[QTreeWidgetItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for what Qt gave back, which Python owns.
+      None when Qt gave back no object.
     """
     #  QTreeWidgetItem *QTreeWidget::takeTopLevelItem(int index)
     address = self.uglySide.call(
         'ritual_ZN11QTreeWidget16takeTopLevelItemEi', index,
     )
     from . import QTreeWidgetItem
-    return QTreeWidgetItem._cuteAt(address)
+    taken = QTreeWidgetItem._cuteAt(address)
+    if taken is not None:
+      taken.uglySide.takeBack(type(taken).__delete_ritual__)
+    return taken
 
   @overload(int, QList[QTreeWidgetItem])
   def insertTopLevelItems(
@@ -1218,6 +1228,12 @@ class QTreeWidget(QTreeView):
     """
     Calls Qt's 'void QTreeWidget::insertTopLevelItems(int index, const
     QList<QTreeWidgetItem *> &items)'.
+
+    Written by hand on 2026-12-14 (the ledger's P53): Qt holds the items
+    from here on, so an item of the list that Python owns is left to Qt
+    ('Ugly.disown'), as one handed over alone is. So the items
+    'takeChildren' gave, which are Python's, can be handed on in their
+    list.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtreewidget.html#insertTopLevelItems
@@ -1240,12 +1256,21 @@ class QTreeWidget(QTreeView):
         'etItemE',
         index, self._valueOf(items),
     )
+    for item in items:
+      if item is not None:
+        item.uglySide.disown()
 
   @overload(QList[QTreeWidgetItem])
   def addTopLevelItems(self, items: QList[QTreeWidgetItem]) -> None:
     """
     Calls Qt's 'void QTreeWidget::addTopLevelItems(const
     QList<QTreeWidgetItem *> &items)'.
+
+    Written by hand on 2026-12-14 (the ledger's P53): Qt holds the items
+    from here on, so an item of the list that Python owns is left to Qt
+    ('Ugly.disown'), as one handed over alone is. So the items
+    'takeChildren' gave, which are Python's, can be handed on in their
+    list.
 
     Qt's own words: https://doc.qt.io/qt-6/qtreewidget.html#addTopLevelItems
 
@@ -1264,6 +1289,9 @@ class QTreeWidget(QTreeView):
         'emE',
         self._valueOf(items),
     )
+    for item in items:
+      if item is not None:
+        item.uglySide.disown()
 
   @overload(int, Qt.SortOrder)
   def sortItems(self, column: int, order: Qt.SortOrder) -> None:

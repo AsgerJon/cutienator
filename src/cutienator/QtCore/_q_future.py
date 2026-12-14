@@ -8,7 +8,9 @@ QFuture stands for the futures of Qt, of every type of result.
 #  pattern for classes, which ClassGenerator does not read. 'takeResult'
 #  written by hand on 2026-12-12, and the docstrings of the functions that
 #  stay stubs made to say the road to each. '__copy__' and '__deepcopy__'
-#  written by hand on 2026-12-14.
+#  written by hand on 2026-12-14, and 'begin', 'constBegin', 'end',
+#  'constEnd', '_futureIterator' and the class 'const_iterator' the same
+#  day (the ledger's P56).
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Never, Optional
+  from typing import Any, Callable, Iterator, Never, Optional
 
   from . import QFutureInterfaceBase
 
@@ -52,8 +54,10 @@ class QFuture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  Every function of Qt's QFuture that Python can call so far, 28 names in
-  all: 'takeResult', 'cancel', 'isCanceled', 'cancelChain', 'setPaused',
+  Every function of Qt's QFuture that Python can call so far, 32 names in
+  all: 'begin', 'constBegin', 'end', 'constEnd', which give the class
+  'const_iterator' written inside this one, 'takeResult', 'cancel',
+  'isCanceled', 'cancelChain', 'setPaused',
   'isPaused', 'togglePaused', 'pause', 'isSuspending', 'isSuspended',
   'setSuspended', 'suspend', 'resume', 'toggleSuspended', 'isStarted',
   'isFinished', 'isRunning', 'resultCount', 'progressValue',
@@ -72,9 +76,9 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     its docstring.
   - Qt's 'unwrap': only for a QFuture of a QFuture, which no function of
     Qt gives.
-  - Qt's 'begin', 'end', 'constBegin', 'constEnd' and its class
-    'const_iterator', the iterator of C++ over the results: Python reads
-    them by 'resultAt' and 'results'. The road is in their docstrings.
+  - Of Qt's class 'const_iterator', the iterator of C++ over the
+    results, the steps back ('--it', 'it - n'): the rituals of each type
+    of result step on alone. See the class.
   - Qt's copy and move constructors, its 'operator=' and its destructor:
     Python holds one C++ QFuture for each cute one and removes it when
     the cute object goes; 'QFuture(other)' gives a QFuture<void> sharing
@@ -111,6 +115,387 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     'takeResult'. An exception of C++ cannot cross into Python: those
     raise 'RuntimeError' instead.
   """
+
+  class const_iterator(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QFuture<T>::const_iterator: a plain Python
+    object standing in front of one, which stands at a result of a
+    QFuture and steps on to the next. 'begin', 'constBegin', 'end' and
+    'constEnd' of the QFuture give it. Written by hand on 2026-12-14 (the
+    ledger's P56), on rituals written by hand on 2026-12-12; no class run
+    writes it.
+
+    As C++ has one QFuture<T> for each type of result, it has one
+    'const_iterator' for each, and Python has this one class for all of
+    them: each iterator knows its QFuture, and runs the rituals of the
+    type of its results, 'ritual_cute_future_iterator_..._<tag>', in the
+    ritual file of the function that gave the future. Python owns the C++
+    iterator behind a cute one, made for it by a ritual, and removes it
+    when the cute object goes. It holds the QFuture that gave it, which so
+    lives at least as long.
+
+    What exists
+    -----------
+
+    - 'it[0]', C++'s '*it': the result the iterator stands at, a copy, as
+      'QFuture.resultAt' gives it. 'it[n]' is the result 'n' steps on, as
+      C++'s '*std::next(it, n)'.
+    - 'it += n' steps this one, 'n' times Qt's '++it', so C++'s '++it' is
+      'it += 1'.
+    - 'it + n' and 'n + it': a new iterator 'n' steps on, as C++'s
+      'std::next(it, n)'; 'it + 0' is a copy of the iterator.
+    - 'it == other' and 'it != other', as C++ compares them: whether both
+      stand at the same place among the results.
+    - 'for result in it': each result from the one it stands at to the
+      last, as C++'s 'for (; it != future.end(); ++it)' reads them; the
+      iterator itself stays where it stands.
+
+    What to expect
+    --------------
+
+    - Python cannot make one: a function of the QFuture gives it.
+    - A wrong argument is refused in Python, with 'DispatchException', and
+      never reaches C++.
+    - Qt's iterator waits as it steps, as 'resultAt' does: for the next
+      result, or for the end of the work. A step from the last result,
+      or from the end, stands at the end.
+    - Where no result is to read, at the end or after 'takeResult' took
+      the results out of the future, 'it[n]' raises 'IndexError', where
+      Qt's would read past the results.
+    - Where the work ended with an exception of C++, Qt throws it again
+      from a step, and the step raises 'RuntimeError'.
+    - Qt's iterator steps back as well, '--it', 'it - n' and 'it -= n'.
+      The rituals written step on alone, so a step back raises
+      'NotImplementedError', naming the road: a ritual
+      'ritual_cute_future_iterator_back_<tag>' for each type of result,
+      beside the others.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+
+    #  Fallback Variables
+
+    #  Private Variables
+    #  The cute QFuture whose results the iterator reads, which tells it
+    #  the part and the tag of its rituals and how a result is read; see
+    #  '_cuteIterator'.
+    __iterator_future__ = None
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @classmethod
+    def _cuteIterator(cls, future: QFuture, address: int) -> Any:
+      """Gives a new cute iterator around a C++ QFuture<T>::const_iterator
+      a ritual has just made for Python, of the results of 'future'.
+      Python owns it and removes it by the ritual of the type of the
+      results, 'ritual_cute_future_iterator_drop_<tag>'; it holds
+      'future', which C++'s iterator reads for as long as it lives."""
+      cuteSide = cls.__new__(cls)
+      ugly = cls._createUgly()
+      ugly.setAddress(address)
+      ugly.setDeleteRitual(
+          'ritual_cute_future_iterator_drop_%s' % future.__future_tag__)
+      ugly.setCuteSide(cuteSide)
+      cuteSide.__ugly_side__ = ugly
+      cuteSide.__iterator_future__ = future
+      cuteSide._standOn(future)
+      return cuteSide
+
+    def _iteratorCall(self, name: str, *args: Any) -> Any:
+      """Runs the ritual 'ritual_cute_future_iterator_<name>_<tag>' of
+      the type of the results on the C++ iterator."""
+      future = self.__iterator_future__
+      ritual = 'ritual_cute_future_iterator_%s_%s' % (
+          name, future.__future_tag__)
+      return Rituals.callFrom(
+          future.__future_part__, ritual, self.uglySide.getAddress(), *args)
+
+    def _iteratorStep(self, n: int) -> None:
+      """Steps the C++ iterator 'n' times on by Qt's 'operator++()',
+      which waits for each result.
+
+      Raises
+      ------
+
+      NotImplementedError
+        'n' is below 0: the rituals written step on alone.
+
+      RuntimeError
+        The work ended with an exception of C++, which Qt threw again."""
+      if n < 0:
+        infoSpec = """A step back of a 'QFuture.const_iterator' has no
+        ritual yet: Qt's 'const_iterator &const_iterator::operator--()'
+        wants a ritual 'ritual_cute_future_iterator_back_%s', beside
+        'ritual_cute_future_iterator_step_%s', in the ritual file of the
+        function that gave the future. 'QFuture.resultAt' reads any
+        result by its place."""
+        tag = self.__iterator_future__.__future_tag__
+        raise NotImplementedError(' '.join((infoSpec % (tag, tag)).split()))
+      for _ in range(n):
+        #  const_iterator &const_iterator::operator++()
+        if not self._iteratorCall('step'):
+          self.__iterator_future__._futureRaiseThrown(
+              'const_iterator::operator++')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(int)
+    def __getitem__(self, n: int) -> Any:
+      """
+      Calls Qt's 'const T &QFuture<T>::const_iterator::operator*() const':
+      the result 'n' steps on from where the iterator stands, as C++'s
+      '*std::next(it, n)'; 'it[0]' is the one it stands at, C++'s '*it'.
+
+      Parameters
+      ----------
+
+      n : int
+        How many steps on, 0 or more.
+
+      Returns
+      -------
+
+      Any
+        A copy of the result, as 'QFuture.resultAt' gives it.
+
+      Raises
+      ------
+
+      IndexError
+        No result is there to read: the iterator stands at the end
+        there, or the results were taken out of the future.
+
+      NotImplementedError
+        'n' is below 0; see the class.
+      """
+      future = self.__iterator_future__
+      walker = self + n if n else self
+      #  const T &const_iterator::operator*() const
+      address = walker._iteratorCall('read', future.uglySide.getAddress())
+      if address is None:
+        infoSpec = """No result of the QFuture is there to read: the
+        iterator stands at the end %d step(s) on, or the results were
+        taken out of the future."""
+        raise IndexError(' '.join((infoSpec % n).split()))
+      return future.__future_read__(address)
+
+    @overload(THIS)
+    def __eq__(self, other: QFuture.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool QFuture<T>::const_iterator::operator==(const
+      const_iterator &other) const': whether both stand at the same place
+      among the results. Two iterators of futures of different types of
+      result are never equal: C++ does not compare them at all.
+
+      Parameters
+      ----------
+
+      other : QFuture.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      mine, theirs = self.__iterator_future__, other.__iterator_future__
+      if mine.__future_tag__ != theirs.__future_tag__:
+        return False
+      #  bool const_iterator::operator==(const const_iterator &other) const
+      return self._iteratorCall('equal', other.uglySide.getAddress())
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QFuture.const_iterator) -> bool:
+      """
+      Calls Qt's 'bool QFuture<T>::const_iterator::operator!=(const
+      const_iterator &other) const', which is '!(*this == other)': on the
+      ritual of '__eq__'.
+
+      Parameters
+      ----------
+
+      other : QFuture.const_iterator
+        Passed on as a value: C++ reads it, and it stays Python's own.
+      """
+      return not self == other
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __add__(self, n: int) -> QFuture.const_iterator:
+      """
+      Gives a new iterator 'n' steps on, as C++'s 'std::next(it, n)',
+      which runs Qt's 'operator++()' 'n' times on a copy: Qt's copy
+      constructor of the iterator, then the steps. 'it + 0' is a copy of
+      the iterator. It holds the QFuture this one holds.
+
+      Parameters
+      ----------
+
+      n : int
+        How many steps on, 0 or more.
+
+      Returns
+      -------
+
+      QFuture.const_iterator
+        A new cute iterator around the one the ritual made. Python owns
+        it.
+
+      Raises
+      ------
+
+      NotImplementedError
+        'n' is below 0; see the class.
+
+      RuntimeError
+        The work ended with an exception of C++, which Qt threw again.
+      """
+      if n < 0:
+        self._iteratorStep(n)
+      #  const_iterator::const_iterator(const const_iterator &other)
+      address = self._iteratorCall('copy')
+      made = QFuture.const_iterator._cuteIterator(
+          self.__iterator_future__, address)
+      made._iteratorStep(n)
+      return made
+
+    @overload.fallback
+    def __add__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __radd__(self, n: int) -> QFuture.const_iterator:
+      """Gives a new iterator 'n' steps on, C++'s 'n + it'; see
+      '__add__'."""
+      return self + n
+
+    @overload.fallback
+    def __radd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __sub__(self, n: int) -> QFuture.const_iterator:
+      """Gives a new iterator 'n' steps back, C++'s 'it - n', which is
+      'it + (-n)': so with 'n' above 0 it raises 'NotImplementedError',
+      as the rituals written step on alone; see the class."""
+      return self + (-n)
+
+    @overload.fallback
+    def __sub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __iadd__(self, n: int) -> QFuture.const_iterator:
+      """
+      Steps this iterator 'n' times on by Qt's 'const_iterator
+      &QFuture<T>::const_iterator::operator++()', which waits for each
+      result, as C++'s 'std::advance(it, n)': C++'s '++it' is 'it += 1'.
+
+      Parameters
+      ----------
+
+      n : int
+        How many steps on, 0 or more.
+
+      Raises
+      ------
+
+      NotImplementedError
+        'n' is below 0; see the class.
+
+      RuntimeError
+        The work ended with an exception of C++, which Qt threw again.
+      """
+      self._iteratorStep(n)
+      return self
+
+    @overload.fallback
+    def __iadd__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(int)
+    def __isub__(self, n: int) -> QFuture.const_iterator:
+      """Steps this iterator 'n' times back, C++'s 'it -= n', which is
+      'it += -n': so with 'n' above 0 it raises 'NotImplementedError',
+      as the rituals written step on alone; see the class."""
+      self._iteratorStep(-n)
+      return self
+
+    @overload.fallback
+    def __isub__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    def __iter__(self) -> Iterator[Any]:
+      """Gives each result from the one the iterator stands at to the
+      last, as C++'s 'for (; it != future.end(); ++it)' reads them, on a
+      copy: the iterator itself stays where it stands. Qt waits for each
+      result as the copy steps."""
+      walker = self + 0
+      end = self.__iterator_future__.end()
+      while walker != end:
+        yield walker[0]
+        walker += 1
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -931,102 +1316,100 @@ class QFuture(CuteMixin, metaclass=MetaCute):
         "'QFuture.unwrap' has no cute function yet. Qt's 'unwrap' is only "
         "for a QFuture of a QFuture; the road is in the docstring.")
 
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QFuture<T>::begin() const': the iterator of C++ over
-    the results, a class of each QFuture<T>, which has no cute class. Python
-    reads them by 'resultAt' and 'results'.
+  def _futureIterator(self, name: str, which: str) -> Any:
+    """Gives the iterator of Qt's 'name', 'begin' or 'end', made by the
+    ritual 'ritual_cute_future_<which>_<tag>' of the type of the results.
+    Written by hand on 2026-12-14."""
+    self._futureRefuseVoid(name)
+    address = Rituals.callFrom(
+        self.__future_part__,
+        'ritual_cute_future_%s_%s' % (which, self.__future_tag__),
+        self.uglySide.getAddress(),
+    )
+    if address is None:
+      self._futureRaiseThrown(name)
+    return QFuture.const_iterator._cuteIterator(self, address)
 
-    The road, which needs files this one is not: a cute class
-    'QFuture.const_iterator', written inside QFuture as
-    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
-    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
-    without which the class cannot be made; and, as Qt's
-    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
-    each type in the ritual file of the function that gives the future, under
-    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
-    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
-    and the 'operator*', 'operator++', 'operator==' and removal of the
-    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
-    does.
+  def begin(self) -> QFuture.const_iterator:
     """
-    raise NotImplementedError(
-        "'QFuture.begin' has no cute function yet. Qt's 'begin' gives the "
-        "iterator of C++ over the results: read them by 'resultAt' and "
-        "'results'. The road is in the docstring.")
+    Calls Qt's 'const_iterator QFuture<T>::begin() const': an iterator
+    standing at the first result, after Qt waited for that result, or for
+    the end of the work; at the end, as 'end' gives it, where the work
+    ended with no result. Written by hand on 2026-12-14 (the ledger's
+    P56), on 'ritual_cute_future_begin_<tag>' in the ritual file of the
+    function that gave the future.
 
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QFuture<T>::constBegin() const': the iterator of C++
-    over the results, a class of each QFuture<T>, which has no cute class.
-    Python reads them by 'resultAt' and 'results'.
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#begin
 
-    The road, which needs files this one is not: a cute class
-    'QFuture.const_iterator', written inside QFuture as
-    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
-    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
-    without which the class cannot be made; and, as Qt's
-    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
-    each type in the ritual file of the function that gives the future, under
-    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
-    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
-    and the 'operator*', 'operator++', 'operator==' and removal of the
-    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
-    does.
-    """
-    raise NotImplementedError(
-        "'QFuture.constBegin' has no cute function yet. Qt's 'constBegin' "
-        "gives the iterator of C++ over the results: read them by "
-        "'resultAt' and 'results'. The road is in the docstring.")
+    Returns
+    -------
 
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QFuture<T>::end() const': the iterator of C++ past
-    the results, a class of each QFuture<T>, which has no cute class. Python
-    reads them by 'resultAt' and 'results'.
+    QFuture.const_iterator
+      A new cute iterator around the one the ritual made. Python owns it,
+      and it holds this QFuture.
 
-    The road, which needs files this one is not: a cute class
-    'QFuture.const_iterator', written inside QFuture as
-    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
-    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
-    without which the class cannot be made; and, as Qt's
-    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
-    each type in the ritual file of the function that gives the future, under
-    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
-    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
-    and the 'operator*', 'operator++', 'operator==' and removal of the
-    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
-    does.
-    """
-    raise NotImplementedError(
-        "'QFuture.end' has no cute function yet. Qt's 'end' gives the "
-        "iterator of C++ past the results: read them by 'resultAt' and "
-        "'results'. The road is in the docstring.")
+    Raises
+    ------
 
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QFuture<T>::constEnd() const': the iterator of C++
-    past the results, a class of each QFuture<T>, which has no cute class.
-    Python reads them by 'resultAt' and 'results'.
+    TypeError
+      This is a QFuture<void>, for which C++ declares no 'begin'.
 
-    The road, which needs files this one is not: a cute class
-    'QFuture.const_iterator', written inside QFuture as
-    'QJsonObject.iterator' is inside QJsonObject, with its line in the table
-    '__late_names__' of QtCore/__init__.py, which PackageGenerator writes,
-    without which the class cannot be made; and, as Qt's
-    'QFuture<T>::const_iterator' is a class of each QFuture<T>, rituals for
-    each type in the ritual file of the function that gives the future, under
-    its tag, as 'ritual_cute_future_result_at_<tag>' stands in QtHelp's
-    'q_help_engine_core.cpp': 'ritual_cute_future_begin_<tag>', '_end_<tag>',
-    and the 'operator*', 'operator++', 'operator==' and removal of the
-    iterator. Qt's iterator waits for each result as it steps, as 'resultAt'
-    does.
+    RuntimeError
+      The work ended with an exception of C++, which Qt throws again.
+
+    NotImplementedError
+      The ritual file of the function that gave the future has no
+      rituals of the iterator for its type yet.
     """
-    raise NotImplementedError(
-        "'QFuture.constEnd' has no cute function yet. Qt's 'constEnd' gives "
-        "the iterator of C++ past the results: read them by 'resultAt' and "
-        "'results'. The road is in the docstring.")
+    #  const_iterator QFuture<T>::begin() const
+    return self._futureIterator('begin', 'begin')
+
+  def constBegin(self) -> QFuture.const_iterator:
+    """
+    Calls Qt's 'const_iterator QFuture<T>::constBegin() const', which is
+    'begin'; see there. Written by hand on 2026-12-14 (the ledger's P56).
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#constBegin
+    """
+    #  const_iterator QFuture<T>::constBegin() const
+    return self._futureIterator('constBegin', 'begin')
+
+  def end(self) -> QFuture.const_iterator:
+    """
+    Calls Qt's 'const_iterator QFuture<T>::end() const': an iterator
+    standing past the last result, where no result is. Qt waits for
+    nothing here. Written by hand on 2026-12-14 (the ledger's P56), on
+    'ritual_cute_future_end_<tag>' in the ritual file of the function
+    that gave the future.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#end
+
+    Returns
+    -------
+
+    QFuture.const_iterator
+      A new cute iterator around the one the ritual made. Python owns it,
+      and it holds this QFuture.
+
+    Raises
+    ------
+
+    TypeError
+      This is a QFuture<void>, for which C++ declares no 'end'.
+
+    NotImplementedError
+      The ritual file of the function that gave the future has no
+      rituals of the iterator for its type yet.
+    """
+    #  const_iterator QFuture<T>::end() const
+    return self._futureIterator('end', 'end')
+
+  def constEnd(self) -> QFuture.const_iterator:
+    """
+    Calls Qt's 'const_iterator QFuture<T>::constEnd() const', which is
+    'end'; see there. Written by hand on 2026-12-14 (the ledger's P56).
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#constEnd
+    """
+    #  const_iterator QFuture<T>::constEnd() const
+    return self._futureIterator('constEnd', 'end')

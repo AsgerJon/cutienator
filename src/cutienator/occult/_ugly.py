@@ -508,8 +508,9 @@ class Ugly:
 
     RuntimeError
       A delete ritual has been set on this Ugly already, also when
-      'disown' was called since. Or the C++ object holds nothing any
-      more, after 'setEmptied': the delete ritual is set before.
+      'disown' was called since; see 'takeBack' for an object Qt hands
+      back. Or the C++ object holds nothing any more, after
+      'setEmptied': the delete ritual is set before.
     """
     if not isinstance(ritualName, str):
       raise TypeException('ritualName', ritualName, str)
@@ -519,8 +520,8 @@ class Ugly:
       raise MissingVariable(self, '__part_name__', str)
     if self.__delete_watch__ is not None:
       infoSpec = """A delete ritual has been set on the Ugly of the C++
-      object at %s already. It is set once, and after 'disown' the
-      object cannot be taken back."""
+      object at %s already. It is set once; after 'disown' the object
+      is taken back by 'takeBack' alone, where Qt hands it back."""
       raise RuntimeError(' '.join((infoSpec % hex(address)).split()))
     self.__delete_ritual__ = ritualName
     #  The removal holds the name and the address, and not this Ugly,
@@ -816,8 +817,9 @@ class Ugly:
     here on the C++ object is left as it is when this Ugly goes.
 
     The cute side calls this when it hands the address to Qt as an
-    address: Qt may keep the object, and may remove it itself. It
-    cannot be taken back. A watched QObject is from here on held by Qt,
+    address: Qt may keep the object, and may remove it itself. It is
+    taken back only where Qt hands the object back for good; see
+    'takeBack'. A watched QObject is from here on held by Qt,
     so its cute side is kept alive; see 'keepCuteSide'. On any other
     Ugly whose C++ object Python does not own it does nothing.
 
@@ -837,6 +839,63 @@ class Ugly:
     self.__delete_ritual__ = None
     if self.isWatched():
       self.keepCuteSide()
+
+  def takeBack(self, ritualName: str) -> None:
+    """
+    Tells this Ugly that Python owns its C++ object again, and which
+    ritual removes it: for an object Qt held and has handed back for
+    good, as 'QTreeWidgetItem::takeChild' gives the item it took out of
+    the tree to the caller, who removes it in C++. From here on the C++
+    object is removed when this Ugly goes, as after 'setDeleteRitual';
+    handed to Qt again, it is disowned again, by 'disown'.
+
+    The cute side calls this once the ritual that took the object out
+    of Qt's hands has run, and only where Qt's own words say the caller
+    owns what comes back: nothing here can ask Qt whether it still
+    holds an object that is no QObject. So 'disown' is taken back by
+    this alone, and 'setDeleteRitual' goes on refusing an Ugly that had
+    a delete ritual before.
+
+    On an Ugly whose C++ object Python owns it does nothing. What the
+    object stood on before 'disown' stays out of Python's removal; see
+    'standOn'.
+
+    Parameters
+    ----------
+
+    ritualName : str
+      The ritual of the destructor of the class, as 'setDeleteRitual'
+      takes it.
+
+    Raises
+    ------
+
+    TypeException
+      'ritualName' is not text.
+
+    MissingVariable
+      'setAddress' or 'setPartName' has not been called on this Ugly.
+
+    RuntimeError
+      Qt watches the C++ object: a QObject is removed by Qt, by its
+      parent or by 'deleteLater', and never by a ritual Python runs. Or
+      the C++ object holds nothing any more, after 'setEmptied'.
+    """
+    if not isinstance(ritualName, str):
+      raise TypeException('ritualName', ritualName, str)
+    self._refuseEmptied()
+    if self.isWatched():
+      infoSpec = """The C++ object at %s is a QObject Qt watches: Qt
+      removes it, by its parent or by 'deleteLater', so Python does not
+      take it back to remove it by '%s'."""
+      info = infoSpec % (hex(self.getAddress()), ritualName)
+      raise RuntimeError(' '.join(info.split()))
+    if self.isOwned():
+      return
+    #  The watch 'disown' detached is let go of: 'setDeleteRitual' makes
+    #  a new one, with a removal of its own.
+    self.__delete_watch__ = None
+    self.setDeleteRitual(ritualName)
 
   def standOn(self, other: Ugly) -> None:
     """
