@@ -12,9 +12,15 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QByteArray
+from ..QtCore import QByteArray, QList
+
+#  The cute classes this file names and is not built on. Each is brought
+#  in by the program that uses it, and a signature naming it waits until
+#  then; see 'WAIT'.
+QShaderCode = WAIT['QShaderCode']
+QShaderKey = WAIT['QShaderKey']
 
 
 class QShader(CuteMixin, metaclass=MetaCute):
@@ -34,19 +40,34 @@ class QShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   'fromSerialized', 'serialized', 'isValid', 'stage', 'setStage',
-  'detach', '__eq__' and '__ne__', and the enums 'Stage', 'Source',
+  'detach', 'availableShaders', 'shader', 'setShader', 'removeShader',
+  '__eq__' and '__ne__', and the enumerating classes 'Stage', 'Source',
   'Variant' and 'SerializedFormatVersion'. It can be made from Python,
   in 2 ways; see '__init__'.
+
+  What to expect
+  --------------
+
+  - 'availableShaders()' gives the key of every form the shader holds,
+    each a 'QShaderKey' (the language, its version, the variant), in a
+    'QList[QShaderKey]'; 'shader(key)' gives the form a key names, a
+    'QShaderCode' (the text or the bytes, and the name of the function
+    it begins at), and one that holds nothing where the shader has no
+    form of that key.
+  - 'setShader' and 'removeShader' change this QShader alone: a copy
+    made before keeps what it held.
 
   What is left out, and why
   -------------------------
 
   - Qt's 'description' and 'setDescription': a QShaderDescription, a
     class cutienator does not have yet.
-  - Qt's 'availableShaders', 'shader', 'setShader', 'removeShader' and
-    the functions of the native binding maps and shader info: each
-    gives or takes a QShaderKey or a QShaderCode, classes cutienator
-    does not have yet.
+  - Qt's 'nativeResourceBindingMap', 'setResourceBindingMap',
+    'removeResourceBindingMap', the three functions of
+    'separateToCombinedImageSamplerMappingList' and the three of
+    'nativeShaderInfo': what Qt's tool 'qsb' notes for the backends of
+    Direct3D, Metal and OpenGL about one form of a shader, in a map of
+    pairs and in two structs written inside the class; not written yet.
   """
 
   class Stage(CuteNum):
@@ -324,3 +345,87 @@ class QShader(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_cute_shader_serialized', version.value)
     return QByteArray._cuteOwning(address)
+
+  def availableShaders(self) -> QList[QShaderKey]:
+    """
+    Calls Qt's 'QList<QShaderKey> QShader::availableShaders() const':
+    the key of every form of the shader this QShader holds.
+
+    Returns
+    -------
+
+    QList[QShaderKey]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QShaderKey> QShader::availableShaders() const
+    address = self.uglySide.call('ritual_cute_shader_available_shaders')
+    from . import QShaderKey
+    return QList[QShaderKey]._cuteOwning(address)
+
+  @overload(QShaderKey)
+  def shader(self, key: QShaderKey) -> QShaderCode:
+    """
+    Calls Qt's 'QShaderCode QShader::shader(const QShaderKey &key)
+    const': the form of the shader 'key' names.
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ object, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QShaderCode
+      A new cute QShaderCode around the copy Qt gave back, which Python
+      owns. It holds nothing where the shader has no form of that key.
+    """
+    #  QShaderCode QShader::shader(const QShaderKey &key) const
+    address = self.uglySide.call(
+        'ritual_cute_shader_shader', self._valueOf(key))
+    from . import QShaderCode
+    return QShaderCode._cuteOwning(address)
+
+  @overload(QShaderKey, QShaderCode)
+  def setShader(self, key: QShaderKey, shader: QShaderCode) -> None:
+    """
+    Calls Qt's 'void QShader::setShader(const QShaderKey &key, const
+    QShaderCode &shader)': 'shader' becomes the form 'key' names, in the
+    place of the one the QShader held of that key, if any.
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: the QShader keeps a copy of the C++ object,
+      which stays Python's own.
+
+    shader : QShaderCode
+      Passed on as a value: the QShader keeps a copy of the C++ object,
+      which stays Python's own.
+    """
+    #  void QShader::setShader(const QShaderKey &key, const QShaderCode
+    #      &shader)
+    self.uglySide.call(
+        'ritual_cute_shader_set_shader', self._valueOf(key),
+        self._valueOf(shader))
+
+  @overload(QShaderKey)
+  def removeShader(self, key: QShaderKey) -> None:
+    """
+    Calls Qt's 'void QShader::removeShader(const QShaderKey &key)': the
+    QShader no longer holds the form 'key' names. Nothing happens where
+    it held none.
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ object, which stays
+      Python's own.
+    """
+    #  void QShader::removeShader(const QShaderKey &key)
+    self.uglySide.call(
+        'ritual_cute_shader_remove_shader', self._valueOf(key))

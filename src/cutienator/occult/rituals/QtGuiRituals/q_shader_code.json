@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderCode, a value class a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_code_new": ["address"],
+    "ritual_cute_shader_code_new_of": ["address", "address", "address"],
+    "ritual_cute_shader_code_copy": ["address", "address"],
+    "ritual_cute_shader_code_drop": ["nothing", "address"],
+    "ritual_cute_shader_code_shader": ["address", "address"],
+    "ritual_cute_shader_code_set_shader": ["nothing", "address", "address"],
+    "ritual_cute_shader_code_entry_point": ["address", "address"],
+    "ritual_cute_shader_code_set_entry_point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_code_equal": ["bool", "address", "address"]
+  }
+}

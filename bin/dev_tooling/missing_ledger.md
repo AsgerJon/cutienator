@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 23 classes written (2 of them structs inside QRhiGraphicsPipeline), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 26 classes written (2 of them structs inside QRhiGraphicsPipeline), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 22:00 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 22:25 on
+2026-12-14 QShaderVersion, QShaderCode and QShaderKey written, under
+P95, with the four functions of QShader that give or take them, no
+count changed; at about 22:00 on
 2026-12-14 the two structs of QRhiGraphicsPipeline and nine
 functions written, under P95, for blending, the stencil test and
 textures in an array of a shader, no count changed; late at night on
@@ -616,9 +619,19 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   in a shader (see the Log). Every function of Qt's
   QRhiGraphicsPipeline has a cute function now, save the iterators
   of C++.
+  Written 2026-12-14, at about 22:25: QShaderVersion, QShaderCode
+  and QShaderKey, value classes a program makes, with
+  'QList[QShaderKey]' and the four functions of QShader that give or
+  take them ('availableShaders', 'shader', 'setShader',
+  'removeShader'): a program sees which forms a baked shader holds
+  and reads, adds and removes one (see the Log).
   Not there yet, known so far. Inside the classes written:
-  QShaderDescription, QShaderKey and QShaderCode, which QShader
-  gives and takes; 'serializeLayoutDescription' of
+  QShaderDescription, which QShader gives and takes (what a shader
+  reads and writes; six structs inside it); the nine functions of
+  QShader for what 'qsb' notes for the backends of Direct3D, Metal
+  and OpenGL ('nativeResourceBindingMap', the
+  'separateToCombinedImageSamplerMappingList' and 'nativeShaderInfo',
+  each with its setter and its remover); 'serializeLayoutDescription' of
   QRhiShaderResourceBinding, a function template over a range of
   bindings ('QRhiShaderResourceBindings.serializedLayoutDescription'
   gives the same numbers of a set that is made); 'nativeBuffer',
@@ -1142,6 +1155,51 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, at about 22:25, on his "carry on": a program sees
+  which forms a baked shader holds. Three value classes of QtGui
+  written by hand, whole, class file and ritual file each:
+  QShaderVersion (the version of the language a form is written in;
+  10 rituals), QShaderCode (one form: its text or bytes and the name
+  of the function it begins at; 9 rituals) and QShaderKey (the name
+  of a form: language, version, variant; 17 rituals, five of them
+  those of 'QList<QShaderKey>'). 'QList[QShaderKey]' is made at the
+  end of the class file of QShaderKey, as ClassGenerator makes the
+  list of a class. Four functions of QShader, in the class file
+  written by hand earlier that day: 'availableShaders' (a
+  QList[QShaderKey]), 'shader', 'setShader', 'removeShader' (4
+  rituals).
+  Choices of mine in them, each after what cutienator already does:
+  - Qt's '<' of QShaderVersion and of QShaderKey is '__lt__', with
+    the fallback every operator has; Qt has no '<=' and no '>=', and
+    neither have the cute classes, so 'sorted' works and 'a <= b'
+    raises TypeError.
+  - Qt's 'qHash' of the three is left out, as in every cute class;
+    said in each class docstring.
+  - The code and the name of a QShaderCode are a QByteArray, as in
+    Qt; the bytes of Python are refused there, as everywhere in
+    cutienator.
+  Left out, said in the class docstring of QShader: its nine
+  functions for what 'qsb' notes for the backends of Direct3D, Metal
+  and OpenGL (a map of pairs and two structs), and 'description'.
+  Layout helpers used: `stamp.py` and `append_rituals.py` of
+  `tmp/keep/eldritch/shape/` (the banners, '__copy__' and
+  '__deepcopy__'; the four rituals appended to `q_shader.cpp`). The
+  three class files and ritual files are typed by hand
+  (`tmp/keep/eldritch/shader/new/` holds the class files before the
+  banners). Nothing went through ClassGenerator, RitualGenerator or
+  DependencyTree.
+  Summon of QtGui on his PC, one core: OK (269 ritual files, nothing
+  left out, 14 seconds); 40 rituals more than before, none fewer.
+  Keep check "same text True" for the four class files.
+  `tests/test_ledger_eldritch_shader_forms.py` (10 tests), on a
+  shader 'qsb' baked: its one key is SPIR-V of version 100, and the
+  bytes of that form begin as SPIR-V does; a form added goes through
+  'serialized' and 'fromSerialized' and comes back. The suite: 195 of
+  195 test files pass (54 skip something), 6m51s. The five example
+  checks pass.
+  NOT checked: a shader baked with more than one form (the test adds
+  the second itself); macOS and Windows have compiled none of these
+  ritual files.
 - 2026-12-14, at about 22:00, on his "carry on" after a compaction:
   a program blends what it draws and uses the stencil test. The two
   structs Qt writes inside QRhiGraphicsPipeline written by hand:

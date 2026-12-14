@@ -84,6 +84,9 @@ __all__ = (
     'QRhiViewport',
     'QRhiScissor',
     'QShader',
+    'QShaderVersion',
+    'QShaderCode',
+    'QShaderKey',
     'QRhiShaderStage',
     'QRhiVertexInputBinding',
     'QRhiVertexInputAttribute',
@@ -327,6 +330,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_viewport import QRhiViewport
   from ._q_rhi_scissor import QRhiScissor
   from ._q_shader import QShader
+  from ._q_shader_version import QShaderVersion
+  from ._q_shader_code import QShaderCode
+  from ._q_shader_key import QShaderKey
   from ._q_rhi_shader_stage import QRhiShaderStage
   from ._q_rhi_vertex_input_binding import QRhiVertexInputBinding
   from ._q_rhi_vertex_input_attribute import QRhiVertexInputAttribute
@@ -576,6 +582,9 @@ else:
       'QRhiViewport': '_q_rhi_viewport',
       'QRhiScissor': '_q_rhi_scissor',
       'QShader': '_q_shader',
+      'QShaderVersion': '_q_shader_version',
+      'QShaderCode': '_q_shader_code',
+      'QShaderKey': '_q_shader_key',
       'QRhiShaderStage': '_q_rhi_shader_stage',
       'QRhiVertexInputBinding': '_q_rhi_vertex_input_binding',
       'QRhiVertexInputAttribute': '_q_rhi_vertex_input_attribute',

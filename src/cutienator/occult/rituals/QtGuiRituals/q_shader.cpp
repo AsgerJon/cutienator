@@ -66,3 +66,36 @@ extern "C" Q_DECL_EXPORT
 bool ritual_cute_shader_equal(const QShader *a, const QShader *b) {
   return *a == *b;
 }
+
+//  QList<QShaderKey> QShader::availableShaders() const
+extern "C" Q_DECL_EXPORT
+QList<QShaderKey> *ritual_cute_shader_available_shaders(
+    const QShader *self) {
+  return new QList<QShaderKey>(self->availableShaders());
+}
+
+//  QShaderCode QShader::shader(const QShaderKey &key) const
+extern "C" Q_DECL_EXPORT
+QShaderCode *ritual_cute_shader_shader(
+    const QShader *self,
+    const QShaderKey *key) {
+  return new QShaderCode(self->shader(*key));
+}
+
+//  void QShader::setShader(const QShaderKey &key, const QShaderCode
+//      &shader)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_set_shader(
+    QShader *self,
+    const QShaderKey *key,
+    const QShaderCode *shader) {
+  self->setShader(*key, *shader);
+}
+
+//  void QShader::removeShader(const QShaderKey &key)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_remove_shader(
+    QShader *self,
+    const QShaderKey *key) {
+  self->removeShader(*key);
+}

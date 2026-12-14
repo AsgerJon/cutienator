@@ -13,6 +13,12 @@
     "ritual_cute_shader_set_stage": ["nothing", "address", "int"],
     "ritual_cute_shader_serialized": ["address", "address", "int"],
     "ritual_cute_shader_from_serialized": ["address", "address"],
-    "ritual_cute_shader_equal": ["bool", "address", "address"]
+    "ritual_cute_shader_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_available_shaders": ["address", "address"],
+    "ritual_cute_shader_shader": ["address", "address", "address"],
+    "ritual_cute_shader_set_shader": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_shader_remove_shader": ["nothing", "address", "address"]
   }
 }

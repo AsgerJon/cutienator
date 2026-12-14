@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderVersion, a value class a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_version_new": ["address"],
+    "ritual_cute_shader_version_new_of": ["address", "int", "int"],
+    "ritual_cute_shader_version_copy": ["address", "address"],
+    "ritual_cute_shader_version_drop": ["nothing", "address"],
+    "ritual_cute_shader_version_version": ["int", "address"],
+    "ritual_cute_shader_version_set_version": ["nothing", "address", "int"],
+    "ritual_cute_shader_version_flags": ["int", "address"],
+    "ritual_cute_shader_version_set_flags": ["nothing", "address", "int"],
+    "ritual_cute_shader_version_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_version_less": ["bool", "address", "address"]
+  }
+}

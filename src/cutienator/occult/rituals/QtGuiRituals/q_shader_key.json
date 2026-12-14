@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderKey, a value class a program makes, and of the list of",
+    "them; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_key_new": ["address"],
+    "ritual_cute_shader_key_new_of": ["address", "int", "address", "int"],
+    "ritual_cute_shader_key_copy": ["address", "address"],
+    "ritual_cute_shader_key_drop": ["nothing", "address"],
+    "ritual_cute_shader_key_source": ["int", "address"],
+    "ritual_cute_shader_key_set_source": ["nothing", "address", "int"],
+    "ritual_cute_shader_key_source_version": ["address", "address"],
+    "ritual_cute_shader_key_set_source_version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_key_source_variant": ["int", "address"],
+    "ritual_cute_shader_key_set_source_variant": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_key_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_key_less": ["bool", "address", "address"],
+    "ritual_cute_shader_key_list_make": ["address"],
+    "ritual_cute_shader_key_list_add": ["nothing", "address", "address"],
+    "ritual_cute_shader_key_list_size": ["long long", "address"],
+    "ritual_cute_shader_key_list_at": ["address", "address", "long long"],
+    "ritual_cute_shader_key_list_drop": ["nothing", "address"]
+  }
+}
