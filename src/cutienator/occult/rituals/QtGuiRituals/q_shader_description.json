@@ -1,0 +1,58 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderDescription, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_description_new": ["address"],
+    "ritual_cute_shader_description_copy": ["address", "address"],
+    "ritual_cute_shader_description_drop": ["nothing", "address"],
+    "ritual_cute_shader_description_detach": ["nothing", "address"],
+    "ritual_cute_shader_description_is_valid": ["bool", "address"],
+    "ritual_cute_shader_description_serialize": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_shader_description_to_json": ["address", "address"],
+    "ritual_cute_shader_description_deserialize": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_shader_description_input_variables": ["address", "address"],
+    "ritual_cute_shader_description_output_variables": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_description_uniform_blocks": ["address", "address"],
+    "ritual_cute_shader_description_push_constant_blocks": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_description_storage_blocks": ["address", "address"],
+    "ritual_cute_shader_description_combined_image_samplers": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_description_separate_images": ["address", "address"],
+    "ritual_cute_shader_description_separate_samplers": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_description_storage_images": ["address", "address"],
+    "ritual_cute_shader_description_input_builtin_variables": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_description_output_builtin_variables": [
+      "address", "address"
+    ],
+    "ritual_cute_shader_description_compute_shader_local_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_description_tessellation_output_vertex_count": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_shader_description_tessellation_mode": ["int", "address"],
+    "ritual_cute_shader_description_tessellation_winding_order": [
+      "int", "address"
+    ],
+    "ritual_cute_shader_description_tessellation_partitioning": [
+      "int", "address"
+    ],
+    "ritual_cute_shader_description_equal": ["bool", "address", "address"]
+  }
+}

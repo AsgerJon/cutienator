@@ -19,6 +19,8 @@
     "ritual_cute_shader_set_shader": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_cute_shader_remove_shader": ["nothing", "address", "address"]
+    "ritual_cute_shader_remove_shader": ["nothing", "address", "address"],
+    "ritual_cute_shader_description": ["address", "address"],
+    "ritual_cute_shader_set_description": ["nothing", "address", "address"]
   }
 }

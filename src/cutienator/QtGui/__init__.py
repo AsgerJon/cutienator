@@ -87,6 +87,7 @@ __all__ = (
     'QShaderVersion',
     'QShaderCode',
     'QShaderKey',
+    'QShaderDescription',
     'QRhiShaderStage',
     'QRhiVertexInputBinding',
     'QRhiVertexInputAttribute',
@@ -333,6 +334,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_shader_version import QShaderVersion
   from ._q_shader_code import QShaderCode
   from ._q_shader_key import QShaderKey
+  from ._q_shader_description import QShaderDescription
   from ._q_rhi_shader_stage import QRhiShaderStage
   from ._q_rhi_vertex_input_binding import QRhiVertexInputBinding
   from ._q_rhi_vertex_input_attribute import QRhiVertexInputAttribute
@@ -585,6 +587,7 @@ else:
       'QShaderVersion': '_q_shader_version',
       'QShaderCode': '_q_shader_code',
       'QShaderKey': '_q_shader_key',
+      'QShaderDescription': '_q_shader_description',
       'QRhiShaderStage': '_q_rhi_shader_stage',
       'QRhiVertexInputBinding': '_q_rhi_vertex_input_binding',
       'QRhiVertexInputAttribute': '_q_rhi_vertex_input_attribute',
@@ -810,6 +813,24 @@ else:
       ('_q_rhi_graphics_pipeline',
        'QRhiGraphicsPipeline.TargetBlend'):
           'QRhiGraphicsPipeline.TargetBlend',
+      ('_q_shader_description',
+       'QShaderDescription.BlockVariable'):
+          'QShaderDescription.BlockVariable',
+      ('_q_shader_description',
+       'QShaderDescription.BuiltinVariable'):
+          'QShaderDescription.BuiltinVariable',
+      ('_q_shader_description',
+       'QShaderDescription.InOutVariable'):
+          'QShaderDescription.InOutVariable',
+      ('_q_shader_description',
+       'QShaderDescription.PushConstantBlock'):
+          'QShaderDescription.PushConstantBlock',
+      ('_q_shader_description',
+       'QShaderDescription.StorageBlock'):
+          'QShaderDescription.StorageBlock',
+      ('_q_shader_description',
+       'QShaderDescription.UniformBlock'):
+          'QShaderDescription.UniformBlock',
       ('_q_text_block', 'QTextBlock.iterator'): 'QTextBlock.iterator',
       ('_q_text_frame', 'QTextFrame.iterator'): 'QTextFrame.iterator',
       ('_q_text_layout',

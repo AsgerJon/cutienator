@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderDescription::BuiltinVariable, a struct of data",
+    "members a program makes, and of the list of them; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_builtin_var_new": ["address"],
+    "ritual_cute_shader_builtin_var_copy": ["address", "address"],
+    "ritual_cute_shader_builtin_var_drop": ["nothing", "address"],
+    "ritual_cute_shader_builtin_var_type": ["int", "address"],
+    "ritual_cute_shader_builtin_var_set_type": ["nothing", "address", "int"],
+    "ritual_cute_shader_builtin_var_var_type": ["int", "address"],
+    "ritual_cute_shader_builtin_var_set_var_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_builtin_var_array_dims": ["address", "address"],
+    "ritual_cute_shader_builtin_var_set_array_dims": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_builtin_var_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_builtin_var_list_make": ["address"],
+    "ritual_cute_shader_builtin_var_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_builtin_var_list_size": ["long long", "address"],
+    "ritual_cute_shader_builtin_var_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_shader_builtin_var_list_drop": ["nothing", "address"]
+  }
+}

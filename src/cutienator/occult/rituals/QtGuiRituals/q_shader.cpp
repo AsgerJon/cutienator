@@ -99,3 +99,17 @@ void ritual_cute_shader_remove_shader(
     const QShaderKey *key) {
   self->removeShader(*key);
 }
+
+//  QShaderDescription QShader::description() const
+extern "C" Q_DECL_EXPORT
+QShaderDescription *ritual_cute_shader_description(const QShader *self) {
+  return new QShaderDescription(self->description());
+}
+
+//  void QShader::setDescription(const QShaderDescription &desc)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_set_description(
+    QShader *self,
+    const QShaderDescription *desc) {
+  self->setDescription(*desc);
+}

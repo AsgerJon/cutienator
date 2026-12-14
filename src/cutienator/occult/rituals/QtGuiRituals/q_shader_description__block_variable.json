@@ -1,0 +1,53 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderDescription::BlockVariable, a struct of data members",
+    "a program makes, and of the list of them; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_block_var_new": ["address"],
+    "ritual_cute_shader_block_var_copy": ["address", "address"],
+    "ritual_cute_shader_block_var_drop": ["nothing", "address"],
+    "ritual_cute_shader_block_var_name": ["address", "address"],
+    "ritual_cute_shader_block_var_set_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_block_var_type": ["int", "address"],
+    "ritual_cute_shader_block_var_set_type": ["nothing", "address", "int"],
+    "ritual_cute_shader_block_var_offset": ["int", "address"],
+    "ritual_cute_shader_block_var_set_offset": ["nothing", "address", "int"],
+    "ritual_cute_shader_block_var_size": ["int", "address"],
+    "ritual_cute_shader_block_var_set_size": ["nothing", "address", "int"],
+    "ritual_cute_shader_block_var_array_dims": ["address", "address"],
+    "ritual_cute_shader_block_var_set_array_dims": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_block_var_array_stride": ["int", "address"],
+    "ritual_cute_shader_block_var_set_array_stride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_block_var_matrix_stride": ["int", "address"],
+    "ritual_cute_shader_block_var_set_matrix_stride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_block_var_matrix_is_row_major": ["bool", "address"],
+    "ritual_cute_shader_block_var_set_matrix_is_row_major": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_shader_block_var_struct_members": ["address", "address"],
+    "ritual_cute_shader_block_var_set_struct_members": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_block_var_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_block_var_list_make": ["address"],
+    "ritual_cute_shader_block_var_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_block_var_list_size": ["long long", "address"],
+    "ritual_cute_shader_block_var_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_shader_block_var_list_drop": ["nothing", "address"]
+  }
+}

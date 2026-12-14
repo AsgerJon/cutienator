@@ -1,0 +1,56 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderDescription::StorageBlock, a struct of data members a",
+    "program makes, and of the list of them; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_storage_block_new": ["address"],
+    "ritual_cute_shader_storage_block_copy": ["address", "address"],
+    "ritual_cute_shader_storage_block_drop": ["nothing", "address"],
+    "ritual_cute_shader_storage_block_block_name": ["address", "address"],
+    "ritual_cute_shader_storage_block_set_block_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_storage_block_instance_name": ["address", "address"],
+    "ritual_cute_shader_storage_block_set_instance_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_storage_block_known_size": ["int", "address"],
+    "ritual_cute_shader_storage_block_set_known_size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_storage_block_binding": ["int", "address"],
+    "ritual_cute_shader_storage_block_set_binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_storage_block_descriptor_set": ["int", "address"],
+    "ritual_cute_shader_storage_block_set_descriptor_set": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_storage_block_members": ["address", "address"],
+    "ritual_cute_shader_storage_block_set_members": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_storage_block_runtime_array_stride": [
+      "int", "address"
+    ],
+    "ritual_cute_shader_storage_block_set_runtime_array_stride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_storage_block_qualifier_flags": ["int", "address"],
+    "ritual_cute_shader_storage_block_set_qualifier_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_storage_block_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_storage_block_list_make": ["address"],
+    "ritual_cute_shader_storage_block_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_storage_block_list_size": ["long long", "address"],
+    "ritual_cute_shader_storage_block_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_shader_storage_block_list_drop": ["nothing", "address"]
+  }
+}

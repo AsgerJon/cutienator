@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QShaderDescription::PushConstantBlock, a struct of data",
+    "members a program makes, and of the list of them; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_push_block_new": ["address"],
+    "ritual_cute_shader_push_block_copy": ["address", "address"],
+    "ritual_cute_shader_push_block_drop": ["nothing", "address"],
+    "ritual_cute_shader_push_block_name": ["address", "address"],
+    "ritual_cute_shader_push_block_set_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_push_block_size": ["int", "address"],
+    "ritual_cute_shader_push_block_set_size": ["nothing", "address", "int"],
+    "ritual_cute_shader_push_block_members": ["address", "address"],
+    "ritual_cute_shader_push_block_set_members": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_push_block_equal": ["bool", "address", "address"],
+    "ritual_cute_shader_push_block_list_make": ["address"],
+    "ritual_cute_shader_push_block_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_push_block_list_size": ["long long", "address"],
+    "ritual_cute_shader_push_block_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_shader_push_block_list_drop": ["nothing", "address"]
+  }
+}

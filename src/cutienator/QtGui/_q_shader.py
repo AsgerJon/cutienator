@@ -20,6 +20,7 @@ from ..QtCore import QByteArray, QList
 #  in by the program that uses it, and a signature naming it waits until
 #  then; see 'WAIT'.
 QShaderCode = WAIT['QShaderCode']
+QShaderDescription = WAIT['QShaderDescription']
 QShaderKey = WAIT['QShaderKey']
 
 
@@ -40,10 +41,11 @@ class QShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   'fromSerialized', 'serialized', 'isValid', 'stage', 'setStage',
-  'detach', 'availableShaders', 'shader', 'setShader', 'removeShader',
-  '__eq__' and '__ne__', and the enumerating classes 'Stage', 'Source',
-  'Variant' and 'SerializedFormatVersion'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'description', 'setDescription', 'detach', 'availableShaders',
+  'shader', 'setShader', 'removeShader', '__eq__' and '__ne__', and the
+  enumerating classes 'Stage', 'Source', 'Variant' and
+  'SerializedFormatVersion'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What to expect
   --------------
@@ -56,12 +58,14 @@ class QShader(CuteMixin, metaclass=MetaCute):
     form of that key.
   - 'setShader' and 'removeShader' change this QShader alone: a copy
     made before keeps what it held.
+  - 'description()' gives what the shader reads and writes, a
+    'QShaderDescription': its inputs and outputs, its blocks of
+    uniforms, its samplers. It is a copy: nothing changes in the
+    QShader until one is handed to 'setDescription'.
 
   What is left out, and why
   -------------------------
 
-  - Qt's 'description' and 'setDescription': a QShaderDescription, a
-    class cutienator does not have yet.
   - Qt's 'nativeResourceBindingMap', 'setResourceBindingMap',
     'removeResourceBindingMap', the three functions of
     'separateToCombinedImageSamplerMappingList' and the three of
@@ -186,6 +190,23 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  Stage QShader::stage() const
     return QShader.Stage(self.uglySide.call('ritual_cute_shader_stage'))
 
+  def description(self) -> QShaderDescription:
+    """
+    Calls Qt's 'QShaderDescription QShader::description() const': what
+    the shader reads and writes, as Qt's tool 'qsb' noted it.
+
+    Returns
+    -------
+
+    QShaderDescription
+      A new cute QShaderDescription around the copy Qt gave back, which
+      Python owns. It is not valid where the QShader is not.
+    """
+    #  QShaderDescription QShader::description() const
+    address = self.uglySide.call('ritual_cute_shader_description')
+    from . import QShaderDescription
+    return QShaderDescription._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +216,23 @@ class QShader(CuteMixin, metaclass=MetaCute):
     """Calls Qt's 'void QShader::setStage(Stage stage)'."""
     #  void QShader::setStage(Stage stage)
     self.uglySide.call('ritual_cute_shader_set_stage', stage.value)
+
+  @overload(QShaderDescription)
+  def setDescription(self, desc: QShaderDescription) -> None:
+    """
+    Calls Qt's 'void QShader::setDescription(const QShaderDescription
+    &desc)': 'desc' becomes what the QShader says it reads and writes.
+
+    Parameters
+    ----------
+
+    desc : QShaderDescription
+      Passed on as a value: the QShader keeps a copy of the C++ object,
+      which stays Python's own.
+    """
+    #  void QShader::setDescription(const QShaderDescription &desc)
+    self.uglySide.call(
+        'ritual_cute_shader_set_description', self._valueOf(desc))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 26 classes written (2 of them structs inside QRhiGraphicsPipeline), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 33 classes written (8 of them structs inside QRhiGraphicsPipeline and QShaderDescription), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 22:25 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 23:00 on
+2026-12-14 QShaderDescription written, under P95, with the six structs
+inside it and 'description' and 'setDescription' of QShader, no count
+changed; at about 22:25 on
 2026-12-14 QShaderVersion, QShaderCode and QShaderKey written, under
 P95, with the four functions of QShader that give or take them, no
 count changed; at about 22:00 on
@@ -625,9 +628,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   take them ('availableShaders', 'shader', 'setShader',
   'removeShader'): a program sees which forms a baked shader holds
   and reads, adds and removes one (see the Log).
-  Not there yet, known so far. Inside the classes written:
-  QShaderDescription, which QShader gives and takes (what a shader
-  reads and writes; six structs inside it); the nine functions of
+  Written 2026-12-14, at about 23:00: QShaderDescription, a value
+  class a program makes, with its eight enumerating classes and the
+  six structs Qt writes inside it ('BlockVariable', 'InOutVariable',
+  'UniformBlock', 'PushConstantBlock', 'StorageBlock',
+  'BuiltinVariable'), each a class inside the cute class with the
+  list of them; and 'description' and 'setDescription' of QShader: a
+  program reads what a baked shader reads and writes (see the Log).
+  Not there yet, known so far. Inside the classes written: the nine
+  functions of
   QShader for what 'qsb' notes for the backends of Direct3D, Metal
   and OpenGL ('nativeResourceBindingMap', the
   'separateToCombinedImageSamplerMappingList' and 'nativeShaderInfo',
@@ -645,6 +654,11 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QQuickWindow.swapChain'; QRhiTextureRenderTarget and its
   description, with 'QRhi.beginOffscreenFrame', for drawing into a
   texture without a window; QRhiComputePipeline, QRhiNativeHandles;
+  QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
+  2026-12-14 searching Qt's headers for QShaderVersion and
+  QShaderDescription: a class a program makes, which bakes a QShader
+  of a shader's source while the program runs; the cute package
+  QtShaderTools holds no class);
   the parameters of the backends that draw (QRhiGles2InitParams and
   its like); QPlatformScreen. And the
   18 classes the class files call "kept out of Qt's public API" (12
@@ -1155,6 +1169,76 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, at about 23:00, on his "carry on" after a compaction:
+  a program reads what a baked shader reads and writes.
+  QShaderDescription of QtGui written by hand, whole, class file and
+  ritual file (25 rituals): 'isValid', 'toJson', 'serialize',
+  'deserialize', 'detach', Qt's '==', the eleven functions that give
+  a list ('inputVariables', 'outputVariables', 'uniformBlocks',
+  'pushConstantBlocks', 'storageBlocks', 'combinedImageSamplers',
+  'separateImages', 'separateSamplers', 'storageImages',
+  'inputBuiltinVariables', 'outputBuiltinVariables'),
+  'computeShaderLocalSize' and the four functions of tessellation;
+  its eight enumerating classes (158 members, each number held
+  against Qt's header by the compiler). The six structs Qt writes
+  inside it, each a value class inside the cute class with Qt's data
+  members as attributes (39 in all), Qt's '==', and the list of
+  them, a ritual file each: 'BlockVariable' (27 rituals),
+  'InOutVariable' (29), 'UniformBlock' (21), 'PushConstantBlock'
+  (15), 'StorageBlock' (25), 'BuiltinVariable' (15). 'description'
+  and 'setDescription' of QShader (2 rituals). Every function Qt's
+  QShaderDescription has is there.
+  Choices of mine in them, each after what cutienator already does:
+  - A data member that is a class of Qt (a QByteArray, a QList) is
+    read in place, as ClassGenerator writes such a member
+    ('QVulkanExtension.name'): what the attribute gives stands for
+    the member itself and keeps the struct alive; writing it hands
+    Qt a copy, and a list of Python is taken where it is a list.
+  - A name is a QByteArray, as in Qt; the bytes and the str of Python
+    are refused there with TypeException, as everywhere in
+    cutienator.
+  - 'computeShaderLocalSize' gives a tuple of three numbers, as
+    'viewport' and 'scissor' of the QRhiViewport and QRhiScissor
+    written by hand that day give a tuple. The by_hand lines of
+    2026-12-06 for the three say "a Python list": they speak of the
+    class files of that time, which went out on 2026-12-08. Not put
+    to him as a question; named in the report.
+  - 'serialize' and 'deserialize' take the number of the form of the
+    bytes as an int, as Qt does; Qt's public headers name no member
+    for it (9 is what Qt 6.12 writes).
+  - Qt has no function that puts a struct into a description, so
+    what a program makes of the six structs goes into no shader; they
+    are made and set all the same, as in C++.
+  Found on the way: the by_hand lines of 2026-12-06 named above; and
+  QShaderBaker of QtShaderTools, a class a program makes that
+  cutienator does not have (in the entry of P95).
+  Layout helpers used, in `tmp/keep/eldritch/description/`:
+  `description_tables.py` (the six structs and their data members,
+  typed by hand from Qt's header), `description_rituals.py` (lays
+  out the seven ritual files and sigil files from it),
+  `description_classes.py` (the class file: the texts by hand, a
+  getter and a setter for each data member and the eleven list
+  functions laid out from the table), `description_package.py` (the
+  edits of the package and of QShader's class file);
+  `append_rituals.py` for the two rituals of QShader. Nothing went
+  through ClassGenerator, RitualGenerator or DependencyTree.
+  Summon of QtGui on his PC, one core: OK (276 ritual files, nothing
+  left out, 17 seconds); 159 rituals more than before, none fewer.
+  Keep check "same text True" for the two class files.
+  `tests/test_ledger_eldritch_shader_description.py` (19 tests), on
+  six shaders 'qsb' baked for it (a vertex shader with a block of
+  uniforms that holds a matrix, an array and a struct; a fragment
+  shader with a sampler and with a texture and a sampler apart; a
+  compute shader with a storage block and an image; the two
+  tessellation shaders; a fragment shader with push constants): each
+  of the eleven lists is read with real content at least once, a
+  description goes through 'serialize' and 'deserialize' and comes
+  back equal, every one of the 39 data members is read, written and
+  refused a value of another type. The suite: 196 of 196 test files pass (54 skip something), 7m40s with the example checks beside it. The five example
+  checks pass.
+  NOT checked: macOS and Windows have compiled none of these ritual
+  files; no shader of the test has run on a graphics card; a
+  description of a shader baked by another version of Qt.
 - 2026-12-14, at about 22:25, on his "carry on": a program sees
   which forms a baked shader holds. Three value classes of QtGui
   written by hand, whole, class file and ritual file each:
