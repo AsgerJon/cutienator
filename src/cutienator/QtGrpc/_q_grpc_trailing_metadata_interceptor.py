@@ -202,9 +202,31 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
       is in Qt's map as the function returns, and Qt goes on with that.
       Keep a copy, as 'QMultiHash[QByteArray, QByteArray](
       metadata.items())', of what is to outlive the call.
+
+    Called on an object Qt made of a class of its own, it calls Qt's,
+    which that class writes in C++.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QGrpcTrailingMetadataInterceptor, as
+      'super().onTrailingMetadata(...)': Qt has no
+      'onTrailingMetadata' of its own to run.
     """
-    #  Written by hand on 2026-12-13.
-    infoSpec = """cutienator has no call to Qt's 'onTrailingMetadata'
-    written yet, for an object Qt made, and '%s' has none of Python's."""
-    info = infoSpec % type(self).__name__
-    raise NotImplementedError(' '.join(info.split()))
+    #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
+    #  for an interceptor Qt made of a class of its own. Qt is handed the
+    #  C++ objects behind 'context' and 'metadata', and may change both;
+    #  it keeps neither, so both stay Python's own.
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QGrpcTrailingMetadataInterceptor has no
+      'onTrailingMetadata' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN32QGrpcTrailingMetadataInterceptor18onTrailingMetadataE'
+        'R24QGrpcInterceptionContextR10QMultiHashI10QByteArrayS3_E',
+        self._valueOf(context), self._valueOf(metadata),
+    )

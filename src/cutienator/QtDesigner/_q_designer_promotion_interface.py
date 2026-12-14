@@ -474,12 +474,34 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       The list Qt is handed, Qt's 'PromotedClasses'. A list or tuple of
       PromotedClass is made into one; anything else is refused with
       'TypeError' where Qt calls the function.
+
+    Called on an object Qt made of a class of its own, it calls Qt's,
+    which that class writes in C++.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerPromotionInterface, as 'super().promotedClasses(...)': Qt has
+      no 'promotedClasses' of its own to run.
     """
-    #  Written by hand on 2026-12-13.
-    infoSpec = """cutienator has no call to Qt's 'promotedClasses'
-    written yet, for an object Qt made, and '%s' has none of Python's."""
-    info = infoSpec % type(self).__name__
-    raise NotImplementedError(' '.join(info.split()))
+    #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
+    #  for an object Qt made of a class of its own, in the shape of
+    #  'promotionBaseClasses' below. The list is a copy the ritual made
+    #  for Python, which Python removes.
+    #  PromotedClasses QDesignerPromotionInterface::promotedClasses() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerPromotionInterface has no
+      'promotedClasses' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK27QDesignerPromotionInterface15promotedClassesEv',
+    )
+    return QList[QDesignerPromotionInterface.PromotedClass]._cuteOwning(
+        address)
 
   @AbstractCute
   def referencedPromotedClassNames(self) -> QSet[str]:

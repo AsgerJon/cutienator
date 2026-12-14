@@ -1281,12 +1281,33 @@ class QIODevice(QObject, QIODeviceBase):
       The number of bytes read, 0 at the end of the data, or -1 for an
       error. A number C++ cannot hold in a 'qint64' is refused with
       'OverflowError', anything else than an 'int' with 'TypeError'.
+
+    Called on a device Qt made of a class of its own, it calls Qt's, which
+    that class writes in C++: 'data' is then memory Qt writes, a writable
+    object with the buffer protocol holding 'maxlen' bytes or more, as a
+    bytearray.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QIODevice, as
+      'super().readData(data, maxlen)': Qt has no 'readData' of its own to
+      run.
     """
-    #  Written by hand on 2026-12-13.
-    infoSpec = """cutienator has no call to Qt's 'readData' written
-    yet, for an object Qt made, and '%s' has none of Python's."""
-    info = infoSpec % type(self).__name__
-    raise NotImplementedError(' '.join(info.split()))
+    #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
+    #  for a device Qt made of a class of its own, in the shape
+    #  ClassGenerator writes for QBuffer.readData.
+    #  qint64 QIODevice::readData(char *data, qint64 maxlen)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QIODevice has no 'readData' of its own: it is an
+      abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN9QIODevice8readDataEPcx', data[0], maxlen,
+    )
 
   @overload(object, int)
   def readLineData(self, data: object, maxlen: int) -> int:

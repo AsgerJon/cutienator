@@ -4,7 +4,9 @@ QStandardPaths binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstandardpaths.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstandardpaths.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '__doc__', written by hand on 2026-12-14 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,8 +34,10 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QStandardPaths that has a ritual and that Python can
   call so far, 8 names in all: 'writableLocation', 'standardLocations',
   'locate', 'locateAll', 'displayName', 'findExecutable',
-  'setTestModeEnabled', 'isTestModeEnabled'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setTestModeEnabled', 'isTestModeEnabled'. Each is called on the class,
+  as 'QStandardPaths.writableLocation(location)'. It cannot be made from
+  Python: Qt declares its constructor private, so nobody makes one, in C++
+  either; see '__init__'. Written by hand.
 
   What has no ritual
   ------------------
@@ -43,16 +47,13 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QStandardPaths is created at the first use, not by
-    'QStandardPaths(...)': Python never removes it, and what its destructor
-    undoes would last for good. Qt reads what it was handed as that is at the
-    first use.
+  - 'QStandardPaths(...)' raises 'TypeError', whatever it is given: there
+    is no C++ QStandardPaths, and nothing to make one of.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QStandardPaths.
   """
 
   #  The enums Qt writes inside QStandardPaths, each a class in here as in
@@ -387,25 +388,28 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(THIS)
-  def __init__(self, other: QStandardPaths) -> None:
+  def __init__(self, *args: object, **kwargs: object) -> None:
     """
-    Notes what was given, for Qt's 'QStandardPaths::QStandardPaths(const
-    QStandardPaths &other)', which is called at the first use.
+    Refuses to make a QStandardPaths. Written by hand on 2026-12-14 (the
+    ledger's P2). Qt declares the constructor and the destructor of the
+    class private and writes neither, "prevent construction" in its own
+    words: the class is a name for its functions, which are called on it.
+    C++ still writes a copy constructor for it, 'QStandardPaths(const
+    QStandardPaths &other)', which was the one '__init__' here, on a ritual
+    no ritual file has: there is no QStandardPaths to copy.
 
-    Qt's own words: https://doc.qt.io/qt-6/qstandardpaths.html#QStandardPaths
+    Qt's own words: https://doc.qt.io/qt-6/qstandardpaths.html
 
-    Parameters
-    ----------
+    Raises
+    ------
 
-    other : QStandardPaths
-      Passed on as a value: Qt reads the C++ QStandardPaths, which stays
-      Python's own.
+    TypeError
+      Always.
     """
-    #  QStandardPaths::QStandardPaths(const QStandardPaths &other)
-    self._noteCreation(QStandardPaths, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QStandardPathsC1ERKS_', self._valueOf(other),
-    ))
+    infoSpec = """A QStandardPaths cannot be made: Qt declares its
+    constructor private. Its functions are called on the class, as
+    'QStandardPaths.writableLocation(location)'."""
+    raise TypeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

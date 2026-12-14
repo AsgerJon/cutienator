@@ -2597,12 +2597,37 @@ class QDesignerFormWindowInterface(QWidget):
       The list Qt is to hold: 'widgets' itself, another 'QList[QWidget]',
       or a list or tuple of QWidget, which the list is made of. Qt copies
       it into its own.
+
+    Called on an object Qt made of a class of its own, it calls Qt's,
+    which that class writes in C++: Qt simplifies
+    'widgets' in place, and the same list is given back.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowInterface, as
+      'super().simplifySelection(...)': Qt has no
+      'simplifySelection' of its own to run.
     """
-    #  Written by hand on 2026-12-13.
-    infoSpec = """cutienator has no call to Qt's 'simplifySelection'
-    written yet, for an object Qt made, and '%s' has none of Python's."""
-    info = infoSpec % type(self).__name__
-    raise NotImplementedError(' '.join(info.split()))
+    #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
+    #  for a form window Qt made of a class of its own. Qt is handed the
+    #  C++ list behind 'widgets' and changes it in place.
+    #  void QDesignerFormWindowInterface::simplifySelection(QList<QWidget
+    #  *> *widgets) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowInterface has no
+      'simplifySelection' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZNK28QDesignerFormWindowInterface17simplifySelectionEP5QLis'
+        'tIP7QWidgetE',
+        self._valueOf(widgets),
+    )
+    return widgets
 
   @AbstractCute
   def emitSelectionChanged(self) -> None:

@@ -256,12 +256,37 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
         What the file holds, which Qt compiles, as a QByteArray: anything
         else, 'bytes' among it, is refused with TypeError where Python
         called Qt, so 'QByteArray(data)' is given in its place.
+
+      Called on a loader Qt made, as 'compiler.loader()' gives Qt's own, it
+      calls Qt's, which reads the file: what it could not read is added to
+      'errors', and the QByteArray it gives is a copy the ritual made for
+      Python.
+
+      Raises
+      ------
+
+      NotImplementedError
+        Called on an object of a class of a program built on
+        QScxmlCompiler.Loader, as 'super().load(...)': Qt has no 'load' of
+        its own to run.
       """
-      #  Written by hand on 2026-12-13.
-      infoSpec = """cutienator has no call to Qt's 'load' written
-      yet, for an object Qt made, and '%s' has none of Python's."""
-      info = infoSpec % type(self).__name__
-      raise NotImplementedError(' '.join(info.split()))
+      #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
+      #  for a loader Qt made of a class of its own. Qt is handed the C++
+      #  list behind 'errors', or no address for None.
+      #  QByteArray QScxmlCompiler::Loader::load(const QString &name, const
+      #  QString &baseDir, QStringList *errors)
+      if self.uglySide.isOurs():
+        infoSpec = """Qt's QScxmlCompiler.Loader has no 'load' of its own:
+        it is an abstract method, which '%s' writes itself."""
+        info = infoSpec % type(self).__name__
+        raise NotImplementedError(' '.join(info.split()))
+      held = None if errors is None else self._valueOf(errors)
+      address = self.uglySide.call(
+          'ritual_ZN14QScxmlCompiler6Loader4loadERK7QStringS3_P5QListIS1_E',
+          name, baseDir, held,
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

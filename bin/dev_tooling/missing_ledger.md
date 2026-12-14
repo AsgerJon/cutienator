@@ -115,7 +115,7 @@ to fix' below, of each gap row in the tables after it.
 | 23  | gap       | Pointers to pointers                                        |      1 | hand work |
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
-| P2  | fault     | Rituals class files name that no sigil file lists           |      7 | hand work for 6; 1 deferred (HTTP) |
+| P2  | fault     | Rituals class files name that no sigil file lists           |      6 | hand work with Summon for 5; 1 deferred (HTTP) |
 | P6  | fault     | Programs that end badly as Python goes (the 2 Qt3D windows) |  2 | narrowed 2026-12-13: a window made and dropped at once, removed as Python ends; C++ alone ends well; cause not found (no debugger on gcheap, no Qt3D on his PC) |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
@@ -152,9 +152,9 @@ to fix' below, of each gap row in the tables after it.
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P61 | fault     | Ritual files that read a private header of Qt for no settled reason | 23 | 8 mended 2026-12-13; 4 need it; 19 name what it declares: hand work, file by file |
-| P79 | fault     | Hand-kept abstract methods with no call to Qt written       |     11 | hand work |
+| P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
-| P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | not looked at: ClassGenerator, or by hand |
+| P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
@@ -221,12 +221,15 @@ calls). Neither has a name from him yet.
 ### A. Found by the test of every class (it fails on each of these)
 
 - P1. Struck 2026-12-13: done, see the Log.
-- P2. 7 rituals that class files name are listed by no sigil file
-  (83 until 2026-12-13, 13 until that night, see the Log), so each
-  call raises NotImplementedError:
-  3 are copy constructors, the only '__init__' written for
-  QStandardPaths, QStaticByteArrayMatcherBase and
-  QtTaskTree::GroupItem::GroupData: to look at one by one.
+- P2. 6 rituals that class files name are listed by no sigil file
+  (83 until 2026-12-13, 13 until that night, 7 until 2026-12-14, see
+  the Log), so each call raises NotImplementedError:
+  2 are copy constructors, of QStaticByteArrayMatcherBase and
+  QtTaskTree::GroupItem::GroupData: C++ can copy both, and their
+  ritual files, kept by hand, lack the ritual RitualGenerator writes
+  now; to add by hand, with a Summon of QtCore and QtTaskTree. (The
+  third, QStandardPaths, is done: nobody can make one, and its
+  '__init__' says so, by hand on 2026-12-14.)
   1 is HTTP, deferred by his word of 2026-12-13 ("Python likely has
   implementations parallel in the standard library"):
   QHttpServer.sendResponse (P10, P60).
@@ -440,20 +443,20 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P62. Struck 2026-12-13: done for all 35 classes, see the Log.
 - P63. Struck 2026-12-13: done, see the Log.
 - P64. Struck 2026-12-13: done, see the Log; what it left is P79.
-- P79. 11 of the 884 abstract methods of the class files are kept by
+- P79. 4 of the 884 abstract methods of the class files are kept by
   hand, have a ritual, and have no call to Qt written for an object Qt
-  made: called on one they raise NotImplementedError (until 2026-12-13
-  they gave None). To write by hand, each with its own handing of
-  memory: QIODevice.readData, QAbstractNativeEventFilter
+  made: called on one they raise NotImplementedError. They are the four
+  of QWindowsMimeConverter, which Windows alone has: to write by hand
+  and to run in the four horsemen. Written by hand on 2026-12-14, see
+  the Log: QIODevice.readData, QAbstractNativeEventFilter
   .nativeEventFilter, QScxmlCompiler.Loader.load,
   QDesignerFormWindowInterface.simplifySelection,
   QDesignerPromotionInterface.promotedClasses,
-  QGrpcInitialMetadataInterceptor.onInitialMetadata,
-  QGrpcTrailingMetadataInterceptor.onTrailingMetadata, and the four of
-  QWindowsMimeConverter (Windows alone). 7 more raise it for good: Qt
-  declares them private, so nothing but Qt calls them. Done by hand
-  on 2026-12-13: QValidator.validate, which the validator of a QSpinBox
-  now answers.
+  QGrpcInitialMetadataInterceptor.onInitialMetadata and
+  QGrpcTrailingMetadataInterceptor.onTrailingMetadata (the two of
+  QtGrpc run nowhere yet). 7 more raise it for good: Qt declares them
+  private, so nothing but Qt calls them. Done by hand on 2026-12-13:
+  QValidator.validate, which the validator of a QSpinBox now answers.
 - P80. Struck 2026-12-13: done, see the Log (the full class run on
   gcheap, 1,632 class files changed).
 - P82. The class run raises on 4 classes of QtTaskTree ('ElseIfItem',
@@ -553,7 +556,19 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P73. For his knowledge: two plugin ritual files read
   'qtmochelpers.h', which Qt installs and marks 'not part of the Qt
   API'.
-- P86. Found with P63, not looked at. 5 cute classes are built on
+- P86. Cause read from the code on 2026-12-14, not run: a cute class
+  is built on the cute class of its base in another package only where
+  the tree has that package among those its own package needs
+  ('ClassGenerator._isMadeBefore', on 'DependencyTree.getNeededParts',
+  which 'HeaderFolder.getPartNeeds' reads from Qt's build as "the parts
+  Qt names for whoever uses the part"). For these 5 it has not: Qt's
+  build names QtQuick, QtWidgets and QtWebChannel for their packages
+  only under a condition, as it builds QWaylandQuickItem only where
+  Qt Quick is there. To mend: either the needs of a package take in
+  those Qt names under a condition (tooling, and the full class run to
+  see what else it moves), or the 5 class statements by hand, which
+  ClassGenerator has no way to keep yet. His word.
+  Found with P63. 5 cute classes are built on
   CuteMixin alone though their class of Qt is built on a class that has
   a cute class, each in another package: QWaylandQuickItem and
   QWaylandQtShellChrome (Qt builds both on QQuickItem),
@@ -1050,6 +1065,34 @@ here and the gcloud step run again from where it failed.
   classes or comparisons, 523 tests, all pass; the five example checks
   pass; ClassGenerator keeps the four class files as they are. Not run:
   the whole suite and the test of every class, which are gcheap's.
+  He committed it as `feb631993` and said "ok good, please carry on".
+  Then, the same night, what of the ledger his PC can do:
+  P79, 7 of its 11 written by hand, each the call to Qt for an object
+  Qt made, with the refusal 'Qt has none of its own' on an object of a
+  class of a program: 'readData' of QIODevice (run on the device a
+  QDataStream makes for itself), 'load' of QScxmlCompiler.Loader (run
+  on the loader 'compiler.loader()' gives: it reads a file, adds an
+  error for one that is not there, takes None), 'nativeEventFilter' of
+  QAbstractNativeEventFilter, 'simplifySelection' of
+  QDesignerFormWindowInterface and 'promotedClasses' of
+  QDesignerPromotionInterface (Qt hands out none of these three, so
+  each is run on an object of a class of Python told to pass for one
+  Qt made: the call goes through the ritual into C++ and comes back to
+  the function the class wrote), and 'onInitialMetadata' and
+  'onTrailingMetadata' of the two interceptors of QtGrpc, written in
+  the same shape and run nowhere: his PC has no QtGrpc. A reference
+  Qt reads and may change is handed as a value, so the object stays
+  Python's own. Left: the four of QWindowsMimeConverter.
+  `tests/test_ledger_p79_abstract_calls.py`, 8 tests.
+  P2, one of 7: QStandardPaths cannot be made, and its '__init__' says
+  so with TypeError, by hand; it named the copy constructor C++ writes
+  for a class whose constructor Qt declares private.
+  `tests/test_ledger_p2_standard_paths.py`, 3 tests. The other 5 that
+  are hand work need a ritual written and a Summon.
+  P86, cause read, see its entry; nothing changed.
+  Checked here: 9 test files around this work pass (155 tests, 10
+  skipped); ClassGenerator keeps the 8 class files as they are.
+  Not touched, as they need gcheap: P6, P61, the 5 of P2.
 - 2026-12-13 night, on his PC and on gcheap (started 22:19, on his
   word of the evening, taken up after his "/compact"): the owed work in
   its order.

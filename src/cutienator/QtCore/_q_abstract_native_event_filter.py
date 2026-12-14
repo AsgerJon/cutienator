@@ -10,7 +10,6 @@ QAbstractNativeEventFilter binding of the Qt C++
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 from worktoy.desc import Field
 
@@ -222,9 +221,35 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
       Whether to stop the event, and the result, written where Qt keeps
       its result, and nowhere where Qt hands no place for it. A result C++
       cannot hold in a 'qintptr' is refused with 'OverflowError'.
+
+    Called on a filter Qt made of a class of its own, it calls Qt's, which
+    that class writes in C++, with a place of its own for the result, and
+    gives what Qt gave and what it wrote there.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractNativeEventFilter, as 'super().nativeEventFilter(...)': Qt
+      has no 'nativeEventFilter' of its own to run.
     """
-    #  Written by hand on 2026-12-13.
-    infoSpec = """cutienator has no call to Qt's 'nativeEventFilter'
-    written yet, for an object Qt made, and '%s' has none of Python's."""
-    info = infoSpec % type(self).__name__
-    raise NotImplementedError(' '.join(info.split()))
+    #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
+    #  for a filter Qt made of a class of its own. Qt's 'qintptr *result'
+    #  is handed the address of a number of C as wide as an address.
+    #  bool QAbstractNativeEventFilter::nativeEventFilter(const QByteArray
+    #  &eventType, void *message, qintptr *result)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractNativeEventFilter has no
+      'nativeEventFilter' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    import ctypes
+    result = ctypes.c_ssize_t(0)
+    stopped = self.uglySide.call(
+        'ritual_ZN26QAbstractNativeEventFilter17nativeEventFilter'
+        'ERK10QByteArrayPvPx',
+        self._valueOf(eventType), message, ctypes.addressof(result),
+    )
+    return (True if stopped else False), result.value
