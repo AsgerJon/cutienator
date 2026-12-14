@@ -6,8 +6,9 @@ QtTaskTree::Forever binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  '__doc__', the class docstring, brought up to date by hand on 2026-12-07
-#  on the conversion operator to a Group and the list its constructor takes,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on the conversion operator to a Group, and '__init__' (its form taking a
+#  list of items), written by hand on 2026-12-14, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,6 +17,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
+from ..QtCore import QList
 from .. import QtTaskTree
 
 
@@ -36,15 +38,11 @@ class Forever(QtTaskTree.ExecutableItem):
   -----------
 
   No function of Qt's QtTaskTree::Forever yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways, of a list of items among them; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names a
-    list of 'QtTaskTree::GroupItem', 'QList[QtTaskTree.GroupItem]', whose
-    rituals are written by hand since 2026-12-07; this constructor is not
-    written on it yet.
   - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'QtTaskTree::Forever::~Forever()': the destructor: Python removes
@@ -53,8 +51,9 @@ class Forever(QtTaskTree.ExecutableItem):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::Forever is created at the first use, not by
-    'QtTaskTree::Forever(...)'.
+  - The C++ QtTaskTree::Forever is created by 'QtTaskTree::Forever(...)' at
+    once, as C++ does: Qt reads the list or the loop it is handed as it is
+    then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -144,6 +143,35 @@ class Forever(QtTaskTree.ExecutableItem):
     self._noteCreation(Forever, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree7ForeverC1ERKS0_',
         self._valueOf(other),
+    ))
+    self._getUglySide()
+
+  @overload(QList[QtTaskTree.GroupItem])
+  def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
+    """
+    Calls Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)' at
+    once, as C++ does: Qt reads what it is handed as it is now: the loop of a
+    list of items, run again and again, as C++'s 'Forever { first, second }'.
+    Written by hand on 2026-12-14, on the ritual RitualGenerator wrote for
+    it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-forever.html#Forever
+
+    Parameters
+    ----------
+
+    children : QList[QtTaskTree.GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays
+      Python's own. A list or tuple of Python is made into one first, and
+      refused when an element is no item: a task, a group, what
+      'onGroupSetup' and its like give, and 'GroupItem(storage)' for a
+      storage.
+    """
+    #  QtTaskTree::Forever::Forever(const GroupItems &children)
+    self._noteCreation(Forever, lambda: Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTree7ForeverC1ERK5QListINS_9GroupItemEE',
+        self._valueOf(children),
     ))
     self._getUglySide()
 

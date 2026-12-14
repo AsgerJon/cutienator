@@ -8,8 +8,9 @@ QAnyStringView binding of the Qt C++
 #  '_argToQStringDispatch', '_createViewOf' (changed by hand again on
 #  2026-12-07), '_findLetterRow', 'arg', 'fromArray', 'visit', written by
 #  hand on 2026-12-06, '_fromCharInternal' (named fromCharInternal until
-#  2026-12-08), and '__init__', '__implicit_from__', written by hand on
-#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-08), and '__init__' (its form taking a text changed by hand on
+#  2026-12-14), '__implicit_from__', written by hand on 2026-12-07 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -603,7 +604,16 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   def __init__(self, str: str) -> None:
     """
     Notes what was given, for Qt's 'QAnyStringView::QAnyStringView(const
-    QString &str)', which is called at the first use.
+    QString &str)', which is called at the first use: a view of the
+    letters of a text of Python, on the constructor that one hands the
+    letters and their count to.
+
+    A view reads letters it does not own. Python's text keeps its letters
+    in a shape of its own, so the view keeps them itself, two bytes each
+    as Qt reads them, for as long as it lives. Written by hand on
+    2026-12-14 (the ledger's P94): until then Qt was handed a QString made
+    of the text for the one call, and the view went on reading where that
+    had been.
 
     Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#QAnyStringView
 
@@ -611,11 +621,19 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     ----------
 
     str : str
-      Passed on as it is: a QString is made of it for the call.
+      The text. Half of a pair of surrogates it holds stays as it is.
     """
-    #  QAnyStringView::QAnyStringView(const QString &str)
+    import sys
+    order = 'utf-16-le' if sys.byteorder == 'little' else 'utf-16-be'
+    letters = str.encode(order, 'surrogatepass')
+    #  Two bytes of zero after the last letter, as Qt's own texts have.
+    keeper = ctypes.create_string_buffer(letters, len(letters) + 2)
+    self.__kept_bytes__ = (keeper,)
+    where, size = ctypes.addressof(keeper), len(letters) // 2
+    #  QAnyStringView::QAnyStringView<char16_t, true>(const char16_t *str,
+    #      qsizetype len)
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QAnyStringViewC1ERK7QString', str,
+        'QtCore', 'ritual_ZN14QAnyStringViewC1IDsLb1EEEPKDsx', where, size,
     ))
 
   @overload(QLatin1String)

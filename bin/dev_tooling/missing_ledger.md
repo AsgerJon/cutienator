@@ -102,7 +102,7 @@ to fix' below, of each gap row in the tables after it.
 |-----|-----------|-------------------------------------------------------------|-------:|-------|
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
-| 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them deferred with P89 |
+| 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | looked through 2026-12-14 (see the Log): none to write now; 5 deferred with P89, 6 deferred as niche (4 of the Wayland surfaces, 2 of QWebViewSettings), 4 name classes Qt keeps out of its public API |
 | 6   | gap       | Function Templates                                          |      5 | 4 deferred (QtProtobuf 1, QtRemoteObjects 3); 1 a change to RitualGenerator's MetaTypeExpert; the 2 of QTaskTree written 2026-12-14 |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
 | 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
@@ -134,10 +134,9 @@ to fix' below, of each gap row in the tables after it.
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
-| P93 | unfinished | QtTaskTree: Forever, Do, Then, Else and GroupItem cannot be made of a list of items |      5 | hand work, as Group on 2026-12-14; then gcheap |
-| P94 | fault     | QAnyStringView.arg of a QStringRef gave other text, once in 37 runs |      1 | cause not found |
 
-In all: 98 gaps in 15 rows, and 21 problems (on the evening of
+In all: 98 gaps in 15 rows, and 19 problems (later on the evening
+of 2026-12-14 P93 and P94 struck; on the evening of
 2026-12-14 P92 struck, on his word; on the afternoon of
 2026-12-14 the 2 of QTaskTree out of row 6, P6, P12, P25 and P91
 struck, P93 and P94 new; earlier on 2026-12-14 the work
@@ -564,19 +563,23 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
 - P90. Struck 2026-12-14: done on his yes ("yes to both", this and
   P49), see the Log. 'QFuture.then', 'onFailed' and 'onCanceled' take
   a function of Python, in the shape their stubs proposed.
-- P91. Struck 2026-12-14, the same afternoon: linked and run on
-  gcheap, 6 of 6. As it stood: New 2026-12-14, with the work on row
-  6.
-- P93. New 2026-12-14, found writing 'QtTaskTree.Storage'. The cute
+- P93. Struck 2026-12-14, the same evening: written by hand and run
+  on gcheap, see the Log. As it stood: New 2026-12-14, found writing
+  'QtTaskTree.Storage'. The cute
   Forever, Do, Then, Else and GroupItem of QtTaskTree cannot be made
   of a list of items from Python, as C++'s 'Forever { first, second
   }': RitualGenerator wrote the ritual of each constructor taking
   'const GroupItems &', and the class files leave it out ("not
   written on it yet", the list's rituals being by hand since
   2026-12-07), or have the copying constructor alone. Group had the
-  same and is written by hand since 2026-12-14. Hand work, one form
-  of '__init__' each, then a run on gcheap; a class run would write
-  them, and raises on 4 classes of QtTaskTree (P82).
+  same and is written by hand since 2026-12-14.
+- P94. Struck 2026-12-14, the same evening: cause found and mended,
+  see the Log. As it stood: 'QAnyStringView('%1').arg(ref)', 'ref' a
+  QStringRef of 'two', gave ' \\x00' once in 37 runs; cause not
+  found.
+- P91. Struck 2026-12-14, the same afternoon: linked and run on
+  gcheap, 6 of 6. As it stood: New 2026-12-14, with the work on row
+  6.
   'QSensorBackend.setReading' is written by hand (11 more rituals, the
   cute function) and neither linked nor run: his PC has no QtSensors.
   Its ritual file compiles here for syntax against the header folder
@@ -1061,6 +1064,68 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14 evening, later, on his "carry on": P93 and P94 struck.
+  P93: the cute Forever, Do, Then, Else and GroupItem of QtTaskTree
+  each have a form of '__init__' taking a list of items, by hand, on
+  the ritual RitualGenerator wrote for Qt's constructor taking 'const
+  GroupItems &': 'Forever([first, second])', 'For(3) >> Do([...])',
+  'Then([...]).body()', 'GroupItem([...])'. Do, Then, Else and
+  GroupItem name the list as ClassGenerator names a list of a class
+  not brought in yet ('QList[WAIT['QtTaskTree.GroupItem']]'). Each is
+  made at once, as ClassGenerator makes what is handed a list (Qt
+  reads the list as it is then), and so is Group's form of the
+  afternoon now, which waited for the first use. A class built on
+  GroupItem that Qt gives no such constructor, as QSyncTask, refuses a
+  list with TypeError, by 'CuteMixin._noteCreation'. No ritual file
+  changed. `tests/test_ledger_p93_task_tree_lists.py`, 9 tests: 3 run
+  here (6 skipped, no QtTaskTree on his PC), 9 of 9 on gcheap.
+  P94: the cause was not the QStringRef but the pattern. A cute
+  QAnyStringView made of a text of Python, 'QAnyStringView('%1')', was
+  made by Qt of a QString that lived for the one call, and went on
+  reading where that had been: the defect mended in QStringView that
+  morning (P50's "found on the way"), left in QAnyStringView. Shown
+  here: after 110 more texts were made, 300 of 300 such views gave
+  other text. Mended by hand as there: the view keeps its letters
+  ('__kept_bytes__') and is made on Qt's constructor taking letters
+  and their count; 0 of 300 after. No other constructor of a class of
+  views takes a text made for the call that a class file uses (looked
+  through the sigil files; two more rituals of QAnyStringView and one
+  of QStringView do, and no class file names them).
+  `tests/test_ledger_p94_any_string_view.py`, 4 tests, 2 of which fail
+  without the change.
+  gcheap ran 18:07 to 18:12: Summon of every package OK (75 of 75
+  target files, 2,123 ritual files, nothing left out); every test file
+  in a program of its own, 187 of 187 pass (23 skip something); the
+  test of every class 9 of 10, the one being HTTP's 'sendResponse',
+  deferred (P60). That is also the check owed since P92.
+  The keep check says "same text True" for the seven class files.
+  Row 16 looked through after it, in Qt 6.12.0's headers; nothing
+  written. The sorter lists 17 functions Qt calls that Python cannot
+  take over (`tmp/keep/stubs/unsorted_20261214_1822.tsv`, the lines
+  "Methods Qt calls"); the table's 15 are 10 of them and the 5 of
+  QAbstractGrpcChannel (P89). The 17:
+  6 of Qt3DCore.QAbstractAspect, which Qt declares private and his
+  decision of 2026-12-08 gave up (not in the 15);
+  'QProcess.setupChildProcess', a trap of Qt 6 that Qt never calls
+  (not in the 15);
+  'QSurface.surfaceHandle' and 3 of QSGTexture ('rhiTexture',
+  'removedFromAtlas', 'commitTextureOperations'): public, and they
+  take or give QPlatformSurface, QRhiTexture, QRhi and
+  QRhiResourceUpdateBatch, classes Qt keeps out of its public API, as
+  'QRhiWidget.initialize', which the sorter knows as no gap; these 4
+  are no gaps either, and the sorter will know once their class
+  docstrings say so in RitualGenerator's words (not done);
+  'initialize()' of the 4 Wayland surfaces (QWaylandIviSurface,
+  QWaylandWlShellSurface, QWaylandXdgSurface, QWaylandQtShellSurface),
+  written anew by Qt under 'private', and 'doSetAttribute' and
+  'doTestAttribute' of QWebViewSettings, private and left open for
+  Qt's own platform plugins: by my decision of 2026-12-12 a function
+  declared in a public header may be taken over, but a Cute++ class
+  cannot hand on to Qt's own 'initialize' it may not call, so each
+  needs a second Cute++ class or Qt's private code; deferred as niche,
+  in the sense of his word of 2026-12-14 on esoteric functionality (my
+  reading; said to him in the report).
+  The table's count stays 15 until a full measurement sets the rows.
 - 2026-12-14 evening, P92 struck, on his word "do the stubs.".
   RitualGenerator's '_createPlan', where it reads a
   'FunctionTemplateDecl', gives a function template under 'private'

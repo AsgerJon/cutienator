@@ -6,9 +6,9 @@ QtTaskTree::GroupItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  'groupHandler', written by hand on 2026-12-06, and 'addChildren',
-#  written by hand on 2026-12-07, and '__init__' (its form taking a
-#  storage) and '__implicit_from__', written by hand on 2026-12-14, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and '__init__' (its forms taking a
+#  storage and a list of items) and '__implicit_from__', written by hand
+#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -39,16 +39,12 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtTaskTree::GroupItem that has a ritual and that
   Python can call so far, 4 names in all: 'swap', 'taskHandler',
-  'groupHandler', 'addChildren'. It can be made from Python, in 7 ways; see
-  '__init__'.
+  'groupHandler', 'addChildren'. It can be made from Python, in 8 ways, of
+  a list of items among them; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupItems &children)':
-    names a list of 'QtTaskTree::GroupItem', 'QList[GroupItem]', whose
-    rituals are written by hand since 2026-12-07; this constructor is not
-    written on it yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'GroupItem &QtTaskTree::GroupItem::operator=(const GroupItem
@@ -66,8 +62,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::GroupItem is created at the first use, not by
-    'QtTaskTree::GroupItem(...)'.
+  - The C++ QtTaskTree::GroupItem is created by 'QtTaskTree::GroupItem(...)'
+    at once where it is handed a list, which Qt reads as it is then, as C++
+    does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -807,6 +804,36 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
         'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKS0_',
         self._valueOf(other),
     ))
+
+  @overload(QList[WAIT['QtTaskTree.GroupItem']])
+  def __init__(self, children: QList[GroupItem]) -> None:
+    """
+    Calls Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupItems &children)'
+    at once, as C++ does: Qt reads what it is handed as it is now: the item
+    standing for a list of items, which a group takes one by one, as C++'s
+    'GroupItem { first, second }'. Written by hand on 2026-12-14, on the
+    ritual RitualGenerator wrote for it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-groupitem.html#GroupItem
+
+    Parameters
+    ----------
+
+    children : QList[GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays
+      Python's own. A list or tuple of Python is made into one first, and
+      refused when an element is no item: a task, a group, what
+      'onGroupSetup' and its like give, and 'GroupItem(storage)' for a
+      storage.
+    """
+    #  QtTaskTree::GroupItem::GroupItem(const GroupItems &children)
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTree9GroupItemC1ERK5QListIS0_E',
+        self._valueOf(children),
+    ))
+    self._getUglySide()
 
   @overload(WAIT['QtTaskTree.Storage'])
   def __init__(self, storage: QtTaskTree.Storage) -> None:

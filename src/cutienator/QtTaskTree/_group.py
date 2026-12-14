@@ -65,8 +65,9 @@ class Group(QtTaskTree.ExecutableItem):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::Group is created at the first use, not by
-    'QtTaskTree::Group(...)'.
+  - The C++ QtTaskTree::Group is created by 'QtTaskTree::Group(...)' at once
+    where it is handed a list or a QtTaskTree::Forever, which Qt reads as
+    it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -199,8 +200,8 @@ class Group(QtTaskTree.ExecutableItem):
   @overload(QList[QtTaskTree.GroupItem])
   def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
     """
-    Notes what was given, for Qt's 'QtTaskTree::Group::Group(const
-    GroupItems &children)', which is called at the first use: the group
+    Calls Qt's 'QtTaskTree::Group::Group(const GroupItems &children)' at
+    once, as C++ does: Qt reads what it is handed as it is now: the group
     of a list of items, as C++'s 'Group { first, second }'. Written by
     hand on 2026-12-14, on the ritual RitualGenerator wrote for it.
 
@@ -222,6 +223,7 @@ class Group(QtTaskTree.ExecutableItem):
         'ritual_ZN10QtTaskTree5GroupC1ERK5QListINS_9GroupItemEE',
         self._valueOf(children),
     ))
+    self._getUglySide()
 
   @overload(QtTaskTree.Forever)
   def __init__(self, forever: QtTaskTree.Forever) -> None:

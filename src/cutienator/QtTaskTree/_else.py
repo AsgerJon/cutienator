@@ -5,7 +5,8 @@ QtTaskTree::Else binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost, save
-#  'body', written by hand on 2026-12-06 and kept by hand; see
+#  'body', written by hand on 2026-12-06, and '__init__' (its form taking
+#  a list of items), written by hand on 2026-12-14, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -31,14 +33,11 @@ class Else(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtTaskTree::Else that has a ritual and that Python
   can call so far, 2 names in all: 'swap', 'body'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways, of a list of items among them; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Else::Else(const GroupItems &children)': names a list
-    of 'QtTaskTree::GroupItem', whose class has no rituals of that list, so
-    its cute class makes no kind of list of it.
   - Qt's 'QtTaskTree::Else::Else(std::initializer_list<GroupItem> children)':
     takes a type Python has no way to hand over yet.
   - Qt's 'Else &QtTaskTree::Else::operator=(const Else &other)': assignment:
@@ -56,8 +55,9 @@ class Else(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QtTaskTree::Else is created at the first use, not by
-    'QtTaskTree::Else(...)'.
+  - The C++ QtTaskTree::Else is created by 'QtTaskTree::Else(...)' at once
+    where it is handed a list, which Qt reads as it is then, as C++ does;
+    else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -129,6 +129,35 @@ class Else(CuteMixin, metaclass=MetaCute):
         'QtTaskTree', 'ritual_ZN10QtTaskTree4ElseC1ERKS0_',
         self._valueOf(other),
     ))
+
+  @overload(QList[WAIT['QtTaskTree.GroupItem']])
+  def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
+    """
+    Calls Qt's 'QtTaskTree::Else::Else(const GroupItems &children)' at once,
+    as C++ does: Qt reads what it is handed as it is now: the branch of a
+    list of items that runs where no condition holds, as C++'s 'Else { first,
+    second }'. Written by hand on 2026-12-14, on the ritual RitualGenerator
+    wrote for it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-else.html#Else
+
+    Parameters
+    ----------
+
+    children : QList[QtTaskTree.GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays
+      Python's own. A list or tuple of Python is made into one first, and
+      refused when an element is no item: a task, a group, what
+      'onGroupSetup' and its like give, and 'GroupItem(storage)' for a
+      storage.
+    """
+    #  QtTaskTree::Else::Else(const GroupItems &children)
+    self._noteCreation(Else, lambda: Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTree4ElseC1ERK5QListINS_9GroupItemEE',
+        self._valueOf(children),
+    ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
