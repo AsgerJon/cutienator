@@ -279,3 +279,45 @@ QRhiShaderResourceBinding *ritual_cute_rhi_binding_buffer_load_store_range(
           QRhiShaderResourceBinding::StageFlags::fromInt(stage),
           buf, offset, size));
 }
+
+//  static QRhiShaderResourceBinding
+//      QRhiShaderResourceBinding::sampledTextures(int binding, StageFlags
+//      stage, int count, const TextureAndSampler *texSamplers)
+//  Python hands the addresses of 'count' textures in one array and
+//  those of their samplers in another; here the two become Qt's array
+//  of pairs, which Qt copies. Qt takes 16 pairs at most; Python has
+//  made sure of 'count'.
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding *ritual_cute_rhi_binding_sampled_textures(
+    int binding,
+    int stage,
+    int count,
+    QRhiTexture *const *textures,
+    QRhiSampler *const *samplers) {
+  QRhiShaderResourceBinding::TextureAndSampler pairs[16];
+  for (int i = 0; i < count; ++i)
+    pairs[i] = { textures[i], samplers[i] };
+  return new QRhiShaderResourceBinding(
+      QRhiShaderResourceBinding::sampledTextures(
+          binding,
+          QRhiShaderResourceBinding::StageFlags::fromInt(stage),
+          count, pairs));
+}
+
+//  static QRhiShaderResourceBinding
+//      QRhiShaderResourceBinding::textures(int binding, StageFlags stage,
+//      int count, QRhiTexture **tex)
+//  Python hands the addresses of 'count' textures in an array, which Qt
+//  copies. Qt takes 16 at most; Python has made sure of 'count'.
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding *ritual_cute_rhi_binding_textures(
+    int binding,
+    int stage,
+    int count,
+    QRhiTexture **tex) {
+  return new QRhiShaderResourceBinding(
+      QRhiShaderResourceBinding::textures(
+          binding,
+          QRhiShaderResourceBinding::StageFlags::fromInt(stage),
+          count, tex));
+}

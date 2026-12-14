@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 21 classes written, and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 23 classes written (2 of them structs inside QRhiGraphicsPipeline), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (late at night on
+In all: 94 gaps in 15 rows, and 20 problems (at about 22:00 on
+2026-12-14 the two structs of QRhiGraphicsPipeline and nine
+functions written, under P95, for blending, the stencil test and
+textures in an array of a shader, no count changed; late at night on
 2026-12-14 thirteen more classes of Qt's rendering layer written,
 under P95, with which a program draws a shape, no count changed; at
 night on 2026-12-14
@@ -604,12 +607,22 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   that give or take them (see the Log). A program can draw a shape:
   shaders baked by Qt's tool 'qsb', corners in a buffer, a pipeline,
   and 'draw' in a pass.
-  Not there yet, known so far. Inside the classes written: the
-  structs 'TargetBlend' and 'StencilOpState' of QRhiGraphicsPipeline
-  (blending and the stencil test are Qt's defaults until then);
-  'sampledTextures' and 'textures' of QRhiShaderResourceBinding;
+  Written 2026-12-14, at about 22:00: the two structs Qt writes
+  inside QRhiGraphicsPipeline, 'TargetBlend' and 'StencilOpState',
+  each a class inside the cute class, with the seven functions of
+  the pipeline that give or take them, so a program blends what it
+  draws and uses the stencil test; and 'sampledTextures' and
+  'textures' of QRhiShaderResourceBinding, for an array of textures
+  in a shader (see the Log). Every function of Qt's
+  QRhiGraphicsPipeline has a cute function now, save the iterators
+  of C++.
+  Not there yet, known so far. Inside the classes written:
   QShaderDescription, QShaderKey and QShaderCode, which QShader
-  gives and takes; 'nativeBuffer', 'nativeTexture' and their like.
+  gives and takes; 'serializeLayoutDescription' of
+  QRhiShaderResourceBinding, a function template over a range of
+  bindings ('QRhiShaderResourceBindings.serializedLayoutDescription'
+  gives the same numbers of a set that is made); 'nativeBuffer',
+  'nativeTexture' and their like.
   Further:
   QRhiReadbackResult, which 'readBackBuffer' and 'readBackTexture'
   fill; QRhiTextureUploadDescription and QRhiTextureCopyDescription
@@ -1129,6 +1142,72 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, at about 22:00, on his "carry on" after a compaction:
+  a program blends what it draws and uses the stencil test. The two
+  structs Qt writes inside QRhiGraphicsPipeline written by hand:
+  'TargetBlend' (how what is drawn is mixed with what one colour
+  attachment holds, and which channels are written; 8 data members)
+  and 'StencilOpState' (what the stencil test does on the faces of
+  one side; 4 data members). Each is a value class written inside
+  the cute QRhiGraphicsPipeline, as ClassGenerator writes
+  'QTextLayout.FormatRange', with Qt's data members as attributes, a
+  ritual file and a sigil file of its own (19 and 11 rituals), and
+  its late name in the package's '__late_names__'. Seven functions
+  of the pipeline give or take them: 'setTargetBlends',
+  'targetBlendAt', 'targetBlendCount', 'stencilFront',
+  'setStencilFront', 'stencilBack', 'setStencilBack' (7 rituals).
+  With them every function of Qt's QRhiGraphicsPipeline has a cute
+  function, save the iterators of C++.
+  And 'sampledTextures' and 'textures' of QRhiShaderResourceBinding,
+  for an array of textures in a shader (2 rituals).
+  Choices of mine in them, each after what cutienator already does:
+  - An attribute of a struct refuses anything but what the member
+    holds, with TypeException, as every data member ClassGenerator
+    writes does ('QStyleOptionButton.features'): a number is no
+    'BlendFactor' there, though a function declaring an enumerating
+    class takes one.
+  - 'setTargetBlends' takes a list of Python and 'targetBlendAt'
+    gives a copy, as 'setShaderStages' and 'shaderStageAt' do.
+  - 'sampledTextures' takes a list of pairs '(texture, sampler)',
+    which stand for Qt's struct 'TextureAndSampler' (two addresses,
+    taken by this one function and given by none), as
+    'setVertexInput' takes pairs; 'textures' a list of textures. Qt
+    copies them into an array of 16 without looking, so any number
+    of elements but 1 to 16 is refused with ValueError before C++.
+  Qt's own doing, said in the docstrings: a pipeline just made holds
+  no blend ('targetBlendCount()' is 0), whatever Qt's own words say
+  ("one default-constructed TargetBlend"), and Qt then draws as with
+  one just made; Qt has no '==' for either struct.
+  Seen on the way, changed nothing: ClassGenerator leaves out what
+  names an enumerating class of the class a struct is written in
+  ("whose class cannot be named here", as the 'type' of
+  'QInputMethodEvent.Attribute'); by hand it is named inside the
+  functions. Not counted, not measured.
+  Layout helpers used, in `tmp/keep/eldritch/blend/`:
+  `struct_rituals.py` (the ritual file and the sigil file of each
+  struct, from a table typed from Qt's declaration: one ritual
+  making, one copying, one removing, and two for each data member)
+  and `blend_classes.py` (the texts written by hand, the functions
+  of the data members laid out from such a table, every edit an
+  exact text that is there once); `append_rituals.py` of
+  `tmp/keep/eldritch/shape/` for the nine rituals in two ritual
+  files that were there. Nothing went through ClassGenerator,
+  RitualGenerator or DependencyTree.
+  Summon of QtGui on his PC, one core: OK (266 ritual files, nothing
+  left out, 9 seconds); 39 rituals more than before, none fewer.
+  Keep check "same text True" for both class files.
+  `tests/test_ledger_eldritch_blend.py` (9 tests). In
+  `tests/test_ledger_eldritch_triangle.py` the pipeline that draws
+  has a blend and the stencil test now, and its test of rituals and
+  sigils, which held one sigil file to a class file and so failed
+  (the test held a past state), takes the three of the pipeline. The
+  suite: 194 of 194 test files pass (54 skip something), 6m38s. The
+  five example checks pass.
+  NOT checked: as before, the Null backend draws nothing, so no test
+  sees a blended pixel or a stencil at work: the tests show that the
+  C++ object of the pipeline holds what Python gave it, and that Qt
+  makes the pipeline with it. macOS and Windows have compiled none
+  of these ritual files.
 - 2026-12-14, late at night, on his "carry on" after a compaction:
   a program draws a shape through Qt's rendering layer. Thirteen
   classes of QtGui written by hand, whole, class file and ritual

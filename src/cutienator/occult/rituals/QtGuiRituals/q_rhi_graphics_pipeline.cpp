@@ -362,3 +362,72 @@ extern "C" Q_DECL_EXPORT
 bool ritual_cute_rhi_pipeline_create(QRhiGraphicsPipeline *self) {
   return self->create();
 }
+
+//  template<typename InputIterator> void
+//      QRhiGraphicsPipeline::setTargetBlends(InputIterator first,
+//      InputIterator last)
+//  Python hands the addresses of 'count' blends in an array; a copy of
+//  each goes into the pipeline.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_pipeline_set_target_blends(
+    QRhiGraphicsPipeline *self,
+    const QRhiGraphicsPipeline::TargetBlend *const *list,
+    int count) {
+  QVarLengthArray<QRhiGraphicsPipeline::TargetBlend, 8> blends;
+  blends.reserve(count);
+  for (int i = 0; i < count; ++i)
+    blends.append(*list[i]);
+  self->setTargetBlends(blends.cbegin(), blends.cend());
+}
+
+//  const TargetBlend *QRhiGraphicsPipeline::targetBlendAt(qsizetype
+//      index) const
+//  Gives a copy, which Python owns: Qt's pointer is into the pipeline,
+//  and is good only until its blends change. Python has made sure of
+//  'index'.
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::TargetBlend *ritual_cute_rhi_pipeline_target_blend_at(
+    const QRhiGraphicsPipeline *self,
+    qsizetype index) {
+  return new QRhiGraphicsPipeline::TargetBlend(*self->targetBlendAt(index));
+}
+
+//  qsizetype QRhiGraphicsPipeline::targetBlendCount() const
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_rhi_pipeline_target_blend_count(
+    const QRhiGraphicsPipeline *self) {
+  return self->targetBlendCount();
+}
+
+//  StencilOpState QRhiGraphicsPipeline::stencilFront() const
+//  Gives a copy, which Python owns.
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::StencilOpState *ritual_cute_rhi_pipeline_stencil_front(
+    const QRhiGraphicsPipeline *self) {
+  return new QRhiGraphicsPipeline::StencilOpState(self->stencilFront());
+}
+
+//  void QRhiGraphicsPipeline::setStencilFront(const StencilOpState
+//      &state)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_pipeline_set_stencil_front(
+    QRhiGraphicsPipeline *self,
+    const QRhiGraphicsPipeline::StencilOpState *state) {
+  self->setStencilFront(*state);
+}
+
+//  StencilOpState QRhiGraphicsPipeline::stencilBack() const
+//  Gives a copy, which Python owns.
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::StencilOpState *ritual_cute_rhi_pipeline_stencil_back(
+    const QRhiGraphicsPipeline *self) {
+  return new QRhiGraphicsPipeline::StencilOpState(self->stencilBack());
+}
+
+//  void QRhiGraphicsPipeline::setStencilBack(const StencilOpState &state)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_pipeline_set_stencil_back(
+    QRhiGraphicsPipeline *self,
+    const QRhiGraphicsPipeline::StencilOpState *state) {
+  self->setStencilBack(*state);
+}

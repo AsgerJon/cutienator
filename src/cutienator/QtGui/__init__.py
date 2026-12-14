@@ -795,6 +795,12 @@ else:
       ('_q_pixmap_cache', 'QPixmapCache.Key'): 'QPixmapCache.Key',
       ('_q_quaternion', 'QQuaternion.Axes'): 'QQuaternion.Axes',
       ('_q_quaternion', 'QQuaternion.Axis'): 'QQuaternion.Axis',
+      ('_q_rhi_graphics_pipeline',
+       'QRhiGraphicsPipeline.StencilOpState'):
+          'QRhiGraphicsPipeline.StencilOpState',
+      ('_q_rhi_graphics_pipeline',
+       'QRhiGraphicsPipeline.TargetBlend'):
+          'QRhiGraphicsPipeline.TargetBlend',
       ('_q_text_block', 'QTextBlock.iterator'): 'QTextBlock.iterator',
       ('_q_text_frame', 'QTextFrame.iterator'): 'QTextFrame.iterator',
       ('_q_text_layout',

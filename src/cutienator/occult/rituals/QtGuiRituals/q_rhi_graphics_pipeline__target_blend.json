@@ -1,0 +1,44 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiGraphicsPipeline::TargetBlend, a struct of data members",
+    "a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_target_blend_new": ["address"],
+    "ritual_cute_rhi_target_blend_copy": ["address", "address"],
+    "ritual_cute_rhi_target_blend_drop": ["nothing", "address"],
+    "ritual_cute_rhi_target_blend_color_write": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_color_write": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_blend_enable": ["bool", "address"],
+    "ritual_cute_rhi_target_blend_set_enable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_rhi_target_blend_src_color": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_src_color": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_blend_dst_color": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_dst_color": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_blend_op_color": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_op_color": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_blend_src_alpha": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_src_alpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_blend_dst_alpha": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_dst_alpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_blend_op_alpha": ["int", "address"],
+    "ritual_cute_rhi_target_blend_set_op_alpha": [
+      "nothing", "address", "int"
+    ]
+  }
+}

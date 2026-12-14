@@ -9,18 +9,20 @@ QRhiShaderResourceBinding binding of the Qt C++
 #  for.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QRhiBuffer, QRhiSampler, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, List, Tuple
 
 
 class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
@@ -42,10 +44,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   -----------
 
   'uniformBuffer', 'uniformBufferWithDynamicOffset', 'sampledTexture',
-  'texture', 'sampler', 'imageLoad', 'imageStore', 'imageLoadStore',
-  'bufferLoad', 'bufferStore', 'bufferLoadStore', 'isLayoutCompatible',
-  '__eq__' and '__ne__', and the enums 'Type' and 'StageFlag'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'sampledTextures', 'texture', 'textures', 'sampler', 'imageLoad',
+  'imageStore', 'imageLoadStore', 'bufferLoad', 'bufferStore',
+  'bufferLoadStore', 'isLayoutCompatible', '__eq__' and '__ne__', and
+  the enumerating classes 'Type' and 'StageFlag'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What to expect
   --------------
@@ -59,12 +62,18 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++; None in the place of a buffer, texture or sampler
     is refused too.
+  - 'sampledTextures' and 'textures', for an array in a shader, as
+    GLSL's 'uniform sampler2D maps[8]', take a list of Python where C++
+    takes a number and the address of an array: 'sampledTextures' a
+    list of pairs '(texture, sampler)', which stand for Qt's struct
+    'QRhiShaderResourceBinding::TextureAndSampler', and 'textures' a
+    list of textures. Qt takes from 1 to 16 elements, one for each
+    element of the shader's array; any other number is refused with
+    'ValueError'.
 
   What is left out, and why
   -------------------------
 
-  - Qt's 'sampledTextures' and 'textures': each takes a number and the
-    address of an array of C++; not written yet.
   - What a binding holds cannot be read back: Qt keeps it in a struct
     behind a function it marks internal.
   """
@@ -112,6 +121,18 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     functions named for what is bound made, which Python owns."""
     address = Rituals.callFrom('QtGui', ritual, *args)
     return QRhiShaderResourceBinding._cuteOwning(address)
+
+  @staticmethod
+  def _arrayCount(name: str, count: int) -> int:
+    """Gives 'count' back where Qt takes an array of that many textures,
+    from 1 to 16, and raises 'ValueError' for any other number: Qt
+    copies them into an array of 16, and does not look."""
+    if 1 <= count <= 16:
+      return count
+    infoSpec = """QRhiShaderResourceBinding.%s takes from 1 to 16
+    elements, one for each element of the shader's array, and was
+    handed %d."""
+    raise ValueError(' '.join((infoSpec % (name, count)).split()))
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer)
@@ -192,6 +213,65 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(tex), CuteMixin._addressOf(sampler))
 
   @staticmethod
+  @overload(int, StageFlags, list)
+  def sampledTextures(
+      binding: int,
+      stage: StageFlags,
+      texSamplers: List[Tuple[QRhiTexture, QRhiSampler]],
+  ) -> QRhiShaderResourceBinding:
+    """
+    Calls Qt's 'static QRhiShaderResourceBinding
+    QRhiShaderResourceBinding::sampledTextures(int binding, StageFlags
+    stage, int count, const TextureAndSampler *texSamplers)': an array
+    of textures, each with the sampler it is read by, which the shaders
+    see as one array, as GLSL's 'uniform sampler2D maps[8]'.
+
+    Parameters
+    ----------
+
+    texSamplers : List[Tuple[QRhiTexture, QRhiSampler]]
+      A list of Python of pairs, a texture and its sampler, one pair for
+      each element of the shader's array: from 1 to 16. Each is passed
+      on as the address of its C++ object, which the binding does not
+      keep alive.
+
+    Raises
+    ------
+
+    TypeException
+      An element is no pair of a QRhiTexture and a QRhiSampler. Nothing
+      reaches C++ then.
+
+    ValueError
+      The list is empty or has more than 16 pairs.
+    """
+    #  static QRhiShaderResourceBinding
+    #      QRhiShaderResourceBinding::sampledTextures(int binding,
+    #      StageFlags stage, int count, const TextureAndSampler
+    #      *texSamplers)
+    textures, samplers = [], []
+    for pair in texSamplers:
+      if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+        raise TypeException('pair', pair, tuple)
+      tex, sampler = pair
+      if not isinstance(tex, QRhiTexture):
+        raise TypeException('tex', tex, QRhiTexture)
+      if not isinstance(sampler, QRhiSampler):
+        raise TypeException('sampler', sampler, QRhiSampler)
+      textures.append(CuteMixin._addressOf(tex))
+      samplers.append(CuteMixin._addressOf(sampler))
+    count = QRhiShaderResourceBinding._arrayCount(
+        'sampledTextures', len(textures))
+    #  Held by a name until the ritual has run: Qt copies both arrays
+    #  before it returns.
+    textureArray = (ctypes.c_void_p * count)(*textures)
+    samplerArray = (ctypes.c_void_p * count)(*samplers)
+    return QRhiShaderResourceBinding._made(
+        'ritual_cute_rhi_binding_sampled_textures', binding, stage.value,
+        count, ctypes.addressof(textureArray),
+        ctypes.addressof(samplerArray))
+
+  @staticmethod
   @overload(int, StageFlags, QRhiTexture)
   def texture(
       binding: int,
@@ -208,6 +288,53 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     return QRhiShaderResourceBinding._made(
         'ritual_cute_rhi_binding_texture', binding, stage.value,
         CuteMixin._addressOf(tex))
+
+  @staticmethod
+  @overload(int, StageFlags, list)
+  def textures(
+      binding: int,
+      stage: StageFlags,
+      tex: List[QRhiTexture],
+  ) -> QRhiShaderResourceBinding:
+    """
+    Calls Qt's 'static QRhiShaderResourceBinding
+    QRhiShaderResourceBinding::textures(int binding, StageFlags stage,
+    int count, QRhiTexture **tex)': an array of textures without
+    samplers, for shaders that have the two apart.
+
+    Parameters
+    ----------
+
+    tex : List[QRhiTexture]
+      A list of Python of textures, one for each element of the
+      shader's array: from 1 to 16. Each is passed on as the address of
+      its C++ object, which the binding does not keep alive.
+
+    Raises
+    ------
+
+    TypeException
+      An element is no QRhiTexture. Nothing reaches C++ then.
+
+    ValueError
+      The list is empty or has more than 16 textures.
+    """
+    #  static QRhiShaderResourceBinding
+    #      QRhiShaderResourceBinding::textures(int binding, StageFlags
+    #      stage, int count, QRhiTexture **tex)
+    addresses = []
+    for item in tex:
+      if not isinstance(item, QRhiTexture):
+        raise TypeException('tex', item, QRhiTexture)
+      addresses.append(CuteMixin._addressOf(item))
+    count = QRhiShaderResourceBinding._arrayCount(
+        'textures', len(addresses))
+    #  Held by a name until the ritual has run: Qt copies the array
+    #  before it returns.
+    held = (ctypes.c_void_p * count)(*addresses)
+    return QRhiShaderResourceBinding._made(
+        'ritual_cute_rhi_binding_textures', binding, stage.value, count,
+        ctypes.addressof(held))
 
   @staticmethod
   @overload(int, StageFlags, QRhiSampler)

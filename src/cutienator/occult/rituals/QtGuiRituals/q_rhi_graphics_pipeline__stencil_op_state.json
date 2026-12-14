@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiGraphicsPipeline::StencilOpState, a struct of data",
+    "members a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_stencil_op_new": ["address"],
+    "ritual_cute_rhi_stencil_op_copy": ["address", "address"],
+    "ritual_cute_rhi_stencil_op_drop": ["nothing", "address"],
+    "ritual_cute_rhi_stencil_op_fail_op": ["int", "address"],
+    "ritual_cute_rhi_stencil_op_set_fail_op": ["nothing", "address", "int"],
+    "ritual_cute_rhi_stencil_op_depth_fail_op": ["int", "address"],
+    "ritual_cute_rhi_stencil_op_set_depth_fail_op": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_stencil_op_pass_op": ["int", "address"],
+    "ritual_cute_rhi_stencil_op_set_pass_op": ["nothing", "address", "int"],
+    "ritual_cute_rhi_stencil_op_compare_op": ["int", "address"],
+    "ritual_cute_rhi_stencil_op_set_compare_op": [
+      "nothing", "address", "int"
+    ]
+  }
+}

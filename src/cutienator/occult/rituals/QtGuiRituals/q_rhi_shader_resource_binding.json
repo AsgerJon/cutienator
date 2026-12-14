@@ -52,6 +52,12 @@
     ],
     "ritual_cute_rhi_binding_buffer_load_store_range": [
       "address", "int", "int", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_rhi_binding_sampled_textures": [
+      "address", "int", "int", "int", "address", "address"
+    ],
+    "ritual_cute_rhi_binding_textures": [
+      "address", "int", "int", "int", "address"
     ]
   }
 }

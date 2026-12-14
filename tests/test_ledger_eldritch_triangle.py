@@ -30,7 +30,9 @@ from worktoy.work_test import BaseTest
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-#  The class, the stem of its class file and of its ritual file.
+#  The class, the stem of its class file and of its ritual file; for a
+#  class with classes written inside it, the stems of their ritual files
+#  after it.
 _CLASSES = (
   ('QShader', '_q_shader', 'q_shader'),
   ('QRhiShaderStage', '_q_rhi_shader_stage', 'q_rhi_shader_stage'),
@@ -48,7 +50,8 @@ _CLASSES = (
   ('QRhiRenderPassDescriptor', '_q_rhi_render_pass_descriptor',
    'q_rhi_render_pass_descriptor'),
   ('QRhiGraphicsPipeline', '_q_rhi_graphics_pipeline',
-   'q_rhi_graphics_pipeline'),
+   'q_rhi_graphics_pipeline', 'q_rhi_graphics_pipeline__target_blend',
+   'q_rhi_graphics_pipeline__stencil_op_state'),
   ('QRhiRenderTarget', '_q_rhi_render_target', 'q_rhi_render_target'),
   ('QRhi', '_q_rhi', 'q_rhi'),
 )
@@ -165,19 +168,21 @@ class TestLedgerEldritchTriangle(BaseTest):
     self.assertEqual(QtGui.QShader.Variant.HdrCapableFragmentShader.value, 5)
 
   def test_every_ritual_named_has_a_sigil(self) -> None:
-    """Every ritual the class files name is in the sigil file of its
+    """Every ritual the class files name is in a sigil file of its
     class, and every sigil there is named by the class file."""
     here = os.path.dirname(os.path.abspath(__file__))
     package = os.path.join(here, '..', 'src', 'cutienator')
-    for name, classStem, ritualStem in _CLASSES:
+    for name, classStem, *ritualStems in _CLASSES:
       path = os.path.join(package, 'QtGui', '%s.py' % classStem)
       with open(path) as file:
         named = set(re.findall(r"'(ritual_cute_\w+)'", file.read()))
-      path = os.path.join(
-          package, 'occult', 'rituals', 'QtGuiRituals',
-          '%s.json' % ritualStem)
-      with open(path) as file:
-        sigils = set(json.load(file)['sigils'])
+      sigils = set()
+      for ritualStem in ritualStems:
+        path = os.path.join(
+            package, 'occult', 'rituals', 'QtGuiRituals',
+            '%s.json' % ritualStem)
+        with open(path) as file:
+          sigils |= set(json.load(file)['sigils'])
       self.assertTrue(named, name)
       self.assertEqual(named, sigils, name)
 
@@ -716,6 +721,21 @@ class TestLedgerEldritchTriangle(BaseTest):
     self.assertTrue(pipeline.create())
     with self.assertRaises(IndexError):
       pipeline.shaderStageAt(2)
+    #  The triangle is blended with what is there, and drawn where the
+    #  stencil test passes: Qt makes the pipeline with these as well.
+    blend = QRhiGraphicsPipeline.TargetBlend()
+    blend.enable = True
+    state = QRhiGraphicsPipeline.StencilOpState()
+    state.compareOp = QRhiGraphicsPipeline.CompareOp.Equal
+    pipeline.setTargetBlends([blend])
+    pipeline.setStencilTest(True)
+    pipeline.setStencilFront(state)
+    pipeline.setStencilBack(state)
+    self.assertTrue(pipeline.create())
+    self.assertIs(pipeline.targetBlendAt(0).enable, True)
+    self.assertIs(
+        pipeline.stencilFront().compareOp,
+        QRhiGraphicsPipeline.CompareOp.Equal)
     #  The second frame: the renderer draws the triangle.
     renderer.pipeline, renderer.bindings = pipeline, bindings
     renderer.corners, renderer.numbers = corners, numbers
