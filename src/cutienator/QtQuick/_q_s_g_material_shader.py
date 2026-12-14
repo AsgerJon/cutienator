@@ -5,8 +5,8 @@ QSGMaterialShader binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost, save
-#  'RenderState.rhi', 'RenderState.resourceUpdateBatch', written by hand on
-#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'RenderState.rhi', 'RenderState.resourceUpdateBatch', 'setShader', written
+#  by hand on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -26,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QRect
   from ..QtGui import QMatrix4x4
-  from ..QtGui import QRhi, QRhiResourceUpdateBatch
+  from ..QtGui import QRhi, QRhiResourceUpdateBatch, QShader
   from . import QSGMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -48,10 +48,14 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGMaterialShader that has a ritual and that Python
-  can call so far, 8 names in all: 'updateUniformData', 'updateSampledImage',
+  can call so far, 9 names in all: 'updateUniformData', 'updateSampledImage',
   'updateGraphicsPipelineState', 'flags', 'setFlag', 'setFlags',
-  'combinedImageSamplerCount', 'setShaderFileName'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'combinedImageSamplerCount', 'setShaderFileName', 'setShader'. It can be
+  made from Python, in 1 way; see '__init__'.
+
+  'setShader', which takes a QShader, a class of Qt's rendering layer, is
+  written by hand: ClassGenerator writes no function that names a class of
+  that folder of Qt's headers.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1512,6 +1516,32 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QSGMaterialShader17setShaderFileNameENS_5StageERK7QStri'
         'ngi',
         stage.value, filename, viewCount,
+    )
+
+  @overload(Stage, WAIT['QShader'])
+  def setShader(self, stage: Stage, shader: QShader) -> None:
+    """
+    Calls Qt's 'void QSGMaterialShader::setShader(Stage stage, const
+    QShader &shader)': the shader of one stage, handed over as an object
+    where 'setShaderFileName' names a '.qsb' file. Written by hand on
+    2026-12-14: QShader is a class of Qt's rendering layer.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgmaterialshader.html#setShader
+
+    Parameters
+    ----------
+
+    stage : Stage
+      Passed on as its number.
+
+    shader : QShader
+      Passed on as a value: Qt copies the C++ QShader, which stays
+      Python's own.
+    """
+    #  void QSGMaterialShader::setShader(Stage stage, const QShader &shader)
+    self.uglySide.call(
+        'ritual_cute_sg_material_shader_set_shader', stage.value,
+        self._valueOf(shader),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

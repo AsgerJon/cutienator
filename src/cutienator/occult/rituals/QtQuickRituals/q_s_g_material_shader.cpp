@@ -3,7 +3,9 @@
 //  ritual_cute_sg_render_state_rhi and
 //  ritual_cute_sg_render_state_resource_update_batch added, for
 //  QSGMaterialShader.RenderState.rhi and resourceUpdateBatch, which give a
-//  QRhi and a QRhiResourceUpdateBatch, eldritch classes. Kept as it is when
+//  QRhi and a QRhiResourceUpdateBatch, eldritch classes; and
+//  ritual_cute_sg_material_shader_set_shader, for
+//  QSGMaterialShader.setShader, which takes a QShader. Kept as it is when
 //  RitualGenerator writes the file again.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgmaterialshader.h>
@@ -283,4 +285,15 @@ extern "C" Q_DECL_EXPORT
 QRhiResourceUpdateBatch *ritual_cute_sg_render_state_resource_update_batch(
     QSGMaterialShader::RenderState *self) {
   return self->resourceUpdateBatch();
+}
+
+//  void QSGMaterialShader::setShader(Stage stage, const QShader &shader)
+//  Added by hand on 2026-12-14: QShader is a class of Qt's rendering layer
+//  written by hand that day, which Qt takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_sg_material_shader_set_shader(
+    QSGMaterialShader *self,
+    int stage,
+    const QShader *shader) {
+  self->setShader(static_cast<QSGMaterialShader::Stage>(stage), *shader);
 }

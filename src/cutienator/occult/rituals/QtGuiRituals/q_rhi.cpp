@@ -232,3 +232,51 @@ void ritual_cute_rhi_set_pipeline_cache_data(
     const QByteArray *data) {
   self->setPipelineCacheData(*data);
 }
+
+//  QRhiBuffer *QRhi::newBuffer(QRhiBuffer::Type type,
+//      QRhiBuffer::UsageFlags usage, quint32 size)
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_cute_rhi_new_buffer(
+    QRhi *self,
+    int type,
+    int usage,
+    quint32 size) {
+  return self->newBuffer(
+      static_cast<QRhiBuffer::Type>(type),
+      QRhiBuffer::UsageFlags::fromInt(usage), size);
+}
+
+//  QRhiGraphicsPipeline *QRhi::newGraphicsPipeline()
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline *ritual_cute_rhi_new_graphics_pipeline(QRhi *self) {
+  return self->newGraphicsPipeline();
+}
+
+//  QRhiShaderResourceBindings *QRhi::newShaderResourceBindings()
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_cute_rhi_new_shader_resource_bindings(
+    QRhi *self) {
+  return self->newShaderResourceBindings();
+}
+
+//  QRhiSampler *QRhi::newSampler(QRhiSampler::Filter magFilter,
+//      QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
+//      QRhiSampler::AddressMode addressU, QRhiSampler::AddressMode
+//      addressV, QRhiSampler::AddressMode addressW)
+extern "C" Q_DECL_EXPORT
+QRhiSampler *ritual_cute_rhi_new_sampler(
+    QRhi *self,
+    int magFilter,
+    int minFilter,
+    int mipmapMode,
+    int addressU,
+    int addressV,
+    int addressW) {
+  return self->newSampler(
+      static_cast<QRhiSampler::Filter>(magFilter),
+      static_cast<QRhiSampler::Filter>(minFilter),
+      static_cast<QRhiSampler::Filter>(mipmapMode),
+      static_cast<QRhiSampler::AddressMode>(addressU),
+      static_cast<QRhiSampler::AddressMode>(addressV),
+      static_cast<QRhiSampler::AddressMode>(addressW));
+}

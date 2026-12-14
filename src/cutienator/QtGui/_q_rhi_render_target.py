@@ -9,8 +9,25 @@ QRhiRenderTarget binding of the Qt C++
 #  for.
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from ..QtCore import QSize
 from . import QRhiResource
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The cute classes this file names and is not built on. Each is brought
+#  in by the program that uses it, and a signature naming it waits until
+#  then; see 'WAIT'.
+QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object.
+NoneType = type(None)
 
 
 class QRhiRenderTarget(QRhiResource):
@@ -29,14 +46,9 @@ class QRhiRenderTarget(QRhiResource):
   What exists
   -----------
 
-  'pixelSize', 'devicePixelRatio' and 'sampleCount'.
-
-  What is left out, and why
-  -------------------------
-
-  - Qt's 'renderPassDescriptor' and 'setRenderPassDescriptor': each gives
-    or takes a QRhiRenderPassDescriptor, a class cutienator does not have
-    yet.
+  Every function of Qt's QRhiRenderTarget: 'pixelSize',
+  'devicePixelRatio', 'sampleCount', 'renderPassDescriptor' and
+  'setRenderPassDescriptor'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,9 +107,53 @@ class QRhiRenderTarget(QRhiResource):
     return self.uglySide.call(
         'ritual_cute_rhi_render_target_sample_count')
 
+  def renderPassDescriptor(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Calls Qt's 'QRhiRenderPassDescriptor
+    *QRhiRenderTarget::renderPassDescriptor() const': what a pipeline
+    has to know of this render target to draw into it, as
+    'QRhiGraphicsPipeline.setRenderPassDescriptor' takes it.
+
+    Returns
+    -------
+
+    Optional[QRhiRenderPassDescriptor]
+      The cute QRhiRenderPassDescriptor standing for the descriptor the
+      render target has, or None where it has none.
+    """
+    #  QRhiRenderPassDescriptor *QRhiRenderTarget::renderPassDescriptor()
+    #      const
+    address = self.uglySide.call(
+        'ritual_cute_rhi_render_target_render_pass')
+    from . import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QRhiRenderPassDescriptor)
+  @overload(NoneType)
+  def setRenderPassDescriptor(
+      self,
+      desc: Optional[QRhiRenderPassDescriptor],
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiRenderTarget::setRenderPassDescriptor(
+    QRhiRenderPassDescriptor *desc)'.
+
+    Parameters
+    ----------
+
+    desc : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object, which the render
+      target does not keep alive. None is passed on as no object.
+    """
+    #  void QRhiRenderTarget::setRenderPassDescriptor(
+    #      QRhiRenderPassDescriptor *desc)
+    self.uglySide.call(
+        'ritual_cute_rhi_render_target_set_render_pass',
+        self._addressOf(desc))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

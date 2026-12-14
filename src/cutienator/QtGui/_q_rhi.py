@@ -17,13 +17,14 @@ from worktoy.keenum import Kee
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QByteArray, QSize
-from . import QRhiTexture
+from . import QRhiBuffer, QRhiSampler, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QList, QThread
-  from . import QMatrix4x4, QRhiResourceUpdateBatch
+  from . import QMatrix4x4, QRhiGraphicsPipeline, QRhiResourceUpdateBatch
+  from . import QRhiShaderResourceBindings
 
 #  The class of None, for a signature that takes None in the place of an
 #  object.
@@ -47,7 +48,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   -----------
 
   'create' (the Null backend), 'backend', 'backendName', 'thread',
-  'newTexture', 'newTextureArray', 'nextResourceUpdateBatch',
+  'newBuffer', 'newTexture', 'newTextureArray', 'newSampler',
+  'newShaderResourceBindings', 'newGraphicsPipeline',
+  'nextResourceUpdateBatch',
   'isRecordingFrame', 'currentFrameSlot', 'finish',
   'supportedSampleCounts', 'ubufAlignment', 'ubufAligned',
   'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
@@ -64,14 +67,13 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   - 'create' for the backends that draw, 'probe' and 'enumerateAdapters':
     each takes the parameters of its backend, as QRhiGles2InitParams,
     classes cutienator does not have yet.
-  - 'newBuffer', 'newRenderBuffer', 'newSampler', 'newGraphicsPipeline',
-    'newComputePipeline', 'newShaderResourceBindings',
+  - 'newRenderBuffer', 'newComputePipeline',
     'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain',
     'beginFrame', 'endFrame', 'beginOffscreenFrame', 'endOffscreenFrame',
     'driverInfo', 'statistics', 'nativeHandles', 'setQueueSubmitParams'
     and 'updateSwapChainProxyData': each gives or takes a class of Qt's
-    rendering layer cutienator does not have yet, as QRhiBuffer,
-    QRhiSwapChain and QRhiCommandBuffer.
+    rendering layer cutienator does not have yet, as QRhiRenderBuffer
+    and QRhiSwapChain.
   - 'addCleanupCallback' and 'removeCleanupCallback': take a function of
     C++; not written yet.
   - 'supportedShadingRates': not written yet.
@@ -563,6 +565,133 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         self._valueOf(pixelSize), sampleCount,
         0 if flags is None else flags.value)
     return self._keptTexture(address)
+
+  @overload(QRhiBuffer.Type, QRhiBuffer.UsageFlags, int)
+  def newBuffer(
+      self,
+      type: QRhiBuffer.Type,
+      usage: QRhiBuffer.UsageFlags,
+      size: int,
+  ) -> QRhiBuffer:
+    """
+    Calls Qt's 'QRhiBuffer *QRhi::newBuffer(QRhiBuffer::Type type,
+    QRhiBuffer::UsageFlags usage, quint32 size)'. The buffer has nothing
+    on the graphics card until its 'create()'.
+
+    Parameters
+    ----------
+
+    type : QRhiBuffer.Type
+      Passed on as its number.
+
+    usage : QRhiBuffer.UsageFlags
+      Passed on as its number.
+
+    size : int
+      The number of bytes, passed on as it is.
+
+    Returns
+    -------
+
+    QRhiBuffer
+      A new cute QRhiBuffer around the buffer Qt made. As in C++, the
+      program says when it goes, with 'deleteLater()'. It holds this
+      cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiBuffer *QRhi::newBuffer(QRhiBuffer::Type type,
+    #      QRhiBuffer::UsageFlags usage, quint32 size)
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_buffer', type.value, usage.value, size)
+    buffer = QRhiBuffer._cuteAnew(address)
+    buffer.__kept_rhi__ = self
+    return buffer
+
+  @overload(
+      QRhiSampler.Filter, QRhiSampler.Filter, QRhiSampler.Filter,
+      QRhiSampler.AddressMode, QRhiSampler.AddressMode)
+  @overload(
+      QRhiSampler.Filter, QRhiSampler.Filter, QRhiSampler.Filter,
+      QRhiSampler.AddressMode, QRhiSampler.AddressMode,
+      QRhiSampler.AddressMode)
+  def newSampler(
+      self,
+      magFilter: QRhiSampler.Filter,
+      minFilter: QRhiSampler.Filter,
+      mipmapMode: QRhiSampler.Filter,
+      addressU: QRhiSampler.AddressMode,
+      addressV: QRhiSampler.AddressMode,
+      addressW: QRhiSampler.AddressMode = QRhiSampler.AddressMode.Repeat,
+  ) -> QRhiSampler:
+    """
+    Calls Qt's 'QRhiSampler *QRhi::newSampler(QRhiSampler::Filter
+    magFilter, QRhiSampler::Filter minFilter, QRhiSampler::Filter
+    mipmapMode, QRhiSampler::AddressMode addressU,
+    QRhiSampler::AddressMode addressV, QRhiSampler::AddressMode
+    addressW)'. The sampler has nothing on the graphics card until its
+    'create()'. Each argument is passed on as its number; 'addressW' may
+    be left out, as in Qt: it is then QRhiSampler.AddressMode.Repeat.
+
+    Returns
+    -------
+
+    QRhiSampler
+      A new cute QRhiSampler around the sampler Qt made. As in C++, the
+      program says when it goes, with 'deleteLater()'. It holds this
+      cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiSampler *QRhi::newSampler(QRhiSampler::Filter magFilter,
+    #      QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
+    #      QRhiSampler::AddressMode addressU, QRhiSampler::AddressMode
+    #      addressV, QRhiSampler::AddressMode addressW)
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_sampler', magFilter.value, minFilter.value,
+        mipmapMode.value, addressU.value, addressV.value, addressW.value)
+    sampler = QRhiSampler._cuteAnew(address)
+    sampler.__kept_rhi__ = self
+    return sampler
+
+  def newShaderResourceBindings(self) -> QRhiShaderResourceBindings:
+    """
+    Calls Qt's 'QRhiShaderResourceBindings
+    *QRhi::newShaderResourceBindings()'. The object has no bindings, and
+    nothing on the graphics card until its 'create()'.
+
+    Returns
+    -------
+
+    QRhiShaderResourceBindings
+      A new cute QRhiShaderResourceBindings around the object Qt made.
+      As in C++, the program says when it goes, with 'deleteLater()'. It
+      holds this cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiShaderResourceBindings *QRhi::newShaderResourceBindings()
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_shader_resource_bindings')
+    from . import QRhiShaderResourceBindings
+    bindings = QRhiShaderResourceBindings._cuteAnew(address)
+    bindings.__kept_rhi__ = self
+    return bindings
+
+  def newGraphicsPipeline(self) -> QRhiGraphicsPipeline:
+    """
+    Calls Qt's 'QRhiGraphicsPipeline *QRhi::newGraphicsPipeline()'. The
+    pipeline holds nothing yet; see 'QRhiGraphicsPipeline' for what it
+    takes before its 'create()'.
+
+    Returns
+    -------
+
+    QRhiGraphicsPipeline
+      A new cute QRhiGraphicsPipeline around the pipeline Qt made. As in
+      C++, the program says when it goes, with 'deleteLater()'. It holds
+      this cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiGraphicsPipeline *QRhi::newGraphicsPipeline()
+    address = self.uglySide.call('ritual_cute_rhi_new_graphics_pipeline')
+    from . import QRhiGraphicsPipeline
+    pipeline = QRhiGraphicsPipeline._cuteAnew(address)
+    pipeline.__kept_rhi__ = self
+    return pipeline
 
   def _keptTexture(self, address: int) -> QRhiTexture:
     """Gives the new cute QRhiTexture around a texture this QRhi made,

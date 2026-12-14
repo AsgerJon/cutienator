@@ -8,8 +8,7 @@
       "nothing", "address", "address"
     ],
     "ritual_cute_rhi_command_buffer_begin_pass": [
-      "nothing", "address", "address", "address", "address", "address",
-      "int"
+      "nothing", "address", "address", "address", "address", "address", "int"
     ],
     "ritual_cute_rhi_command_buffer_end_pass": [
       "nothing", "address", "address"
@@ -51,6 +50,30 @@
     "ritual_cute_rhi_command_buffer_end_external": ["nothing", "address"],
     "ritual_cute_rhi_command_buffer_last_completed_gpu_time": [
       "double", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_set_vertex_input": [
+      "nothing", "address", "int", "int", "address", "address", "address",
+      "unsigned int", "int"
+    ],
+    "ritual_cute_rhi_command_buffer_set_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_set_scissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_draw_indirect": [
+      "nothing", "address", "address", "unsigned int", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_rhi_command_buffer_draw_indexed_indirect": [
+      "nothing", "address", "address", "unsigned int", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_rhi_command_buffer_set_graphics_pipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_set_shader_resources": [
+      "nothing", "address", "address", "int", "address", "address"
     ]
   }
 }

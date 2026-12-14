@@ -46,6 +46,9 @@
     "ritual_cute_sg_render_state_rhi": ["address", "address"],
     "ritual_cute_sg_render_state_resource_update_batch": [
       "address", "address"
+    ],
+    "ritual_cute_sg_material_shader_set_shader": [
+      "nothing", "address", "int", "address"
     ]
   }
 }

@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 8 classes written, and 26 functions of 9 classes that give or take them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 21 classes written, and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at night on 2026-12-14
+In all: 94 gaps in 15 rows, and 20 problems (late at night on
+2026-12-14 thirteen more classes of Qt's rendering layer written,
+under P95, with which a program draws a shape, no count changed; at
+night on 2026-12-14
 three more classes of Qt's rendering layer and 26 functions that give
 or take the eldritch classes written, under P95, no count changed:
 the sorter words them "not a gap"; late on the
@@ -591,11 +594,26 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   of Qt's public API that give or take a QRhiRenderTarget or a
   QRhiCommandBuffer (see the Log). A program can clear what it draws
   into to a color; it cannot draw shapes yet.
-  Not there yet, known so far. What drawing shapes needs, each named
-  by a function QRhiCommandBuffer or QRhi leaves out:
-  QRhiGraphicsPipeline, QRhiShaderResourceBindings, QRhiBuffer,
-  QRhiViewport, QRhiScissor, QRhiRenderPassDescriptor, QRhiSampler,
-  QShader and QRhiShaderStage, QRhiVertexInputLayout. Further:
+  Written 2026-12-14, late at night: the thirteen classes a shape is
+  drawn with: QRhiBuffer, QRhiViewport, QRhiScissor, QShader,
+  QRhiShaderStage, QRhiVertexInputBinding, QRhiVertexInputAttribute,
+  QRhiVertexInputLayout, QRhiSampler, QRhiShaderResourceBinding,
+  QRhiShaderResourceBindings, QRhiRenderPassDescriptor and
+  QRhiGraphicsPipeline, with the functions of QRhi,
+  QRhiResourceUpdateBatch, QRhiRenderTarget and QRhiCommandBuffer
+  that give or take them (see the Log). A program can draw a shape:
+  shaders baked by Qt's tool 'qsb', corners in a buffer, a pipeline,
+  and 'draw' in a pass.
+  Not there yet, known so far. Inside the classes written: the
+  structs 'TargetBlend' and 'StencilOpState' of QRhiGraphicsPipeline
+  (blending and the stencil test are Qt's defaults until then);
+  'sampledTextures' and 'textures' of QRhiShaderResourceBinding;
+  QShaderDescription, QShaderKey and QShaderCode, which QShader
+  gives and takes; 'nativeBuffer', 'nativeTexture' and their like.
+  Further:
+  QRhiReadbackResult, which 'readBackBuffer' and 'readBackTexture'
+  fill; QRhiTextureUploadDescription and QRhiTextureCopyDescription
+  of QRhiResourceUpdateBatch;
   QRhiRenderBuffer, which QRhiWidget and QQuickRhiItemRenderer hand
   out ('msaaColorBuffer', 'depthStencilBuffer'); QRhiSwapChain, with
   'QQuickWindow.swapChain'; QRhiTextureRenderTarget and its
@@ -603,10 +621,11 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   texture without a window; QRhiComputePipeline, QRhiNativeHandles;
   the parameters of the backends that draw (QRhiGles2InitParams and
   its like); QPlatformScreen. And the
-  19 classes the class files call "kept out of Qt's public API" (12
+  18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
-  QRhiCommandBuffer, QSSGRenderGraphObject, QGeoMappingManagerEngine,
-  QJSList, QQmlV4Function): for each, look whether a public function
+  QSSGRenderGraphObject, QGeoMappingManagerEngine,
+  QJSList, QQmlV4Function; QRhiCommandBuffer was the 19th and is
+  written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
 - P93. Struck 2026-12-14, the same evening: written by hand and run
@@ -1110,6 +1129,95 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, late at night, on his "carry on" after a compaction:
+  a program draws a shape through Qt's rendering layer. Thirteen
+  classes of QtGui written by hand, whole, class file and ritual
+  file each, 176 rituals. Five eldritch, built on QRhiResource:
+  QRhiBuffer (bytes on the graphics card), QRhiSampler,
+  QRhiShaderResourceBindings (all that the shaders of a pipeline
+  read) and QRhiGraphicsPipeline (46 functions, 10 enumerating
+  classes), each made by the QRhi, and QRhiRenderPassDescriptor,
+  which 'QRhiRenderTarget.renderPassDescriptor' hands out. Eight value
+  classes a program makes: QRhiViewport, QRhiScissor, QShader (made
+  of the bytes of a '.qsb' file by 'fromSerialized'),
+  QRhiShaderStage, QRhiVertexInputBinding, QRhiVertexInputAttribute,
+  QRhiVertexInputLayout and QRhiShaderResourceBinding (the 11
+  functions named for what is bound, 15 forms).
+  19 rituals more in the ritual files of four classes written earlier
+  that day: 'QRhi.newBuffer', 'newSampler',
+  'newShaderResourceBindings' and 'newGraphicsPipeline';
+  'QRhiResourceUpdateBatch.updateDynamicBuffer' (3 forms) and
+  'uploadStaticBuffer' (5 forms);
+  'QRhiRenderTarget.renderPassDescriptor' and
+  'setRenderPassDescriptor'; 'QRhiCommandBuffer.setGraphicsPipeline',
+  'setShaderResources', 'setVertexInput', 'setViewport',
+  'setScissor', 'drawIndirect' and 'drawIndexedIndirect'.
+  And 'QSGMaterialShader.setShader' of QtQuick, in a class file
+  ClassGenerator wrote: the one function of Qt's public headers
+  outside the folder 'rhi' that gives or takes one of the thirteen
+  (a QShader), found by the search of those headers for the names.
+  Choices of mine in them, each after what cutienator already does:
+  - Where Qt takes 'const void *data' for the bytes of a buffer, the
+    cute function takes memory of Python as every cute function does
+    ('CuteMixin._memoryOf': bytes, a bytearray, a memoryview, an
+    array.array, an array of numpy); where Qt takes a QByteArray, a
+    QByteArray. A size the bytes do not hold is refused with
+    ValueError before Qt reads past them, and an int is refused where
+    it would be read as an address.
+  - Where C++ takes a number and the address of the first element, or
+    a list in braces, the cute function takes a list of Python, as
+    the cute 'QPainter.drawPoints' takes a list: 'setVertexInput(0,
+    [(buffer, 0)])', 'setShaderResources(bindings, [(0, 64)])',
+    'setShaderStages([...])', 'setBindings([...])'.
+  - Where C++ gives the address of an element inside an object
+    ('bindingAt', 'attributeAt', 'shaderStageAt'), the cute function
+    gives a copy, and IndexError for a place that is not there, where
+    Qt would stop the program.
+  - A member Qt names 'None' is 'NULL' (QRhiSampler.Filter,
+    QRhiGraphicsPipeline.CullMode), as EnumGenerator writes it.
+  - 'beginFullDynamicBufferUpdateForCurrentFrame' gives Qt's memory
+    as a memoryview Python writes into, as the cute 'QImage.bits'.
+  Qt's own doing, said in the docstrings: 'uploadStaticBuffer(buffer,
+  QByteArray)' does nothing, without a word, where the QByteArray is
+  not as long as the buffer.
+  Seen on the way, changed nothing: 'bytes' are not taken where a
+  cute function declares a QByteArray (QByteArray names no
+  '__implicit_from__'), so 'cb.debugMarkBegin(b"mark")' is refused
+  and 'cb.debugMarkBegin(QByteArray(b"mark"))' is the way; a number
+  or a name in a str is taken where an enumerating class is declared
+  (his tolerance, and worktoy's keenum).
+  Layout helpers used, in `tmp/keep/eldritch/shape/`: `stamp.py`
+  (the section banners and the fixed '__copy__', '__deepcopy__',
+  '__eq__' and '__ne__' of a value class), `append_rituals.py` and
+  `relayout_sigils.py`; the 15 rituals of the functions of
+  QRhiShaderResourceBinding named for what is bound, which are of
+  one shape, were laid out by a scratch script from a table typed
+  from Qt's declarations, and the sigil file of QRhiGraphicsPipeline
+  was written by one from its ritual file. Nothing went through
+  ClassGenerator, RitualGenerator or DependencyTree.
+  Summon of QtGui on his PC, one core: OK (264 ritual files, nothing
+  left out, 13 seconds); 195 rituals more than before the work, none
+  fewer. Summon of QtQuick: OK, 1 ritual more, none fewer. Keep check
+  "same text True" for the 20 class files of Qt's rendering layer and
+  for that of QSGMaterialShader.
+  `tests/test_ledger_eldritch_shape.py` (8 tests) and
+  `tests/test_ledger_eldritch_triangle.py` (11 tests). The one that
+  counts: the Null backend makes a pipeline only of valid shaders
+  for a vertex stage, a render pass descriptor and shader resource
+  bindings, so the test sees 'QRhiGraphicsPipeline.create()' answer
+  False after each piece but the last and True after it, with two
+  shaders baked by 'qsb' and held in the test as bytes; then a
+  renderer of a class of Python, which Qt Quick has draw, sets the
+  pipeline, the bindings, the viewport and the buffer of corners and
+  calls 'draw(3)' in a pass. Buffers are written and read back
+  through Qt's own memory.
+  An older test held the number of rituals five class files name
+  (63); it takes that number or more now (the test was wrong).
+  The suite on his PC, one core: 193 of 193 test files (54 skip
+  something); the five example checks pass.
+  NOT checked: the Null backend draws nothing, so no test sees a
+  pixel, and no shader has run on a graphics card; macOS and Windows
+  have compiled none of these ritual files.
 - 2026-12-14, at night, after the 16 functions below: a program can
   draw through Qt's rendering layer as far as clearing to a color.
   Three classes of QtGui written by hand, whole, class file and

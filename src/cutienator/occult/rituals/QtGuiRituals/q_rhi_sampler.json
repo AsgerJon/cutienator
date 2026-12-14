@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiSampler, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_sampler_mag_filter": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_mag_filter": ["nothing", "address", "int"],
+    "ritual_cute_rhi_sampler_min_filter": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_min_filter": ["nothing", "address", "int"],
+    "ritual_cute_rhi_sampler_mipmap_mode": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_mipmap_mode": ["nothing", "address", "int"],
+    "ritual_cute_rhi_sampler_address_u": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_address_u": ["nothing", "address", "int"],
+    "ritual_cute_rhi_sampler_address_v": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_address_v": ["nothing", "address", "int"],
+    "ritual_cute_rhi_sampler_address_w": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_address_w": ["nothing", "address", "int"],
+    "ritual_cute_rhi_sampler_texture_compare_op": ["int", "address"],
+    "ritual_cute_rhi_sampler_set_texture_compare_op": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_sampler_create": ["bool", "address"]
+  }
+}

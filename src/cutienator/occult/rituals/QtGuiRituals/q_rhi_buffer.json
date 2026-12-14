@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiBuffer, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_buffer_type": ["int", "address"],
+    "ritual_cute_rhi_buffer_set_type": ["nothing", "address", "int"],
+    "ritual_cute_rhi_buffer_usage": ["int", "address"],
+    "ritual_cute_rhi_buffer_set_usage": ["nothing", "address", "int"],
+    "ritual_cute_rhi_buffer_size": ["unsigned int", "address"],
+    "ritual_cute_rhi_buffer_set_size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_buffer_create": ["bool", "address"],
+    "ritual_cute_rhi_buffer_begin_full_update": ["address", "address"],
+    "ritual_cute_rhi_buffer_end_full_update": ["nothing", "address"],
+    "ritual_cute_rhi_buffer_full_update": [
+      "nothing", "address", "address", "unsigned int"
+    ]
+  }
+}

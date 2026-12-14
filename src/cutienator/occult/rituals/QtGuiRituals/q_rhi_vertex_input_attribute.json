@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiVertexInputAttribute, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vertex_attribute_new": ["address"],
+    "ritual_cute_rhi_vertex_attribute_new_of": [
+      "address", "int", "int", "int", "unsigned int", "int"
+    ],
+    "ritual_cute_rhi_vertex_attribute_copy": ["address", "address"],
+    "ritual_cute_rhi_vertex_attribute_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vertex_attribute_binding": ["int", "address"],
+    "ritual_cute_rhi_vertex_attribute_set_binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_attribute_location": ["int", "address"],
+    "ritual_cute_rhi_vertex_attribute_set_location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_attribute_format": ["int", "address"],
+    "ritual_cute_rhi_vertex_attribute_set_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_attribute_offset": ["unsigned int", "address"],
+    "ritual_cute_rhi_vertex_attribute_set_offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vertex_attribute_matrix_slice": ["int", "address"],
+    "ritual_cute_rhi_vertex_attribute_set_matrix_slice": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_attribute_equal": ["bool", "address", "address"]
+  }
+}

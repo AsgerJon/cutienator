@@ -1,0 +1,57 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiShaderResourceBinding, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_binding_new": ["address"],
+    "ritual_cute_rhi_binding_copy": ["address", "address"],
+    "ritual_cute_rhi_binding_drop": ["nothing", "address"],
+    "ritual_cute_rhi_binding_is_layout_compatible": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_rhi_binding_equal": ["bool", "address", "address"],
+    "ritual_cute_rhi_binding_uniform_buffer": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_rhi_binding_uniform_buffer_range": [
+      "address", "int", "int", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_rhi_binding_uniform_buffer_dynamic": [
+      "address", "int", "int", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_binding_sampled_texture": [
+      "address", "int", "int", "address", "address"
+    ],
+    "ritual_cute_rhi_binding_texture": ["address", "int", "int", "address"],
+    "ritual_cute_rhi_binding_sampler": ["address", "int", "int", "address"],
+    "ritual_cute_rhi_binding_image_load": [
+      "address", "int", "int", "address", "int"
+    ],
+    "ritual_cute_rhi_binding_image_store": [
+      "address", "int", "int", "address", "int"
+    ],
+    "ritual_cute_rhi_binding_image_load_store": [
+      "address", "int", "int", "address", "int"
+    ],
+    "ritual_cute_rhi_binding_buffer_load": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_rhi_binding_buffer_load_range": [
+      "address", "int", "int", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_rhi_binding_buffer_store": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_rhi_binding_buffer_store_range": [
+      "address", "int", "int", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_rhi_binding_buffer_load_store": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_rhi_binding_buffer_load_store_range": [
+      "address", "int", "int", "address", "unsigned int", "unsigned int"
+    ]
+  }
+}

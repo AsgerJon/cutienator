@@ -1,0 +1,26 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiShaderStage, a value class a program makes; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_shader_stage_new": ["address"],
+    "ritual_cute_rhi_shader_stage_new_of": [
+      "address", "int", "address", "int"
+    ],
+    "ritual_cute_rhi_shader_stage_copy": ["address", "address"],
+    "ritual_cute_rhi_shader_stage_drop": ["nothing", "address"],
+    "ritual_cute_rhi_shader_stage_type": ["int", "address"],
+    "ritual_cute_rhi_shader_stage_set_type": ["nothing", "address", "int"],
+    "ritual_cute_rhi_shader_stage_shader": ["address", "address"],
+    "ritual_cute_rhi_shader_stage_set_shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_shader_stage_shader_variant": ["int", "address"],
+    "ritual_cute_rhi_shader_stage_set_shader_variant": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_shader_stage_equal": ["bool", "address", "address"]
+  }
+}

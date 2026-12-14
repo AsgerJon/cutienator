@@ -13,6 +13,26 @@
     "ritual_cute_rhi_batch_copy_texture": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_cute_rhi_batch_generate_mips": ["nothing", "address", "address"]
+    "ritual_cute_rhi_batch_generate_mips": ["nothing", "address", "address"],
+    "ritual_cute_rhi_batch_update_dynamic_buffer": [
+      "nothing", "address", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_batch_update_dynamic_buffer_sized": [
+      "nothing", "address", "address", "unsigned int", "unsigned int",
+      "address"
+    ],
+    "ritual_cute_rhi_batch_upload_static_buffer": [
+      "nothing", "address", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_batch_upload_static_buffer_sized": [
+      "nothing", "address", "address", "unsigned int", "unsigned int",
+      "address"
+    ],
+    "ritual_cute_rhi_batch_upload_static_buffer_whole": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_batch_upload_static_buffer_memory": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

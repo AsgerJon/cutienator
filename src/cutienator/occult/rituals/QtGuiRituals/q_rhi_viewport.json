@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiViewport, a value class a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_viewport_new": ["address"],
+    "ritual_cute_rhi_viewport_new_of": [
+      "address", "double", "double", "double", "double", "double", "double"
+    ],
+    "ritual_cute_rhi_viewport_copy": ["address", "address"],
+    "ritual_cute_rhi_viewport_drop": ["nothing", "address"],
+    "ritual_cute_rhi_viewport_viewport": ["nothing", "address", "address"],
+    "ritual_cute_rhi_viewport_set_viewport": [
+      "nothing", "address", "double", "double", "double", "double"
+    ],
+    "ritual_cute_rhi_viewport_min_depth": ["double", "address"],
+    "ritual_cute_rhi_viewport_set_min_depth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_rhi_viewport_max_depth": ["double", "address"],
+    "ritual_cute_rhi_viewport_set_max_depth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_rhi_viewport_equal": ["bool", "address", "address"]
+  }
+}

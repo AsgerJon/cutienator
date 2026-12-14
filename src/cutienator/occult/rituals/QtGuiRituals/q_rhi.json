@@ -45,6 +45,14 @@
     "ritual_cute_rhi_pipeline_cache_data": ["address", "address"],
     "ritual_cute_rhi_set_pipeline_cache_data": [
       "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_new_buffer": [
+      "address", "address", "int", "int", "unsigned int"
+    ],
+    "ritual_cute_rhi_new_graphics_pipeline": ["address", "address"],
+    "ritual_cute_rhi_new_shader_resource_bindings": ["address", "address"],
+    "ritual_cute_rhi_new_sampler": [
+      "address", "address", "int", "int", "int", "int", "int", "int"
     ]
   }
 }

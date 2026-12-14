@@ -96,7 +96,9 @@ class TestLedgerEldritchRhiSurface(BaseTest):
         count += 1
         self.assertIn(ritual, sigils, stem)
         self.assertIn('%s(' % ritual, written, stem)
-    self.assertEqual(count, 63)
+    #  63 when the five classes were written; more since, as functions
+    #  that give or take newer classes are added to them.
+    self.assertGreaterEqual(count, 63)
 
   def test_the_enums_are_as_qt_has_them(self) -> None:
     """The first and the last name of each enum have Qt's numbers."""

@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiVertexInputBinding, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vertex_binding_new": ["address"],
+    "ritual_cute_rhi_vertex_binding_new_of": [
+      "address", "unsigned int", "int", "unsigned int"
+    ],
+    "ritual_cute_rhi_vertex_binding_copy": ["address", "address"],
+    "ritual_cute_rhi_vertex_binding_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vertex_binding_stride": ["unsigned int", "address"],
+    "ritual_cute_rhi_vertex_binding_set_stride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vertex_binding_classification": ["int", "address"],
+    "ritual_cute_rhi_vertex_binding_set_classification": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_binding_instance_step_rate": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_vertex_binding_set_instance_step_rate": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vertex_binding_equal": ["bool", "address", "address"]
+  }
+}

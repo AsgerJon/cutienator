@@ -169,3 +169,101 @@ double ritual_cute_rhi_command_buffer_last_completed_gpu_time(
     QRhiCommandBuffer *self) {
   return self->lastCompletedGpuTime();
 }
+
+//  void QRhiCommandBuffer::setVertexInput(int startBinding, int
+//      bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf,
+//      quint32 indexOffset, IndexFormat indexFormat)
+//  A VertexInput is a std::pair of a buffer and an offset. Python hands
+//  the buffers and the offsets in two arrays of 'bindingCount' each,
+//  which are paired up here. Qt reads the pairs before it returns.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_set_vertex_input(
+    QRhiCommandBuffer *self,
+    int startBinding,
+    int bindingCount,
+    QRhiBuffer *const *buffers,
+    const quint32 *offsets,
+    QRhiBuffer *indexBuf,
+    quint32 indexOffset,
+    int indexFormat) {
+  QVarLengthArray<QRhiCommandBuffer::VertexInput, 8> bindings;
+  bindings.reserve(bindingCount);
+  for (int i = 0; i < bindingCount; ++i)
+    bindings.append(QRhiCommandBuffer::VertexInput(buffers[i], offsets[i]));
+  self->setVertexInput(
+      startBinding, bindingCount, bindings.constData(), indexBuf,
+      indexOffset, static_cast<QRhiCommandBuffer::IndexFormat>(indexFormat));
+}
+
+//  void QRhiCommandBuffer::setViewport(const QRhiViewport &viewport)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_set_viewport(
+    QRhiCommandBuffer *self,
+    const QRhiViewport *viewport) {
+  self->setViewport(*viewport);
+}
+
+//  void QRhiCommandBuffer::setScissor(const QRhiScissor &scissor)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_set_scissor(
+    QRhiCommandBuffer *self,
+    const QRhiScissor *scissor) {
+  self->setScissor(*scissor);
+}
+
+//  void QRhiCommandBuffer::drawIndirect(QRhiBuffer *indirectBuffer,
+//      quint32 indirectBufferOffset, quint32 drawCount, quint32 stride)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_draw_indirect(
+    QRhiCommandBuffer *self,
+    QRhiBuffer *indirectBuffer,
+    quint32 indirectBufferOffset,
+    quint32 drawCount,
+    quint32 stride) {
+  self->drawIndirect(
+      indirectBuffer, indirectBufferOffset, drawCount, stride);
+}
+
+//  void QRhiCommandBuffer::drawIndexedIndirect(QRhiBuffer
+//      *indirectBuffer, quint32 indirectBufferOffset, quint32 drawCount,
+//      quint32 stride)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_draw_indexed_indirect(
+    QRhiCommandBuffer *self,
+    QRhiBuffer *indirectBuffer,
+    quint32 indirectBufferOffset,
+    quint32 drawCount,
+    quint32 stride) {
+  self->drawIndexedIndirect(
+      indirectBuffer, indirectBufferOffset, drawCount, stride);
+}
+
+//  void QRhiCommandBuffer::setGraphicsPipeline(QRhiGraphicsPipeline *ps)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_set_graphics_pipeline(
+    QRhiCommandBuffer *self,
+    QRhiGraphicsPipeline *ps) {
+  self->setGraphicsPipeline(ps);
+}
+
+//  void QRhiCommandBuffer::setShaderResources(QRhiShaderResourceBindings
+//      *srb, int dynamicOffsetCount, const DynamicOffset *dynamicOffsets)
+//  A DynamicOffset is a std::pair of a binding and an offset. Python
+//  hands the bindings and the offsets in two arrays of
+//  'dynamicOffsetCount' each, which are paired up here. Qt reads the
+//  pairs before it returns.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_set_shader_resources(
+    QRhiCommandBuffer *self,
+    QRhiShaderResourceBindings *srb,
+    int dynamicOffsetCount,
+    const int *bindings,
+    const quint32 *offsets) {
+  QVarLengthArray<QRhiCommandBuffer::DynamicOffset, 8> pairs;
+  pairs.reserve(dynamicOffsetCount);
+  for (int i = 0; i < dynamicOffsetCount; ++i)
+    pairs.append(QRhiCommandBuffer::DynamicOffset(bindings[i], offsets[i]));
+  self->setShaderResources(
+      srb, dynamicOffsetCount,
+      dynamicOffsetCount ? pairs.constData() : nullptr);
+}

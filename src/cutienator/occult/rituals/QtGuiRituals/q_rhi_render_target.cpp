@@ -26,3 +26,20 @@ int ritual_cute_rhi_render_target_sample_count(
     const QRhiRenderTarget *self) {
   return self->sampleCount();
 }
+
+//  QRhiRenderPassDescriptor *QRhiRenderTarget::renderPassDescriptor()
+//      const
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_cute_rhi_render_target_render_pass(
+    const QRhiRenderTarget *self) {
+  return self->renderPassDescriptor();
+}
+
+//  void QRhiRenderTarget::setRenderPassDescriptor(
+//      QRhiRenderPassDescriptor *desc)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_render_target_set_render_pass(
+    QRhiRenderTarget *self,
+    QRhiRenderPassDescriptor *desc) {
+  self->setRenderPassDescriptor(desc);
+}

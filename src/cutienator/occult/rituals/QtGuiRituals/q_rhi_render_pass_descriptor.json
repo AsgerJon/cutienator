@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiRenderPassDescriptor, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_render_pass_is_compatible": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_rhi_render_pass_new_compatible": ["address", "address"],
+    "ritual_cute_rhi_render_pass_serialized_format": ["address", "address"]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiShaderResourceBindings, an eldritch class; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_bindings_set_bindings": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_bindings_binding_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_bindings_binding_count": ["long long", "address"],
+    "ritual_cute_rhi_bindings_is_layout_compatible": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_rhi_bindings_serialized_layout_description": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_bindings_create": ["bool", "address"],
+    "ritual_cute_rhi_bindings_update_resources": [
+      "nothing", "address", "int"
+    ]
+  }
+}

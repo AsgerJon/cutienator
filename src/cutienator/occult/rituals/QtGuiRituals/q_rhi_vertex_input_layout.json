@@ -1,0 +1,29 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiVertexInputLayout, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vertex_layout_new": ["address"],
+    "ritual_cute_rhi_vertex_layout_copy": ["address", "address"],
+    "ritual_cute_rhi_vertex_layout_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vertex_layout_set_bindings": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_layout_binding_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_vertex_layout_binding_count": ["long long", "address"],
+    "ritual_cute_rhi_vertex_layout_set_attributes": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_vertex_layout_attribute_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_vertex_layout_attribute_count": [
+      "long long", "address"
+    ],
+    "ritual_cute_rhi_vertex_layout_equal": ["bool", "address", "address"]
+  }
+}

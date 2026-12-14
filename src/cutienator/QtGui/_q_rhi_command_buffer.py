@@ -9,25 +9,32 @@ QRhiCommandBuffer binding of the Qt C++
 #  for.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
 from ..QtCore import QByteArray, QSize
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import List, Optional, Tuple
 
 #  The cute classes this file names and is not built on. Each is brought
 #  in by the program that uses it, and a signature naming it waits until
 #  then; see 'WAIT'.
 QColor = WAIT['QColor']
+QRhiBuffer = WAIT['QRhiBuffer']
 QRhiDepthStencilClearValue = WAIT['QRhiDepthStencilClearValue']
+QRhiGraphicsPipeline = WAIT['QRhiGraphicsPipeline']
 QRhiRenderTarget = WAIT['QRhiRenderTarget']
 QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
+QRhiScissor = WAIT['QRhiScissor']
+QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
+QRhiViewport = WAIT['QRhiViewport']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object.
@@ -50,26 +57,23 @@ class QRhiCommandBuffer(QRhiResource):
   What exists
   -----------
 
-  'resourceUpdate', 'beginPass', 'endPass', 'setBlendConstants',
-  'setStencilRef', 'setShadingRate', 'draw', 'drawIndexed',
-  'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg', 'beginComputePass',
+  'resourceUpdate', 'beginPass', 'endPass', 'setGraphicsPipeline',
+  'setShaderResources', 'setVertexInput',
+  'setViewport', 'setScissor', 'setBlendConstants', 'setStencilRef',
+  'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
+  'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd',
+  'debugMarkMsg', 'beginComputePass',
   'endComputePass', 'dispatch', 'beginExternal', 'endExternal' and
   'lastCompletedGpuTime', and the enums 'IndexFormat' and 'BeginPassFlag'.
-  With them a program clears what it draws into to a color: 'beginPass'
-  and 'endPass'.
+  With them a program draws shapes: between 'beginPass' and 'endPass',
+  'setGraphicsPipeline', 'setShaderResources', 'setViewport',
+  'setVertexInput' and 'draw'.
 
   What is left out, and why
   -------------------------
 
-  Each takes or gives a class cutienator does not have yet. Until they
-  are there a program cannot draw shapes: 'draw' needs a pipeline set.
+  Each takes or gives a class cutienator does not have yet.
 
-  - Qt's 'setGraphicsPipeline': a QRhiGraphicsPipeline.
-  - Qt's 'setShaderResources': a QRhiShaderResourceBindings.
-  - Qt's 'setVertexInput', 'drawIndirect' and 'drawIndexedIndirect': a
-    QRhiBuffer.
-  - Qt's 'setViewport' and 'setScissor': a QRhiViewport and a
-    QRhiScissor.
   - Qt's 'setComputePipeline': a QRhiComputePipeline.
   - Qt's 'nativeHandles': a QRhiNativeHandles.
 
@@ -81,6 +85,11 @@ class QRhiCommandBuffer(QRhiResource):
     back to its QRhi, as after 'QRhiResourceUpdateBatch.release()'.
   - The order of the calls is as in C++: 'beginPass', what is drawn,
     'endPass'. Qt does not check it everywhere.
+  - 'setVertexInput' takes the buffers as a list of pairs, each a
+    QRhiBuffer and the offset into it, where C++ takes their number and
+    the address of the first: 'cb.setVertexInput(0, [(buffer, 0)])'.
+    'setShaderResources' takes its dynamic offsets the same way, as a
+    list of pairs, each the number of a binding and an offset.
   """
 
   class IndexFormat(CuteNum):
@@ -189,6 +198,222 @@ class QRhiCommandBuffer(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_set_shading_rate',
         self._valueOf(coarsePixelSize),
+    )
+
+  @overload(QRhiGraphicsPipeline)
+  def setGraphicsPipeline(self, ps: QRhiGraphicsPipeline) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setGraphicsPipeline(
+    QRhiGraphicsPipeline *ps)': the pipeline the draws that follow in
+    the pass use. Its 'create()' has to have answered True.
+
+    Parameters
+    ----------
+
+    ps : QRhiGraphicsPipeline
+      Passed on as the address of its C++ object. None is refused, with
+      'DispatchException'.
+    """
+    #  void QRhiCommandBuffer::setGraphicsPipeline(QRhiGraphicsPipeline
+    #      *ps)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_graphics_pipeline',
+        self._addressOf(ps),
+    )
+
+  @overload()
+  @overload(QRhiShaderResourceBindings)
+  @overload(NoneType)
+  @overload(QRhiShaderResourceBindings, list)
+  @overload(NoneType, list)
+  def setShaderResources(
+      self,
+      srb: Optional[QRhiShaderResourceBindings] = None,
+      dynamicOffsets: Optional[List[Tuple[int, int]]] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setShaderResources(
+    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    DynamicOffset *dynamicOffsets)': what the shaders of the pipeline
+    set read and write in the draws that follow.
+
+    Parameters
+    ----------
+
+    srb : Optional[QRhiShaderResourceBindings]
+      Passed on as the address of its C++ object. None is passed on as
+      no object, for which Qt takes the one the pipeline was made with.
+      May be left out, as in Qt: it is then None.
+
+    dynamicOffsets : Optional[List[Tuple[int, int]]]
+      An offset for each binding made by
+      'QRhiShaderResourceBinding.uniformBufferWithDynamicOffset': a
+      list of pairs, each the number of the binding and the offset in
+      bytes. C++ takes their number and the address of the first; here
+      the list says both. May be left out, as in Qt: no offsets then.
+
+    Raises
+    ------
+
+    TypeException
+      An element of 'dynamicOffsets' is no pair of two ints. Nothing
+      reaches C++ then.
+
+    ValueError
+      An offset is below 0.
+    """
+    bindings, offsets = [], []
+    for pair in dynamicOffsets or ():
+      if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+        raise TypeException('pair', pair, tuple)
+      for number in pair:
+        if isinstance(number, bool) or not isinstance(number, int):
+          raise TypeException('number', number, int)
+      if pair[1] < 0:
+        infoSpec = """QRhiCommandBuffer.setShaderResources takes an
+        offset as a number from 0 on, and was handed %d."""
+        raise ValueError(' '.join((infoSpec % pair[1]).split()))
+      bindings.append(pair[0])
+      offsets.append(pair[1])
+    #  Held by a name until the ritual has run: Qt reads both arrays
+    #  before it returns.
+    bindingArray = (ctypes.c_int * len(bindings))(*bindings)
+    offsetArray = (ctypes.c_uint * len(offsets))(*offsets)
+    #  void QRhiCommandBuffer::setShaderResources(
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      DynamicOffset *dynamicOffsets)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_shader_resources',
+        self._addressOf(srb), len(bindings),
+        ctypes.addressof(bindingArray), ctypes.addressof(offsetArray),
+    )
+
+  @overload(int, list)
+  @overload(int, list, QRhiBuffer)
+  @overload(int, list, NoneType)
+  @overload(int, list, QRhiBuffer, int)
+  @overload(int, list, NoneType, int)
+  @overload(int, list, QRhiBuffer, int, IndexFormat)
+  @overload(int, list, NoneType, int, IndexFormat)
+  def setVertexInput(
+      self,
+      startBinding: int,
+      bindings: List[Tuple[QRhiBuffer, int]],
+      indexBuf: Optional[QRhiBuffer] = None,
+      indexOffset: int = 0,
+      indexFormat: IndexFormat = IndexFormat.IndexUInt16,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setVertexInput(int startBinding,
+    int bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf,
+    quint32 indexOffset, IndexFormat indexFormat)': says which buffers
+    the next 'draw' reads its corners from, and for 'drawIndexed' the
+    buffer that holds their order.
+    'cb.setVertexInput(0, [(vertexBuffer, 0)])'.
+
+    Parameters
+    ----------
+
+    startBinding : int
+      The number of the first binding, passed on as it is.
+
+    bindings : List[Tuple[QRhiBuffer, int]]
+      The buffers, one for each binding from 'startBinding' on: a list
+      of pairs, each a QRhiBuffer and the offset into it in bytes. C++
+      takes their number and the address of the first; here the list
+      says both. An empty list leaves the buffers as they are.
+
+    indexBuf : Optional[QRhiBuffer]
+      Passed on as the address of its C++ object. None is passed on as
+      no object. May be left out, as in Qt: it is then None.
+
+    indexOffset : int
+      May be left out, as in Qt: it is then 0.
+
+    indexFormat : IndexFormat
+      Passed on as its number. May be left out, as in Qt: it is then
+      IndexFormat.IndexUInt16.
+
+    Raises
+    ------
+
+    TypeException
+      An element of 'bindings' is no pair of a QRhiBuffer and an int.
+      Nothing reaches C++ then.
+
+    ValueError
+      An offset is below 0.
+    """
+    #  Brought in here: the name at the top of the file stands for the
+    #  class in a signature, and is no class to test an object against.
+    from . import QRhiBuffer as Buffer
+    addresses, offsets = [], []
+    for pair in bindings:
+      if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+        raise TypeException('pair', pair, tuple)
+      buffer, offset = pair
+      if not isinstance(buffer, Buffer):
+        raise TypeException('buffer', buffer, Buffer)
+      if isinstance(offset, bool) or not isinstance(offset, int):
+        raise TypeException('offset', offset, int)
+      if offset < 0:
+        infoSpec = """QRhiCommandBuffer.setVertexInput takes the offset
+        into a buffer as a number from 0 on, and was handed %d."""
+        raise ValueError(' '.join((infoSpec % offset).split()))
+      addresses.append(self._addressOf(buffer))
+      offsets.append(offset)
+    #  Held by a name until the ritual has run: Qt reads both arrays
+    #  before it returns.
+    bufferArray = (ctypes.c_void_p * len(addresses))(*addresses)
+    offsetArray = (ctypes.c_uint * len(offsets))(*offsets)
+    #  void QRhiCommandBuffer::setVertexInput(int startBinding, int
+    #      bindingCount, const VertexInput *bindings, QRhiBuffer *indexBuf,
+    #      quint32 indexOffset, IndexFormat indexFormat)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_vertex_input',
+        startBinding, len(addresses), ctypes.addressof(bufferArray),
+        ctypes.addressof(offsetArray), self._addressOf(indexBuf),
+        indexOffset, indexFormat.value,
+    )
+
+  @overload(QRhiViewport)
+  def setViewport(self, viewport: QRhiViewport) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setViewport(const QRhiViewport
+    &viewport)': the rectangle of what the pass draws into that it draws
+    to from here on.
+
+    Parameters
+    ----------
+
+    viewport : QRhiViewport
+      Passed on as a value: Qt reads the C++ object, which stays Python's
+      own.
+    """
+    #  void QRhiCommandBuffer::setViewport(const QRhiViewport &viewport)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_viewport',
+        self._valueOf(viewport),
+    )
+
+  @overload(QRhiScissor)
+  def setScissor(self, scissor: QRhiScissor) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setScissor(const QRhiScissor
+    &scissor)': the rectangle outside which the pass draws nothing from
+    here on, for a pipeline that uses one.
+
+    Parameters
+    ----------
+
+    scissor : QRhiScissor
+      Passed on as a value: Qt reads the C++ object, which stays Python's
+      own.
+    """
+    #  void QRhiCommandBuffer::setScissor(const QRhiScissor &scissor)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_scissor',
+        self._valueOf(scissor),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,6 +601,61 @@ class QRhiCommandBuffer(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_draw_indexed',
         indexCount, instanceCount, firstIndex, vertexOffset, firstInstance,
+    )
+
+  @overload(QRhiBuffer, int, int)
+  @overload(QRhiBuffer, int, int, int)
+  def drawIndirect(
+      self,
+      indirectBuffer: QRhiBuffer,
+      indirectBufferOffset: int,
+      drawCount: int,
+      stride: int = 16,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::drawIndirect(QRhiBuffer
+    *indirectBuffer, quint32 indirectBufferOffset, quint32 drawCount,
+    quint32 stride)': draws 'drawCount' times, each as the four numbers
+    of 32 bits say that the buffer holds for it ('vertexCount',
+    'instanceCount', 'firstVertex', 'firstInstance'). The buffer is
+    passed on as the address of its C++ object, each number as it is;
+    'stride' may be left out, as in Qt: it is then 16, the bytes of the
+    four numbers.
+    """
+    #  void QRhiCommandBuffer::drawIndirect(QRhiBuffer *indirectBuffer,
+    #      quint32 indirectBufferOffset, quint32 drawCount, quint32 stride)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_draw_indirect',
+        self._addressOf(indirectBuffer), indirectBufferOffset, drawCount,
+        stride,
+    )
+
+  @overload(QRhiBuffer, int, int)
+  @overload(QRhiBuffer, int, int, int)
+  def drawIndexedIndirect(
+      self,
+      indirectBuffer: QRhiBuffer,
+      indirectBufferOffset: int,
+      drawCount: int,
+      stride: int = 20,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::drawIndexedIndirect(QRhiBuffer
+    *indirectBuffer, quint32 indirectBufferOffset, quint32 drawCount,
+    quint32 stride)': draws 'drawCount' times, each as the five numbers
+    of 32 bits say that the buffer holds for it ('indexCount',
+    'instanceCount', 'firstIndex', 'vertexOffset', 'firstInstance'). The
+    buffer is passed on as the address of its C++ object, each number as
+    it is; 'stride' may be left out, as in Qt: it is then 20, the bytes
+    of the five numbers.
+    """
+    #  void QRhiCommandBuffer::drawIndexedIndirect(QRhiBuffer
+    #      *indirectBuffer, quint32 indirectBufferOffset, quint32 drawCount,
+    #      quint32 stride)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_draw_indexed_indirect',
+        self._addressOf(indirectBuffer), indirectBufferOffset, drawCount,
+        stride,
     )
 
   @overload(QByteArray)

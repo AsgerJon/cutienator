@@ -80,6 +80,19 @@ __all__ = (
     'QRhiRenderTarget',
     'QRhiDepthStencilClearValue',
     'QRhiCommandBuffer',
+    'QRhiBuffer',
+    'QRhiViewport',
+    'QRhiScissor',
+    'QShader',
+    'QRhiShaderStage',
+    'QRhiVertexInputBinding',
+    'QRhiVertexInputAttribute',
+    'QRhiVertexInputLayout',
+    'QRhiSampler',
+    'QRhiShaderResourceBinding',
+    'QRhiShaderResourceBindings',
+    'QRhiRenderPassDescriptor',
+    'QRhiGraphicsPipeline',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -310,6 +323,19 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_render_target import QRhiRenderTarget
   from ._q_rhi_depth_stencil_clear_value import QRhiDepthStencilClearValue
   from ._q_rhi_command_buffer import QRhiCommandBuffer
+  from ._q_rhi_buffer import QRhiBuffer
+  from ._q_rhi_viewport import QRhiViewport
+  from ._q_rhi_scissor import QRhiScissor
+  from ._q_shader import QShader
+  from ._q_rhi_shader_stage import QRhiShaderStage
+  from ._q_rhi_vertex_input_binding import QRhiVertexInputBinding
+  from ._q_rhi_vertex_input_attribute import QRhiVertexInputAttribute
+  from ._q_rhi_vertex_input_layout import QRhiVertexInputLayout
+  from ._q_rhi_sampler import QRhiSampler
+  from ._q_rhi_shader_resource_binding import QRhiShaderResourceBinding
+  from ._q_rhi_shader_resource_bindings import QRhiShaderResourceBindings
+  from ._q_rhi_render_pass_descriptor import QRhiRenderPassDescriptor
+  from ._q_rhi_graphics_pipeline import QRhiGraphicsPipeline
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -546,6 +572,19 @@ else:
       'QRhiRenderTarget': '_q_rhi_render_target',
       'QRhiDepthStencilClearValue': '_q_rhi_depth_stencil_clear_value',
       'QRhiCommandBuffer': '_q_rhi_command_buffer',
+      'QRhiBuffer': '_q_rhi_buffer',
+      'QRhiViewport': '_q_rhi_viewport',
+      'QRhiScissor': '_q_rhi_scissor',
+      'QShader': '_q_shader',
+      'QRhiShaderStage': '_q_rhi_shader_stage',
+      'QRhiVertexInputBinding': '_q_rhi_vertex_input_binding',
+      'QRhiVertexInputAttribute': '_q_rhi_vertex_input_attribute',
+      'QRhiVertexInputLayout': '_q_rhi_vertex_input_layout',
+      'QRhiSampler': '_q_rhi_sampler',
+      'QRhiShaderResourceBinding': '_q_rhi_shader_resource_binding',
+      'QRhiShaderResourceBindings': '_q_rhi_shader_resource_bindings',
+      'QRhiRenderPassDescriptor': '_q_rhi_render_pass_descriptor',
+      'QRhiGraphicsPipeline': '_q_rhi_graphics_pipeline',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

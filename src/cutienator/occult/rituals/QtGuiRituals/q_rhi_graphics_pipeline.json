@@ -1,0 +1,96 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiGraphicsPipeline, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_pipeline_flags": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_flags": ["nothing", "address", "int"],
+    "ritual_cute_rhi_pipeline_topology": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_topology": ["nothing", "address", "int"],
+    "ritual_cute_rhi_pipeline_cull_mode": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_cull_mode": ["nothing", "address", "int"],
+    "ritual_cute_rhi_pipeline_front_face": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_front_face": ["nothing", "address", "int"],
+    "ritual_cute_rhi_pipeline_has_depth_test": ["bool", "address"],
+    "ritual_cute_rhi_pipeline_set_depth_test": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_rhi_pipeline_has_depth_write": ["bool", "address"],
+    "ritual_cute_rhi_pipeline_set_depth_write": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_rhi_pipeline_has_depth_clamp": ["bool", "address"],
+    "ritual_cute_rhi_pipeline_set_depth_clamp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_rhi_pipeline_depth_op": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_depth_op": ["nothing", "address", "int"],
+    "ritual_cute_rhi_pipeline_has_stencil_test": ["bool", "address"],
+    "ritual_cute_rhi_pipeline_set_stencil_test": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_rhi_pipeline_stencil_read_mask": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_pipeline_set_stencil_read_mask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_pipeline_stencil_write_mask": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_pipeline_set_stencil_write_mask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_pipeline_sample_count": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_sample_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_pipeline_line_width": ["double", "address"],
+    "ritual_cute_rhi_pipeline_set_line_width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_rhi_pipeline_depth_bias": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_depth_bias": ["nothing", "address", "int"],
+    "ritual_cute_rhi_pipeline_slope_scaled_depth_bias": [
+      "double", "address"
+    ],
+    "ritual_cute_rhi_pipeline_set_slope_scaled_depth_bias": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_rhi_pipeline_set_shader_stages": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_pipeline_shader_stage_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_pipeline_shader_stage_count": ["long long", "address"],
+    "ritual_cute_rhi_pipeline_vertex_input_layout": ["address", "address"],
+    "ritual_cute_rhi_pipeline_set_vertex_input_layout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_pipeline_bindings": ["address", "address"],
+    "ritual_cute_rhi_pipeline_set_bindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_pipeline_render_pass_descriptor": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_pipeline_set_render_pass_descriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_pipeline_patch_control_point_count": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_patch_control_point_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_pipeline_polygon_mode": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_polygon_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_pipeline_multi_view_count": ["int", "address"],
+    "ritual_cute_rhi_pipeline_set_multi_view_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_pipeline_create": ["bool", "address"]
+  }
+}

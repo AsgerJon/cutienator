@@ -8,6 +8,10 @@
     "ritual_cute_rhi_render_target_device_pixel_ratio": [
       "double", "address"
     ],
-    "ritual_cute_rhi_render_target_sample_count": ["int", "address"]
+    "ritual_cute_rhi_render_target_sample_count": ["int", "address"],
+    "ritual_cute_rhi_render_target_render_pass": ["address", "address"],
+    "ritual_cute_rhi_render_target_set_render_pass": [
+      "nothing", "address", "address"
+    ]
   }
 }
