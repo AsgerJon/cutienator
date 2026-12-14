@@ -1395,6 +1395,32 @@ class TestCuteCuteMixin(BaseTest):
           'resolveEntity', gives, takes, (None, None), (None, value)))
     self.assertEqual(kept, [value])
 
+  def test_an_object_given_back_twice_is_refused(self) -> None:
+    """An object Qt took back once is Qt's: given back a second time it
+    is refused, nothing written, since Qt would remove it twice (the
+    ledger's P54). Where Qt hands no place, nothing is written, and the
+    object is not asked whose it is."""
+    gives = ('bool', 'number', '')
+    takes = (('address', 'text', ''),
+             ('address', 'address given back', 'QtFake:Value'))
+    place = ctypes.c_void_p(1234)
+    handed = (None, ctypes.addressof(place))
+    value = self._made(_Value)
+    with mock.patch.object(Rituals, 'keepGiven', lambda given: None):
+      CuteMixin._writeReferences(
+          'resolveEntity', gives, takes, handed, (True, value))
+      self.assertIs(value.uglySide.isOwned(), False)
+      place.value = 1234
+      with self.assertRaises(TypeError) as caught:
+        CuteMixin._writeReferences(
+            'resolveEntity', gives, takes, handed, (True, value))
+      self.assertIn('removed a second time', str(caught.exception))
+      self.assertIn("'resolveEntity' gives back for its argument 2",
+                    str(caught.exception))
+      self.assertEqual(place.value, 1234)
+      self.assertIsNone(CuteMixin._writeReferences(
+          'resolveEntity', gives, takes, (None, None), (None, value)))
+
   def test_nothing_is_written_when_one_is_refused(self) -> None:
     """Every thing given back is checked before any is written: a
     refused number after a list leaves Qt's list as it was."""

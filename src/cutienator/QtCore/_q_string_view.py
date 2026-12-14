@@ -9,7 +9,8 @@ QStringView binding of the Qt C++
 #  2026-12-05 (the docstrings of the last four again on 2026-12-12),
 #  '_findTokenNeedle', 'arg', 'fromArray', 'tokenize', written by
 #  hand on 2026-12-06, and '__init__', '__str__', '__implicit_from__',
-#  written by hand on 2026-12-07 and kept by hand; see
+#  written by hand on 2026-12-07, and '__copy__', '__deepcopy__', written
+#  by hand on 2026-12-14, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2345,6 +2346,26 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStringView:
+    """
+    Gives a new QStringView of the same letters, where they are, as C++
+    copies a view: it reads what this one reads, and keeps what this one
+    keeps for it. Written by hand on 2026-12-14 (the ledger's P50).
+    """
+    #  QStringView::QStringView<char16_t>(const char16_t *str, qsizetype
+    #      len)
+    made = Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QStringViewC1IDsLb1EEEPKT_x',
+        self.data(), self.size())
+    view = QStringView._cuteOwning(made)
+    view.__kept_bytes__ = self.__kept_bytes__
+    return view
+
+  def __deepcopy__(self, memo: dict) -> QStringView:
+    """Gives a new QStringView of letters of its own, the same text: it
+    reads nothing this one reads. Written by hand on 2026-12-14."""
+    return QStringView(str(self))
+
   @overload()
   def __init__(self) -> None:
     """
@@ -2362,7 +2383,14 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   def __init__(self, other: str) -> None:
     """
     Notes what was given, for Qt's 'QStringView::QStringView(const
-    QStringView &other)', which is called at the first use.
+    char16_t *str, qsizetype len)', which is called at the first use: a
+    view of the letters of a text of Python.
+
+    A view reads letters it does not own. Python's text keeps its letters
+    in a shape of its own, so the view keeps them itself, two bytes each
+    as Qt reads them, for as long as it lives. Written by hand on
+    2026-12-14: until then Qt was handed a QString made of the text for
+    the one call, and the view went on reading where that had been.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringview.html#QStringView
 
@@ -2370,11 +2398,19 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     ----------
 
     other : str
-      Passed on as it is: a QString is made of it for the call.
+      The text. Half of a pair of surrogates it holds stays as it is.
     """
-    #  QStringView::QStringView(const QStringView &other)
+    import sys
+    order = 'utf-16-le' if sys.byteorder == 'little' else 'utf-16-be'
+    letters = other.encode(order, 'surrogatepass')
+    #  Two bytes of zero after the last letter, as Qt's own texts have.
+    keeper = ctypes.create_string_buffer(letters, len(letters) + 2)
+    self.__kept_bytes__ = (keeper,)
+    where, size = ctypes.addressof(keeper), len(letters) // 2
+    #  QStringView::QStringView<char16_t>(const char16_t *str, qsizetype
+    #      len)
     self._noteCreation(QStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringViewC1ERKS_', other,
+        'QtCore', 'ritual_ZN11QStringViewC1IDsLb1EEEPKT_x', where, size,
     ))
 
   @overload(WAIT['QStringRef'])

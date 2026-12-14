@@ -6,6 +6,7 @@ QJSEngine binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qjsengine.h, Qt 6.12.0. Changes made here are lost, save
 #  '_castFrom', '_findSource', '_findTargetType', '_refuseWide',
+#  '_makeOfVariant' (written by hand on 2026-12-14),
 #  '_takeFrom', 'coerceValue', 'fromManagedValue', 'fromPrimitiveValue',
 #  'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
 #  'toScriptValue', written by hand on 2026-12-06 and kept by hand; see
@@ -932,14 +933,18 @@ class QJSEngine(QObject):
         raise TypeError(' '.join(info.split()))
       return box
     if cls is str and isinstance(from_, QObject):
-      return self.convertQObjectToString(from_)
+      return self.fromVariant(QVariant.fromValue(from_), str)
     #  A date or a time, as the QDateTime Qt makes its text and its
     #  number of.
     stamp = None
     if isinstance(from_, QDateTime):
       stamp = from_.toLocalTime()
       if cls is QDate:
-        return QJSEngine.convertDateTimeToDate(stamp)
+        #  QDate QJSEngine::coerceValue<QDateTime, QDate>(const QDateTime
+        #      &from)
+        return QDate._cuteOwning(self.uglySide.call(
+            'ritual_ZN9QJSEngine11coerceValueI9QDateTime5QDateEET0_RKT_',
+            self._valueOf(from_)))
       if cls is QTime:
         return stamp.time()
     elif isinstance(from_, QDate):
@@ -957,31 +962,28 @@ class QJSEngine(QObject):
       if cls is QDateTime:
         return stamp
     if stamp is not None and cls is str:
-      return self.convertDateTimeToString(stamp)
+      #  QString QJSEngine::coerceValue<QDateTime, QString>(const
+      #      QDateTime &from)
+      return self.uglySide.call(
+          'ritual_ZN9QJSEngine11coerceValueI9QDateTime7QStringEET0_RKT_',
+          self._valueOf(stamp))
     if stamp is not None and cls is float:
-      return self.convertDateTimeToNumber(stamp)
+      #  As JavaScript numbers a date: the milliseconds since the start
+      #  of 1970, and no number for a date that is none. Qt's private
+      #  'convertDateTimeToNumber' gives the same, and is not bound.
+      if not stamp.isValid():
+        return float('nan')
+      return float(stamp.toMSecsSinceEpoch())
     source, place, held = QJSEngine._findSource(from_)
     if cls is float and source.name() == 'int':
       return float(from_)
     if cls is int and source.name() == 'double':
       return QJSPrimitiveValue(from_).toInteger()
-    target = QJSEngine._findTargetType(cls)
-    made = target.create()
-    try:
-      if source.name() == 'QString':
-        text = QVariant.fromValue(from_).toString()
-        done = QJSEngine.convertString(text, target, made)
-      else:
-        done = self.convertMetaType(source, place, target, made)
-      if not done:
-        done = QMetaType.convert(source, place, target, made)
-      if not done:
-        infoSpec = """QML cannot make a '%s' of the '%s' given."""
-        info = infoSpec % (cls.__name__, source.name())
-        raise TypeError(' '.join(info.split()))
-      return QJSEngine._takeFrom(target, made, cls)
-    finally:
-      target.destroy(made)
+    #  Qt's template goes on by its private 'convertString' and
+    #  'convertMetaType', which cutienator does not bind (the ledger's
+    #  P88): the QVariant of the value is read as 'fromVariant' reads
+    #  one, by Qt's public template where it has a ritual.
+    return self.fromVariant(QVariant.fromValue(from_), cls)
 
   def fromManagedValue(self, value: QJSManagedValue, cls: type) -> Any:
     """
@@ -994,7 +996,8 @@ class QJSEngine(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#fromManagedValue
     """
-    return self._castFrom(QJSEngine.convertManaged, value, cls)
+    return self._castFrom(
+        ('16fromManagedValue', 'RK15QJSManagedValue'), value, cls)
 
   def fromPrimitiveValue(self, value: QJSPrimitiveValue, cls: type) -> Any:
     """
@@ -1016,7 +1019,8 @@ class QJSEngine(QObject):
       return getattr(value, plain[cls])()
     if isinstance(cls, type) and issubclass(cls, QObject):
       return None
-    return self._castFrom(QJSEngine.convertPrimitive, value, cls)
+    return self._castFrom(
+        ('18fromPrimitiveValue', 'RK17QJSPrimitiveValue'), value, cls)
 
   def fromScriptValue(self, value: QJSValue, cls: type) -> Any:
     """
@@ -1047,7 +1051,8 @@ class QJSEngine(QObject):
     TypeError
       Neither way gives a value of the class (C++ gives an empty one).
     """
-    return self._castFrom(QJSEngine.convertV2, value, cls)
+    return self._castFrom(
+        ('15fromScriptValue', 'RK8QJSValue'), value, cls)
 
   def fromVariant(self, value: QVariant, cls: type) -> Any:
     """
@@ -1079,21 +1084,21 @@ class QJSEngine(QObject):
     target = QJSEngine._findTargetType(cls)
     if source.id() == target.id():
       return value.value(cls)
+    plain = {int: 'i', float: 'd', bool: 'b', str: '7QString'}
+    if cls in plain:
+      #  Qt's public template itself, for the four types it has a ritual
+      #  of: template <typename T> T QJSEngine::fromVariant<T>(const
+      #      QVariant &value)
+      return self.uglySide.call(
+          'ritual_ZN9QJSEngine11fromVariantI%sEET_RK8QVariant' % plain[cls],
+          self._valueOf(value))
     if cls is QJSValue:
-      return self.create(
-          QMetaType.fromType(QVariant), CuteMixin._valueOf(value))
+      return self._makeOfVariant(QJSValue, value)
     if cls is QJSManagedValue:
       return QJSManagedValue(value, self)
     if cls is QJSPrimitiveValue:
-      return self.createPrimitive(
-          QMetaType.fromType(QVariant), CuteMixin._valueOf(value))
+      return self._makeOfVariant(QJSPrimitiveValue, value)
     pointsAtObject = source.flags().value & POINTER_TO_QOBJECT
-    if cls is str and pointsAtObject:
-      return self.convertQObjectToString(value.value(QObject))
-    if cls is float and source.id() == QMetaType.fromType(int).id():
-      return float(value.value(int))
-    if cls is int and source.id() == QMetaType.fromType(float).id():
-      return QJSPrimitiveValue(value.value(float)).toInteger()
     if isinstance(cls, type) and issubclass(cls, QObject) and (
         pointsAtObject):
       return value.value(cls)
@@ -1102,18 +1107,16 @@ class QJSEngine(QObject):
                          (self.fromPrimitiveValue, QJSPrimitiveValue)):
       if source.id() == QMetaType.fromType(held).id():
         return reader(value.value(held), cls)
+    #  Qt's template goes on by its private 'convertString' and
+    #  'convertVariant', which cutienator does not bind (the ledger's
+    #  P88): what is left is Qt's public 'QMetaType::convert'.
     place = target.create()
     try:
-      if source.id() == QMetaType.fromType(str).id():
-        done = QJSEngine.convertString(value.value(str), target, place)
-      else:
-        done = self.convertVariant(value, target, place)
+      done = QMetaType.convert(source, value.constData(), target, place)
       if not done:
-        done = QMetaType.convert(
-            source, value.constData(), target, place)
-      if not done:
-        infoSpec = """QML cannot make a '%s' of the '%s' the QVariant
-        holds."""
+        infoSpec = """Qt's public API cannot make a '%s' of the '%s' the
+        QVariant holds. What only QML's own conversion makes of it,
+        Qt's private 'QJSEngine::convertVariant', is not bound."""
         info = infoSpec % (cls.__name__, value.typeName())
         raise TypeError(' '.join(info.split()))
       return QJSEngine._takeFrom(target, place, cls)
@@ -1139,23 +1142,61 @@ class QJSEngine(QObject):
         'QtCore', 'ritual_cute_variant_of', target.id(), place))
     return box.value(cls)
 
-  @staticmethod
-  def _castFrom(convert: Any, value: Any, cls: type) -> Any:
-    """Gives a JavaScript value as a value of 'cls', as Qt's
-    'qjsvalue_cast': 'convert' writes a new value of the class made by
-    its QMetaType, else the QVariant of the value is converted. Written
-    by hand, for the readers of QJSEngine."""
+  def _castFrom(self, reader: str, value: Any, cls: type) -> Any:
+    """
+    Gives a JavaScript value as a value of 'cls', for the readers of
+    QJSEngine: 'fromScriptValue', 'fromManagedValue' and
+    'fromPrimitiveValue'. Written by hand; by hand again on 2026-12-14
+    (the ledger's P88).
+
+    Qt's templates of those names call its private 'convertV2',
+    'convertManaged' and 'convertPrimitive' with the type and a place to
+    write, which cutienator does not bind since 2026-12-08: until
+    2026-12-14 this called them all the same, and every call raised
+    'MissingVariable'. Each template has a ritual for 'int', 'double',
+    'bool', 'QString' and 'QVariant', Qt's public
+    'fromScriptValue<int>' and its like. For one of those five the
+    ritual answers, as C++ does. For any other class the QVariant Qt
+    makes of the value is asked for it, as Qt's 'qjsvalue_cast' does
+    where its own conversion gives none: 'QVariant.value(cls)'. What
+    only Qt's private conversion makes of a JavaScript value is not
+    made.
+
+    Parameters
+    ----------
+
+    reader : str
+      The name of the template, with its length before it and the class
+      of what it reads after it, as the compiler writes both:
+      '15fromScriptValue', 'RK8QJSValue'; see the three callers.
+
+    value : Any
+      The QJSValue, QJSManagedValue or QJSPrimitiveValue.
+
+    cls : type
+      The class of the value wanted.
+
+    Raises
+    ------
+
+    TypeError
+      The QVariant of the value gives no value of the class.
+    """
     from ..QtCore import QVariant
+    name, taken = reader
+    plain = {int: 'i', float: 'd', bool: 'b', str: '7QString'}
+    spec = 'ritual_ZN9QJSEngine%sI%sEET_%s'
+    if cls in plain:
+      #  template <typename T> T QJSEngine::fromScriptValue<T>(const
+      #      QJSValue &value), and its like
+      return self.uglySide.call(
+          spec % (name, plain[cls], taken), self._valueOf(value))
+    address = self.uglySide.call(
+        spec % (name, '8QVariant', taken), self._valueOf(value))
+    box = QVariant._cuteOwning(address)
     if cls is QVariant:
-      return value.toVariant()
-    target = QJSEngine._findTargetType(cls)
-    place = target.create()
-    try:
-      if convert(value, target, place):
-        return QJSEngine._takeFrom(target, place, cls)
-    finally:
-      target.destroy(place)
-    return value.toVariant().value(cls)
+      return box
+    return box.value(cls)
 
   @staticmethod
   def _refuseWide(value: Any) -> None:
@@ -1178,6 +1219,67 @@ class QJSEngine(QObject):
     elif isinstance(value, int) and not isinstance(
         value, (bool, CuteNumber)):
       qint64(value)
+
+  def _makeOfVariant(self, cls: type, value: Any) -> Any:
+    """
+    Gives the JavaScript value of one of its three classes that Qt makes
+    of a value: a QJSValue, a QJSPrimitiveValue or a QJSManagedValue.
+    Written by hand on 2026-12-14 (the ledger's P2), for 'toScriptValue',
+    'toPrimitiveValue', 'toManagedValue' and 'fromVariant'.
+
+    Qt's templates of those names call its private 'create',
+    'createPrimitive' and 'createManaged' with the type and the address
+    of the value, which cutienator does not bind. Each has a ritual for
+    a QVariant, Qt's public 'toScriptValue<QVariant>' and its like, and
+    Qt reads through a QVariant to what it holds (QV4::ExecutionEngine
+    ::metaTypeToJS: "unwrap it"), so the value goes in as the QVariant
+    'QVariant.fromValue' makes of it, a QVariant as it is, and what
+    comes out is what the template of its own type gives.
+
+    Parameters
+    ----------
+
+    cls : type
+      QJSValue, QJSPrimitiveValue or QJSManagedValue.
+
+    value : Any
+      The value.
+
+    Returns
+    -------
+
+    Any
+      A new cute object of 'cls' around the one Qt made. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QVariant of such a value.
+
+    OverflowError
+      An int in the value is one that no 'qlonglong' holds.
+    """
+    from ..QtCore import QVariant
+    rituals = {
+        'QJSValue': (
+            'ritual_ZN9QJSEngine13toScriptValueI8QVariantEE8QJSValueRKT_'),
+        'QJSPrimitiveValue': (
+            'ritual_ZN9QJSEngine16toPrimitiveValueI8QVariantEE17QJSPrimitive'
+            'ValueRKT_'),
+        'QJSManagedValue': (
+            'ritual_ZN9QJSEngine14toManagedValueI8QVariantEE15QJSManagedValu'
+            'eRKT_'),
+    }
+    QJSEngine._refuseWide(value)
+    held = value
+    if not isinstance(value, QVariant):
+      held = QVariant.fromValue(value)
+    #  template <typename T> QJSValue QJSEngine::toScriptValue<T>(const T
+    #      &value), and its like, of a QVariant
+    address = self.uglySide.call(
+        rituals[cls.__name__], self._valueOf(held))
+    return cls._cuteOwning(address)
 
   @staticmethod
   def _findSource(value: Any) -> Tuple[QMetaType, int, Any]:
@@ -1211,9 +1313,10 @@ class QJSEngine(QObject):
     """
     Gives a value as a JavaScript value the engine manages, as Qt's
     template 'QJSManagedValue QJSEngine::toManagedValue<T>(const T
-    &value)'. Written by hand, as Qt's: 'createManaged' with the QMetaType
-    and the address of the value. See 'toScriptValue' for the type the
-    value is taken as.
+    &value)'. Written by hand, on Qt's public template for a QVariant;
+    see '_makeOfVariant' (by hand again on 2026-12-14, the ledger's P2:
+    it named a ritual of Qt's private 'createManaged' that no ritual file
+    has). See 'toScriptValue' for the type the value is taken as.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#toManagedValue
 
@@ -1227,8 +1330,7 @@ class QJSEngine(QObject):
     -------
 
     QJSManagedValue
-      A new cute QJSManagedValue around the one Qt gave back. Python never
-      removes it, as it removes no C++ QJSManagedValue.
+      A new cute QJSManagedValue around the one Qt made. Python owns it.
 
     Raises
     ------
@@ -1240,14 +1342,7 @@ class QJSEngine(QObject):
       As 'toScriptValue'.
     """
     from . import QJSManagedValue
-    target, place, held = QJSEngine._findSource(value)
-    #  QJSManagedValue QJSEngine::createManaged(QMetaType type, const void
-    #      *ptr)
-    address = self.uglySide.call(
-        'ritual_ZN9QJSEngine13createManagedE9QMetaTypePKv',
-        self._valueOf(target), place,
-    )
-    return QJSManagedValue._cuteTaken(address)
+    return self._makeOfVariant(QJSManagedValue, value)
 
   def toPrimitiveValue(self, value: Any) -> QJSPrimitiveValue:
     """
@@ -1255,8 +1350,10 @@ class QJSEngine(QObject):
     'QJSPrimitiveValue QJSEngine::toPrimitiveValue<T>(const T &value)'.
     Written by hand, as Qt's: a QJSPrimitiveValue made of the value
     itself where it is taken as 'int', 'bool', 'double' or 'QString';
-    else 'createPrimitive' with the QMetaType and the address of the
-    value. See 'toScriptValue' for the type the value is taken as.
+    else Qt's public template for a QVariant, see '_makeOfVariant' (by
+    hand again on 2026-12-14: it called Qt's private 'createPrimitive',
+    which has no cute function). See 'toScriptValue' for the type the
+    value is taken as.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#toPrimitiveValue
 
@@ -1288,15 +1385,17 @@ class QJSEngine(QObject):
     #  QVariant: only what Python has as its own is one of the four.
     if held is not value and target.name() in fitting:
       return QJSPrimitiveValue(held.value())
-    return self.createPrimitive(target, place)
+    return self._makeOfVariant(QJSPrimitiveValue, value)
 
   def toScriptValue(self, value: Any) -> QJSValue:
     """
     Gives a value as a JavaScript value, as Qt's template 'QJSValue
-    QJSEngine::toScriptValue<T>(const T &value)'. Written by hand, as
-    Qt's: 'create' with the QMetaType and the address of the value. C++
-    takes 'T' from the argument, and so does Python: it is the type of the
-    value given, so 'toScriptValue(5)' is 'toScriptValue<int>(5)'.
+    QJSEngine::toScriptValue<T>(const T &value)'. Written by hand, on
+    Qt's public template for a QVariant, see '_makeOfVariant' (by hand
+    again on 2026-12-14: it called Qt's private 'create', which has no
+    cute function, so every call raised AttributeError). C++ takes 'T'
+    from the argument, and so does Python: it is the type of the value
+    given, so 'toScriptValue(5)' is 'toScriptValue<int>(5)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#toScriptValue
 
@@ -1338,5 +1437,4 @@ class QJSEngine(QObject):
       The value is an int that no 'qlonglong' holds, or holds one in a
       list or a dict; a 'quint64' is taken as 'qulonglong'.
     """
-    target, place, held = QJSEngine._findSource(value)
-    return self.create(target, place)
+    return self._makeOfVariant(QJSValue, value)

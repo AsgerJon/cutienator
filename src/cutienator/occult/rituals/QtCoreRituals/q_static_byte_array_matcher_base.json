@@ -1,12 +1,15 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand on 2026-12-14 (the ledger's P2): the sigil of",
+    "ritual_ZN27QStaticByteArrayMatcherBaseC1ERKS_ added."
   ],
   "sigils": {
     "ritual_ZN27QStaticByteArrayMatcherBaseC1EPKcm": [
       "address", "chars", "size_t"
     ],
+    "ritual_ZN27QStaticByteArrayMatcherBaseC1ERKS_": ["address", "address"],
     "ritual_ZN27QStaticByteArrayMatcherBaseD1Ev": ["nothing", "address"],
     "ritual_ZNK27QStaticByteArrayMatcherBase9indexOfInEPKcmS1_xx": [
       "long long", "address", "chars", "size_t", "chars", "long long",

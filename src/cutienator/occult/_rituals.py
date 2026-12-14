@@ -1972,6 +1972,10 @@ class Rituals:
           dropped.extend(cls._dropEndedGiven(ident))
         dropped.append(Rituals.__kept_given__.get(ident, None))
         Rituals.__kept_given__[ident] = given
+      #  An ended thread that had this number is among the dropped, and
+      #  may hold values of its own: it is let go of here with them, the
+      #  lock held no longer, and before the look whether 'given' stayed.
+      known = None
       dropped.clear()
       if Rituals.__kept_given__.get(ident, None) is given:
         return

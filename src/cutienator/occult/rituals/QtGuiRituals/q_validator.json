@@ -25,6 +25,9 @@
     "ritual_ZNK10QValidator5fixupER7QString": [
       "nothing", "address", "address"
     ],
+    "ritual_own_ZNK10QValidator5fixupER7QString": [
+      "nothing", "address", "address"
+    ],
     "ritual_ZN10QValidator7changedEv": ["nothing", "address"],
     "ritual_take_QValidator": ["bool", "address", "chars", "address"],
     "ritual_method_list_QValidator": ["address"]

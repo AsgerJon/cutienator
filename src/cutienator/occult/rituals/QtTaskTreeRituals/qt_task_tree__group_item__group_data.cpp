@@ -1,11 +1,23 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-14 (the ledger's P2):
+//  ritual_ZN10QtTaskTree9GroupItem9GroupDataC1ERKS1_ added, the copy
+//  constructor C++ writes itself, which the class file names and
+//  RitualGenerator writes now.
 #include <QtTaskTree/qtasktree.h>
 
 //  QtTaskTree::GroupItem::GroupData::GroupData()
 extern "C" Q_DECL_EXPORT
 QtTaskTree::GroupItem::GroupData *ritual_ZN10QtTaskTree9GroupItem9GroupDataC1Ev() {
   return new QtTaskTree::GroupItem::GroupData();
+}
+
+//  QtTaskTree::GroupItem::GroupData::GroupData(const
+//      QtTaskTree::GroupItem::GroupData &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem::GroupData *ritual_ZN10QtTaskTree9GroupItem9GroupDataC1ERKS1_(
+    const QtTaskTree::GroupItem::GroupData *other) {
+  return new QtTaskTree::GroupItem::GroupData(*other);
 }
 
 //  reads the data member std::optional<int>

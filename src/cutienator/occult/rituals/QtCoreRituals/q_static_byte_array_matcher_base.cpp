@@ -4,6 +4,10 @@
 //  ritual_drop_QStaticByteArrayMatcherBase__QStaticByteArrayMatcherBase_Skiptable,
 //  the ritual removing a QStaticByteArrayMatcherBase::Skiptable, a type Qt
 //  declares private, taken out.
+//  Edited by hand on 2026-12-14 (the ledger's P2):
+//  ritual_ZN27QStaticByteArrayMatcherBaseC1ERKS_ added, the copy
+//  constructor C++ writes itself, which the class file names and
+//  RitualGenerator writes now.
 #include <QtCore/qbytearraymatcher.h>
 #include <QtCore/QStaticByteArrayMatcherBase>
 
@@ -14,6 +18,14 @@ QStaticByteArrayMatcherBase *ritual_ZN27QStaticByteArrayMatcherBaseC1EPKcm(
     const char *pattern,
     size_t n) {
   return new QStaticByteArrayMatcherBase(pattern, n);
+}
+
+//  QStaticByteArrayMatcherBase::QStaticByteArrayMatcherBase(const
+//      QStaticByteArrayMatcherBase &other)
+extern "C" Q_DECL_EXPORT
+QStaticByteArrayMatcherBase *ritual_ZN27QStaticByteArrayMatcherBaseC1ERKS_(
+    const QStaticByteArrayMatcherBase *other) {
+  return new QStaticByteArrayMatcherBase(*other);
 }
 
 //  QStaticByteArrayMatcherBase::~QStaticByteArrayMatcherBase()

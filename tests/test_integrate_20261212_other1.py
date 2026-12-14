@@ -315,7 +315,13 @@ class TestIntegrate20261212Other1(BaseTest):
     from cutienator.QtProtobuf import QProtobufJsonSerializer
     from cutienator.QtProtobuf import QProtobufSerializer
     for cls in (QProtobufSerializer, QProtobufJsonSerializer):
-      serializer = cls()
+      #  Since 2026-12-14 (the ledger's P44) a serializer is made at
+      #  once, to be Python's own, which a machine with no QtProtobuf
+      #  refuses. The two functions ask nothing of the C++ object.
+      try:
+        serializer = cls()
+      except NotImplementedError:
+        serializer = cls.__new__(cls)
       with self.assertRaises(NotImplementedError) as caught:
         serializer.serializeMessage(None)
       self.assertIn('serializeMessage', str(caught.exception))

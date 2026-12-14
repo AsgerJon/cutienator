@@ -3690,8 +3690,16 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
     TypeError
       The box holds no QObject, or one that is no 'cls'.
+
+    RuntimeError
+      Qt has removed the QObject whose address the box holds, as far as
+      Python can tell: the cute object that stood for it is still held,
+      and its QObject is gone. Qt keeps no watch on an address in a
+      QVariant, so asking Qt about that object would end the program
+      (the ledger's P43).
     """
     from ..cute._signal import POINTER_TO_QOBJECT
+    from ..occult import Ugly
     from . import QMetaType, QObject
     typeId = self.typeId()
     flags = QMetaType(typeId).flags().value
@@ -3702,6 +3710,11 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (self.typeName(), cls.__name__)
       raise TypeError(' '.join(info.split()))
     address = ctypes.c_void_p.from_address(self.constData()).value
+    if address is not None and Ugly.isGoneAt(address):
+      infoSpec = """The QVariant holds the address of a QObject that Qt
+      has removed: the cute object that stood for it is still held, and
+      its QObject is gone, so there is no '%s' to give."""
+      raise RuntimeError(' '.join((infoSpec % cls.__name__).split()))
     found = QObject._cuteAt(address)
     if found is not None and not isinstance(found, cls):
       infoSpec = """The QVariant holds a '%s', which is no '%s'."""

@@ -705,6 +705,36 @@ class Ugly:
       raise LookupError(' '.join((infoSpec % hex(address)).split()))
     return ugly
 
+  @classmethod
+  def isGoneAt(cls, address: int) -> bool:
+    """
+    Says whether an Ugly stands at an address for a C++ object Qt has
+    removed since.
+
+    Use it on an address that may be old, as one a QVariant holds: a
+    ritual gives the address of an object that is there, and an address
+    kept in a box of Qt's may be that of an object long removed, which
+    nothing but the Ugly that watched it can tell.
+
+    Parameters
+    ----------
+
+    address : int
+      An address of a C++ object.
+
+    Returns
+    -------
+
+    bool
+      True where an Ugly stood for an object at the address and Qt has
+      removed that object. False where the object is there, and where no
+      Ugly stands for the address: then nothing can tell.
+    """
+    ugly = cls.__by_address__.get(address, None)
+    if ugly is None:
+      return False
+    return True if ugly.isGone() else False
+
   def watch(self) -> None:
     """
     Has Qt watch the C++ object, so that this Ugly knows when Qt has

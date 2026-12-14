@@ -220,6 +220,40 @@ class TestLedgerByHandFuture(BaseTest):
     with self.assertRaises(TypeError):
       engine.requestIndex(3)
 
+  def test_a_copy_shares_the_state(self) -> None:
+    """'copy.copy' and 'copy.deepcopy' of a future give a new QFuture
+    of the same type that shares the state, as Qt's copy constructor
+    does (the ledger's P50): of a QFuture<void>, and of a
+    QFuture<QStringList>, whose copy gives the results after the first
+    is gone."""
+    import copy
+    from cutienator.QtCore import QFuture, QStringList
+    plain = QFuture()
+    for copier in (copy.copy, copy.deepcopy):
+      with self.subTest(copier=copier.__name__):
+        made = copier(plain)
+        self.assertIsInstance(made, QFuture)
+        self.assertIsNot(made, plain)
+        self.assertTrue(made.isCanceled())
+        self.assertTrue(made.isFinished())
+    engine = self._engine('index_copy.qhc')
+    future = engine.requestIndex('')
+    self.assertIsNone(self._orSkip(future.waitForFinished))
+    for copier in (copy.copy, copy.deepcopy):
+      with self.subTest(copier=copier.__name__):
+        made = self._orSkip(lambda: copier(future))
+        self.assertIsInstance(made, QFuture)
+        self.assertIsNot(made, future)
+        self.assertNotEqual(made.uglySide.getAddress(),
+                            future.uglySide.getAddress())
+        self.assertTrue(made.isFinished())
+        self.assertEqual(made.resultCount(), 1)
+    made = copy.copy(future)
+    del future
+    found = made.result()
+    self.assertIsInstance(found, QStringList)
+    self.assertEqual(list(found), [])
+
   def test_request_index_for_current_filter(self) -> None:
     """The same, for the filter the engine has."""
     from cutienator.QtCore import QStringList

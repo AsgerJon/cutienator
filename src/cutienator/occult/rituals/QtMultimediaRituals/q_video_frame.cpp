@@ -1,7 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/qvideoframe.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand, rituals for functions the generator leaves out: 1. Kept as
-//  it is when the generator runs again.
+//  it is when the generator runs again. Added by hand on 2026-12-14 (the
+//  ledger's P2): the constructor taking a
+//  std::unique_ptr<QAbstractVideoBuffer>, which the class file named and
+//  no ritual file had, with the two header files it needs.
+#include <memory>
+#include <QtMultimedia/qabstractvideobuffer.h>
 #include <QtMultimedia/qvideoframe.h>
 #include <QtMultimedia/qvideoframeformat.h>
 #include <QtGui/qimage.h>
@@ -311,6 +316,19 @@ void ritual_ZN11QVideoFrame5paintEP8QPainterRK6QRectFRKNS_12PaintOptionsE(
     const QRectF *rect,
     const QVideoFrame::PaintOptions *options) {
   self->paint(painter, *rect, *options);
+}
+
+//  Written by hand on 2026-12-14 (the ledger's P2), as RitualGenerator's
+//  SmartPointerExpert writes such a constructor: Qt takes the buffer as its
+//  own, by a std::unique_ptr made of the address the cute class hands
+//  over, which Python owned alone until then.
+//  QVideoFrame::QVideoFrame(std::unique_ptr<QAbstractVideoBuffer>
+//      videoBuffer)
+extern "C" Q_DECL_EXPORT
+QVideoFrame *ritual_ZN11QVideoFrameC1ESt10unique_ptrI20QAbstractVideoBufferSt14default_deleteIS1_EE(
+    QAbstractVideoBuffer *videoBuffer) {
+  return new QVideoFrame(
+      std::unique_ptr<QAbstractVideoBuffer>(videoBuffer));
 }
 
 #if QT_DEPRECATED_SINCE(6, 8)

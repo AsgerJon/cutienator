@@ -6,7 +6,8 @@ QProtobufJsonSerializer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtProtobuf/qprotobufjsonserializer.h, Qt 6.12.0. Changes made here are
 #  lost, save 'serializeMessage', 'deserializeMessage', written by hand on
-#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and '__init__', written by hand on 2026-12-14, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -242,9 +243,12 @@ class QProtobufJsonSerializer(QAbstractProtobufSerializer):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QProtobufJsonSerializer::QProtobufJsonSerializer()', which is called at
-    the first use.
+    Calls Qt's 'QProtobufJsonSerializer::QProtobufJsonSerializer()' at
+    once, and makes the serializer Python's own: Python removes it when
+    the cute object goes. Written by hand on 2026-12-14 (the ledger's
+    P44): the class names no '__delete_ritual__', since a serializer Qt
+    hands out is Qt's, so one made here was nobody's, and a
+    QGrpcSerializationFormat refused it as not Python's own.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qprotobufjsonserializer.html
@@ -253,6 +257,9 @@ class QProtobufJsonSerializer(QAbstractProtobufSerializer):
     self._noteCreation(QProtobufJsonSerializer, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN23QProtobufJsonSerializerC1Ev',
     ))
+    #  QProtobufJsonSerializer::~QProtobufJsonSerializer()
+    self.uglySide.setDeleteRitual(
+        'ritual_ZN23QProtobufJsonSerializerD1Ev')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

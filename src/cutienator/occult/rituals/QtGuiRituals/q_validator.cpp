@@ -3,7 +3,10 @@
 //  was added by hand on 2026-12-02 (see bin/dev_tooling/by_hand.txt):
 //  CuteQValidator's 'validate' and 'fixup', which hand Python the text,
 //  and the place of the cursor, by their addresses to change, and the
-//  constructor making a CuteQValidator.
+//  constructor making a CuteQValidator. Added by hand on 2026-12-14 (the
+//  ledger's P2): ritual_own_ZNK10QValidator5fixupER7QString, which runs
+//  Qt's own 'fixup' for a validator a program made, as 'super().fixup(text)'
+//  asks for; the class file named it and no ritual file had it.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_VALIDATOR)
 #include <QtGui/qvalidator.h>
@@ -340,6 +343,18 @@ void ritual_ZNK10QValidator5fixupER7QString(
     const QValidator *self,
     QString *a0) {
   self->fixup(*a0);
+}
+
+//  Written by hand on 2026-12-14 (the ledger's P2), in the shape
+//  RitualGenerator writes for QIntValidator: Qt's own function alone, past
+//  what a class of Python wrote, which 'fixup' of the cute class calls on
+//  an object of the Cute++ class. Qt's own leaves the text as it is.
+//  void QValidator::fixup(QString &a0) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK10QValidator5fixupER7QString(
+    const QValidator *self,
+    QString *a0) {
+  self->QValidator::fixup(*a0);
 }
 
 //  void QValidator::changed()

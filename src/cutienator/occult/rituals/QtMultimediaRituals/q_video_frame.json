@@ -63,6 +63,9 @@
     "ritual_ZN11QVideoFrame5paintEP8QPainterRK6QRectFRKNS_12PaintOptionsE": [
       "nothing", "address", "address", "address", "address"
     ],
+    "ritual_ZN11QVideoFrameC1ESt10unique_ptrI20QAbstractVideoBufferSt14default_deleteIS1_EE": [
+      "address", "address"
+    ],
     "ritual_ZN11QVideoFrameC1EP20QAbstractVideoBufferRK17QVideoFrameFormat": [
       "address", "address", "address"
     ],

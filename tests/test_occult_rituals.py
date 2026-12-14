@@ -1649,6 +1649,70 @@ class TestOccultRituals(BaseTest):
     Rituals.keepGiven(object())
     self.assertEqual(waited[2:], [('replaced', False)])
 
+  def test_an_ended_thread_of_the_same_number_is_let_go_of_unlocked(
+      self) -> None:
+    """Where an ended thread had the number of the thread giving a
+    value, and holds a value whose finalizer waits for another thread
+    that gives one, it is let go of while 'keepGiven' keeps no thread
+    out, also where letting go of the value before has a function give
+    one in this thread, so that 'keepGiven' goes round once more (the
+    ledger's P26)."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    waited = []
+
+    def waitFor(name: str) -> None:
+      """Waits for another thread to give a value, and says whether that
+      thread came through."""
+      other = threading.Thread(target=Rituals.keepGiven, args=(object(),))
+      other.start()
+      other.join(2)
+      waited.append((name, other.is_alive()))
+
+    ident = threading.get_ident()
+    ended = threading.Thread(target=lambda: None)
+    ended.start()
+    ended.join(10)
+    held, before, between = Given(), Given(), Given()
+    weakref.finalize(held, waitFor, 'held')
+    weakref.finalize(before, Rituals.keepGiven, between)
+    ended.held = held
+    Rituals.keepGiven(before)
+    with Rituals.__given_lock__:
+      Rituals.__given_threads__[ident] = ended
+    del ended, held, before, between
+    given = Given()
+    Rituals.keepGiven(given)
+    self.assertEqual(waited, [('held', False)])
+    self.assertIs(Rituals.__kept_given__[ident], given)
+
+  def test_a_value_given_as_an_ended_thread_is_let_go_of(self) -> None:
+    """Where an ended thread had the number of the thread giving a
+    value, and holds a value whose finalizer has a function give one in
+    this thread, the value just given is the one that stays kept: the
+    ended thread is let go of before 'keepGiven' looks whether its
+    value stayed, not as it returns (the ledger's P26)."""
+
+    class Given:
+      """A value given back, which says when Python lets go of it."""
+
+    ident = threading.get_ident()
+    ended = threading.Thread(target=lambda: None)
+    ended.start()
+    ended.join(10)
+    held, other = Given(), Given()
+    weakref.finalize(held, Rituals.keepGiven, other)
+    ended.held = held
+    Rituals.keepGiven(object())
+    with Rituals.__given_lock__:
+      Rituals.__given_threads__[ident] = ended
+    del ended, held, other
+    given = Given()
+    Rituals.keepGiven(given)
+    self.assertIs(Rituals.__kept_given__[ident], given)
+
   def test_a_value_given_while_another_is_let_go_of(self) -> None:
     """Where letting go of the value before has a Python function give
     one in the same thread, as a delete ritual may have Qt call one, the

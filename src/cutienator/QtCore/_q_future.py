@@ -7,7 +7,8 @@ QFuture stands for the futures of Qt, of every type of result.
 #  bin/dev_tooling/by_hand.txt. Qt's QFuture is a class template, a
 #  pattern for classes, which ClassGenerator does not read. 'takeResult'
 #  written by hand on 2026-12-12, and the docstrings of the functions that
-#  stay stubs made to say the road to each.
+#  stay stubs made to say the road to each. '__copy__' and '__deepcopy__'
+#  written by hand on 2026-12-14.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -458,6 +459,35 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     cuteSide.__future_read__ = readResult
     cuteSide.__future_read_list__ = readResults
     return cuteSide
+
+  def __copy__(self) -> QFuture:
+    """
+    Gives a new QFuture of the same type sharing the state of this one,
+    as Qt's copy constructor makes it: it waits, cancels and tells what
+    this one does, and gives the same results. Written by hand on
+    2026-12-14 (the ledger's P50).
+
+    A QFuture<void> is made as 'QFuture(future)' makes it. One of
+    another type is copied by the ritual of its tag,
+    'ritual_cute_future_copy_<tag>', in the ritual file of the function
+    that gave it, written on 2026-12-12, and is removed as the first is.
+    """
+    if self.__future_tag__ == 'void':
+      return QFuture(self)
+    address = Rituals.callFrom(
+        self.__future_part__,
+        'ritual_cute_future_copy_%s' % self.__future_tag__,
+        self.uglySide.getAddress(),
+    )
+    return QFuture._cuteFuture(
+        address, self.uglySide.getDeleteRitual(), self.__future_part__,
+        self.__future_tag__, self.__future_type__, self.__future_read__,
+        self.__future_read_list__)
+
+  def __deepcopy__(self, memo: dict) -> QFuture:
+    """As '__copy__': every copy of a future shares its one state, in
+    C++ as here."""
+    return self.__copy__()
 
   def _futureState(self) -> QFutureInterfaceBase:
     """

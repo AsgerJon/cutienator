@@ -456,9 +456,11 @@ class CuteMixin(BaseObject):
     is a number where Qt holds a 'bool'. Where Qt holds a 'double' or a
     'float', a whole number is taken as well, as '_handBack' takes one.
     What each thing given back may be, and what is written for it, is
-    in '_checkGivenBack' and '_writeGivenBack'. Every thing is checked
-    before any is written, so Qt's are left as they were when one is
-    refused.
+    in '_checkGivenBack' and '_writeGivenBack'. Every thing given back
+    for what Qt handed by reference is checked before any is written,
+    so Qt's are left as they were when one of them is refused. The
+    result of the function itself is checked after, by '_handBack',
+    which is handed what this gives.
 
     Parameters
     ----------
@@ -546,8 +548,11 @@ class CuteMixin(BaseObject):
       'double' or a 'float' too, and a 'bool' for a 'bool' alone.
     - 'enum reference': a member of the enum, whose number fits the type
       of C C++ keeps it in.
-    - 'address given back': an object of the class, or None for no
-      object.
+    - 'address given back': an object of the class that Python owns
+      alone, or None for no object. Qt takes it as its own and removes
+      it, so one Qt holds already, as one given back before, is refused:
+      it would be removed twice. Where Qt handed no place, nothing is
+      written and nothing is asked of the object.
     - 'list reference': the cute list the function was handed, standing
       for Qt's own and filled in place, which leaves nothing to write,
       given as None. Or another list of the specialization, or a list or
@@ -582,7 +587,8 @@ class CuteMixin(BaseObject):
     ------
 
     TypeError
-      The thing is of another type than Qt holds there.
+      The thing is of another type than Qt holds there, or an object
+      given back for Qt to take is not Python's alone.
 
     OverflowError
       A whole number does not fit the type of C of its place.
@@ -601,6 +607,19 @@ class CuteMixin(BaseObject):
       wanted = CuteMixin._findNamed(where)
       if value is not None and not isinstance(value, wanted):
         raise TypeException(label, value, wanted, type(None))
+      if value is not None and address is not None:
+        #  Qt takes the object as its own and removes it: one Qt holds
+        #  already, as one given back before, would be removed twice.
+        ugly = value.uglySide
+        if not (ugly.isOwned() or (
+            ugly.isWatched() and not ugly.hasParent())):
+          infoSpec = """%s a %s Python does not own alone: Qt takes the
+          object given back as its own and removes it, and this one is
+          Qt's already, as one given back before is, so it would be
+          removed a second time. Give back one Python made and still
+          owns."""
+          info = infoSpec % (what, type(value).__name__)
+          raise TypeError(' '.join(info.split()))
       return value
     if how == 'enum reference':
       kindName, _, enumPlace = where.partition('|')
