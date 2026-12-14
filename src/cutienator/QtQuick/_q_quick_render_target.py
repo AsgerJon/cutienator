@@ -4,9 +4,11 @@ QQuickRenderTarget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickrendertarget.h, Qt 6.12.0. Changes made here are lost,
-#  save '_fitVulkanHandle', '_fitVulkanInt', 'fromVulkanImage', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtQuick/qquickrendertarget.h, Qt 6.12.0. Changes made here are lost, save
+#  '_fitVulkanHandle', '_fitVulkanInt', 'fromVulkanImage', written by hand on
+#  2026-12-06, and 'depthTexture', 'setDepthTexture', 'fromRhiRenderTarget',
+#  written by hand on 2026-12-14, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QSize
   from ..QtGui import QPaintDevice
+  from ..QtGui import QRhiRenderTarget, QRhiTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,6 +57,11 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   'fromOpenGLTexture', 'fromOpenGLRenderBuffer', 'fromMetalTexture',
   'fromVulkanImage', 'fromPaintDevice', '__eq__', '__ne__'. It can be made
   from Python, in 2 ways; see '__init__'.
+
+  Written by hand on 2026-12-14, beside those: 'depthTexture' and
+  'setDepthTexture', which give and take a QRhiTexture, and
+  'fromRhiRenderTarget', which takes a QRhiRenderTarget, eldritch classes
+  of Qt's rendering layer.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -461,6 +469,45 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
+  @overload(WAIT['QRhiRenderTarget'])
+  @overload(NoneType)
+  def fromRhiRenderTarget(
+      renderTarget: Optional[QRhiRenderTarget],
+  ) -> QQuickRenderTarget:
+    """
+    Calls Qt's 'QQuickRenderTarget
+    QQuickRenderTarget::fromRhiRenderTarget(QRhiRenderTarget
+    *renderTarget)'. Written by hand on 2026-12-14: QRhiRenderTarget is an
+    eldritch class, which Qt takes here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromRhiRenderTarget
+
+    Parameters
+    ----------
+
+    renderTarget : Optional[QRhiRenderTarget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object, and gives a render target that is null. Qt does not take it
+      over: it has to outlive what draws into this render target.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickRenderTarget
+    #      QQuickRenderTarget::fromRhiRenderTarget(QRhiRenderTarget
+    #      *renderTarget)
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_cute_quick_render_target_from_rhi_render_target',
+        CuteMixin._addressOf(renderTarget),
+    )
+    return QQuickRenderTarget._cuteOwning(address)
+
+  @staticmethod
   @overload(QPaintDevice)
   @overload(NoneType)
   def fromPaintDevice(device: Optional[QPaintDevice]) -> QQuickRenderTarget:
@@ -552,6 +599,28 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK18QQuickRenderTarget16mirrorVerticallyEv',
     )
 
+  def depthTexture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QQuickRenderTarget::depthTexture() const'.
+    Written by hand on 2026-12-14: QRhiTexture is an eldritch class, which
+    Qt hands out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#depthTexture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute QRhiTexture standing for the texture 'setDepthTexture' was
+      given, or None where it was given none.
+    """
+    #  QRhiTexture *QQuickRenderTarget::depthTexture() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_render_target_depth_texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,6 +661,31 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     #  void QQuickRenderTarget::setMirrorVertically(bool enable)
     self.uglySide.call(
         'ritual_ZN18QQuickRenderTarget19setMirrorVerticallyEb', enable,
+    )
+
+  @overload(WAIT['QRhiTexture'])
+  @overload(NoneType)
+  def setDepthTexture(self, texture: Optional[QRhiTexture]) -> None:
+    """
+    Calls Qt's 'void QQuickRenderTarget::setDepthTexture(QRhiTexture
+    *texture)'. Written by hand on 2026-12-14: QRhiTexture is an eldritch
+    class, which Qt takes here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#setDepthTexture
+
+    Parameters
+    ----------
+
+    texture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. Qt does not take it over: it stays with whoever made it,
+      and has to outlive what draws into this render target.
+    """
+    #  void QQuickRenderTarget::setDepthTexture(QRhiTexture *texture)
+    self.uglySide.call(
+        'ritual_cute_quick_render_target_set_depth_texture',
+        self._addressOf(texture),
     )
 
   @staticmethod

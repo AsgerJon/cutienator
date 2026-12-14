@@ -4,7 +4,9 @@ QSGRenderNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgrendernode.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgrendernode.h, Qt 6.12.0. Changes made here are lost, save
+#  'renderTarget', 'commandBuffer', written by hand on 2026-12-14, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRect, QRectF
   from ..QtGui import QMatrix4x4, QRegion
+  from ..QtGui import QRhiCommandBuffer, QRhiRenderTarget
   from . import QSGClipNode
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,6 +47,10 @@ class QSGRenderNode(QSGNode):
   'clipList', 'inheritedOpacity'. It can be made from Python, in 1 way; see
   '__init__'.
 
+  Written by hand on 2026-12-14, beside those: 'renderTarget' and
+  'commandBuffer', which give a QRhiRenderTarget and a QRhiCommandBuffer,
+  eldritch classes of Qt's rendering layer.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -53,7 +60,7 @@ class QSGRenderNode(QSGNode):
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 not a gap.
+  None of the 15 functions Qt declares.
 
   What to expect
   --------------
@@ -730,6 +737,49 @@ class QSGRenderNode(QSGNode):
     return self.uglySide.call(
         'ritual_ZNK13QSGRenderNode16inheritedOpacityEv',
     )
+
+  def renderTarget(self) -> Optional[QRhiRenderTarget]:
+    """
+    Calls Qt's 'QRhiRenderTarget *QSGRenderNode::renderTarget() const'.
+    Written by hand on 2026-12-14: QRhiRenderTarget is an eldritch class,
+    which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#renderTarget
+
+    Returns
+    -------
+
+    Optional[QRhiRenderTarget]
+      The cute QRhiRenderTarget standing for what the scene graph draws
+      the node into, or None where it has none: Qt has one for 'prepare'
+      and 'render'. Qt owns it.
+    """
+    #  QRhiRenderTarget *QSGRenderNode::renderTarget() const
+    address = self.uglySide.call('ritual_cute_sg_render_node_render_target')
+    from ..QtGui import QRhiRenderTarget
+    return QRhiRenderTarget._cuteAt(address)
+
+  def commandBuffer(self) -> Optional[QRhiCommandBuffer]:
+    """
+    Calls Qt's 'QRhiCommandBuffer *QSGRenderNode::commandBuffer() const'.
+    Written by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+    which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#commandBuffer
+
+    Returns
+    -------
+
+    Optional[QRhiCommandBuffer]
+      The cute QRhiCommandBuffer standing for the command buffer the
+      scene graph draws the node with, or None where it has none: Qt has
+      one for 'prepare' and 'render'. Qt owns it.
+    """
+    #  QRhiCommandBuffer *QSGRenderNode::commandBuffer() const
+    address = self.uglySide.call(
+        'ritual_cute_sg_render_node_command_buffer')
+    from ..QtGui import QRhiCommandBuffer
+    return QRhiCommandBuffer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

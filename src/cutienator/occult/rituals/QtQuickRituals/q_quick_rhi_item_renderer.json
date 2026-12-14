@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost."
+    "QtQuick/qquickrhiitem.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN21QQuickRhiItemRendererC1Ev": ["address"],
@@ -13,6 +14,22 @@
     "ritual_take_QQuickRhiItemRenderer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QQuickRhiItemRenderer": ["address"]
+    "ritual_meta_type_QQuickRhiItemRenderer": ["address"],
+    "ritual_cute_quick_rhi_item_renderer_rhi": ["address", "address"],
+    "ritual_cute_quick_rhi_item_renderer_color_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_quick_rhi_item_renderer_resolve_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_quick_rhi_item_renderer_render_target": [
+      "address", "address"
+    ],
+    "ritual_cute_quick_rhi_item_renderer_initialize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_rhi_item_renderer_render": [
+      "nothing", "address", "address"
+    ]
   }
 }

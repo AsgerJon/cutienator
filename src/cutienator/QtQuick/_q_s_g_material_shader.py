@@ -4,7 +4,9 @@ QSGMaterialShader binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost, save
+#  'RenderState.rhi', 'RenderState.resourceUpdateBatch', written by hand on
+#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -24,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QRect
   from ..QtGui import QMatrix4x4
+  from ..QtGui import QRhi, QRhiResourceUpdateBatch
   from . import QSGMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -790,6 +793,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     'viewportRect', 'deviceRect', 'determinant', 'devicePixelRatio',
     'uniformData'. It can be made from Python, in 2 ways; see '__init__'.
 
+    Written by hand on 2026-12-14, beside those: 'rhi' and
+    'resourceUpdateBatch', which give a QRhi and a QRhiResourceUpdateBatch,
+    eldritch classes of Qt's rendering layer.
+
     What has a ritual and is left out, and why
     ------------------------------------------
 
@@ -800,7 +807,7 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    2 of the 20 functions Qt declares: 2 not a gap.
+    None of the 20 functions Qt declares.
 
     What to expect
     --------------
@@ -1241,6 +1248,54 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       )
       from ..QtCore import QByteArray
       return QByteArray._cuteAt(address)
+
+    def rhi(self) -> Optional[QRhi]:
+      """
+      Calls Qt's 'QRhi *QSGMaterialShader::RenderState::rhi()'. Written by
+      hand on 2026-12-14: QRhi is an eldritch class, which Qt hands out
+      here.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#rhi
+
+      Returns
+      -------
+
+      Optional[QRhi]
+        The cute QRhi standing for the rendering layer the scene graph
+        draws with. Qt owns it. Only a RenderState Qt hands to a function
+        of a QSGMaterialShader while it draws has one.
+      """
+      #  QRhi *QSGMaterialShader::RenderState::rhi()
+      address = self.uglySide.call('ritual_cute_sg_render_state_rhi')
+      from ..QtGui import QRhi
+      return QRhi._cuteAt(address)
+
+    def resourceUpdateBatch(self) -> Optional[QRhiResourceUpdateBatch]:
+      """
+      Calls Qt's 'QRhiResourceUpdateBatch
+      *QSGMaterialShader::RenderState::resourceUpdateBatch()'. Written by
+      hand on 2026-12-14: QRhiResourceUpdateBatch is an eldritch class,
+      which Qt hands out here.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html
+
+      Returns
+      -------
+
+      Optional[QRhiResourceUpdateBatch]
+        The cute QRhiResourceUpdateBatch standing for the batch the scene
+        graph gathers its uploads and copies in, as those of a texture in
+        'updateSampledImage'. Qt owns it. Only a RenderState Qt hands to a
+        function of a QSGMaterialShader while it draws has one.
+      """
+      #  QRhiResourceUpdateBatch
+      #      *QSGMaterialShader::RenderState::resourceUpdateBatch()
+      address = self.uglySide.call(
+          'ritual_cute_sg_render_state_resource_update_batch')
+      from ..QtGui import QRhiResourceUpdateBatch
+      return QRhiResourceUpdateBatch._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

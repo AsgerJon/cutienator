@@ -1,5 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qquickrhiitem.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_rhi_item_renderer_rhi, _color_texture and
+//  _resolve_texture added, for QQuickRhiItemRenderer.rhi, colorTexture and
+//  resolveTexture, which give a QRhi and a QRhiTexture, eldritch classes.
+//  Kept as it is when RitualGenerator writes the file again. Edited by hand
+//  on 2026-12-14: ritual_cute_quick_rhi_item_renderer_render_target,
+//  _initialize and _render added: QQuickRhiItemRenderer.renderTarget gives a
+//  QRhiRenderTarget, and 'initialize' and 'render' take a QRhiCommandBuffer,
+//  eldritch classes.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickrhiitem.h>
 #include <cstring>
@@ -103,4 +111,62 @@ bool ritual_take_QQuickRhiItemRenderer(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QQuickRhiItemRenderer() {
   return new QMetaType(QMetaType::fromType<QQuickRhiItemRenderer>());
+}
+
+//  QRhi *QQuickRhiItemRenderer::rhi() const
+//  Added by hand on 2026-12-14: QRhi is an eldritch class, which Qt hands
+//  out here.
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_cute_quick_rhi_item_renderer_rhi(
+    const QQuickRhiItemRenderer *self) {
+  return self->rhi();
+}
+
+//  QRhiTexture *QQuickRhiItemRenderer::colorTexture() const
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_quick_rhi_item_renderer_color_texture(
+    const QQuickRhiItemRenderer *self) {
+  return self->colorTexture();
+}
+
+//  QRhiTexture *QQuickRhiItemRenderer::resolveTexture() const
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_quick_rhi_item_renderer_resolve_texture(
+    const QQuickRhiItemRenderer *self) {
+  return self->resolveTexture();
+}
+
+//  QRhiRenderTarget *QQuickRhiItemRenderer::renderTarget() const
+//  Added by hand on 2026-12-14: QRhiRenderTarget is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_cute_quick_rhi_item_renderer_render_target(
+    const QQuickRhiItemRenderer *self) {
+  return self->renderTarget();
+}
+
+//  void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb), as the
+//      class of the object has it
+//  Added by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+//  which Qt takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_quick_rhi_item_renderer_initialize(
+    QQuickRhiItemRenderer *self,
+    QRhiCommandBuffer *cb) {
+  self->initialize(cb);
+}
+
+//  void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb), as the
+//      class of the object has it
+//  Added by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+//  which Qt takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_quick_rhi_item_renderer_render(
+    QQuickRhiItemRenderer *self,
+    QRhiCommandBuffer *cb) {
+  self->render(cb);
 }

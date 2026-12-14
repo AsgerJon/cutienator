@@ -4,7 +4,9 @@ QQuickWindow binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost, save 'rhi',
+#  'createTextureFromRhiTexture', written by hand on 2026-12-14, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QAccessibleInterface, QCloseEvent, QColor, QExposeEvent
   from ..QtGui import QFocusEvent, QHideEvent, QImage, QKeyEvent, QMouseEvent
   from ..QtGui import QResizeEvent, QShowEvent, QTabletEvent, QWheelEvent
+  from ..QtGui import QRhi, QRhiTexture
   from ..QtQml import QQmlIncubationController
   from . import QQuickGraphicsConfiguration, QQuickGraphicsDevice, QQuickItem
   from . import QQuickRenderControl, QQuickRenderTarget, QSGImageNode
@@ -98,6 +101,10 @@ class QQuickWindow(QWindow):
   'mouseMoveEvent', 'wheelEvent', 'tabletEvent'. It can be made from Python,
   in 2 ways; see '__init__'.
 
+  Written by hand on 2026-12-14, beside those: 'rhi', which gives the QRhi
+  the window draws with, and 'createTextureFromRhiTexture', which takes a
+  QRhiTexture. Both are eldritch classes of Qt's rendering layer.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -113,7 +120,7 @@ class QQuickWindow(QWindow):
   What has no ritual
   ------------------
 
-  19 of the 104 functions Qt declares: 17 not a gap; 2 forbidden.
+  17 of the 104 functions Qt declares: 15 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -949,6 +956,73 @@ class QQuickWindow(QWindow):
     return self.uglySide.call(
         'ritual_ZNK12QQuickWindow25effectiveDevicePixelRatioEv',
     )
+
+  def rhi(self) -> Optional[QRhi]:
+    """
+    Calls Qt's 'QRhi *QQuickWindow::rhi() const'. Written by hand on
+    2026-12-14: QRhi is an eldritch class, which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#rhi
+
+    Returns
+    -------
+
+    Optional[QRhi]
+      The cute QRhi standing for the rendering layer the window draws
+      with, or None where the window has none: before its scene graph is
+      set up, and always where it draws by software. Qt owns it.
+    """
+    #  QRhi *QQuickWindow::rhi() const
+    address = self.uglySide.call('ritual_cute_quick_window_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @overload(WAIT['QRhiTexture'])
+  @overload(WAIT['QRhiTexture'], CreateTextureOptions)
+  def createTextureFromRhiTexture(
+      self,
+      texture: QRhiTexture,
+      options: CreateTextureOptions = CreateTextureOptions(),
+  ) -> Optional[QSGTexture]:
+    """
+    Calls Qt's 'QSGTexture
+    *QQuickWindow::createTextureFromRhiTexture(QRhiTexture *texture,
+    CreateTextureOptions options) const'. Written by hand on 2026-12-14:
+    QRhiTexture is an eldritch class, which Qt takes here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindow.html#createTextureFromRhiTexture
+
+    Parameters
+    ----------
+
+    texture : QRhiTexture
+      Passed on as the address of its C++ object. None is refused, with
+      'DispatchException': Qt reads the texture without looking whether
+      there is one. The QSGTexture Qt gives back owns it from then on: Qt
+      removes the C++ QRhiTexture together with that QSGTexture, and the
+      cute QRhiTexture must not be used after that.
+
+    options : CreateTextureOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      CreateTextureOptions().
+
+    Returns
+    -------
+
+    Optional[QSGTexture]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object: Qt gives none before the scene graph of the window is set
+      up.
+    """
+    #  QSGTexture *QQuickWindow::createTextureFromRhiTexture(QRhiTexture
+    #      *texture, CreateTextureOptions options) const
+    address = self.uglySide.call(
+        'ritual_cute_quick_window_create_texture_from_rhi_texture',
+        self._addressOf(texture), options.value,
+    )
+    from . import QSGTexture
+    return QSGTexture._cuteAt(address)
 
   def rendererInterface(self) -> Optional[QSGRendererInterface]:
     """

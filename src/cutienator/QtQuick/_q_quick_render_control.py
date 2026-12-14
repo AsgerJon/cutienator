@@ -4,7 +4,9 @@ QQuickRenderControl binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickrendercontrol.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickrendercontrol.h, Qt 6.12.0. Changes made here are lost, save
+#  'rhi', 'commandBuffer', written by hand on 2026-12-14, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint, QThread
   from ..QtGui import QWindow
+  from ..QtGui import QRhi, QRhiCommandBuffer
   from . import QQuickWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -52,6 +55,11 @@ class QQuickRenderControl(QObject):
   'renderWindowFor', 'renderWindow', 'window', 'renderRequested',
   'sceneChanged'. It can be made from Python, in 1 way; see '__init__'.
 
+  Written by hand on 2026-12-14, beside those: 'rhi' and 'commandBuffer',
+  which give the QRhi the render control draws with and the
+  QRhiCommandBuffer of the frame it is drawing, eldritch classes of Qt's
+  rendering layer.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -65,7 +73,7 @@ class QQuickRenderControl(QObject):
   What has no ritual
   ------------------
 
-  7 of the 28 functions Qt declares: 7 not a gap.
+  5 of the 28 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -248,6 +256,50 @@ class QQuickRenderControl(QObject):
     """
     #  int QQuickRenderControl::samples() const
     return self.uglySide.call('ritual_ZNK19QQuickRenderControl7samplesEv')
+
+  def rhi(self) -> Optional[QRhi]:
+    """
+    Calls Qt's 'QRhi *QQuickRenderControl::rhi() const'. Written by hand on
+    2026-12-14: QRhi is an eldritch class, which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickrendercontrol.html#rhi
+
+    Returns
+    -------
+
+    Optional[QRhi]
+      The cute QRhi standing for the rendering layer the render control
+      draws with, or None where it has none: before 'initialize' has ended
+      well, and always where it draws by software. Qt owns it.
+    """
+    #  QRhi *QQuickRenderControl::rhi() const
+    address = self.uglySide.call('ritual_cute_quick_render_control_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  def commandBuffer(self) -> Optional[QRhiCommandBuffer]:
+    """
+    Calls Qt's 'QRhiCommandBuffer *QQuickRenderControl::commandBuffer()
+    const'. Written by hand on 2026-12-14: QRhiCommandBuffer is an eldritch
+    class, which Qt hands out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendercontrol.html#commandBuffer
+
+    Returns
+    -------
+
+    Optional[QRhiCommandBuffer]
+      The cute QRhiCommandBuffer standing for the command buffer of the
+      frame, or None before the first frame. Qt owns it, and has it ready
+      from 'beginFrame' to 'endFrame' alone: what this gives after
+      'endFrame' is not to be drawn into.
+    """
+    #  QRhiCommandBuffer *QQuickRenderControl::commandBuffer() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_render_control_command_buffer')
+    from ..QtGui import QRhiCommandBuffer
+    return QRhiCommandBuffer._cuteAt(address)
 
   def window(self) -> Optional[QQuickWindow]:
     """

@@ -1,0 +1,499 @@
+"""
+QRhiCommandBuffer binding of the Qt C++
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by hand on 2026-12-14, whole, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Qt declares QRhiCommandBuffer in
+#  'rhi/qrhi.h', a folder of headers ClassGenerator writes no class file
+#  for.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+from worktoy.keenum import Kee
+
+from ..cute import CuteFlags, CuteNum, WAIT
+from ..QtCore import QByteArray, QSize
+from . import QRhiResource
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The cute classes this file names and is not built on. Each is brought
+#  in by the program that uses it, and a signature naming it waits until
+#  then; see 'WAIT'.
+QColor = WAIT['QColor']
+QRhiDepthStencilClearValue = WAIT['QRhiDepthStencilClearValue']
+QRhiRenderTarget = WAIT['QRhiRenderTarget']
+QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object.
+NoneType = type(None)
+
+
+class QRhiCommandBuffer(QRhiResource):
+  """
+  The cute side of Qt's QRhiCommandBuffer: what a program writes its
+  drawing into, pass by pass, for Qt's rendering layer to carry out.
+
+  It is built on the cute 'QRhiResource', as Qt's QRhiCommandBuffer is
+  built on Qt's QRhiResource, and has everything that class has.
+
+  An eldritch class: a program cannot make one. Qt hands one to the
+  functions it calls to have something drawn, as 'QRhiWidget.initialize'
+  and 'QRhiWidget.render', and it is good for the length of that call.
+  Python never removes the C++ object.
+
+  What exists
+  -----------
+
+  'resourceUpdate', 'beginPass', 'endPass', 'setBlendConstants',
+  'setStencilRef', 'setShadingRate', 'draw', 'drawIndexed',
+  'debugMarkBegin', 'debugMarkEnd', 'debugMarkMsg', 'beginComputePass',
+  'endComputePass', 'dispatch', 'beginExternal', 'endExternal' and
+  'lastCompletedGpuTime', and the enums 'IndexFormat' and 'BeginPassFlag'.
+  With them a program clears what it draws into to a color: 'beginPass'
+  and 'endPass'.
+
+  What is left out, and why
+  -------------------------
+
+  Each takes or gives a class cutienator does not have yet. Until they
+  are there a program cannot draw shapes: 'draw' needs a pipeline set.
+
+  - Qt's 'setGraphicsPipeline': a QRhiGraphicsPipeline.
+  - Qt's 'setShaderResources': a QRhiShaderResourceBindings.
+  - Qt's 'setVertexInput', 'drawIndirect' and 'drawIndexedIndirect': a
+    QRhiBuffer.
+  - Qt's 'setViewport' and 'setScissor': a QRhiViewport and a
+    QRhiScissor.
+  - Qt's 'setComputePipeline': a QRhiComputePipeline.
+  - Qt's 'nativeHandles': a QRhiNativeHandles.
+
+  What to expect
+  --------------
+
+  - A batch handed to 'resourceUpdate', 'beginPass', 'endPass',
+    'beginComputePass' or 'endComputePass' is Qt's from then on: it goes
+    back to its QRhi, as after 'QRhiResourceUpdateBatch.release()'.
+  - The order of the calls is as in C++: 'beginPass', what is drawn,
+    'endPass'. Qt does not check it everywhere.
+  """
+
+  class IndexFormat(CuteNum):
+    """
+    The enum 'QRhiCommandBuffer::IndexFormat' of Qt, with the 2 names Qt
+    gives in it.
+    """
+
+    IndexUInt16 = Kee[int](0)
+    IndexUInt32 = Kee[int](1)
+
+  class BeginPassFlag(CuteFlags):
+    """
+    The flags enum 'QRhiCommandBuffer::BeginPassFlag' of Qt, with the 2
+    names Qt gives in it. Qt names the type of its combinations
+    'QRhiCommandBuffer::BeginPassFlags'.
+    """
+
+    ExternalContent = 0x1
+    DoNotTrackResourcesForCompute = 0x2
+
+  BeginPassFlags = BeginPassFlag
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  The class of Qt this class stands for.
+  __qt_class__ = 'QRhiCommandBuffer'
+
+  #  A program may use a QRhiCommandBuffer and may not make one: Qt alone
+  #  makes them. So calling the class raises 'EldritchError'; see
+  #  'MetaCute.isEldritch'.
+  __eldritch_class__ = True
+
+  #  Fallback Variables
+
+  #  Private Variables
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def lastCompletedGpuTime(self) -> float:
+    """Calls Qt's 'double QRhiCommandBuffer::lastCompletedGpuTime()': the
+    seconds the graphics card spent on the last frame Qt has the time
+    of, 0.0 where Qt does not measure it."""
+    #  double QRhiCommandBuffer::lastCompletedGpuTime()
+    return self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_last_completed_gpu_time')
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QColor)
+  def setBlendConstants(self, c: QColor) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setBlendConstants(const QColor
+    &c)'.
+
+    Parameters
+    ----------
+
+    c : QColor
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own.
+    """
+    #  void QRhiCommandBuffer::setBlendConstants(const QColor &c)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_blend_constants',
+        self._valueOf(c),
+    )
+
+  @overload(int)
+  def setStencilRef(self, refValue: int) -> None:
+    """Calls Qt's 'void QRhiCommandBuffer::setStencilRef(quint32
+    refValue)'."""
+    #  void QRhiCommandBuffer::setStencilRef(quint32 refValue)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_stencil_ref', refValue)
+
+  @overload(QSize)
+  def setShadingRate(self, coarsePixelSize: QSize) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setShadingRate(const QSize
+    &coarsePixelSize)'.
+
+    Parameters
+    ----------
+
+    coarsePixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+    """
+    #  void QRhiCommandBuffer::setShadingRate(const QSize &coarsePixelSize)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_shading_rate',
+        self._valueOf(coarsePixelSize),
+    )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QRhiResourceUpdateBatch)
+  def resourceUpdate(self, resourceUpdates: QRhiResourceUpdateBatch) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::resourceUpdate(
+    QRhiResourceUpdateBatch *resourceUpdates)': has the uploads and copies
+    of the batch done outside a pass.
+
+    Parameters
+    ----------
+
+    resourceUpdates : QRhiResourceUpdateBatch
+      Passed on as the address of its C++ object. It is Qt's from then
+      on.
+    """
+    #  void QRhiCommandBuffer::resourceUpdate(QRhiResourceUpdateBatch
+    #      *resourceUpdates)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_resource_update',
+        self._addressOf(resourceUpdates),
+    )
+
+  @overload(QRhiRenderTarget, QColor, QRhiDepthStencilClearValue)
+  @overload(
+      QRhiRenderTarget, QColor, QRhiDepthStencilClearValue,
+      QRhiResourceUpdateBatch)
+  @overload(QRhiRenderTarget, QColor, QRhiDepthStencilClearValue, NoneType)
+  @overload(
+      QRhiRenderTarget, QColor, QRhiDepthStencilClearValue,
+      QRhiResourceUpdateBatch, BeginPassFlags)
+  @overload(
+      QRhiRenderTarget, QColor, QRhiDepthStencilClearValue, NoneType,
+      BeginPassFlags)
+  def beginPass(
+      self,
+      rt: QRhiRenderTarget,
+      colorClearValue: QColor,
+      depthStencilClearValue: QRhiDepthStencilClearValue,
+      resourceUpdates: Optional[QRhiResourceUpdateBatch] = None,
+      flags: BeginPassFlags = BeginPassFlags(),
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::beginPass(QRhiRenderTarget *rt,
+    const QColor &colorClearValue, const QRhiDepthStencilClearValue
+    &depthStencilClearValue, QRhiResourceUpdateBatch *resourceUpdates,
+    BeginPassFlags flags)': begins a pass that draws into 'rt', cleared
+    first to the color and the two numbers given.
+
+    Parameters
+    ----------
+
+    rt : QRhiRenderTarget
+      Passed on as the address of its C++ object. None is refused, with
+      'DispatchException': a pass draws into something.
+
+    colorClearValue : QColor
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own.
+
+    depthStencilClearValue : QRhiDepthStencilClearValue
+      Passed on as a value: Qt reads the C++ object, which stays Python's
+      own.
+
+    resourceUpdates : Optional[QRhiResourceUpdateBatch]
+      Passed on as the address of its C++ object, and Qt's from then on.
+      None is passed on as no object. May be left out, as in Qt: it is
+      then None.
+
+    flags : BeginPassFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      BeginPassFlags().
+    """
+    #  void QRhiCommandBuffer::beginPass(QRhiRenderTarget *rt, const QColor
+    #      &colorClearValue, const QRhiDepthStencilClearValue
+    #      &depthStencilClearValue, QRhiResourceUpdateBatch
+    #      *resourceUpdates, BeginPassFlags flags)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_begin_pass',
+        self._addressOf(rt), self._valueOf(colorClearValue),
+        self._valueOf(depthStencilClearValue),
+        self._addressOf(resourceUpdates), flags.value,
+    )
+
+  @overload()
+  @overload(QRhiResourceUpdateBatch)
+  @overload(NoneType)
+  def endPass(
+      self,
+      resourceUpdates: Optional[QRhiResourceUpdateBatch] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::endPass(QRhiResourceUpdateBatch
+    *resourceUpdates)': ends the pass 'beginPass' began.
+
+    Parameters
+    ----------
+
+    resourceUpdates : Optional[QRhiResourceUpdateBatch]
+      Passed on as the address of its C++ object, and Qt's from then on.
+      None is passed on as no object. May be left out, as in Qt: it is
+      then None.
+    """
+    #  void QRhiCommandBuffer::endPass(QRhiResourceUpdateBatch
+    #      *resourceUpdates)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_end_pass',
+        self._addressOf(resourceUpdates),
+    )
+
+  @overload(int)
+  @overload(int, int)
+  @overload(int, int, int)
+  @overload(int, int, int, int)
+  def draw(
+      self,
+      vertexCount: int,
+      instanceCount: int = 1,
+      firstVertex: int = 0,
+      firstInstance: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::draw(quint32 vertexCount, quint32
+    instanceCount, quint32 firstVertex, quint32 firstInstance)'. Each
+    number is passed on as it is; the last three may be left out, as in
+    Qt: they are then 1, 0 and 0.
+    """
+    #  void QRhiCommandBuffer::draw(quint32 vertexCount, quint32
+    #      instanceCount, quint32 firstVertex, quint32 firstInstance)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_draw',
+        vertexCount, instanceCount, firstVertex, firstInstance,
+    )
+
+  @overload(int)
+  @overload(int, int)
+  @overload(int, int, int)
+  @overload(int, int, int, int)
+  @overload(int, int, int, int, int)
+  def drawIndexed(
+      self,
+      indexCount: int,
+      instanceCount: int = 1,
+      firstIndex: int = 0,
+      vertexOffset: int = 0,
+      firstInstance: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::drawIndexed(quint32 indexCount,
+    quint32 instanceCount, quint32 firstIndex, qint32 vertexOffset,
+    quint32 firstInstance)'. Each number is passed on as it is; the last
+    four may be left out, as in Qt: they are then 1, 0, 0 and 0.
+    """
+    #  void QRhiCommandBuffer::drawIndexed(quint32 indexCount, quint32
+    #      instanceCount, quint32 firstIndex, qint32 vertexOffset, quint32
+    #      firstInstance)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_draw_indexed',
+        indexCount, instanceCount, firstIndex, vertexOffset, firstInstance,
+    )
+
+  @overload(QByteArray)
+  def debugMarkBegin(self, name: QByteArray) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::debugMarkBegin(const QByteArray
+    &name)'.
+
+    Parameters
+    ----------
+
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays
+      Python's own.
+    """
+    #  void QRhiCommandBuffer::debugMarkBegin(const QByteArray &name)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_debug_mark_begin',
+        self._valueOf(name),
+    )
+
+  def debugMarkEnd(self) -> None:
+    """Calls Qt's 'void QRhiCommandBuffer::debugMarkEnd()'."""
+    #  void QRhiCommandBuffer::debugMarkEnd()
+    self.uglySide.call('ritual_cute_rhi_command_buffer_debug_mark_end')
+
+  @overload(QByteArray)
+  def debugMarkMsg(self, msg: QByteArray) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::debugMarkMsg(const QByteArray
+    &msg)'.
+
+    Parameters
+    ----------
+
+    msg : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays
+      Python's own.
+    """
+    #  void QRhiCommandBuffer::debugMarkMsg(const QByteArray &msg)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_debug_mark_msg',
+        self._valueOf(msg),
+    )
+
+  @overload()
+  @overload(QRhiResourceUpdateBatch)
+  @overload(NoneType)
+  @overload(QRhiResourceUpdateBatch, BeginPassFlags)
+  @overload(NoneType, BeginPassFlags)
+  def beginComputePass(
+      self,
+      resourceUpdates: Optional[QRhiResourceUpdateBatch] = None,
+      flags: BeginPassFlags = BeginPassFlags(),
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::beginComputePass(
+    QRhiResourceUpdateBatch *resourceUpdates, BeginPassFlags flags)'.
+
+    Parameters
+    ----------
+
+    resourceUpdates : Optional[QRhiResourceUpdateBatch]
+      Passed on as the address of its C++ object, and Qt's from then on.
+      None is passed on as no object. May be left out, as in Qt: it is
+      then None.
+
+    flags : BeginPassFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      BeginPassFlags().
+    """
+    #  void QRhiCommandBuffer::beginComputePass(QRhiResourceUpdateBatch
+    #      *resourceUpdates, BeginPassFlags flags)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_begin_compute_pass',
+        self._addressOf(resourceUpdates), flags.value,
+    )
+
+  @overload()
+  @overload(QRhiResourceUpdateBatch)
+  @overload(NoneType)
+  def endComputePass(
+      self,
+      resourceUpdates: Optional[QRhiResourceUpdateBatch] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::endComputePass(
+    QRhiResourceUpdateBatch *resourceUpdates)'.
+
+    Parameters
+    ----------
+
+    resourceUpdates : Optional[QRhiResourceUpdateBatch]
+      Passed on as the address of its C++ object, and Qt's from then on.
+      None is passed on as no object. May be left out, as in Qt: it is
+      then None.
+    """
+    #  void QRhiCommandBuffer::endComputePass(QRhiResourceUpdateBatch
+    #      *resourceUpdates)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_end_compute_pass',
+        self._addressOf(resourceUpdates),
+    )
+
+  @overload(int, int, int)
+  def dispatch(self, x: int, y: int, z: int) -> None:
+    """Calls Qt's 'void QRhiCommandBuffer::dispatch(int x, int y, int z)':
+    has the compute pipeline run on that many groups in each direction."""
+    #  void QRhiCommandBuffer::dispatch(int x, int y, int z)
+    self.uglySide.call('ritual_cute_rhi_command_buffer_dispatch', x, y, z)
+
+  def beginExternal(self) -> None:
+    """Calls Qt's 'void QRhiCommandBuffer::beginExternal()': from here to
+    'endExternal' a program talks to the graphics card itself."""
+    #  void QRhiCommandBuffer::beginExternal()
+    self.uglySide.call('ritual_cute_rhi_command_buffer_begin_external')
+
+  def endExternal(self) -> None:
+    """Calls Qt's 'void QRhiCommandBuffer::endExternal()'."""
+    #  void QRhiCommandBuffer::endExternal()
+    self.uglySide.call('ritual_cute_rhi_command_buffer_end_external')

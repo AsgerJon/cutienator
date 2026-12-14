@@ -4,7 +4,10 @@ QQuickRhiItemRenderer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost, save
+#  'rhi', 'colorTexture', 'resolveTexture', 'renderTarget', 'initialize',
+#  'render', '__virtual_functions__', '__virtual_left_out__', written by hand
+#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,6 +20,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtGui import QRhi, QRhiCommandBuffer, QRhiRenderTarget, QRhiTexture
   from . import QQuickRhiItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,6 +45,13 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   Python can call so far, 2 names in all: 'synchronize', 'update'. It can be
   made from Python, in 1 way; see '__init__'.
 
+  Written by hand on 2026-12-14, beside those: 'initialize' and 'render',
+  which a class of a program built on QQuickRhiItemRenderer writes to
+  draw, and which take a QRhiCommandBuffer; and 'rhi', 'colorTexture',
+  'resolveTexture' and 'renderTarget', which give a QRhi, a QRhiTexture
+  and a QRhiRenderTarget. Those are eldritch classes of Qt's rendering
+  layer. Qt allows the last four inside 'initialize' and 'render' alone.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -50,7 +61,7 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  12 of the 16 functions Qt declares: 8 not a gap; 4 forbidden.
+  6 of the 16 functions Qt declares: 2 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -86,20 +97,27 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'initialize': (
-          'void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *)',
-      ),
-      'render': (
-          'void QQuickRhiItemRenderer::render(QRhiCommandBuffer *)',
-      ),
-  }
+  __virtual_left_out__ = {}
 
   #  The functions Qt calls itself that QQuickRhiItemRenderer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'initialize': (
+          ('_ZN21QQuickRhiItemRenderer10initializeEP17QRhiCommandBuffer',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
+           )),
+      ),
+      'render': (
+          ('_ZN21QQuickRhiItemRenderer6renderEP17QRhiCommandBuffer',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
+           )),
+      ),
       'synchronize': (
           ('_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem',
            ('nothing', 'nothing', ''),
@@ -120,6 +138,98 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def rhi(self) -> Optional[QRhi]:
+    """
+    Calls Qt's 'QRhi *QQuickRhiItemRenderer::rhi() const'. Written by hand
+    on 2026-12-14: QRhi is an eldritch class, which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#rhi
+
+    Returns
+    -------
+
+    Optional[QRhi]
+      The cute QRhi standing for the rendering layer the item draws with,
+      or None where it has none yet. Qt owns it. Qt allows the call inside
+      'initialize' and 'render' alone.
+    """
+    #  QRhi *QQuickRhiItemRenderer::rhi() const
+    address = self.uglySide.call('ritual_cute_quick_rhi_item_renderer_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  def colorTexture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QQuickRhiItemRenderer::colorTexture() const'.
+    Written by hand on 2026-12-14: QRhiTexture is an eldritch class, which
+    Qt hands out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#colorTexture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute QRhiTexture standing for the texture the item draws into,
+      or None: Qt gives none where the item's 'sampleCount' is larger than
+      1. Qt owns it. Qt allows the call inside 'initialize' and 'render'
+      alone.
+    """
+    #  QRhiTexture *QQuickRhiItemRenderer::colorTexture() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_color_texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  def resolveTexture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QQuickRhiItemRenderer::resolveTexture()
+    const'. Written by hand on 2026-12-14: QRhiTexture is an eldritch
+    class, which Qt hands out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#resolveTexture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute QRhiTexture standing for the texture Qt brings down to one
+      sample a point what was drawn with more, or None: Qt gives none
+      where the item's 'sampleCount' is 1. Qt owns it. Qt allows the call
+      inside 'initialize' and 'render' alone.
+    """
+    #  QRhiTexture *QQuickRhiItemRenderer::resolveTexture() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_resolve_texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  def renderTarget(self) -> Optional[QRhiRenderTarget]:
+    """
+    Calls Qt's 'QRhiRenderTarget *QQuickRhiItemRenderer::renderTarget()
+    const'. Written by hand on 2026-12-14: QRhiRenderTarget is an eldritch
+    class, which Qt hands out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#renderTarget
+
+    Returns
+    -------
+
+    Optional[QRhiRenderTarget]
+      The cute QRhiRenderTarget standing for what the item draws into,
+      which 'QRhiCommandBuffer.beginPass' takes, or None: Qt gives none
+      where the item's 'isAutoRenderTargetEnabled' is False. Qt owns it.
+      Qt allows the call inside 'initialize' and 'render' alone.
+    """
+    #  QRhiRenderTarget *QQuickRhiItemRenderer::renderTarget() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_render_target')
+    from ..QtGui import QRhiRenderTarget
+    return QRhiRenderTarget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +282,40 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QRhiCommandBuffer'])
+  @AbstractCute
+  def initialize(self, cb: QRhiCommandBuffer) -> None:
+    """
+    Calls Qt's 'void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer
+    *cb)'. Written by hand on 2026-12-14: QRhiCommandBuffer is an eldritch
+    class, which Qt takes here.
+
+    Qt calls this before the first 'render', and again whenever the item's
+    QRhi or its texture has changed. An abstract method: a class of a
+    program built on QQuickRhiItemRenderer writes it, to make what it
+    draws with.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#initialize
+
+    Parameters
+    ----------
+
+    cb : QRhiCommandBuffer
+      The command buffer of the frame, passed on as the address of its
+      C++ object. It is good for the length of the call.
+    """
+    #  void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickRhiItemRenderer has no 'initialize' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_initialize',
+        self._addressOf(cb),
+    )
+
   @overload(QQuickRhiItem)
   @overload(NoneType)
   @AbstractCute
@@ -211,6 +355,37 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem',
         self._addressOf(item),
     )
+
+  @overload(WAIT['QRhiCommandBuffer'])
+  @AbstractCute
+  def render(self, cb: QRhiCommandBuffer) -> None:
+    """
+    Calls Qt's 'void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)'.
+    Written by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+    which Qt takes here.
+
+    Qt calls this whenever the item has to draw its content anew. An
+    abstract method: a class of a program built on QQuickRhiItemRenderer
+    writes it, to draw, between 'cb.beginPass(self.renderTarget(), ...)'
+    and 'cb.endPass()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#render
+
+    Parameters
+    ----------
+
+    cb : QRhiCommandBuffer
+      The command buffer of the frame, passed on as the address of its
+      C++ object. It is good for the length of the call.
+    """
+    #  void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickRhiItemRenderer has no 'render' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_render', self._addressOf(cb))
 
   def update(self) -> None:
     """

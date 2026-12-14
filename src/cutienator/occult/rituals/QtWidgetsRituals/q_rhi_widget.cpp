@@ -1,5 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qrhiwidget.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qrhiwidget.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_rhi_widget_rhi, _color_texture and _resolve_texture added,
+//  for QRhiWidget.rhi, colorTexture and resolveTexture, which give a QRhi
+//  and a QRhiTexture, eldritch classes. Kept as it is when RitualGenerator
+//  writes the file again. Edited by hand on 2026-12-14:
+//  ritual_cute_rhi_widget_render_target, _initialize and _render added:
+//  QRhiWidget.renderTarget gives a QRhiRenderTarget, and 'initialize' and
+//  'render' take a QRhiCommandBuffer, eldritch classes.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qrhiwidget.h>
 #include <QtCore/qstring.h>
@@ -1267,4 +1274,58 @@ void ritual_own_ZN10QRhiWidget10paintEventEP11QPaintEvent(
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN10QRhiWidget5eventEP6QEvent(QRhiWidget *self, QEvent *e) {
   return static_cast<OwnQRhiWidget *>(self)->OwnQRhiWidget::event(e);
+}
+
+//  QRhi *QRhiWidget::rhi() const
+//  Added by hand on 2026-12-14: QRhi is an eldritch class, which Qt hands
+//  out here.
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_cute_rhi_widget_rhi(const QRhiWidget *self) {
+  return self->rhi();
+}
+
+//  QRhiTexture *QRhiWidget::colorTexture() const
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_rhi_widget_color_texture(const QRhiWidget *self) {
+  return self->colorTexture();
+}
+
+//  QRhiTexture *QRhiWidget::resolveTexture() const
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_rhi_widget_resolve_texture(
+    const QRhiWidget *self) {
+  return self->resolveTexture();
+}
+
+//  QRhiRenderTarget *QRhiWidget::renderTarget() const
+//  Added by hand on 2026-12-14: QRhiRenderTarget is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_cute_rhi_widget_render_target(
+    const QRhiWidget *self) {
+  return self->renderTarget();
+}
+
+//  void QRhiWidget::initialize(QRhiCommandBuffer *cb), as the class of the
+//      object has it
+//  Added by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+//  which Qt takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_widget_initialize(
+    QRhiWidget *self,
+    QRhiCommandBuffer *cb) {
+  self->initialize(cb);
+}
+
+//  void QRhiWidget::render(QRhiCommandBuffer *cb), as the class of the
+//      object has it
+//  Added by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+//  which Qt takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_widget_render(QRhiWidget *self, QRhiCommandBuffer *cb) {
+  self->render(cb);
 }

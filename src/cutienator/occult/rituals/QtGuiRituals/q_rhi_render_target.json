@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiRenderTarget, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_render_target_pixel_size": ["address", "address"],
+    "ritual_cute_rhi_render_target_device_pixel_ratio": [
+      "double", "address"
+    ],
+    "ritual_cute_rhi_render_target_sample_count": ["int", "address"]
+  }
+}

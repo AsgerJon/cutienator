@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtMultimedia/qvideosink.h, Qt 6.12.0. Changes made here are lost."
+    "QtMultimedia/qvideosink.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK10QVideoSink10metaObjectEv": ["address", "address"],
@@ -31,6 +32,8 @@
     ],
     "ritual_ZN10QVideoSink16videoSizeChangedEv": ["nothing", "address"],
     "ritual_take_QVideoSink": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QVideoSink": ["address"]
+    "ritual_method_list_QVideoSink": ["address"],
+    "ritual_cute_video_sink_rhi": ["address", "address"],
+    "ritual_cute_video_sink_set_rhi": ["nothing", "address", "address"]
   }
 }

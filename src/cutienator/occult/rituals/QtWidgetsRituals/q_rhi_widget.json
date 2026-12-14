@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtWidgets/qrhiwidget.h, Qt 6.12.0. Changes made here are lost."
+    "QtWidgets/qrhiwidget.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZNK10QRhiWidget10metaObjectEv": ["address", "address"],
@@ -87,6 +88,12 @@
     ],
     "ritual_own_ZN10QRhiWidget5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_cute_rhi_widget_rhi": ["address", "address"],
+    "ritual_cute_rhi_widget_color_texture": ["address", "address"],
+    "ritual_cute_rhi_widget_resolve_texture": ["address", "address"],
+    "ritual_cute_rhi_widget_render_target": ["address", "address"],
+    "ritual_cute_rhi_widget_initialize": ["nothing", "address", "address"],
+    "ritual_cute_rhi_widget_render": ["nothing", "address", "address"]
   }
 }

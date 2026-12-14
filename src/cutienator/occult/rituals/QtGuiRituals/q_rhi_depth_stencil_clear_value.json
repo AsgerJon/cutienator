@@ -1,0 +1,23 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiDepthStencilClearValue; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_clear_value_new": ["address"],
+    "ritual_cute_rhi_clear_value_new_of": [
+      "address", "double", "unsigned int"
+    ],
+    "ritual_cute_rhi_clear_value_copy": ["address", "address"],
+    "ritual_cute_rhi_clear_value_drop": ["nothing", "address"],
+    "ritual_cute_rhi_clear_value_depth": ["double", "address"],
+    "ritual_cute_rhi_clear_value_set_depth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_rhi_clear_value_stencil": ["unsigned int", "address"],
+    "ritual_cute_rhi_clear_value_set_stencil": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_clear_value_equal": ["bool", "address", "address"]
+  }
+}

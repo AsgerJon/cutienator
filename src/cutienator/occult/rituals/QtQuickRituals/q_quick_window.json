@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost."
+    "QtQuick/qquickwindow.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZNK12QQuickWindow10metaObjectEv": ["address", "address"],
@@ -269,6 +270,10 @@
     ],
     "ritual_map_meta_association_QHash_QQuickWindow_ptr_QBackingStore_ptr": [
       "address"
+    ],
+    "ritual_cute_quick_window_rhi": ["address", "address"],
+    "ritual_cute_quick_window_create_texture_from_rhi_texture": [
+      "address", "address", "address", "int"
     ]
   }
 }

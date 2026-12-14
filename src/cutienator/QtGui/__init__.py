@@ -77,6 +77,9 @@ __all__ = (
     'QRhiTexture',
     'QRhiResourceUpdateBatch',
     'QRhi',
+    'QRhiRenderTarget',
+    'QRhiDepthStencilClearValue',
+    'QRhiCommandBuffer',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -304,6 +307,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_texture import QRhiTexture
   from ._q_rhi_resource_update_batch import QRhiResourceUpdateBatch
   from ._q_rhi import QRhi
+  from ._q_rhi_render_target import QRhiRenderTarget
+  from ._q_rhi_depth_stencil_clear_value import QRhiDepthStencilClearValue
+  from ._q_rhi_command_buffer import QRhiCommandBuffer
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -537,6 +543,9 @@ else:
       'QRhiTexture': '_q_rhi_texture',
       'QRhiResourceUpdateBatch': '_q_rhi_resource_update_batch',
       'QRhi': '_q_rhi',
+      'QRhiRenderTarget': '_q_rhi_render_target',
+      'QRhiDepthStencilClearValue': '_q_rhi_depth_stencil_clear_value',
+      'QRhiCommandBuffer': '_q_rhi_command_buffer',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

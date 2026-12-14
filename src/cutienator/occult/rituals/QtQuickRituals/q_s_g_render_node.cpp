@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgrendernode.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgrendernode.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_sg_render_node_render_target and
+//  ritual_cute_sg_render_node_command_buffer added, for
+//  QSGRenderNode.renderTarget and commandBuffer, which give a
+//  QRhiRenderTarget and a QRhiCommandBuffer, eldritch classes. Kept as it is
+//  when RitualGenerator writes the file again.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgrendernode.h>
 #include <QtCore/qrect.h>
@@ -277,4 +282,22 @@ int ritual_own_ZNK13QSGRenderNode5flagsEv(const QSGRenderNode *self) {
 extern "C" Q_DECL_EXPORT
 QRectF *ritual_own_ZNK13QSGRenderNode4rectEv(const QSGRenderNode *self) {
   return new QRectF(self->QSGRenderNode::rect());
+}
+
+//  QRhiRenderTarget *QSGRenderNode::renderTarget() const
+//  Added by hand on 2026-12-14: QRhiRenderTarget is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_cute_sg_render_node_render_target(
+    const QSGRenderNode *self) {
+  return self->renderTarget();
+}
+
+//  QRhiCommandBuffer *QSGRenderNode::commandBuffer() const
+//  Added by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer *ritual_cute_sg_render_node_command_buffer(
+    const QSGRenderNode *self) {
+  return self->commandBuffer();
 }

@@ -1,0 +1,56 @@
+{
+  "about": [
+    "Written by hand on 2026-12-14: the sigils of the rituals of",
+    "QRhiCommandBuffer, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_command_buffer_resource_update": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_begin_pass": [
+      "nothing", "address", "address", "address", "address", "address",
+      "int"
+    ],
+    "ritual_cute_rhi_command_buffer_end_pass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_set_blend_constants": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_set_stencil_ref": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_command_buffer_set_shading_rate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_draw": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_rhi_command_buffer_draw_indexed": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int",
+      "int", "unsigned int"
+    ],
+    "ritual_cute_rhi_command_buffer_debug_mark_begin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_debug_mark_end": ["nothing", "address"],
+    "ritual_cute_rhi_command_buffer_debug_mark_msg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_begin_compute_pass": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_command_buffer_end_compute_pass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_dispatch": [
+      "nothing", "address", "int", "int", "int"
+    ],
+    "ritual_cute_rhi_command_buffer_begin_external": ["nothing", "address"],
+    "ritual_cute_rhi_command_buffer_end_external": ["nothing", "address"],
+    "ritual_cute_rhi_command_buffer_last_completed_gpu_time": [
+      "double", "address"
+    ]
+  }
+}

@@ -578,20 +578,22 @@ class TestGaps20261212Grpc3dcoreQmlWaylandWidgets(BaseTest):
   #  Left: functions Qt calls itself that Python cannot take over
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_rhi_widget_hooks_refused(self) -> None:
-    """A QRhiWidget writing 'initialize' or 'render' anew is refused,
-    before C++, naming the function: both take a QRhiCommandBuffer, a
-    class Qt keeps out of its public API."""
+  def test_rhi_widget_hooks_taken_over(self) -> None:
+    """A QRhiWidget writing 'initialize' or 'render' anew is made since
+    2026-12-14: both take a QRhiCommandBuffer, an eldritch class, written
+    by hand that day on his order. Nothing of QRhiWidget is left to Qt
+    alone."""
     from cutienator.QtWidgets import QApplication, QRhiWidget
+    self.assertEqual(QRhiWidget.__virtual_left_out__, {})
+    for name in ('initialize', 'render'):
+      self.assertIn(name, QRhiWidget.__virtual_functions__)
     if not isinstance(self.app, QApplication):
       self.skipTest('a QRhiWidget needs a QApplication, and another '
                     'application was made before in this run')
     for name in ('initialize', 'render'):
       widget = type('Widget', (QRhiWidget,), {
           name: lambda self, cb: None})
-      with self.assertRaises(NotImplementedError) as caught:
-        widget().uglySide
-      self.assertIn("writes '%s' anew" % name, str(caught.exception))
+      self.assertTrue(widget().uglySide.getAddress())
 
   def test_wayland_surfaces_initialize_refused(self) -> None:
     """A class built on QWaylandIviSurface, QWaylandWlShellSurface or

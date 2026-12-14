@@ -14,8 +14,9 @@ and QScxmlCompiler.Loader.load; QSGGeometry.Attribute.
 createWithAttributeType, QScxmlEvent.setEventType, and
 QScxmlTableData.instructions and dataNames. QSGTexture's rhiTexture,
 removedFromAtlas and commitTextureOperations and QQuickRhiItemRenderer's
-initialize and render stay left out, each naming a class of Qt's rhi/
-headers: Qt's public API alone (his ruling of 2026-12-08).
+initialize and render, left out then, are taken over since 2026-12-14:
+the classes of Qt's rhi/ headers they name are eldritch, and were written
+by hand that day on his order.
 
 They run against the real target files. Where a check stands on a
 ritual that cannot run here, one written by hand on 2026-12-12, which
@@ -616,20 +617,20 @@ class TestGaps20261212QuickScxml3DAnim(BaseTest):
   #  QQuickRhiItemRenderer  # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_rhi_item_renderer_left_out(self) -> None:
-    """'initialize' and 'render' stay left out: each takes a
-    QRhiCommandBuffer, of Qt's rhi/ headers, out of Qt's public API (his
-    ruling of 2026-12-08). A class writing one is refused before C++."""
+  def test_rhi_item_renderer_taken_over(self) -> None:
+    """'initialize' and 'render' are taken over since 2026-12-14: each
+    takes a QRhiCommandBuffer, an eldritch class, written by hand that
+    day on his order. Both are abstract, as 'synchronize' is and as in
+    Qt, so a class writing one of the three alone is not made."""
+    from worktoy.waitaminute.meta import MissingImplementation
     from cutienator.QtQuick import QQuickRhiItemRenderer
     space = vars(QQuickRhiItemRenderer)
-    self.assertEqual(
-        sorted(space['__virtual_left_out__']), ['initialize', 'render'])
+    self.assertEqual(space['__virtual_left_out__'], {})
     for name in ('initialize', 'render'):
-      self.assertNotIn(name, space['__virtual_functions__'])
-      self.assertNotIn(name, space)
+      self.assertIn(name, space['__virtual_functions__'])
 
     class Renderer(QQuickRhiItemRenderer):
-      """Writes 'render' as well."""
+      """Writes two of the three."""
 
       def synchronize(self, item: Any) -> None:
         """Nothing to read."""
@@ -637,10 +638,9 @@ class TestGaps20261212QuickScxml3DAnim(BaseTest):
       def render(self, cb: Any) -> None:
         """Nothing to draw."""
 
-    with self.assertRaises(NotImplementedError) as caught:
-      Renderer().uglySide.getAddress()
-    self.assertIn("'render'", str(caught.exception))
-    self.assertIn('QRhiCommandBuffer', str(caught.exception))
+    with self.assertRaises(MissingImplementation) as caught:
+      Renderer()
+    self.assertIn('initialize', str(caught.exception))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QSGTexture # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

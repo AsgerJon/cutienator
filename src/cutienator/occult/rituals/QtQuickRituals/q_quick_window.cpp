@@ -1,9 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost.
-//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
-//  no longer overrides surfaceHandle, which the class overrides privately
-//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
-//  key and typedef went with it, and its slot stays, unused.
+//  QtQuick/qquickwindow.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_window_rhi and
+//  ritual_cute_quick_window_create_texture_from_rhi_texture added, for
+//  QQuickWindow.rhi and QQuickWindow.createTextureFromRhiTexture, which give
+//  a QRhi and take a QRhiTexture, eldritch classes. Kept as it is when
+//  RitualGenerator writes the file again. Edited by hand on 2026-12-08 (Qt's
+//  public API alone): the Cute++ class no longer overrides surfaceHandle,
+//  which the class overrides privately and which gives a type of Qt's
+//  platform plugins (QPlatformSurface); its key and typedef went with it,
+//  and its slot stays, unused.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtGui/qtguiglobal.h>
@@ -1603,4 +1608,26 @@ QMetaType *ritual_map_meta_type_QHash_QQuickWindow_ptr_QBackingStore_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QQuickWindow_ptr_QBackingStore_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QQuickWindow *, QBackingStore *>>());
+}
+
+//  QRhi *QQuickWindow::rhi() const
+//  Added by hand on 2026-12-14: QRhi is an eldritch class, which Qt hands
+//  out here.
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_cute_quick_window_rhi(const QQuickWindow *self) {
+  return self->rhi();
+}
+
+//  QSGTexture *QQuickWindow::createTextureFromRhiTexture(QRhiTexture
+//      *texture, CreateTextureOptions options) const
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  takes here.
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_cute_quick_window_create_texture_from_rhi_texture(
+    const QQuickWindow *self,
+    QRhiTexture *texture,
+    int options) {
+  return self->createTextureFromRhiTexture(
+      texture,
+      QFlags<QQuickWindow::CreateTextureOption>::fromInt(options));
 }

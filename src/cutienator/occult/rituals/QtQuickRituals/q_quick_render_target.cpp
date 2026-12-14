@@ -5,7 +5,14 @@
 //  'qvulkaninstance.h' stands in for those types with others of its own
 //  ('quint64' for 'VkImage') when Vulkan's headers are missing, which no
 //  function of Qt's library takes. Kept as it is when the generator runs
-//  again.
+//  again. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_render_target_depth_texture and
+//  ritual_cute_quick_render_target_set_depth_texture added, for
+//  QQuickRenderTarget.depthTexture and setDepthTexture, which give and take
+//  a QRhiTexture, an eldritch class. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_render_target_from_rhi_render_target added, for
+//  QQuickRenderTarget.fromRhiRenderTarget, which takes a QRhiRenderTarget,
+//  an eldritch class.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickrendertarget.h>
@@ -324,4 +331,34 @@ bool ritual_ZneRK18QQuickRenderTargetS1_(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QQuickRenderTarget() {
   return new QMetaType(QMetaType::fromType<QQuickRenderTarget>());
+}
+
+//  QRhiTexture *QQuickRenderTarget::depthTexture() const
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_quick_render_target_depth_texture(
+    const QQuickRenderTarget *self) {
+  return self->depthTexture();
+}
+
+//  void QQuickRenderTarget::setDepthTexture(QRhiTexture *texture)
+//  Added by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt
+//  takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_quick_render_target_set_depth_texture(
+    QQuickRenderTarget *self,
+    QRhiTexture *texture) {
+  self->setDepthTexture(texture);
+}
+
+//  QQuickRenderTarget QQuickRenderTarget::fromRhiRenderTarget(
+//      QRhiRenderTarget *renderTarget)
+//  Added by hand on 2026-12-14: QRhiRenderTarget is an eldritch class,
+//  which Qt takes here.
+extern "C" Q_DECL_EXPORT
+QQuickRenderTarget *ritual_cute_quick_render_target_from_rhi_render_target(
+    QRhiRenderTarget *renderTarget) {
+  return new QQuickRenderTarget(
+      QQuickRenderTarget::fromRhiRenderTarget(renderTarget));
 }

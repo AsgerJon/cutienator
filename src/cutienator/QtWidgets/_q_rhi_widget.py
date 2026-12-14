@@ -4,7 +4,10 @@ QRhiWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qrhiwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qrhiwidget.h, Qt 6.12.0. Changes made here are lost, save 'rhi',
+#  'colorTexture', 'resolveTexture', 'renderTarget', 'initialize', 'render',
+#  '__virtual_functions__', '__virtual_left_out__', written by hand on
+#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtGui import QImage, QPaintEvent, QResizeEvent
+  from ..QtGui import QRhi, QRhiCommandBuffer, QRhiRenderTarget, QRhiTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,6 +63,13 @@ class QRhiWidget(QWidget):
   'fixedColorBufferSizeChanged', 'mirrorVerticallyChanged'. It can be made
   from Python, in 1 way; see '__init__'.
 
+  Written by hand on 2026-12-14, beside those: 'initialize' and 'render',
+  which a class of a program built on QRhiWidget writes to draw, and which
+  take a QRhiCommandBuffer; and 'rhi', 'colorTexture', 'resolveTexture'
+  and 'renderTarget', which give a QRhi, a QRhiTexture and a
+  QRhiRenderTarget. Those are eldritch classes of Qt's rendering layer.
+  Qt allows the last four inside 'initialize' and 'render' alone.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -68,17 +79,11 @@ class QRhiWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QRhiWidget::~QRhiWidget()': the destructor: Python never removes a
     C++ QRhiWidget.
-  - Qt's 'void QRhiWidget::initialize(QRhiCommandBuffer *cb)': not a gap:
-    names 'QRhiCommandBuffer', which Qt keeps out of its public API, and
-    cutienator covers that alone.
-  - Qt's 'void QRhiWidget::render(QRhiCommandBuffer *cb)': not a gap: names
-    'QRhiCommandBuffer', which Qt keeps out of its public API, and cutienator
-    covers that alone.
 
   What has no ritual
   ------------------
 
-  13 of the 45 functions Qt declares: 13 not a gap.
+  9 of the 45 functions Qt declares: 9 not a gap.
 
   What to expect
   --------------
@@ -195,20 +200,27 @@ class QRhiWidget(QWidget):
   #  and that cannot be handed to Python yet, each as Qt declares it. A class
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'initialize': (
-          'void QRhiWidget::initialize(QRhiCommandBuffer *)',
-      ),
-      'render': (
-          'void QRhiWidget::render(QRhiCommandBuffer *)',
-      ),
-  }
+  __virtual_left_out__ = {}
 
   #  The functions Qt calls itself that QRhiWidget is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
+      'initialize': (
+          ('_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
+           )),
+      ),
+      'render': (
+          ('_ZN10QRhiWidget6renderEP17QRhiCommandBuffer',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
+           )),
+      ),
       'releaseResources': (
           ('_ZN10QRhiWidget16releaseResourcesEv',
            ('nothing', 'nothing', ''),
@@ -362,6 +374,91 @@ class QRhiWidget(QWidget):
     return self.uglySide.call(
         'ritual_ZNK10QRhiWidget25isAutoRenderTargetEnabledEv',
     )
+
+  def rhi(self) -> Optional[QRhi]:
+    """
+    Calls Qt's 'QRhi *QRhiWidget::rhi() const'. Written by hand on
+    2026-12-14: QRhi is an eldritch class, which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#rhi
+
+    Returns
+    -------
+
+    Optional[QRhi]
+      The cute QRhi standing for the rendering layer the widget draws
+      with, or None where it has none yet. Qt owns it. Qt allows the call
+      inside 'initialize' and 'render' alone.
+    """
+    #  QRhi *QRhiWidget::rhi() const
+    address = self.uglySide.call('ritual_cute_rhi_widget_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  def colorTexture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QRhiWidget::colorTexture() const'. Written by
+    hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt hands
+    out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#colorTexture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute QRhiTexture standing for the texture the widget draws into,
+      or None: Qt gives none where 'sampleCount' is larger than 1. Qt owns
+      it. Qt allows the call inside 'initialize' and 'render' alone.
+    """
+    #  QRhiTexture *QRhiWidget::colorTexture() const
+    address = self.uglySide.call('ritual_cute_rhi_widget_color_texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  def resolveTexture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QRhiWidget::resolveTexture() const'. Written
+    by hand on 2026-12-14: QRhiTexture is an eldritch class, which Qt hands
+    out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#resolveTexture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute QRhiTexture standing for the texture Qt brings down to one
+      sample a point what was drawn with more, or None: Qt gives none
+      where 'sampleCount' is 1. Qt owns it. Qt allows the call inside
+      'initialize' and 'render' alone.
+    """
+    #  QRhiTexture *QRhiWidget::resolveTexture() const
+    address = self.uglySide.call('ritual_cute_rhi_widget_resolve_texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  def renderTarget(self) -> Optional[QRhiRenderTarget]:
+    """
+    Calls Qt's 'QRhiRenderTarget *QRhiWidget::renderTarget() const'.
+    Written by hand on 2026-12-14: QRhiRenderTarget is an eldritch class,
+    which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#renderTarget
+
+    Returns
+    -------
+
+    Optional[QRhiRenderTarget]
+      The cute QRhiRenderTarget standing for what the widget draws into,
+      which 'QRhiCommandBuffer.beginPass' takes, or None: Qt gives none
+      where 'isAutoRenderTargetEnabled' is False. Qt owns it. Qt allows
+      the call inside 'initialize' and 'render' alone.
+    """
+    #  QRhiRenderTarget *QRhiWidget::renderTarget() const
+    address = self.uglySide.call('ritual_cute_rhi_widget_render_target')
+    from ..QtGui import QRhiRenderTarget
+    return QRhiRenderTarget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,6 +680,60 @@ class QRhiWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QRhiCommandBuffer'])
+  def initialize(self, cb: QRhiCommandBuffer) -> None:
+    """
+    Calls Qt's 'void QRhiWidget::initialize(QRhiCommandBuffer *cb)'.
+    Written by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+    which Qt takes here.
+
+    Qt calls this before the first 'render', and again whenever the
+    widget's QRhi or its texture has changed. A class of a program built
+    on QRhiWidget writes it anew to make what it draws with; Qt's own does
+    nothing.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#initialize
+
+    Parameters
+    ----------
+
+    cb : QRhiCommandBuffer
+      The command buffer of the frame, passed on as the address of its
+      C++ object. It is good for the length of the call.
+    """
+    #  void QRhiWidget::initialize(QRhiCommandBuffer *cb)
+    ritual = 'ritual_cute_rhi_widget_initialize'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer'
+    self.uglySide.call(ritual, self._addressOf(cb))
+
+  @overload(WAIT['QRhiCommandBuffer'])
+  def render(self, cb: QRhiCommandBuffer) -> None:
+    """
+    Calls Qt's 'void QRhiWidget::render(QRhiCommandBuffer *cb)'. Written by
+    hand on 2026-12-14: QRhiCommandBuffer is an eldritch class, which Qt
+    takes here.
+
+    Qt calls this whenever the widget has to draw its content anew. A
+    class of a program built on QRhiWidget writes it anew to draw, between
+    'cb.beginPass(self.renderTarget(), ...)' and 'cb.endPass()'; Qt's own
+    does nothing.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#render
+
+    Parameters
+    ----------
+
+    cb : QRhiCommandBuffer
+      The command buffer of the frame, passed on as the address of its
+      C++ object. It is good for the length of the call.
+    """
+    #  void QRhiWidget::render(QRhiCommandBuffer *cb)
+    ritual = 'ritual_cute_rhi_widget_render'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QRhiWidget6renderEP17QRhiCommandBuffer'
+    self.uglySide.call(ritual, self._addressOf(cb))
 
   def releaseResources(self) -> None:
     """

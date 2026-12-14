@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qquickrendercontrol.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtQuick/qquickrendercontrol.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK19QQuickRenderControl10metaObjectEv": ["address", "address"],
@@ -48,6 +48,8 @@
     "ritual_method_list_QQuickRenderControl": ["address"],
     "ritual_own_ZN19QQuickRenderControl12renderWindowEP6QPoint": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_quick_render_control_rhi": ["address", "address"],
+    "ritual_cute_quick_render_control_command_buffer": ["address", "address"]
   }
 }

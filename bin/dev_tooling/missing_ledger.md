@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 5 written; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 8 classes written, and 26 functions of 9 classes that give or take them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (late on the evening of
+In all: 94 gaps in 15 rows, and 20 problems (at night on 2026-12-14
+three more classes of Qt's rendering layer and 26 functions that give
+or take the eldritch classes written, under P95, no count changed:
+the sorter words them "not a gap"; late on the
+evening of
 2026-12-14 four gaps of row 16 written, P95 new; later on the evening
 of 2026-12-14 P93 and P94 struck; on the evening of
 2026-12-14 P92 struck, on his word; on the afternoon of
@@ -576,12 +580,29 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   never by the generators and never out of `archive/` (his words).
   Written 2026-12-14: QRhi, QRhiResource, QRhiTexture,
   QRhiResourceUpdateBatch, QPlatformSurface (see the Log).
-  Not there yet, known so far: the classes those five name and leave
-  out, as QRhiBuffer, QRhiCommandBuffer, QRhiSwapChain, the
-  parameters of the backends that draw (QRhiGles2InitParams and its
-  like), QPlatformScreen; the functions of existing classes that hand
-  out a QRhi, as 'QQuickWindow.rhi()' and 'QRhiWidget.rhi()' (the 3
-  functions of QSGTexture that take or give one are written); and the
+  Written 2026-12-14, later that evening: the 16 functions of Qt's
+  public API in classes cutienator had that give or take a QRhi, a
+  QRhiTexture or a QRhiResourceUpdateBatch (see the Log); with the 3
+  of QSGTexture that is every one Qt's public headers declare.
+  Written 2026-12-14, at night: QRhiCommandBuffer, QRhiRenderTarget
+  and QRhiDepthStencilClearValue; 'initialize' and 'render' of
+  QRhiWidget and of QQuickRhiItemRenderer, which a class of a program
+  writes now; 'renderTarget' of both; and the four other functions
+  of Qt's public API that give or take a QRhiRenderTarget or a
+  QRhiCommandBuffer (see the Log). A program can clear what it draws
+  into to a color; it cannot draw shapes yet.
+  Not there yet, known so far. What drawing shapes needs, each named
+  by a function QRhiCommandBuffer or QRhi leaves out:
+  QRhiGraphicsPipeline, QRhiShaderResourceBindings, QRhiBuffer,
+  QRhiViewport, QRhiScissor, QRhiRenderPassDescriptor, QRhiSampler,
+  QShader and QRhiShaderStage, QRhiVertexInputLayout. Further:
+  QRhiRenderBuffer, which QRhiWidget and QQuickRhiItemRenderer hand
+  out ('msaaColorBuffer', 'depthStencilBuffer'); QRhiSwapChain, with
+  'QQuickWindow.swapChain'; QRhiTextureRenderTarget and its
+  description, with 'QRhi.beginOffscreenFrame', for drawing into a
+  texture without a window; QRhiComputePipeline, QRhiNativeHandles;
+  the parameters of the backends that draw (QRhiGles2InitParams and
+  its like); QPlatformScreen. And the
   19 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
   QRhiCommandBuffer, QSSGRenderGraphObject, QGeoMappingManagerEngine,
@@ -1088,6 +1109,93 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-14, at night, after the 16 functions below: a program can
+  draw through Qt's rendering layer as far as clearing to a color.
+  Three classes of QtGui written by hand, whole, class file and
+  ritual file each, 29 rituals: QRhiCommandBuffer (eldritch; 17
+  functions: 'beginPass', 'endPass', 'resourceUpdate', 'draw',
+  'drawIndexed' and the like; the 8 that take a class cutienator
+  does not have are left out and named in the class docstring),
+  QRhiRenderTarget (eldritch; 'pixelSize', 'devicePixelRatio',
+  'sampleCount') and QRhiDepthStencilClearValue (a value class a
+  program makes: the two numbers 'beginPass' clears depth and
+  stencil to).
+  'initialize' and 'render' of QRhiWidget and of
+  QQuickRhiItemRenderer are taken over: a class of a program writes
+  them and Qt calls it with the QRhiCommandBuffer of the frame. The
+  Cute++ classes had the places for both all along; the entries in
+  '__virtual_functions__' and the cute functions were missing. In
+  QQuickRhiItemRenderer both are abstract (AbstractCute), as in Qt
+  and as 'synchronize' was. 'renderTarget' of both classes written.
+  Four more functions of Qt's public API that give or take the new
+  classes, found by the same search of Qt's public headers:
+  'QQuickRenderTarget.fromRhiRenderTarget',
+  'QQuickRenderControl.commandBuffer', 'QSGRenderNode.renderTarget'
+  and 'commandBuffer'. 10 rituals in five existing ritual files.
+  Summon of QtGui, QtWidgets and QtQuick on his PC, one core: OK
+  (512 ritual files, nothing left out, 37 seconds; then QtQuick
+  again, 13 seconds); rituals more than before: QtGui 29, QtWidgets
+  3, QtQuick 7; none fewer. Keep check "same text True" for every
+  class file touched.
+  `tests/test_ledger_eldritch_command_buffer.py`, 7 tests. The one
+  that counts: Qt Quick, drawing through a QQuickRenderControl on the
+  Null backend, makes the renderer of a QQuickRhiItem of a class of
+  Python, calls its 'initialize' with a real QRhiCommandBuffer (the
+  renderer has a QRhi, a QRhiTexture of the item's size and a
+  QRhiRenderTarget), and its 'render' once the window draws into a
+  QQuickRenderTarget made by 'fromRhiRenderTarget'; 'render' runs
+  every function of the cute QRhiCommandBuffer. That also runs, on
+  real objects, the three functions of QQuickRhiItemRenderer of the
+  entry below that had no such test.
+  NOT run by Qt itself: QRhiWidget. No headless platform of Qt
+  (offscreen, minimal, vnc, linuxfb) gives a QRhiWidget a QRhi
+  ('RhiBasedRendering' is false in each, Qt's source), so Qt never
+  calls 'initialize' or 'render' of one here; the test calls the two
+  through Qt's own table of functions with a command buffer of a
+  frame of Qt Quick. Still without a test on a real object: the 2 of
+  RenderState, and 'rhi', 'colorTexture', 'resolveTexture' and
+  'renderTarget' of QRhiWidget beyond None.
+  Two older tests held the state this ends and were wrong, both
+  rewritten: 'test_rhi_item_renderer_left_out'
+  (test_gaps_20261212_quick_scxml_3danim) and
+  'test_rhi_widget_hooks_refused'
+  (test_gaps_20261212_grpc_3dcore_qml_wayland_widgets).
+
+- 2026-12-14, at night, on his "carry on" under his order of that
+  evening: the 16 functions of Qt's public API that give or take a
+  QRhi, a QRhiTexture or a QRhiResourceUpdateBatch, in eight classes
+  cutienator had, written by hand: one cute function on one ritual
+  under a 'ritual_cute_' name each. QQuickWindow: 'rhi',
+  'createTextureFromRhiTexture'. QQuickRenderControl: 'rhi'.
+  QQuickGraphicsDevice: 'fromRhi'. QQuickRenderTarget:
+  'depthTexture', 'setDepthTexture'. QQuickRhiItemRenderer: 'rhi',
+  'colorTexture', 'resolveTexture'. QSGMaterialShader.RenderState:
+  'rhi', 'resourceUpdateBatch'. QRhiWidget: 'rhi', 'colorTexture',
+  'resolveTexture'. QVideoSink: 'rhi', 'setRhi'. Found by a search of
+  Qt's installed public headers for the three class names; with the 3
+  of QSGTexture and 'QSurface.surfaceHandle' no function of them is
+  left without a cute function.
+  'createTextureFromRhiTexture' refuses None (Qt reads the texture
+  without looking: a crash, seen); the QSGTexture it gives owns the
+  QRhiTexture, as Qt documents. The cute QVideoSink and the cute
+  QQuickGraphicsDevice hold the cute QRhi they were given, so that
+  one Python made is not removed under them.
+  Summon of QtQuick, QtWidgets and QtMultimedia on his PC, one core:
+  OK, 297 ritual files, nothing left out, 97 seconds; exactly 16
+  rituals more than before, none fewer. Keep check "same text True"
+  for the eight class files. `tests/test_ledger_eldritch_rhi_functions.py`,
+  6 tests on real objects: a QVideoSink, a QQuickGraphicsDevice, a
+  QQuickRenderTarget, and a QQuickWindow with its QQuickRenderControl
+  drawing through a QRhi of the Null backend
+  ('QQuickWindow.setSceneGraphBackend("rhi")' first: on the offscreen
+  platform Qt Quick draws by software otherwise, and 'initialize'
+  answers False).
+  NOT tried on a real object: the 3 of QQuickRhiItemRenderer and the
+  2 of RenderState (Qt has those objects only while it draws), and
+  the 3 of QRhiWidget beyond None on a widget that has not drawn: Qt
+  has a QRhi for them inside 'initialize' and 'render' alone, which a
+  program cannot write before QRhiCommandBuffer is there (P95).
 
 - 2026-12-14, late evening, on his order "IMPLEMENT THE MISSING
   ELDRITCH CLASSES!": five eldritch classes of QtGui written by hand,

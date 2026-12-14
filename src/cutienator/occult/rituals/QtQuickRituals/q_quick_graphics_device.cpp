@@ -5,7 +5,9 @@
 //  'qvulkaninstance.h' stands in for those types with others of its own
 //  ('quint64' for 'VkImage') when Vulkan's headers are missing, which no
 //  function of Qt's library takes. Kept as it is when the generator runs
-//  again.
+//  again. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_graphics_device_from_rhi added, for
+//  QQuickGraphicsDevice.fromRhi, which takes a QRhi, an eldritch class.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickgraphicsdevice.h>
@@ -125,4 +127,13 @@ QQuickGraphicsDevice *ritual_ZN20QQuickGraphicsDevice17fromDeviceObjectsEP18VkPh
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QQuickGraphicsDevice() {
   return new QMetaType(QMetaType::fromType<QQuickGraphicsDevice>());
+}
+
+//  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhi(QRhi *rhi)
+//  Added by hand on 2026-12-14: QRhi is an eldritch class, which Qt takes
+//  here.
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevice *ritual_cute_quick_graphics_device_from_rhi(
+    QRhi *rhi) {
+  return new QQuickGraphicsDevice(QQuickGraphicsDevice::fromRhi(rhi));
 }

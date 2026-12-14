@@ -4,7 +4,9 @@ QVideoSink binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qvideosink.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qvideosink.h, Qt 6.12.0. Changes made here are lost, save
+#  'rhi', 'setRhi', written by hand on 2026-12-14, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,6 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QSize
+  from ..QtGui import QRhi
   from . import QVideoFrame
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -48,6 +51,9 @@ class QVideoSink(QObject):
   'videoFrameChanged', 'subtitleTextChanged', 'videoSizeChanged'. It can be
   made from Python, in 1 way; see '__init__'.
 
+  Written by hand on 2026-12-14, beside those: 'rhi' and 'setRhi', which
+  give and take a QRhi, an eldritch class of Qt's rendering layer.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -61,7 +67,7 @@ class QVideoSink(QObject):
   What has no ritual
   ------------------
 
-  6 of the 20 functions Qt declares: 6 not a gap.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -228,6 +234,26 @@ class QVideoSink(QObject):
     from . import QVideoFrame
     return QVideoFrame._cuteOwning(address)
 
+  def rhi(self) -> Optional[QRhi]:
+    """
+    Calls Qt's 'QRhi *QVideoSink::rhi() const'. Written by hand on
+    2026-12-14: QRhi is an eldritch class, which Qt hands out here.
+
+    Qt's own words: none. Qt declares the function in its public header
+    and keeps it out of its documentation.
+
+    Returns
+    -------
+
+    Optional[QRhi]
+      The cute QRhi standing for the rendering layer the sink makes the
+      textures of its video frames with, or None where it has none.
+    """
+    #  QRhi *QVideoSink::rhi() const
+    address = self.uglySide.call('ritual_cute_video_sink_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +295,30 @@ class QVideoSink(QObject):
         'ritual_ZN10QVideoSink13setVideoFrameERK11QVideoFrame',
         self._valueOf(frame),
     )
+
+  @overload(WAIT['QRhi'])
+  @overload(NoneType)
+  def setRhi(self, rhi: Optional[QRhi]) -> None:
+    """
+    Calls Qt's 'void QVideoSink::setRhi(QRhi *rhi)'. Written by hand on
+    2026-12-14: QRhi is an eldritch class, which Qt takes here.
+
+    Qt's own words: none. Qt declares the function in its public header
+    and keeps it out of its documentation.
+
+    Parameters
+    ----------
+
+    rhi : Optional[QRhi]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. Qt does not take it over. The cute sink holds the cute QRhi
+      from then on, so that a QRhi Python made lives for as long as the
+      sink names it.
+    """
+    #  void QVideoSink::setRhi(QRhi *rhi)
+    self.uglySide.call(
+        'ritual_cute_video_sink_set_rhi', self._addressOf(rhi))
+    self.__kept_rhi__ = rhi
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

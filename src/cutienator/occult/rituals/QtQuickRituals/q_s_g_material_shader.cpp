@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_sg_render_state_rhi and
+//  ritual_cute_sg_render_state_resource_update_batch added, for
+//  QSGMaterialShader.RenderState.rhi and resourceUpdateBatch, which give a
+//  QRhi and a QRhiResourceUpdateBatch, eldritch classes. Kept as it is when
+//  RitualGenerator writes the file again.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgmaterialshader.h>
 #include <QtCore/qstring.h>
@@ -259,4 +264,23 @@ bool ritual_own_ZN17QSGMaterialShader27updateGraphicsPipelineStateERNS_11RenderS
       ps,
       newMaterial,
       oldMaterial);
+}
+
+//  QRhi *QSGMaterialShader::RenderState::rhi()
+//  Added by hand on 2026-12-14: QRhi is an eldritch class, which Qt hands
+//  out here.
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_cute_sg_render_state_rhi(
+    QSGMaterialShader::RenderState *self) {
+  return self->rhi();
+}
+
+//  QRhiResourceUpdateBatch
+//      *QSGMaterialShader::RenderState::resourceUpdateBatch()
+//  Added by hand on 2026-12-14: QRhiResourceUpdateBatch is an eldritch
+//  class, which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_cute_sg_render_state_resource_update_batch(
+    QSGMaterialShader::RenderState *self) {
+  return self->resourceUpdateBatch();
 }

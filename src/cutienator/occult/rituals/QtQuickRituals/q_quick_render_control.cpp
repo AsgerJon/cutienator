@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qquickrendercontrol.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qquickrendercontrol.h, Qt 6.12.0. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_render_control_rhi added, for QQuickRenderControl.rhi,
+//  which gives a QRhi, an eldritch class. Kept as it is when RitualGenerator
+//  writes the file again. Edited by hand on 2026-12-14:
+//  ritual_cute_quick_render_control_command_buffer added, for
+//  QQuickRenderControl.commandBuffer, which gives a QRhiCommandBuffer, an
+//  eldritch class.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickrendercontrol.h>
 #include <QtCore/qstring.h>
@@ -415,4 +421,22 @@ QWindow *ritual_own_ZN19QQuickRenderControl12renderWindowEP6QPoint(
     QQuickRenderControl *self,
     QPoint *offset) {
   return self->QQuickRenderControl::renderWindow(offset);
+}
+
+//  QRhi *QQuickRenderControl::rhi() const
+//  Added by hand on 2026-12-14: QRhi is an eldritch class, which Qt hands
+//  out here.
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_cute_quick_render_control_rhi(
+    const QQuickRenderControl *self) {
+  return self->rhi();
+}
+
+//  QRhiCommandBuffer *QQuickRenderControl::commandBuffer() const
+//  Added by hand on 2026-12-14: QRhiCommandBuffer is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer *ritual_cute_quick_render_control_command_buffer(
+    const QQuickRenderControl *self) {
+  return self->commandBuffer();
 }
