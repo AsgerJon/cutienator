@@ -100,7 +100,8 @@ class TestStubsByHandG11QtGrpc(BaseTest):
     from cutienator.QtCore import QByteArray, QMultiHash
     found = QMultiHash[QByteArray, QByteArray]._cuteAt(
         holder.uglySide.call(ritual))
-    return sorted((k.data(), v.data()) for k, v in found.items())
+    return sorted(
+        (bytes(k).decode(), bytes(v).decode()) for k, v in found.items())
 
   def test_operation_of_a_channel(self) -> None:
     """An operation on a channel held by a shared pointer is valid, and

@@ -390,11 +390,11 @@ class TestGaps20261212Core2(BaseTest):
       future.takeResult()
 
   def test_future_stubs_name_their_road(self) -> None:
-    """The functions of QFuture left stubs say why and what covers
-    each."""
+    """The function of QFuture left a stub, 'unwrap', says why and
+    what covers it; 'then', 'onFailed' and 'onCanceled' are written
+    since 2026-12-14 (the ledger's P90)."""
     from cutienator.QtCore import QFuture
-    for name in ('then', 'onFailed', 'onCanceled', 'unwrap'):
-      self._assertRoad(QFuture, name)
+    self._assertRoad(QFuture, 'unwrap')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QObjectData  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

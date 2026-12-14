@@ -103,7 +103,7 @@ to fix' below, of each gap row in the tables after it.
 | 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
 | 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
 | 16  | gap       | Functions Qt calls that Python cannot take over             |     15 | hand work; 5 of them deferred with P89 |
-| 6   | gap       | Function Templates                                          |     15 | hand work; 3 of them wait for P90 |
+| 6   | gap       | Function Templates                                          |     12 | hand work; QFuture.then, onFailed and onCanceled written 2026-12-14 (P90) |
 | 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
 | 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
 | 24  | gap       | Values moved in (&&)                                        |      4 | all 4 deferred with P89 |
@@ -129,7 +129,6 @@ to fix' below, of each gap row in the tables after it.
 | P44 | unchecked | QProtobufSerializer made from Python sets its delete ritual (written 2026-12-14) |      2 | a run where QtProtobuf is: gcheap |
 | P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work, larger than it reads: two Cute++ classes, and Qt calls the generator on its own thread; see its entry |
 | P48 | unchecked | QQmlAbstractGrpcChannel: a class of a program writes 'channel' and is made; a channel Python makes is Python's own (written 2026-12-14) | 1 | not compiled: Summon of QtGrpcQuick, then its 4 tests that skip here and the tests of QtGrpc |
-| P49 | decision  | QByteArray.data() and 7 like it give text, cut at a zero byte; bytes as PySide? | 8 | his word; the defaults and the rest done 2026-12-14 |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P52 | unchecked | Two plugin ritual files: the hand's 'ritual_own_' rituals renamed (written 2026-12-14) | 2 | not compiled: Summon of Qt3DQuickRender and Qt3DQuickScene2D |
 | P58 | unfinished | Signal and Property: C++ that waits (4 things)             |      4 | hand work, Summon |
@@ -143,12 +142,12 @@ to fix' below, of each gap row in the tables after it.
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
-| P90 | decision  | QFuture.then, onFailed, onCanceled: the shape of the three  | 3 gaps | his yes to the shape the docstrings propose |
 
-In all: 108 gaps in 15 rows, and 29 problems (P46 and P88 struck on
+In all: 105 gaps in 15 rows, and 27 problems (P49 and P90 struck on
+2026-12-14, on his yes to both, the 3 gaps of P90 out of row 6; P46
+and P88 struck on
 2026-12-14, compiled and run on his PC; P89 and P90 new on
-2026-12-14: P89 deferred by his word the same day, P90 waiting for
-it; on 2026-12-14: P85
+2026-12-14: P89 deferred by his word the same day; on 2026-12-14: P85
 struck, which was no decision of his; P20, P23, P26, P43, P45, P50,
 P53, P54, P55 and P56 struck, the 4 gaps of P56 out of row 12 and the
 one of P46 out of row 9; P88 new; later that day P27, P28, P29, P30,
@@ -359,18 +358,9 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   `tests/test_ledger_p48_grpc_channel.py` that skip here, and
   `tests/test_stubs_by_hand_g11_qtgrpc.py`, changed blind. Struck
   after that.
-- P49 [21, 22]. Done on 2026-12-14 but for one part, see the Log:
-  the defaults Qt has and the cute function lacked, text added to a
-  QByteArray, QLatin1String, QPicture.data, QWindow.setParent.
-  Left, for his word: 'data', 'constData', 'begin', 'cbegin' and
-  'constBegin' of QByteArray give text, read to the first zero byte
-  and as UTF-8, so bytes that are no text raise UnicodeDecodeError and
-  a zero byte cuts them short ('end', 'cend', 'constEnd' read past the
-  end). The cleanup wanted bytes of 'size()', as PySide gives. Not
-  done on my own: it changes what a program gets, and CutiePy reads
-  the text in two lines ('saveState().toBase64().data()'), which would
-  become 'bytes(...).decode()'. 'bytes(array)' gives the bytes today.
-  Suggested: bytes.
+- P49 [21, 22]. Struck 2026-12-14: done, see the Log (two entries:
+  the defaults and the text; then, on his yes, the bytes 'data' and
+  the seven like it of QByteArray give).
 - P50. Struck 2026-12-14: done, see the Log.
 - P51 [24]. Looked at on 2026-12-14, see the Log: every line the
   cleanup named is gone or has its correcting line already. Left: a
@@ -560,13 +550,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   P48. Deferred by his word of 2026-12-14 ("Defer those esoteric
   functionalities like http this or bluetoth that"), as HTTP (P60) and
   Bluetooth (P78).
-- P90. 'QFuture.then', 'onFailed' and 'onCanceled' (3 of row 6) are
-  function templates taking a function of C++. Their stubs propose a
-  shape, "for the owner to say yes to": 'future.then(function)' calls
-  the function of Python with the finished future and gives a
-  QFuture of nothing; 'onFailed' and 'onCanceled' call it with
-  nothing. C++ rituals in `q_future.cpp` and the hand functions of
-  `QtCore/_q_future.py`. His word on the shape.
+- P90. Struck 2026-12-14: done on his yes ("yes to both", this and
+  P49), see the Log. 'QFuture.then', 'onFailed' and 'onCanceled' take
+  a function of Python, in the shape their stubs proposed.
 - P86. Cause read from the code on 2026-12-14, not run: a cute class
   is built on the cute class of its base in another package only where
   the tree has that package among those its own package needs
@@ -1029,6 +1015,52 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-14, P49 and P90, on his word of that day to both ("yes to
+  both"), by hand, on his PC.
+  P49 struck. 'data', 'constData', 'begin', 'cbegin' and 'constBegin'
+  of QByteArray give every byte of the array as 'bytes', as many as
+  'size()' says, as 'bytes(array)' does: 'QByteArray(b"a\0b").data()'
+  gave 'a', and bytes that are no text raised UnicodeDecodeError.
+  'end', 'cend' and 'constEnd' give b'': they read on past the end. A
+  null array gives b'' from each. No ritual changed. What read the
+  text follows: CutiePy's `_ide_window.py` reads its layout by
+  'bytes(...).decode()'; `tests/test_stubs_by_hand_g31_qtwaylandcompositor.py`
+  and `tests/test_stubs_by_hand_g11_qtgrpc.py` (both skip here: changed
+  blind). `tests/test_ledger_p49_defaults.py`: 2 tests more, 11 in all.
+  P90 struck, its 3 gaps out of row 6 (15 to 12; 105 gaps in all).
+  'QFuture.then', 'onFailed' and 'onCanceled' take a function of
+  Python, in the shape their stubs proposed: 8 rituals by hand in
+  `q_future.cpp` run Qt's public function templates on a QFuture<void>
+  made of the state of the future, with a functor around two functions
+  of C that Python hands over, as 'ritual_cute_future_set_continuation'
+  of 2026-12-06 does. 'then' is called with the cute QFuture, 'onFailed'
+  and 'onCanceled' with nothing; each gives a QFuture<void>, and what
+  the function gives back is not used, as for 'setContinuation'.
+  Beside the forms the stubs named (a QObject context first, a
+  QtFuture.Launch first), Qt's form with a QThreadPool first is
+  written: a QThreadPool is a QObject, and would else be taken for a
+  context. 'unwrap' stays a stub. The ritual file compiles with access
+  control on: Qt's public API alone.
+  A Summon of QtCore on his PC, one core (within his word of
+  2026-12-14 for it): one ritual file compiled, 7 seconds, verdict OK,
+  nothing left out; by 'nm' the new target file has the 8 rituals more
+  and nothing else differs. The old one is in
+  `tmp/keep/libs_backup_20261214b/`.
+  `tests/test_ledger_p90_future_then.py`, 19 tests: work that has
+  ended, that ends later, that is canceled, that ends with a
+  QException; real work of a help engine in its own thread; a policy,
+  a pool, a context, a context Qt removes first; what a function
+  raises; what is refused; and that Python lets go of every function.
+  Seen there, and read in Qt's header: Python holds the function of
+  'then' and the QFuture until the work has ended, so a QFuture nothing
+  else names is still handed over; Qt keeps one function for a future,
+  so a second takes the place of the first, whose QFuture ends
+  canceled; Qt's 'waitForFinished' may run in the waiting thread what
+  a pool has not begun. `tests/test_ledger_by_hand_future.py` and
+  `tests/test_gaps_20261212_core2.py` name 'unwrap' alone as a stub.
+  Stubs measured: 132 (135 before). The whole suite, each test file in
+  a program of its own, one core: 180 of 180 test files pass, after
+  P49 alone 179 of 179. The five example checks pass after each.
 - 2026-12-14, a Summon on his PC, one core (his word, asked whether to
   start gcheap: "If you can manage with One core on my machine, please
   do"). `bin/check_summon.py` through

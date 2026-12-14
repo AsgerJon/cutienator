@@ -10,21 +10,34 @@ QFuture stands for the futures of Qt, of every type of result.
 #  stay stubs made to say the road to each. '__copy__' and '__deepcopy__'
 #  written by hand on 2026-12-14, and 'begin', 'constBegin', 'end',
 #  'constEnd', '_futureIterator' and the class 'const_iterator' the same
-#  day (the ledger's P56).
+#  day (the ledger's P56). 'then', 'onFailed' and 'onCanceled' written by
+#  hand on 2026-12-14 (the ledger's P90), stubs before, with '_futureGoOn',
+#  '_futureKeep', '_futureCallForQt' and '_futureLetGoForQt'.
 from __future__ import annotations
 
+import ctypes
+import inspect
+import itertools
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QtFuture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Iterator, Never, Optional
+  from typing import Any, Iterator, Never, Optional, Tuple
 
-  from . import QFutureInterfaceBase
+  from . import QFutureInterfaceBase, QObject, QThreadPool
+else:
+  #  The cute classes this file names and is not built on. Each is brought
+  #  in by the program that uses it, and a signature naming it waits until
+  #  then; see 'WAIT'.
+  QObject = WAIT['QObject']
+  QThreadPool = WAIT['QThreadPool']
 
 
 class QFuture(CuteMixin, metaclass=MetaCute):
@@ -54,8 +67,9 @@ class QFuture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  Every function of Qt's QFuture that Python can call so far, 32 names in
-  all: 'begin', 'constBegin', 'end', 'constEnd', which give the class
+  Every function of Qt's QFuture that Python can call so far, 35 names in
+  all: 'then', 'onFailed', 'onCanceled', which take a function of Python,
+  'begin', 'constBegin', 'end', 'constEnd', which give the class
   'const_iterator' written inside this one, 'takeResult', 'cancel',
   'isCanceled', 'cancelChain', 'setPaused',
   'isPaused', 'togglePaused', 'pause', 'isSuspending', 'isSuspended',
@@ -69,13 +83,13 @@ class QFuture(CuteMixin, metaclass=MetaCute):
   What has no cute function, and why
   ----------------------------------
 
-  - Qt's 'then', 'onFailed' and 'onCanceled': function templates taking
-    a function of C++, whose QFuture is of the type that function gives.
-    A function of Python has no type of C++, and a QFuture of a type no
-    function of Qt gives has no compiled code. The road to each is in
-    its docstring.
   - Qt's 'unwrap': only for a QFuture of a QFuture, which no function of
     Qt gives.
+  - Of Qt's 'then', 'onFailed' and 'onCanceled', a QFuture of the type
+    the function gives: they are function templates taking a function of
+    C++, whose QFuture is of the type that function gives, and a function
+    of Python has no type of C++. Each gives a QFuture<void>, and what
+    the function gives back is not used; see 'What to expect'.
   - Of Qt's class 'const_iterator', the iterator of C++ over the
     results, the steps back ('--it', 'it - n'): the rituals of each type
     of result step on alone. See the class.
@@ -114,6 +128,17 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     from 'waitForFinished', 'result', 'resultAt', 'results' and
     'takeResult'. An exception of C++ cannot cross into Python: those
     raise 'RuntimeError' instead.
+  - 'then', 'onFailed' and 'onCanceled', written by hand on 2026-12-14
+    (the ledger's P90), take a function of Python, which Qt calls once:
+    'then' with this QFuture, once its work has ended with its results;
+    'onFailed' with nothing, where it ended with an exception of C++;
+    'onCanceled' with nothing, where it was canceled. Each gives a
+    QFuture<void>, the next to go on from, as
+    'future.then(show).onFailed(tell)'; what the function gives back is
+    not used. Qt calls the function in the thread that ends the work, at
+    once where the work has ended already, or in the thread of a QObject
+    or of a QThreadPool handed first. What it raises is raised where
+    Python next comes back from Qt.
   """
 
   class const_iterator(CuteMixin, metaclass=MetaCute):
@@ -535,6 +560,16 @@ class QFuture(CuteMixin, metaclass=MetaCute):
   #  The state of the future: a cute QFutureInterfaceBase, a copy of the
   #  one of the C++ QFuture, which shares it. Made at the first use.
   __future_state__ = None
+  #  The functions of Python that Qt's 'then', 'onFailed' and 'onCanceled'
+  #  have yet to call, each under its key: the function, what it is called
+  #  with, and what is to live as long. One table for every QFuture, as
+  #  C++ knows a function by its key alone; see '_futureKeep'.
+  __future_functions__ = dict()
+  #  The keys, counted from 1: C++ reads 0 as no key.
+  __future_keys__ = itertools.count(1)
+  #  The two functions of C that Qt's functors call, made at the first
+  #  use and kept here, as C++ holds only their addresses.
+  __future_calls__ = dict()
 
   #  Public Variables
 
@@ -1237,68 +1272,506 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     info = infoSpec % self.__future_type__
     raise IndexError(' '.join(info.split()))
 
+  @overload(Callable)
+  def then(self, function: Callable[[QFuture], Any]) -> QFuture:
+    """
+    Has a function of Python called once the work of this future has
+    ended with its results, as Qt's 'template <class Function>
+    QFuture<ResultType<Function>> QFuture<T>::then(Function &&function)'
+    does with a function of C++:
+
+      def show(future: QFuture) -> None:
+        print(future.result())
+
+      engine.requestIndex('').then(show)
+
+    Written by hand on 2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_then', which runs Qt's 'then' on a QFuture<void>
+    made of the state of this future, with a functor of C++ that calls
+    the function of Python.
+
+    Qt calls the function once, with this cute QFuture, whose work has
+    ended, so 'future.result()' waits for nothing: at once, before 'then'
+    comes back, where the work has ended already; else in the thread that
+    ends the work. It is not called where the work was canceled or ended
+    with an exception of C++: the QFuture given is then canceled, or holds
+    that exception, and its 'onCanceled' or 'onFailed' is called. What the
+    function raises is kept by 'Rituals.keepException' and raised where
+    Python next comes back from Qt. What it gives back is not used: the
+    QFuture given is a QFuture<void>, which ends as the function comes
+    back and gives no results.
+
+    Python holds the function and this QFuture until the work has ended.
+    Qt keeps one function for a future: a second 'then', 'onFailed' or
+    'onCanceled' of the same future takes the place of the first, which
+    is then never called, and the QFuture the first gave ends canceled.
+    Each goes on from the QFuture the one before gave:
+    'future.then(show).onFailed(tell)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#then
+
+    Parameters
+    ----------
+
+    function : Callable[[QFuture], Any]
+      The function, called with this QFuture.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns: it ends
+      when the function has run.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with one argument. Nothing reaches C++
+      then.
+    """
+    #  template <class Function> QFuture<ResultType<Function>>
+    #      QFuture<T>::then(Function &&function)
+    return self._futureGoOn('then', 'ritual_cute_future_then', function, 1)
+
+  @overload(QtFuture.Launch, Callable)
+  def then(
+      self,
+      policy: QtFuture.Launch,
+      function: Callable[[QFuture], Any],
+  ) -> QFuture:
+    """
+    Has a function of Python called once the work of this future has
+    ended with its results, as Qt's 'template <class Function>
+    QFuture<ResultType<Function>> QFuture<T>::then(QtFuture::Launch
+    policy, Function &&function)' does with a function of C++. Written by
+    hand on 2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_then_launch'; see the form taking the function
+    alone, which is this one with 'QtFuture.Launch.Sync'.
+
+    With 'QtFuture.Launch.Async' Qt calls the function in a thread of its
+    global thread pool, and 'then' does not wait for it; with 'Inherit',
+    as the work of this future was started.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#then-1
+
+    Parameters
+    ----------
+
+    policy : QtFuture.Launch
+      Passed on as its number.
+
+    function : Callable[[QFuture], Any]
+      The function, called with this QFuture.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with one argument. Nothing reaches C++
+      then.
+    """
+    #  template <class Function> QFuture<ResultType<Function>>
+    #      QFuture<T>::then(QtFuture::Launch policy, Function &&function)
+    return self._futureGoOn(
+        'then', 'ritual_cute_future_then_launch', function, 1,
+        policy.value)
+
+  @overload(QThreadPool, Callable)
+  def then(
+      self,
+      pool: QThreadPool,
+      function: Callable[[QFuture], Any],
+  ) -> QFuture:
+    """
+    Has a function of Python called in a thread of 'pool' once the work
+    of this future has ended with its results, as Qt's 'template <class
+    Function> QFuture<ResultType<Function>> QFuture<T>::then(QThreadPool
+    *pool, Function &&function)' does with a function of C++. Written by
+    hand on 2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_then_pool'; see the form taking the function
+    alone.
+
+    Qt only borrows the pool. Python holds the cute QThreadPool with the
+    function, until the work has ended.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#then-2
+
+    Parameters
+    ----------
+
+    pool : QThreadPool
+      The pool whose thread runs the function. Qt asserts there is one:
+      None is refused.
+
+    function : Callable[[QFuture], Any]
+      The function, called with this QFuture.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with one argument. Nothing reaches C++
+      then.
+    """
+    #  template <class Function> QFuture<ResultType<Function>>
+    #      QFuture<T>::then(QThreadPool *pool, Function &&function)
+    return self._futureGoOn(
+        'then', 'ritual_cute_future_then_pool', function, 1,
+        CuteMixin._lentAddressOf(pool, 'QThreadPool'), kept=pool)
+
+  @overload(QObject, Callable)
+  def then(
+      self,
+      context: QObject,
+      function: Callable[[QFuture], Any],
+  ) -> QFuture:
+    """
+    Has a function of Python called in the thread of 'context' once the
+    work of this future has ended with its results, as Qt's 'template
+    <class Function> QFuture<ResultType<Function>>
+    QFuture<T>::then(QObject *context, Function &&function)' does with a
+    function of C++. Written by hand on 2026-12-14 (the ledger's P90), on
+    the ritual 'ritual_cute_future_then_context'; see the form taking the
+    function alone.
+
+    Qt calls the function by a signal it connects to 'context': at once
+    where the work ends in the thread of 'context', or has ended already;
+    else from the loop of events of that thread. Where Qt removes
+    'context' first, the function is never called, Python lets go of it,
+    and the QFuture given is canceled. Qt only borrows 'context'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#then-3
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object whose thread runs the function. Qt asserts there is one:
+      None is refused.
+
+    function : Callable[[QFuture], Any]
+      The function, called with this QFuture.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with one argument. Nothing reaches C++
+      then.
+    """
+    #  template <class Function> QFuture<ResultType<Function>>
+    #      QFuture<T>::then(QObject *context, Function &&function)
+    return self._futureGoOn(
+        'then', 'ritual_cute_future_then_context', function, 1,
+        CuteMixin._lentAddressOf(context, 'QObject'))
+
+  @overload(Callable)
+  def onFailed(self, function: Callable[[], Any]) -> QFuture:
+    """
+    Has a function of Python called where the work of this future ended
+    with an exception of C++, as Qt's 'template <class Function>
+    QFuture<T> QFuture<T>::onFailed(Function &&handler)' does with a
+    function of C++:
+
+      future.then(show).onFailed(lambda: print('no index'))
+
+    Written by hand on 2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_on_failed', which runs Qt's 'onFailed' on a
+    QFuture<void> made of the state of this future, as 'then'.
+
+    Qt calls the function once, with nothing: an exception of C++ cannot
+    cross into Python and is not handed over; 'waitForFinished' and
+    'result' of this future raise 'RuntimeError' for it. It is called at
+    once where the work has ended so already, else in the thread that
+    ends the work; and not at all where the work ended with its results
+    or was canceled. The QFuture given is a QFuture<void>: where the
+    function ran, it ends with the exception handled; else it ends as
+    this one did, canceled where this one was. What the function raises
+    is kept by 'Rituals.keepException'; what it gives back is not used.
+
+    Python holds the function until the work has ended. Qt keeps one
+    function for a future; see 'then'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#onFailed
+
+    Parameters
+    ----------
+
+    function : Callable[[], Any]
+      The function, called with nothing.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with nothing. Nothing reaches C++ then.
+    """
+    #  template <class Function> QFuture<T> QFuture<T>::onFailed(Function
+    #      &&handler)
+    return self._futureGoOn(
+        'onFailed', 'ritual_cute_future_on_failed', function, 0)
+
+  @overload(QObject, Callable)
+  def onFailed(
+      self,
+      context: QObject,
+      function: Callable[[], Any],
+  ) -> QFuture:
+    """
+    Has a function of Python called in the thread of 'context' where the
+    work of this future ended with an exception of C++, as Qt's 'template
+    <class Function> QFuture<T> QFuture<T>::onFailed(QObject *context,
+    Function &&handler)' does with a function of C++. Written by hand on
+    2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_on_failed_context'; see the form taking the
+    function alone, and 'then' for what a context does.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#onFailed-1
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object whose thread runs the function. Qt asserts there is one:
+      None is refused.
+
+    function : Callable[[], Any]
+      The function, called with nothing.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with nothing. Nothing reaches C++ then.
+    """
+    #  template <class Function> QFuture<T> QFuture<T>::onFailed(QObject
+    #      *context, Function &&handler)
+    return self._futureGoOn(
+        'onFailed', 'ritual_cute_future_on_failed_context', function, 0,
+        CuteMixin._lentAddressOf(context, 'QObject'))
+
+  @overload(Callable)
+  def onCanceled(self, function: Callable[[], Any]) -> QFuture:
+    """
+    Has a function of Python called where the work of this future was
+    canceled, as Qt's 'template <class Function> QFuture<T>
+    QFuture<T>::onCanceled(Function &&handler)' does with a function of
+    C++:
+
+      future.then(show).onCanceled(lambda: print('canceled'))
+
+    Written by hand on 2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_on_canceled', which runs Qt's 'onCanceled' on a
+    QFuture<void> made of the state of this future, as 'then'.
+
+    Qt calls the function once, with nothing: at once where the work was
+    canceled already, as that of 'QFuture()' is; else in the thread that
+    cancels it. It is not called where the work ended with its results or
+    with an exception of C++. The QFuture given is a QFuture<void>: where
+    the function ran, it ends, not canceled; else it ends as this one
+    did. What the function raises is kept by 'Rituals.keepException';
+    what it gives back is not used.
+
+    Python holds the function until it is called, and else for as long as
+    Qt keeps it, which is for as long as the state of this future lives.
+    Qt keeps one function for a future; see 'then'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#onCanceled
+
+    Parameters
+    ----------
+
+    function : Callable[[], Any]
+      The function, called with nothing.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with nothing. Nothing reaches C++ then.
+    """
+    #  template <class Function> QFuture<T> QFuture<T>::onCanceled(
+    #      Function &&handler)
+    return self._futureGoOn(
+        'onCanceled', 'ritual_cute_future_on_canceled', function, 0)
+
+  @overload(QObject, Callable)
+  def onCanceled(
+      self,
+      context: QObject,
+      function: Callable[[], Any],
+  ) -> QFuture:
+    """
+    Has a function of Python called in the thread of 'context' where the
+    work of this future was canceled, as Qt's 'template <class Function>
+    QFuture<T> QFuture<T>::onCanceled(QObject *context, Function
+    &&handler)' does with a function of C++. Written by hand on
+    2026-12-14 (the ledger's P90), on the ritual
+    'ritual_cute_future_on_canceled_context'; see the form taking the
+    function alone, and 'then' for what a context does.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfuture.html#onCanceled-1
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object whose thread runs the function. Qt asserts there is one:
+      None is refused.
+
+    function : Callable[[], Any]
+      The function, called with nothing.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture, a QFuture<void>, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'function' cannot be called with nothing. Nothing reaches C++ then.
+    """
+    #  template <class Function> QFuture<T> QFuture<T>::onCanceled(
+    #      QObject *context, Function &&handler)
+    return self._futureGoOn(
+        'onCanceled', 'ritual_cute_future_on_canceled_context', function,
+        0, CuteMixin._lentAddressOf(context, 'QObject'))
+
+  def _futureGoOn(
+      self,
+      name: str,
+      ritual: str,
+      function: Callable[..., Any],
+      count: int,
+      *first: Any,
+      kept: Any = None,
+  ) -> QFuture:
+    """Runs the hand ritual 'ritual' of Qt's 'name', 'then', 'onFailed'
+    or 'onCanceled', on the state of this future, with what the ritual
+    takes before the function, as a context, and gives the QFuture<void>
+    Qt gave as a new cute QFuture Python owns. The function is held by
+    '_futureKeep', with this QFuture where 'count' is 1, which it is then
+    called with, and with 'kept', which lives as long. Written by hand on
+    2026-12-14 (the ledger's P90)."""
+    state = self._futureState()
+    handed = (self,) if count else ()
+    call, drop, key = QFuture._futureKeep(name, function, handed, kept)
+    try:
+      address = Rituals.callFrom(
+          'QtCore', ritual, state.uglySide.getAddress(), *first, call,
+          drop, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      QFuture._futureLetGoForQt(key)
+      raise
+    return QFuture._cuteFuture(
+        address, 'ritual_cute_future_void_drop', 'QtCore', 'void', 'void')
+
   @staticmethod
-  def then(*__, **_) -> Never:
-    """
-    Qt's 'QFuture<ResultType<Function>> QFuture<T>::then(...)': with its
-    overloads taking a QtFuture::Launch or a QObject context first, function
-    templates taking a function of C++, whose QFuture is of the type that
-    function gives. A function of Python has no type of C++, and a QFuture of
-    a type no function of Qt gives has no compiled code.
-
-    The road, in this file and 'q_future.cpp' alone, for the owner to say yes
-    to its shape: 'then' written by hand on a ritual that runs
-    'QFuture<void>(state).then([call, key] { call(key); })' on the state of
-    the future ('QFutureInterfaceBase', which every QFuture<T> shares with
-    its copies), where 'call' is a function of C made of the function of
-    Python, as 'QMetaType.registerConverter' makes one, and held until Qt
-    calls it; Python calls the function with this cute QFuture, as Qt lets a
-    continuation take 'QFuture<T>' in the place of the result, and what it
-    raises is kept by 'Rituals.keepException'. It gives a QFuture<void>, so
-    the function gives nothing; the overloads with a QObject context and with
-    a QtFuture::Launch are one ritual each, on Qt's 'then(QObject *context,
-    Function &&)' and 'then(QtFuture::Launch policy, Function &&)'.
-    """
-    raise NotImplementedError(
-        "'QFuture.then' has no cute function yet. Qt's 'then' is a function "
-        "template taking a function of C++; the road is in the docstring.")
+  def _futureKeep(
+      name: str,
+      function: Callable[..., Any],
+      handed: Tuple[Any, ...],
+      kept: Any,
+  ) -> Tuple[int, int, int]:
+    """Holds a function of Python for Qt's 'name', 'then', 'onFailed' or
+    'onCanceled', under a new key, with what it is called with and what
+    is to live as long, and gives what the hand rituals take for it: the
+    address of the function of C that Qt's functor calls, that of the one
+    Qt's functor calls as it goes, and the key. Refuses, with TypeError,
+    a function that cannot be called with what it is handed. The two
+    functions of C are made once and kept by the class, as C++ holds only
+    their addresses. Written by hand on 2026-12-14 (the ledger's P90)."""
+    try:
+      signature = inspect.signature(function)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it
+      #  is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(*handed)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QFuture<T>::%s' calls its function with %s,
+        and %r cannot be called so: %s."""
+        info = infoSpec % (
+            name, 'the QFuture' if handed else 'nothing', function,
+            typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    calls = QFuture.__future_calls__
+    if not calls:
+      shape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      calls.setdefault('made', (
+          shape(QFuture._futureCallForQt),
+          shape(QFuture._futureLetGoForQt)))
+    call, drop = calls['made']
+    key = next(QFuture.__future_keys__)
+    QFuture.__future_functions__[key] = (function, handed, kept)
+    return (
+        ctypes.cast(call, ctypes.c_void_p).value,
+        ctypes.cast(drop, ctypes.c_void_p).value, key)
 
   @staticmethod
-  def onFailed(*__, **_) -> Never:
-    """
-    Qt's 'QFuture<T> QFuture<T>::onFailed(...)', with its overload taking a
-    QObject context first: function templates taking a function of C++ that
-    handles the exception of C++ the work ended with, which cannot cross into
-    Python, and gives a T in the place of the result.
-
-    The road, in this file and 'q_future.cpp' alone, as for 'then': a ritual
-    running 'QFuture<void>(state).onFailed([call, key] { call(key); })' on
-    the state of the future, calling the function of Python with nothing
-    where the work ended with an exception, which is not handed over (Python
-    sees it as the 'RuntimeError' 'result' raises); it gives a QFuture<void>.
-    """
-    raise NotImplementedError(
-        "'QFuture.onFailed' has no cute function yet. Qt's 'onFailed' is a "
-        "function template taking a function of C++; the road is in the "
-        "docstring.")
+  def _futureCallForQt(key: Optional[int]) -> None:
+    """Calls for Qt the function of Python held under 'key', with what
+    it is handed, and lets go of it: Qt calls it once. What it raises is
+    kept by 'Rituals.keepException'. Written by hand on 2026-12-14 (the
+    ledger's P90)."""
+    try:
+      held = QFuture.__future_functions__.pop(key, None)
+      if held is not None:
+        held[0](*held[1])
+    except BaseException as exception:
+      Rituals.keepException(exception)
 
   @staticmethod
-  def onCanceled(*__, **_) -> Never:
-    """
-    Qt's 'QFuture<T> QFuture<T>::onCanceled(...)', with its overload taking a
-    QObject context first: function templates taking a function of C++ that
-    gives a T in the place of the results, compiled for that T and that
-    function.
-
-    The road, in this file and 'q_future.cpp' alone, as for 'then': a ritual
-    running 'QFuture<void>(state).onCanceled([call, key] { call(key); })' on
-    the state of the future, calling the function of Python with nothing
-    where the work was canceled; it gives a QFuture<void>.
-    """
-    raise NotImplementedError(
-        "'QFuture.onCanceled' has no cute function yet. Qt's 'onCanceled' "
-        "is a function template taking a function of C++; the road is in "
-        "the docstring.")
+  def _futureLetGoForQt(key: Optional[int]) -> None:
+    """Lets go of the function of Python held under 'key', for Qt, whose
+    functor goes, called or not. Written by hand on 2026-12-14 (the
+    ledger's P90)."""
+    QFuture.__future_functions__.pop(key, None)
 
   @staticmethod
   def unwrap(*__, **_) -> Never:

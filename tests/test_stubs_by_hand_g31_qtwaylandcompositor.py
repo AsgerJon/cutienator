@@ -121,7 +121,7 @@ class TestStubsByHandG31QtWaylandCompositor(BaseTest):
     """The Wayland interface and its name."""
     from cutienator.QtWaylandCompositor import QWaylandTextInputV3
     name = self._orSkip(QWaylandTextInputV3.interfaceName)
-    self.assertEqual(name.data(), 'zwp_text_input_v3')
+    self.assertEqual(name.data(), b'zwp_text_input_v3')
     address = QWaylandTextInputV3.interface()
     self.assertIsInstance(address, int)
     #  The first member of a 'wl_interface' is its name, as C has it.

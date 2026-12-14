@@ -1,13 +1,38 @@
 {
   "about": [
     "Written by hand on 2026-12-07, whole, and kept by hand: see the",
-    "ritual file."
+    "ritual file. Edited by hand on 2026-12-14 (the ledger's P90): the",
+    "eight sigils of 'then', 'onFailed' and 'onCanceled'."
   ],
   "sigils": {
     "ritual_cute_future_void_new": ["address"],
     "ritual_cute_future_void_of": ["address", "address"],
     "ritual_cute_future_base_void": ["address", "address"],
     "ritual_cute_future_void_drop": ["nothing", "address"],
-    "ritual_cute_future_wait_for_finished": ["bool", "address"]
+    "ritual_cute_future_wait_for_finished": ["bool", "address"],
+    "ritual_cute_future_then": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_future_then_launch": [
+      "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_cute_future_then_pool": [
+      "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_future_then_context": [
+      "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_future_on_failed": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_future_on_failed_context": [
+      "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_future_on_canceled": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_future_on_canceled_context": [
+      "address", "address", "address", "address", "address", "address"
+    ]
   }
 }

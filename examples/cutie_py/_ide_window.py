@@ -2752,8 +2752,8 @@ class IdeWindow(QMainWindow):
   def _readLayout(self) -> Dict[str, str]:
     """Gives the panels and the window as Qt saves them, each as base64
     text, as the session keeps them."""
-    return {'state': self.saveState().toBase64().data(),
-            'geometry': self.saveGeometry().toBase64().data()}
+    return {'state': bytes(self.saveState().toBase64()).decode(),
+            'geometry': bytes(self.saveGeometry().toBase64()).decode()}
 
   def setCloseProjectAction(self, action: Callable[[], bool]) -> None:
     """Sets the function Close Project calls, which closes the window

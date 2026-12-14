@@ -154,15 +154,18 @@ class TestLedgerByHandFuture(BaseTest):
     self.assertEqual(shared.resultCount(), 0)
 
   def test_what_is_not_written(self) -> None:
-    """Qt's functions of QFuture with no cute function say so;
-    'takeResult' is written since 2026-12-12, 'begin', 'constBegin',
+    """Qt's function of QFuture with no cute function, 'unwrap', says
+    so; 'takeResult' is written since 2026-12-12, 'begin', 'constBegin',
     'end' and 'constEnd' since 2026-12-14, which a QFuture<void> has
-    none of, as in C++."""
+    none of, as in C++; 'then', 'onFailed' and 'onCanceled' since
+    2026-12-14 too (the ledger's P90), see
+    'test_ledger_p90_future_then.py'."""
     from cutienator.QtCore import QFuture
     future = QFuture()
-    for name in ('then', 'onFailed', 'onCanceled', 'unwrap'):
-      with self.assertRaises(NotImplementedError):
-        getattr(future, name)()
+    with self.assertRaises(NotImplementedError):
+      future.unwrap()
+    for name in ('then', 'onFailed', 'onCanceled'):
+      self.assertNotIsInstance(vars(QFuture)[name], staticmethod)
     for name in ('begin', 'constBegin', 'end', 'constEnd'):
       with self.assertRaises(TypeError) as caught:
         getattr(future, name)()

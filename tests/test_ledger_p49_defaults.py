@@ -5,8 +5,9 @@ did not ('number', 'setNum', 'leftJustified', 'rightJustified', 'toHex',
 'toPercentEncoding', 'percentDecoded' and 'fromPercentEncoding' of
 QByteArray, 'number' and 'setNum' of QString), text of more than one
 letter added to a QByteArray, QLatin1String reading and taking its
-letters as Latin-1, the bytes of a QPicture, and a QWindow given a
-parent keeping its cute side.
+letters as Latin-1, the bytes of a QPicture, a QWindow given a parent
+keeping its cute side, and, on his yes of the same day, the bytes
+'data' and the seven like it of QByteArray give.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -190,6 +191,43 @@ class TestLedgerP49Defaults(BaseTest):
     self.assertEqual(len(data), picture.size())
     self.assertGreater(len(data), 0)
     self.assertIn(b'\x00', data)
+
+  def test_the_bytes_of_a_byte_array(self) -> None:
+    """'data', 'constData', 'begin', 'cbegin' and 'constBegin' of a
+    QByteArray give every byte it holds as 'bytes': one after a zero
+    byte too, and bytes that are no text; an empty array gives b''."""
+    from cutienator.QtCore import QByteArray
+    held = b'a\x00b\xff\xfe'
+    array = QByteArray(held)
+    names = ('data', 'constData', 'begin', 'cbegin', 'constBegin')
+    for name in names:
+      given = getattr(array, name)()
+      self.assertIsInstance(given, bytes, name)
+      self.assertEqual(given, held, name)
+      self.assertEqual(given, bytes(array), name)
+      self.assertEqual(getattr(QByteArray(), name)(), b'', name)
+      self.assertEqual(getattr(QByteArray(b''), name)(), b'', name)
+    text = QByteArray(b'plain text')
+    self.assertEqual(text.data().decode(), 'plain text')
+    self.assertEqual(text.toBase64().data(), b'cGxhaW4gdGV4dA==')
+    part = QByteArray(b'0123456789').mid(2, 3)
+    self.assertEqual(part.data(), b'234')
+    #  The bytes are a copy: the array may change or go after.
+    kept = array.data()
+    array.clear()
+    del array
+    gc.collect()
+    self.assertEqual(kept, held)
+
+  def test_where_a_byte_array_ends(self) -> None:
+    """'end', 'cend' and 'constEnd' of a QByteArray give no bytes:
+    Qt gives where the array ends, and what lies there is not the
+    array's."""
+    from cutienator.QtCore import QByteArray
+    for array in (QByteArray(b'a\x00b\xff'), QByteArray(b'text'),
+                  QByteArray()):
+      for name in ('end', 'cend', 'constEnd'):
+        self.assertEqual(getattr(array, name)(), b'', name)
 
   def test_a_window_given_a_parent_is_kept(self) -> None:
     """A QWindow given a parent keeps its cute side, as a QObject given

@@ -11,11 +11,12 @@ QByteArray binding of the Qt C++
 #  'fromStdString', 'removeIf', 'toStdString', written by hand on
 #  2026-12-06, 'fromRawData', 'setRawData', 'const_reverse_iterator'
 #  and 'data_ptr' (its docstring and message), written by hand on
-#  2026-12-12, and '__iadd__', 'append', 'fromPercentEncoding',
-#  'leftJustified', 'number', 'percentDecoded', 'prepend', 'push_back',
-#  'push_front', 'rightJustified', 'setNum', 'toHex', 'toPercentEncoding',
-#  written by hand on 2026-12-14, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and '__iadd__', 'append', 'begin', 'cbegin', 'cend',
+#  'constBegin', 'constData', 'constEnd', 'data', 'end',
+#  'fromPercentEncoding', 'leftJustified', 'number', 'percentDecoded',
+#  'prepend', 'push_back', 'push_front', 'rightJustified', 'setNum',
+#  'toHex', 'toPercentEncoding', written by hand on 2026-12-14, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -96,8 +97,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'const void *QByteArray::operator const void *() const': the
     address of the bytes with no type, which C++ takes where any address
-    is taken: Python has no such place, reads the bytes with 'bytes(a)'
-    and has their address from 'constData'.
+    is taken: Python has no such place, and reads the bytes with
+    'bytes(a)' or 'a.constData()'.
   - Qt's 'char *QByteArray::data()': takes in Python what 'const char
     *QByteArray::data() const' takes.
   - Qt's 'char &QByteArray::operator[](qsizetype i)': gives 'char', which has
@@ -1429,37 +1430,59 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  qsizetype QByteArray::capacity() const
     return self.uglySide.call('ritual_ZNK10QByteArray8capacityEv')
 
-  def data(self) -> Optional[str]:
+  def data(self) -> bytes:
     """
     Calls Qt's 'const char *QByteArray::data() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    bytes begin, and Python reads every byte of the array from there,
+    zero bytes too, as many as 'size()' says, as 'bytes(array)' does. It
+    gave text, read to the first zero byte and as UTF-8, which cut
+    'QByteArray(b"a\\0b")' short and refused bytes that are no text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#data
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      The bytes of the array; b'' of an array that holds none, a null
+      one too, for which Qt gives no address.
     """
     #  const char *QByteArray::data() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray4dataEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return b''
+    #  Not 'ctypes.string_at', which takes the size as a C 'int'; see
+    #  '__bytes__'.
+    return (ctypes.c_char * self.size()).from_address(chars).raw
 
-  def constData(self) -> Optional[str]:
+  def constData(self) -> bytes:
     """
     Calls Qt's 'const char *QByteArray::constData() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    bytes begin, and Python reads every byte of the array from there,
+    zero bytes too, as many as 'size()' says, as 'bytes(array)' does. It
+    gave text, read to the first zero byte and as UTF-8, which cut
+    'QByteArray(b"a\\0b")' short and refused bytes that are no text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#constData
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      The bytes of the array; b'' of an array that holds none, a null
+      one too, for which Qt gives no address.
     """
     #  const char *QByteArray::constData() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray9constDataEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return b''
+    #  Not 'ctypes.string_at', which takes the size as a C 'int'; see
+    #  '__bytes__'.
+    return (ctypes.c_char * self.size()).from_address(chars).raw
 
   def isDetached(self) -> bool:
     """
@@ -2729,101 +2752,149 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteOwning(address)
 
-  def begin(self) -> Optional[str]:
+  def begin(self) -> bytes:
     """
     Calls Qt's 'const_iterator QByteArray::begin() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    bytes begin, and Python reads every byte of the array from there,
+    zero bytes too, as many as 'size()' says, as 'bytes(array)' does. It
+    gave text, read to the first zero byte and as UTF-8, which cut
+    'QByteArray(b"a\\0b")' short and refused bytes that are no text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#begin
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      The bytes of the array; b'' of an array that holds none, a null
+      one too, for which Qt gives no address.
     """
     #  const_iterator QByteArray::begin() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray5beginEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return b''
+    #  Not 'ctypes.string_at', which takes the size as a C 'int'; see
+    #  '__bytes__'.
+    return (ctypes.c_char * self.size()).from_address(chars).raw
 
-  def cbegin(self) -> Optional[str]:
+  def cbegin(self) -> bytes:
     """
     Calls Qt's 'const_iterator QByteArray::cbegin() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    bytes begin, and Python reads every byte of the array from there,
+    zero bytes too, as many as 'size()' says, as 'bytes(array)' does. It
+    gave text, read to the first zero byte and as UTF-8, which cut
+    'QByteArray(b"a\\0b")' short and refused bytes that are no text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#cbegin
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      The bytes of the array; b'' of an array that holds none, a null
+      one too, for which Qt gives no address.
     """
     #  const_iterator QByteArray::cbegin() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray6cbeginEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return b''
+    #  Not 'ctypes.string_at', which takes the size as a C 'int'; see
+    #  '__bytes__'.
+    return (ctypes.c_char * self.size()).from_address(chars).raw
 
-  def constBegin(self) -> Optional[str]:
+  def constBegin(self) -> bytes:
     """
     Calls Qt's 'const_iterator QByteArray::constBegin() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    bytes begin, and Python reads every byte of the array from there,
+    zero bytes too, as many as 'size()' says, as 'bytes(array)' does. It
+    gave text, read to the first zero byte and as UTF-8, which cut
+    'QByteArray(b"a\\0b")' short and refused bytes that are no text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#constBegin
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      The bytes of the array; b'' of an array that holds none, a null
+      one too, for which Qt gives no address.
     """
     #  const_iterator QByteArray::constBegin() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray10constBeginEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    if not chars:
+      return b''
+    #  Not 'ctypes.string_at', which takes the size as a C 'int'; see
+    #  '__bytes__'.
+    return (ctypes.c_char * self.size()).from_address(chars).raw
 
-  def end(self) -> Optional[str]:
+  def end(self) -> bytes:
     """
     Calls Qt's 'const_iterator QByteArray::end() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    array ends, where none of its bytes is, so there are no bytes to
+    give. It read on from there to the first zero byte, memory that is
+    not the array's, and gave it as text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#end
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      No bytes, b'', of every array.
     """
     #  const_iterator QByteArray::end() const
-    chars = self.uglySide.call('ritual_ZNK10QByteArray3endEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    self.uglySide.call('ritual_ZNK10QByteArray3endEv')
+    return b''
 
-  def cend(self) -> Optional[str]:
+  def cend(self) -> bytes:
     """
     Calls Qt's 'const_iterator QByteArray::cend() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    array ends, where none of its bytes is, so there are no bytes to
+    give. It read on from there to the first zero byte, memory that is
+    not the array's, and gave it as text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#cend
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      No bytes, b'', of every array.
     """
     #  const_iterator QByteArray::cend() const
-    chars = self.uglySide.call('ritual_ZNK10QByteArray4cendEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    self.uglySide.call('ritual_ZNK10QByteArray4cendEv')
+    return b''
 
-  def constEnd(self) -> Optional[str]:
+  def constEnd(self) -> bytes:
     """
     Calls Qt's 'const_iterator QByteArray::constEnd() const'.
+
+    Written by hand on 2026-12-14 (the ledger's P49): Qt gives where the
+    array ends, where none of its bytes is, so there are no bytes to
+    give. It read on from there to the first zero byte, memory that is
+    not the array's, and gave it as text.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#constEnd
 
     Returns
     -------
 
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
+    bytes
+      No bytes, b'', of every array.
     """
     #  const_iterator QByteArray::constEnd() const
-    chars = self.uglySide.call('ritual_ZNK10QByteArray8constEndEv')
-    return None if not chars else ctypes.string_at(chars).decode()
+    self.uglySide.call('ritual_ZNK10QByteArray8constEndEv')
+    return b''
 
   def max_size(self) -> int:
     """
