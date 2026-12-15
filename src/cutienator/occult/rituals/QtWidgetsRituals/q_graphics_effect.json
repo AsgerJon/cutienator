@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtWidgets/qgraphicseffect.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK15QGraphicsEffect10metaObjectEv": ["address", "address"],
@@ -55,6 +55,7 @@
     ],
     "ritual_own_ZN15QGraphicsEffect13sourceChangedE6QFlagsINS_10ChangeFlagEE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_cute_graphics_effect_source": ["address", "address"]
   }
 }

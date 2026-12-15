@@ -4,7 +4,9 @@ QGraphicsEffect binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are lost, save
+#  'source', 'sourcePixmap', '_checkDrawing', written by hand on 2026-12-15,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,6 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint, QRectF
   from ..QtGui import QPainter, QPixmap
+  from . import QGraphicsEffectSource
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,6 +55,9 @@ class QGraphicsEffect(QObject):
   'sourceBoundingRect', 'drawSource', 'sourcePixmap'. It can be made from
   Python, in 1 way; see '__init__'.
 
+  Written by hand on 2026-12-15, beside those: 'source', which gives what
+  the effect is put on, a QGraphicsEffectSource, an eldritch class.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -65,7 +71,7 @@ class QGraphicsEffect(QObject):
   What has no ritual
   ------------------
 
-  8 of the 27 functions Qt declares: 6 not a gap; 2 forbidden.
+  7 of the 27 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -296,6 +302,23 @@ class QGraphicsEffect(QObject):
     #  bool QGraphicsEffect::isEnabled() const
     return self.uglySide.call('ritual_ZNK15QGraphicsEffect9isEnabledEv')
 
+  def source(self) -> Optional[QGraphicsEffectSource]:
+    """
+    Calls Qt's 'QGraphicsEffectSource *QGraphicsEffect::source() const':
+    what the effect is put on, which tells the widget or the item.
+
+    Returns
+    -------
+
+    Optional[QGraphicsEffectSource]
+      The cute object standing for what Qt gave back. None when the effect
+      is put on nothing.
+    """
+    #  QGraphicsEffectSource *QGraphicsEffect::source() const
+    address = self.uglySide.call('ritual_cute_graphics_effect_source')
+    from . import QGraphicsEffectSource
+    return QGraphicsEffectSource._cuteAt(address)
+
   def sourceIsPixmap(self) -> bool:
     """
     Calls Qt's 'bool QGraphicsEffect::sourceIsPixmap() const'.
@@ -370,8 +393,9 @@ class QGraphicsEffect(QObject):
       Qt.CoordinateSystem.LogicalCoordinates.
 
     offset : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      Qt writes into it where the picture belongs. It stays Python's own.
+      None is passed on as no object. May be left out, as in Qt: it is then
+      None.
 
     mode : PixmapPadMode
       Passed on as its number. May be left out, as in Qt: it is then
@@ -382,13 +406,23 @@ class QGraphicsEffect(QObject):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The effect is put on a widget, the coordinates are those of the
+      widget, and Qt is not drawing it: Qt reads the painter of the drawing
+      without looking, which ended the program.
     """
     #  QPixmap QGraphicsEffect::sourcePixmap(Qt::CoordinateSystem system,
     #      QPoint *offset, PixmapPadMode mode) const
+    self._checkDrawing(
+        self.uglySide.call('ritual_cute_graphics_effect_source'), system)
     address = self.uglySide.call(
         'ritual_ZNK15QGraphicsEffect12sourcePixmapEN2Qt16CoordinateSystemEP'
         '6QPointNS_13PixmapPadModeE',
-        system.value, self._addressOf(offset), mode.value,
+        system.value, self._lentAddressOf(offset), mode.value,
     )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
@@ -452,6 +486,39 @@ class QGraphicsEffect(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _checkDrawing(source: Optional[int], system: CuteNum) -> None:
+    """
+    Refuses to have Qt draw a widget into a picture, in the coordinates of
+    the widget, while Qt is not drawing the widget: Qt reads the painter of
+    that drawing without looking whether there is one. In the coordinates of
+    the device Qt looks, and for an item it needs no painter.
+
+    Parameters
+    ----------
+
+    source : Optional[int]
+      The address of the C++ QGraphicsEffectSource, or None for an effect
+      put on nothing, which Qt gives an empty picture for.
+
+    system : Qt.CoordinateSystem
+      The coordinates the picture is asked in.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt is not drawing the widget.
+    """
+    if source is None or Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_graphics_effect_source_may_give_pixmap',
+        source, system.value):
+      return
+    infoSpec = """Qt has the picture of a widget without its effect for the
+    time it draws that effect alone: ask for it inside 'draw'. At any other
+    time 'QWidget.grab()' gives a picture, with the effect."""
+    raise RuntimeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

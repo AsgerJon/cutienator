@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qmenubar.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qmenubar.h, Qt 6.12.0. Changes made here are lost, save the
+//  ritual 'ritual_cute_menu_bar_platform_menu_bar', added by hand on
+//  2026-12-15 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(menubar)
@@ -1554,6 +1556,12 @@ void ritual_own_ZNK8QMenuBar15initStyleOptionEP20QStyleOptionMenuItemPK7QAction(
   static_cast<const OwnQMenuBar *>(self)->OwnQMenuBar::initStyleOption(
       option,
       action);
+}
+
+//  QPlatformMenuBar *QMenuBar::platformMenuBar()
+extern "C" Q_DECL_EXPORT
+QPlatformMenuBar *ritual_cute_menu_bar_platform_menu_bar(QMenuBar *self) {
+  return self->platformMenuBar();
 }
 
 #endif  // QT_CONFIG(menubar)

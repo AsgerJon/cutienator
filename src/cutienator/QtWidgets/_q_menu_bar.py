@@ -4,7 +4,9 @@ QMenuBar binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qmenubar.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qmenubar.h, Qt 6.12.0. Changes made here are lost, save
+#  'platformMenuBar' and '__doc__', written by hand on 2026-12-15, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect, QSize, QTimerEvent
   from ..QtGui import QAction, QActionEvent, QFocusEvent, QIcon, QKeyEvent
-  from ..QtGui import QMouseEvent, QPaintEvent, QResizeEvent
+  from ..QtGui import QMouseEvent, QPaintEvent, QPlatformMenuBar
+  from ..QtGui import QResizeEvent
   from . import QMenu, QStyleOptionMenuItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -58,7 +61,7 @@ class QMenuBar(QWidget):
   -----------
 
   Every function of Qt's QMenuBar that has a ritual and that Python can call
-  so far, 38 names in all: 'metaObject', 'tr', 'addMenu', 'addSeparator',
+  so far, 39 names in all: 'metaObject', 'tr', 'addMenu', 'addSeparator',
   'insertSeparator', 'insertMenu', 'clear', 'activeAction',
   'setActiveAction', 'setDefaultUp', 'isDefaultUp', 'sizeHint',
   'minimumSizeHint', 'heightForWidth', 'actionGeometry', 'actionAt',
@@ -66,8 +69,8 @@ class QMenuBar(QWidget):
   'setVisible', 'triggered', 'hovered', 'changeEvent', 'keyPressEvent',
   'mouseReleaseEvent', 'mousePressEvent', 'mouseMoveEvent', 'leaveEvent',
   'paintEvent', 'resizeEvent', 'actionEvent', 'focusOutEvent',
-  'focusInEvent', 'timerEvent', 'eventFilter', 'event', 'initStyleOption'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'focusInEvent', 'timerEvent', 'eventFilter', 'event', 'initStyleOption',
+  'platformMenuBar'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,7 +85,7 @@ class QMenuBar(QWidget):
   What has no ritual
   ------------------
 
-  7 of the 51 functions Qt declares: 5 not a gap; 2 forbidden.
+  6 of the 51 functions Qt declares: 5 not a gap; 1 forbidden.
 
   What to expect
   --------------
@@ -390,6 +393,25 @@ class QMenuBar(QWidget):
     """
     #  bool QMenuBar::isNativeMenuBar() const
     return self.uglySide.call('ritual_ZNK8QMenuBar15isNativeMenuBarEv')
+
+  def platformMenuBar(self) -> Optional[QPlatformMenuBar]:
+    """
+    Calls Qt's 'QPlatformMenuBar *QMenuBar::platformMenuBar()': the menu bar
+    Qt's platform has behind this one, as macOS has one at the top of its
+    screen.
+
+    Returns
+    -------
+
+    Optional[QPlatformMenuBar]
+      An eldritch object for the system's own, which Qt removes with this
+      QMenuBar and by 'setNativeMenuBar(False)'. None where there is none: Qt
+      draws the bar itself.
+    """
+    #  QPlatformMenuBar *QMenuBar::platformMenuBar()
+    address = self.uglySide.call('ritual_cute_menu_bar_platform_menu_bar')
+    from ..QtGui import QPlatformMenuBar
+    return QPlatformMenuBar._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,6 +146,7 @@
     "ritual_own_ZN8QMenuBar5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_own_ZNK8QMenuBar15initStyleOptionEP20QStyleOptionMenuItemPK7QAction": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_menu_bar_platform_menu_bar": ["address", "address"]
   }
 }

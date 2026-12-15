@@ -640,6 +640,11 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
         raise TypeError(' '.join((infoSpec % (pair,)).split()))
     self._makeOf([(key, value) for key, value in pairs])
 
+  def _copyToKeep(self) -> Any:
+    """Gives a map of the specialization made of the keys and values of
+    this one; see 'CuteMixin._copyToKeep'."""
+    return type(self)([*self.items()])
+
   def _makeOf(self, pairs: list) -> None:
     """
     Makes the C++ map of the pairs, each checked here. Qt copies each

@@ -6,7 +6,9 @@
 //  a QRhi and take a QRhiTexture, eldritch classes. Kept as it is when
 //  RitualGenerator writes the file again. Edited by hand on 2026-12-15:
 //  ritual_cute_quick_window_swap_chain added, for QQuickWindow.swapChain,
-//  which gives a QRhiSwapChain, an eldritch class. Edited by hand on
+//  which gives a QRhiSwapChain, and ritual_cute_quick_window_closing, for
+//  the signal QQuickWindow.closing, which hands over a QQuickCloseEvent,
+//  both eldritch classes. Edited by hand on
 //  2026-12-08 (Qt's public API alone): the Cute++ class no longer overrides
 //  surfaceHandle, which the class overrides privately and which gives a type
 //  of Qt's platform plugins (QPlatformSurface); its key and typedef went
@@ -1641,4 +1643,14 @@ extern "C" Q_DECL_EXPORT
 QRhiSwapChain *ritual_cute_quick_window_swap_chain(
     const QQuickWindow *self) {
   return self->swapChain();
+}
+
+//  void QQuickWindow::closing(QQuickCloseEvent *close)
+//  Added by hand on 2026-12-15: QQuickCloseEvent is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_quick_window_closing(
+    QQuickWindow *self,
+    QQuickCloseEvent *close) {
+  self->closing(close);
 }

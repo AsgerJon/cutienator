@@ -6,6 +6,7 @@ CuteMixin provides shape
 from __future__ import annotations
 
 import atexit
+import copy
 import ctypes
 import gc
 import importlib
@@ -330,7 +331,12 @@ class CuteMixin(BaseObject):
     return space.hasOverloads(name)
 
   @staticmethod
-  def _cuteOfHanded(how: str, where: str, handed: Any) -> Any:
+  def _cuteOfHanded(
+      how: str,
+      where: str,
+      handed: Any,
+      lentSides: Optional[List[Any]] = None,
+  ) -> Any:
     """
     Turns one thing C++ hands a Python function into what the cute
     function takes in that place.
@@ -373,6 +379,11 @@ class CuteMixin(BaseObject):
       number of the member or of the flags, the address of the C++
       object, of the pair, of what Qt hands by reference, or of the
       memory, None for no address.
+
+    lentSides : Optional[List[Any]]
+      Where a cute object made here around a C++ object that is C++'s
+      own and lives for the call alone is noted, for '_settleSides': a
+      value, a list, a map or an event. None where nothing settles them.
 
     Returns
     -------
@@ -421,10 +432,80 @@ class CuteMixin(BaseObject):
       wanted = CuteMixin._findNamed(where)
     if how in ('enum', 'flags'):
       return wanted(handed)
+    before = None
+    if lentSides is not None:
+      before = Ugly.sideAt(handed)
     found = wanted._cuteAt(handed)
-    if found is None or isinstance(found, wanted):
+    if found is not None and not isinstance(found, wanted):
+      found = wanted._cuteAnew(handed)
+    if lentSides is None or found is None or found is before:
       return found
-    return wanted._cuteAnew(handed)
+    if how != 'address' or CuteMixin._isEventClass(wanted):
+      found.__members_read__ = []
+      lentSides.append(weakref.ref(found))
+    return found
+
+  @staticmethod
+  def _isEventClass(cuteClass: type) -> bool:
+    """Says whether a cute class is 'QEvent' or built on it."""
+    for one in cuteClass.__mro__:
+      if one.__dict__.get('__qt_class__', None) == 'QEvent':
+        return True
+    return False
+
+  @staticmethod
+  def _settleSides(name: str, lentSides: List[Any]) -> None:
+    """
+    Lets go of the C++ objects Qt lent a Python function for the call, as
+    the function has returned or raised and before C++ goes on. Where the
+    program keeps the cute object of one, as a delegate keeps the index
+    'createEditor' is handed, or a model the value of 'setData':
+
+    - a value, a list or a map becomes the program's own: the cute object
+      stands from here on for a copy of the C++ object that Python owns;
+      see '_standAlone'. It is made where one is kept alone, as most are
+      read and let go of.
+    - an event is copied by nobody, and Qt removes it after it was
+      delivered: every use of it raises 'RuntimeError' from here on.
+
+    A cute object that stood for the C++ object before the call, as the
+    index a program made and handed Qt, is left as it is.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function, for the message.
+
+    lentSides : List[Any]
+      A weak reference to each cute object '_cuteOfHanded' made. It is
+      empty after.
+
+    Raises
+    ------
+
+    BaseException
+      What making a copy raised, the first where several did. The use of
+      each object not copied has ended.
+    """
+    failure = None  # type: Optional[BaseException]
+    #  Each is settled once, also where one raises and this runs again.
+    references = [*lentSides]
+    del lentSides[:]
+    for reference in references:
+      cuteSide = reference()
+      if cuteSide is None:
+        continue
+      if CuteMixin._isEventClass(type(cuteSide)):
+        cuteSide._endLoan("Qt lent it to '%s' for that call alone" % name)
+        continue
+      try:
+        cuteSide._standAlone(name)
+      except BaseException as exception:
+        #  The others are settled all the same.
+        failure = exception if failure is None else failure
+    if failure is not None:
+      raise failure
 
   @staticmethod
   def _writeReferences(
@@ -892,6 +973,7 @@ class CuteMixin(BaseObject):
       takes: Tuple[Tuple[str, str, str], ...],
       handed: Tuple[Any, ...],
       lent: List[Any],
+      lentSides: Optional[List[Any]] = None,
   ) -> List[Any]:
     """
     Turns what C++ hands a Python function it calls into the arguments
@@ -920,6 +1002,10 @@ class CuteMixin(BaseObject):
     lent : List[Any]
       Where the memory Qt lends the function for the call is noted, for
       '_settleLent'.
+
+    lentSides : Optional[List[Any]]
+      Where the cute objects made for the call are noted, for
+      '_settleSides'; see '_cuteOfHanded'.
     """
     turned = []  # type: List[Any]
     for index, ((_, how, where), one) in enumerate(zip(takes, handed)):
@@ -930,7 +1016,7 @@ class CuteMixin(BaseObject):
         turned.append(CuteMixin._turnMemory(
             name, how, index, one, size, lent))
         continue
-      turned.append(CuteMixin._cuteOfHanded(how, where, one))
+      turned.append(CuteMixin._cuteOfHanded(how, where, one, lentSides))
     return turned
 
   @staticmethod
@@ -1374,6 +1460,10 @@ class CuteMixin(BaseObject):
   #  The classes of Qt that Qt only borrows when it is handed one by its
   #  address: it never keeps one nor removes it. See '_addressOf'.
   __borrowed_classes__ = ('QPaintDevice',)
+  #  The classes of which an object only views memory of others: a copy of
+  #  one views the same memory, which C++ lets go of after the call it was
+  #  lent for. See '_standAlone'.
+  __viewing_classes__ = ('QByteArrayView', 'QModelRoleDataSpan')
   #  While '_createUglySide' runs the ritual making a C++ object, under
   #  the thread it runs in: the list each cute object handed to it as a
   #  class Qt only borrows goes into. Nothing for a thread at any other
@@ -1441,6 +1531,11 @@ class CuteMixin(BaseObject):
   #  C++ object holding the member lives as long as this one. See
   #  '_cuteInside'.
   __held_inside__: Optional[Any] = None
+  #  For an object standing for what C++ lent a Python function for a
+  #  call: a weak reference to each cute object '_cuteInside' made for a
+  #  member of it since, as the 'rect' of a style option. None for every
+  #  other object. See '_settleSides'.
+  __members_read__: Optional[List[Any]] = None
   #  The cute objects whose C++ objects the C++ object of this one reads
   #  for as long as it lives, its removal included, as an iterator reads
   #  its iterable: held so that they live as long as this one, and their
@@ -2147,7 +2242,9 @@ class CuteMixin(BaseObject):
        '_turnHanded', '_writeReferences' and '_handBack'.
     4. Memory Qt lent the function to fill is taken back as the
        function returns or raises, and what it holds is written into
-       Qt's memory when it returned; see '_settleLent'.
+       Qt's memory when it returned; see '_settleLent'. What the program
+       keeps of the objects lent to it becomes its own; see
+       '_settleSides'.
     5. Whatever is raised on the way is kept by
        'Rituals.keepException', which has it raised where Python was.
 
@@ -2229,9 +2326,12 @@ class CuteMixin(BaseObject):
         Rituals.keepException(exception)
         return nothing
       lent = []  # type: List[Any]
+      lentSides = []  # type: List[Any]
+      turned = given = None
       try:
         try:
-          turned = CuteMixin._turnHanded(name, takes, handed[:-1], lent)
+          turned = CuteMixin._turnHanded(
+              name, takes, handed[:-1], lent, lentSides)
           given = getattr(cuteSide, calledName)(*turned)
         except BaseException:
           CuteMixin._settleLent(name, lent, False)
@@ -2240,7 +2340,20 @@ class CuteMixin(BaseObject):
         given = CuteMixin._writeReferences(name, gives, takes, handed[:-1],
                                            given)
         back = CuteMixin._handBack(name, gives, given)
+        #  Nothing of this call holds them now: what still lives, the
+        #  program keeps.
+        turned = given = None
+        if lentSides:
+          CuteMixin._settleSides(name, lentSides)
       except BaseException as exception:
+        #  Before the exception is kept, which the next ritual raises.
+        #  Its traceback holds what the function was handed.
+        turned = given = None
+        try:
+          CuteMixin._settleSides(name, lentSides)
+        except BaseException as another:
+          another.__context__ = exception
+          exception = another
         Rituals.keepException(exception)
         return nothing
       wasTaken[0] = 1
@@ -2709,7 +2822,73 @@ class CuteMixin(BaseObject):
     ugly.setCuteSide(cuteSide)
     cuteSide.__ugly_side__ = ugly
     cuteSide.__held_inside__ = holder
+    if holder is not None and holder.__members_read__ is not None:
+      cuteSide.__members_read__ = []
+      holder.__members_read__.append(weakref.ref(cuteSide))
     return cuteSide
+
+  def _copyToKeep(self) -> Any:
+    """
+    Gives a copy of this object whose C++ object is Python's own, for
+    '_standAlone': the one its class writes, by Qt's copy constructor. A
+    class with another way to copy writes this anew, as a list does.
+    """
+    return copy.copy(self)
+
+  def _endLoan(self, reason: str) -> None:
+    """
+    Ends the use of a C++ object Qt lent for a call and no copy can be
+    made of, as an event: every use of this cute object, and of one read
+    in place as a member of it, raises 'RuntimeError' from here on,
+    giving 'reason'. See 'Ugly.endLoan'.
+    """
+    members, self.__members_read__ = self.__members_read__, None
+    for reference in members or ():
+      member = reference()
+      if member is not None:
+        member._endLoan(reason)
+    self.uglySide.endLoan(reason)
+
+  def _standAlone(self, name: str) -> None:
+    """
+    Has this cute object stand for a copy of its C++ object that Python
+    owns, in the place of the one Qt lent for a call, which goes after
+    it. A cute object read in place as a member of it, as the 'rect' of
+    a style option, which the program may keep alone, becomes one of its
+    own likewise. Where Qt copies no such object, its use ends; see
+    '_endLoan'.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function Qt called, for the message.
+    """
+    for reference in self.__members_read__ or ():
+      member = reference()
+      if member is not None:
+        member._standAlone(name)
+    self.__members_read__ = None
+    reason = "Qt lent it to '%s' for that call alone" % name
+    if type(self).__name__ in CuteMixin.__viewing_classes__:
+      self._endLoan(reason)
+      return
+    try:
+      own = self._copyToKeep()
+      ugly = own.uglySide
+    except (TypeError, NotImplementedError):
+      #  Qt writes no copy of it, or cutienator has none.
+      self._endLoan('%s, and Qt copies none' % reason)
+      return
+    except BaseException:
+      self._endLoan(reason)
+      raise
+    ugly.setCuteSide(self)
+    self.__ugly_side__ = ugly
+    self.__kept_bytes__ = own.__kept_bytes__
+    self.__borrowed_objects__ = own.__borrowed_objects__
+    self.__stands_on__ = own.__stands_on__
+    self.__held_inside__ = None
 
   def _standOn(self, *others: Any) -> None:
     """

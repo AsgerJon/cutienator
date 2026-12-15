@@ -33,6 +33,7 @@ __all__ = (
     'QSpacerItem',
     'QGestureRecognizer',
     'QGraphicsEffect',
+    'QGraphicsEffectSource',
     'QPanGesture',
     'QPinchGesture',
     'QSwipeGesture',
@@ -235,6 +236,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_spacer_item import QSpacerItem
   from ._q_gesture_recognizer import QGestureRecognizer
   from ._q_graphics_effect import QGraphicsEffect
+  from ._q_graphics_effect_source import QGraphicsEffectSource
   from ._q_pan_gesture import QPanGesture
   from ._q_pinch_gesture import QPinchGesture
   from ._q_swipe_gesture import QSwipeGesture
@@ -440,6 +442,7 @@ else:
       'QSpacerItem': '_q_spacer_item',
       'QGestureRecognizer': '_q_gesture_recognizer',
       'QGraphicsEffect': '_q_graphics_effect',
+      'QGraphicsEffectSource': '_q_graphics_effect_source',
       'QPanGesture': '_q_pan_gesture',
       'QPinchGesture': '_q_pinch_gesture',
       'QSwipeGesture': '_q_swipe_gesture',

@@ -5,8 +5,8 @@ QQuickWindow binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost, save 'rhi',
-#  'createTextureFromRhiTexture', 'swapChain', written by hand on 2026-12-14,
-#  the last one on 2026-12-15, and kept by hand; see
+#  'createTextureFromRhiTexture', 'swapChain', 'closing', written by hand on
+#  2026-12-14, the last two on 2026-12-15, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -33,7 +33,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QResizeEvent, QShowEvent, QTabletEvent, QWheelEvent
   from ..QtGui import QRhi, QRhiSwapChain, QRhiTexture
   from ..QtQml import QQmlIncubationController
-  from . import QQuickGraphicsConfiguration, QQuickGraphicsDevice, QQuickItem
+  from . import QQuickCloseEvent, QQuickGraphicsConfiguration
+  from . import QQuickGraphicsDevice, QQuickItem
   from . import QQuickRenderControl, QQuickRenderTarget, QSGImageNode
   from . import QSGNinePatchNode, QSGRectangleNode, QSGTextNode, QSGTexture
 else:
@@ -49,6 +50,7 @@ else:
   QImage = WAIT['QImage']
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
+  QQuickCloseEvent = WAIT['QQuickCloseEvent']
   QQuickGraphicsConfiguration = WAIT['QQuickGraphicsConfiguration']
   QQuickGraphicsDevice = WAIT['QQuickGraphicsDevice']
   QQuickRenderControl = WAIT['QQuickRenderControl']
@@ -105,7 +107,9 @@ class QQuickWindow(QWindow):
   Written by hand on 2026-12-14, beside those: 'rhi', which gives the QRhi
   the window draws with, and 'createTextureFromRhiTexture', which takes a
   QRhiTexture; on 2026-12-15 'swapChain', which gives a QRhiSwapChain. The
-  three are eldritch classes of Qt's rendering layer.
+  three are eldritch classes of Qt's rendering layer. On 2026-12-15 too the
+  signal 'closing', which hands over a QQuickCloseEvent, an eldritch class:
+  a function connected to it can keep the window open.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,7 +126,7 @@ class QQuickWindow(QWindow):
   What has no ritual
   ------------------
 
-  16 of the 104 functions Qt declares: 14 not a gap; 2 forbidden.
+  15 of the 104 functions Qt declares: 13 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1577,6 +1581,31 @@ class QQuickWindow(QWindow):
     """
     #  void QQuickWindow::sceneGraphAboutToStop()
     self.uglySide.call('ritual_ZN12QQuickWindow21sceneGraphAboutToStopEv')
+
+  @overload(QQuickCloseEvent)
+  def closing(self, close: QQuickCloseEvent) -> None:
+    """
+    Calls Qt's 'void QQuickWindow::closing(QQuickCloseEvent *close)': the
+    signal Qt emits as the window is about to close, by 'close()' or by the
+    button in its title bar. A function connected to it keeps the window
+    open by 'setAccepted(False)':
+
+      window.closing.connect(lambda close: close.setAccepted(False))
+
+    Qt looks at 'close' once the signal returns and removes it then, so a
+    function says what it wants before it returns, and is not connected
+    with 'Qt.ConnectionType.QueuedConnection'.
+
+    Parameters
+    ----------
+
+    close : QQuickCloseEvent
+      Passed on as the address of its C++ object. Qt alone makes one, so a
+      program emitting the signal itself hands on the one it was given.
+    """
+    #  void QQuickWindow::closing(QQuickCloseEvent *close)
+    self.uglySide.call(
+        'ritual_cute_quick_window_closing', self._lentAddressOf(close))
 
   @overload(QColor)
   def colorChanged(self, a0: QColor) -> None:

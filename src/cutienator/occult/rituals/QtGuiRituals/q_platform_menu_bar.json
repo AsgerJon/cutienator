@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformMenuBar; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_menu_bar_meta_object": ["address", "address"],
+    "ritual_cute_platform_menu_bar_tr": ["text", "chars", "chars", "int"],
+    "ritual_cute_platform_menu_bar_new": ["address"],
+    "ritual_cute_platform_menu_bar_insert_menu": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_platform_menu_bar_remove_menu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_bar_sync_menu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_bar_handle_reparent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_bar_parent_window": ["address", "address"],
+    "ritual_cute_platform_menu_bar_menu_for_tag": [
+      "address", "address", "unsigned long long"
+    ],
+    "ritual_cute_platform_menu_bar_create_menu": ["address", "address"],
+    "ritual_take_QPlatformMenuBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlatformMenuBar": ["address"]
+  }
+}

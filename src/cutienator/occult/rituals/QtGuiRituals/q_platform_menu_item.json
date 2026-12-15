@@ -1,0 +1,59 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformMenuItem; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_menu_item_meta_object": ["address", "address"],
+    "ritual_cute_platform_menu_item_tr": ["text", "chars", "chars", "int"],
+    "ritual_cute_platform_menu_item_new": ["address"],
+    "ritual_cute_platform_menu_item_set_tag": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_platform_menu_item_tag": ["unsigned long long", "address"],
+    "ritual_cute_platform_menu_item_set_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_platform_menu_item_set_icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_item_set_menu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_item_set_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_item_set_is_separator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_item_set_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_item_set_role": ["nothing", "address", "int"],
+    "ritual_cute_platform_menu_item_set_checkable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_item_set_checked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_item_set_shortcut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_item_set_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_item_set_icon_size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_menu_item_set_native_contents": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_platform_menu_item_set_has_exclusive_group": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_item_activated": ["nothing", "address"],
+    "ritual_cute_platform_menu_item_hovered": ["nothing", "address"],
+    "ritual_take_QPlatformMenuItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlatformMenuItem": ["address"]
+  }
+}

@@ -23,6 +23,7 @@ __all__ = (
     'QSGRootNode',
     'QQuickGraphicsConfiguration',
     'QSGGeometry',
+    'QQuickCloseEvent',
     'QQuickImageResponse',
     'QQuickItemGrabResult',
     'QSGTextureProvider',
@@ -74,6 +75,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_s_g_root_node import QSGRootNode
   from ._q_quick_graphics_configuration import QQuickGraphicsConfiguration
   from ._q_s_g_geometry import QSGGeometry
+  from ._q_quick_close_event import QQuickCloseEvent
   from ._q_quick_image_response import QQuickImageResponse
   from ._q_quick_item_grab_result import QQuickItemGrabResult
   from ._q_s_g_texture_provider import QSGTextureProvider
@@ -127,6 +129,7 @@ else:
       'QSGRootNode': '_q_s_g_root_node',
       'QQuickGraphicsConfiguration': '_q_quick_graphics_configuration',
       'QSGGeometry': '_q_s_g_geometry',
+      'QQuickCloseEvent': '_q_quick_close_event',
       'QQuickImageResponse': '_q_quick_image_response',
       'QQuickItemGrabResult': '_q_quick_item_grab_result',
       'QSGTextureProvider': '_q_s_g_texture_provider',

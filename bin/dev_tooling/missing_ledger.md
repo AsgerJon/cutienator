@@ -126,8 +126,11 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 90 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 21 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 95 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 16 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
+| P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
+| P106 | fault | What a program makes for one call stays in memory for good: a QPainter (85 functions), a QStyleOption, a QDataStream | 913 classes to look at | one place in CuteMixin, see the entry |
+| P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -137,7 +140,15 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 21 problems (at about 19:14 on
+In all: 94 gaps in 15 rows, and 24 problems (at about 20:43 on
+2026-12-15 QQuickCloseEvent, with the signal 'QQuickWindow.closing', and
+QGraphicsEffectSource, with 'QGraphicsEffect.source', written under P95, no
+count changed; P105 found and struck the same hour; P104 and P106 new; at
+about 20:02 on
+2026-12-15 the menu Qt's platform has behind a QMenu, QPlatformMenu with
+QPlatformMenuItem and QPlatformMenuBar, written under P95, no count
+changed; P102 found and struck the same hour: what Qt hands a function
+of Python may be kept; and P103 new; at about 19:14 on
 2026-12-15 QPlatformVulkanInstance, what Qt's platform has behind a
 QVulkanInstance, written under P95 with 'QVulkanInstance.handle', no count
 changed; at about 18:42 on
@@ -797,6 +808,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Written 2026-12-15, at about 19:14: QPlatformVulkanInstance, what Qt's
   platform has behind a QVulkanInstance, with 'handle' of
   QVulkanInstance (see the Log). 21 are left beside the deferred one.
+  Written 2026-12-15, at about 20:02: QPlatformMenu, the menu Qt's platform
+  has behind a QMenu, with QPlatformMenuItem and QPlatformMenuBar,
+  'platformMenu' and 'setPlatformMenu' of QMenu and 'platformMenuBar' of
+  QMenuBar (see the Log). 18 are left beside the deferred one: 2 of
+  Vulkan's functions and the 16 of headers whose names end in '_p.h'.
+  Written 2026-12-15, at about 20:43, the first two of those 16:
+  QQuickCloseEvent, with the signal 'closing' of QQuickWindow, and
+  QGraphicsEffectSource, with 'source' of QGraphicsEffect (see the Log).
+  16 are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -806,14 +826,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QPlatformOffscreenSurface (written),
   QPlatformOpenGLContext (deferred), QPlatformPixmap (written),
   QPlatformVulkanInstance (written),
-  QPlatformNativeInterface (written), QPlatformMenu, QPlatformMenuBar;
+  QPlatformNativeInterface (written), QPlatformMenu (written),
+  QPlatformMenuBar (written);
   16 of headers whose names end in '_p.h': QCustomSeriesData and
   QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
-  gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource,
+  gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource
+  (written),
   QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder and
   QPlatformVideoSink of QtMultimedia, QQmlComponentAttached,
   QQmlWebChannelAttached, QQuickCloseEvent (the argument of the signal
-  'QQuickWindow::closing'), QQuickWebEngineView and
+  'QQuickWindow::closing'; written), QQuickWebEngineView and
   QQuickWebEngineScriptCollection, QTestTable, QWaylandIntegration;
   2 Qt writes as it is built: QVulkanFunctions and
   QVulkanDeviceFunctions, which 'QVulkanInstance.functions' and
@@ -836,6 +858,66 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P106. Found 2026-12-15, not begun: next. An object of Python handed to
+  Qt by its address is Python's no more ('CuteMixin._addressOf'), as Qt may
+  keep it or remove it. Where Qt only reads it for the call, nobody removes
+  it: 'icon.paint(QPainter(image), rect)' leaves 6 KB behind each time, so
+  a program that paints icons in its 'paintEvent' grows with every repaint
+  (tried: 1000 calls, 6 MB, again and again;
+  `tmp/keep/eldritch/effect/painter_case.py`). 'render' of a QWidget was
+  mended by hand before ('_lentAddressOf'). Counted by
+  `tmp/keep/eldritch/effect/lent_census.py`: 1,980 functions hand over an
+  object of one of 913 classes Python removes; 85 of them a QPainter, some
+  70 a QStyleOption or one built on it, 64 a QDataStream. Qt keeps none of
+  these three, but for the painter of a QPainterStateGuard, which has to
+  hold it. An event or an item it may keep. The road: one line in
+  '_addressOf' and a mark in those classes, then a look at the others.
+- P105. Found and struck 2026-12-15, written by hand. 'sourcePixmap' of
+  a QGraphicsEffect put on a widget ended the program, 3 of 3 times, when it
+  was asked outside of a drawing: Qt reads the painter of the drawing
+  without looking ('QWidgetEffectSourcePrivate::pixmap'). Refused since
+  then with RuntimeError, which names 'QWidget.grab()'. For an item Qt needs
+  no drawing, and gives the picture as before. And the QPoint handed to it
+  stayed in memory for good: it is Python's own now. 'draw' of a
+  QGraphicsBlurEffect asks for that picture, and is refused the same way; of
+  the other three effects of Qt none did.
+- P104. Found 2026-12-15, not begun: his word, as it is a change in Signal.
+  A signal that hands over a QObject, connected with
+  'Qt.ConnectionType.QueuedConnection', calls its function later. Where Qt
+  has removed the object by then, the program ends, 3 of 3 times, with
+  'Signal(QObject)' of a program and with 'QQuickWindow.closing', whose
+  object goes as the signal returns
+  (`tmp/keep/eldritch/close/queued_case.py`). C++ hands the function such a
+  dead address as well. The road: a second, direct connection that makes the
+  cute object as the signal is emitted, so that it is watched; the function
+  is then handed one that raises RuntimeError when it is used. Recommended:
+  do it.
+- P103. Found 2026-12-15, not begun: his word. A class of a program built
+  on QAbstractItemModel whose 'data' gives None, for a role it has nothing
+  for, raises "'data' has to give 'QVariant'": it writes 'return QVariant()'
+  today. PySide6's own hints have 'data' give Any, and programs written for
+  it give None there, as far as I know (not run here). The same holds for
+  every function of a program
+  Qt wants a QVariant of, as 'headerData'. Taking None is a change in one
+  place ('CuteMixin._handBack'); the price is that a forgotten 'return' is
+  not told any more. Recommended: take it.
+- P102. Found and struck 2026-12-15, written by hand. What Qt hands a
+  function of Python as a value, a list or a map is C++'s own and lives for
+  the call alone, and a program that kept it read freed memory after: the
+  index 'createEditor' is handed, and the index of 'setData', gave numbers
+  like -1924694736 for their row, and a kept list of 'mimeData' ended the
+  program, 3 of 3 times each (`tmp/keep/value_copies/`). 348 functions in
+  140 class files hand something so. Since then, as the call ends, what the
+  program keeps of it is the program's own, a copy made by Qt's copy
+  constructor; nothing is copied where nothing is kept, and an object that
+  was the program's before is left alone ('CuteMixin._settleSides',
+  '_standAlone', '_copyToKeep'). An event nobody copies: one that is kept
+  raises RuntimeError at its next use ('_endLoan', 'Ugly.endLoan'). Signals
+  handed a copy all along. A call of Python by Qt takes about 3% longer
+  (134 to 138 microseconds for 'data' behind a proxy). Left as they are, as
+  in C++: objects handed by their address that are neither a QObject nor an
+  event, as the QPainter of 'paint'; nothing tells how long such a one
+  lives.
 - P101. Found and struck 2026-12-15, written by hand. OpenGL notes where
   an array begins and reads there as it draws. 'program.setAttributeArray(0,
   [...], 2)' with a list, or with an array nothing else held, drew nothing,
@@ -1404,6 +1486,63 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 20:43, on his word to go on: the first two of the
+  classes Qt declares in headers whose names end in '_p.h', by hand.
+  QQuickCloseEvent of QtQuick (2 functions), what the signal
+  'QQuickWindow.closing' hands over: 'window.closing.connect(lambda close:
+  close.setAccepted(False))' keeps a window of Qt Quick open, one written
+  in QML too. The signal was missing. Qt removes the object as the signal
+  returns; one kept longer raises RuntimeError.
+  QGraphicsEffectSource of QtWidgets (8 functions), what
+  'QGraphicsEffect.source()' gives: an effect written in Python knows which
+  widget or which item it is put on, and draws it. 13 rituals, 9 by_hand
+  lines. Both are eldritch.
+  Found on the way and mended, older, P105: 'sourcePixmap' of an effect on a
+  widget, asked outside of a drawing, ended the program. Found and left:
+  P106, a QPainter handed to 'QIcon.paint' stays for good, and P104, a
+  queued connection handing over a QObject that is gone.
+  `tests/test_ledger_eldritch_quick_close_event.py` (17 tests) and
+  `tests/test_ledger_eldritch_graphics_effect_source.py` (14).
+  Checked on his PC, one core: Summon of QtQuick and QtWidgets OK, 13
+  rituals more, none fewer; keep check "same text True" for QQuickWindow,
+  QGraphicsEffect and QGraphicsBlurEffect; the suite,
+  221 of 221 test files (54 skip something), 7m45s;
+  the five example checks. Qt's official copies for Linux and macOS ship
+  both headers; that of Windows was not looked at. Not checked: the button
+  of a real title bar.
+
+- 2026-12-15, at about 20:02, on his word to go on: the menu Qt's platform
+  has behind a QMenu. Written by hand, in QtGui: QPlatformMenu (24 names),
+  QPlatformMenuItem (20) and QPlatformMenuBar (9), and in QtWidgets
+  'platformMenu' and 'setPlatformMenu' of QMenu and 'platformMenuBar' of
+  QMenuBar. 65 rituals, 10 by_hand lines. The three are public: a program
+  builds its own on them, and 'menu.setPlatformMenu(Menu())' has the QMenu
+  tell it every QAction, and each change, from then on. So a QMenu is shown
+  by other means than Qt's. The system's own, on macOS and, where
+  its 'useNativeMenus()' says so, Windows, are eldritch objects of the same
+  classes.
+  Who removes it: Qt, with the QMenu or as it is handed another; an entry
+  as its QAction leaves. What QMenu reads without looking is looked at
+  before: a menu with no entry to give is refused (TypeError), the one that
+  is there already too (ValueError; the program ended 3 of 3 times), and an
+  entry that raises or gives None is raised where the QMenu was told, while
+  QMenu is given one that shows nothing. The classes of the system take
+  entries of their own alone, without looking, by Qt's source: others are
+  refused there.
+  Found on the way and mended, older, P102: what Qt hands a function of
+  Python may be kept. 'self.icon = icon' in 'setIcon' is how such a menu is
+  written. `tests/test_ledger_eldritch_platform_menu.py` (21 tests) and
+  `tests/test_ledger_kept_from_qt.py` (15; 11 fail on the class files as
+  they were).
+  Found and left, P103: 'data' of a model giving None.
+  Checked on his PC, one core: Summon of QtGui and QtWidgets OK (533 ritual
+  files, 65 rituals more, none fewer); the three ritual files of QtGui
+  compile for Windows; keep check "same text True" for QMenu and QMenuBar;
+  4,200 rounds leave no memory behind; the suite,
+  219 of 219 test files (54 skip something), 7m10s;
+  the five example checks. Not checked: a menu a system made, on macOS,
+  Windows or a panel of Linux: none is there with no display.
 
 - 2026-12-15, at about 19:14, on his word to go on: a program gets at what
   Qt's platform has behind a QVulkanInstance, 'instance.handle()': the

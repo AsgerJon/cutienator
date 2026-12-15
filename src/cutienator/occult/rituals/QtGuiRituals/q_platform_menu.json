@@ -1,0 +1,51 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformMenu; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_menu_meta_object": ["address", "address"],
+    "ritual_cute_platform_menu_tr": ["text", "chars", "chars", "int"],
+    "ritual_cute_platform_menu_new": ["address"],
+    "ritual_cute_platform_menu_insert_menu_item": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_platform_menu_remove_menu_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_sync_menu_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_menu_sync_separators_collapsible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_menu_set_tag": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_platform_menu_tag": ["unsigned long long", "address"],
+    "ritual_cute_platform_menu_set_text": ["nothing", "address", "text"],
+    "ritual_cute_platform_menu_set_icon": ["nothing", "address", "address"],
+    "ritual_cute_platform_menu_set_enabled": ["nothing", "address", "bool"],
+    "ritual_cute_platform_menu_is_enabled": ["bool", "address"],
+    "ritual_cute_platform_menu_set_visible": ["nothing", "address", "bool"],
+    "ritual_cute_platform_menu_set_minimum_width": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_menu_set_font": ["nothing", "address", "address"],
+    "ritual_cute_platform_menu_set_menu_type": ["nothing", "address", "int"],
+    "ritual_cute_platform_menu_show_popup": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_platform_menu_dismiss": ["nothing", "address"],
+    "ritual_cute_platform_menu_menu_item_at": ["address", "address", "int"],
+    "ritual_cute_platform_menu_menu_item_for_tag": [
+      "address", "address", "unsigned long long"
+    ],
+    "ritual_cute_platform_menu_create_menu_item": ["address", "address"],
+    "ritual_cute_platform_menu_create_sub_menu": ["address", "address"],
+    "ritual_cute_platform_menu_about_to_show": ["nothing", "address"],
+    "ritual_cute_platform_menu_about_to_hide": ["nothing", "address"],
+    "ritual_take_QPlatformMenu": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlatformMenu": ["address"]
+  }
+}

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Edited by hand on 2026-12-15:
+//  ritual_cute_graphics_effect_source added at the end, for
+//  QGraphicsEffect.source, which gives a QGraphicsEffectSource, an eldritch
+//  class. Kept as it is when RitualGenerator writes the file again.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicseffect)
 #if QT_CONFIG(graphicseffect)
@@ -476,6 +479,15 @@ void ritual_own_ZN15QGraphicsEffect13sourceChangedE6QFlagsINS_10ChangeFlagEE(
     int flags) {
   static_cast<OwnQGraphicsEffect *>(self)->OwnQGraphicsEffect::sourceChanged(
       QFlags<QGraphicsEffect::ChangeFlag>::fromInt(flags));
+}
+
+//  QGraphicsEffectSource *QGraphicsEffect::source() const
+//  Added by hand on 2026-12-15: QGraphicsEffectSource is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QGraphicsEffectSource *ritual_cute_graphics_effect_source(
+    const QGraphicsEffect *self) {
+  return self->source();
 }
 
 #endif  // QT_CONFIG(graphicseffect)

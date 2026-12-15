@@ -81,6 +81,9 @@ __all__ = (
     'QPlatformBackingStore',
     'QPlatformTextureList',
     'QPlatformVulkanInstance',
+    'QPlatformMenuItem',
+    'QPlatformMenu',
+    'QPlatformMenuBar',
     'QPlatformBackingStoreRhiConfig',
     'QPlatformGraphicsBuffer',
     'QPlatformPixmap',
@@ -377,6 +380,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_platform_backing_store import QPlatformBackingStore
   from ._q_platform_texture_list import QPlatformTextureList
   from ._q_platform_vulkan_instance import QPlatformVulkanInstance
+  from ._q_platform_menu_item import QPlatformMenuItem
+  from ._q_platform_menu import QPlatformMenu
+  from ._q_platform_menu_bar import QPlatformMenuBar
   from ._q_platform_backing_store_rhi_config import (
     QPlatformBackingStoreRhiConfig,
   )
@@ -688,6 +694,9 @@ else:
       'QPlatformBackingStore': '_q_platform_backing_store',
       'QPlatformTextureList': '_q_platform_texture_list',
       'QPlatformVulkanInstance': '_q_platform_vulkan_instance',
+      'QPlatformMenuItem': '_q_platform_menu_item',
+      'QPlatformMenu': '_q_platform_menu',
+      'QPlatformMenuBar': '_q_platform_menu_bar',
       'QPlatformBackingStoreRhiConfig':
           '_q_platform_backing_store_rhi_config',
       'QPlatformGraphicsBuffer': '_q_platform_graphics_buffer',

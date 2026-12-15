@@ -589,6 +589,11 @@ class QList(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _copyToKeep(self) -> Any:
+    """Gives a list of the specialization made of the elements of this one;
+    see 'CuteMixin._copyToKeep'."""
+    return type(self)([*self])
+
   def _fitElement(self, element: Any) -> Any:
     """Gives a list of lists the list a list or tuple of Python stands
     for, made of its elements: 'QList[QList[QUrl]]([[url], []])', and a

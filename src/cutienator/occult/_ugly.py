@@ -624,6 +624,24 @@ class Ugly:
       raise RuntimeError(' '.join(info.split()))
     self.__emptied_reason__ = reason
 
+  def endLoan(self, reason: str) -> None:
+    """
+    Tells this Ugly that the C++ object it stands for was lent by Qt for a
+    call that has ended, and that nobody copied: it is emptied, see
+    'setEmptied', and 'Ugly.at' finds it no more, as C++ makes another
+    object at the same address the next time.
+
+    Parameters
+    ----------
+
+    reason : str
+      As for 'setEmptied'.
+    """
+    self.setEmptied(reason)
+    address = self.__cpp_address__
+    if type(self).__by_address__.get(address, None) is self:
+      del type(self).__by_address__[address]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,6 +751,19 @@ class Ugly:
       %s. What is there now is another object."""
       raise LookupError(' '.join((infoSpec % hex(address)).split()))
     return ugly
+
+  @classmethod
+  def sideAt(cls, address: Optional[int]) -> Any:
+    """
+    Gives the cute object standing for a C++ object at an address, or
+    None where none does, or where the one that did is gone. Unlike 'at'
+    it asks Qt nothing and raises nothing: whoever asks wants to know
+    whether a cute object was there before.
+    """
+    ugly = cls.__by_address__.get(address, None)
+    if ugly is None or ugly.__cute_side__ is None:
+      return None
+    return ugly.__cute_side__()
 
   @classmethod
   def isGoneAt(cls, address: int) -> bool:

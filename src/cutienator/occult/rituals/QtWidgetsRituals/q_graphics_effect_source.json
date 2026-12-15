@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_graphics_effect_source_graphics_item": [
+      "address", "address"
+    ],
+    "ritual_cute_graphics_effect_source_widget": ["address", "address"],
+    "ritual_cute_graphics_effect_source_style_option": [
+      "address", "address"
+    ],
+    "ritual_cute_graphics_effect_source_is_pixmap": ["bool", "address"],
+    "ritual_cute_graphics_effect_source_draw": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphics_effect_source_update": ["nothing", "address"],
+    "ritual_cute_graphics_effect_source_bounding_rect": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_graphics_effect_source_pixmap": [
+      "address", "address", "int", "address", "int"
+    ],
+    "ritual_cute_graphics_effect_source_may_give_pixmap": [
+      "bool", "address", "int"
+    ]
+  }
+}

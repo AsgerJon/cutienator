@@ -178,6 +178,8 @@
     "ritual_own_ZN5QMenu18focusNextPrevChildEb": ["bool", "address", "bool"],
     "ritual_own_ZNK5QMenu15initStyleOptionEP20QStyleOptionMenuItemPK7QAction": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_menu_platform_menu": ["address", "address"],
+    "ritual_cute_menu_set_platform_menu": ["nothing", "address", "address"]
   }
 }

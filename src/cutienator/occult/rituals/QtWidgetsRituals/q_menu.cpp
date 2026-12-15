@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost, save the
+//  rituals 'ritual_cute_menu_platform_menu' and
+//  'ritual_cute_menu_set_platform_menu', added by hand on 2026-12-15 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
@@ -1703,6 +1706,20 @@ void ritual_own_ZNK5QMenu15initStyleOptionEP20QStyleOptionMenuItemPK7QAction(
   static_cast<const OwnQMenu *>(self)->OwnQMenu::initStyleOption(
       option,
       action);
+}
+
+//  QPlatformMenu *QMenu::platformMenu()
+extern "C" Q_DECL_EXPORT
+QPlatformMenu *ritual_cute_menu_platform_menu(QMenu *self) {
+  return self->platformMenu();
+}
+
+//  void QMenu::setPlatformMenu(QPlatformMenu *platformMenu)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_menu_set_platform_menu(
+    QMenu *self,
+    QPlatformMenu *platformMenu) {
+  self->setPlatformMenu(platformMenu);
 }
 
 #endif  // QT_CONFIG(menu)

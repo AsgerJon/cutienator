@@ -4,7 +4,9 @@ QMenu binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost, save
+#  'platformMenu', 'setPlatformMenu' and '__doc__', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect, QSize, QTimerEvent
   from ..QtGui import QAction, QActionEvent, QEnterEvent, QHideEvent, QIcon
   from ..QtGui import QKeyEvent, QKeySequence, QMouseEvent, QPaintEvent
-  from ..QtGui import QWheelEvent
+  from ..QtGui import QPlatformMenu, QWheelEvent
   from . import QStyleOptionMenuItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,6 +41,7 @@ else:
   QKeySequence = WAIT['QKeySequence']
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
+  QPlatformMenu = WAIT['QPlatformMenu']
   QPoint = WAIT['QPoint']
   QStyleOptionMenuItem = WAIT['QStyleOptionMenuItem']
   QTimerEvent = WAIT['QTimerEvent']
@@ -61,7 +64,7 @@ class QMenu(QWidget):
   -----------
 
   Every function of Qt's QMenu that has a ritual and that Python can call so
-  far, 56 names in all: 'metaObject', 'tr', 'addAction', 'addMenu',
+  far, 58 names in all: 'metaObject', 'tr', 'addAction', 'addMenu',
   'addSeparator', 'addSection', 'insertMenu', 'insertSeparator',
   'insertSection', 'isEmpty', 'clear', 'setTearOffEnabled',
   'isTearOffEnabled', 'isTearOffMenuVisible', 'showTearOffMenu',
@@ -73,8 +76,9 @@ class QMenu(QWidget):
   'triggered', 'hovered', 'columnCount', 'changeEvent', 'keyPressEvent',
   'mouseReleaseEvent', 'mousePressEvent', 'mouseMoveEvent', 'wheelEvent',
   'enterEvent', 'leaveEvent', 'hideEvent', 'paintEvent', 'actionEvent',
-  'timerEvent', 'event', 'focusNextPrevChild', 'initStyleOption'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'timerEvent', 'event', 'focusNextPrevChild', 'initStyleOption',
+  'platformMenu', 'setPlatformMenu'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,7 +92,7 @@ class QMenu(QWidget):
   What has no ritual
   ------------------
 
-  14 of the 83 functions Qt declares: 8 not a gap; 4 a template; 2 forbidden.
+  12 of the 83 functions Qt declares: 8 not a gap; 4 a template.
 
   What to expect
   --------------
@@ -104,6 +108,9 @@ class QMenu(QWidget):
   - Qt tells when it has removed the C++ QMenu. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - 'platformMenu()' is the menu of the system's own behind this one, or
+    None where Qt draws it itself, as on most systems. A program may hand it
+    one of its own; see 'QPlatformMenu'.
   - Qt's QMenu has static functions beside functions of the object at 'exec'.
     Through an object, as in C++, a call only a static function takes is
     handed to it, through the class.
@@ -461,6 +468,23 @@ class QMenu(QWidget):
     #  int QMenu::columnCount() const
     return self.uglySide.call('ritual_ZNK5QMenu11columnCountEv')
 
+  def platformMenu(self) -> Optional[QPlatformMenu]:
+    """
+    Calls Qt's 'QPlatformMenu *QMenu::platformMenu()': the menu Qt's platform
+    has behind this one.
+
+    Returns
+    -------
+
+    Optional[QPlatformMenu]
+      The one 'setPlatformMenu' was handed, or an eldritch object for one of
+      the system's own. None where there is none: Qt draws the menu itself.
+    """
+    #  QPlatformMenu *QMenu::platformMenu()
+    address = self.uglySide.call('ritual_cute_menu_platform_menu')
+    from ..QtGui import QPlatformMenu
+    return QPlatformMenu._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,6 +633,47 @@ class QMenu(QWidget):
     """
     #  void QMenu::setToolTipsVisible(bool visible)
     self.uglySide.call('ritual_ZN5QMenu18setToolTipsVisibleEb', visible)
+
+  @overload(QPlatformMenu)
+  @overload(NoneType)
+  def setPlatformMenu(self, platformMenu: Optional[QPlatformMenu]) -> None:
+    """
+    Calls Qt's 'void QMenu::setPlatformMenu(QPlatformMenu *platformMenu)':
+    puts a menu behind this one, and tells it of every QAction there is. It
+    is told of each change from then on.
+
+    Parameters
+    ----------
+
+    platformMenu : Optional[QPlatformMenu]
+      Passed on as the address of its C++ object, which is Qt's from then on:
+      Qt removes it with this QMenu, or as another takes its place, unless it
+      has a parent. None is passed on as no object: there is none behind this
+      one then.
+
+    Raises
+    ------
+
+    TypeError
+      It is of a class of a program that writes no 'createMenuItem', on a
+      platform with no menus of its own; see 'QPlatformMenu'.
+
+    ValueError
+      It is behind this QMenu already and has no parent: Qt would remove it
+      and go on with what is gone.
+    """
+    if platformMenu is not None:
+      platformMenu._checkItems()
+      if platformMenu is self.platformMenu() and (
+          platformMenu.parent() is None):
+        infoSpec = """The '%s' is behind this QMenu already. Qt removes the
+        menu it has as it is handed one, also where the two are the same."""
+        info = infoSpec % type(platformMenu).__name__
+        raise ValueError(' '.join(info.split()))
+    #  void QMenu::setPlatformMenu(QPlatformMenu *platformMenu)
+    self.uglySide.call(
+        'ritual_cute_menu_set_platform_menu', self._addressOf(platformMenu),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

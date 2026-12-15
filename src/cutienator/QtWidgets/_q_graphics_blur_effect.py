@@ -4,7 +4,9 @@ QGraphicsBlurEffect binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are lost, save
+#  'draw', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import Qt, QObject
 from . import QGraphicsEffect
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -414,8 +416,20 @@ class QGraphicsBlurEffect(QGraphicsEffect):
     painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The effect is put on a widget and Qt is not drawing it: Qt blurs a
+      picture of the widget, which is there for that time alone, and the
+      program ended. See 'QGraphicsEffect.sourcePixmap'.
     """
     #  void QGraphicsBlurEffect::draw(QPainter *painter)
+    if self.blurRadius() >= 1:
+      self._checkDrawing(
+          self.uglySide.call('ritual_cute_graphics_effect_source'),
+          Qt.CoordinateSystem.LogicalCoordinates)
     ritual = 'ritual_ZN19QGraphicsBlurEffect4drawEP8QPainter'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QGraphicsBlurEffect4drawEP8QPainter'
