@@ -34,6 +34,7 @@
     "ritual_take_QVideoSink": ["bool", "address", "chars", "address"],
     "ritual_method_list_QVideoSink": ["address"],
     "ritual_cute_video_sink_rhi": ["address", "address"],
-    "ritual_cute_video_sink_set_rhi": ["nothing", "address", "address"]
+    "ritual_cute_video_sink_set_rhi": ["nothing", "address", "address"],
+    "ritual_cute_video_sink_platform": ["address", "address"]
   }
 }

@@ -1485,7 +1485,20 @@ class QObject(CuteMixin, metaclass=MetaCute):
     'destroyed', which Qt runs in no round that began before it.
 
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt goes on using the object and removes it itself, as the
+      QPlatformVideoSink of a QVideoSink: the next use of it by Qt would
+      end the program. See 'CuteMixin.__removed_with__'.
     """
+    if self.__removed_with__ is not None:
+      infoSpec = """Qt goes on using the C++ %s and removes it itself,
+      together with %s: a program never does."""
+      info = infoSpec % (type(self).__name__, self.__removed_with__)
+      raise RuntimeError(' '.join(info.split()))
     #  void QObject::deleteLater()
     self.uglySide.call('ritual_ZN7QObject11deleteLaterEv')
     CuteMixin._notePostedRemoval()

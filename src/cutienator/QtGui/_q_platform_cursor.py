@@ -68,7 +68,8 @@ class QPlatformCursor(QObject):
     Qt writes a warning and tells the program alone of a move.
   - Qt tells when it has removed the C++ QPlatformCursor. Every call on the
     cute object, and every use of it as an argument, then raises
-    'RuntimeError', and nothing reaches C++.
+    'RuntimeError', and nothing reaches C++. A program does not remove it:
+    'deleteLater' raises 'RuntimeError'.
   - 'metaObject()' says 'QObject', or the name of the class the platform
     built on this one: Qt writes no meta object for QPlatformCursor itself.
   - A wrong argument is refused in Python, with 'DispatchException', and
@@ -155,6 +156,10 @@ class QPlatformCursor(QObject):
   #  platform plugin alone makes them. So calling the class raises
   #  'EldritchError'; see 'MetaCute.isEldritch'.
   __eldritch_class__ = True
+
+  #  Qt goes on using the C++ object and removes it itself: 'deleteLater'
+  #  is refused. See 'CuteMixin.__removed_with__'.
+  __removed_with__ = 'its screen'
 
   #  Fallback Variables
 

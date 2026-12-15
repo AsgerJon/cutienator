@@ -2,7 +2,9 @@
 //  QtMultimedia/qvideosink.h, Qt 6.12.0. Edited by hand on 2026-12-14:
 //  ritual_cute_video_sink_rhi and ritual_cute_video_sink_set_rhi added, for
 //  QVideoSink.rhi and setRhi, which give and take a QRhi, an eldritch class.
-//  Kept as it is when RitualGenerator writes the file again.
+//  And on 2026-12-15: ritual_cute_video_sink_platform, for
+//  QVideoSink.platformVideoSink, which gives a QPlatformVideoSink, an
+//  eldritch class. Kept as it is when RitualGenerator writes the file again.
 #include <QtMultimedia/qvideosink.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
@@ -355,4 +357,12 @@ QRhi *ritual_cute_video_sink_rhi(const QVideoSink *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_cute_video_sink_set_rhi(QVideoSink *self, QRhi *rhi) {
   self->setRhi(rhi);
+}
+
+//  QPlatformVideoSink *QVideoSink::platformVideoSink() const
+//  Added by hand on 2026-12-15: QPlatformVideoSink is an eldritch class,
+//  which Qt hands out here. Its header is not needed for its address.
+extern "C" Q_DECL_EXPORT
+QPlatformVideoSink *ritual_cute_video_sink_platform(const QVideoSink *self) {
+  return self->platformVideoSink();
 }

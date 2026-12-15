@@ -1448,6 +1448,11 @@ class CuteMixin(BaseObject):
   #  and tell the removal of. True in the cute QObject and so in every
   #  class built on it.
   __watched_by_qt__: bool = False
+  #  What Qt removes an object of this class together with, in words, as
+  #  'its QVideoSink', for a QObject Qt hands out and goes on using without
+  #  looking whether it is still there: 'QObject.deleteLater' is refused on
+  #  it. None for every other class.
+  __removed_with__: Optional[str] = None
   #  The ritual of Qt's QCoreApplication that gives the application, or
   #  nothing; the ritual written by hand that runs the events posted to
   #  objects and gives how many it ran, and Qt's own, which gives nothing,

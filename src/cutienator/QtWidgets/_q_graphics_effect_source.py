@@ -78,7 +78,8 @@ class QGraphicsEffectSource(QObject):
   - Qt removes it when the effect is put on another widget or item, and
     with the effect, which goes with its widget or item. Every call on the
     cute object, and every use of it as an argument, then raises
-    'RuntimeError', and nothing reaches C++.
+    'RuntimeError', and nothing reaches C++. A program does not remove it:
+    'deleteLater' raises 'RuntimeError'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   """
@@ -99,6 +100,10 @@ class QGraphicsEffectSource(QObject):
   #  makes it as an effect is put on a widget or an item. So calling the
   #  class raises 'EldritchError'; see 'MetaCute.isEldritch'.
   __eldritch_class__ = True
+
+  #  Qt goes on using the C++ object and removes it itself: 'deleteLater'
+  #  is refused. See 'CuteMixin.__removed_with__'.
+  __removed_with__ = 'the effect'
 
   #  Fallback Variables
 

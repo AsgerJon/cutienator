@@ -93,7 +93,7 @@ class QPlatformNativeInterface(QObject):
     the one with a default too, and 'setWindowProperty' does nothing.
   - Qt removes the C++ QPlatformNativeInterface with the application. Every
     call on the cute object then raises 'RuntimeError', and nothing reaches
-    C++.
+    C++. A program does not remove it: 'deleteLater' raises 'RuntimeError'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   """
@@ -191,6 +191,10 @@ class QPlatformNativeInterface(QObject):
   #  platform plugin alone makes it. So calling the class raises
   #  'EldritchError'; see 'MetaCute.isEldritch'.
   __eldritch_class__ = True
+
+  #  Qt goes on using the C++ object and removes it itself: 'deleteLater'
+  #  is refused. See 'CuteMixin.__removed_with__'.
+  __removed_with__ = 'the application'
 
   #  Each platform of Qt that reads the window of 'nativeResourceForWindow'
   #  without looking, by how its name begins, and the names it answers with

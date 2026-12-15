@@ -39,6 +39,7 @@ __all__ = (
     'QVideoFrameFormat',
     'QCapturableWindow',
     'QVideoSink',
+    'QPlatformVideoSink',
     'QAudioBufferInput',
     'QCamera',
     'QImageCapture',
@@ -78,6 +79,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_video_frame_format import QVideoFrameFormat
   from ._q_capturable_window import QCapturableWindow
   from ._q_video_sink import QVideoSink
+  from ._q_platform_video_sink import QPlatformVideoSink
   from ._q_audio_buffer_input import QAudioBufferInput
   from ._q_camera import QCamera
   from ._q_image_capture import QImageCapture
@@ -119,6 +121,7 @@ else:
       'QVideoFrameFormat': '_q_video_frame_format',
       'QCapturableWindow': '_q_capturable_window',
       'QVideoSink': '_q_video_sink',
+      'QPlatformVideoSink': '_q_platform_video_sink',
       'QAudioBufferInput': '_q_audio_buffer_input',
       'QCamera': '_q_camera',
       'QImageCapture': '_q_image_capture',

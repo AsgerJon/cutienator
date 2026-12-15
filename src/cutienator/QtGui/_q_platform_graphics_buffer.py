@@ -69,7 +69,8 @@ class QPlatformGraphicsBuffer(QObject):
     'bytes'.
   - Qt tells when it has removed the C++ QPlatformGraphicsBuffer. Every call
     on the cute object, and every use of it as an argument, then raises
-    'RuntimeError', and nothing reaches C++.
+    'RuntimeError', and nothing reaches C++. A program does not remove it:
+    'deleteLater' raises 'RuntimeError'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   """
@@ -160,6 +161,10 @@ class QPlatformGraphicsBuffer(QObject):
   #  platform plugin alone makes them. So calling the class raises
   #  'EldritchError'; see 'MetaCute.isEldritch'.
   __eldritch_class__ = True
+
+  #  Qt goes on using the C++ object and removes it itself: 'deleteLater'
+  #  is refused. See 'CuteMixin.__removed_with__'.
+  __removed_with__ = 'the picture of its window'
 
   #  Fallback Variables
 

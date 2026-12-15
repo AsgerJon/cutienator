@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 95 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 16 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 96 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 15 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
@@ -141,7 +141,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 25 problems (at about 21:52 on
+In all: 94 gaps in 15 rows, and 25 problems (at about 22:44 on
+2026-12-15 QPlatformVideoSink, what Qt has behind a QVideoSink, written under
+P95 with 'QVideoSink.platformVideoSink', no count changed; P111 and P112
+found and struck the same hour, a QRhi that was never removed and an object
+of Qt's a program could remove; at about 21:52 on
 2026-12-15 P106 struck: what a program makes for one call goes with it; P107
 and P108 found and struck the same hour, painters that outlive their call
 and calls that keep the objects around them; P109 and P110 new, no count
@@ -822,6 +826,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QQuickCloseEvent, with the signal 'closing' of QQuickWindow, and
   QGraphicsEffectSource, with 'source' of QGraphicsEffect (see the Log).
   16 are left beside the deferred one.
+  Written 2026-12-15, at about 22:44: QPlatformVideoSink of QtMultimedia,
+  what Qt has behind a QVideoSink, with 'platformVideoSink' of QVideoSink
+  (see the Log). 15 are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -838,7 +845,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource
   (written),
   QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder and
-  QPlatformVideoSink of QtMultimedia, QQmlComponentAttached,
+  QPlatformVideoSink (written) of QtMultimedia, QQmlComponentAttached,
   QQmlWebChannelAttached, QQuickCloseEvent (the argument of the signal
   'QQuickWindow::closing'; written), QQuickWebEngineView and
   QQuickWebEngineScriptCollection, QTestTable, QWaylandIntegration;
@@ -863,6 +870,23 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P112. Found and struck 2026-12-15, written by hand. 'deleteLater()' on an
+  object Qt hands out and goes on using ended the program at Qt's next use
+  of it: the QPlatformVideoSink of a QVideoSink, the QPlatformCursor of a
+  screen, the QPlatformNativeInterface and the QGraphicsEffectSource of an
+  effect, each tried; the QPlatformGraphicsBuffer of a window by reading
+  Qt's source. It raises RuntimeError now: a class says by
+  '__removed_with__' what Qt removes its object together with, and
+  'QObject.deleteLater' asks. Left as in C++, not tried: the public objects
+  of the application, as 'QGuiApplication.clipboard()' and a QScreen.
+- P111. Found and struck 2026-12-15, written by hand. A QRhi handed to
+  'QVideoSink.setRhi' stayed in memory for good, with what it holds of the
+  graphics card: it was handed over as an object Qt may keep and remove. Qt
+  only reads it. It is lent now, held until another one or None is set or
+  the sink is gone, also where Qt made the sink, as that of a QVideoWidget.
+  Left: 'QQuickGraphicsDevice.fromRhi' and 'QSGTexture.
+  commitTextureOperations' hand a QRhi over the old way. For the first it
+  is what keeps the QRhi alive under a window drawing with it.
 - P110. Found 2026-12-15: worktoy's, for the WorkToy session (not in the
   chat that evening). An exception and the frame it went through hold each
   other where a local name keeps it, until Python's collector runs, and the
@@ -1546,6 +1570,21 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 22:44, on his word to go on: QPlatformVideoSink of
+  QtMultimedia, what Qt has behind a QVideoSink, by hand, whole: 16 functions
+  and the signal 'rhiChanged', given by 'QVideoSink.platformVideoSink'; 18
+  rituals.
+  Found on the way and mended, older: P111, a QRhi handed to a QVideoSink was
+  never removed; P112, 'deleteLater' on an object Qt goes on using.
+  `tests/test_ledger_eldritch_platform_video_sink.py` (22 tests). 9 by_hand
+  lines.
+  Checked on his PC, one core: Summon of QtMultimedia OK, 18 rituals more,
+  none fewer; keep check "same text True" for the 7 class files; the suite,
+  for the first time with the display hidden (QtMultimedia reaches for it),
+  223 of 223 test files pass (54 skip something), 8m44s;
+  the five example checks. Not checked: another system than Linux; a frame
+  of a graphics card, the one case where Qt reads the QRhi.
 
 - 2026-12-15, at about 21:52, on his word to go on: what a program makes for one
   call goes with it (P106), by hand. A QPainter handed to 'QIcon.paint', a

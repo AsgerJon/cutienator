@@ -1,0 +1,50 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_platform_video_sink_video_sink": ["address", "address"],
+    "ritual_cute_platform_video_sink_native_size": ["address", "address"],
+    "ritual_cute_platform_video_sink_set_native_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_video_sink_current_video_frame": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_video_sink_set_video_frame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_video_sink_subtitle_text": ["text", "address"],
+    "ritual_cute_platform_video_sink_set_subtitle_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_platform_video_sink_set_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_video_sink_set_win_id": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_platform_video_sink_set_display_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_video_sink_set_full_screen": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_video_sink_set_aspect_ratio_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_video_sink_set_brightness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_video_sink_set_contrast": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_video_sink_set_hue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_video_sink_set_saturation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_video_sink_rhi_changed": ["nothing", "address"]
+  }
+}
