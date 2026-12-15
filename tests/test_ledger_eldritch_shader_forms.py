@@ -221,14 +221,15 @@ class TestLedgerEldritchShaderForms(BaseTest):
       self.assertIsNot(twin, whole)
       self.assertEqual(bytes(twin.shader()), text)
       self.assertEqual(bytes(twin.entryPoint()), b'main')
-    #  The bytes of Python are no QByteArray: as everywhere in cutienator.
-    for wrong in ((text,), (None,), (3,), (QByteArray(text), b'main'),
+    #  The bytes of Python stand for a QByteArray, and a text does not.
+    self.assertTrue(QShaderCode(text, b'main') == twins[0])
+    for wrong in ((text.decode(),), (None,), (3,), (text, 'main'),
                   (QByteArray(text), None),
                   (QByteArray(text), QByteArray(), QByteArray())):
       with self.assertRaises(DispatchException, msg=repr(wrong)):
         QShaderCode(*wrong)
     for call in (whole.setShader, whole.setEntryPoint):
-      for wrong in (text, None, 3):
+      for wrong in ('text', None, 3):
         with self.assertRaises(DispatchException, msg=repr(wrong)):
           call(wrong)
 

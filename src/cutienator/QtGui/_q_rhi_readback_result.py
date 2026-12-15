@@ -18,7 +18,7 @@ from worktoy.desc import Field
 from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import BytesLike, CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QByteArray, QSize
 from . import QRhiTexture
@@ -207,6 +207,7 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
     Writes Qt's data member 'QByteArray QRhiReadbackResult::data'. Anything
     but what the member holds is refused with 'TypeException'.
     """
+    value = BytesLike.fit(QByteArray, value)
     if not isinstance(value, QByteArray):
       raise TypeException('data', value, QByteArray)
     #  writes the data member QByteArray QRhiReadbackResult::data

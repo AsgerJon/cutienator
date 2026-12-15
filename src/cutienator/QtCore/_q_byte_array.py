@@ -15,8 +15,9 @@ QByteArray binding of the Qt C++
 #  'constBegin', 'constData', 'constEnd', 'data', 'end',
 #  'fromPercentEncoding', 'leftJustified', 'number', 'percentDecoded',
 #  'prepend', 'push_back', 'push_front', 'rightJustified', 'setNum',
-#  'toHex', 'toPercentEncoding', written by hand on 2026-12-14, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  'toHex', 'toPercentEncoding', written by hand on 2026-12-14, and
+#  'FromBase64Result._setDecoded' and '__doc__', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -295,6 +296,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     'fromStdString(b"abc")' and 'toStdString()'. Rituals written by hand
     make the C++ std::string of the bytes and read its bytes, beside the
     rituals of Qt's functions.
+  - Python's own 'bytes', a 'bytearray' and a 'memoryview' are taken
+    wherever a function, a list, a map or a signal takes a QByteArray or a
+    QByteArrayView, as in PySide6: 'mime.setData("text/plain", b"abc")'.
+    A text is not: 'QByteArray("abc")' makes one of it, in UTF-8.
   - Qt's conversion operators to text of C and to a view of bytes,
     'operator const char *()' and 'operator std::string_view()', which
     C++ calls by itself wherever such text is taken, are '__bytes__',
@@ -453,6 +458,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       QByteArray::FromBase64Result::decoded'. Anything but what the member
       holds is refused with 'TypeException'.
       """
+      from ..cute import BytesLike
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('decoded', value, QByteArray)
       #  writes the data member QByteArray

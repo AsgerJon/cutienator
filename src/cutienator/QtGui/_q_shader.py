@@ -16,7 +16,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import BytesLike, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QByteArray, QList, QMap
 
@@ -270,6 +270,7 @@ class QShader(CuteMixin, metaclass=MetaCute):
       QShader::SeparateToCombinedImageSamplerMapping::combinedSamplerName'.
       Anything but what the member holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('combinedSamplerName', value, QByteArray)
       #  writes the data member QByteArray QShader::

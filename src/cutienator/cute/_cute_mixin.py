@@ -19,6 +19,7 @@ from worktoy.mcls import BaseObject, BaseSpace
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals, Ugly
+from ._bytes_like import BytesLike
 from ._cute_space import CuteSpace
 from ._event_classes import EventClasses
 from ._signal import Signal
@@ -1198,6 +1199,8 @@ class CuteMixin(BaseObject):
       fits = isinstance(given, wanted)
     else:
       wanted = CuteMixin._findNamed(where)
+      if how == 'value':
+        given = BytesLike.fit(wanted, given)
       fits = isinstance(given, wanted)
       if how == 'address' and given is None:
         fits = True

@@ -271,7 +271,7 @@ class TestLedgerEldritchCompute(BaseTest):
     info = QRhiDriverInfo()
     info.deviceId, info.vendorId = 5, 6
     for name, values in (
-        ('deviceName', (b'bytes', 'text', None)),
+        ('deviceName', (3, 'text', None)),
         ('deviceId', (1.5, '1', None)),
         ('vendorId', (1.5, '1', None)),
         ('deviceType', (1, 'CpuDevice', None))):

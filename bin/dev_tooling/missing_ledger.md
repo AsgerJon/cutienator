@@ -127,6 +127,7 @@ to fix' below, of each gap row in the tables after it.
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 84 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 28 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P97 | gap       | Two QByteArray, or two QString, are not added with '+' | 2 | hand work; found 2026-12-15, see its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +137,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 15:32 on
+In all: 94 gaps in 15 rows, and 21 problems (at about 16:10 on
+2026-12-15 Python's bytes taken wherever a QByteArray is, on his word,
+and P97 new; at about 15:32 on
 2026-12-15 P96 struck, and QPlatformNativeInterface, what Qt's platform
 has of the system's own, written under P95 with
 'QGuiApplication.platformNativeInterface', no count changed; at about
@@ -804,6 +807,13 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P97. New 2026-12-15. 'QByteArray(b"a") + QByteArray(b"b")' and
+  'QString("a") + QString("b")' raise TypeError, while '+=' and 'append'
+  work. Qt has a plain 'operator+' for both, which its header hides where
+  QT_USE_QSTRINGBUILDER is set, as the ritual files are compiled; there
+  'a + b' is a QStringBuilder, a class template. The road, by hand: a
+  ritual for each class that gives 'QByteArray(a1 + a2)', with '__add__'
+  and '__radd__'; bytes and a text then go with it.
 - P96. Struck 2026-12-15: mended as the road says, see the Log. As it
   stood: New 2026-12-15, found testing 'QWindow.handle' and older than
   it. A class of a program built on a QObject that writes 'event' anew:
@@ -1327,6 +1337,38 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 16:10, on his word ("yes, make it flexible like
+  that; QByteArray('foo') should work"): Python's 'bytes', a 'bytearray'
+  and a 'memoryview' are taken wherever a QByteArray or a QByteArrayView
+  is, as in PySide6. 424 functions of 181 class files name one of the two.
+  Before, 'QCryptographicHash.hash(b"...")' was refused, also for a real
+  QByteArray, 'array.indexOf(b"bc")' and 'array == b"bc"' raised
+  ValueError, as the form for one letter took them first, and
+  'QSvgRenderer(b"<svg...")' took a picture for the name of a file.
+  'QByteArray("foo")' worked already, in UTF-8; a function that takes no
+  text goes on refusing one.
+  How: `cute/_bytes_like.py` (BytesLike), and 'CuteSpace.addOverload',
+  which puts beside each form naming one of the two classes a second one
+  that takes the bytes, after every form the class body wrote and ahead of
+  any conversion to text. No generated file
+  has a form for it, so the class run loses nothing. Lists, sets, maps
+  (the dict 'roleNames' gives), signals, what a function of a program
+  gives Qt, and the data members of structs ask 'BytesLike.fit'.
+  Mended on the way: 'QLatin1String(QByteArray(...))' and a
+  QByteArrayMatcher made of a view read memory nothing held any more (5 of
+  5 times for the first); they hold it now. 'QTextStream << b"ab"' wrote
+  an address, and QDebug two letters as one of another alphabet.
+  `tests/test_cute_bytes_like.py` (16 tests). 11 older test files said that
+  bytes are refused, and say it of a text now. 19 by_hand lines. No ritual
+  is new, so no Summon. The time to bring in QtWidgets and QtNetwork and
+  the time of a call are what they were, within what they vary by.
+  Checked on his PC, one core: keep check "same text True" for the 21
+  class files; the suite,
+  212 of 212 test files pass (54 skip something), 6m03s;
+  the five example checks. Not checked: macOS, Windows, and the packages
+  his PC has not.
+  Found: P97.
 
 - 2026-12-15, at about 15:32, on his word to go on: P96 struck, and a
   program asks Qt's platform for what it has of the system's own, as the

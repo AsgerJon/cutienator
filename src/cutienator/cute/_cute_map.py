@@ -12,7 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from . import CuteMixin, CuteSpace, MetaCute, ShortNameMeta
+from . import BytesLike, CuteMixin, CuteSpace, MetaCute
+from . import ShortNameMeta
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Iterator, List, Optional, Tuple
@@ -653,6 +654,10 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """
     kind = self._getMadeSpecialization()
     rituals = kind.__map_rituals__
+    #  A side that is a QByteArray takes Python's bytes; what is made of
+    #  them is kept with the pairs.
+    pairs = [(self._fitSide('key', key), self._fitSide('value', value))
+             for key, value in pairs]
     handed = [
         (self._handKey(key), self._handValue(value))
         for key, value in pairs
@@ -683,6 +688,14 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _fitSide(self, side: str, given: Any) -> Any:
+    """Gives the QByteArray Python's bytes stand for as a key or a value,
+    as 'side' says, where the map holds those there, and anything else as
+    it is; see 'BytesLike'. The caller keeps it until Qt has copied
+    it."""
+    kind = self._getMadeSpecialization()
+    return BytesLike.fit(getattr(kind, '__%s_class__' % side), given)
 
   def _handSide(self, side: str, given: Any, kept: bool = True) -> Any:
     """
@@ -815,6 +828,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     OverflowError
       The key is a whole number its type of C++ cannot hold.
     """
+    key = self._fitSide('key', key)
     return self._call('has', self._handKey(key, kept=False))
 
   def value(self, key: Any) -> Any:
@@ -833,7 +847,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     OverflowError
       The key is a whole number its type of C++ cannot hold.
     """
-    return self._takeValue(self._call('get', self._handKey(key, kept=False)))
+    key = self._fitSide('key', key)
+    given = self._call('get', self._handKey(key, kept=False))
+    return self._takeValue(given)
 
   def insert(self, key: Any, value: Any) -> None:
     """
@@ -851,6 +867,8 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       The key or the value is a whole number its type of C++ cannot
       hold.
     """
+    key = self._fitSide('key', key)
+    value = self._fitSide('value', value)
     self._call('put', self._handKey(key), self._handValue(value))
 
   def keys(self) -> List[Any]:

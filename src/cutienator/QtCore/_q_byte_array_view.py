@@ -7,9 +7,10 @@ QByteArrayView binding of the Qt C++
 #  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
 #  hand on 2026-12-05 (the docstrings of the last four again on
-#  2026-12-12), 'fromArray', written by hand on 2026-12-06, and
-#  '__bytes__', '__init__', written by hand on 2026-12-07 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  2026-12-12), 'fromArray', written by hand on 2026-12-06,
+#  '__bytes__', '__init__', written by hand on 2026-12-07, and '_viewOf',
+#  written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1994,6 +1995,33 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _viewOf(value: object) -> QByteArrayView:
+    """
+    Gives the view C++ makes by itself where a QByteArrayView is taken and
+    something else is handed over; see 'BytesLike'. The view reads the bytes
+    where they are and holds what they are in.
+
+    Parameters
+    ----------
+
+    value : object
+      A QByteArray, bytes, a bytearray, or a memoryview, whose bytes are
+      copied for the view.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      if isinstance(value, memoryview):
+        value = bytes(value)
+      return QByteArrayView.fromArray(value)
+    #  QByteArrayView::QByteArrayView<QByteArray, true>(const QByteArray &ba)
+    view = QByteArrayView._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QByteArrayViewC1I10QByteArrayLb1EEERKT_',
+        CuteMixin._valueOf(value),
+    ))
+    view.__kept_bytes__ = (value,)
+    return view
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

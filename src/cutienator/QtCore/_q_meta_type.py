@@ -9,7 +9,8 @@ QMetaType binding of the Qt C++
 #  'registerMutableView', '_findPlace', '_viewForQt',
 #  'unregisterConverterFunction', 'unregisterMutableViewFunction', written
 #  by hand on 2026-12-06, 'registerNormalizedTypedef', written
-#  by hand on 2026-12-07, and 'registerConverterFunction',
+#  by hand on 2026-12-07 and again on 2026-12-15,
+#  and 'registerConverterFunction',
 #  '_convertFunctionForQt', 'registerMutableViewFunction',
 #  '_viewFunctionForQt', '_heldFunctionFor', written by hand on 2026-12-12,
 #  and kept by hand; see bin/dev_tooling/by_hand.txt.
@@ -2604,6 +2605,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  'QByteArray' of its enum 'Type', so its class body cannot name the
     #  class QByteArray in '@overload' (by hand, 2026-12-07).
     from . import QByteArray
+    from ..cute import BytesLike
+    normalizedTypeName = BytesLike.fit(QByteArray, normalizedTypeName)
     if not isinstance(normalizedTypeName, QByteArray):
       raise TypeException(
           'normalizedTypeName', normalizedTypeName, QByteArray)

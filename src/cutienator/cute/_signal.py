@@ -18,6 +18,7 @@ from worktoy.dispatch import Dispatcher
 from worktoy.waitaminute import MissingVariable, TypeException
 
 from ..occult import Rituals, Ugly
+from ._bytes_like import BytesLike
 from ._slot import Slot
 from ._cute_value import CuteValue
 from ._cute_number import CuteNumber
@@ -216,7 +217,7 @@ class Signal(Object):
     dispatcher = Signal._findDispatcher(slot)
     if dispatcher is not None:
       counts = [len(sig.getRawTypes())
-                for sig in dispatcher._getDeclaredSigs()]
+                for sig in BytesLike.getWrittenSigs(dispatcher)]
       fitting = [count for count in counts if count <= handed]
       return max(fitting) if fitting else handed
     try:
@@ -283,7 +284,7 @@ class Signal(Object):
         forms = slot.getForms()
       elif isinstance(emitting, Dispatcher):
         forms = [(*sig.getRawTypes(),)
-                 for sig in emitting._getDeclaredSigs()]
+                 for sig in BytesLike.getWrittenSigs(emitting)]
       else:
         return None
       owner = slot.getFieldOwner() or type(target)
@@ -292,7 +293,7 @@ class Signal(Object):
       if dispatcher is None:
         return None
       forms = [(*sig.getRawTypes(),)
-               for sig in dispatcher._getDeclaredSigs()]
+               for sig in BytesLike.getWrittenSigs(dispatcher)]
       owner = type(getattr(slot, '__self__', None))
     return [(*(owner if each is THIS else each for each in form),)
             for form in forms]
@@ -562,7 +563,8 @@ class Signal(Object):
     dispatcher = Signal._findDispatcher(slot)
     if dispatcher is None:
       return []
-    return [(*sig.getRawTypes(),) for sig in dispatcher._getDeclaredSigs()]
+    return [(*sig.getRawTypes(),)
+            for sig in BytesLike.getWrittenSigs(dispatcher)]
 
   @staticmethod
   def _findDispatcher(slot: Any) -> Optional[Dispatcher]:
@@ -978,7 +980,7 @@ class Signal(Object):
         forms = [forms[number]]
     elif isinstance(emitting, Dispatcher):
       forms = [(*sig.getRawTypes(),)
-               for sig in emitting._getDeclaredSigs()]
+               for sig in BytesLike.getWrittenSigs(emitting)]
     else:
       forms = []
     taking = [(*(self._findFormType(
@@ -1656,15 +1658,23 @@ class Signal(Object):
     if self.__chosen_form__ is not None:
       allowed = {method.methodIndex() for method in self._findFormMethods(
           self.__chosen_form__, self._findMethods(sender), sender)}
-    for number, form in enumerate(forms):
-      if len(form) != len(args):
+    number, form = None, ()
+    #  As they are, and then with Python's bytes for a QByteArray.
+    for fitting in (lambda given, arg: arg, BytesLike.fit):
+      for number, form in enumerate(forms):
+        if len(form) != len(args):
+          continue
+        if allowed is not None and indexes.get(
+            (self.getFieldName(), number), None) not in allowed:
+          continue
+        handed = [fitting(given, arg) for arg, given in zip(args, form)]
+        if all(self._fitsArgument(arg, given)
+               for arg, given in zip(handed, form)):
+          break
+      else:
         continue
-      if allowed is not None and indexes.get(
-          (self.getFieldName(), number), None) not in allowed:
-        continue
-      if all(self._fitsArgument(arg, given)
-             for arg, given in zip(args, form)):
-        break
+      args = (*handed,)
+      break
     else:
       infoSpec = """No form of the signal '%s' takes %s. Its forms: %s."""
       shown = ', '.join(type(arg).__name__ for arg in args) or 'nothing'
@@ -1771,7 +1781,7 @@ class Signal(Object):
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
     from ._cute_space import CuteSpace
-    if Signal._fitsArgument(arg, given):
+    if Signal._fitsArgument(BytesLike.fit(given, arg), given):
       return True
     if isinstance(given, type) and CuteSpace._isImplicitSource(
         arg, given.__dict__.get('__implicit_from__', ())):

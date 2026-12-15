@@ -10,6 +10,8 @@ from typing import TYPE_CHECKING, ForwardRef
 from worktoy.core.sentinels import THIS
 from worktoy.waitaminute import TypeException
 
+from ._bytes_like import BytesLike
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -313,6 +315,10 @@ class Slot:
         pairs = getattr(member, '_getSigFuncList', None)
         if pairs is not None:
           for sig, function in pairs():
+            #  A form 'CuteSpace' put beside one written, for Python's
+            #  bytes, is no slot of its own.
+            if BytesLike.isForm(sig):
+              continue
             if getattr(function, '__cute_slot__', False):
               form = (*(holder if each is THIS else each
                         for each in sig.getRawTypes()),)

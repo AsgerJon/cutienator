@@ -5,16 +5,19 @@ CuteSpace is the namespace the body of a cute class runs in.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import functools
 import importlib
 import threading
 from typing import TYPE_CHECKING
 
-from worktoy.mcls import ABCSpace
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import TypeSig, abstract
+from worktoy.mcls import ABCSpace, BaseSpace
 from worktoy.waitaminute.dispatch import DispatchException
 
 from ..occult import Rituals
 
-from . import DoorNumber, CuteFlags, CuteJoin, CuteNum
+from . import BytesLike, DoorNumber, CuteFlags, CuteJoin, CuteNum
 from . import CuteLoadHook
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,9 +32,10 @@ _PASSING = threading.local()
 class CuteSpace(ABCSpace):
   """
   The namespace 'MetaCute' prepares for the body of every cute class.
-  It is worktoy's 'ABCSpace' with one thing added: every overloaded name
-  of the class gets a door, the function its dispatcher calls when no
-  signature takes a call as it is written.
+  It is worktoy's 'ABCSpace' with two things added: every overloaded
+  name of the class gets a door, the function its dispatcher calls when no
+  signature takes a call as it is written; and a form that takes a
+  QByteArray takes Python's bytes as well, see 'addOverload'.
 
   You never make one and seldom meet one. 'MetaCute.__prepare__' makes
   it, the class body runs in it, and it stays with the class:
@@ -136,6 +140,10 @@ class CuteSpace(ABCSpace):
   #  The doors of each overloaded name asked about so far, each with the
   #  kind of method it is; see '_getDoors'.
   __name_doors__: Optional[Dict[str, List[Tuple[Callable, Any]]]] = None
+
+  #  The overloaded names that have a form for Python's bytes; see
+  #  'addOverload'.
+  __bytes_names__: Optional[set] = None
 
   #  Public Variables
 
@@ -572,6 +580,80 @@ class CuteSpace(ABCSpace):
       return True
     return False
 
+  def _findBytesLike(self, taken: Any) -> Any:
+    """
+    Gives the type that takes Python's bytes in the place of a type of a
+    signature that stands for QByteArray or QByteArrayView: the class
+    itself, the placeholder of 'WAIT' until it is made, or 'THIS' in the
+    body of the one or the other. None for any other type.
+    """
+    name = getattr(taken, '__name__', None)
+    if taken is THIS:
+      name = self.getClassName()
+      if name not in BytesLike.__taken_classes__:
+        return None
+      module = dict.get(self, '__module__', None) or ''
+      if not module.startswith('%s.' % __package__.rpartition('.')[0]):
+        return None
+      return BytesLike.typeFor(name)
+    if name not in BytesLike.__taken_classes__:
+      return None
+    late = getattr(taken, '__late_name__', None)
+    if late is not None:
+      return BytesLike.typeFor(name) if (
+          late.rpartition(':')[2] == name) else None
+    if taken.__dict__.get('__qt_class__', None) != name:
+      return None
+    return BytesLike.typeFor(name)
+
+  @staticmethod
+  def _createBytesForm(
+      name: str, func: Callable, places: Dict[int, Any], count: int,
+  ) -> Callable:
+    """
+    Makes the function of a form that takes Python's bytes: it hands the
+    function written a cute object in the place of each, and has an
+    object just made, or a view given back, hold those, since Qt may go
+    on reading where they are.
+
+    Parameters
+    ----------
+
+    name : str
+      The overloaded name.
+
+    func : Callable
+      The function the class body wrote for the form.
+
+    places : Dict[int, Any]
+      The type of 'BytesLike' at each place that takes bytes.
+
+    count : int
+      How many arguments the form has. A function is handed its object or
+      its class before them, or nothing.
+    """
+
+    @functools.wraps(func)
+    def taking(*args: Any, **kwargs: Any) -> Any:
+      """The function written, handed what stands for the bytes."""
+      handed = [*args]
+      before = len(handed) - count
+      made = []
+      for place, stands in places.items():
+        given = handed[before + place]
+        fitting = stands.make(given)
+        if fitting is not given:
+          handed[before + place] = fitting
+          made.append(fitting)
+      result = func(*handed, **kwargs)
+      holder = handed[0] if name == '__init__' else result
+      if made and (name == '__init__' or BytesLike._isOf(
+          type(result), ('QByteArrayView',))):
+        holder.__kept_bytes__ = (*(holder.__kept_bytes__ or ()), *made)
+      return result
+
+    return taking
+
   @staticmethod
   def findImplicit(dispatcher: Any, given: Tuple) -> Optional[List]:
     """
@@ -721,6 +803,63 @@ class CuteSpace(ABCSpace):
       spaces = ABCSpace._getInheritedSpaces(self, name)
       self.__inherited_spaces__[name] = spaces
       return spaces
+
+  def addOverload(self, name: str, sig: Any, func: Callable) -> None:
+    """
+    Takes one form of an overloaded name, as worktoy does, and puts
+    beside a form that names QByteArray or QByteArrayView a second one,
+    in which Python's bytes stand there as well; see 'BytesLike'. worktoy
+    takes a form whose types a call has before it converts anything, so
+    the second form takes bytes before one for text does, to which
+    worktoy would convert them. It stands after every form the class body
+    wrote, so one for 'bytes' itself or for any 'object', as
+    'uploadStaticBuffer' has for memory of every sort, goes on taking them.
+
+    An abstract method gets none: a class of a program writes it.
+
+    Parameters
+    ----------
+
+    name : str
+      The overloaded name.
+
+    sig : TypeSig
+      The types of the form.
+
+    func : Callable
+      The function the class body wrote for it.
+    """
+    ABCSpace.addOverload(self, name, sig, func)
+    types = sig.getRawTypes()
+    places = {}  # type: Dict[int, Any]
+    for place, each in enumerate(types):
+      stands = self._findBytesLike(each)
+      if stands is not None:
+        places[place] = stands
+    if places and not isinstance(func, abstract):
+      self._addBytesForm(name, types, func, places)
+    if name in (self.__bytes_names__ or ()):
+      #  worktoy looks at the forms in the order of this list.
+      self.getOverloads()[name].sort(
+          key=lambda pair: BytesLike.isForm(pair[0]))
+
+  def _addBytesForm(
+      self,
+      name: str,
+      types: Tuple[Any, ...],
+      func: Callable,
+      places: Dict[int, Any],
+  ) -> None:
+    """Puts the form for Python's bytes beside one the class body wrote;
+    see 'addOverload'. 'places' has the type of 'BytesLike' for each place
+    of the types that takes them."""
+    taking = self._createBytesForm(name, func, places, len(types))
+    kinds = self._gatherFunctionKinds((self,), name)
+    self.addFunctionKind(name, self._kindIn(kinds, func), taking)
+    BaseSpace.addOverload(self, name, TypeSig(*(
+        places.get(place, each) for place, each in enumerate(types))),
+        taking)
+    self.__bytes_names__ = {*(self.__bytes_names__ or ()), name}
 
   def collectFallback(self, name: str) -> Optional[Callable]:
     """

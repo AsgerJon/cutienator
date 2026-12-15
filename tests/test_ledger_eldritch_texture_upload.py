@@ -224,7 +224,7 @@ class TestLedgerEldritchTextureUpload(BaseTest):
     #  What a function gives is a copy: changing it changes nothing.
     pixels.sourceSize().setWidth(99)
     self.assertEqual(pixels.sourceSize().width(), 5)
-    for name, wrong in (('setImage', None), ('setData', b'abc'),
+    for name, wrong in (('setImage', None), ('setData', 'abc'),
                         ('setDataStride', 'a'),
                         ('setDestinationTopLeft', QSize(1, 1)),
                         ('setSourceSize', QPoint(1, 1)),

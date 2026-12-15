@@ -9,7 +9,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteSpace, MetaCute, ShortNameMeta
+from ..cute import BytesLike, CuteMixin, CuteSpace, MetaCute
+from ..cute import ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -481,6 +482,10 @@ class QSet(CuteMixin, metaclass=MetaCute):
     """
     kind = self._getMadeSpecialization()
     rituals = kind.__set_rituals__
+    #  A QSet[QByteArray] takes Python's bytes; what is made of them is
+    #  kept with the elements.
+    elements = [BytesLike.fit(kind.__element_class__, element)
+                for element in elements]
     handed = [self._handOver(element) for element in elements]
 
     def create() -> int:
@@ -494,7 +499,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
 
     #  What was handed over for an element is the address of its C++
     #  object, so the elements are kept until the C++ set is made.
-    self.__kept_elements__ = [*elements]
+    self.__kept_elements__ = elements
     self._noteCreation(kind, create)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,5 +567,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     TypeError
       The element is not of what the specialization holds.
     """
-    ritual = self._getMadeSpecialization().__set_rituals__['add']
-    self.uglySide.call(ritual, self._handOver(element))
+    kind = self._getMadeSpecialization()
+    element = BytesLike.fit(kind.__element_class__, element)
+    self.uglySide.call(
+        kind.__set_rituals__['add'], self._handOver(element))

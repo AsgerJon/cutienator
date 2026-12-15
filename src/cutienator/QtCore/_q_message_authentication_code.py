@@ -6,7 +6,8 @@ QMessageAuthenticationCode binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmessageauthenticationcode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_findMacBuffer', '_viewOfMacBuffer', 'hashInto', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06 (the last again on 2026-12-15) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -497,7 +498,9 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     import ctypes
     from collections.abc import Iterable
     from worktoy.waitaminute import TypeException
-    from . import QByteArray, QByteArrayView
+    from . import QByteArrayView
+    from ..cute import BytesLike
+    message = BytesLike.fit(QByteArrayView, message)
     if isinstance(message, QByteArrayView):
       place, holder, size = QMessageAuthenticationCode._findMacBuffer(
           buffer)
@@ -512,7 +515,7 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
       return QMessageAuthenticationCode._viewOfMacBuffer(address, holder)
     #  One message of another type, which iterates over its characters
     #  or numbers, is no message in parts: refused as the message.
-    if isinstance(message, (str, bytes, bytearray, memoryview, QByteArray)):
+    if isinstance(message, str):
       raise TypeException('message', message, QByteArrayView)
     try:
       iterator = iter(message)
@@ -520,6 +523,7 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
       raise TypeException('message', message, QByteArrayView,
                           Iterable) from typeError
     items = [*iterator]
+    items = [BytesLike.fit(QByteArrayView, item) for item in items]
     for index, item in enumerate(items):
       if not isinstance(item, QByteArrayView):
         raise TypeException('message[%d]' % index, item, QByteArrayView)

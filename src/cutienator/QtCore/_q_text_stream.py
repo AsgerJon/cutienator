@@ -5,8 +5,8 @@ QTextStream binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost, save
-#  '__lshift__', '__doc__', written by hand on 2026-12-12 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again
+#  on 2026-12-15) and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1025,10 +1025,10 @@ class QTextStream(QIODeviceBase):
     ----------
 
     ptr : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads: any object with the buffer protocol, as a memoryview
+      or an array.array; bytes and a bytearray are a QByteArray. Qt is handed
+      where it begins and reads as much as it needs, as in C++. An int is
+      taken as an address and passed on as it is, and None as no address.
 
     Returns
     -------
@@ -1037,6 +1037,10 @@ class QTextStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
+    if isinstance(ptr, (bytes, bytearray)):
+      #  Python's bytes are a QByteArray, and not where memory begins.
+      from . import QByteArray
+      return self << QByteArray(bytes(ptr))
     #  QTextStream &QTextStream::operator<<(const void *ptr)
     ptr = self._memoryOf(ptr, None, False)
     address = self.uglySide.call('ritual_ZN11QTextStreamlsEPKv', ptr[0])

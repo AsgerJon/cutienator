@@ -945,11 +945,11 @@ class TestGaps20261212QuickScxml3DAnim(BaseTest):
     from cutienator.QtScxml import QScxmlCompiler
 
     class Loader(QScxmlCompiler.Loader):
-      """Gives bytes, no QByteArray."""
+      """Gives a text, no QByteArray."""
 
       def load(self, name: str, baseDir: str, errors: Any) -> Any:
-        """The invoked document, as bytes."""
-        return INVOKED
+        """The invoked document, as text."""
+        return INVOKED.decode()
 
     loader = Loader()
     compiler = QScxmlCompiler(QXmlStreamReader(INVOKING % 'child.scxml'))

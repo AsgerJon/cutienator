@@ -7,8 +7,9 @@ QDebug binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save '_refuseWide', '_streamBy',
 #  'toBytes', 'toString', '_findErased', written by hand on 2026-12-06, and
 #  '__lshift__', its form taking a tuple written by hand on 2026-12-08 and
-#  its form taking a str on 2026-12-12, and 'maybeQuote', '__doc__', written
-#  by hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  its form taking a str on 2026-12-12, and its form taking any object on
+#  2026-12-15, and 'maybeQuote', '__doc__', written by hand on 2026-12-12,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -580,11 +581,12 @@ class QDebug(QIODeviceBase):
     ----------
 
     t : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      Memory Qt reads: any object with the buffer protocol, as a memoryview
+      or an array.array; bytes and a bytearray are a QByteArray. Qt is handed
+      where it begins and reads as much as it needs, as in C++. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, and None as no
+      address.
 
     Returns
     -------
@@ -593,6 +595,10 @@ class QDebug(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
+    if isinstance(t, (bytes, bytearray)):
+      #  Python's bytes are a QByteArray, and not where memory begins.
+      from . import QByteArray
+      return self << QByteArray(bytes(t))
     #  QDebug &QDebug::operator<<(const char16_t *t)
     t = self._memoryOf(t, ctypes.c_ushort, False)
     address = self.uglySide.call('ritual_ZN6QDebuglsEPKDs', t[0])

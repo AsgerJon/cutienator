@@ -131,7 +131,7 @@ class TestLedgerEldritchNativeInterface(BaseTest):
 
   def test_an_address_or_none(self) -> None:
     """What the platform knows comes as a whole number, what it does not
-    know as None, and text alone or None is no name."""
+    know as None; bytes are a name, and text or None is none."""
     from cutienator.QtCore import QByteArray
     self._needOffscreen()
     get = self.interface.nativeResourceForIntegration
@@ -140,7 +140,8 @@ class TestLedgerEldritchNativeInterface(BaseTest):
     self.assertNotEqual(given, get(QByteArray(b'configuration')))
     self.assertIsNone(get(QByteArray(b'nothing of the kind')))
     self.assertIsNone(get(QByteArray()))
-    for wrong in (None, 'setConfiguration', b'setConfiguration', 3):
+    self.assertEqual(get(b'setConfiguration'), given)
+    for wrong in (None, 'setConfiguration', 3):
       with self.assertRaises(DispatchException):
         get(wrong)
 

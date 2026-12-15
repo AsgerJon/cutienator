@@ -307,7 +307,7 @@ class TestLedgerEldritchReadback(BaseTest):
     for name, wrong in (
         ('completed', 3), ('completed', 'print'), ('format', 1),
         ('format', None), ('pixelSize', (5, 6)), ('pixelSize', None),
-        ('data', b'abc'), ('data', None)):
+        ('data', 'abc'), ('data', None)):
       with self.assertRaises(TypeException, msg=name):
         setattr(result, name, wrong)
     self.assertIs(result.completed, told)

@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import BytesLike, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QByteArray
 
@@ -161,6 +161,7 @@ class QRhiDriverInfo(CuteMixin, metaclass=MetaCute):
     Writes Qt's data member 'QByteArray QRhiDriverInfo::deviceName'.
     Anything but what the member holds is refused with 'TypeException'.
     """
+    value = BytesLike.fit(QByteArray, value)
     if not isinstance(value, QByteArray):
       raise TypeException('deviceName', value, QByteArray)
     #  writes the data member QByteArray QRhiDriverInfo::deviceName

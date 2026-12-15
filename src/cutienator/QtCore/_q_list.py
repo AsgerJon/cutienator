@@ -10,7 +10,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteSpace, MetaCute, ShortNameMeta
+from ..cute import BytesLike, CuteMixin, CuteSpace, MetaCute
+from ..cute import ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -590,12 +591,13 @@ class QList(CuteMixin, metaclass=MetaCute):
 
   def _fitElement(self, element: Any) -> Any:
     """Gives a list of lists the list a list or tuple of Python stands
-    for, made of its elements: 'QList[QList[QUrl]]([[url], []])'. The
+    for, made of its elements: 'QList[QList[QUrl]]([[url], []])', and a
+    QList[QByteArray] the QByteArray Python's bytes stand for. The
     caller keeps it for as long as its address is used. Anything else
     is given back as it is."""
     kind = self._getMadeSpecialization()
     if kind.__element_crossing__ != 'list':
-      return element
+      return BytesLike.fit(kind.__element_class__, element)
     if not isinstance(element, (list, tuple)):
       return element
     return kind.__element_class__(element)
@@ -701,6 +703,7 @@ class QList(CuteMixin, metaclass=MetaCute):
       The element is not of what the specialization holds.
     """
     ritual = self._getMadeSpecialization().__list_rituals__['add']
-    #  A list made here of a list of Python is kept until Qt copied it.
+    #  What is made here, as of a list of Python, is kept until Qt
+    #  copied it.
     element = self._fitElement(element)
     self.uglySide.call(ritual, self._handOver(element))

@@ -9,8 +9,8 @@ QLatin1String binding of the Qt C++
 #  hand on 2026-12-05 (the docstrings of the last four again on
 #  2026-12-12), '_findTokenNeedle', 'arg', 'tokenize', written by hand
 #  on 2026-12-06, and '__init__', '_latin1Of', 'constBegin', 'constData',
-#  'constEnd', 'data', 'latin1', written by hand on 2026-12-14, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'constEnd', 'data', 'latin1', written by hand on 2026-12-14 ('__init__'
+#  again on 2026-12-15), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2831,6 +2831,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         self._valueOf(s),
     ))
     self._getUglySide()
+    #  The C++ object has the address of the bytes alone, so what they are
+    #  in lives as long as this one.
+    self.__kept_bytes__ = (s,)
 
   @overload(QByteArrayView)
   def __init__(self, s: QByteArrayView) -> None:
@@ -2853,6 +2856,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         self._valueOf(s),
     ))
     self._getUglySide()
+    #  The C++ object has the address of the bytes alone, so what they are
+    #  in lives as long as this one.
+    self.__kept_bytes__ = (s,)
 
   @overload(THIS)
   def __init__(self, other: QLatin1String) -> None:

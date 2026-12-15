@@ -182,17 +182,15 @@ class TestStubsByHandG05QtCore(BaseTest):
     buffer = bytearray(32)
     with self.assertRaises(TypeException):
       QMessageAuthenticationCode.hashInto(
-          buffer, [_view(b'm'), b'bytes'], _view(b'k'), sha256)
+          buffer, [_view(b'm'), 'text'], _view(b'k'), sha256)
     with self.assertRaises(TypeException):
       QMessageAuthenticationCode.hashInto(
           buffer, 7, _view(b'k'), sha256)
-    #  One message of another type is refused as the message, not read
-    #  as parts, as 'hash' refuses it.
-    from cutienator.QtCore import QByteArray
-    for message in (b'm', 'm', bytearray(b'm'), QByteArray(b'm')):
-      with self.assertRaises(TypeException):
-        QMessageAuthenticationCode.hashInto(
-            buffer, message, _view(b'k'), sha256)
+    #  A text is refused as the message, not read as parts, as 'hash'
+    #  refuses it.
+    with self.assertRaises(TypeException):
+      QMessageAuthenticationCode.hashInto(
+          buffer, 'm', _view(b'k'), sha256)
     self.assertEqual(bytes(buffer), bytes(32))
 
   #  QFileDevice.map

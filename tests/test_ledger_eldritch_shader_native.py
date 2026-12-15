@@ -577,7 +577,7 @@ class TestLedgerEldritchShaderNative(BaseTest):
     info = QShader.NativeShaderInfo()
     info.flags = 3
     info.extraBufferBindings = {9: 90}
-    for bad in (b'x', 'x', 5, None):
+    for bad in ('x', 5, None):
       with self.assertRaises(TypeException):
         mapping.combinedSamplerName = bad
     for bad in ('4', 1.5, None, QByteArray(b'4')):

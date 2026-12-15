@@ -77,11 +77,11 @@ class TestLedgerByHandQtcore1(BaseTest):
     self.assertEqual(QMetaType.type('CuteLedgerQtcore1Nothing'), 0)
 
   def test_register_normalized_typedef_refused(self) -> None:
-    """Bytes, or no QMetaType, are refused before C++."""
+    """A text, or no QMetaType, is refused before C++."""
     from cutienator.QtCore import QByteArray, QMetaType
     with self.assertRaises(TypeException):
       QMetaType.registerNormalizedTypedef(
-          b'CuteLedgerQtcore1Bytes', QMetaType(QMetaType.Type.Int))
+          'CuteLedgerQtcore1Bytes', QMetaType(QMetaType.Type.Int))
     with self.assertRaises(Exception):
       QMetaType.registerNormalizedTypedef(QByteArray(b'x'), 2)
     self.assertEqual(QMetaType.type('CuteLedgerQtcore1Bytes'), 0)

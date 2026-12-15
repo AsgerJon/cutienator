@@ -4,7 +4,9 @@ QVulkanLayer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost, save
+#  '_setName' and '_setDescription', written by hand on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -149,6 +151,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
     what the member holds is refused with 'TypeException'.
     """
     from ..QtCore import QByteArray
+    from ..cute import BytesLike
+    value = BytesLike.fit(QByteArray, value)
     if not isinstance(value, QByteArray):
       raise TypeException('name', value, QByteArray)
     #  writes the data member QByteArray QVulkanLayer::name
@@ -188,6 +192,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
     but what the member holds is refused with 'TypeException'.
     """
     from ..QtCore import QByteArray
+    from ..cute import BytesLike
+    value = BytesLike.fit(QByteArray, value)
     if not isinstance(value, QByteArray):
       raise TypeException('description', value, QByteArray)
     #  writes the data member QByteArray QVulkanLayer::description

@@ -5,8 +5,9 @@ QCryptographicHash binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcryptographichash.h, Qt 6.12.0. Changes made here are lost,
-#  save '_findHashBuffer', 'hashInto', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save '_findHashBuffer', 'hashInto', written by hand on 2026-12-06 (the
+#  second again on 2026-12-15) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -592,11 +593,17 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     from typing import Iterable
     from worktoy.waitaminute import TypeException
     from . import QByteArrayView
+    from ..cute import BytesLike
+    #  Bytes are one message, not parts of one, though they iterate.
+    whole = BytesLike.fit(QByteArrayView, data)
+    if isinstance(whole, QByteArrayView):
+      return QCryptographicHash.hashInto(buffer, whole, method)
     try:
       iterator = iter(data)
     except TypeError as typeError:
       raise TypeException('data', data, Iterable) from typeError
     items = [*iterator]
+    items = [BytesLike.fit(QByteArrayView, item) for item in items]
     for index, item in enumerate(items):
       if not isinstance(item, QByteArrayView):
         raise TypeException('data[%d]' % index, item, QByteArrayView)

@@ -207,6 +207,6 @@ class TestStubsByHandG04QtCore(BaseTest):
     with self.assertRaises(ValueError):
       QCryptographicHash.hashInto(
         memoryview(bytearray(32))[::2], data, md5)
-    for parts in (5, [b'abc'], [data, 'x']):
+    for parts in (5, ['abc'], [data, 'x']):
       with self.assertRaises(TypeException):
         QCryptographicHash.hashInto(bytearray(16), parts, md5)

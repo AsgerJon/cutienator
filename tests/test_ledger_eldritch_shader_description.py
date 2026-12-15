@@ -836,7 +836,7 @@ class TestLedgerEldritchShaderDescription(BaseTest):
     from cutienator.QtCore import QByteArray, QList
     from cutienator.QtGui import QShaderDescription as D
     wrongs = {
-        'bytes': (b'bytes', 'text', 3, None, QList[int]([1])),
+        'bytes': ('text', 3, None, QList[int]([1])),
         'int': ('1', 1.5, None, QByteArray(b'1')),
         'bool': (1, 0, 'True', None),
         'enum': (3, 'Vec4', None, D.ImageFlag.ReadOnlyImage, 1.0),

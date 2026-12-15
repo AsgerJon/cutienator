@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import BytesLike, CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QByteArray, QList
 
@@ -511,6 +511,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::BlockVariable::name'. Anything but what the member
       holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('name', value, QByteArray)
       #  writes the data member QByteArray
@@ -1007,6 +1008,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::InOutVariable::name'. Anything but what the member
       holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('name', value, QByteArray)
       #  writes the data member QByteArray
@@ -1466,6 +1468,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::UniformBlock::blockName'. Anything but what the
       member holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('blockName', value, QByteArray)
       #  writes the data member QByteArray
@@ -1482,6 +1485,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::UniformBlock::structName'. Anything but what the
       member holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('structName', value, QByteArray)
       #  writes the data member QByteArray
@@ -1813,6 +1817,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::PushConstantBlock::name'. Anything but what the
       member holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('name', value, QByteArray)
       #  writes the data member QByteArray
@@ -2195,6 +2200,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::StorageBlock::blockName'. Anything but what the
       member holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('blockName', value, QByteArray)
       #  writes the data member QByteArray
@@ -2211,6 +2217,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       QShaderDescription::StorageBlock::instanceName'. Anything but what the
       member holds is refused with 'TypeException'.
       """
+      value = BytesLike.fit(QByteArray, value)
       if not isinstance(value, QByteArray):
         raise TypeException('instanceName', value, QByteArray)
       #  writes the data member QByteArray
