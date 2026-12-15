@@ -274,6 +274,7 @@
     "ritual_cute_quick_window_rhi": ["address", "address"],
     "ritual_cute_quick_window_create_texture_from_rhi_texture": [
       "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_cute_quick_window_swap_chain": ["address", "address"]
   }
 }

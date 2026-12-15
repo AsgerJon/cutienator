@@ -53,7 +53,9 @@ class QRhiCommandBuffer(QRhiResource):
   functions it calls to have something drawn, as 'QRhiWidget.initialize'
   and 'QRhiWidget.render', and it is good for the length of that call.
   'QRhi.beginOffscreenFrame()' gives one to draw with no window, good
-  until 'QRhi.endOffscreenFrame()'. Python never removes the C++ object.
+  until 'QRhi.endOffscreenFrame()', and
+  'QRhiSwapChain.currentFrameCommandBuffer()' one to draw into a window,
+  good until 'QRhi.endFrame'. Python never removes the C++ object.
 
   What exists
   -----------
@@ -84,6 +86,13 @@ class QRhiCommandBuffer(QRhiResource):
   - A batch handed to 'resourceUpdate', 'beginPass', 'endPass',
     'beginComputePass' or 'endComputePass' is Qt's from then on: it goes
     back to its QRhi, as after 'QRhiResourceUpdateBatch.release()'.
+  - A batch that reads back what the window shows, by a
+    QRhiReadbackDescription that names no texture, is taken by
+    'swapChain.currentFrameCommandBuffer()' alone, between
+    'QRhi.beginFrame' and 'QRhi.endFrame'. Every other command buffer
+    refuses it with 'ValueError', as Qt reads the swap chain of the frame
+    without looking whether there is one; the batch stays the program's
+    then.
   - The order of the calls is as in C++: 'beginPass', what is drawn,
     'endPass'. Qt does not check it everywhere.
   - 'setVertexInput' takes the buffers as a list of pairs, each a
@@ -134,6 +143,10 @@ class QRhiCommandBuffer(QRhiResource):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute QRhiSwapChain this command buffer is of, where one gave it:
+  #  it is part of that swap chain, and goes with it. None where it was
+  #  given by anything else.
+  __kept_swap_chain__ = None
 
   #  Public Variables
 
@@ -445,6 +458,31 @@ class QRhiCommandBuffer(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _checkRunnable(self, batch: Optional[QRhiResourceUpdateBatch]) -> None:
+    """
+    Refuses a batch that reads back what a window shows where this command
+    buffer draws into none. Qt then reads the swap chain of the frame
+    without looking whether the frame has one, which ends the program.
+
+    Raises
+    ------
+
+    ValueError
+      The batch reads the swap chain of the frame, and this command buffer
+      was not given by 'QRhiSwapChain.currentFrameCommandBuffer()', or no
+      frame is under way. Nothing reaches C++ then.
+    """
+    if batch is None or not batch.__reads_swap_chain__:
+      return
+    swapChain = self.__kept_swap_chain__
+    if swapChain is not None and swapChain.rhi().isRecordingFrame():
+      return
+    info = """This batch reads back what a window shows: a
+    QRhiReadbackDescription in it names no texture. The command buffer of
+    'QRhiSwapChain.currentFrameCommandBuffer()' alone runs it, between
+    'QRhi.beginFrame' and 'QRhi.endFrame'."""
+    raise ValueError(' '.join(info.split()))
+
   @overload(QRhiResourceUpdateBatch)
   def resourceUpdate(self, resourceUpdates: QRhiResourceUpdateBatch) -> None:
     """
@@ -461,6 +499,7 @@ class QRhiCommandBuffer(QRhiResource):
     """
     #  void QRhiCommandBuffer::resourceUpdate(QRhiResourceUpdateBatch
     #      *resourceUpdates)
+    self._checkRunnable(resourceUpdates)
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_resource_update',
         self._addressOf(resourceUpdates),
@@ -520,6 +559,7 @@ class QRhiCommandBuffer(QRhiResource):
     #      &colorClearValue, const QRhiDepthStencilClearValue
     #      &depthStencilClearValue, QRhiResourceUpdateBatch
     #      *resourceUpdates, BeginPassFlags flags)
+    self._checkRunnable(resourceUpdates)
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_begin_pass',
         self._addressOf(rt), self._valueOf(colorClearValue),
@@ -548,6 +588,7 @@ class QRhiCommandBuffer(QRhiResource):
     """
     #  void QRhiCommandBuffer::endPass(QRhiResourceUpdateBatch
     #      *resourceUpdates)
+    self._checkRunnable(resourceUpdates)
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_end_pass',
         self._addressOf(resourceUpdates),
@@ -730,6 +771,7 @@ class QRhiCommandBuffer(QRhiResource):
     """
     #  void QRhiCommandBuffer::beginComputePass(QRhiResourceUpdateBatch
     #      *resourceUpdates, BeginPassFlags flags)
+    self._checkRunnable(resourceUpdates)
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_begin_compute_pass',
         self._addressOf(resourceUpdates), flags.value,
@@ -756,6 +798,7 @@ class QRhiCommandBuffer(QRhiResource):
     """
     #  void QRhiCommandBuffer::endComputePass(QRhiResourceUpdateBatch
     #      *resourceUpdates)
+    self._checkRunnable(resourceUpdates)
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_end_compute_pass',
         self._addressOf(resourceUpdates),

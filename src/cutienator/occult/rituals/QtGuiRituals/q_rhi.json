@@ -74,6 +74,12 @@
     "ritual_cute_rhi_begin_offscreen_frame": [
       "int", "address", "address", "int"
     ],
-    "ritual_cute_rhi_end_offscreen_frame": ["int", "address", "int"]
+    "ritual_cute_rhi_end_offscreen_frame": ["int", "address", "int"],
+    "ritual_cute_rhi_new_swap_chain": ["address", "address"],
+    "ritual_cute_rhi_begin_frame": ["int", "address", "address", "int"],
+    "ritual_cute_rhi_end_frame": ["int", "address", "address", "int"],
+    "ritual_cute_rhi_update_swap_chain_proxy_data": [
+      "address", "int", "address"
+    ]
   }
 }

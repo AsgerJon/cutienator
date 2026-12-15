@@ -1,0 +1,51 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiSwapChain, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_swap_chain_window": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_set_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_swap_chain_proxy_data": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_set_proxy_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_swap_chain_flags": ["int", "address"],
+    "ritual_cute_rhi_swap_chain_set_flags": ["nothing", "address", "int"],
+    "ritual_cute_rhi_swap_chain_format": ["int", "address"],
+    "ritual_cute_rhi_swap_chain_set_format": ["nothing", "address", "int"],
+    "ritual_cute_rhi_swap_chain_depth_stencil": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_set_depth_stencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_swap_chain_sample_count": ["int", "address"],
+    "ritual_cute_rhi_swap_chain_set_sample_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_swap_chain_render_pass_descriptor": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_swap_chain_set_render_pass_descriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_swap_chain_shading_rate_map": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_set_shading_rate_map": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_swap_chain_current_pixel_size": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_surface_pixel_size": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_is_format_supported": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_rhi_swap_chain_command_buffer": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_render_target": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_render_target_of_buffer": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_rhi_swap_chain_new_render_pass": ["address", "address"],
+    "ritual_cute_rhi_swap_chain_create_or_resize": ["bool", "address"],
+    "ritual_cute_rhi_swap_chain_hdr_info": ["address", "address"]
+  }
+}

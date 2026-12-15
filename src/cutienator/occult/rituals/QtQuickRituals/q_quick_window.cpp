@@ -4,11 +4,13 @@
 //  ritual_cute_quick_window_create_texture_from_rhi_texture added, for
 //  QQuickWindow.rhi and QQuickWindow.createTextureFromRhiTexture, which give
 //  a QRhi and take a QRhiTexture, eldritch classes. Kept as it is when
-//  RitualGenerator writes the file again. Edited by hand on 2026-12-08 (Qt's
-//  public API alone): the Cute++ class no longer overrides surfaceHandle,
-//  which the class overrides privately and which gives a type of Qt's
-//  platform plugins (QPlatformSurface); its key and typedef went with it,
-//  and its slot stays, unused.
+//  RitualGenerator writes the file again. Edited by hand on 2026-12-15:
+//  ritual_cute_quick_window_swap_chain added, for QQuickWindow.swapChain,
+//  which gives a QRhiSwapChain, an eldritch class. Edited by hand on
+//  2026-12-08 (Qt's public API alone): the Cute++ class no longer overrides
+//  surfaceHandle, which the class overrides privately and which gives a type
+//  of Qt's platform plugins (QPlatformSurface); its key and typedef went
+//  with it, and its slot stays, unused.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtGui/qtguiglobal.h>
@@ -1630,4 +1632,13 @@ QSGTexture *ritual_cute_quick_window_create_texture_from_rhi_texture(
   return self->createTextureFromRhiTexture(
       texture,
       QFlags<QQuickWindow::CreateTextureOption>::fromInt(options));
+}
+
+//  QRhiSwapChain *QQuickWindow::swapChain() const
+//  Added by hand on 2026-12-15: QRhiSwapChain is an eldritch class, which
+//  Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain *ritual_cute_quick_window_swap_chain(
+    const QQuickWindow *self) {
+  return self->swapChain();
 }

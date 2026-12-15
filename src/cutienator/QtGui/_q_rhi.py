@@ -17,7 +17,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
+from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QByteArray, QSize
 from . import QRhiBuffer, QRhiRenderBuffer, QRhiSampler, QRhiTexture
@@ -29,7 +29,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QList, QThread
   from . import QMatrix4x4, QRhiCommandBuffer, QRhiGraphicsPipeline
   from . import QRhiResourceUpdateBatch, QRhiShaderResourceBindings
-  from . import QRhiShadingRateMap
+  from . import QRhiShadingRateMap, QRhiSwapChainProxyData
+
+#  The cute classes this file names and is not built on. Each is brought
+#  in by the program that uses it, and a signature naming it waits until
+#  then; see 'WAIT'.
+QRhiSwapChain = WAIT['QRhiSwapChain']
+QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object.
@@ -55,8 +61,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   'create' (the Null backend), 'backend', 'backendName', 'thread',
   'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
   'newSampler', 'newShaderResourceBindings', 'newGraphicsPipeline',
-  'newShadingRateMap', 'newTextureRenderTarget',
-  'nextResourceUpdateBatch', 'beginOffscreenFrame', 'endOffscreenFrame',
+  'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain',
+  'nextResourceUpdateBatch', 'beginFrame', 'endFrame',
+  'beginOffscreenFrame', 'endOffscreenFrame',
   'isRecordingFrame', 'currentFrameSlot', 'finish',
   'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
   'ubufAligned', 'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
@@ -64,11 +71,12 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
   'makeThreadLocalNativeContextCurrent', 'releaseCachedResources',
   'isDeviceLost', 'pipelineCacheData', 'setPipelineCacheData',
-  'addCleanupCallback', 'removeCleanupCallback', the constant
-  'MAX_MIP_LEVELS', and the enums 'Implementation', 'Flag',
-  'FrameOpResult', 'Feature', 'BeginFrameFlag', 'EndFrameFlag' and
-  'ResourceLimit'. With 'beginOffscreenFrame' a program draws into a
-  texture with no window at all; see 'QRhiTextureRenderTarget'.
+  'updateSwapChainProxyData', 'addCleanupCallback',
+  'removeCleanupCallback', the constant 'MAX_MIP_LEVELS', and the enums
+  'Implementation', 'Flag', 'FrameOpResult', 'Feature', 'BeginFrameFlag',
+  'EndFrameFlag' and 'ResourceLimit'. With 'beginFrame' a program draws
+  into a window, see 'QRhiSwapChain'; with 'beginOffscreenFrame' into a
+  texture with no window at all, see 'QRhiTextureRenderTarget'.
 
   What is left out, and why
   -------------------------
@@ -76,11 +84,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   - 'create' for the backends that draw, 'probe' and 'enumerateAdapters':
     each takes the parameters of its backend, as QRhiGles2InitParams,
     classes cutienator does not have yet.
-  - 'newComputePipeline', 'newSwapChain', 'beginFrame', 'endFrame',
-    'driverInfo', 'statistics', 'nativeHandles', 'setQueueSubmitParams'
-    and 'updateSwapChainProxyData': each gives or takes a class of Qt's
+  - 'newComputePipeline', 'driverInfo', 'statistics', 'nativeHandles'
+    and 'setQueueSubmitParams': each gives or takes a class of Qt's
     rendering layer cutienator does not have yet, as QRhiComputePipeline
-    and QRhiSwapChain.
+    and QRhiNativeHandles.
   """
 
   class Implementation(CuteNum):
@@ -847,6 +854,28 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     target.__kept_rhi__ = self
     return target
 
+  def newSwapChain(self) -> QRhiSwapChain:
+    """
+    Calls Qt's 'QRhiSwapChain *QRhi::newSwapChain()': what a program draws
+    into a window by. It has no window and no pictures yet; see
+    'QRhiSwapChain' for what it takes before its 'createOrResize()'.
+
+    Returns
+    -------
+
+    QRhiSwapChain
+      A new cute QRhiSwapChain around the swap chain Qt made. As in C++,
+      the program says when it goes, with 'deleteLater()', and before its
+      window does. It holds this cute QRhi, so a QRhi Python made outlives
+      it.
+    """
+    #  QRhiSwapChain *QRhi::newSwapChain()
+    address = self.uglySide.call('ritual_cute_rhi_new_swap_chain')
+    from . import QRhiSwapChain
+    swapChain = QRhiSwapChain._cuteAnew(address)
+    swapChain.__kept_rhi__ = self
+    return swapChain
+
   def _keptTexture(self, address: int) -> QRhiTexture:
     """Gives the new cute QRhiTexture around a texture this QRhi made,
     holding this cute QRhi for as long as it lives."""
@@ -874,7 +903,90 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  Qt hands the same few batches out again and again. What this one was
     #  asked to read back before was run, and is none of its new use.
     batch.__asked_readbacks__ = ()
+    batch.__reads_swap_chain__ = False
     return batch
+
+  @overload(QRhiSwapChain)
+  @overload(QRhiSwapChain, BeginFrameFlags)
+  def beginFrame(
+      self,
+      swapChain: QRhiSwapChain,
+      flags: Optional[BeginFrameFlags] = None,
+  ) -> FrameOpResult:
+    """
+    Calls Qt's 'FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
+    BeginFrameFlags flags)': begins the next picture of a window. What is
+    drawn is written into 'swapChain.currentFrameCommandBuffer()', pass by
+    pass, and 'endFrame(swapChain)' hands it to the graphics card and shows
+    it.
+
+    Parameters
+    ----------
+
+    swapChain : QRhiSwapChain
+      Passed on as the address of its C++ object. Its 'createOrResize()'
+      has to have answered True. None is refused, with
+      'DispatchException'.
+
+    flags : BeginFrameFlags
+      Passed on as its number. May be left out, as in Qt: no flag then.
+      Qt has none so far.
+
+    Returns
+    -------
+
+    FrameOpResult
+      'FrameOpSuccess' where the frame was begun.
+      'FrameOpSwapChainOutOfDate' where the window has changed: the
+      program calls 'swapChain.createOrResize()' and begins again.
+      'FrameOpDeviceLost' where the graphics card is gone: all the QRhi
+      made, and the QRhi, are made anew. Inside a frame that is still open
+      Qt warns and goes on with that frame, and says 'FrameOpSuccess'.
+    """
+    #  FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
+    #      BeginFrameFlags flags)
+    return QRhi.FrameOpResult(self.uglySide.call(
+        'ritual_cute_rhi_begin_frame', self._addressOf(swapChain),
+        0 if flags is None else flags.value))
+
+  @overload(QRhiSwapChain)
+  @overload(QRhiSwapChain, EndFrameFlags)
+  def endFrame(
+      self,
+      swapChain: QRhiSwapChain,
+      flags: Optional[EndFrameFlags] = None,
+  ) -> FrameOpResult:
+    """
+    Calls Qt's 'FrameOpResult QRhi::endFrame(QRhiSwapChain *swapChain,
+    EndFrameFlags flags)': ends the frame 'beginFrame(swapChain)' began,
+    hands it to the graphics card and has the window show it. Qt does not
+    wait: what the frame was to read back is written some frames later; see
+    'QRhiReadbackResult'. What was to go by 'deleteLater()' within the
+    frame goes now.
+
+    Parameters
+    ----------
+
+    swapChain : QRhiSwapChain
+      Passed on as the address of its C++ object: the one the frame was
+      begun with. None is refused, with 'DispatchException'.
+
+    flags : EndFrameFlags
+      Passed on as its number: 'EndFrameFlag.SkipPresent' has the window
+      go on showing what it shows. May be left out, as in Qt: no flag
+      then.
+
+    Returns
+    -------
+
+    FrameOpResult
+      As of 'beginFrame'.
+    """
+    #  FrameOpResult QRhi::endFrame(QRhiSwapChain *swapChain, EndFrameFlags
+    #      flags)
+    return QRhi.FrameOpResult(self.uglySide.call(
+        'ritual_cute_rhi_end_frame', self._addressOf(swapChain),
+        0 if flags is None else flags.value))
 
   @overload()
   @overload(BeginFrameFlags)
@@ -918,6 +1030,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     cb = QRhiCommandBuffer._cuteAt(place.value)
     if cb is not None:
       cb.__kept_rhi__ = self
+      #  A frame with no window: it is the command buffer of no swap chain,
+      #  wherever one was before.
+      cb.__kept_swap_chain__ = None
     return result, cb
 
   @overload()
@@ -1034,6 +1149,45 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         'ritual_cute_rhi_supported_shading_rates', sampleCount)
     from ..QtCore import QList
     return QList[QSize]._cuteOwning(address)
+
+  @staticmethod
+  @overload(Implementation, QWindow)
+  def updateSwapChainProxyData(
+      impl: Implementation,
+      window: QWindow,
+  ) -> QRhiSwapChainProxyData:
+    """
+    Calls Qt's 'static QRhiSwapChainProxyData
+    QRhi::updateSwapChainProxyData(Implementation impl, QWindow *window)':
+    asks the window, on the main thread, what a swap chain used on another
+    thread needs of it and may not ask there.
+    'swapChain.setProxyData(data)' takes it. A program that draws on the
+    main thread needs none.
+
+    Parameters
+    ----------
+
+    impl : Implementation
+      The backend of the QRhi, 'rhi.backend()', passed on as its number.
+
+    window : QWindow
+      Passed on as the address of its C++ object. None is refused, with
+      'DispatchException'.
+
+    Returns
+    -------
+
+    QRhiSwapChainProxyData
+      A new cute QRhiSwapChainProxyData around the copy Qt gave back, which
+      holds something with Metal alone. Python owns it.
+    """
+    #  static QRhiSwapChainProxyData QRhi::updateSwapChainProxyData(
+    #      Implementation impl, QWindow *window)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_update_swap_chain_proxy_data',
+        impl.value, CuteMixin._addressOf(window))
+    from . import QRhiSwapChainProxyData
+    return QRhiSwapChainProxyData._cuteOwning(address)
 
   def makeThreadLocalNativeContextCurrent(self) -> bool:
     """Calls Qt's 'bool QRhi::makeThreadLocalNativeContextCurrent()'."""

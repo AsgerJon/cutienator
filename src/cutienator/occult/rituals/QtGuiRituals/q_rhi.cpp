@@ -386,3 +386,41 @@ int ritual_cute_rhi_end_offscreen_frame(QRhi *self, int flags) {
   return static_cast<int>(self->endOffscreenFrame(
       QRhi::EndFrameFlags::fromInt(flags)));
 }
+
+//  QRhiSwapChain *QRhi::newSwapChain()
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain *ritual_cute_rhi_new_swap_chain(QRhi *self) {
+  return self->newSwapChain();
+}
+
+//  FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain, BeginFrameFlags
+//      flags)
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_begin_frame(
+    QRhi *self,
+    QRhiSwapChain *swapChain,
+    int flags) {
+  return static_cast<int>(self->beginFrame(
+      swapChain, QRhi::BeginFrameFlags::fromInt(flags)));
+}
+
+//  FrameOpResult QRhi::endFrame(QRhiSwapChain *swapChain, EndFrameFlags
+//      flags)
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_end_frame(
+    QRhi *self,
+    QRhiSwapChain *swapChain,
+    int flags) {
+  return static_cast<int>(self->endFrame(
+      swapChain, QRhi::EndFrameFlags::fromInt(flags)));
+}
+
+//  static QRhiSwapChainProxyData QRhi::updateSwapChainProxyData(
+//      Implementation impl, QWindow *window)
+extern "C" Q_DECL_EXPORT
+QRhiSwapChainProxyData *ritual_cute_rhi_update_swap_chain_proxy_data(
+    int impl,
+    QWindow *window) {
+  return new QRhiSwapChainProxyData(QRhi::updateSwapChainProxyData(
+      static_cast<QRhi::Implementation>(impl), window));
+}

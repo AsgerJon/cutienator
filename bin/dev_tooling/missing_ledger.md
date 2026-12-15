@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 51 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 55 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 04:03 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 04:32 on
+2026-12-15 the four classes with which a program draws into a window
+written, under P95, with 'beginFrame' and 'endFrame' of QRhi, no
+count changed; at about 04:03 on
 2026-12-15 the seven classes with which a program draws into a
 texture without a window written, under P95, with
 'beginOffscreenFrame' of QRhi, no count changed; at about 03:11 on
@@ -695,13 +698,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'msaaColorBuffer' and 'depthStencilBuffer' of QRhiWidget and
   QQuickRhiItemRenderer (see the Log). A program draws into a texture
   with no window and no Qt Quick.
+  Written 2026-12-15, at about 04:32: QRhiSwapChain and
+  QRhiSwapChainRenderTarget, the structs QRhiSwapChainHdrInfo and
+  QRhiSwapChainProxyData, 'newSwapChain', 'beginFrame', 'endFrame'
+  and 'updateSwapChainProxyData' of QRhi, and 'swapChain' of
+  QQuickWindow (see the Log). A program draws into a window, and
+  reads back what the window shows.
   Not there yet, known so far:
-  QRhiSwapChain, with 'beginFrame' and 'endFrame' of QRhi and
-  'QQuickWindow.swapChain' (and then the refusal of a
-  QRhiReadbackDescription without a texture in
-  'QRhiResourceUpdateBatch._checkReadable' goes, as that stands for
-  the swap chain of the frame); QRhiComputePipeline,
-  QRhiNativeHandles; QRhiDriverInfo and QRhiStats;
+  QRhiComputePipeline, QRhiNativeHandles; QRhiDriverInfo and
+  QRhiStats;
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
   2026-12-14 searching Qt's headers for QShaderVersion and
   QShaderDescription: a class a program makes, which bakes a QShader
@@ -1216,6 +1221,55 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 04:32, on his "carry on" after a compaction: a
+  program draws into a window: 'swapChain = rhi.newSwapChain()',
+  'swapChain.setWindow(window)', 'createOrResize()', and for each
+  picture 'rhi.beginFrame(swapChain)', a pass into
+  'swapChain.currentFrameRenderTarget()', 'rhi.endFrame(swapChain)'.
+  Written by hand, each with every function Qt's class has: the
+  eldritch classes QRhiSwapChain (with 'Flag', 'Format' and
+  'StereoTargetBuffer' inside) and QRhiSwapChainRenderTarget; the
+  structs QRhiSwapChainHdrInfo (with 'LimitsType' and
+  'LuminanceBehavior' inside) and QRhiSwapChainProxyData;
+  'newSwapChain', 'beginFrame', 'endFrame' and
+  'updateSwapChainProxyData' of QRhi; 'swapChain' of QQuickWindow. 49
+  rituals: 48 in QtGui, 1 in QtQuick.
+  A QRhiReadbackDescription without a texture, refused by
+  'readBackTexture' until now, is taken: it reads back what the window
+  shows. What is refused, with ValueError, is running such a batch on
+  a command buffer other than 'swapChain.currentFrameCommandBuffer()',
+  or outside a frame: Qt reads the swap chain of the frame without
+  looking (tried without the refusal, each in a program of its own: 6
+  of 6 ended the program). 'beginFrame' and 'endFrame' refuse None,
+  with DispatchException (None in 'endFrame': 3 of 3). A batch Qt
+  hands to a function of the program, which Qt runs itself, refuses
+  such a description as before.
+  Other than in C++: 'currentFrameRenderTarget()' gives a
+  QRhiSwapChainRenderTarget, where C++ casts. 'limits' of
+  QRhiSwapChainHdrInfo, the first union here, is read alone and gives
+  None for the pair of numbers 'limitsType' does not name, where C++
+  gives the bytes of the other pair. As in C++: the swap chain keeps
+  neither its window nor its buffers alive. 16 by_hand lines.
+  `tests/test_ledger_eldritch_swap_chain.py` (20 tests): among them
+  the examples in the three docstrings run as they stand, a pipeline
+  made with the descriptor of a swap chain, and a window of Qt Quick
+  that is shown on Qt's 'offscreen' platform and read back within its
+  own frame: such a window has a swap chain without a graphics card,
+  which was not known here before.
+  Checked on his PC, one core: Summon of QtGui and QtQuick OK (362
+  ritual files, 49 rituals more, none fewer); keep check "same text
+  True" for the nine class files; the suite,
+  203 of 203 test files pass (54 skip something), 6m03s;
+  the five example checks. Not checked: a graphics card, and so a
+  window that has changed ('FrameOpSwapChainOutOfDate'), what is
+  drawn (the Null backend draws nothing and reads zeros back), two
+  eyes, a screen brighter than plain white and the proxy data of
+  Metal; macOS and Windows.
+  Known and left as it is: with OpenGL and Vulkan Qt reads the window
+  of a swap chain without looking whether one is set, in
+  'createOrResize' and 'surfacePixelSize' (read in Qt's source, not
+  run: the Null backend needs no window). The docstring says so.
 
 - 2026-12-15, at about 04:03, on his "carry on" after a compaction: a
   program draws into a texture of its own with no window and no Qt

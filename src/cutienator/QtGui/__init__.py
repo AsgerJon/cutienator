@@ -108,6 +108,10 @@ __all__ = (
     'QRhiColorAttachment',
     'QRhiTextureRenderTargetDescription',
     'QRhiTextureRenderTarget',
+    'QRhiSwapChainHdrInfo',
+    'QRhiSwapChainProxyData',
+    'QRhiSwapChainRenderTarget',
+    'QRhiSwapChain',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -369,6 +373,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_texture_render_target_description import (
       QRhiTextureRenderTargetDescription)
   from ._q_rhi_texture_render_target import QRhiTextureRenderTarget
+  from ._q_rhi_swap_chain_hdr_info import QRhiSwapChainHdrInfo
+  from ._q_rhi_swap_chain_proxy_data import QRhiSwapChainProxyData
+  from ._q_rhi_swap_chain_render_target import QRhiSwapChainRenderTarget
+  from ._q_rhi_swap_chain import QRhiSwapChain
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -635,6 +643,10 @@ else:
       'QRhiTextureRenderTargetDescription':
           '_q_rhi_texture_render_target_description',
       'QRhiTextureRenderTarget': '_q_rhi_texture_render_target',
+      'QRhiSwapChainHdrInfo': '_q_rhi_swap_chain_hdr_info',
+      'QRhiSwapChainProxyData': '_q_rhi_swap_chain_proxy_data',
+      'QRhiSwapChainRenderTarget': '_q_rhi_swap_chain_render_target',
+      'QRhiSwapChain': '_q_rhi_swap_chain',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

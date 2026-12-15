@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiSwapChainProxyData, a struct of data members; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_proxy_data_new": ["address"],
+    "ritual_cute_rhi_proxy_data_copy": ["address", "address"],
+    "ritual_cute_rhi_proxy_data_drop": ["nothing", "address"],
+    "ritual_cute_rhi_proxy_data_reserved_at": ["address", "address", "int"],
+    "ritual_cute_rhi_proxy_data_set_reserved_at": [
+      "nothing", "address", "int", "address"
+    ]
+  }
+}

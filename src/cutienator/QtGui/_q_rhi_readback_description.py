@@ -51,9 +51,10 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
 
   - The texture is one made with 'QRhiTexture.Flag.UsedAsTransferSource',
     and no multisample texture: Qt reads no other back.
-  - One without a texture stands for what the window shows, the swap chain
-    of the frame. 'readBackTexture' refuses it, as cutienator has no
-    QRhiSwapChain yet.
+  - One without a texture stands for the picture of the window being
+    drawn. Its batch is handed to 'swapChain.currentFrameCommandBuffer()',
+    of a QRhiSwapChain with the flag 'UsedAsTransferSource'; every other
+    command buffer refuses it.
   - Qt has no '==' for the class: two cute objects are equal when they
     are the same object.
   """

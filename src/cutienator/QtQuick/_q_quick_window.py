@@ -5,8 +5,9 @@ QQuickWindow binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost, save 'rhi',
-#  'createTextureFromRhiTexture', written by hand on 2026-12-14, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'createTextureFromRhiTexture', 'swapChain', written by hand on 2026-12-14,
+#  the last one on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QAccessibleInterface, QCloseEvent, QColor, QExposeEvent
   from ..QtGui import QFocusEvent, QHideEvent, QImage, QKeyEvent, QMouseEvent
   from ..QtGui import QResizeEvent, QShowEvent, QTabletEvent, QWheelEvent
-  from ..QtGui import QRhi, QRhiTexture
+  from ..QtGui import QRhi, QRhiSwapChain, QRhiTexture
   from ..QtQml import QQmlIncubationController
   from . import QQuickGraphicsConfiguration, QQuickGraphicsDevice, QQuickItem
   from . import QQuickRenderControl, QQuickRenderTarget, QSGImageNode
@@ -103,7 +104,8 @@ class QQuickWindow(QWindow):
 
   Written by hand on 2026-12-14, beside those: 'rhi', which gives the QRhi
   the window draws with, and 'createTextureFromRhiTexture', which takes a
-  QRhiTexture. Both are eldritch classes of Qt's rendering layer.
+  QRhiTexture; on 2026-12-15 'swapChain', which gives a QRhiSwapChain. The
+  three are eldritch classes of Qt's rendering layer.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,7 +122,7 @@ class QQuickWindow(QWindow):
   What has no ritual
   ------------------
 
-  17 of the 104 functions Qt declares: 15 not a gap; 2 forbidden.
+  16 of the 104 functions Qt declares: 14 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -976,6 +978,28 @@ class QQuickWindow(QWindow):
     address = self.uglySide.call('ritual_cute_quick_window_rhi')
     from ..QtGui import QRhi
     return QRhi._cuteAt(address)
+
+  def swapChain(self) -> Optional[QRhiSwapChain]:
+    """
+    Calls Qt's 'QRhiSwapChain *QQuickWindow::swapChain() const'. Written by
+    hand on 2026-12-15: QRhiSwapChain is an eldritch class, which Qt hands
+    out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#swapChain
+
+    Returns
+    -------
+
+    Optional[QRhiSwapChain]
+      The cute QRhiSwapChain standing for the one Qt Quick draws the
+      window with, or None where there is none: before the window was
+      shown, where it draws by software, and always with a
+      QQuickRenderControl. Qt owns it, and begins and ends its frames.
+    """
+    #  QRhiSwapChain *QQuickWindow::swapChain() const
+    address = self.uglySide.call('ritual_cute_quick_window_swap_chain')
+    from ..QtGui import QRhiSwapChain
+    return QRhiSwapChain._cuteAt(address)
 
   @overload(WAIT['QRhiTexture'])
   @overload(WAIT['QRhiTexture'], CreateTextureOptions)

@@ -1,0 +1,31 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiSwapChainHdrInfo, a struct of data members; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_hdr_info_new": ["address"],
+    "ritual_cute_rhi_hdr_info_copy": ["address", "address"],
+    "ritual_cute_rhi_hdr_info_drop": ["nothing", "address"],
+    "ritual_cute_rhi_hdr_info_limits_type": ["int", "address"],
+    "ritual_cute_rhi_hdr_info_set_limits_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_hdr_info_min_luminance": ["float", "address"],
+    "ritual_cute_rhi_hdr_info_max_luminance": ["float", "address"],
+    "ritual_cute_rhi_hdr_info_max_color_component_value": [
+      "float", "address"
+    ],
+    "ritual_cute_rhi_hdr_info_max_potential_color_component_value": [
+      "float", "address"
+    ],
+    "ritual_cute_rhi_hdr_info_luminance_behavior": ["int", "address"],
+    "ritual_cute_rhi_hdr_info_set_luminance_behavior": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_hdr_info_sdr_white_level": ["float", "address"],
+    "ritual_cute_rhi_hdr_info_set_sdr_white_level": [
+      "nothing", "address", "float"
+    ]
+  }
+}

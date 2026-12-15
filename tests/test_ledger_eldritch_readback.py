@@ -500,11 +500,13 @@ class TestLedgerEldritchReadback(BaseTest):
     self.assertEqual(found[1], (4, 2, bytes((1, 2, 3, 255)) * 8))
 
   def test_what_would_end_the_program_is_refused(self) -> None:
-    """A description without a texture is refused, and so is a part of a
-    level of an RGBA8 texture of the Null backend, which writes past the
-    end of 'data' there; the whole of the level given as a rect is taken,
-    and so is a part of a texture of another format. What is refused is
-    held by nobody."""
+    """A description without a texture reads what a window shows, and the
+    command buffer of a frame without one refuses its batch; see
+    'test_ledger_eldritch_swap_chain.py'. A part of a level of an RGBA8
+    texture of the Null backend, which writes past the end of 'data'
+    there, is refused at once; the whole of the level given as a rect is
+    taken, and so is a part of a texture of another format. What is
+    refused at once is held by nobody."""
     from worktoy.waitaminute.dispatch import DispatchException
     from cutienator.QtCore import QRect, QSize
     from cutienator.QtGui import QRhiReadbackDescription
@@ -515,9 +517,12 @@ class TestLedgerEldritchReadback(BaseTest):
       texture = self._createTexture(rhi, 4, 3)
       result = QRhiReadbackResult()
       batch = rhi.nextResourceUpdateBatch()
+      batch.readBackTexture(QRhiReadbackDescription(), result)
       with self.assertRaises(ValueError) as raised:
-        batch.readBackTexture(QRhiReadbackDescription(), result)
+        cb.resourceUpdate(batch)
       self.assertIn('QRhiSwapChain', str(raised.exception))
+      batch.release()
+      batch = rhi.nextResourceUpdateBatch()
       desc = QRhiReadbackDescription(texture)
       for rect in (QRect(0, 0, 2, 2), QRect(1, 0, 4, 3), QRect(0, 0, 4, 2),
                    QRect(0, 0, 5, 3)):

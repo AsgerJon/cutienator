@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigil of the ritual of",
+    "QRhiSwapChainRenderTarget, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_swap_chain_target_swap_chain": ["address", "address"]
+  }
+}

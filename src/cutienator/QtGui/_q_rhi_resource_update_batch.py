@@ -93,6 +93,12 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   #  The numbers under which the results this batch reads into are held,
   #  until Qt has written there; see '_holdResult'.
   __asked_readbacks__ = ()
+  #  Whether this batch reads back what a window shows, which only a frame
+  #  of a swap chain can run; see 'QRhiCommandBuffer._checkRunnable'.
+  __reads_swap_chain__ = False
+  #  The cute QRhi that 'nextResourceUpdateBatch' was called on for this
+  #  batch, or None where Qt handed the batch to a function of the program.
+  __kept_rhi__ = None
 
   #  Public Variables
 
@@ -151,6 +157,7 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     #  void QRhiResourceUpdateBatch::release()
     self.uglySide.call('ritual_cute_rhi_batch_release')
     self._dropResults(*self.__asked_readbacks__)
+    self.__reads_swap_chain__ = False
 
   @overload(THIS)
   def merge(self, other: QRhiResourceUpdateBatch) -> None:
@@ -159,6 +166,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     batch does what 'other' was to do as well. 'other' still holds it, and
     is most often given back with 'release()' then."""
     #  void QRhiResourceUpdateBatch::merge(QRhiResourceUpdateBatch *other)
+    if other.__reads_swap_chain__:
+      self._checkOwn()
     held = [self._holdResult(one) for one in other._getAskedResults()]
     try:
       self.uglySide.call(
@@ -167,6 +176,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
       #  No ritual here: Qt took nothing over.
       self._dropResults(*held)
       raise
+    if other.__reads_swap_chain__:
+      self.__reads_swap_chain__ = True
 
   @staticmethod
   def _memoryWithin(name: str, data: Any) -> Tuple[int, Any, int]:
@@ -610,7 +621,11 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
 
     rb : QRhiReadbackDescription
       Passed on as a value: Qt copies the C++ object, which stays Python's
-      own.
+      own. One that names no texture stands for the picture of the window
+      being drawn: the batch is then handed to the command buffer of a swap
+      chain, 'swapChain.currentFrameCommandBuffer()', which has the flag
+      'QRhiSwapChain.Flag.UsedAsTransferSource'. Every other command buffer
+      refuses the batch, with 'ValueError'.
 
     result : QRhiReadbackResult
       Passed on as the address of its C++ object, which stays Python's own.
@@ -620,16 +635,39 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      'rb' names no texture, or names a part of a level where Qt's Null
-      backend would write past the end of 'result.data'; see
-      '_checkReadable'.
+      'rb' names a part of a level where Qt's Null backend would write past
+      the end of 'result.data'; see '_checkReadable'. Or it names no
+      texture, and Qt handed this batch to the program; see '_checkOwn'.
     """
     #  void QRhiResourceUpdateBatch::readBackTexture(const
     #      QRhiReadbackDescription &rb, QRhiReadbackResult *result)
     self._checkReadable(rb)
+    if rb.texture() is None:
+      self._checkOwn()
     self._readInto(
         result, 'ritual_cute_rhi_batch_read_back_texture',
         self._valueOf(rb))
+    if rb.texture() is None:
+      self.__reads_swap_chain__ = True
+
+  def _checkOwn(self) -> None:
+    """
+    Refuses to read a window back by a batch Qt handed to a function of the
+    program, as 'QSGTexture.commitTextureOperations': Qt runs that one
+    itself, in a frame that may have no window, and then ends the program.
+
+    Raises
+    ------
+
+    ValueError
+      The batch is none 'QRhi.nextResourceUpdateBatch()' gave.
+    """
+    if self.__kept_rhi__ is None:
+      info = """A QRhiReadbackDescription that names no texture reads back
+      what a window shows, and is for a batch of the program's own, from
+      'QRhi.nextResourceUpdateBatch()'. Qt handed this one over and runs it
+      itself, in a frame that may have no window."""
+      raise ValueError(' '.join(info.split()))
 
   @staticmethod
   def _checkReadable(rb: QRhiReadbackDescription) -> None:
@@ -640,19 +678,14 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      There is no texture: Qt then reads the swap chain of the frame,
-      without looking whether the frame has one, and cutienator has no
-      QRhiSwapChain yet. Or the texture is an RGBA8 one of Qt's Null
-      backend, which draws nothing and is there for tests, and not the whole
-      of the level is asked for: that backend makes room for the pixels of
-      the rect and writes every row of the level there.
+      The texture is an RGBA8 one of Qt's Null backend, which draws nothing
+      and is there for tests, and not the whole of the level is asked for:
+      that backend makes room for the pixels of the rect and writes every
+      row of the level there.
     """
     texture = rb.texture()
     if texture is None:
-      info = """QRhiResourceUpdateBatch.readBackTexture takes a description
-      that names a texture. One without stands for the swap chain of the
-      frame, and cutienator has no QRhiSwapChain yet."""
-      raise ValueError(' '.join(info.split()))
+      return
     rect, rhi = rb.rect(), texture.rhi()
     if not rect.isValid() or rhi.backend() != rhi.Implementation.Null:
       return
