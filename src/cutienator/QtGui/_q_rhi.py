@@ -27,9 +27,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Iterator, Optional, Tuple
 
   from ..QtCore import QList, QThread
-  from . import QMatrix4x4, QRhiCommandBuffer, QRhiGraphicsPipeline
+  from . import QMatrix4x4, QRhiCommandBuffer, QRhiComputePipeline
+  from . import QRhiDriverInfo, QRhiGraphicsPipeline
   from . import QRhiResourceUpdateBatch, QRhiShaderResourceBindings
-  from . import QRhiShadingRateMap, QRhiSwapChainProxyData
+  from . import QRhiShadingRateMap, QRhiStats, QRhiSwapChainProxyData
 
 #  The cute classes this file names and is not built on. Each is brought
 #  in by the program that uses it, and a signature naming it waits until
@@ -58,9 +59,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  'create' (the Null backend), 'backend', 'backendName', 'thread',
+  'create' (the Null backend), 'backend', 'backendName', 'driverInfo',
+  'statistics', 'thread',
   'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
   'newSampler', 'newShaderResourceBindings', 'newGraphicsPipeline',
+  'newComputePipeline',
   'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain',
   'nextResourceUpdateBatch', 'beginFrame', 'endFrame',
   'beginOffscreenFrame', 'endOffscreenFrame',
@@ -76,7 +79,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   'Implementation', 'Flag', 'FrameOpResult', 'Feature', 'BeginFrameFlag',
   'EndFrameFlag' and 'ResourceLimit'. With 'beginFrame' a program draws
   into a window, see 'QRhiSwapChain'; with 'beginOffscreenFrame' into a
-  texture with no window at all, see 'QRhiTextureRenderTarget'.
+  texture with no window at all, see 'QRhiTextureRenderTarget', or has the
+  graphics card calculate, see 'QRhiComputePipeline'.
 
   What is left out, and why
   -------------------------
@@ -84,10 +88,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   - 'create' for the backends that draw, 'probe' and 'enumerateAdapters':
     each takes the parameters of its backend, as QRhiGles2InitParams,
     classes cutienator does not have yet.
-  - 'newComputePipeline', 'driverInfo', 'statistics', 'nativeHandles'
-    and 'setQueueSubmitParams': each gives or takes a class of Qt's
-    rendering layer cutienator does not have yet, as QRhiComputePipeline
-    and QRhiNativeHandles.
+  - 'nativeHandles' and 'setQueueSubmitParams': each gives or takes a
+    QRhiNativeHandles, a class cutienator does not have yet.
   """
 
   class Implementation(CuteNum):
@@ -265,6 +267,41 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     return QRhi.Implementation(self.uglySide.call(
         'ritual_cute_rhi_backend',
     ))
+
+  def driverInfo(self) -> QRhiDriverInfo:
+    """
+    Calls Qt's 'QRhiDriverInfo QRhi::driverInfo() const': which graphics
+    card this QRhi draws with.
+
+    Returns
+    -------
+
+    QRhiDriverInfo
+      A new cute QRhiDriverInfo around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QRhiDriverInfo QRhi::driverInfo() const
+    address = self.uglySide.call('ritual_cute_rhi_get_driver_info')
+    from . import QRhiDriverInfo
+    return QRhiDriverInfo._cuteOwning(address)
+
+  def statistics(self) -> QRhiStats:
+    """
+    Calls Qt's 'QRhiStats QRhi::statistics() const': how long Qt took to
+    make the pipelines of this QRhi, and how much memory its buffers and
+    textures take, where the graphics API tells.
+
+    Returns
+    -------
+
+    QRhiStats
+      A new cute QRhiStats around the copy Qt gave back, as of now. Python
+      owns it.
+    """
+    #  QRhiStats QRhi::statistics() const
+    address = self.uglySide.call('ritual_cute_rhi_statistics')
+    from . import QRhiStats
+    return QRhiStats._cuteOwning(address)
 
   def thread(self) -> Optional[QThread]:
     """
@@ -776,6 +813,29 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_cute_rhi_new_graphics_pipeline')
     from . import QRhiGraphicsPipeline
     pipeline = QRhiGraphicsPipeline._cuteAnew(address)
+    pipeline.__kept_rhi__ = self
+    return pipeline
+
+  def newComputePipeline(self) -> QRhiComputePipeline:
+    """
+    Calls Qt's 'QRhiComputePipeline *QRhi::newComputePipeline()': what has
+    the graphics card calculate and draw nothing. The pipeline holds
+    nothing yet; see 'QRhiComputePipeline' for what it takes before its
+    'create()'. It is of use where 'isFeatureSupported(Feature.Compute)'
+    answers True.
+
+    Returns
+    -------
+
+    QRhiComputePipeline
+      A new cute QRhiComputePipeline around the pipeline Qt made. As in
+      C++, the program says when it goes, with 'deleteLater()'. It holds
+      this cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiComputePipeline *QRhi::newComputePipeline()
+    address = self.uglySide.call('ritual_cute_rhi_new_compute_pipeline')
+    from . import QRhiComputePipeline
+    pipeline = QRhiComputePipeline._cuteAnew(address)
     pipeline.__kept_rhi__ = self
     return pipeline
 

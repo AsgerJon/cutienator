@@ -1,0 +1,23 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiComputePipeline, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_compute_pipeline_flags": ["int", "address"],
+    "ritual_cute_rhi_compute_pipeline_set_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_compute_pipeline_shader_stage": ["address", "address"],
+    "ritual_cute_rhi_compute_pipeline_set_shader_stage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_compute_pipeline_shader_resource_bindings": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_compute_pipeline_set_shader_resource_bindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_compute_pipeline_create": ["bool", "address"]
+  }
+}

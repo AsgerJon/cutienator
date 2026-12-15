@@ -267,3 +267,11 @@ void ritual_cute_rhi_command_buffer_set_shader_resources(
       srb, dynamicOffsetCount,
       dynamicOffsetCount ? pairs.constData() : nullptr);
 }
+
+//  void QRhiCommandBuffer::setComputePipeline(QRhiComputePipeline *ps)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_command_buffer_set_compute_pipeline(
+    QRhiCommandBuffer *self,
+    QRhiComputePipeline *ps) {
+  self->setComputePipeline(ps);
+}

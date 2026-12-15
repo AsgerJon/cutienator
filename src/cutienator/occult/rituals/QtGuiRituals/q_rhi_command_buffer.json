@@ -74,6 +74,9 @@
     ],
     "ritual_cute_rhi_command_buffer_set_shader_resources": [
       "nothing", "address", "address", "int", "address", "address"
+    ],
+    "ritual_cute_rhi_command_buffer_set_compute_pipeline": [
+      "nothing", "address", "address"
     ]
   }
 }

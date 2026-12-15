@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiStats, a struct of data members; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_stats_new": ["address"],
+    "ritual_cute_rhi_stats_copy": ["address", "address"],
+    "ritual_cute_rhi_stats_drop": ["nothing", "address"],
+    "ritual_cute_rhi_stats_total_pipeline_creation_time": [
+      "long long", "address"
+    ],
+    "ritual_cute_rhi_stats_set_total_pipeline_creation_time": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_cute_rhi_stats_block_count": ["unsigned int", "address"],
+    "ritual_cute_rhi_stats_set_block_count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_stats_alloc_count": ["unsigned int", "address"],
+    "ritual_cute_rhi_stats_set_alloc_count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_stats_used_bytes": ["unsigned long long", "address"],
+    "ritual_cute_rhi_stats_set_used_bytes": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_rhi_stats_unused_bytes": ["unsigned long long", "address"],
+    "ritual_cute_rhi_stats_set_unused_bytes": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_rhi_stats_total_usage_bytes": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_stats_set_total_usage_bytes": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

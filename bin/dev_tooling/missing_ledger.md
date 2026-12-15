@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 55 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 58 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 04:32 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 05:08 on
+2026-12-15 three classes written, under P95: QRhiComputePipeline,
+with which the graphics card calculates, QRhiDriverInfo and
+QRhiStats, no count changed; at about 04:32 on
 2026-12-15 the four classes with which a program draws into a window
 written, under P95, with 'beginFrame' and 'endFrame' of QRhi, no
 count changed; at about 04:03 on
@@ -704,9 +707,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   and 'updateSwapChainProxyData' of QRhi, and 'swapChain' of
   QQuickWindow (see the Log). A program draws into a window, and
   reads back what the window shows.
+  Written 2026-12-15, at about 05:08: QRhiComputePipeline, with
+  'newComputePipeline' of QRhi and 'setComputePipeline' of
+  QRhiCommandBuffer, so that a program has the graphics card
+  calculate without drawing; and the structs QRhiDriverInfo and
+  QRhiStats, with 'driverInfo' and 'statistics' of QRhi: which
+  graphics card it is, and how much memory is in use (see the Log).
   Not there yet, known so far:
-  QRhiComputePipeline, QRhiNativeHandles; QRhiDriverInfo and
-  QRhiStats;
+  QRhiNativeHandles, what each graphics API gives of its own, with
+  'nativeHandles' of QRhi, QRhiCommandBuffer and
+  QRhiRenderPassDescriptor and 'setQueueSubmitParams' of QRhi;
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
   2026-12-14 searching Qt's headers for QShaderVersion and
   QShaderDescription: a class a program makes, which bakes a QShader
@@ -1221,6 +1231,53 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 05:08, on his "carry on" after a compaction: the
+  graphics card calculates without drawing: 'pipeline =
+  rhi.newComputePipeline()', a shader, what it reads and writes,
+  'create()', and in a frame 'cb.beginComputePass()',
+  'cb.setComputePipeline(pipeline)', 'cb.setShaderResources()',
+  'cb.dispatch(x, y, z)', 'cb.endComputePass()'. And a program asks
+  Qt which graphics card it has and how much memory is in use.
+  Written by hand, each with every function and data member Qt's
+  class has: the eldritch class QRhiComputePipeline (with 'Flag'
+  inside), the structs QRhiDriverInfo (with 'DeviceType' inside) and
+  QRhiStats; 'newComputePipeline', 'driverInfo' and 'statistics' of
+  QRhi; 'setComputePipeline' of QRhiCommandBuffer. 37 rituals, all in
+  QtGui. As in C++: the pipeline does not keep its bindings alive.
+  'setComputePipeline' refuses None and a QRhiGraphicsPipeline, with
+  DispatchException. 11 by_hand lines.
+  Other than in C++: 'create()' of a compute pipeline refuses, with
+  ValueError, a stage that is no compute shader and a pipeline with no
+  bindings. Tried without the refusal, each in a program of its own: 6
+  of 6 ended the program.
+  `tests/test_ledger_eldritch_compute.py` (15 tests): among them the
+  examples in the three docstrings run as they stand, with a compute
+  shader baked by Qt's 'qsb'.
+  Run for real, for the first time in this work: Qt's platform
+  'minimalegl' on Mesa's software OpenGL, which draws by the
+  processor, with no display and no graphics card
+  (`tmp/keep/eldritch/soft_gl/run_soft_gl.sh`, on his PC alone, not
+  in git). The compute shader doubled its 16 numbers, also with
+  other bindings and with two pipelines in one pass; a triangle
+  drawn into a texture with the classes of 2026-12-14 and of this
+  night came back orange on blue, as its shader says; and a
+  rectangle with a picture on it, drawn by an index buffer within a
+  scissor and half see-through, came back with the five colors that
+  were worked out before. Two of the baked shaders in the tests hold
+  a form for Vulkan alone, so these were baked anew.
+  Checked on his PC, one core: Summon of QtGui OK (301 ritual files,
+  37 rituals more, none fewer); keep check "same text True" for the
+  five class files; the suite,
+  204 of 204 test files pass (54 skip something), 6m12s;
+  the five example checks. Not checked: a graphics card, and so the
+  numbers of the memory in QRhiStats, which Vulkan and Direct 3D 12
+  alone give; macOS and Windows.
+  Known and left as it is, as in C++: 'cb.setShaderResources()' with
+  nothing handed to it ends the program where no pipeline was set in
+  the pass, and so does a pipeline run after its bindings went (3 of
+  3 each). The docstrings say so. A refusal would have to know what
+  Qt itself set in the pass, which Qt does not tell.
 
 - 2026-12-15, at about 04:32, on his "carry on" after a compaction: a
   program draws into a window: 'swapChain = rhi.newSwapChain()',

@@ -80,6 +80,9 @@
     "ritual_cute_rhi_end_frame": ["int", "address", "address", "int"],
     "ritual_cute_rhi_update_swap_chain_proxy_data": [
       "address", "int", "address"
-    ]
+    ],
+    "ritual_cute_rhi_new_compute_pipeline": ["address", "address"],
+    "ritual_cute_rhi_get_driver_info": ["address", "address"],
+    "ritual_cute_rhi_statistics": ["address", "address"]
   }
 }

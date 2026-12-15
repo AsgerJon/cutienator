@@ -28,6 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  then; see 'WAIT'.
 QColor = WAIT['QColor']
 QRhiBuffer = WAIT['QRhiBuffer']
+QRhiComputePipeline = WAIT['QRhiComputePipeline']
 QRhiDepthStencilClearValue = WAIT['QRhiDepthStencilClearValue']
 QRhiGraphicsPipeline = WAIT['QRhiGraphicsPipeline']
 QRhiRenderTarget = WAIT['QRhiRenderTarget']
@@ -66,19 +67,20 @@ class QRhiCommandBuffer(QRhiResource):
   'setShadingRate', 'draw', 'drawIndexed', 'drawIndirect',
   'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd',
   'debugMarkMsg', 'beginComputePass',
-  'endComputePass', 'dispatch', 'beginExternal', 'endExternal' and
+  'endComputePass', 'setComputePipeline', 'dispatch', 'beginExternal',
+  'endExternal' and
   'lastCompletedGpuTime', and the enums 'IndexFormat' and 'BeginPassFlag'.
   With them a program draws shapes: between 'beginPass' and 'endPass',
   'setGraphicsPipeline', 'setShaderResources', 'setViewport',
-  'setVertexInput' and 'draw'.
+  'setVertexInput' and 'draw'. And it has the graphics card calculate:
+  between 'beginComputePass' and 'endComputePass', 'setComputePipeline',
+  'setShaderResources' and 'dispatch'; see 'QRhiComputePipeline'.
 
   What is left out, and why
   -------------------------
 
-  Each takes or gives a class cutienator does not have yet.
-
-  - Qt's 'setComputePipeline': a QRhiComputePipeline.
-  - Qt's 'nativeHandles': a QRhiNativeHandles.
+  - Qt's 'nativeHandles': it gives a QRhiNativeHandles, a class
+    cutienator does not have yet.
 
   What to expect
   --------------
@@ -235,6 +237,28 @@ class QRhiCommandBuffer(QRhiResource):
         self._addressOf(ps),
     )
 
+  @overload(QRhiComputePipeline)
+  def setComputePipeline(self, ps: QRhiComputePipeline) -> None:
+    """
+    Calls Qt's 'void QRhiCommandBuffer::setComputePipeline(
+    QRhiComputePipeline *ps)': the pipeline the 'dispatch' that follows in
+    the pass runs. It belongs between 'beginComputePass' and
+    'endComputePass', before 'setShaderResources', and the 'create()' of
+    'ps' has to have answered True.
+
+    Parameters
+    ----------
+
+    ps : QRhiComputePipeline
+      Passed on as the address of its C++ object. None is refused, with
+      'DispatchException'.
+    """
+    #  void QRhiCommandBuffer::setComputePipeline(QRhiComputePipeline *ps)
+    self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_set_compute_pipeline',
+        self._addressOf(ps),
+    )
+
   @overload()
   @overload(QRhiShaderResourceBindings)
   @overload(NoneType)
@@ -256,8 +280,9 @@ class QRhiCommandBuffer(QRhiResource):
 
     srb : Optional[QRhiShaderResourceBindings]
       Passed on as the address of its C++ object. None is passed on as
-      no object, for which Qt takes the one the pipeline was made with.
-      May be left out, as in Qt: it is then None.
+      no object, for which Qt takes the one the pipeline was made with:
+      a pipeline has to be set in the pass then, as Qt does not look
+      whether one is. May be left out, as in Qt: it is then None.
 
     dynamicOffsets : Optional[List[Tuple[int, int]]]
       An offset for each binding made by

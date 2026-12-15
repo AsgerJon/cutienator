@@ -424,3 +424,23 @@ QRhiSwapChainProxyData *ritual_cute_rhi_update_swap_chain_proxy_data(
   return new QRhiSwapChainProxyData(QRhi::updateSwapChainProxyData(
       static_cast<QRhi::Implementation>(impl), window));
 }
+
+//  QRhiComputePipeline *QRhi::newComputePipeline()
+extern "C" Q_DECL_EXPORT
+QRhiComputePipeline *ritual_cute_rhi_new_compute_pipeline(QRhi *self) {
+  return self->newComputePipeline();
+}
+
+//  QRhiDriverInfo QRhi::driverInfo() const
+//  The name has a 'get' in it, as 'ritual_cute_rhi_driver_info_' begins
+//  those of QRhiDriverInfo itself.
+extern "C" Q_DECL_EXPORT
+QRhiDriverInfo *ritual_cute_rhi_get_driver_info(const QRhi *self) {
+  return new QRhiDriverInfo(self->driverInfo());
+}
+
+//  QRhiStats QRhi::statistics() const
+extern "C" Q_DECL_EXPORT
+QRhiStats *ritual_cute_rhi_statistics(const QRhi *self) {
+  return new QRhiStats(self->statistics());
+}

@@ -112,6 +112,9 @@ __all__ = (
     'QRhiSwapChainProxyData',
     'QRhiSwapChainRenderTarget',
     'QRhiSwapChain',
+    'QRhiComputePipeline',
+    'QRhiDriverInfo',
+    'QRhiStats',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -377,6 +380,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_swap_chain_proxy_data import QRhiSwapChainProxyData
   from ._q_rhi_swap_chain_render_target import QRhiSwapChainRenderTarget
   from ._q_rhi_swap_chain import QRhiSwapChain
+  from ._q_rhi_compute_pipeline import QRhiComputePipeline
+  from ._q_rhi_driver_info import QRhiDriverInfo
+  from ._q_rhi_stats import QRhiStats
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -647,6 +653,9 @@ else:
       'QRhiSwapChainProxyData': '_q_rhi_swap_chain_proxy_data',
       'QRhiSwapChainRenderTarget': '_q_rhi_swap_chain_render_target',
       'QRhiSwapChain': '_q_rhi_swap_chain',
+      'QRhiComputePipeline': '_q_rhi_compute_pipeline',
+      'QRhiDriverInfo': '_q_rhi_driver_info',
+      'QRhiStats': '_q_rhi_stats',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',
