@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qpixmap.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-15: ritual_cute_pixmap_handle and
+//  ritual_cute_pixmap_new added at the end, for QPixmap.handle and the
+//  QPixmap made of what it gives, a QPlatformPixmap, an eldritch class.
 #include <QtGui/qpixmap.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qstring.h>
@@ -720,4 +723,25 @@ QMetaType *ritual_list_meta_type_QPixmap() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QPixmap() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QPixmap>>());
+}
+
+#include <QtGui/qpa/qplatformpixmap.h>
+
+//  QPlatformPixmap *QPixmap::handle() const
+//  Added by hand on 2026-12-15: QPlatformPixmap is an eldritch class, which
+//  Qt hands out here. What is given is a pointer that counts.
+extern "C" Q_DECL_EXPORT
+QExplicitlySharedDataPointer<QPlatformPixmap> *ritual_cute_pixmap_handle(
+    const QPixmap *self) {
+  QPlatformPixmap *side = self->handle();
+  if (!side)
+    return nullptr;
+  return new QExplicitlySharedDataPointer<QPlatformPixmap>(side);
+}
+
+//  QPixmap::QPixmap(QPlatformPixmap *data)
+//  Added by hand on 2026-12-15, as the one above.
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_cute_pixmap_new(QPlatformPixmap *data) {
+  return new CuteQPixmap(data);
 }

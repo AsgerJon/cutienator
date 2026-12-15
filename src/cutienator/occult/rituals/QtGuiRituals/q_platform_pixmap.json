@@ -1,0 +1,70 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformPixmap, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_get_QPlatformPixmap__esdp_QPlatformPixmap": [
+      "address", "address"
+    ],
+    "ritual_drop_QPlatformPixmap__esdp_QPlatformPixmap": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_pixmap_create": ["address", "int", "int", "int"],
+    "ritual_cute_platform_pixmap_create_compatible": ["address", "address"],
+    "ritual_cute_platform_pixmap_is_painted": ["bool", "address"],
+    "ritual_cute_platform_pixmap_resize": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_cute_platform_pixmap_from_image": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_platform_pixmap_from_image_in_place": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_platform_pixmap_from_image_reader": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_platform_pixmap_from_file": [
+      "bool", "address", "text", "chars", "int"
+    ],
+    "ritual_cute_platform_pixmap_from_data": [
+      "bool", "address", "address", "unsigned int", "chars", "int"
+    ],
+    "ritual_cute_platform_pixmap_copy": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_platform_pixmap_scroll": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_platform_pixmap_metric": ["int", "address", "int"],
+    "ritual_cute_platform_pixmap_fill": ["nothing", "address", "address"],
+    "ritual_cute_platform_pixmap_mask": ["address", "address"],
+    "ritual_cute_platform_pixmap_set_mask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_pixmap_has_alpha_channel": ["bool", "address"],
+    "ritual_cute_platform_pixmap_transformed": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_cute_platform_pixmap_to_image": ["address", "address"],
+    "ritual_cute_platform_pixmap_to_image_of_rect": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_pixmap_paint_engine": ["address", "address"],
+    "ritual_cute_platform_pixmap_serial_number": ["int", "address"],
+    "ritual_cute_platform_pixmap_pixel_type": ["int", "address"],
+    "ritual_cute_platform_pixmap_class_id": ["int", "address"],
+    "ritual_cute_platform_pixmap_device_pixel_ratio": ["double", "address"],
+    "ritual_cute_platform_pixmap_set_device_pixel_ratio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_platform_pixmap_buffer": ["address", "address"],
+    "ritual_cute_platform_pixmap_width": ["int", "address"],
+    "ritual_cute_platform_pixmap_height": ["int", "address"],
+    "ritual_cute_platform_pixmap_color_count": ["int", "address"],
+    "ritual_cute_platform_pixmap_depth": ["int", "address"],
+    "ritual_cute_platform_pixmap_is_null": ["bool", "address"],
+    "ritual_cute_platform_pixmap_cache_key": ["long long", "address"]
+  }
+}

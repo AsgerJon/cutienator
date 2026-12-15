@@ -128,6 +128,8 @@
     "ritual_list_drop_QPixmap": ["nothing", "address"],
     "ritual_meta_type_QPixmap": ["address"],
     "ritual_list_meta_type_QPixmap": ["address"],
-    "ritual_list_meta_sequence_QPixmap": ["address"]
+    "ritual_list_meta_sequence_QPixmap": ["address"],
+    "ritual_cute_pixmap_handle": ["address", "address"],
+    "ritual_cute_pixmap_new": ["address", "address"]
   }
 }

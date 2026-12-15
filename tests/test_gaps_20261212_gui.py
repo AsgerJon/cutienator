@@ -386,16 +386,21 @@ class TestGaps20261212Gui(BaseTest):
   def test_data_ptr_stubs(self) -> None:
     """The data_ptr of seven classes stays a stub, as the ledger's ruling
     (b) has it, whose message names the header of the data it would
-    give, of Qt's private class, of its platform plugins, or for QBrush
-    Qt's public QBrushData, and the road."""
+    give, of Qt's private class, or for QBrush Qt's public QBrushData,
+    and the road. That of QPixmap names 'handle', which gives what the
+    pointer points at since 2026-12-15."""
     from cutienator.QtGui import QBrush, QIcon, QImage, QKeySequence
     from cutienator.QtGui import QPen, QPicture, QPixmap
     expected = (
         (QBrush, 'qbrush.h'), (QIcon, 'qicon_p.h'),
         (QImage, 'qimage_p.h'), (QKeySequence, 'qkeysequence_p.h'),
         (QPen, 'qpen_p.h'), (QPicture, 'qpicture_p.h'),
-        (QPixmap, 'qplatformpixmap.h'),
     )
+    with self.assertRaises(NotImplementedError) as caught:
+      QPixmap.data_ptr()
+    self.assertIn("'QPixmap.data_ptr' has no cute function",
+                  str(caught.exception))
+    self.assertIn("'handle()'", str(caught.exception))
     for cls, header in expected:
       with self.assertRaises(NotImplementedError) as caught:
         cls.data_ptr()

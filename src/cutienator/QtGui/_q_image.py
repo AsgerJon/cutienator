@@ -5,8 +5,9 @@ QImage binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qimage.h,
 #  Qt 6.12.0. Changes made here are lost, save 'bits', written by hand on
-#  2026-11-28, and 'data_ptr', '__doc__', written by hand on 2026-12-12, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-11-28, 'data_ptr', '__doc__', written by hand on 2026-12-12, and
+#  'paintEngine', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1746,7 +1747,8 @@ class QImage(QPaintDevice):
 
   def paintEngine(self) -> Optional[QPaintEngine]:
     """
-    Calls Qt's 'QPaintEngine *QImage::paintEngine() const'.
+    Calls Qt's 'QPaintEngine *QImage::paintEngine() const'. Written by hand
+    on 2026-12-15: the engine holds the image.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#paintEngine
 
@@ -1754,8 +1756,9 @@ class QImage(QPaintDevice):
     -------
 
     Optional[QPaintEngine]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for what Qt gave back, which holds this one:
+      Qt removes the engine with the picture. None when Qt gave back no
+      object.
     """
     #  QPaintEngine *QImage::paintEngine() const
     ritual = 'ritual_ZNK6QImage11paintEngineEv'
@@ -1763,7 +1766,7 @@ class QImage(QPaintDevice):
       ritual = 'ritual_own_ZNK6QImage11paintEngineEv'
     address = self.uglySide.call(ritual)
     from . import QPaintEngine
-    return QPaintEngine._cuteAt(address)
+    return QPaintEngine._cuteOf(address, self)
 
   def dotsPerMeterX(self) -> int:
     """

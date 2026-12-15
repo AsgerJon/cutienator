@@ -82,6 +82,7 @@ __all__ = (
     'QPlatformTextureList',
     'QPlatformBackingStoreRhiConfig',
     'QPlatformGraphicsBuffer',
+    'QPlatformPixmap',
     'QRhiResource',
     'QRhiTexture',
     'QRhiResourceUpdateBatch',
@@ -378,6 +379,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
     QPlatformBackingStoreRhiConfig,
   )
   from ._q_platform_graphics_buffer import QPlatformGraphicsBuffer
+  from ._q_platform_pixmap import QPlatformPixmap
   from ._q_rhi_resource import QRhiResource
   from ._q_rhi_texture import QRhiTexture
   from ._q_rhi_resource_update_batch import QRhiResourceUpdateBatch
@@ -686,6 +688,7 @@ else:
       'QPlatformBackingStoreRhiConfig':
           '_q_platform_backing_store_rhi_config',
       'QPlatformGraphicsBuffer': '_q_platform_graphics_buffer',
+      'QPlatformPixmap': '_q_platform_pixmap',
       'QRhiResource': '_q_rhi_resource',
       'QRhiTexture': '_q_rhi_texture',
       'QRhiResourceUpdateBatch': '_q_rhi_resource_update_batch',

@@ -5,8 +5,9 @@ QPixmap binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qpixmap.h,
 #  Qt 6.12.0. Changes made here are lost, save '__bool__', written by hand on
-#  2026-12-07, and 'data_ptr', '__doc__', written by hand on 2026-12-12, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-07, '__doc__', written by hand on 2026-12-12, and 'handle',
+#  '__init__', 'paintEngine' and 'data_ptr', written by hand on 2026-12-15,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QRect, QSize, QSizeF
   from . import QBitmap, QColor, QImage, QImageReader, QPaintEngine, QRegion
-  from . import QImageWriter, QTransform
+  from . import QImageWriter, QPlatformPixmap, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -63,7 +64,7 @@ class QPixmap(QPaintDevice):
   -----------
 
   Every function of Qt's QPixmap that has a ritual and that Python can call
-  so far, 41 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
+  so far, 42 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
   'size', 'rect', 'depth', 'defaultDepth', 'fill', 'mask', 'setMask',
   'devicePixelRatio', 'setDevicePixelRatio', 'deviceIndependentSize',
   'hasAlpha', 'hasAlphaChannel', 'createHeuristicMask',
@@ -71,8 +72,8 @@ class QPixmap(QPaintDevice):
   'transformed', 'trueMatrix', 'toImage', 'fromImage', 'fromImageReader',
   'load', 'loadFromData', 'save', 'convertFromImage', 'copy', 'scroll',
   'cacheKey', 'isDetached', 'detach', 'isQBitmap', 'paintEngine', 'metric',
-  'fromImageInPlace', '__bool__'. It can be made from Python, in 8 ways; see
-  '__init__'.
+  'fromImageInPlace', 'handle', '__bool__'. It can be made from Python, in 9
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,15 +93,14 @@ class QPixmap(QPaintDevice):
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPixmap &a1)': an operator
     between other classes, written inside this one.
   - Qt's 'DataPtr &QPixmap::data_ptr()', which Qt marks internal: gives
-    'QExplicitlySharedDataPointer<QPlatformPixmap>', of 'qplatformpixmap.h',
-    a header of the QPA API of Qt's platform plugins, which Qt says is not
-    meant for applications, outside Qt's public API, which cutienator binds
-    alone; see 'data_ptr'.
+    'QExplicitlySharedDataPointer<QPlatformPixmap>', the pointer inside the
+    pixmap that counts who shares the picture. What it points at 'handle'
+    gives; see 'data_ptr'.
 
   What has no ritual
   ------------------
 
-  2 of the 67 functions Qt declares: 2 forbidden.
+  None of the 67 functions Qt declares.
 
   What to expect
   --------------
@@ -120,6 +120,8 @@ class QPixmap(QPaintDevice):
     writes such an operator: 'not pixmap' tells what '!pixmap' tells in
     C++, that the pixmap is null, and 'if pixmap:' holds for one that is
     not; see '__bool__'.
+  - 'handle' gives what the platform of Qt has behind the pixmap, the picture
+    itself, and 'QPixmap(side)' makes a pixmap of one. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -934,9 +936,46 @@ class QPixmap(QPaintDevice):
     #  bool QPixmap::isQBitmap() const
     return self.uglySide.call('ritual_ZNK7QPixmap9isQBitmapEv')
 
+  def handle(self) -> Optional[QPlatformPixmap]:
+    """
+    Calls Qt's 'QPlatformPixmap *QPixmap::handle() const': what the platform
+    of Qt has behind this pixmap, the picture itself. Written by hand on
+    2026-12-15: QPlatformPixmap is an eldritch class, which Qt hands out
+    here.
+
+    Returns
+    -------
+
+    Optional[QPlatformPixmap]
+      The cute object standing for what Qt gave back, which shares the
+      picture as another QPixmap does: 'isDetached()' is False while it is
+      held, and a change of this pixmap leaves it the picture as it was. None
+      for a pixmap with no size, which has nothing behind it.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter paints on this pixmap. With the picture shared, the next
+      change of the pixmap would part it from its painter, and the program
+      ended once the old picture went.
+    """
+    #  QPlatformPixmap *QPixmap::handle() const
+    if self.paintingActive():
+      infoSpec = """'handle()' of a QPixmap was called while a QPainter
+      paints on it, which would then go on in a picture the pixmap may have
+      let go of. Call 'end()' of the painter first, or ask before it
+      begins."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    held = self.uglySide.call('ritual_cute_pixmap_handle')
+    from . import QPlatformPixmap
+    return QPlatformPixmap._cuteShared(
+        held, 'QtGui', QPlatformPixmap.__pointer_tag__)
+
   def paintEngine(self) -> Optional[QPaintEngine]:
     """
-    Calls Qt's 'QPaintEngine *QPixmap::paintEngine() const'.
+    Calls Qt's 'QPaintEngine *QPixmap::paintEngine() const'. Written by hand
+    on 2026-12-15: the engine holds the pixmap.
 
     Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#paintEngine
 
@@ -944,8 +983,9 @@ class QPixmap(QPaintDevice):
     -------
 
     Optional[QPaintEngine]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for what Qt gave back, which holds this one:
+      Qt removes the engine with the picture. None when Qt gave back no
+      object.
     """
     #  QPaintEngine *QPixmap::paintEngine() const
     ritual = 'ritual_ZNK7QPixmap11paintEngineEv'
@@ -953,7 +993,7 @@ class QPixmap(QPaintDevice):
       ritual = 'ritual_own_ZNK7QPixmap11paintEngineEv'
     address = self.uglySide.call(ritual)
     from . import QPaintEngine
-    return QPaintEngine._cuteAt(address)
+    return QPaintEngine._cuteOf(address, self)
 
   @overload(QPaintDevice.PaintDeviceMetric)
   def metric(self, metric: QPaintDevice.PaintDeviceMetric) -> int:
@@ -1166,6 +1206,25 @@ class QPixmap(QPaintDevice):
     #  QPixmap::QPixmap(const QPixmap &a0)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1ERKS_', self._valueOf(a0),
+    ))
+    self._getUglySide()
+
+  @overload(WAIT['QPlatformPixmap'])
+  def __init__(self, data: QPlatformPixmap) -> None:
+    """
+    Calls Qt's 'QPixmap::QPixmap(QPlatformPixmap *data)' at once, as C++
+    does. Written by hand on 2026-12-15.
+
+    Parameters
+    ----------
+
+    data : QPlatformPixmap
+      Passed on as the address of its C++ object, which the pixmap shares
+      with it from here on. What is changed there is changed here.
+    """
+    #  QPixmap::QPixmap(QPlatformPixmap *data)
+    self._noteCreation(QPixmap, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_cute_pixmap_new', self._lentAddressOf(data),
     ))
     self._getUglySide()
 
@@ -1519,37 +1578,17 @@ class QPixmap(QPaintDevice):
     """
     Qt's 'DataPtr &QPixmap::data_ptr()': Qt marks it internal; it gives the
     pixmap's own 'QExplicitlySharedDataPointer<QPlatformPixmap>', the inside
-    of the class. QPlatformPixmap is a class of Qt's platform plugins,
-    declared in 'qplatformpixmap.h', a header of the QPA API of Qt's platform
-    plugins, which Qt says is not meant for applications; cutienator binds
-    Qt's public API alone since 2026-12-08, and the classes of Qt's platform
-    plugins went out with the private ones that day, so no cute class stands
-    for it. What C++ reads it for, Python has by Qt's public functions:
-    'isDetached()' and 'detach()' tell of and end the sharing of the data,
-    and 'cacheKey()' names the data. So it stays a stub, as the ledger's
-    ruling (b) on Qt's pointers to their own data has it. The road: the
-    address of the data given as a number, which tells whether two pixmaps
-    share their data, as QUrl.data_ptr gives it since 2026-12-12, read by a
-    hand ritual calling Qt's public 'data()' of the
-    QExplicitlySharedDataPointer; or a cute class of QPlatformPixmap, which
-    needs the classes of Qt's platform plugins let in again.
+    of the class. What C++ reads it for, Python has by Qt's public functions:
+    'handle()' gives the QPlatformPixmap it points at, the same cute object
+    for two pixmaps sharing it, 'isDetached()' and 'detach()' tell of and end
+    the sharing, and 'cacheKey()' names the picture. So it stays a stub, as
+    the ledger's ruling (b) on Qt's pointers to their own data has it.
     """
     raise NotImplementedError(
         "'QPixmap.data_ptr' has no cute function. Qt's 'DataPtr "
         "&QPixmap::data_ptr()', which Qt marks internal: gives the pixmap's "
         "own 'QExplicitlySharedDataPointer<QPlatformPixmap>', the inside of "
-        "the class. QPlatformPixmap is a class of Qt's platform plugins, "
-        "declared in 'qplatformpixmap.h', a header of the QPA API of Qt's "
-        "platform plugins, which Qt says is not meant for applications; "
-        "cutienator binds Qt's public API alone since 2026-12-08, and the "
-        "classes of Qt's platform plugins went out with the private ones "
-        "that day, so no cute class stands for it. What C++ reads it for, "
-        "Python has by Qt's public functions: 'isDetached()' and 'detach()' "
-        "tell of and end the sharing of the data, and 'cacheKey()' names "
-        "the data. So it stays a stub, as the ledger's ruling (b) on Qt's "
-        "pointers to their own data has it. The road: the address of the "
-        "data given as a number, which tells whether two pixmaps share "
-        "their data, as QUrl.data_ptr gives it since 2026-12-12, read by a "
-        "hand ritual calling Qt's public 'data()' of the "
-        "QExplicitlySharedDataPointer; or a cute class of QPlatformPixmap, "
-        "which needs the classes of Qt's platform plugins let in again.")
+        "the class. What C++ reads it for, Python has by Qt's public "
+        "functions: 'handle()' gives the QPlatformPixmap it points at, "
+        "'isDetached()' and 'detach()' tell of and end the sharing, and "
+        "'cacheKey()' names the picture.")

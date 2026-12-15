@@ -126,7 +126,8 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 88 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 23 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 89 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 22 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P99 | fault | Copies of a QImage lose its memory | - | by hand |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
@@ -137,7 +138,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 21 problems (at about 17:28 on
+In all: 94 gaps in 15 rows, and 22 problems (at about 18:01 on
+2026-12-15 QPlatformPixmap, what Qt's platform has behind a QPixmap,
+written under P95 with 'QPixmap.handle', no count changed, and P99 new;
+at about 17:28 on
 2026-12-15 what Qt's platform has behind a QBackingStore,
 QPlatformBackingStore with three classes that come with it, written
 under P95 with 'QBackingStore.handle', no count changed; at about 16:40
@@ -783,6 +787,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   and with it QPlatformTextureList, QPlatformBackingStoreRhiConfig and
   QPlatformGraphicsBuffer (see the Log). 23 are left beside the deferred
   one.
+  Written 2026-12-15, at about 18:01: QPlatformPixmap, what Qt's platform
+  has behind a QPixmap, with 'handle' of QPixmap and the QPixmap made of
+  one (see the Log). 22 are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -790,7 +797,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   9 of the folder 'qpa', as QPlatformScreen: QPlatformWindow
   ('QWindow::handle', written), QPlatformBackingStore (written),
   QPlatformOffscreenSurface (written),
-  QPlatformOpenGLContext (deferred), QPlatformPixmap,
+  QPlatformOpenGLContext (deferred), QPlatformPixmap (written),
   QPlatformVulkanInstance,
   QPlatformNativeInterface (written), QPlatformMenu, QPlatformMenuBar;
   16 of headers whose names end in '_p.h': QCustomSeriesData and
@@ -822,6 +829,22 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P99. New 2026-12-15, found writing QPlatformPixmap and older than it.
+  A QImage made of Python's memory ('QImage(data, 64, 64, format)', with
+  bytes, a bytearray or an array) keeps that memory for as long as it
+  lives itself. Qt shares the memory with every copy of the image and with
+  what is made of it, and none of those keep it: once the image and the
+  memory are gone, 'QImage(image)', 'QPixmap.fromImage(image)' and the
+  value of a QVariant holding it show whatever lies there then, 3 of 3
+  times each (`tmp/keep/image_memory/image_case.py`). 'image.copy()' is
+  right, and so is a QPixmap of an image whose format the screen does not
+  have, as Qt makes pixels of its own for both. The road, by hand, in
+  `_q_image.py`: Qt takes a function it calls as the last of those that
+  share the memory goes, the 'cleanupFunction' of the same constructors;
+  where the memory is Python's and the program names no function of its
+  own, cutienator hands Qt one, and lets go of the memory when it is
+  called. To be thought of first: the program ending while a picture is
+  still there.
 - P98. New 2026-12-15. A QHttpServerResponder a handler was handed, and
   that Python's collector removes after its QHttpServer is gone, ends the
   program: its destructor calls the stream of the request, which went with
@@ -1363,6 +1386,40 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 18:01, on his word to go on: a program gets at what
+  Qt's platform has behind a QPixmap, 'pixmap.handle()', the picture
+  itself, as 'pixmap.handle().buffer()', which is read and painted on
+  with no copy made. Written by hand, in QtGui: the eldritch class
+  QPlatformPixmap, 30 names, with its enumerating classes PixelType and
+  ClassId; 'handle' of QPixmap, and 'QPixmap(side)'. 36 rituals. 7 by_hand
+  lines.
+  Who removes it: Qt counts who shares one, and each cute object holds a
+  pointer of C++ that counts, so one held is never gone.
+  Other than in C++: 'toImage(rect)' gives a copy, as what Qt gives reads
+  the memory of the picture. 'scroll' gives the picture pixels of its own
+  first, as 'QPixmap.scroll' does. What puts another picture in the place
+  of one a QPainter paints on raises RuntimeError (3 of 3 times the
+  program ended, for 'resize', 'fromImage' and a see-through 'fill' of a
+  picture of 16 bits), and so does 'handle()' of a QPixmap a QPainter
+  paints on (3 of 3). 'create' with no QGuiApplication raises, where Qt
+  ends the program by its source. None is refused for the reader, for the
+  one to copy and for the bytes of 'fromData' (3 of 3 each). More bytes
+  than there are, and a mask of another size, are refused: Qt reads past
+  the end of both.
+  Found on the way and mended, older: the paint engine of a QImage, a
+  QPixmap or a QPicture that was gone ended the program 3 of 3 times each,
+  as in 'QPixmap(8, 8).paintEngine().type()'. The engine holds what it
+  paints on now ('QPaintEngine._cuteOf').
+  Found and not mended: P99.
+  `tests/test_ledger_eldritch_pixmap.py` (25 tests).
+  Checked on his PC, one core: Summon of QtGui OK (332 ritual files, 36
+  rituals more, none fewer); the new ritual file compiles for Windows;
+  keep check "same text True" for the five class files; 9,000 rounds leave
+  no memory behind; the suite,
+  215 of 215 test files (54 skip something), 7m27s;
+  the five example checks. Not checked: a platform that keeps its pixmaps
+  in no QImage, as X11 does where it draws by itself; macOS.
 
 - 2026-12-15, at about 17:28, on his word to go on: a program gets at what
   Qt's platform has behind a QBackingStore, 'store.handle()', as the

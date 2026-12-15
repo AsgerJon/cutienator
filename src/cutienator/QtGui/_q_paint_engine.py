@@ -4,7 +4,9 @@ QPaintEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteOf', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -802,6 +804,41 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteOf(
+      cls, address: Optional[int], device: CuteMixin,
+  ) -> Optional[QPaintEngine]:
+    """
+    Gives the cute object standing for the paint engine of a device that Qt
+    removes with the device, as that of a QImage, a QPixmap or a QPicture.
+    Written by hand on 2026-12-15: 'QPixmap(8, 8).paintEngine().type()' ended
+    the program, as the pixmap was gone before 'type' was called.
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      What the ritual of 'paintEngine' gave back: an address, or None.
+
+    device : CuteMixin
+      The cute object it is the engine of.
+
+    Returns
+    -------
+
+    Optional[QPaintEngine]
+      The cute object, which holds the device from here on, or None.
+    """
+    engine = cls._cuteAt(address)
+    if engine is None:
+      return None
+    if engine.__ugly_side__.isEmptied():
+      #  One that is gone stood at this address before; see
+      #  'QPlatformPixmap._letEngineGo'.
+      engine = cls._cuteAnew(address)
+    engine.__held_inside__ = device
+    return engine
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
