@@ -5,7 +5,8 @@ QSslDiffieHellmanParameters binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qssldiffiehellmanparameters.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'fromEncoded', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -198,8 +199,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     format : QSsl.EncodingFormat
       Passed on as its number. May be left out, as in Qt: it is then
@@ -219,7 +220,7 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
         'QtNetwork',
         'ritual_ZN27QSslDiffieHellmanParameters11fromEncodedEP9QIODeviceN4Q'
         'Ssl14EncodingFormatE',
-        CuteMixin._addressOf(device), format.value,
+        CuteMixin._lentAddressOf(device), format.value,
     )
     return QSslDiffieHellmanParameters._cuteOwning(address)
 

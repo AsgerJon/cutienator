@@ -311,13 +311,11 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
       'setOutputDevice'.
     """
     #  void QPlatformMediaRecorder::setOutputDevice(QIODevice *device)
+    recorder = self.__held_inside__
     self.uglySide.call(
         'ritual_cute_platform_media_recorder_set_output_device',
-        self._lentAddressOf(device))
-    recorder = self.__held_inside__
-    recorder.__kept_device__ = device
-    if not recorder.uglySide.isOurs():
-      recorder.uglySide.keepCuteSide()
+        recorder._heldAddressOf(device))
+    recorder._holdDevice(device)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,8 +7,8 @@ QImage binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'bits', written by hand on
 #  2026-11-28, 'data_ptr', '__doc__', written by hand on 2026-12-12, and
 #  '__init__', '_cutePixels', '_cutePixelsEnd', '_cuteOver' and
-#  'paintEngine', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'paintEngine', written by hand on 2026-12-15, and 'save', 'load', written
+#  by hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1725,8 +1725,8 @@ class QImage(QPaintDevice):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt writes into for
+      the call alone: it stays Python's own. None is passed on as no object.
 
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
@@ -1739,7 +1739,7 @@ class QImage(QPaintDevice):
     #      const
     return self.uglySide.call(
         'ritual_ZNK6QImage4saveEP9QIODevicePKci',
-        self._addressOf(device), self._bytesOf(format), quality,
+        self._lentAddressOf(device), self._bytesOf(format), quality,
     )
 
   def cacheKey(self) -> int:
@@ -3067,8 +3067,8 @@ class QImage(QPaintDevice):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
@@ -3076,7 +3076,7 @@ class QImage(QPaintDevice):
     #  bool QImage::load(QIODevice *device, const char *format)
     return self.uglySide.call(
         'ritual_ZN6QImage4loadEP9QIODevicePKc',
-        self._addressOf(device), self._bytesOf(format),
+        self._lentAddressOf(device), self._bytesOf(format),
     )
 
   @overload(str)

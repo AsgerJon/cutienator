@@ -4,7 +4,10 @@ QNetworkAccessManager binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qnetworkaccessmanager.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qnetworkaccessmanager.h, Qt 6.12.0. Changes made here are lost,
+#  save 'get', 'post', 'put', 'sendCustomRequest', 'createRequest',
+#  '_replyReading', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +21,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject
   from . import QAbstractNetworkCache, QAuthenticator, QHstsPolicy
@@ -716,6 +719,43 @@ class QNetworkAccessManager(QObject):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _replyReading(
+      self,
+      data: Optional[QIODevice],
+      ritual: str,
+      *args: Any,
+  ) -> Optional[QNetworkReply]:
+    """
+    Runs a ritual that sends a request, and gives its reply, which goes on
+    reading 'data' until it has sent it all: the reply holds it until Qt
+    removes the reply. Written by hand on 2026-12-15.
+
+    Parameters
+    ----------
+
+    data : Optional[QIODevice]
+      What is sent, which the ritual takes last.
+
+    ritual : str
+      The ritual.
+
+    args : Any
+      What the ritual takes before 'data'.
+    """
+    from . import QNetworkReply
+    try:
+      address = self.uglySide.call(ritual, *args, self._lentAddressOf(data))
+    except BaseException:
+      #  Raised by a function of the program that Qt called, as one of its
+      #  QNetworkCookieJar: Qt may have made the reply all the same, and
+      #  nobody can tell when that has gone.
+      self._giveAddress(data)
+      raise
+    reply = QNetworkReply._cuteAt(address)
+    if reply is not None:
+      reply._holdDevice(data)
+    return reply
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -902,8 +942,9 @@ class QNetworkAccessManager(QObject):
       Python's own.
 
     data : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which the reply goes on
+      reading: it stays Python's own, and the reply holds it until Qt removes
+      the reply. None is passed on as no object.
 
     Returns
     -------
@@ -914,13 +955,12 @@ class QNetworkAccessManager(QObject):
     """
     #  QNetworkReply *QNetworkAccessManager::get(const QNetworkRequest
     #      &request, QIODevice *data)
-    address = self.uglySide.call(
+    return self._replyReading(
+        data,
         'ritual_ZN21QNetworkAccessManager3getERK15QNetworkRequestP9QIODevic'
         'e',
-        self._valueOf(request), self._addressOf(data),
+        self._valueOf(request),
     )
-    from . import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
   @overload(QNetworkRequest, QByteArray)
   def get(
@@ -983,8 +1023,9 @@ class QNetworkAccessManager(QObject):
       Python's own.
 
     data : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which the reply goes on
+      reading: it stays Python's own, and the reply holds it until Qt removes
+      the reply. None is passed on as no object.
 
     Returns
     -------
@@ -995,13 +1036,12 @@ class QNetworkAccessManager(QObject):
     """
     #  QNetworkReply *QNetworkAccessManager::post(const QNetworkRequest
     #      &request, QIODevice *data)
-    address = self.uglySide.call(
+    return self._replyReading(
+        data,
         'ritual_ZN21QNetworkAccessManager4postERK15QNetworkRequestP9QIODevi'
         'ce',
-        self._valueOf(request), self._addressOf(data),
+        self._valueOf(request),
     )
-    from . import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
   @overload(QNetworkRequest, QByteArray)
   def post(
@@ -1135,8 +1175,9 @@ class QNetworkAccessManager(QObject):
       Python's own.
 
     data : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which the reply goes on
+      reading: it stays Python's own, and the reply holds it until Qt removes
+      the reply. None is passed on as no object.
 
     Returns
     -------
@@ -1147,13 +1188,12 @@ class QNetworkAccessManager(QObject):
     """
     #  QNetworkReply *QNetworkAccessManager::put(const QNetworkRequest
     #      &request, QIODevice *data)
-    address = self.uglySide.call(
+    return self._replyReading(
+        data,
         'ritual_ZN21QNetworkAccessManager3putERK15QNetworkRequestP9QIODevic'
         'e',
-        self._valueOf(request), self._addressOf(data),
+        self._valueOf(request),
     )
-    from . import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
   @overload(QNetworkRequest, QByteArray)
   def put(
@@ -1330,8 +1370,10 @@ class QNetworkAccessManager(QObject):
       own.
 
     data : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      Passed on as the address of its C++ object, which the reply goes on
+      reading: it stays Python's own, and the reply holds it until Qt removes
+      the reply. None is passed on as no object. May be left out, as in Qt:
+      it is then None.
 
     Returns
     -------
@@ -1342,13 +1384,12 @@ class QNetworkAccessManager(QObject):
     """
     #  QNetworkReply *QNetworkAccessManager::sendCustomRequest(const
     #      QNetworkRequest &request, const QByteArray &verb, QIODevice *data)
-    address = self.uglySide.call(
+    return self._replyReading(
+        data,
         'ritual_ZN21QNetworkAccessManager17sendCustomRequestERK15QNetworkRe'
         'questRK10QByteArrayP9QIODevice',
-        self._valueOf(request), self._valueOf(verb), self._addressOf(data),
+        self._valueOf(request), self._valueOf(verb),
     )
-    from . import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
   @overload(QNetworkRequest, QByteArray, QByteArray)
   def sendCustomRequest(
@@ -1768,8 +1809,10 @@ class QNetworkAccessManager(QObject):
       Python's own.
 
     outgoingData : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      Passed on as the address of its C++ object, which the reply goes on
+      reading: it stays Python's own, and the reply holds it until Qt removes
+      the reply. None is passed on as no object. May be left out, as in Qt:
+      it is then None.
 
     Returns
     -------
@@ -1787,9 +1830,8 @@ class QNetworkAccessManager(QObject):
       ritual = (
           'ritual_own_ZN21QNetworkAccessManager13createRequestENS_9Operatio'
           'nERK15QNetworkRequestP9QIODevice')
-    address = self.uglySide.call(
+    return self._replyReading(
+        outgoingData,
         ritual,
-        op.value, self._valueOf(request), self._addressOf(outgoingData),
+        op.value, self._valueOf(request),
     )
-    from . import QNetworkReply
-    return QNetworkReply._cuteAt(address)

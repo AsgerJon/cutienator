@@ -4,7 +4,9 @@ QMimeDatabase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmimedatabase.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmimedatabase.h, Qt 6.12.0. Changes made here are lost, save
+#  'mimeTypeForData', 'mimeTypeForFileNameAndData', written by hand on
+#  2026-12-15 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -302,8 +304,8 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     Returns
     -------
@@ -314,7 +316,7 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     #  QMimeType QMimeDatabase::mimeTypeForData(QIODevice *device) const
     address = self.uglySide.call(
         'ritual_ZNK13QMimeDatabase15mimeTypeForDataEP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     )
     from . import QMimeType
     return QMimeType._cuteOwning(address)
@@ -368,8 +370,8 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     Returns
     -------
@@ -382,7 +384,7 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK13QMimeDatabase26mimeTypeForFileNameAndDataERK7QStringP9'
         'QIODevice',
-        fileName, self._addressOf(device),
+        fileName, self._lentAddressOf(device),
     )
     from . import QMimeType
     return QMimeType._cuteOwning(address)

@@ -129,7 +129,8 @@ to fix' below, of each gap row in the tables after it.
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 98 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 14 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
-| P113 | fault | A QIODevice handed to Qt is never removed, with all it holds: 'pixmap.save(QBuffer(), "PNG")' | 82 functions | by hand; see the entry |
+| P115 | fault | A QObject handed to a function of Qt that does not take it over stays in memory for good: 'view.setModel(QStandardItemModel())' | some 400 functions named 'set...' | a change in the core, tried as a table first; see the entry |
+| P114 | fault | A copy of a QScxmlCompiler ends the program | 1 class | by hand: refuse the copy; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -142,7 +143,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 26 problems (at about 23:27 on
+In all: 94 gaps in 15 rows, and 27 problems (at about 00:08 on
+2026-12-16
+P113 struck: a QIODevice handed to Qt is removed once nothing uses it; P114
+and P115 found with it, a copy that ends the program, and the same fault for
+every other QObject; at about 23:27 on
 2026-12-15 QPlatformMediaRecorder, what Qt has behind a QMediaRecorder,
 written under P95 with 'QMediaRecorder.platformRecoder' and
 QMediaEncoderSettings; P113 found, a QIODevice handed to Qt that is never
@@ -881,19 +886,50 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P113. Found 2026-12-15, mended for QMediaRecorder, open for the rest. A
-  QIODevice Python made and handed to Qt is never removed, with all it
-  holds: 'pixmap.save(QBuffer(), "PNG")' leaves the picture in memory for
-  good. 82 functions hand one over as an object Qt may keep and remove
-  ('CuteMixin._addressOf'; `tmp/keep/eldritch/recorder/device_users.py`
-  lists them). Tried, 10 of 10 stay: 'save' of QImage and QPixmap,
-  QImageReader (made with one, and 'setDevice'), QImageWriter, QDataStream,
-  QTextStream, QXmlStreamWriter, QMimeDatabase.mimeTypeForData,
-  QMediaPlayer.setSourceDevice (`tmp/keep/eldritch/device/family_case.py`).
-  The cure, by hand: where Qt reads the device for the call alone, it is
-  lent ('_lentAddressOf'); where Qt goes on reading it, it is held by the
-  object reading it ('_keptAddressOf', or as 'setOutputDevice' does). Ask of
-  each whether Qt reads on after that object is gone, as a recording does.
+- P115. Found 2026-12-16, open. What P113 was for a QIODevice holds for
+  every QObject: one Python made and handed to a function of Qt that does
+  not take it over is never removed. Tried, 5 of 5 stay after the object
+  they were handed to is gone: 'QTableView.setModel', 'QLabel.setMovie',
+  'QGraphicsView.setScene', 'QTextEdit.setDocument', 'QCompleter.setModel'
+  (`tmp/keep/eldritch/device/sibling_case.py`). So a window that makes a
+  model for its table leaves the model behind each time it is closed. Some
+  400 functions named 'set...' hand a QObject over by '_addressOf', and
+  1,500 functions in all, in 452 class files (`sibling_count.py` there); for
+  each Qt's documentation says whether it takes the object over, as
+  'QWidget.setLayout' does. The cure is that of P113, the object held by the
+  one it was handed to. Not file by file, and no generator: in the core,
+  where a call that handed a QObject over looks, once Qt has run, whether
+  that has a parent now. With one, Qt removes it, as today; with none, the
+  object called holds it, under the name of the ritual, so that the next
+  'setModel' lets go of the one before. To be looked at first: what takes an
+  object over without becoming its parent, and functions that take several
+  one after the other, as 'installEventFilter'.
+- P114. Found 2026-12-16, open. 'QScxmlCompiler(other)', and 'copy.copy' of
+  one, ends the program as the two go, 3 of 3 times: Qt's class does not
+  forbid its copy, and both remove the same object. Looked for in all of
+  Qt's headers (`copy_scan.py` in the same folder): 8 classes have that
+  shape. QBindingStorage, QOpenGLFunctions, QDBusContext and QGestureEvent
+  do not end the program; QFuture and the two touch sequences of QTest were
+  not tried. The cure: the cute class refuses the copy, by hand.
+- P113. Found and struck 2026-12-15, written by hand. A QIODevice Python
+  made and handed to Qt was never removed, with all it held:
+  'pixmap.save(QBuffer(), "PNG")' left the picture in memory for good. 82
+  functions handed one over as an object Qt may keep and remove
+  ('CuteMixin._addressOf'). 68 of them lend it now:
+  - 25 for the call alone ('_lentAddressOf'): 'save' and 'load', 'addData',
+    'setContent', certificates and keys;
+  - 43 whose object goes on using it: it holds the device until it is handed
+    another one, or goes ('CuteMixin._heldAddressOf' and '_holdDevice', new;
+    the two of QtRemoteObjects '_keptAddressOf').
+  Two leaned on the fault, and hold what they read now: a QScxmlCompiler its
+  QXmlStreamReader, and a QXmlSimpleReader that reads on later its
+  QXmlInputSource. In the core, what a C++ object was made on is let go of
+  after it, so that 'QPainter(QPdfWriter(device))' ends its file.
+  Left as they are, 14: 'QHttpServerResponder.write' (2), which takes the
+  device over by Qt's own word; 'insert' of QAbstractNetworkCache and
+  QNetworkDiskCache, handed a device of the cache; and, deferred with HTTP,
+  CoAP and MQTT, QRestAccessManager (5), QCoapClient (2), QMqttClient,
+  QHttpPart and QFormDataPartBuilder.
 - P112. Found and struck 2026-12-15, written by hand. 'deleteLater()' on an
   object Qt hands out and goes on using ended the program at Qt's next use
   of it: the QPlatformVideoSink of a QVideoSink, the QPlatformCursor of a
@@ -1594,6 +1630,27 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 00:08, on his word to go on: P113, a QIODevice handed
+  to Qt is removed once nothing uses it, by hand: 68 functions, 46 class
+  files changed in all, and '_heldAddressOf' and '_holdDevice' of CuteMixin.
+  A device stays for as long as Qt reads or writes it: a QTextStream writes
+  its last text as it goes; a QMediaPlayer reads on a thread of Qt's until
+  Qt has removed it (the device is held until 'destroyed'); a QNetworkReply
+  holds what it sends; a player of QML holds its device though the program
+  holds no cute object for it; and what a function of the program raises
+  while a device is handed over leaves both held. Found on the way: P114,
+  the copy of a QScxmlCompiler, and P115, the same fault for every other
+  QObject, both open.
+  `tests/test_ledger_devices_handed_over.py` (32 tests; 32 fail on the code
+  before). 46 by_hand lines.
+  Checked on his PC, one core, with the display hidden: keep check "same
+  text True" for the 46 class files; the suite,
+  225 of 225 test files pass (54 skip something), 8m30s;
+  the five example checks. No ritual changed, so no Summon. Not checked:
+  another system than Linux; 'start' of QAudioSink and QAudioSource with a
+  sound system (tried with none, and with a stand-in); QtRemoteObjects and
+  QtWebEngineCore (stand-ins alone).
 
 - 2026-12-15, at about 23:27, on his word to go on: QPlatformMediaRecorder of
   QtMultimedia, what Qt has behind a QMediaRecorder, by hand, whole: 19

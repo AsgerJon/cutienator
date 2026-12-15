@@ -4,7 +4,9 @@ QTextDocumentWriter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextdocumentwriter.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextdocumentwriter.h, Qt 6.12.0. Changes made here are lost, save
+#  'setDevice', '__init__', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -222,14 +224,16 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QTextDocumentWriter holds it until it is
+      handed another one or None, or goes. None is passed on as no object.
     """
     #  void QTextDocumentWriter::setDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN19QTextDocumentWriter9setDeviceEP9QIODevice',
-        self._addressOf(device),
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   @overload(str)
   def setFileName(self, fileName: str) -> None:
@@ -297,8 +301,9 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QTextDocumentWriter holds it until it is
+      handed another one or None, or goes. None is passed on as no object.
 
     format : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
@@ -309,9 +314,10 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QTextDocumentWriterC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format),
+        self._lentAddressOf(device), self._valueOf(format),
     ))
     self._getUglySide()
+    self._holdDevice(device)
 
   @overload(str)
   @overload(str, QByteArray)

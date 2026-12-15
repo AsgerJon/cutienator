@@ -4,7 +4,9 @@ QAudioDecoder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qaudiodecoder.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qaudiodecoder.h, Qt 6.12.0. Changes made here are lost, save
+#  'setSourceDevice', 'setSource', written by hand on 2026-12-15 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -384,6 +386,8 @@ class QAudioDecoder(QObject):
         'ritual_ZN13QAudioDecoder9setSourceERK4QUrl',
         self._valueOf(fileName),
     )
+    #  Qt reads no device any more.
+    self._holdDevice(QAudioDecoder.sourceDevice(self))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -397,14 +401,17 @@ class QAudioDecoder(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on reading,
+      on threads of its own too: it stays Python's own, and the QAudioDecoder
+      holds it until it is handed another source, or goes. None is passed on
+      as no object.
     """
     #  void QAudioDecoder::setSourceDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN13QAudioDecoder15setSourceDeviceEP9QIODevice',
-        self._addressOf(device),
+        self._heldAddressOf(device),
     )
+    self._holdDevice(QAudioDecoder.sourceDevice(self))
 
   @overload(QAudioFormat)
   def setAudioFormat(self, format: QAudioFormat) -> None:

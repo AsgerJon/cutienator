@@ -5,7 +5,8 @@ QWebEngineUrlRequestJob binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebengineurlrequestjob.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'reply', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -383,15 +384,18 @@ class QWebEngineUrlRequestJob(QObject):
       own.
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on reading on
+      a thread of its own: it stays Python's own, and the
+      QWebEngineUrlRequestJob holds it until Qt removes the
+      QWebEngineUrlRequestJob. None is passed on as no object.
     """
     #  void QWebEngineUrlRequestJob::reply(const QByteArray &contentType,
     #      QIODevice *device)
     self.uglySide.call(
         'ritual_ZN23QWebEngineUrlRequestJob5replyERK10QByteArrayP9QIODevice',
-        self._valueOf(contentType), self._addressOf(device),
+        self._valueOf(contentType), self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   @overload(Error)
   def fail(self, error: Error) -> None:

@@ -5,8 +5,9 @@ QXmlInputSource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
-#  '__copy__', '__deepcopy__', '__init__', written by hand on 2026-12-13
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__copy__', '__deepcopy__', '__init__', written by hand on 2026-12-13 (the
+#  last again on 2026-12-15) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -290,15 +291,17 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QXmlInputSource holds it for as long as it
+      lives. None is passed on as no object.
     """
     #  QXmlInputSource::QXmlInputSource(QIODevice *dev)
     self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1EP9QIODevice',
-        self._addressOf(dev),
+        self._lentAddressOf(dev),
     ))
     self._getUglySide()
+    self._holdDevice(dev)
 
   @overload(THIS)
   def __init__(self, other: QXmlInputSource) -> None:

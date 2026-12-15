@@ -7,9 +7,10 @@ QRemoteObjectNode binding of the Qt C++
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_keepForRemoting', '_refuseHandler', 'registerExternalSchema',
 #  written by hand on 2026-12-06, and '_madeSourceLocation',
-#  'remoteObjectAdded', 'remoteObjectRemoved', the docstring of 'acquire'
-#  and the class docstring, written by hand on 2026-12-12, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'remoteObjectAdded', 'remoteObjectRemoved', the docstring of 'acquire' and
+#  the class docstring, written by hand on 2026-12-12, and
+#  'addClientSideConnection', written by hand on 2026-12-15, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -753,13 +754,14 @@ class QRemoteObjectNode(QObject):
     ----------
 
     ioDevice : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QRemoteObjectNode holds it for as long as
+      it lives. None is passed on as no object.
     """
     #  void QRemoteObjectNode::addClientSideConnection(QIODevice *ioDevice)
     self.uglySide.call(
         'ritual_ZN17QRemoteObjectNode23addClientSideConnectionEP9QIODevice',
-        self._addressOf(ioDevice),
+        self._keptAddressOf(ioDevice),
     )
 
   @overload(str)

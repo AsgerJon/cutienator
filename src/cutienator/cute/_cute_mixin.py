@@ -1605,6 +1605,11 @@ class CuteMixin(BaseObject):
   #  a QPainter's 'begin' was handed: held until '_endLending'. See
   #  '_lentAddressOf'.
   __lent_objects__: Optional[Tuple[Any, ...]] = None
+  #  The QIODevice Qt goes on reading or writing through the C++ object
+  #  of this one, as a QImageReader reads the one it was made with, alone
+  #  in a list; two while a ritual hands over another one, an empty list
+  #  for none any more, and None for none so far. See '_holdDevice'.
+  __held_device__: Optional[List[Any]] = None
   #  The copies of smart pointers of C++ to the C++ object that Python
   #  holds, by the tag of their rituals; see '_cuteShared'.
   __smart_holds__: Optional[Dict[str, int]] = None
@@ -2085,8 +2090,6 @@ class CuteMixin(BaseObject):
       #  Added to the bytes a function of the class may have kept there
       #  before the first use, which Qt keeps the address of as well.
       self.__kept_bytes__ = (*(self.__kept_bytes__ or ()), *kept)
-    if borrowed:
-      self.__borrowed_objects__ = (*borrowed,)
     ugly.setAddress(address)
     #  A QObject is removed by Qt alone, by 'deleteLater' or its parent;
     #  see 'Ugly.letGo'. A destructor ritual it has from a base that is
@@ -2115,6 +2118,11 @@ class CuteMixin(BaseObject):
     #  was refused above, the next use raises the same once more.
     self.__ugly_side__ = ugly
     self.__creation_call__ = None
+    if borrowed:
+      #  After the Ugly, as Python lets go of what an object holds in the
+      #  order it came to hold it: a QPainter that goes writes the end of
+      #  a PDF file through its QPdfWriter, which has to be whole then.
+      self.__borrowed_objects__ = (*borrowed,)
     if self.__watched_by_qt__:
       if not CuteMixin.__finish_noted__:
         type.__setattr__(CuteMixin, '__finish_noted__', True)
@@ -3076,6 +3084,55 @@ class CuteMixin(BaseObject):
       ugly.keepCuteSide()
     return self._lentAddressOf(cuteSide, qtClass, self)
 
+  def _heldAddressOf(self, device: Optional[Any]) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of a QIODevice that Qt goes on
+    reading or writing through the C++ object of this cute object, in
+    the place of the one before, as 'QImageReader::setDevice' takes it:
+    its address, or None for None.
+
+    This one holds it from here on, beside the one before, into which Qt
+    may write until the ritual has run; '_holdDevice' tells which of the
+    two stays. Where the ritual raises what a function of the program
+    raised inside of it, both stay, as nobody knows which of them Qt has.
+    """
+    self._holdDevice(*(self.__held_device__ or ()), device)
+    return self._lentAddressOf(device)
+
+  def _holdDevice(self, *devices: Any) -> None:
+    """
+    Tells which QIODevice Qt goes on reading or writing through the C++
+    object of this cute object, as a QImageReader reads the one it was
+    made with: this one holds it until it is told of another one or of
+    None, or goes. Qt never removes such a device, so Python does, once
+    nothing else holds it. A function handing one over ends with it:
+
+      self.uglySide.call('ritual_...', self._heldAddressOf(device))
+      self._holdDevice(device)
+
+    - A C++ object Python owns is removed before the device, as a
+      QTextStream writes the last of its text then: Python lets go of
+      what an object holds in the order it came to hold it, and its Ugly,
+      asked for here, comes first.
+    - A QObject reads until Qt has removed it, which is after its cute
+      object went, and a QMediaPlayer reads on a thread of Qt's: what is
+      connected to 'destroyed' holds the list, and empties it then.
+    - The cute object of a QObject Qt made, as one of QML, is kept until
+      then too, so that the next device finds it; see
+      'Ugly.keepCuteSide'.
+    """
+    ugly, held = self.uglySide, self.__held_device__
+    devices = [device for device in devices if device is not None]
+    if held is None:
+      if not devices:
+        return
+      self.__held_device__ = held = []
+      if ugly.isWatched():
+        self.destroyed.connect(lambda *_: held.clear())
+        if not ugly.isOurs():
+          ugly.keepCuteSide()
+    held[:] = devices
+
   def _readDevice(self, ugly: Any, device: Any) -> None:
     """
     Tells that the C++ object of this cute object, whose Ugly is 'ugly',
@@ -3096,6 +3153,7 @@ class CuteMixin(BaseObject):
         *(self.__borrowed_objects__ or ()),
         *(self.__stands_on__ or ()),
         *(self.__lent_objects__ or ()),
+        *(self.__held_device__ or ()),
     )
 
   def _readAlike(self, other: Any) -> None:

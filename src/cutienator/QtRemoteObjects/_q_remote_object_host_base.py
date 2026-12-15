@@ -6,7 +6,8 @@ QRemoteObjectHostBase binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_keepNameFilter', 'proxy', 'reverseProxy', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-06, and 'addHostSideConnection', written by hand on 2026-12-15,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -511,14 +512,15 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     ----------
 
     ioDevice : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QRemoteObjectHostBase holds it for as long
+      as it lives. None is passed on as no object.
     """
     #  void QRemoteObjectHostBase::addHostSideConnection(QIODevice *ioDevice)
     self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase21addHostSideConnectionEP9QIODevic'
         'e',
-        self._addressOf(ioDevice),
+        self._keptAddressOf(ioDevice),
     )
 
   @overload(QUrl)

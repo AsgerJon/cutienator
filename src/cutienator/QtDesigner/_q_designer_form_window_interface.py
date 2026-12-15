@@ -6,8 +6,9 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost,
 #  save 'simplifySelection', '__virtual_functions__' (with
-#  'simplifySelection'), '__virtual_left_out__' (without it), written by
-#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'simplifySelection'), '__virtual_left_out__' (without it), written by hand
+#  on 2026-12-12, and 'setContents', written by hand on 2026-12-15, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1631,8 +1632,8 @@ class QDesignerFormWindowInterface(QWidget):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1656,7 +1657,7 @@ class QDesignerFormWindowInterface(QWidget):
     return self.uglySide.call(
         'ritual_ZN28QDesignerFormWindowInterface11setContentsEP9QIODeviceP7'
         'QString',
-        self._addressOf(dev), self._addressOf(errorMessage),
+        self._lentAddressOf(dev), self._addressOf(errorMessage),
     )
 
   @overload(str)

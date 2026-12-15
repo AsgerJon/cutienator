@@ -5,9 +5,10 @@ QTextStream binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost, save
-#  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again
-#  on 2026-12-15), and 'setString', written by hand on 2026-12-15, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again on
+#  2026-12-15), and 'setString', written by hand on 2026-12-15, and
+#  'setDevice', '__init__', written by hand on 2026-12-15, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -543,14 +544,16 @@ class QTextStream(QIODeviceBase):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QTextStream holds it until it is handed
+      another one or None, or goes. None is passed on as no object.
     """
     #  void QTextStream::setDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN11QTextStream9setDeviceEP9QIODevice',
-        self._addressOf(device),
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   @overload(QString)
   @overload(NoneType)
@@ -1096,15 +1099,17 @@ class QTextStream(QIODeviceBase):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QTextStream holds it until it is handed
+      another one or None, or goes. None is passed on as no object.
     """
     #  QTextStream::QTextStream(QIODevice *device)
     self._noteCreation(QTextStream, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QTextStreamC1EP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     ))
     self._getUglySide()
+    self._holdDevice(device)
 
   @overload(QString)
   @overload(QString, QIODeviceBase.OpenMode)

@@ -7,7 +7,8 @@ QPixmap binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save '__bool__', written by hand on
 #  2026-12-07, '__doc__', written by hand on 2026-12-12, and 'handle',
 #  '__init__', 'paintEngine' and 'data_ptr', written by hand on 2026-12-15,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'save', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -827,8 +828,8 @@ class QPixmap(QPaintDevice):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt writes into for
+      the call alone: it stays Python's own. None is passed on as no object.
 
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
@@ -841,7 +842,7 @@ class QPixmap(QPaintDevice):
     #      const
     return self.uglySide.call(
         'ritual_ZNK7QPixmap4saveEP9QIODevicePKci',
-        self._addressOf(device), self._bytesOf(format), quality,
+        self._lentAddressOf(device), self._bytesOf(format), quality,
     )
 
   @overload(int, int, int, int)

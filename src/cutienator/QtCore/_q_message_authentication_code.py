@@ -6,8 +6,8 @@ QMessageAuthenticationCode binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmessageauthenticationcode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_findMacBuffer', '_viewOfMacBuffer', 'hashInto', written by
-#  hand on 2026-12-06 (the last again on 2026-12-15) and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06 (the last again on 2026-12-15), and 'addData', written
+#  by hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -398,13 +398,13 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
     """
     #  bool QMessageAuthenticationCode::addData(QIODevice *device)
     return self.uglySide.call(
         'ritual_ZN26QMessageAuthenticationCode7addDataEP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     )
 
   @staticmethod

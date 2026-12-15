@@ -5,7 +5,8 @@ QMovie binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qmovie.h,
 #  Qt 6.12.0. Changes made here are lost, save 'bindableCacheMode',
-#  'bindableSpeed', written by hand on 2026-12-04 and kept by hand; see
+#  'bindableSpeed', written by hand on 2026-12-04, and 'setDevice',
+#  '__init__', written by hand on 2026-12-15, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -487,13 +488,16 @@ class QMovie(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QMovie holds it until it is handed another
+      one or None, or goes. None is passed on as no object.
     """
     #  void QMovie::setDevice(QIODevice *device)
     self.uglySide.call(
-        'ritual_ZN6QMovie9setDeviceEP9QIODevice', self._addressOf(device),
+        'ritual_ZN6QMovie9setDeviceEP9QIODevice',
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   @overload(str)
   def setFileName(self, fileName: str) -> None:
@@ -653,8 +657,9 @@ class QMovie(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QMovie holds it until it is handed another
+      one or None, or goes. None is passed on as no object.
 
     format : Optional[QByteArray]
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
@@ -671,9 +676,10 @@ class QMovie(QObject):
       format = QByteArray()
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject',
-        self._addressOf(device), self._valueOf(format),
+        self._lentAddressOf(device), self._valueOf(format),
         self._addressOf(parent),
     ))
+    self._holdDevice(device)
 
   @overload()
   @overload(QObject)

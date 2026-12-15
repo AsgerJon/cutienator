@@ -6,10 +6,11 @@ QScxmlCompiler binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtScxml/qscxmlcompiler.h, Qt 6.12.0. Changes made here are lost, save
 #  'Loader.__doc__', 'Loader.__virtual_functions__', 'Loader.load', written
-#  by hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
-#  Taken out by hand on 2026-12-12: 'Loader.__virtual_left_out__', which
-#  held 'load' alone, now among the virtual functions: the 'QStringList
-#  *errors' Qt hands it is a cute QList[str] standing on Qt's own list.
+#  by hand on 2026-12-12, and '__init__', written by hand on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
+#  2026-12-12: 'Loader.__virtual_left_out__', which held 'load' alone, now
+#  among the virtual functions: the 'QStringList *errors' Qt hands it is a
+#  cute QList[str] standing on Qt's own list.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -452,13 +453,14 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     ----------
 
     xmlReader : Optional[QXmlStreamReader]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which 'compile' reads: it
+      stays Python's own, and the QScxmlCompiler holds it for as long as it
+      lives. None is passed on as no object.
     """
     #  QScxmlCompiler::QScxmlCompiler(QXmlStreamReader *xmlReader)
     self._noteCreation(QScxmlCompiler, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN14QScxmlCompilerC1EP16QXmlStreamReader',
-        self._addressOf(xmlReader),
+        self._madeOnAddress(xmlReader),
     ))
     self._getUglySide()
 

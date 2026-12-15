@@ -4,7 +4,9 @@ QUiLoader binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtUiTools/quiloader.h, Qt 6.12.0. Changes made here are lost.
+#  QtUiTools/quiloader.h, Qt 6.12.0. Changes made here are lost, save 'load',
+#  written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -479,8 +481,8 @@ class QUiLoader(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     parentWidget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -496,7 +498,7 @@ class QUiLoader(QObject):
     #  QWidget *QUiLoader::load(QIODevice *device, QWidget *parentWidget)
     address = self.uglySide.call(
         'ritual_ZN9QUiLoader4loadEP9QIODeviceP7QWidget',
-        self._addressOf(device), self._addressOf(parentWidget),
+        self._lentAddressOf(device), self._addressOf(parentWidget),
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)

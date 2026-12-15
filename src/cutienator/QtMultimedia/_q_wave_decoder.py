@@ -4,7 +4,9 @@ QWaveDecoder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qwavedecoder.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qwavedecoder.h, Qt 6.12.0. Changes made here are lost, save
+#  'setIODevice', '__init__', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -290,13 +292,14 @@ class QWaveDecoder(QIODevice):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. Qt does nothing with it: a
+      QWaveDecoder goes on reading the one it was made with. None is passed
+      on as no object.
     """
     #  void QWaveDecoder::setIODevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN12QWaveDecoder11setIODeviceEP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,8 +335,9 @@ class QWaveDecoder(QIODevice):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QWaveDecoder holds it for as long as it
+      lives. None is passed on as no object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -342,8 +346,9 @@ class QWaveDecoder(QIODevice):
     #  QWaveDecoder::QWaveDecoder(QIODevice *device, QObject *parent)
     self._noteCreation(QWaveDecoder, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QWaveDecoderC1EP9QIODeviceP7QObject',
-        self._addressOf(device), self._addressOf(parent),
+        self._lentAddressOf(device), self._addressOf(parent),
     ))
+    self._holdDevice(device)
 
   @overload(QIODevice, QAudioFormat)
   @overload(NoneType, QAudioFormat)
@@ -368,8 +373,9 @@ class QWaveDecoder(QIODevice):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QWaveDecoder holds it for as long as it
+      lives. None is passed on as no object.
 
     format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
@@ -384,9 +390,10 @@ class QWaveDecoder(QIODevice):
     self._noteCreation(QWaveDecoder, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN12QWaveDecoderC1EP9QIODeviceRK12QAudioFormatP7QObject',
-        self._addressOf(device), self._valueOf(format),
+        self._lentAddressOf(device), self._valueOf(format),
         self._addressOf(parent),
     ))
+    self._holdDevice(device)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,8 +8,8 @@ QScxmlStateMachine binding of the Qt C++
 #  'bindableDataModel', 'bindableInitialValues', 'bindableInitialized',
 #  'bindableInvokedServices', 'bindableLoader', 'bindableTableData', written
 #  by hand on 2026-12-04, and '_checkStateFunction', 'onEntry', 'onExit',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and 'fromData', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -220,8 +220,8 @@ class QScxmlStateMachine(QObject):
     ----------
 
     data : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     fileName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
@@ -240,7 +240,7 @@ class QScxmlStateMachine(QObject):
     address = Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlStateMachine8fromDataEP9QIODeviceRK7QString',
-        CuteMixin._addressOf(data), fileName,
+        CuteMixin._lentAddressOf(data), fileName,
     )
     return QScxmlStateMachine._cuteAt(address)
 

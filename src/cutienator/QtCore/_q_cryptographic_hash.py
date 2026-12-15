@@ -4,10 +4,10 @@ QCryptographicHash binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcryptographichash.h, Qt 6.12.0. Changes made here are lost,
-#  save '_findHashBuffer', 'hashInto', written by hand on 2026-12-06 (the
-#  second again on 2026-12-15) and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtCore/qcryptographichash.h, Qt 6.12.0. Changes made here are lost, save
+#  '_findHashBuffer', 'hashInto', written by hand on 2026-12-06 (the second
+#  again on 2026-12-15), and 'addData', written by hand on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -454,13 +454,13 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
     """
     #  bool QCryptographicHash::addData(QIODevice *device)
     return self.uglySide.call(
         'ritual_ZN18QCryptographicHash7addDataEP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     )
 
   @staticmethod

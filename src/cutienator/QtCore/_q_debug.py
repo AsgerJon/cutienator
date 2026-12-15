@@ -9,8 +9,8 @@ QDebug binding of the Qt C++
 #  '__lshift__', its form taking a tuple written by hand on 2026-12-08 and
 #  its form taking a str on 2026-12-12, and its form taking any object on
 #  2026-12-15, and 'maybeQuote', '__doc__', written by hand on 2026-12-12,
-#  and 'swap' and '__init__', its form taking a QDebug, on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'swap' and '__init__', its forms taking a QDebug and a QIODevice, on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -690,14 +690,17 @@ class QDebug(QIODeviceBase):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QDebug holds it for as long as it lives.
+      None is passed on as no object.
     """
     #  QDebug::QDebug(QIODevice *device)
     self._noteCreation(QDebug, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QDebugC1EP9QIODevice', self._addressOf(device),
+        'QtCore', 'ritual_ZN6QDebugC1EP9QIODevice',
+        self._lentAddressOf(device),
     ))
     self._getUglySide()
+    self._holdDevice(device)
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:

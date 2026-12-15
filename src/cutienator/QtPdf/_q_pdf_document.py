@@ -4,7 +4,9 @@ QPdfDocument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPdf/qpdfdocument.h, Qt 6.12.0. Changes made here are lost.
+#  QtPdf/qpdfdocument.h, Qt 6.12.0. Changes made here are lost, save 'load',
+#  'close', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -481,13 +483,17 @@ class QPdfDocument(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on reading as
+      pages are drawn: it stays Python's own, and the QPdfDocument holds it
+      until another one is loaded, or 'close', or goes. None is passed on as
+      no object.
     """
     #  void QPdfDocument::load(QIODevice *device)
     self.uglySide.call(
-        'ritual_ZN12QPdfDocument4loadEP9QIODevice', self._addressOf(device),
+        'ritual_ZN12QPdfDocument4loadEP9QIODevice',
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   def close(self) -> None:
     """
@@ -497,6 +503,8 @@ class QPdfDocument(QObject):
     """
     #  void QPdfDocument::close()
     self.uglySide.call('ritual_ZN12QPdfDocument5closeEv')
+    #  Qt reads no device any more.
+    self._holdDevice(None)
 
   @overload(int)
   def pageLabel(self, page: int) -> str:

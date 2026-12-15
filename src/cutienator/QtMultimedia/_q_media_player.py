@@ -4,7 +4,9 @@ QMediaPlayer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qmediaplayer.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qmediaplayer.h, Qt 6.12.0. Changes made here are lost, save
+#  'setSourceDevice', 'setSource', written by hand on 2026-12-15 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -924,6 +926,8 @@ class QMediaPlayer(QObject):
     self.uglySide.call(
         'ritual_ZN12QMediaPlayer9setSourceERK4QUrl', self._valueOf(source),
     )
+    #  Qt reads no device any more.
+    self._holdDevice(QMediaPlayer.sourceDevice(self))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -944,8 +948,10 @@ class QMediaPlayer(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on reading,
+      on threads of its own too: it stays Python's own, and the QMediaPlayer
+      holds it until it is handed another source, or goes. None is passed on
+      as no object.
 
     sourceUrl : Optional[QUrl]
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -958,8 +964,9 @@ class QMediaPlayer(QObject):
       sourceUrl = QUrl()
     self.uglySide.call(
         'ritual_ZN12QMediaPlayer15setSourceDeviceEP9QIODeviceRK4QUrl',
-        self._addressOf(device), self._valueOf(sourceUrl),
+        self._heldAddressOf(device), self._valueOf(sourceUrl),
     )
+    self._holdDevice(QMediaPlayer.sourceDevice(self))
 
   @overload(bool)
   def setPitchCompensation(self, enabled: bool) -> None:

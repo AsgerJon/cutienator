@@ -4,11 +4,10 @@ QMediaRecorder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are lost,
-#  save 'platformRecoder', '__platform_side__', 'setOutputDevice', 'record',
-#  '_recordInto', '__kept_device__', '__recorded_into__' and
-#  '__record_number__', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are lost, save
+#  'platformRecoder', '__platform_side__', 'setOutputDevice', 'record',
+#  '_recordInto', '__recorded_into__' and '__record_number__', written by
+#  hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import itertools
@@ -243,8 +242,6 @@ class QMediaRecorder(QObject):
   #  The cute object 'platformRecoder' gave last, held weakly; see
   #  'QPlatformMediaRecorder._cuteOf'.
   __platform_side__ = None  # type: Optional[object]
-  #  The device 'setOutputDevice' was handed last, which Qt does not hold.
-  __kept_device__ = None  # type: Optional[QIODevice]
   #  The devices recordings are being written into, each at the number of its
   #  recorder; see '_recordInto'.
   __recorded_into__ = dict()  # type: Dict[int, QIODevice]
@@ -645,13 +642,9 @@ class QMediaRecorder(QObject):
     #  void QMediaRecorder::setOutputDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN14QMediaRecorder15setOutputDeviceEP9QIODevice',
-        self._lentAddressOf(device),
+        self._heldAddressOf(device),
     )
-    self.__kept_device__ = device
-    if not self.uglySide.isOurs():
-      #  Qt made the recorder, as one of QML: the program need not hold the
-      #  cute one.
-      self.uglySide.keepCuteSide()
+    self._holdDevice(device)
 
   @overload(QMediaFormat)
   def setMediaFormat(self, format: QMediaFormat) -> None:

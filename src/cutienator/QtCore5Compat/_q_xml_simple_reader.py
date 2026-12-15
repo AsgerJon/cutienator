@@ -4,7 +4,9 @@ QXmlSimpleReader binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save 'parse',
+#  '__kept_input__', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -122,6 +124,9 @@ class QXmlSimpleReader(QXmlReader):
   #  Fallback Variables
 
   #  Private Variables
+  #  What 'parse' was handed last, which 'parseContinue' goes on
+  #  reading.
+  __kept_input__ = None  # type: Optional[QXmlInputSource]
 
   #  Public Variables
 
@@ -678,8 +683,10 @@ class QXmlSimpleReader(QXmlReader):
     ----------
 
     input : Optional[QXmlInputSource]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which 'parseContinue'
+      goes on reading: it stays Python's own, and the QXmlSimpleReader
+      holds it until it is handed another one, or goes. None is passed on
+      as no object.
 
     incremental : bool
       Passed on as it is.
@@ -689,7 +696,11 @@ class QXmlSimpleReader(QXmlReader):
     ritual = 'ritual_ZN16QXmlSimpleReader5parseEPK15QXmlInputSourceb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QXmlSimpleReader5parseEPK15QXmlInputSourceb'
-    return self.uglySide.call(ritual, self._addressOf(input), incremental)
+    #  'parseContinue' goes on reading it.
+    self.__kept_input__ = input
+    return self.uglySide.call(
+        ritual, self._lentAddressOf(input), incremental,
+    )
 
   def parseContinue(self) -> bool:
     """

@@ -5,7 +5,8 @@ QCborStreamWriter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborstreamwriter.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', written by hand on 2026-12-15 and kept by hand; see
+#  '__doc__', written by hand on 2026-12-15, and 'setDevice', '__init__',
+#  written by hand on 2026-12-15, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -161,14 +162,16 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QCborStreamWriter holds it until it is
+      handed another one or None, or goes. None is passed on as no object.
     """
     #  void QCborStreamWriter::setDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN17QCborStreamWriter9setDeviceEP9QIODevice',
-        self._addressOf(device),
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,15 +199,17 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QCborStreamWriter holds it until it is
+      handed another one or None, or goes. None is passed on as no object.
     """
     #  QCborStreamWriter::QCborStreamWriter(QIODevice *device)
     self._noteCreation(QCborStreamWriter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QCborStreamWriterC1EP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     ))
     self._getUglySide()
+    self._holdDevice(device)
 
   @overload(QByteArray)
   def __init__(self, data: Optional[QByteArray]) -> None:

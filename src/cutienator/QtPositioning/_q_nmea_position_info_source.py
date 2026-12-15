@@ -5,7 +5,8 @@ QNmeaPositionInfoSource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qnmeapositioninfosource.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setDevice', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -409,14 +410,17 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
     ----------
 
     source : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on reading:
+      it stays Python's own, and the QNmeaPositionInfoSource holds it for as
+      long as it lives. Qt takes the first one alone, and leaves every later
+      one. None is passed on as no object.
     """
     #  void QNmeaPositionInfoSource::setDevice(QIODevice *source)
     self.uglySide.call(
         'ritual_ZN23QNmeaPositionInfoSource9setDeviceEP9QIODevice',
-        self._addressOf(source),
+        self._heldAddressOf(source),
     )
+    self._holdDevice(QNmeaPositionInfoSource.device(self))
 
   @overload(int)
   def setUpdateInterval(self, msec: int) -> None:

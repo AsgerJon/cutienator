@@ -4,7 +4,9 @@ QImageReader binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qimagereader.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qimagereader.h, Qt 6.12.0. Changes made here are lost, save
+#  'imageFormat', 'setDevice', '__init__', written by hand on 2026-12-15 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -468,8 +470,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     Returns
     -------
@@ -480,7 +482,7 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     #  QByteArray QImageReader::imageFormat(QIODevice *device)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QImageReader11imageFormatEP9QIODevice',
-        CuteMixin._addressOf(device),
+        CuteMixin._lentAddressOf(device),
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
@@ -893,14 +895,16 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QImageReader holds it until it is handed
+      another one or None, or goes. None is passed on as no object.
     """
     #  void QImageReader::setDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN12QImageReader9setDeviceEP9QIODevice',
-        self._addressOf(device),
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   @overload(str)
   def setFileName(self, fileName: str) -> None:
@@ -1077,8 +1081,9 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QImageReader holds it until it is handed
+      another one or None, or goes. None is passed on as no object.
 
     format : Optional[QByteArray]
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
@@ -1091,9 +1096,10 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
       format = QByteArray()
     self._noteCreation(QImageReader, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QImageReaderC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format),
+        self._lentAddressOf(device), self._valueOf(format),
     ))
     self._getUglySide()
+    self._holdDevice(device)
 
   @overload(str)
   @overload(str, QByteArray)

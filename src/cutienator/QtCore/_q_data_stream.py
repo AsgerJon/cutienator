@@ -6,8 +6,8 @@ QDataStream binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost, save
 #  'readBytes', written by hand on 2026-12-06, and '__lshift__', '__doc__',
-#  written by hand on 2026-12-12, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, and 'setDevice', '__init__', written by
+#  hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -392,13 +392,16 @@ class QDataStream(QIODeviceBase):
     ----------
 
     d : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QDataStream holds it until it is handed
+      another one or None, or goes. None is passed on as no object.
     """
     #  void QDataStream::setDevice(QIODevice *a0)
     self.uglySide.call(
-        'ritual_ZN11QDataStream9setDeviceEP9QIODevice', self._addressOf(d),
+        'ritual_ZN11QDataStream9setDeviceEP9QIODevice',
+        self._heldAddressOf(d),
     )
+    self._holdDevice(d)
 
   @overload(Status)
   def setStatus(self, status: Status) -> None:
@@ -639,15 +642,17 @@ class QDataStream(QIODeviceBase):
     ----------
 
     a0 : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on using: it
+      stays Python's own, and the QDataStream holds it until it is handed
+      another one or None, or goes. None is passed on as no object.
     """
     #  QDataStream::QDataStream(QIODevice *a0)
     self._noteCreation(QDataStream, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDataStreamC1EP9QIODevice',
-        self._addressOf(a0),
+        self._lentAddressOf(a0),
     ))
     self._getUglySide()
+    self._holdDevice(a0)
 
   @overload(QByteArray, QIODeviceBase.OpenMode)
   @overload(NoneType, QIODeviceBase.OpenMode)

@@ -7,8 +7,9 @@ QNmeaSatelliteInfoSource binding of the Qt C++
 #  QtPositioning/qnmeasatelliteinfosource.h, Qt 6.12.0. Changes made here are
 #  lost, save 'parseSatelliteInfoFromNmea', written by hand on 2026-12-12,
 #  and '__doc__', '__virtual_functions__' (with the two functions Qt calls
-#  that the class declares), written by hand on 2026-12-14, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-14:
+#  that the class declares), written by hand on 2026-12-14, and 'setDevice',
+#  written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-14:
 #  '__virtual_left_out__', whose two functions are among the virtual
 #  functions now.
 from __future__ import annotations
@@ -391,14 +392,17 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     ----------
 
     source : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt goes on reading:
+      it stays Python's own, and the QNmeaSatelliteInfoSource holds it for as
+      long as it lives. Qt takes the first one alone, and leaves every later
+      one. None is passed on as no object.
     """
     #  void QNmeaSatelliteInfoSource::setDevice(QIODevice *source)
     self.uglySide.call(
         'ritual_ZN24QNmeaSatelliteInfoSource9setDeviceEP9QIODevice',
-        self._addressOf(source),
+        self._heldAddressOf(source),
     )
+    self._holdDevice(QNmeaSatelliteInfoSource.device(self))
 
   @overload(int)
   def setUpdateInterval(self, msec: int) -> None:

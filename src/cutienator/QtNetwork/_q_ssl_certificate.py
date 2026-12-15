@@ -4,9 +4,10 @@ QSslCertificate binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost,
-#  save '_createAlternativeNameMap', 'subjectAlternativeNames', written by
-#  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost, save
+#  '_createAlternativeNameMap', 'subjectAlternativeNames', written by hand on
+#  2026-12-07, and 'fromDevice', 'importPkcs12', '__init__', written by hand
+#  on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -189,8 +190,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     format : QSsl.EncodingFormat
       Passed on as its number. May be left out, as in Qt: it is then
@@ -208,7 +209,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         'QtNetwork',
         'ritual_ZN15QSslCertificate10fromDeviceEP9QIODeviceN4QSsl14Encoding'
         'FormatE',
-        CuteMixin._addressOf(device), format.value,
+        CuteMixin._lentAddressOf(device), format.value,
     )
     return QList[QSslCertificate]._cuteOwning(address)
 
@@ -392,8 +393,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     key : Optional[QSslKey]
       Passed on as the address of its C++ object. None is passed on as no
@@ -422,8 +423,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         'QtNetwork',
         'ritual_ZN15QSslCertificate12importPkcs12EP9QIODeviceP7QSslKeyPS_P5'
         'QListIS_ERK10QByteArray',
-        CuteMixin._addressOf(device), CuteMixin._addressOf(key),
-        CuteMixin._addressOf(cert), caCertificates,
+        CuteMixin._lentAddressOf(device), CuteMixin._lentAddressOf(key),
+        CuteMixin._lentAddressOf(cert), caCertificates,
         CuteMixin._valueOf(passPhrase),
     )
 
@@ -1012,8 +1013,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     format : QSsl.EncodingFormat
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1024,7 +1025,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificateC1EP9QIODeviceN4QSsl14EncodingFormatE',
-        self._addressOf(device), format.value,
+        self._lentAddressOf(device), format.value,
     ))
     self._getUglySide()
 

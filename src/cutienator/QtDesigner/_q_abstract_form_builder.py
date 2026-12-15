@@ -5,8 +5,9 @@ QAbstractFormBuilder binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are lost,
-#  save '__doc__', 'applyProperties', written by hand on 2026-12-12 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save '__doc__', 'applyProperties', written by hand on 2026-12-12, and
+#  'load', 'save', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -571,8 +572,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     parentWidget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -592,7 +593,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget')
     address = self.uglySide.call(
-        ritual, self._addressOf(dev), self._addressOf(parentWidget),
+        ritual, self._lentAddressOf(dev), self._addressOf(parentWidget),
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
@@ -616,8 +617,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt writes into for
+      the call alone: it stays Python's own. None is passed on as no object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -628,7 +629,9 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN20QAbstractFormBuilder4saveEP9QIODeviceP7QWidget')
-    self.uglySide.call(ritual, self._addressOf(dev), self._addressOf(widget))
+    self.uglySide.call(
+        ritual, self._lentAddressOf(dev), self._addressOf(widget),
+    )
 
   @overload(QAction)
   @overload(NoneType)

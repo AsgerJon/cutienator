@@ -6,8 +6,9 @@ QPicture binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpicture.h, Qt 6.12.0. Changes made here are lost, save 'data_ptr',
 #  '__doc__', written by hand on 2026-12-12, 'data', written by hand on
-#  2026-12-14, and 'paintEngine', written by hand on 2026-12-15, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-14, and 'paintEngine', written by hand on 2026-12-15, and 'load',
+#  'save', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -468,12 +469,12 @@ class QPicture(QPaintDevice):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
     """
     #  bool QPicture::load(QIODevice *dev)
     return self.uglySide.call(
-        'ritual_ZN8QPicture4loadEP9QIODevice', self._addressOf(dev),
+        'ritual_ZN8QPicture4loadEP9QIODevice', self._lentAddressOf(dev),
     )
 
   @overload(str)
@@ -504,12 +505,12 @@ class QPicture(QPaintDevice):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt writes into for
+      the call alone: it stays Python's own. None is passed on as no object.
     """
     #  bool QPicture::save(QIODevice *dev)
     return self.uglySide.call(
-        'ritual_ZN8QPicture4saveEP9QIODevice', self._addressOf(dev),
+        'ritual_ZN8QPicture4saveEP9QIODevice', self._lentAddressOf(dev),
     )
 
   @overload(str)

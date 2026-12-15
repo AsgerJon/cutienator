@@ -5,8 +5,9 @@ QAudioSource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qaudiosource.h, Qt 6.12.0. Changes made here are lost, save
-#  '_dropStart', '_getStartHold', '_handSamples', 'start', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_dropStart', '_getStartHold', '_handSamples', 'start', written by hand on
+#  2026-12-06 (the last again on 2026-12-15) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -535,13 +536,17 @@ class QAudioSource(QObject):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
+      Passed on as the address of its C++ object, which Qt goes on using
+      until 'stop': it stays Python's own, and the QAudioSource holds it
+      until it is started with another one, or goes. None is passed on as no
       object.
     """
     #  void QAudioSource::start(QIODevice *device)
     self.uglySide.call(
-        'ritual_ZN12QAudioSource5startEP9QIODevice', self._addressOf(device),
+        'ritual_ZN12QAudioSource5startEP9QIODevice',
+        self._heldAddressOf(device),
     )
+    self._holdDevice(device)
 
   @overload()
   def start(self) -> Optional[QIODevice]:

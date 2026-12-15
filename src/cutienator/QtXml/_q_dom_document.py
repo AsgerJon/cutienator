@@ -4,7 +4,8 @@ QDomDocument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'setContent', written by hand on
+#  2026-12-15 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -677,8 +678,8 @@ class QDomDocument(QDomNode):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     namespaceProcessing : bool
       Passed on as it is.
@@ -700,7 +701,8 @@ class QDomDocument(QDomNode):
     errorColumn = ctypes.c_int()
     given = self.uglySide.call(
         'ritual_ZN12QDomDocument10setContentEP9QIODevicebP7QStringPiS4_',
-        self._addressOf(dev), namespaceProcessing, self._addressOf(errorMsg),
+        self._lentAddressOf(dev), namespaceProcessing,
+        self._addressOf(errorMsg),
         ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
     )
     return given, errorLine.value, errorColumn.value
@@ -805,8 +807,8 @@ class QDomDocument(QDomNode):
     ----------
 
     dev : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     errorMsg : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -824,7 +826,7 @@ class QDomDocument(QDomNode):
     errorColumn = ctypes.c_int()
     given = self.uglySide.call(
         'ritual_ZN12QDomDocument10setContentEP9QIODeviceP7QStringPiS4_',
-        self._addressOf(dev), self._addressOf(errorMsg),
+        self._lentAddressOf(dev), self._addressOf(errorMsg),
         ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
     )
     return given, errorLine.value, errorColumn.value
@@ -937,8 +939,8 @@ class QDomDocument(QDomNode):
     ----------
 
     device : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
 
     options : ParseOptions
       Passed on as its number. May be left out, as in Qt: it is then
@@ -956,7 +958,7 @@ class QDomDocument(QDomNode):
     address = self.uglySide.call(
         'ritual_ZN12QDomDocument10setContentEP9QIODevice6QFlagsINS_11ParseO'
         'ptionEE',
-        self._addressOf(device), options.value,
+        self._lentAddressOf(device), options.value,
     )
     return QDomDocument.ParseResult._cuteOwning(address)
 
