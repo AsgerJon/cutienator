@@ -9,10 +9,13 @@ QRhi binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import itertools
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -20,7 +23,7 @@ from ..QtCore import QByteArray, QSize
 from . import QRhiBuffer, QRhiSampler, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Dict, Iterator, Optional, Tuple
 
   from ..QtCore import QList, QThread
   from . import QMatrix4x4, QRhiGraphicsPipeline, QRhiResourceUpdateBatch
@@ -52,13 +55,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   'newShaderResourceBindings', 'newGraphicsPipeline',
   'nextResourceUpdateBatch',
   'isRecordingFrame', 'currentFrameSlot', 'finish',
-  'supportedSampleCounts', 'ubufAlignment', 'ubufAligned',
-  'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
+  'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
+  'ubufAligned', 'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
   'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
   'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
   'makeThreadLocalNativeContextCurrent', 'releaseCachedResources',
-  'isDeviceLost', 'pipelineCacheData', 'setPipelineCacheData', the
-  constant 'MAX_MIP_LEVELS', and the enums 'Implementation', 'Flag',
+  'isDeviceLost', 'pipelineCacheData', 'setPipelineCacheData',
+  'addCleanupCallback', 'removeCleanupCallback', the constant
+  'MAX_MIP_LEVELS', and the enums 'Implementation', 'Flag',
   'FrameOpResult', 'Feature', 'EndFrameFlag' and 'ResourceLimit'.
 
   What is left out, and why
@@ -74,9 +78,6 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     and 'updateSwapChainProxyData': each gives or takes a class of Qt's
     rendering layer cutienator does not have yet, as QRhiRenderBuffer
     and QRhiSwapChain.
-  - 'addCleanupCallback' and 'removeCleanupCallback': take a function of
-    C++; not written yet.
-  - 'supportedShadingRates': not written yet.
   - The enum 'BeginFrameFlag': Qt gives no name in it.
   """
 
@@ -790,6 +791,25 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  int QRhi::resourceLimit(ResourceLimit limit) const
     return self.uglySide.call('ritual_cute_rhi_resource_limit', limit.value)
 
+  @overload(int)
+  def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
+    """
+    Calls Qt's 'QList<QSize> QRhi::supportedShadingRates(int sampleCount)
+    const': the rates a program may shade at with that many samples, each
+    a QSize of pixels shaded as one. 1 by 1 is always among them.
+
+    Returns
+    -------
+
+    QList[QSize]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QSize> QRhi::supportedShadingRates(int sampleCount) const
+    address = self.uglySide.call(
+        'ritual_cute_rhi_supported_shading_rates', sampleCount)
+    from ..QtCore import QList
+    return QList[QSize]._cuteOwning(address)
+
   def makeThreadLocalNativeContextCurrent(self) -> bool:
     """Calls Qt's 'bool QRhi::makeThreadLocalNativeContextCurrent()'."""
     #  bool QRhi::makeThreadLocalNativeContextCurrent()
@@ -800,3 +820,214 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """Calls Qt's 'void QRhi::releaseCachedResources()'."""
     #  void QRhi::releaseCachedResources()
     self.uglySide.call('ritual_cute_rhi_release_cached_resources')
+
+  @overload(object)
+  def addCleanupCallback(self, callback: Callable) -> None:
+    """
+    Calls Qt's 'void QRhi::addCleanupCallback(const CleanupCallback
+    &callback)': Qt calls 'callback' as the QRhi is removed, while what
+    the QRhi made on the graphics card is still there, so that a program
+    lets go of its buffers, textures and the like in time.
+
+    Parameters
+    ----------
+
+    callback : Callable
+      Any function of Python taking one argument: Qt's function of C++,
+      'std::function<void(QRhi *)>'. It is called with the cute QRhi.
+
+    What to expect
+    --------------
+
+    - The function is called once, in the thread that removes the QRhi,
+      with the cute QRhi the program holds; where the program holds none
+      any more, with a new one standing for the QRhi. As in C++, the
+      QRhi is good inside the function alone: Qt removes it right after.
+    - Python holds the function until Qt lets go of it, which is after
+      the call. A function added without a key cannot be taken out
+      again, as in Qt.
+    - A QRhi that 'QRhi.create' made goes when its cute object goes. A
+      function that holds that cute object, or a buffer or a texture of
+      it, keeps the QRhi from going, and is then never called. Such a
+      QRhi still there as Python ends is not removed either.
+    - What the function raises is kept and raised where Python next
+      comes back from Qt; see 'Rituals.keepException'. While an
+      exception is kept, no further function is called.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' cannot be called.
+    """
+    #  void QRhi::addCleanupCallback(const CleanupCallback &callback)
+    if not callable(callback):
+      raise TypeException('callback', callback, Callable)
+    waiting, call, drop, numbers = QRhi._cuteRhiCleanup()
+    held = next(numbers)
+    waiting[held] = callback
+    try:
+      self.uglySide.call(
+          'ritual_cute_rhi_add_cleanup_callback',
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, held)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(held, None)
+      raise
+
+  @overload(object, object)
+  def addCleanupCallback(self, key: object, callback: Callable) -> None:
+    """
+    Calls Qt's 'void QRhi::addCleanupCallback(const void *key, const
+    CleanupCallback &callback)'; see the form taking the function alone.
+    Qt holds one function under a key: one added under a key that has a
+    function takes its place, and Python lets go of the one before;
+    'removeCleanupCallback(key)' takes the function out again.
+
+    Parameters
+    ----------
+
+    key : object
+      What Qt tells the functions apart by: an address, at which Qt
+      reads nothing. An int from 0 to the largest address, as
+      'id(thing)'; None, no address, which is a key as any other, and
+      the same key as 0; or memory Python does not copy, as bytes or a
+      bytearray, for the address where it begins.
+
+    callback : Callable
+      Any function of Python taking one argument, called with the cute
+      QRhi.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' cannot be called.
+
+    TypeError
+      'key' is none of those.
+
+    OverflowError
+      'key' is an int below 0 or above the largest address.
+    """
+    #  void QRhi::addCleanupCallback(const void *key, const
+    #      CleanupCallback &callback)
+    if not callable(callback):
+      raise TypeException('callback', callback, Callable)
+    address = QRhi._cleanupKeyOf(key)
+    waiting, call, drop, numbers = QRhi._cuteRhiCleanup()
+    held = next(numbers)
+    waiting[held] = callback
+    try:
+      self.uglySide.call(
+          'ritual_cute_rhi_add_keyed_cleanup_callback', address,
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, held)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(held, None)
+      raise
+
+  @overload(object)
+  def removeCleanupCallback(self, key: object) -> None:
+    """
+    Calls Qt's 'void QRhi::removeCleanupCallback(const void *key)': Qt
+    lets go of the function added under 'key' without calling it, and
+    Python lets go of it too. Nothing happens where no function is held
+    under 'key'.
+
+    Parameters
+    ----------
+
+    key : object
+      The key the function was added under; see 'addCleanupCallback'.
+
+    Raises
+    ------
+
+    TypeError
+      'key' is no key; see 'addCleanupCallback'.
+
+    OverflowError
+      'key' is an int below 0 or above the largest address.
+    """
+    #  void QRhi::removeCleanupCallback(const void *key)
+    self.uglySide.call(
+        'ritual_cute_rhi_remove_cleanup_callback', QRhi._cleanupKeyOf(key))
+
+  @staticmethod
+  def _cleanupKeyOf(key: object) -> Optional[int]:
+    """
+    Gives the address Qt takes as the key of a cleanup function; see
+    'addCleanupCallback'.
+
+    Raises
+    ------
+
+    TypeError
+      'key' is no int, not None and no memory Python does not copy.
+
+    OverflowError
+      'key' is an int below 0 or above the largest address.
+    """
+    if key is None:
+      return None
+    if isinstance(key, int) and not isinstance(key, bool):
+      top = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p)) - 1
+      if not 0 <= key <= top:
+        infoSpec = """The key of a cleanup function is an address, a
+        whole number from 0 to %d, and was handed %d."""
+        raise OverflowError(' '.join((infoSpec % (top, key)).split()))
+      return key
+    try:
+      view = memoryview(key)
+    except TypeError:
+      view = None
+    #  Memory that cannot be written and is not bytes would be copied for
+    #  the call, and the copy lies elsewhere each time: no key.
+    if view is None or (view.readonly and not isinstance(key, bytes)):
+      infoSpec = """The key of a cleanup function is an int, None, or
+      memory Python does not copy, as bytes or a bytearray, and was
+      handed a '%s'."""
+      raise TypeError(' '.join((infoSpec % type(key).__name__).split()))
+    return CuteMixin._memoryOf(key, None, False)[0]
+
+  @staticmethod
+  def _cuteRhiCleanup() -> Tuple[Dict[int, Callable], Any, Any, Iterator]:
+    """
+    Gives what the cleanup functions of every QRhi go through, made once
+    and kept by the module, as C++ holds only addresses: the functions Qt
+    still holds, each by the number Qt hands back with it; the two
+    functions of C every one of them is added with, which Qt calls as a
+    QRhi is removed and as it lets go of a function; and the numbers to
+    come.
+    """
+    state = globals().get('__cleanup_functions__', None)
+    if state is None:
+      waiting = dict()
+
+      def call(held: int, address: int) -> None:
+        """Hands a QRhi Qt is removing to one of its functions, for
+        Qt."""
+        if Rituals.hasKeptException():
+          return
+        try:
+          waiting[held](QRhi._cuteAt(address))
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(held: int) -> None:
+        """Lets go of a function Qt is done with."""
+        waiting.pop(held, None)
+
+      state = (
+          waiting,
+          ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)(call),
+          ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__cleanup_functions__', state)
+    return state

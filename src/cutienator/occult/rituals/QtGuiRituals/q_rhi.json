@@ -53,6 +53,16 @@
     "ritual_cute_rhi_new_shader_resource_bindings": ["address", "address"],
     "ritual_cute_rhi_new_sampler": [
       "address", "address", "int", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_rhi_supported_shading_rates": ["address", "address", "int"],
+    "ritual_cute_rhi_add_cleanup_callback": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_add_keyed_cleanup_callback": [
+      "nothing", "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_remove_cleanup_callback": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 00:55 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 02:15 on
+2026-12-15 three functions of QRhi written, under P95, with which a
+program is told when a QRhi goes and asks for its shading rates, no
+count changed; at about 00:55 on
 2026-12-15 the three structs inside QRhiTexture and QRhiBuffer written,
 under P95, with the seven functions that give or take them, no count
 changed; at about 00:25 on
@@ -669,10 +672,11 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'nativeTexture', 'createFrom' and the four functions of a view
   format of QRhiTexture, and 'nativeBuffer' of QRhiBuffer (see the
   Log). Every function Qt's QRhiTexture and QRhiBuffer have is there.
-  Not there yet, known so far. Inside the classes written, needing
-  no further class: 'supportedShadingRates', 'addCleanupCallback' and
-  'removeCleanupCallback' of QRhi.
-  Further:
+  Written 2026-12-15, at about 02:15: 'supportedShadingRates',
+  'addCleanupCallback' in its two forms and 'removeCleanupCallback'
+  of QRhi (see the Log). The classes written leave out no function
+  any more that needs no further class.
+  Not there yet, known so far:
   QRhiReadbackResult, which 'readBackBuffer' and 'readBackTexture'
   fill;
   QRhiRenderBuffer, which QRhiWidget and QQuickRhiItemRenderer hand
@@ -1194,6 +1198,46 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 02:15, on his "carry on" after a compaction: a
+  program is told when a QRhi goes, so that it lets go of its
+  buffers and textures in time, and asks at which rates it may
+  shade. Written by hand in the class file of QRhi:
+  'supportedShadingRates' (a new 'QList[QSize]'),
+  'addCleanupCallback(callback)' and 'addCleanupCallback(key,
+  callback)' (any function of Python taking the QRhi), and
+  'removeCleanupCallback(key)'; 4 rituals in `q_rhi.cpp`, the two
+  that add a function built as 'ritual_cute_request_permission' is
+  (a functor of C++ around two functions of C, 'call' and 'drop').
+  It follows the by_hand line of 2026-12-06 for the class file of
+  that time: a key is an int from 0 to the largest address
+  (OverflowError else), None (the same key as 0), or memory Python
+  does not copy, by the address it begins at (TypeError for anything
+  else); the function is held until Qt lets go of it; what it raises
+  is kept ('Rituals.keepException') and raised at the next ritual,
+  and no function is called while an exception is kept. The function
+  gets the cute QRhi the program holds, or a new one where none is
+  left, as for a QRhi 'QRhi.create' made, which goes when its cute
+  object goes. 2 by_hand lines.
+  `tests/test_ledger_eldritch_rhi_cleanup.py` (13 tests): called
+  once as the QRhi goes, with a QRhi that still answers; those
+  without a key first and in order; a function under a key replaced
+  and taken out; None and 0 one key; bytes and a bytearray as keys;
+  what is no key and what cannot be called refused, nothing held
+  then; what a function raises raised at the next ritual; a function
+  holding the cute QRhi keeps it until it is taken out; a texture
+  keeps its QRhi; the QRhi Qt Quick makes for a window hands over
+  the very cute QRhi the program holds, as its render control goes.
+  Checked on his PC, one core: Summon of QtGui OK (285 ritual files,
+  4 rituals more, none fewer); keep check "same text True" for the
+  class file; the suite,
+  200 of 200 test files pass (54 skip something), 7m04s;
+  the five example checks. Not checked: a QRhi removed in another
+  thread than the program's (Qt Quick's render thread); a QRhi of
+  Qt's own that Qt removes while Python ends; macOS and Windows.
+  Known and left as it is in C++: the QRhi handed to a function is
+  good inside the function alone, and a cute QRhi kept after Qt
+  removed the QRhi is not refused.
 
 - 2026-12-15, at about 00:55, on his "carry on" after a compaction: a
   program hands a texture another library made to Qt's rendering

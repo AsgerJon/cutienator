@@ -9,6 +9,7 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qthread.h>
+#include <memory>
 
 //  static QRhi *QRhi::create(Implementation impl, QRhiInitParams *params,
 //      Flags flags, QRhiNativeHandles *importDevice), for the Null backend,
@@ -279,4 +280,52 @@ QRhiSampler *ritual_cute_rhi_new_sampler(
       static_cast<QRhiSampler::AddressMode>(addressU),
       static_cast<QRhiSampler::AddressMode>(addressV),
       static_cast<QRhiSampler::AddressMode>(addressW));
+}
+
+//  QList<QSize> QRhi::supportedShadingRates(int sampleCount) const
+extern "C" Q_DECL_EXPORT
+QList<QSize> *ritual_cute_rhi_supported_shading_rates(
+    const QRhi *self,
+    int sampleCount) {
+  return new QList<QSize>(self->supportedShadingRates(sampleCount));
+}
+
+//  void QRhi::addCleanupCallback(const CleanupCallback &callback), with a
+//  functor of C++ around two functions of C that Python hands over. Qt
+//  calls the functor as the QRhi is removed: 'call' gets 'held' and the
+//  QRhi, which is still whole then. Qt keeps the functor until then, and
+//  Python its function as long: 'drop' is called with 'held' when the
+//  last copy of the functor goes, called or not. The shared pointer counts
+//  the copies, as C++ copies a functor on its way in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_add_cleanup_callback(
+    QRhi *self,
+    void (*call)(void *, QRhi *),
+    void (*drop)(void *),
+    void *held) {
+  std::shared_ptr<void> kept(held, drop);
+  self->addCleanupCallback(
+      [call, kept](QRhi *rhi) { call(kept.get(), rhi); });
+}
+
+//  void QRhi::addCleanupCallback(const void *key, const CleanupCallback
+//      &callback); see 'ritual_cute_rhi_add_cleanup_callback'. Qt reads
+//  nothing at 'key': it tells the functors apart by it. A functor Qt held
+//  under the same key goes as this one takes its place.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_add_keyed_cleanup_callback(
+    QRhi *self,
+    const void *key,
+    void (*call)(void *, QRhi *),
+    void (*drop)(void *),
+    void *held) {
+  std::shared_ptr<void> kept(held, drop);
+  self->addCleanupCallback(
+      key, [call, kept](QRhi *rhi) { call(kept.get(), rhi); });
+}
+
+//  void QRhi::removeCleanupCallback(const void *key)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_remove_cleanup_callback(QRhi *self, const void *key) {
+  self->removeCleanupCallback(key);
 }
