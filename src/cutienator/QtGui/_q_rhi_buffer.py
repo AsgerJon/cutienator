@@ -11,11 +11,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.desc import Field
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteFlags, CuteNum
+from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from ..QtCore import QByteArray
 from . import QRhiResource
 
@@ -40,10 +43,12 @@ class QRhiBuffer(QRhiResource):
   -----------
 
   'type', 'setType', 'usage', 'setUsage', 'size', 'setSize', 'create',
-  'beginFullDynamicBufferUpdateForCurrentFrame',
+  'nativeBuffer', 'beginFullDynamicBufferUpdateForCurrentFrame',
   'endFullDynamicBufferUpdateForCurrentFrame' and
-  'fullDynamicBufferUpdateForCurrentFrame', and the enums 'Type' and
-  'UsageFlag'.
+  'fullDynamicBufferUpdateForCurrentFrame'; the enumerating classes
+  'Type' and 'UsageFlag'; and the struct Qt writes inside the class,
+  'NativeBuffer', a class in here with Qt's data members as attributes.
+  Every function Qt's QRhiBuffer has is here.
 
   How its bytes get there
   -----------------------
@@ -55,12 +60,6 @@ class QRhiBuffer(QRhiResource):
   offset, data)' for one of the type 'Dynamic'. 'data' is a QByteArray,
   or memory of Python: the bytes 'struct.pack' gives, a bytearray, an
   array of numpy.
-
-  What is left out, and why
-  -------------------------
-
-  - Qt's 'nativeBuffer': gives a 'QRhiBuffer::NativeBuffer', a struct
-    written inside the class, which has no cute form yet.
   """
 
   class Type(CuteNum):
@@ -86,6 +85,247 @@ class QRhiBuffer(QRhiResource):
     IndirectBuffer = 0x10
 
   UsageFlags = UsageFlag
+
+  #  The struct Qt writes inside QRhiBuffer, a class in here as in C++.
+
+  class NativeBuffer(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QRhiBuffer::NativeBuffer: what a buffer is to the
+    graphics API under Qt's rendering layer (OpenGL, Vulkan, Direct3D,
+    Metal): up to three addresses, each of what that API knows one buffer of
+    its own by, and how many of the three are in use.
+    'QRhiBuffer.nativeBuffer' gives one, for a library that draws with that
+    API itself.
+
+    A struct of C++ with data members alone, which a program makes,
+    'QRhiBuffer.NativeBuffer()', and whose attributes it then sets. C++ hands
+    one around as a copy, so every C++ object behind a cute one is Python's
+    own: it is removed, by the ritual named in '__delete_ritual__', when the
+    cute object goes.
+
+    What exists
+    -----------
+
+    The data members of Qt's struct are attributes, 2 in all, named here with
+    what each holds in one just made: 'objects' (three times None),
+    'slotCount' (0); see the section 'NAMESPACE'. It can be made from Python,
+    in 2 ways; see '__init__'.
+
+    What to expect
+    --------------
+
+    - Each attribute is read and written in the C++ object at once. Anything
+      but what the member holds is refused with 'TypeException', and never
+      reaches C++.
+    - 'objects' is a tuple of three, where C++ has an array of three
+      addresses: each an address, a whole number, or None for no address.
+      Writing it takes a tuple or a list of three; 0 is no address there,
+      and is read as None.
+    - Each address is that of a place in memory holding what the graphics API
+      in use knows a buffer by, never that thing itself: the address of a
+      'GLuint' with OpenGL ('ctypes.c_uint.from_address(address).value' reads
+      it), of a 'VkBuffer' with Vulkan, and with Direct3D and Metal the
+      address of an address of the buffer object of that API.
+    - 'slotCount' says how many of the three are in use, from the first on: 0
+      where nothing of the graphics API stands behind the buffer, which is no
+      error; often 1 for a buffer of the type 'Immutable' or 'Static'; 2 or 3
+      for one of the type 'Dynamic', where Qt keeps a buffer for each frame
+      under way, and 'QRhi.currentFrameSlot()' says which one the frame being
+      drawn uses.
+    - Qt writes no '==' for the struct: two cute objects are equal where they
+      are one object, as Python has it.
+    - What a buffer gives is a copy: changing it changes nothing in the
+      buffer. The buffers the addresses lead to stay Qt's: Python removes
+      none of them when the NativeBuffer goes.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QRhiBuffer::NativeBuffer'
+
+    #  The destructor the compiler writes for the struct. Naming it makes
+    #  this a value class: Python owns every C++ object behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = 'ritual_cute_rhi_native_buffer_drop'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QRhiBuffer::NativeBuffer, each read and
+    #  written by rituals of its own.
+    objects = Field()
+    slotCount = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @objects.GET
+    def _getObjects(self) -> tuple:
+      """
+      Reads Qt's data member 'const void
+      *QRhiBuffer::NativeBuffer::objects[3]'.
+
+      Returns
+      -------
+
+      tuple
+        The three addresses, each a whole number, or None for no address.
+      """
+      #  reads the data member const void
+      #      *QRhiBuffer::NativeBuffer::objects[3]
+      return (*(self.uglySide.call(
+          'ritual_cute_rhi_native_buffer_object_at', index,
+      ) for index in range(3)),)
+
+    @slotCount.GET
+    def _getSlotCount(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiBuffer::NativeBuffer::slotCount'.
+      """
+      #  reads the data member int QRhiBuffer::NativeBuffer::slotCount
+      return self.uglySide.call('ritual_cute_rhi_native_buffer_slot_count')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @objects.SET
+    def _setObjects(self, value: tuple) -> None:
+      """
+      Writes Qt's data member 'const void
+      *QRhiBuffer::NativeBuffer::objects[3]': three addresses, in a tuple or
+      a list, each a whole number or None for no address. Anything else is
+      refused with 'TypeException', another count than three with
+      'ValueError', and a whole number that is no address, as one below 0,
+      with 'OverflowError'; nothing is written then.
+      """
+      if not isinstance(value, (tuple, list)):
+        raise TypeException('objects', value, tuple, list)
+      if len(value) != 3:
+        infoSpec = """QRhiBuffer.NativeBuffer.objects holds three addresses,
+        and was handed %d."""
+        raise ValueError(' '.join((infoSpec % len(value)).split()))
+      top = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p)) - 1
+      for one in value:
+        if one is None:
+          continue
+        if not isinstance(one, int):
+          raise TypeException('address', one, int, type(None))
+        if not 0 <= one <= top:
+          infoSpec = """QRhiBuffer.NativeBuffer.objects takes addresses,
+          whole numbers from 0 to %d, and was handed %d."""
+          raise OverflowError(' '.join((infoSpec % (top, one)).split()))
+      #  writes the data member const void
+      #      *QRhiBuffer::NativeBuffer::objects[3]
+      for index, one in enumerate(value):
+        self.uglySide.call(
+            'ritual_cute_rhi_native_buffer_set_object_at', index, one)
+
+    @slotCount.SET
+    def _setSlotCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiBuffer::NativeBuffer::slotCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('slotCount', value, int)
+      #  writes the data member int QRhiBuffer::NativeBuffer::slotCount
+      self.uglySide.call(
+          'ritual_cute_rhi_native_buffer_set_slot_count', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> NativeBuffer:
+      """
+      Gives a new NativeBuffer made by C++'s copy constructor: a C++ object
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QRhiBuffer.NativeBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeBuffer:
+      """As '__copy__': C++ copies a NativeBuffer whole."""
+      return QRhiBuffer.NativeBuffer(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiBuffer::NativeBuffer::NativeBuffer()', which is called at the
+      first use: every data member is zero then, as the docstring of the
+      class has it.
+      """
+      #  QRhiBuffer::NativeBuffer::NativeBuffer()
+      self._noteCreation(
+          QRhiBuffer.NativeBuffer, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_cute_rhi_native_buffer_new',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: NativeBuffer) -> None:
+      """
+      Calls Qt's 'QRhiBuffer::NativeBuffer::NativeBuffer(const
+      QRhiBuffer::NativeBuffer &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
+
+      Parameters
+      ----------
+
+      other : NativeBuffer
+        Passed on as a value: Qt reads the C++ object, which stays Python's
+        own.
+      """
+      #  QRhiBuffer::NativeBuffer::NativeBuffer(const
+      #      QRhiBuffer::NativeBuffer &other)
+      self._noteCreation(
+          QRhiBuffer.NativeBuffer, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_cute_rhi_native_buffer_copy',
+              self._valueOf(other),
+          ))
+      self._getUglySide()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,6 +452,25 @@ class QRhiBuffer(QRhiResource):
     """
     #  bool QRhiBuffer::create()
     return self.uglySide.call('ritual_cute_rhi_buffer_create')
+
+  def nativeBuffer(self) -> NativeBuffer:
+    """
+    Calls Qt's 'NativeBuffer QRhiBuffer::nativeBuffer()': what the buffer
+    is to the graphics API under Qt's rendering layer, for a library that
+    draws with that API itself. Before it answers, Qt carries out the
+    writes to the buffer that were still waiting.
+
+    Returns
+    -------
+
+    NativeBuffer
+      A new cute NativeBuffer around the copy Qt gave back. Python owns
+      it. Its 'slotCount' is 0 where nothing of the graphics API stands
+      behind the buffer, as on the Null backend: that is no error.
+    """
+    #  NativeBuffer QRhiBuffer::nativeBuffer()
+    address = self.uglySide.call('ritual_cute_rhi_buffer_native_buffer')
+    return QRhiBuffer.NativeBuffer._cuteOwning(address)
 
   def beginFullDynamicBufferUpdateForCurrentFrame(
       self,

@@ -28,6 +28,16 @@
     "ritual_cute_rhi_texture_create": ["bool", "address"],
     "ritual_cute_rhi_texture_set_native_layout": [
       "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_texture_native_texture": ["address", "address"],
+    "ritual_cute_rhi_texture_create_from": ["bool", "address", "address"],
+    "ritual_cute_rhi_texture_read_view_format": ["address", "address"],
+    "ritual_cute_rhi_texture_set_read_view_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_texture_write_view_format": ["address", "address"],
+    "ritual_cute_rhi_texture_set_write_view_format": [
+      "nothing", "address", "address"
     ]
   }
 }

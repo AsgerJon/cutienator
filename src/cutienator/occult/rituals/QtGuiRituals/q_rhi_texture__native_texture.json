@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTexture::NativeTexture, a struct of data members a",
+    "program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_native_texture_new": ["address"],
+    "ritual_cute_rhi_native_texture_copy": ["address", "address"],
+    "ritual_cute_rhi_native_texture_drop": ["nothing", "address"],
+    "ritual_cute_rhi_native_texture_object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_native_texture_set_object": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_rhi_native_texture_layout": ["int", "address"],
+    "ritual_cute_rhi_native_texture_set_layout": [
+      "nothing", "address", "int"
+    ]
+  }
+}

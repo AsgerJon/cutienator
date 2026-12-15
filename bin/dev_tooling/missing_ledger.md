@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 39 classes written (10 of them structs inside QRhiGraphicsPipeline, QShaderDescription and QShader), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 42 classes written (13 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture and QRhiBuffer), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 00:25 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 00:55 on
+2026-12-15 the three structs inside QRhiTexture and QRhiBuffer written,
+under P95, with the seven functions that give or take them, no count
+changed; at about 00:25 on
 2026-12-15 the four classes that describe an upload into a texture and
 a copy between textures written, under P95, with 'uploadTexture' and
 'copyTexture' taking them and 'serializeLayoutDescription', no count
@@ -660,10 +663,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   taking them, and 'serializeLayoutDescription' of
   QRhiShaderResourceBinding with its number
   'LAYOUT_DESC_ENTRIES_PER_BINDING' (see the Log).
-  Not there yet, known so far. Inside the classes written:
-  'nativeBuffer' of QRhiBuffer, and 'nativeTexture', 'createFrom' and
-  the four functions of a view format of QRhiTexture, each on a
-  struct Qt writes inside the class.
+  Written 2026-12-15, at about 00:55: the three structs Qt writes
+  inside QRhiTexture and QRhiBuffer ('NativeTexture', 'ViewFormat',
+  'NativeBuffer'), each a class inside the cute class, with
+  'nativeTexture', 'createFrom' and the four functions of a view
+  format of QRhiTexture, and 'nativeBuffer' of QRhiBuffer (see the
+  Log). Every function Qt's QRhiTexture and QRhiBuffer have is there.
+  Not there yet, known so far. Inside the classes written, needing
+  no further class: 'supportedShadingRates', 'addCleanupCallback' and
+  'removeCleanupCallback' of QRhi.
   Further:
   QRhiReadbackResult, which 'readBackBuffer' and 'readBackTexture'
   fill;
@@ -1186,6 +1194,43 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 00:55, on his "carry on" after a compaction: a
+  program hands a texture another library made to Qt's rendering
+  layer, reads what a texture and a buffer are to the graphics API
+  under it, and says in which format a texture is read and written.
+  Written by hand: the three structs Qt writes inside QRhiTexture and
+  QRhiBuffer, each a value class inside the cute class with Qt's data
+  members as attributes and a ritual file of its own (7 rituals
+  each): 'QRhiTexture.NativeTexture' ('object', a whole number from 0
+  to 2**64 - 1, and 'layout'), 'QRhiTexture.ViewFormat' ('format', a
+  member of 'QRhiTexture.Format', and 'srgb') and
+  'QRhiBuffer.NativeBuffer' ('objects', C++'s array of three
+  addresses as a tuple of three, and 'slotCount'). In the class file
+  of QRhiTexture: 'nativeTexture', 'createFrom', 'readViewFormat',
+  'setReadViewFormat', 'writeViewFormat', 'setWriteViewFormat' (6
+  rituals); in that of QRhiBuffer: 'nativeBuffer' (1 ritual). Every
+  function Qt's QRhiTexture and QRhiBuffer have is there now. The
+  package of QtGui has the three late names. 8 by_hand lines.
+  `tests/test_ledger_eldritch_rhi_structs.py` (11 tests): every
+  member read and set, wrong values refused before C++, copies of
+  their own, a texture keeping the view formats it is handed through
+  'create()', 'createFrom' answering True on the Null backend (Qt's
+  QRhiTexture itself would answer False), 'nativeTexture' and
+  'nativeBuffer' giving a new struct each time. Two older tests
+  mended, the test being the wrong side: they held the class files
+  of QRhiTexture and QRhiBuffer to one sigil file each
+  (`test_ledger_eldritch_rhi_surface.py`,
+  `test_ledger_eldritch_shape.py`). Checked on his PC, one core:
+  Summon of QtGui OK (285 ritual files, 28 rituals more, none fewer);
+  keep check "same text True" for the two class files; the suite,
+  199 of 199 test files pass (54 skip something), 6m50s;
+  the five example checks. Not checked: a number or an address other
+  than nothing from 'nativeTexture' and 'nativeBuffer', and
+  'createFrom' with a texture that is there (the Null backend has
+  nothing on a graphics card); macOS and Windows. The ritual files
+  and the classes were laid out by scripts from typed tables
+  (`tmp/keep/eldritch/structs/`).
 
 - 2026-12-15, at about 00:25, on his "carry on" after a compaction: a
   program uploads pixels into a part of a texture and copies a part

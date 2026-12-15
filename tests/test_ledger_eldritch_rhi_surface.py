@@ -23,11 +23,14 @@ from worktoy.work_test import BaseTest
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any
 
-#  The class, the stem of its class file and of its ritual file.
+#  The class, the stem of its class file and of its ritual file; for a
+#  class with classes written inside it, the stems of their ritual files
+#  after it.
 _CLASSES = (
   ('QRhi', '_q_rhi', 'q_rhi'),
   ('QRhiResource', '_q_rhi_resource', 'q_rhi_resource'),
-  ('QRhiTexture', '_q_rhi_texture', 'q_rhi_texture'),
+  ('QRhiTexture', '_q_rhi_texture', 'q_rhi_texture',
+   'q_rhi_texture__native_texture', 'q_rhi_texture__view_format'),
   ('QRhiResourceUpdateBatch', '_q_rhi_resource_update_batch',
    'q_rhi_resource_update_batch'),
   ('QPlatformSurface', '_q_platform_surface', 'q_platform_surface'),
@@ -68,7 +71,7 @@ class TestLedgerEldritchRhiSurface(BaseTest):
     calling the class raises EldritchError."""
     import cutienator.QtGui as QtGui
     from cutienator.cute import EldritchError
-    for name, _, __ in _CLASSES:
+    for name, *_ in _CLASSES:
       cls = getattr(QtGui, name)
       self.assertEqual(cls.__qt_class__, name)
       with self.assertRaises(EldritchError, msg=name):
@@ -82,13 +85,14 @@ class TestLedgerEldritchRhiSurface(BaseTest):
     folder = os.path.join(
         os.path.dirname(occult.__file__), 'rituals', 'QtGuiRituals')
     sigils, written = {}, ''
-    for _, __, stem in (*_CLASSES, ('', '', 'q_surface')):
-      with open(os.path.join(folder, '%s.json' % stem)) as file:
-        sigils.update(json.load(file)['sigils'])
-      with open(os.path.join(folder, '%s.cpp' % stem)) as file:
-        written += file.read()
+    for _, __, *stems in (*_CLASSES, ('', '', 'q_surface')):
+      for stem in stems:
+        with open(os.path.join(folder, '%s.json' % stem)) as file:
+          sigils.update(json.load(file)['sigils'])
+        with open(os.path.join(folder, '%s.cpp' % stem)) as file:
+          written += file.read()
     count = 0
-    for _, stem, __ in (*_CLASSES, ('', '_q_surface', '')):
+    for _, stem, *__ in (*_CLASSES, ('', '_q_surface', '')):
       path = os.path.join(os.path.dirname(QtGui.__file__), '%s.py' % stem)
       with open(path) as file:
         named = re.findall(r"'(ritual_cute_\w+)'", file.read())

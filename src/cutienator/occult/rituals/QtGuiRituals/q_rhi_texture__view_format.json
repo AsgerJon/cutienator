@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTexture::ViewFormat, a struct of data members a program",
+    "makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_view_format_new": ["address"],
+    "ritual_cute_rhi_view_format_copy": ["address", "address"],
+    "ritual_cute_rhi_view_format_drop": ["nothing", "address"],
+    "ritual_cute_rhi_view_format_format": ["int", "address"],
+    "ritual_cute_rhi_view_format_set_format": ["nothing", "address", "int"],
+    "ritual_cute_rhi_view_format_srgb": ["bool", "address"],
+    "ritual_cute_rhi_view_format_set_srgb": ["nothing", "address", "bool"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiBuffer::NativeBuffer, a struct of data members a program",
+    "makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_native_buffer_new": ["address"],
+    "ritual_cute_rhi_native_buffer_copy": ["address", "address"],
+    "ritual_cute_rhi_native_buffer_drop": ["nothing", "address"],
+    "ritual_cute_rhi_native_buffer_object_at": ["address", "address", "int"],
+    "ritual_cute_rhi_native_buffer_set_object_at": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_rhi_native_buffer_slot_count": ["int", "address"],
+    "ritual_cute_rhi_native_buffer_set_slot_count": [
+      "nothing", "address", "int"
+    ]
+  }
+}

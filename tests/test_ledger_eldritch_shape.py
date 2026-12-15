@@ -24,9 +24,12 @@ from worktoy.work_test import BaseTest
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-#  The class, the stem of its class file and of its ritual file.
+#  The class, the stem of its class file and of its ritual file; for a
+#  class with a class written inside it, the stem of the ritual file of
+#  that one after it.
 _CLASSES = (
-  ('QRhiBuffer', '_q_rhi_buffer', 'q_rhi_buffer'),
+  ('QRhiBuffer', '_q_rhi_buffer', 'q_rhi_buffer',
+   'q_rhi_buffer__native_buffer'),
   ('QRhiViewport', '_q_rhi_viewport', 'q_rhi_viewport'),
   ('QRhiScissor', '_q_rhi_scissor', 'q_rhi_scissor'),
   ('QRhi', '_q_rhi', 'q_rhi'),
@@ -93,19 +96,21 @@ class TestLedgerEldritchShape(BaseTest):
     self.assertIs(QRhiBuffer.UsageFlags, flag)
 
   def test_every_ritual_named_has_a_sigil(self) -> None:
-    """Every ritual the class files name is in the sigil file of its
+    """Every ritual the class files name is in a sigil file of its
     class, and every sigil there is named by the class file."""
     here = os.path.dirname(os.path.abspath(__file__))
     package = os.path.join(here, '..', 'src', 'cutienator')
-    for name, classStem, ritualStem in _CLASSES:
+    for name, classStem, *ritualStems in _CLASSES:
       path = os.path.join(package, 'QtGui', '%s.py' % classStem)
       with open(path) as file:
         named = set(re.findall(r"'(ritual_cute_\w+)'", file.read()))
-      path = os.path.join(
-          package, 'occult', 'rituals', 'QtGuiRituals',
-          '%s.json' % ritualStem)
-      with open(path) as file:
-        sigils = set(json.load(file)['sigils'])
+      sigils = set()
+      for ritualStem in ritualStems:
+        path = os.path.join(
+            package, 'occult', 'rituals', 'QtGuiRituals',
+            '%s.json' % ritualStem)
+        with open(path) as file:
+          sigils |= set(json.load(file)['sigils'])
       self.assertTrue(named, name)
       self.assertEqual(named, sigils, name)
 

@@ -17,6 +17,7 @@
     "ritual_cute_rhi_buffer_end_full_update": ["nothing", "address"],
     "ritual_cute_rhi_buffer_full_update": [
       "nothing", "address", "address", "unsigned int"
-    ]
+    ],
+    "ritual_cute_rhi_buffer_native_buffer": ["address", "address"]
   }
 }

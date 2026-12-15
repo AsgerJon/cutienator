@@ -822,12 +822,19 @@ else:
       ('_q_pixmap_cache', 'QPixmapCache.Key'): 'QPixmapCache.Key',
       ('_q_quaternion', 'QQuaternion.Axes'): 'QQuaternion.Axes',
       ('_q_quaternion', 'QQuaternion.Axis'): 'QQuaternion.Axis',
+      ('_q_rhi_buffer',
+       'QRhiBuffer.NativeBuffer'):
+          'QRhiBuffer.NativeBuffer',
       ('_q_rhi_graphics_pipeline',
        'QRhiGraphicsPipeline.StencilOpState'):
           'QRhiGraphicsPipeline.StencilOpState',
       ('_q_rhi_graphics_pipeline',
        'QRhiGraphicsPipeline.TargetBlend'):
           'QRhiGraphicsPipeline.TargetBlend',
+      ('_q_rhi_texture',
+       'QRhiTexture.NativeTexture'):
+          'QRhiTexture.NativeTexture',
+      ('_q_rhi_texture', 'QRhiTexture.ViewFormat'): 'QRhiTexture.ViewFormat',
       ('_q_shader', 'QShader.NativeShaderInfo'): 'QShader.NativeShaderInfo',
       ('_q_shader',
        'QShader.SeparateToCombinedImageSamplerMapping'):

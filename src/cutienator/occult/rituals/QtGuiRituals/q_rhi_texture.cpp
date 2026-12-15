@@ -116,3 +116,49 @@ void ritual_cute_rhi_texture_set_native_layout(
     int layout) {
   self->setNativeLayout(layout);
 }
+
+//  NativeTexture QRhiTexture::nativeTexture()
+//  Qt gives a struct by value; Python gets a copy of its own.
+extern "C" Q_DECL_EXPORT
+QRhiTexture::NativeTexture *ritual_cute_rhi_texture_native_texture(
+    QRhiTexture *self) {
+  return new QRhiTexture::NativeTexture(self->nativeTexture());
+}
+
+//  bool QRhiTexture::createFrom(NativeTexture src)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_texture_create_from(
+    QRhiTexture *self,
+    const QRhiTexture::NativeTexture *src) {
+  return self->createFrom(*src);
+}
+
+//  ViewFormat QRhiTexture::readViewFormat() const
+extern "C" Q_DECL_EXPORT
+QRhiTexture::ViewFormat *ritual_cute_rhi_texture_read_view_format(
+    const QRhiTexture *self) {
+  return new QRhiTexture::ViewFormat(self->readViewFormat());
+}
+
+//  void QRhiTexture::setReadViewFormat(const ViewFormat &fmt)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_texture_set_read_view_format(
+    QRhiTexture *self,
+    const QRhiTexture::ViewFormat *fmt) {
+  self->setReadViewFormat(*fmt);
+}
+
+//  ViewFormat QRhiTexture::writeViewFormat() const
+extern "C" Q_DECL_EXPORT
+QRhiTexture::ViewFormat *ritual_cute_rhi_texture_write_view_format(
+    const QRhiTexture *self) {
+  return new QRhiTexture::ViewFormat(self->writeViewFormat());
+}
+
+//  void QRhiTexture::setWriteViewFormat(const ViewFormat &fmt)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_texture_set_write_view_format(
+    QRhiTexture *self,
+    const QRhiTexture::ViewFormat *fmt) {
+  self->setWriteViewFormat(*fmt);
+}

@@ -70,3 +70,11 @@ void ritual_cute_rhi_buffer_full_update(
     quint32 size) {
   self->fullDynamicBufferUpdateForCurrentFrame(data, size);
 }
+
+//  NativeBuffer QRhiBuffer::nativeBuffer()
+//  Qt gives a struct by value; Python gets a copy of its own.
+extern "C" Q_DECL_EXPORT
+QRhiBuffer::NativeBuffer *ritual_cute_rhi_buffer_native_buffer(
+    QRhiBuffer *self) {
+  return new QRhiBuffer::NativeBuffer(self->nativeBuffer());
+}

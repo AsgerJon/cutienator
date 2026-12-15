@@ -8,10 +8,14 @@ QRhiTexture binding of the Qt C++
 #  a folder of headers ClassGenerator writes no class file for.
 from __future__ import annotations
 
+from worktoy.core.sentinels import THIS
+from worktoy.desc import Field
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteFlags, CuteNum
+from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from ..QtCore import QSize
 from . import QRhiResource
 
@@ -35,18 +39,23 @@ class QRhiTexture(QRhiResource):
   'format', 'setFormat', 'pixelSize', 'setPixelSize', 'depth', 'setDepth',
   'arraySize', 'setArraySize', 'arrayRangeStart', 'arrayRangeLength',
   'setArrayRange', 'flags', 'setFlags', 'sampleCount', 'setSampleCount',
-  'create' and 'setNativeLayout', and the enums 'Flag' and 'Format'.
+  'readViewFormat', 'setReadViewFormat', 'writeViewFormat',
+  'setWriteViewFormat', 'create', 'createFrom', 'nativeTexture' and
+  'setNativeLayout'; the enumerating classes 'Flag' and 'Format'; and
+  the two structs Qt writes inside the class, 'NativeTexture' and
+  'ViewFormat', each a class in here with Qt's data members as
+  attributes. Every function Qt's QRhiTexture has is here.
 
-  What is left out, and why
-  -------------------------
+  What to expect
+  --------------
 
-  - Qt's 'nativeTexture' and 'createFrom': each gives or takes a
-    'QRhiTexture::NativeTexture', a struct written inside the class,
-    which has no cute form yet.
-  - Qt's 'readViewFormat', 'setReadViewFormat', 'writeViewFormat' and
-    'setWriteViewFormat': each gives or takes a
-    'QRhiTexture::ViewFormat', a struct written inside the class, which
-    has no cute form yet.
+  - 'nativeTexture' gives what the texture is to the graphics API under
+    Qt's rendering layer, for a library that draws with that API itself,
+    and 'createFrom' takes the like for a texture such a library made.
+    Qt removes no texture it did not make.
+  - 'readViewFormat' and 'writeViewFormat' give a copy: changing it
+    changes nothing in the texture until it is handed to
+    'setReadViewFormat' or 'setWriteViewFormat'.
   """
 
   class Flag(CuteFlags, number='unsigned int'):
@@ -128,6 +137,423 @@ class QRhiTexture(QRhiResource):
     ASTC_10x10 = Kee[int](47)
     ASTC_12x10 = Kee[int](48)
     ASTC_12x12 = Kee[int](49)
+
+  #  The structs Qt writes inside QRhiTexture, each a class in here as in
+  #  C++.
+
+  class NativeTexture(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QRhiTexture::NativeTexture: what a texture is to
+    the graphics API under Qt's rendering layer (OpenGL, Vulkan, Direct3D,
+    Metal): the number that API knows the texture by, and the layout (or
+    state) the texture is in there. 'QRhiTexture.nativeTexture' gives one,
+    for a library that draws with that API itself, and
+    'QRhiTexture.createFrom' takes one, for a texture such a library made.
+
+    A struct of C++ with data members alone, which a program makes,
+    'QRhiTexture.NativeTexture()', and whose attributes it then sets. C++
+    hands one around as a copy, so every C++ object behind a cute one is
+    Python's own: it is removed, by the ritual named in '__delete_ritual__',
+    when the cute object goes.
+
+    What exists
+    -----------
+
+    The data members of Qt's struct are attributes, 2 in all, named here with
+    what each holds in one just made: 'object' (0), 'layout' (0); see the
+    section 'NAMESPACE'. It can be made from Python, in 2 ways; see
+    '__init__'.
+
+    What to expect
+    --------------
+
+    - Each attribute is read and written in the C++ object at once. Anything
+      but a whole number is refused with 'TypeException', and never reaches
+      C++; a whole number the member cannot hold, as one below 0 for
+      'object', is refused with 'OverflowError'.
+    - 'object' is what the graphics API in use knows the texture by, a whole
+      number from 0 to 2**64 - 1: the name of the texture with OpenGL (a
+      'GLuint'), a 'VkImage' with Vulkan, and with Direct3D and Metal the
+      address of the texture object of that API. The struct does not say
+      which; 'QRhi.backend()' does.
+    - 'layout' is the layout of the image with Vulkan (a 'VkImageLayout'),
+      and the state of the resource with Direct3D 12; the other graphics APIs
+      have no use for it.
+    - Qt writes no '==' for the struct: two cute objects are equal where they
+      are one object, as Python has it.
+    - What a texture gives is a copy: changing it changes nothing in the
+      texture.
+    - The texture the numbers name stays whose it was: neither Qt nor Python
+      removes it when the NativeTexture goes.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QRhiTexture::NativeTexture'
+
+    #  The destructor the compiler writes for the struct. Naming it makes
+    #  this a value class: Python owns every C++ object behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = 'ritual_cute_rhi_native_texture_drop'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QRhiTexture::NativeTexture, each read and
+    #  written by rituals of its own.
+    object = Field()
+    layout = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.GET
+    def _getObject(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QRhiTexture::NativeTexture::object'.
+      """
+      #  reads the data member quint64 QRhiTexture::NativeTexture::object
+      return self.uglySide.call('ritual_cute_rhi_native_texture_object')
+
+    @layout.GET
+    def _getLayout(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiTexture::NativeTexture::layout'.
+      """
+      #  reads the data member int QRhiTexture::NativeTexture::layout
+      return self.uglySide.call('ritual_cute_rhi_native_texture_layout')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.SET
+    def _setObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QRhiTexture::NativeTexture::object'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('object', value, int)
+      #  writes the data member quint64 QRhiTexture::NativeTexture::object
+      self.uglySide.call(
+          'ritual_cute_rhi_native_texture_set_object', value,
+      )
+
+    @layout.SET
+    def _setLayout(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiTexture::NativeTexture::layout'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('layout', value, int)
+      #  writes the data member int QRhiTexture::NativeTexture::layout
+      self.uglySide.call(
+          'ritual_cute_rhi_native_texture_set_layout', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> NativeTexture:
+      """
+      Gives a new NativeTexture made by C++'s copy constructor: a C++ object
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QRhiTexture.NativeTexture(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeTexture:
+      """As '__copy__': C++ copies a NativeTexture whole."""
+      return QRhiTexture.NativeTexture(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiTexture::NativeTexture::NativeTexture()', which is called at the
+      first use: every data member is zero then, as the docstring of the
+      class has it.
+      """
+      #  QRhiTexture::NativeTexture::NativeTexture()
+      self._noteCreation(
+          QRhiTexture.NativeTexture, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_cute_rhi_native_texture_new',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: NativeTexture) -> None:
+      """
+      Calls Qt's 'QRhiTexture::NativeTexture::NativeTexture(const
+      QRhiTexture::NativeTexture &other)' at once, as C++ does: Qt reads what
+      it is handed as it is now.
+
+      Parameters
+      ----------
+
+      other : NativeTexture
+        Passed on as a value: Qt reads the C++ object, which stays Python's
+        own.
+      """
+      #  QRhiTexture::NativeTexture::NativeTexture(const
+      #      QRhiTexture::NativeTexture &other)
+      self._noteCreation(
+          QRhiTexture.NativeTexture, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_cute_rhi_native_texture_copy',
+              self._valueOf(other),
+          ))
+      self._getUglySide()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  class ViewFormat(CuteMixin, metaclass=MetaCute):
+    """
+    The cute side of Qt's QRhiTexture::ViewFormat: the format a texture is
+    read in by a shader, or written in when it is drawn into, where that is
+    to differ from the format the texture has, and whether it is taken as
+    sRGB. 'QRhiTexture.setReadViewFormat' and 'setWriteViewFormat' take one,
+    'readViewFormat' and 'writeViewFormat' give one.
+
+    A struct of C++ with data members alone, which a program makes,
+    'QRhiTexture.ViewFormat()', and whose attributes it then sets. C++ hands
+    one around as a copy, so every C++ object behind a cute one is Python's
+    own: it is removed, by the ritual named in '__delete_ritual__', when the
+    cute object goes.
+
+    What exists
+    -----------
+
+    The data members of Qt's struct are attributes, 2 in all, named here with
+    what each holds in one just made: 'format' ('Format.UnknownFormat'),
+    'srgb' (False); see the section 'NAMESPACE'. It can be made from Python,
+    in 2 ways; see '__init__'.
+
+    What to expect
+    --------------
+
+    - Each attribute is read and written in the C++ object at once. Anything
+      but what the member holds is refused with 'TypeException', and never
+      reaches C++: a number is no 'Format'.
+    - The enumerating class is that of the class it is written in,
+      'QRhiTexture.Format'.
+    - One whose 'format' is 'Format.UnknownFormat', as one just made and as a
+      texture holds until it is told otherwise, stands for the format the
+      texture has.
+    - Qt offers this for reading or writing a texture with or without the
+      conversion of sRGB, as a texture of an sRGB format another library made
+      that is to be drawn into as plain 'Format.RGBA8'; another change of
+      format may or may not work.
+    - Qt writes no '==' for the struct: two cute objects are equal where they
+      are one object, as Python has it.
+    - A texture keeps a copy of what 'setReadViewFormat' and
+      'setWriteViewFormat' hand it, and 'readViewFormat' and
+      'writeViewFormat' give a copy: changing a ViewFormat changes nothing in
+      a texture.
+    """
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Class Variables
+    #  The class of Qt this class stands for.
+    __qt_class__ = 'QRhiTexture::ViewFormat'
+
+    #  The destructor the compiler writes for the struct. Naming it makes
+    #  this a value class: Python owns every C++ object behind a cute one,
+    #  and removes it by this ritual.
+    __delete_ritual__ = 'ritual_cute_rhi_view_format_drop'
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+    #  The data members of Qt's QRhiTexture::ViewFormat, each read and
+    #  written by rituals of its own.
+    format = Field()
+    srgb = Field()
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @format.GET
+    def _getFormat(self) -> Format:
+      """
+      Reads Qt's data member 'QRhiTexture::Format
+      QRhiTexture::ViewFormat::format'.
+      """
+      #  reads the data member QRhiTexture::Format
+      #      QRhiTexture::ViewFormat::format
+      return QRhiTexture.Format(self.uglySide.call(
+          'ritual_cute_rhi_view_format_format',
+      ))
+
+    @srgb.GET
+    def _getSrgb(self) -> bool:
+      """
+      Reads Qt's data member 'bool QRhiTexture::ViewFormat::srgb'.
+      """
+      #  reads the data member bool QRhiTexture::ViewFormat::srgb
+      return self.uglySide.call('ritual_cute_rhi_view_format_srgb')
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @format.SET
+    def _setFormat(self, value: Format) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture::Format
+      QRhiTexture::ViewFormat::format'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiTexture.Format):
+        raise TypeException('format', value, QRhiTexture.Format)
+      #  writes the data member QRhiTexture::Format
+      #      QRhiTexture::ViewFormat::format
+      self.uglySide.call(
+          'ritual_cute_rhi_view_format_set_format', value.value,
+      )
+
+    @srgb.SET
+    def _setSrgb(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QRhiTexture::ViewFormat::srgb'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('srgb', value, bool)
+      #  writes the data member bool QRhiTexture::ViewFormat::srgb
+      self.uglySide.call(
+          'ritual_cute_rhi_view_format_set_srgb', value,
+      )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ViewFormat:
+      """
+      Gives a new ViewFormat made by C++'s copy constructor: a C++ object of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QRhiTexture.ViewFormat(self)
+
+    def __deepcopy__(self, memo: dict) -> ViewFormat:
+      """As '__copy__': C++ copies a ViewFormat whole."""
+      return QRhiTexture.ViewFormat(self)
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QRhiTexture::ViewFormat::ViewFormat()',
+      which is called at the first use: every data member is zero then, as
+      the docstring of the class has it.
+      """
+      #  QRhiTexture::ViewFormat::ViewFormat()
+      self._noteCreation(
+          QRhiTexture.ViewFormat, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_cute_rhi_view_format_new',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: ViewFormat) -> None:
+      """
+      Calls Qt's 'QRhiTexture::ViewFormat::ViewFormat(const
+      QRhiTexture::ViewFormat &other)' at once, as C++ does: Qt reads what it
+      is handed as it is now.
+
+      Parameters
+      ----------
+
+      other : ViewFormat
+        Passed on as a value: Qt reads the C++ object, which stays Python's
+        own.
+      """
+      #  QRhiTexture::ViewFormat::ViewFormat(const QRhiTexture::ViewFormat
+      #      &other)
+      self._noteCreation(
+          QRhiTexture.ViewFormat, lambda: Rituals.callFrom(
+              'QtGui', 'ritual_cute_rhi_view_format_copy',
+              self._valueOf(other),
+          ))
+      self._getUglySide()
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +645,44 @@ class QRhiTexture(QRhiResource):
     #  int QRhiTexture::sampleCount() const
     return self.uglySide.call('ritual_cute_rhi_texture_sample_count')
 
+  def readViewFormat(self) -> ViewFormat:
+    """
+    Calls Qt's 'ViewFormat QRhiTexture::readViewFormat() const': the
+    format a shader reads the texture in. One whose 'format' is
+    'Format.UnknownFormat', as a texture holds until it is told
+    otherwise, stands for the format the texture has.
+
+    Returns
+    -------
+
+    ViewFormat
+      A new cute ViewFormat around the copy Qt gave back. Python owns
+      it; changing it changes nothing in the texture.
+    """
+    #  ViewFormat QRhiTexture::readViewFormat() const
+    address = self.uglySide.call(
+        'ritual_cute_rhi_texture_read_view_format')
+    return QRhiTexture.ViewFormat._cuteOwning(address)
+
+  def writeViewFormat(self) -> ViewFormat:
+    """
+    Calls Qt's 'ViewFormat QRhiTexture::writeViewFormat() const': the
+    format the texture is written in when it is drawn into. One whose
+    'format' is 'Format.UnknownFormat', as a texture holds until it is
+    told otherwise, stands for the format the texture has.
+
+    Returns
+    -------
+
+    ViewFormat
+      A new cute ViewFormat around the copy Qt gave back. Python owns
+      it; changing it changes nothing in the texture.
+    """
+    #  ViewFormat QRhiTexture::writeViewFormat() const
+    address = self.uglySide.call(
+        'ritual_cute_rhi_texture_write_view_format')
+    return QRhiTexture.ViewFormat._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,6 +741,48 @@ class QRhiTexture(QRhiResource):
     #  void QRhiTexture::setSampleCount(int s)
     self.uglySide.call('ritual_cute_rhi_texture_set_sample_count', s)
 
+  @overload(ViewFormat)
+  def setReadViewFormat(self, fmt: ViewFormat) -> None:
+    """
+    Calls Qt's 'void QRhiTexture::setReadViewFormat(const ViewFormat
+    &fmt)': the format a shader reads the texture in, where that is to
+    differ from the format the texture has. Qt takes it into account at
+    'create()', and only where
+    'QRhi.isFeatureSupported(QRhi.Feature.TextureViewFormat)' holds.
+
+    Parameters
+    ----------
+
+    fmt : ViewFormat
+      Passed on as a value: the texture keeps a copy of the C++ object,
+      which stays Python's own.
+    """
+    #  void QRhiTexture::setReadViewFormat(const ViewFormat &fmt)
+    self.uglySide.call(
+        'ritual_cute_rhi_texture_set_read_view_format',
+        self._valueOf(fmt))
+
+  @overload(ViewFormat)
+  def setWriteViewFormat(self, fmt: ViewFormat) -> None:
+    """
+    Calls Qt's 'void QRhiTexture::setWriteViewFormat(const ViewFormat
+    &fmt)': the format the texture is written in when it is drawn into,
+    where that is to differ from the format the texture has. Qt takes it
+    into account at 'create()', and only where
+    'QRhi.isFeatureSupported(QRhi.Feature.TextureViewFormat)' holds.
+
+    Parameters
+    ----------
+
+    fmt : ViewFormat
+      Passed on as a value: the texture keeps a copy of the C++ object,
+      which stays Python's own.
+    """
+    #  void QRhiTexture::setWriteViewFormat(const ViewFormat &fmt)
+    self.uglySide.call(
+        'ritual_cute_rhi_texture_set_write_view_format',
+        self._valueOf(fmt))
+
   @overload(int)
   def setNativeLayout(self, layout: int) -> None:
     """Calls Qt's 'void QRhiTexture::setNativeLayout(int layout)'."""
@@ -328,3 +834,51 @@ class QRhiTexture(QRhiResource):
     """
     #  bool QRhiTexture::create()
     return self.uglySide.call('ritual_cute_rhi_texture_create')
+
+  @overload(NativeTexture)
+  def createFrom(self, src: NativeTexture) -> bool:
+    """
+    Calls Qt's 'bool QRhiTexture::createFrom(NativeTexture src)': as
+    'create()', save that Qt makes nothing on the graphics card and uses
+    the texture 'src' names, which another library made with the same
+    graphics API, on the same device or in a context that shares with
+    Qt's. The format, the size, the sample count and the flags of this
+    QRhiTexture must be those of that texture: Qt does not read them
+    from it.
+
+    Parameters
+    ----------
+
+    src : NativeTexture
+      Passed on as a value: Qt reads the C++ object, which stays Python's
+      own. The texture it names stays whose it was: Qt does not remove
+      it with this QRhiTexture. Qt does not check that the number names
+      a texture.
+
+    Returns
+    -------
+
+    bool
+      Whether Qt took the texture.
+    """
+    #  bool QRhiTexture::createFrom(NativeTexture src)
+    return self.uglySide.call(
+        'ritual_cute_rhi_texture_create_from', self._valueOf(src))
+
+  def nativeTexture(self) -> NativeTexture:
+    """
+    Calls Qt's 'NativeTexture QRhiTexture::nativeTexture()': what the
+    texture is to the graphics API under Qt's rendering layer, for a
+    library that draws with that API itself.
+
+    Returns
+    -------
+
+    NativeTexture
+      A new cute NativeTexture around the copy Qt gave back. Python owns
+      it. Its 'object' is 0 where the backend hands nothing out, as the
+      Null backend.
+    """
+    #  NativeTexture QRhiTexture::nativeTexture()
+    address = self.uglySide.call('ritual_cute_rhi_texture_native_texture')
+    return QRhiTexture.NativeTexture._cuteOwning(address)
