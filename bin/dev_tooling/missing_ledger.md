@@ -126,8 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 83 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 29 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
-| P96 | fault     | An object of a program's class that writes 'event' anew raises RuntimeError once Python has let go of it | - | found 2026-12-15, cause known, the road is in its entry |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 84 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 28 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -137,7 +136,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 21 problems (at about 14:54 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 15:32 on
+2026-12-15 P96 struck, and QPlatformNativeInterface, what Qt's platform
+has of the system's own, written under P95 with
+'QGuiApplication.platformNativeInterface', no count changed; at about
+14:54 on
 2026-12-15 what Qt's platform has behind a window and behind an
 offscreen surface, QPlatformWindow and QPlatformOffscreenSurface, under
 P95, with 'handle' of QWindow and of QOffscreenSurface, no count
@@ -760,6 +763,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   since in the headers of those, written along with the class that hands
   them out: QPlatformMenuItem, QPlatformTextureList,
   QPlatformGraphicsBuffer and QPlatformBackingStoreRhiConfig. 29 in all.
+  Written 2026-12-15, at about 15:32: QPlatformNativeInterface, what Qt's
+  platform has of the system's own, as the connection to X11, with
+  'platformNativeInterface' of QGuiApplication (see the Log). 28 are left.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -768,7 +774,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   ('QWindow::handle', written), QPlatformBackingStore,
   QPlatformOffscreenSurface (written),
   QPlatformOpenGLContext, QPlatformPixmap, QPlatformVulkanInstance,
-  QPlatformNativeInterface, QPlatformMenu, QPlatformMenuBar;
+  QPlatformNativeInterface (written), QPlatformMenu, QPlatformMenuBar;
   16 of headers whose names end in '_p.h': QCustomSeriesData and
   QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
   gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource,
@@ -798,7 +804,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P96. New 2026-12-15, found testing 'QWindow.handle' and older than
+- P96. Struck 2026-12-15: mended as the road says, see the Log. As it
+  stood: New 2026-12-15, found testing 'QWindow.handle' and older than
   it. A class of a program built on a QObject that writes 'event' anew:
 
     class Dialog(QDialog):
@@ -1320,6 +1327,46 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 15:32, on his word to go on: P96 struck, and a
+  program asks Qt's platform for what it has of the system's own, as the
+  connection to X11 or the handle of a window, to hand it to a library
+  of C: 'QGuiApplication.platformNativeInterface()'.
+  P96: as Python lets go of a QObject nothing of Qt holds, 'Ugly.letGo'
+  takes back from C++ each function of Qt the class of the program wrote
+  anew, and only then posts 'deleteLater'. 'CuteMixin._takeOver' tells the
+  Ugly of each ('noteTaken'). Every one is taken back and not 'event'
+  alone: a dialog let go of waits for its removal through the whole loop
+  of the next dialog, and its 'timerEvent' raised there 3 of 3 times. An
+  object given a parent in C++ alone keeps them, and the error that says
+  to hold it. No ritual is new. A widget with three such functions takes
+  about 3 in 100 longer to make and remove.
+  `tests/test_ledger_p96_let_go.py` (5 tests).
+  Written by hand: the eldritch class QPlatformNativeInterface, every one
+  of the 17 names Qt offers a program, its signal among them, and
+  'platformNativeInterface' of QGuiApplication. 19 rituals. 6 by_hand
+  lines.
+  Other than in C++: 'nativeResourceForWindow' with None for the window
+  raises ValueError where Qt's platforms for X11, Wayland and macOS read
+  through it, and works for what belongs to no window, as 'display'; a
+  context 'create()' was not called on gives None, where those for X11
+  and Wayland read what it has not got. Both by Qt's source, not run.
+  `tests/test_ledger_eldritch_native_interface.py` (11 tests).
+  Found on the way and mended: a QPlatformScreen held after its screen was
+  unplugged ended the program, 9 of 9 times. No screen could be taken
+  away here before; a function of C++ this class gives has Qt's platform
+  'offscreen' do it. The cute QPlatformScreen holds its QScreen now, is
+  found by it, and raises RuntimeError once it is gone.
+  Two older tests were changed: one held a stand-in for the Ugly without
+  'noteTaken', one wanted each ritual named once in the class file.
+  Checked on his PC, one core: Summon of QtGui OK (327 ritual files, 19
+  rituals more, none fewer); the new ritual file compiles for Windows;
+  keep check "same text True" for the four class files; trials on Qt's
+  platforms 'offscreen', 'minimal', 'vnc' and 'minimalegl', which has no
+  such object and gives None; the suite,
+  211 of 211 test files pass (54 skip something), 6m38s;
+  the five example checks. Not checked: X11, Wayland, macOS and Windows,
+  which alone have something to give.
 
 - 2026-12-15, at about 14:54, on his word to go on: a program asks a window
   for what the system has behind it, as the frame around it and its

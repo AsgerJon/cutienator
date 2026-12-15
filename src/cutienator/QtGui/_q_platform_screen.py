@@ -10,6 +10,7 @@ QPlatformScreen binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Any, Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QSize, QSizeF
   from . import QColorSpace, QImage, QPixmap, QPlatformCursor, QScreen
@@ -78,11 +79,11 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   - 'setPowerState' turns a real screen off where the platform of Qt does
     that, which is so with Qt's platform 'eglfs' on Linux. Every other
     platform of Qt does nothing.
-  - Qt says nothing when it removes a QPlatformScreen, as when a screen is
-    unplugged. The cute object then stands for nothing, and using it may end
-    the program, as in C++. The QScreen is what a program holds on to: it
-    tells when it is gone, and 'handle()' gives the QPlatformScreen of the
-    moment.
+  - Qt removes a QPlatformScreen with its QScreen, as when a screen is
+    unplugged, and says nothing of it. The cute object holds its QScreen,
+    which tells: every call on the cute object, and every use of it as an
+    argument, then raises 'RuntimeError', and nothing reaches C++. One with
+    no QScreen, as Wayland has where there is no screen, is not watched.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++. None is refused wherever Qt reads an object without
     looking.
@@ -920,6 +921,63 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAt(cls, address: Optional[int]) -> Optional[QPlatformScreen]:
+    """
+    Gives the cute object standing for the C++ object at an address that a
+    ritual gave back, as 'CuteMixin._cuteAt'. It is found by its QScreen,
+    which notes the one made for it, and never by its address alone: Qt says
+    nothing when it removes one, and may have another object at the same
+    address soon after.
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      What the ritual gave back: an address, or None.
+
+    Returns
+    -------
+
+    Optional[QPlatformScreen]
+      The cute object, which holds its QScreen, or None.
+    """
+    if address is None:
+      return None
+    from . import QScreen
+    #  QScreen *QPlatformScreen::screen() const
+    screen = QScreen._cuteAt(Rituals.callFrom(
+        'QtGui', 'ritual_cute_platform_screen_screen', address))
+    if screen is None:
+      return super()._cuteAt(address)
+    noted = screen.__platform_side__
+    cuteSide = None if noted is None else noted()
+    if cuteSide is None:
+      cuteSide = cls._cuteInside(address, screen)
+      screen.__platform_side__ = weakref.ref(cuteSide)
+    return cuteSide
+
+  def _getUglySide(self, **kwargs) -> Any:
+    """
+    Gives the Ugly, as 'CuteMixin._getUglySide', which every call and every
+    use as an argument asks for, once the QScreen has said that it is still
+    there: Qt removes the two together, and reading this one then ends the
+    program.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt has removed the C++ object, as the screen was unplugged.
+    """
+    screen = self.__held_inside__
+    if screen is not None and screen.__ugly_side__.isGone():
+      infoSpec = """Qt has removed the QPlatformScreen this stood for: its
+      screen was unplugged or turned off. 'QGuiApplication.screens()' gives
+      those there are now, and 'handle()' of one what is behind it."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    return super()._getUglySide(**kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

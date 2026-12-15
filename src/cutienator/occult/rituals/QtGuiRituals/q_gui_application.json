@@ -162,6 +162,7 @@
     ],
     "ritual_ZNK15QGuiApplication15nativeInterfaceIN16QNativeInterface19QWaylandApplicationENS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_cute_gui_application_native_interface": ["address"]
   }
 }

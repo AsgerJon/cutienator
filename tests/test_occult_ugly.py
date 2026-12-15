@@ -654,6 +654,35 @@ class TestOccultUgly(BaseTest):
     ugly.letGo()
     self.assertIs(removed(), False)
 
+  def test_letting_go_takes_back_what_was_handed_over(self) -> None:
+    """Each function of Python noted as handed to C++ is taken back, in
+    the order it was noted, before the removal is asked for, and once;
+    an object that has a parent after all keeps them."""
+    call = self._calls()
+    answers = {Ugly.__watch_make_ritual__: self._address(),
+               Ugly.__watch_ask_ritual__: False,
+               Ugly.__parent_ritual__: self._address()}
+    call.side_effect = lambda partName, name, *args: answers.get(name)
+    ugly = self._ugly()
+    ugly.watch()
+    address = ugly.getAddress()
+    ugly.noteTaken('QtWidgets', 'ritual_take', b'event')
+    ugly.noteTaken('QtWidgets', 'ritual_take', b'paintEvent')
+    taken = [mock.call('QtWidgets', 'ritual_take', address, key, None)
+             for key in (b'event', b'paintEvent')]
+    ugly.letGo()
+    for one in taken:
+      self.assertNotIn(one, call.call_args_list)
+    answers[Ugly.__parent_ritual__] = 0
+    call.reset_mock()
+    ugly.letGo()
+    self.assertEqual(call.call_args_list[-3:], [
+        *taken, mock.call('QtCore', Ugly.__remove_ritual__, address)])
+    call.reset_mock()
+    ugly.letGo()
+    for one in taken:
+      self.assertNotIn(one, call.call_args_list)
+
   def test_watching_needs_an_address(self) -> None:
     """Watching an object of no address raises."""
     self._calls()

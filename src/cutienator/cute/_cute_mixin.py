@@ -1689,7 +1689,8 @@ class CuteMixin(BaseObject):
     the Python function handed over for it, and runs Qt's own when
     none was. Only the functions a class of the program really wrote
     are handed over, so every other one costs nothing. It is settled
-    here, once, for the life of the object.
+    here, once, until Python lets go of the object: the Ugly is told of
+    each, and takes them back then; see 'Ugly.letGo'.
 
     Parameters
     ----------
@@ -1714,7 +1715,7 @@ class CuteMixin(BaseObject):
       #  '_refuseLeftOut' before the C++ object was made.
       return
     ugly.setOurs()
-    address = ugly.getAddress()
+    address, partName = ugly.getAddress(), generated._getPartName()
     for holder in generated.__mro__:
       table = holder.__dict__.get('__virtual_functions__', None)
       for name, variants in (table or dict()).items():
@@ -1723,9 +1724,9 @@ class CuteMixin(BaseObject):
         for key, gives, takes in variants:
           call = self._getTakenCall(key, name, gives, takes)
           handed = ctypes.cast(call, ctypes.c_void_p).value
-          if Rituals.callFrom(
-              generated._getPartName(), takeRitual, address, key.encode(),
-              handed):
+          asked = key.encode()
+          if Rituals.callFrom(partName, takeRitual, address, asked, handed):
+            ugly.noteTaken(partName, takeRitual, asked)
             continue
           infoSpec = """'%s' writes '%s' anew, a function Qt calls
           itself, and the C++ class behind '%s' takes no Python
@@ -1738,7 +1739,8 @@ class CuteMixin(BaseObject):
     """
     Lets go of the C++ object of a QObject Python alone held, as the
     program let go of its cute object: 'Ugly.letGo' has Qt's
-    'deleteLater' remove it, when no parent holds it. Counted by
+    'deleteLater' remove it, when no parent holds it, and takes back
+    from C++ what the program wrote anew. Counted by
     '_notePostedRemoval', so '_finishDeletes' knows a removal may have
     been posted. The cute object's finalizer calls this.
 

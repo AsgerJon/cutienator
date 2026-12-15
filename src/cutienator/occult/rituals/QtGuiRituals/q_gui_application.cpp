@@ -2,6 +2,10 @@
 //  QtGui/qguiapplication.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 2. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-15:
+//  ritual_cute_gui_application_native_interface added at the end, for
+//  QGuiApplication.platformNativeInterface, which gives a
+//  QPlatformNativeInterface, an eldritch class.
 #include <QtGui/qguiapplication.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qwindow.h>
@@ -906,3 +910,12 @@ QNativeInterface::QWaylandApplication *ritual_ZNK15QGuiApplication15nativeInterf
   return self->nativeInterface<QNativeInterface::QWaylandApplication>();
 }
 #endif  // QT_CONFIG(wayland)
+
+//  static QPlatformNativeInterface
+//      *QGuiApplication::platformNativeInterface()
+//  Added by hand on 2026-12-15: QPlatformNativeInterface is an eldritch
+//  class, which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformNativeInterface *ritual_cute_gui_application_native_interface() {
+  return QGuiApplication::platformNativeInterface();
+}

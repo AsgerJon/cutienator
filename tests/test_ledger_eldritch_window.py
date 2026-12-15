@@ -82,8 +82,7 @@ class TestLedgerEldritchWindow(BaseTest):
 
   @staticmethod
   def _remove(window: Any) -> None:
-    """Has Qt remove a window while its cute object is still held, as one
-    whose class writes 'event' anew has to be (the ledger's P96)."""
+    """Has Qt remove a window while its cute object is still held."""
     from cutienator.QtCore import QCoreApplication, QEvent
     window.deleteLater()
     QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
@@ -332,7 +331,6 @@ class TestLedgerEldritchWindow(BaseTest):
     self.assertFalse(handle.hasPendingUpdateRequest())
     self.assertEqual(window.count, 1)
     self.assertIsNone(handle.requestUpdate())
-    self._remove(window)
 
   def test_the_statics(self) -> None:
     """'initialGeometry' puts a window with no place in the middle of its
@@ -466,7 +464,6 @@ class TestLedgerEldritchWindow(BaseTest):
     self.assertEqual(told, [
       (types.SurfaceCreated, 'a window'),
       (types.SurfaceAboutToBeDestroyed, 'a window')])
-    self._remove(window)
 
   def test_it_holds_its_window(self) -> None:
     """A program that holds the platform's window alone keeps the window;

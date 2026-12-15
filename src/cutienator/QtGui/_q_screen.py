@@ -5,8 +5,9 @@ QScreen binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qscreen.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
-#  hand on 2026-12-06 and again on 2026-12-14, and 'handle', written by hand
-#  on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06 and again on 2026-12-14, and 'handle' and
+#  '__platform_side__', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -173,6 +174,9 @@ class QScreen(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  What was made last for what Qt's platform has behind this screen, held
+  #  weakly; see 'QPlatformScreen._cuteAt'.
+  __platform_side__ = None  # type: Optional[object]
 
   #  Public Variables
 

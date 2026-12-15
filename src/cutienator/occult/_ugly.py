@@ -15,7 +15,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 from . import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional
+  from typing import Any, Dict, List, Optional, Tuple
 
 
 class Ugly:
@@ -116,7 +116,9 @@ class Ugly:
     object Python makes is of a Cute++ class, built on the class
     of Qt, in which each such function asks Python first. 'isOurs' says
     whether the C++ object is of such a class. One that C++ made itself
-    never is.
+    never is. What was handed over is noted by 'noteTaken' and taken
+    back from C++ in 'letGo': an object waiting for its removal, whose
+    cute side is gone, runs Qt's own functions.
   - C++ empties an object it moves from, as the move constructor of
     QHttpServerResponder does with the responder it is given: what the
     object held is taken, and every function of it would read through
@@ -230,6 +232,9 @@ class Ugly:
   __watcher_address__ = None  # type: Optional[int]
   #  Whether the C++ object is of a Cute++ class; see 'setOurs'.
   __is_ours__ = False  # type: bool
+  #  Each function of Python handed to the C++ object, as the part, the
+  #  ritual that handed it over and its key; see 'noteTaken'.
+  __taken_keys__ = ()  # type: Tuple[Tuple[str, str, bytes], ...]
   #  The cute side, held strongly while Qt holds the C++ object; see
   #  'keepCuteSide'.
   __kept_side__ = None  # type: Any
@@ -547,6 +552,29 @@ class Ugly:
     object; see 'CuteMixin._takeOver'. It cannot be taken back.
     """
     self.__is_ours__ = True
+
+  def noteTaken(self, partName: str, takeRitual: str, key: bytes) -> None:
+    """
+    Tells this Ugly that its C++ object was handed a function of Python
+    for one function Qt calls itself, as 'paintEvent'. 'letGo' takes
+    each one noted back from C++. The cute side calls this for every one
+    it hands over; see 'CuteMixin._takeOver'.
+
+    Parameters
+    ----------
+
+    partName : str
+      The part of Qt the ritual belongs to: 'QtWidgets'.
+
+    takeRitual : str
+      The ritual that handed the function over, which hands over None in
+      its place as well.
+
+    key : bytes
+      The function of Qt, as the ritual was told it.
+    """
+    self.__taken_keys__ = (
+        *self.__taken_keys__, (partName, takeRitual, key))
 
   def setEmptied(self, reason: str) -> None:
     """
@@ -997,12 +1025,24 @@ class Ugly:
     when the object holds nothing any more, after 'setEmptied': Qt's
     'deleteLater' and 'parent' are functions of the object, which would
     read through nothing.
+
+    The object waits for its removal until the function running now has
+    returned to Qt's loop, however long that takes: Qt goes on sending
+    it events, the one that removes it the last. The cute side that
+    would answer is gone, so each function of the program handed to C++
+    is taken back first, and Qt's own run from here on; see 'noteTaken'.
+    An object that has a parent after all keeps them: there the program
+    let go of one that Qt goes on using, and is told so as Qt calls it.
     """
     if sys.is_finalizing() or self.isEmptied():
       return
     if self.isGone() or self.hasParent():
       return
-    Rituals.callFrom('QtCore', self.__remove_ritual__, self.getAddress())
+    address = self.getAddress()
+    for partName, takeRitual, key in self.__taken_keys__:
+      Rituals.callFrom(partName, takeRitual, address, key, None)
+    self.__taken_keys__ = ()
+    Rituals.callFrom('QtCore', self.__remove_ritual__, address)
 
   def call(self, ritualName: str, *args: Any) -> Any:
     """

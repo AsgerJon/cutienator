@@ -218,7 +218,7 @@ class TestLedgerEldritchScreen(BaseTest):
           sigils += json.load(file)['sigils']
       self.assertEqual(len(written), count)
       self.assertEqual(written, sigils)
-      self.assertEqual(sorted(named), sorted(written))
+      self.assertEqual(sorted(set(named)), sorted(written))
     with open(os.path.join(folder, 'q_screen.cpp')) as file:
       self.assertEqual(file.read().count('ritual_cute_screen_handle('), 1)
     with open(os.path.join(folder, 'q_screen.json')) as file:

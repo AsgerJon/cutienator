@@ -1,0 +1,60 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformNativeInterface, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_native_interface_tr": ["text", "chars", "chars", "int"],
+    "ritual_cute_native_interface_resource_for_integration": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_resource_for_context": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_resource_for_screen": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_resource_for_window": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_resource_for_backing_store": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_resource_for_cursor": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_function_for_integration": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_function_for_context": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_function_for_screen": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_function_for_window": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_function_for_backing_store": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_platform_function": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_window_properties": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_native_interface_window_property": [
+      "address", "address", "address", "text"
+    ],
+    "ritual_cute_native_interface_window_property_or": [
+      "address", "address", "address", "text", "address"
+    ],
+    "ritual_cute_native_interface_set_window_property": [
+      "nothing", "address", "address", "text", "address"
+    ],
+    "ritual_cute_native_interface_window_property_changed": [
+      "nothing", "address", "address", "text"
+    ]
+  }
+}

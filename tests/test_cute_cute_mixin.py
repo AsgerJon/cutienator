@@ -936,7 +936,8 @@ class TestCuteCuteMixin(BaseTest):
 
   def test_a_function_written_anew_is_handed_over(self) -> None:
     """Each function of Qt a class of the program wrote is handed to
-    C++ by the take ritual, and the C++ object is ours."""
+    C++ by the take ritual, and the C++ object is ours. Its Ugly is told
+    what to take back as Python lets go of the object."""
     class Painter(_Painter):
       pass
 
@@ -945,6 +946,8 @@ class TestCuteCuteMixin(BaseTest):
     taken = [args for args in self.calls.seen if args[0] == _TAKE]
     self.assertEqual(len(taken), 1)
     self.assertEqual(taken[0][2], b'paint')
+    self.assertEqual(painter.uglySide.__taken_keys__,
+                     ((Painter._getPartName(), _TAKE, b'paint'),))
     self.assertEqual([(g, t) for g, t, _ in self.kept],
                      [('void', ('address',))])
     self.assertIn('paint', Painter.__dict__['__taken_calls__'])
@@ -956,6 +959,7 @@ class TestCuteCuteMixin(BaseTest):
       with self.subTest(cls=cls):
         cute = self._made(cls, _Root if cls is _NoQt else None)
         self.assertIs(cute.uglySide.isOurs(), cls is _Widget)
+        self.assertEqual(cute.uglySide.__taken_keys__, ())
     self.assertNotIn(_TAKE, self.calls.names())
 
   def test_a_function_the_cpp_class_does_not_take(self) -> None:

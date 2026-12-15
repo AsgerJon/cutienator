@@ -4,7 +4,9 @@ QGuiApplication binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qguiapplication.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qguiapplication.h, Qt 6.12.0. Changes made here are lost, save
+#  'platformNativeInterface', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QPoint
   from . import QClipboard, QCursor, QFont, QIcon, QInputMethod, QPalette
-  from . import QScreen, QSessionManager, QStyleHints, QWindow
+  from . import QPlatformNativeInterface, QScreen, QSessionManager
+  from . import QStyleHints, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,7 +56,7 @@ class QGuiApplication(QCoreApplication):
   -----------
 
   Every function of Qt's QGuiApplication that has a ritual and that Python
-  can call so far, 69 names in all: 'metaObject', 'tr',
+  can call so far, 70 names in all: 'metaObject', 'tr',
   'setApplicationDisplayName', 'applicationDisplayName', 'setBadgeNumber',
   'setDesktopFileName', 'desktopFileName', 'allWindows', 'topLevelWindows',
   'topLevelAt', 'setWindowIcon', 'windowIcon', 'platformName', 'modalWindow',
@@ -64,16 +67,16 @@ class QGuiApplication(QCoreApplication):
   'queryKeyboardModifiers', 'mouseButtons', 'setLayoutDirection',
   'layoutDirection', 'isRightToLeft', 'isLeftToRight', 'styleHints',
   'setDesktopSettingsAware', 'desktopSettingsAware', 'inputMethod',
-  'platformFunction', 'setQuitOnLastWindowClosed', 'quitOnLastWindowClosed',
-  'applicationState', 'setHighDpiScaleFactorRoundingPolicy',
-  'highDpiScaleFactorRoundingPolicy', 'exec', 'notify', 'isSessionRestored',
-  'sessionId', 'sessionKey', 'isSavingSession', 'resolveInterface', 'sync',
-  'fontDatabaseChanged', 'screenAdded', 'screenRemoved',
-  'primaryScreenChanged', 'lastWindowClosed', 'focusObjectChanged',
-  'focusWindowChanged', 'applicationStateChanged', 'layoutDirectionChanged',
-  'commitDataRequest', 'saveStateRequest', 'applicationDisplayNameChanged',
-  'paletteChanged', 'fontChanged', 'event'. It can be made from Python, in 1
-  way; see '__init__'.
+  'platformFunction', 'platformNativeInterface', 'setQuitOnLastWindowClosed',
+  'quitOnLastWindowClosed', 'applicationState',
+  'setHighDpiScaleFactorRoundingPolicy', 'highDpiScaleFactorRoundingPolicy',
+  'exec', 'notify', 'isSessionRestored', 'sessionId', 'sessionKey',
+  'isSavingSession', 'resolveInterface', 'sync', 'fontDatabaseChanged',
+  'screenAdded', 'screenRemoved', 'primaryScreenChanged', 'lastWindowClosed',
+  'focusObjectChanged', 'focusWindowChanged', 'applicationStateChanged',
+  'layoutDirectionChanged', 'commitDataRequest', 'saveStateRequest',
+  'applicationDisplayNameChanged', 'paletteChanged', 'fontChanged', 'event'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,7 +94,7 @@ class QGuiApplication(QCoreApplication):
   What has no ritual
   ------------------
 
-  10 of the 83 functions Qt declares: 7 not a gap; 2 forbidden; 1 a template.
+  9 of the 83 functions Qt declares: 6 not a gap; 2 forbidden; 1 a template.
 
   What to expect
   --------------
@@ -915,6 +918,31 @@ class QGuiApplication(QCoreApplication):
         'ritual_ZN15QGuiApplication16platformFunctionERK10QByteArray',
         CuteMixin._valueOf(function),
     )
+
+  @staticmethod
+  def platformNativeInterface() -> Optional[QPlatformNativeInterface]:
+    """
+    Calls Qt's 'QPlatformNativeInterface
+    *QGuiApplication::platformNativeInterface()': what the platform of Qt has
+    of the system's own, as the connection to X11 or the handle of a window.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplication.html#platformNativeInterface
+
+    Returns
+    -------
+
+    Optional[QPlatformNativeInterface]
+      The cute object standing for what Qt gave back, the same each time.
+      None before there is an application, and on a platform that has none,
+      as 'minimalegl'.
+    """
+    #  QPlatformNativeInterface *QGuiApplication::platformNativeInterface()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_cute_gui_application_native_interface',
+    )
+    from . import QPlatformNativeInterface
+    return QPlatformNativeInterface._cuteAt(address)
 
   @staticmethod
   @overload(bool)

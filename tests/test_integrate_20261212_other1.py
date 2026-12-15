@@ -364,6 +364,10 @@ class TestIntegrate20261212Other1(BaseTest):
         """Any address: no ritual runs."""
         return 4096
 
+      @staticmethod
+      def noteTaken(*asked: Any) -> None:
+        """Nothing to take back."""
+
     calls = []  # type: List[tuple]
     made = []  # type: List[tuple]
     real = CuteMixin._createTakenCall.__func__
