@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 89 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 22 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 90 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 21 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
@@ -137,7 +137,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 21 problems (at about 18:42 on
+In all: 94 gaps in 15 rows, and 21 problems (at about 19:14 on
+2026-12-15 QPlatformVulkanInstance, what Qt's platform has behind a
+QVulkanInstance, written under P95 with 'QVulkanInstance.handle', no count
+changed; at about 18:42 on
 2026-12-15 P99 struck, with P100 and P101 found and mended the same
 hour: memory of Python that Qt goes on reading; at about 18:01 on
 2026-12-15 QPlatformPixmap, what Qt's platform has behind a QPixmap,
@@ -791,6 +794,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Written 2026-12-15, at about 18:01: QPlatformPixmap, what Qt's platform
   has behind a QPixmap, with 'handle' of QPixmap and the QPixmap made of
   one (see the Log). 22 are left beside the deferred one.
+  Written 2026-12-15, at about 19:14: QPlatformVulkanInstance, what Qt's
+  platform has behind a QVulkanInstance, with 'handle' of
+  QVulkanInstance (see the Log). 21 are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -799,7 +805,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   ('QWindow::handle', written), QPlatformBackingStore (written),
   QPlatformOffscreenSurface (written),
   QPlatformOpenGLContext (deferred), QPlatformPixmap (written),
-  QPlatformVulkanInstance,
+  QPlatformVulkanInstance (written),
   QPlatformNativeInterface (written), QPlatformMenu, QPlatformMenuBar;
   16 of headers whose names end in '_p.h': QCustomSeriesData and
   QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
@@ -1398,6 +1404,43 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 19:14, on his word to go on: a program gets at what
+  Qt's platform has behind a QVulkanInstance, 'instance.handle()': the
+  library of Vulkan on this machine and the VkInstance made by it. Written
+  by hand, in QtGui: the eldritch class QPlatformVulkanInstance, 17
+  functions, and 'handle' of QVulkanInstance. 29 rituals. 4 by_hand lines
+  more, and one of 2026-12-06 out, whose class file went on 2026-12-08.
+  Who removes it: Qt, without a word, as the QVulkanInstance is destroyed
+  or created anew. The cute object is found by its QVulkanInstance, holds
+  it, and raises RuntimeError once that has another or none.
+  With it, in QVulkanInstance: 'installDebugOutputFilter' takes a function
+  of Python, where it took an address alone, in both forms Qt has, told
+  apart by how many arguments the function takes, three or seven;
+  'removeDebugOutputFilter' takes it out again, which Qt itself has for the
+  older form alone. What stands for it in C++ calls Python only while there
+  is one.
+  Found on the way and mended, older, each ending the program 3 of 3 times:
+  'getInstanceProcAddr' on a machine with no library of Vulkan, once it was
+  asked for its layers (None now); 'supportsPresent' with a window that has
+  no surface of Vulkan, or with a card of number 0 (ValueError), and before
+  'create' (False); 'deviceFunctions' before 'create' (RuntimeError); a
+  message of Vulkan after 'installDebugOutputFilter(None)' (TypeException).
+  None is refused for a window in 'supportsPresent',
+  'presentAboutToBeQueued' and 'presentQueued': by Qt's source X11, Wayland
+  and macOS read it without a check; not tried. A window handed to one of
+  these, or to 'surfaceForWindow', stayed for good, and goes now when the
+  program lets go of it.
+  `tests/test_ledger_eldritch_vulkan_instance.py` (16 tests, 3 of them
+  programs that use Vulkan on the processor).
+  Checked on his PC, one core: Summon of QtGui OK (333 ritual files, 29
+  rituals more, none fewer); both ritual files compile for Windows; keep
+  check "same text True" for the two class files; 20,000 rounds of filters
+  leave no memory behind; the suite,
+  217 of 217 test files (54 skip something), 6m54s;
+  the five example checks. Not checked: Vulkan on a graphics card; X11,
+  Wayland and macOS, whose platforms alone do something in 'beginFrame',
+  'endFrame' and the two functions told of a picture.
 
 - 2026-12-15, at about 18:42, on his word to go on: P99 struck, and what was
   found looking for its like, P100 and P101. Memory of Python that Qt, or

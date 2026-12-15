@@ -1,0 +1,53 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15, whole: the rituals of",
+    "QPlatformVulkanInstance of QtGui; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_vulkan_layers": ["address", "address"],
+    "ritual_cute_platform_vulkan_layer_count": ["long long", "address"],
+    "ritual_cute_platform_vulkan_layer_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_platform_vulkan_drop_layers": ["nothing", "address"],
+    "ritual_cute_platform_vulkan_extensions": ["address", "address"],
+    "ritual_cute_platform_vulkan_extension_count": ["long long", "address"],
+    "ritual_cute_platform_vulkan_extension_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_platform_vulkan_drop_extensions": ["nothing", "address"],
+    "ritual_cute_platform_vulkan_supported_api_version": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_vulkan_create_or_adopt": ["nothing", "address"],
+    "ritual_cute_platform_vulkan_is_valid": ["bool", "address"],
+    "ritual_cute_platform_vulkan_error_code": ["int", "address"],
+    "ritual_cute_platform_vulkan_vk_instance": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_platform_vulkan_enabled_layers": ["address", "address"],
+    "ritual_cute_platform_vulkan_enabled_extensions": ["address", "address"],
+    "ritual_cute_platform_vulkan_proc_addr": ["address", "address", "chars"],
+    "ritual_cute_platform_vulkan_supports_present": [
+      "bool", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_platform_vulkan_present_about_to_be_queued": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_vulkan_present_queued": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_vulkan_begin_frame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_vulkan_end_frame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_vulkan_set_debug_filters": [
+      "nothing", "address", "address", "long long"
+    ],
+    "ritual_cute_platform_vulkan_set_debug_utils_filters": [
+      "nothing", "address", "address", "long long", "address", "address"
+    ]
+  }
+}

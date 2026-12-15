@@ -4,8 +4,10 @@
 //  ritual_cute_vulkan_vk_instance, ritual_cute_vulkan_surface_for_window,
 //  ritual_cute_vulkan_instance_proc_addr, ritual_cute_vulkan_layer_count,
 //  ritual_cute_vulkan_layer_at, ritual_cute_vulkan_extension_count and
-//  ritual_cute_vulkan_extension_at, written by hand on 2026-12-06 and kept
-//  by hand; see bin/dev_tooling/by_hand.txt.
+//  ritual_cute_vulkan_extension_at, written by hand on 2026-12-06, and
+//  ritual_cute_vulkan_handle and what stands after it up to the end of the
+//  '#if', written by hand on 2026-12-15, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(vulkan)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -353,11 +355,16 @@ unsigned long long ritual_cute_vulkan_surface_for_window(QWindow *window) {
 //  PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const char
 //  *name), written by hand on 2026-12-06: the function Qt finds crosses as
 //  its address, as QOpenGLContext::getProcAddress does, where the ritual
-//  written for it above gives the address of a copy of the pointer.
+//  written for it above gives the address of a copy of the pointer. Edited
+//  on 2026-12-15: where Qt found no library of Vulkan, as the version null
+//  says, Qt would call the function it did not find.
 extern "C" Q_DECL_EXPORT
 void *ritual_cute_vulkan_instance_proc_addr(
     QVulkanInstance *self,
     const char *name) {
+  if (self->handle() && self->supportedApiVersion().isNull()) {
+    return nullptr;
+  }
   return reinterpret_cast<void *>(self->getInstanceProcAddr(name));
 }
 
@@ -400,6 +407,89 @@ QVulkanExtension *ritual_cute_vulkan_extension_at(
     long long index) {
   return new QVulkanExtension(
       extensions->at(static_cast<qsizetype>(index)));
+}
+
+//  QPlatformVulkanInstance *QVulkanInstance::handle() const, written by hand
+//  on 2026-12-15: what Qt's platform has behind the instance, or nothing.
+extern "C" Q_DECL_EXPORT
+QPlatformVulkanInstance *ritual_cute_vulkan_handle(
+    const QVulkanInstance *self) {
+  return self->handle();
+}
+
+//  Written by hand on 2026-12-15, as are the rituals below it: filters of
+//  the messages of Vulkan that are functions of Python. Each is a number
+//  Python knows its function by. C++ asks the one function of Python for
+//  that, and tells another once Qt has removed the last copy of a filter.
+//  Qt may do either after Python is gone, so it is handed the two functions
+//  of C++ here, which call Python's only while there is one.
+#include <atomic>
+#include <memory>
+
+typedef bool (*CuteFilterAsk)(void *, int, int, const void *);
+typedef void (*CuteFilterDrop)(void *);
+static std::atomic<CuteFilterAsk> cuteFilterAsk{nullptr};
+static std::atomic<CuteFilterDrop> cuteFilterDrop{nullptr};
+
+static bool cuteAskFilter(
+    void *held, int severity, int type, const void *message) {
+  const CuteFilterAsk ask = cuteFilterAsk.load();
+  return ask ? ask(held, severity, type, message) : false;
+}
+
+static void cuteDropFilter(void *held) {
+  if (const CuteFilterDrop drop = cuteFilterDrop.load()) {
+    drop(held);
+  }
+}
+
+//  takes the two functions of Python, or nothing as Python ends
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_set_filter_functions(void *ask, void *drop) {
+  cuteFilterAsk.store(reinterpret_cast<CuteFilterAsk>(ask));
+  cuteFilterDrop.store(reinterpret_cast<CuteFilterDrop>(drop));
+}
+
+//  gives the address of the function of C++ a filter is asked by
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_vulkan_filter_ask() {
+  return reinterpret_cast<void *>(&cuteAskFilter);
+}
+
+//  gives the address of the function of C++ that lets go of a filter
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_vulkan_filter_drop() {
+  return reinterpret_cast<void *>(&cuteDropFilter);
+}
+
+//  void QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter filter),
+//  for the filter of a number
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_install_filter(QVulkanInstance *self, void *held) {
+  const std::shared_ptr<void> kept(held, cuteDropFilter);
+  self->installDebugOutputFilter(QVulkanInstance::DebugUtilsFilter([kept](
+      QVulkanInstance::DebugMessageSeverityFlags severity,
+      QVulkanInstance::DebugMessageTypeFlags type,
+      const void *message) {
+    return cuteAskFilter(
+        kept.get(), severity.toInt(), type.toInt(), message);
+  }));
+}
+
+//  Reads what Qt hands a filter of the older form out of a message of
+//  Vulkan: gives its text, and writes the first object it is about, 0 for
+//  none, and its code.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_vulkan_read_message(
+    const void *message,
+    unsigned long long *object,
+    int *code) {
+  const auto told =
+      static_cast<const VkDebugUtilsMessengerCallbackDataEXT *>(message);
+  *object = told->objectCount > 0 ? static_cast<unsigned long long>(
+      told->pObjects[0].objectHandle) : 0;
+  *code = static_cast<int>(told->messageIdNumber);
+  return told->pMessage;
 }
 
 #endif  // __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)

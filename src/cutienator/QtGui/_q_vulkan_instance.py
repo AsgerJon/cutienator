@@ -7,7 +7,11 @@ QVulkanInstance binding of the Qt C++
 #  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost, save
 #  'errorCode', 'getInstanceProcAddr', 'supportedExtensions',
 #  'supportedLayers', 'surfaceForWindow', 'vkInstance', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-06, and 'handle', '__platform_side__', 'deviceFunctions',
+#  'supportsPresent', 'presentAboutToBeQueued', 'presentQueued',
+#  'installDebugOutputFilter', 'removeDebugOutputFilter', '_checkPresent',
+#  '_countOf', '_cuteFilters', '_sevenOf' and '__doc__', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,10 +23,10 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QByteArray, QVersionNumber
-  from . import QWindow
+  from . import QPlatformVulkanInstance, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,21 +49,21 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVulkanInstance that has a ritual and that Python
-  can call so far, 28 names in all: 'supportedApiVersion', 'setVkInstance',
+  can call so far, 29 names in all: 'supportedApiVersion', 'setVkInstance',
   'setFlags', 'setLayers', 'setExtensions', 'setApiVersion', 'create',
   'destroy', 'isValid', 'flags', 'layers', 'extensions', 'apiVersion',
   'functions', 'deviceFunctions', 'resetDeviceFunctions', 'supportsPresent',
   'presentAboutToBeQueued', 'presentQueued', 'installDebugOutputFilter',
   'removeDebugOutputFilter', 'clearDebugOutputFilters', 'errorCode',
   'getInstanceProcAddr', 'supportedExtensions', 'supportedLayers',
-  'surfaceForWindow', 'vkInstance'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'surfaceForWindow', 'vkInstance', 'handle'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVulkanInstance::~QVulkanInstance()': the destructor: Python never
-    removes a C++ QVulkanInstance.
+  - Qt's 'QVulkanInstance::~QVulkanInstance()': the destructor: Python
+    removes its C++ QVulkanInstance by it, and has no other use for it.
   - Qt's 'QVulkanInfoVector<QVulkanLayer> QVulkanInstance::supportedLayers()
     const': the inline form calling the other; 'supportedLayers' runs the
     ritual of that one.
@@ -73,12 +77,13 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     ritual gives the address of a copy Python has no way to read; rituals
     written by hand give the number instead.
   - Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter
-    filter)': takes a type Python has no way to hand over yet.
+    filter)': the ritual takes a functor of C++; one written by hand makes it
+    of a function of Python.
 
   What has no ritual
   ------------------
 
-  2 of the 36 functions Qt declares: 2 forbidden.
+  1 of the 36 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -87,19 +92,29 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     'QVulkanInstance(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing, save by 'surfaceForWindow'. Whether
-    Qt can do with nothing there is as in C++.
-  - Python never removes the C++ QVulkanInstance.
+  - None is taken for a handle of Vulkan in 'setVkInstance',
+    'deviceFunctions' and 'resetDeviceFunctions' and for the name in
+    'getInstanceProcAddr', and is passed on as nothing. None is refused for a
+    window, which Qt reads without a check on some systems.
+  - Before 'create', 'functions' gives None, 'supportsPresent' False, and
+    'deviceFunctions' raises RuntimeError.
+  - 'installDebugOutputFilter' takes a function of Python, which is asked
+    about each warning and error of Vulkan, and keeps it from being written
+    by giving True:
+
+      def heard(flags, objectType, object, location, code, prefix, message):
+        print(code, message)
+        return True
+      instance.installDebugOutputFilter(heard)
+  - Python removes the C++ QVulkanInstance a program made when its cute
+    object goes. What 'handle' gave holds that cute object.
   - Qt's functions with a type of Vulkan, 'errorCode',
     'getInstanceProcAddr', 'surfaceForWindow', 'vkInstance', are written by
     hand, on rituals written by hand: a handle of Vulkan is its whole
     number, 0 for 'VK_NULL_HANDLE', as 'vkInstance()'; VkResult is its
     number, as 'errorCode() == 0' for 'VK_SUCCESS'; the function
     'getInstanceProcAddr' finds is its address, None for none, as
-    'getInstanceProcAddr("vkCreateDevice")'. 'surfaceForWindow' refuses
-    None, which the platform reads without a check on Linux (X11) and
-    macOS.
+    'getInstanceProcAddr("vkCreateDevice")'.
   - Qt's 'supportedLayers' and 'supportedExtensions' are written by hand,
     on rituals written by hand: each gives a list of Python of new cute
     QVulkanLayer or QVulkanExtension objects, which Python owns, as
@@ -167,6 +182,9 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute object 'handle' gave last, held weakly; see
+  #  'QPlatformVulkanInstance._cuteOf'.
+  __platform_side__ = None  # type: Optional[object]
 
   #  Public Variables
 
@@ -272,6 +290,25 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK15QVulkanInstance10apiVersionEv')
     from ..QtCore import QVersionNumber
     return QVersionNumber._cuteOwning(address)
+
+  def handle(self) -> Optional[QPlatformVulkanInstance]:
+    """
+    Calls Qt's 'QPlatformVulkanInstance *QVulkanInstance::handle() const',
+    which Qt marks internal: what the platform of Qt has behind this
+    instance. Written by hand, with its ritual.
+
+    Returns
+    -------
+
+    Optional[QPlatformVulkanInstance]
+      The cute object standing for what Qt gave back. None where there is
+      nothing yet: Qt has it from 'create', or from the first question what
+      is supported, until 'destroy'.
+    """
+    #  QPlatformVulkanInstance *QVulkanInstance::handle() const
+    address = self.uglySide.call('ritual_cute_vulkan_handle')
+    from . import QPlatformVulkanInstance
+    return QPlatformVulkanInstance._cuteOf(address, self)
 
   def functions(self) -> Optional[int]:
     """
@@ -431,6 +468,143 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _checkPresent(physicalDevice: int, window: QWindow) -> None:
+    """
+    Refuses what Vulkan reads without looking, for 'supportsPresent' here and
+    of QPlatformVulkanInstance, once there is a VkInstance.
+
+    Raises
+    ------
+
+    ValueError
+      'physicalDevice' is 0, 'VK_NULL_HANDLE'; or the window has no surface
+      of Vulkan.
+    """
+    if not physicalDevice:
+      raise ValueError(
+          "'supportsPresent' takes the number of a VkPhysicalDevice, and "
+          "was handed 0, 'VK_NULL_HANDLE'.")
+    if not QVulkanInstance.surfaceForWindow(window):
+      infoSpec = """The window has no surface of Vulkan, which a graphics
+      card is asked about. It has one once its surface type is
+      'QSurface.SurfaceType.VulkanSurface', 'setVulkanInstance' named its
+      QVulkanInstance and it was created or shown."""
+      raise ValueError(' '.join(infoSpec.split()))
+
+  @staticmethod
+  def _countOf(filter: object, *counts: int) -> int:
+    """
+    Gives how many arguments a filter is handed: the first of 'counts' that
+    it takes.
+
+    Raises
+    ------
+
+    TypeException
+      'filter' cannot be called.
+
+    TypeError
+      It takes none of 'counts', or does not say what it takes; or it is a
+      function of C made by 'ctypes'.
+    """
+    if not callable(filter):
+      from types import FunctionType
+      from worktoy.waitaminute import TypeException
+      raise TypeException('filter', filter, FunctionType)
+    import ctypes
+    if isinstance(filter, ctypes._CFuncPtr):
+      infoSpec = """A filter is a function of Python or the address of one of
+      C, and was handed %r, which 'ctypes' made. Hand over the function of
+      Python in it, or 'ctypes.cast(filter, ctypes.c_void_p).value'."""
+      raise TypeError(' '.join((infoSpec % filter).split()))
+    from inspect import signature
+    try:
+      takes = signature(filter)
+    except (TypeError, ValueError):
+      takes = None
+    for count in counts:
+      if takes is None:
+        break
+      try:
+        takes.bind(*range(count))
+      except TypeError:
+        continue
+      return count
+    infoSpec = """A filter of the messages of Vulkan is handed %s arguments,
+    which %r does not take, or does not say it takes."""
+    info = infoSpec % (' or '.join(str(count) for count in counts), filter)
+    raise TypeError(' '.join(info.split()))
+
+  @classmethod
+  def _cuteFilters(cls) -> tuple:
+    """
+    Gives what the filters that are functions of Python go through, made once
+    and kept by the module, as C++ holds only addresses: the functions Qt
+    still has, each by its number, with the address of the C++ object it was
+    handed to and how many arguments it takes; the addresses of the two
+    functions of C++ Qt is handed, the one asking a filter and the one
+    letting go of it, which call Python's while Python runs; and the numbers
+    to come.
+    """
+    state = globals().get('__kept_filters__', None)
+    if state is None:
+      import atexit
+      import ctypes
+      import itertools
+      kept = dict()
+
+      def ask(number: int, severity: int, kind: int, message: int) -> bool:
+        """Asks the filter of a number."""
+        entry = kept.get(number, None)
+        if entry is None or Rituals.hasKeptException():
+          return False
+        try:
+          if entry[2] == 3:
+            severity = cls.DebugMessageSeverityFlags(severity)
+            kind = cls.DebugMessageTypeFlags(kind)
+            return True if entry[1](severity, kind, message) else False
+          return True if entry[1](*cls._sevenOf(message)) else False
+        except BaseException as exception:
+          Rituals.keepException(exception)
+          return False
+
+      def drop(number: int) -> None:
+        """Lets go of a filter Qt has no copy of any more."""
+        kept.pop(number, None)
+
+      made = (
+          ctypes.CFUNCTYPE(
+              ctypes.c_bool, ctypes.c_void_p, ctypes.c_int, ctypes.c_int,
+              ctypes.c_void_p)(ask),
+          ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop))
+      state = globals().setdefault('__kept_filters__', (
+          kept, Rituals.callFrom('QtGui', 'ritual_cute_vulkan_filter_ask'),
+          Rituals.callFrom('QtGui', 'ritual_cute_vulkan_filter_drop'),
+          itertools.count(1)))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      if state[0] is kept:
+        globals()['__filter_functions__'] = made
+        ritual = 'ritual_cute_vulkan_set_filter_functions'
+        Rituals.callFrom('QtGui', ritual, *(
+            ctypes.cast(one, ctypes.c_void_p).value for one in made))
+        atexit.register(Rituals.callFrom, 'QtGui', ritual, None, None)
+    return state
+
+  @staticmethod
+  def _sevenOf(message: int) -> tuple:
+    """Gives the seven arguments Qt hands a filter of the older form, out of
+    the message of Vulkan at an address."""
+    import ctypes
+    thing, code = ctypes.c_ulonglong(), ctypes.c_int()
+    text = Rituals.callFrom(
+        'QtGui', 'ritual_cute_vulkan_read_message', message,
+        ctypes.addressof(thing), ctypes.addressof(code))
+    if text is not None:
+      text = ctypes.string_at(text).decode(errors='replace')
+    return 0, 0, thing.value, 0, code.value, '', text
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,9 +663,20 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'QVulkanDeviceFunctions *', as a number;
       None when Qt gave back no address.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no VkInstance yet, or no more: Qt would look the functions up
+      through nothing.
     """
     #  QVulkanDeviceFunctions *QVulkanInstance::deviceFunctions(VkDevice
     #      device)
+    if self.functions() is None:
+      raise RuntimeError(
+          "'deviceFunctions' of a QVulkanInstance finds nothing before "
+          "'create' has succeeded.")
     return self.uglySide.call(
         'ritual_ZN15QVulkanInstance15deviceFunctionsEP10VkDevice_T', device,
     )
@@ -520,14 +705,11 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int, int, QWindow)
-  @overload(int, int, NoneType)
-  @overload(NoneType, int, QWindow)
-  @overload(NoneType, int, NoneType)
   def supportsPresent(
       self,
-      physicalDevice: Optional[int],
+      physicalDevice: int,
       queueFamilyIndex: int,
-      window: Optional[QWindow],
+      window: QWindow,
   ) -> bool:
     """
     Calls Qt's 'bool QVulkanInstance::supportsPresent(VkPhysicalDevice
@@ -539,29 +721,44 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    physicalDevice : Optional[int]
+    physicalDevice : int
       The address of a 'struct VkPhysicalDevice_T', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     queueFamilyIndex : int
       Passed on as it is.
 
-    window : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QWindow
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone. None is refused with 'DispatchException', a TypeError: the
+      platforms of Qt for X11, Wayland and macOS read it without a check.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave back. False before 'create' has succeeded.
+
+    Raises
+    ------
+
+    ValueError
+      'physicalDevice' is 0, or the window has no surface of Vulkan yet:
+      Vulkan would end the program.
     """
     #  bool QVulkanInstance::supportsPresent(VkPhysicalDevice physicalDevice,
     #      uint32_t queueFamilyIndex, QWindow *window)
+    if not self.isValid():
+      return False
+    self._checkPresent(physicalDevice, window)
     return self.uglySide.call(
         'ritual_ZN15QVulkanInstance15supportsPresentEP18VkPhysicalDevice_Tj'
         'P7QWindow',
-        physicalDevice, queueFamilyIndex, self._addressOf(window),
+        physicalDevice, queueFamilyIndex, self._lentAddressOf(window),
     )
 
   @overload(QWindow)
-  @overload(NoneType)
-  def presentAboutToBeQueued(self, window: Optional[QWindow]) -> None:
+  def presentAboutToBeQueued(self, window: QWindow) -> None:
     """
     Calls Qt's 'void QVulkanInstance::presentAboutToBeQueued(QWindow
     *window)'.
@@ -572,19 +769,19 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    window : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QWindow
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone. None is refused with 'DispatchException', a TypeError: the
+      platform of Qt for Wayland reads it without a check.
     """
     #  void QVulkanInstance::presentAboutToBeQueued(QWindow *window)
     self.uglySide.call(
         'ritual_ZN15QVulkanInstance22presentAboutToBeQueuedEP7QWindow',
-        self._addressOf(window),
+        self._lentAddressOf(window),
     )
 
   @overload(QWindow)
-  @overload(NoneType)
-  def presentQueued(self, window: Optional[QWindow]) -> None:
+  def presentQueued(self, window: QWindow) -> None:
     """
     Calls Qt's 'void QVulkanInstance::presentQueued(QWindow *window)'.
 
@@ -593,19 +790,19 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    window : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QWindow
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone. None is refused with 'DispatchException', a TypeError: the
+      platform of Qt for X11 reads it without a check.
     """
     #  void QVulkanInstance::presentQueued(QWindow *window)
     self.uglySide.call(
         'ritual_ZN15QVulkanInstance13presentQueuedEP7QWindow',
-        self._addressOf(window),
+        self._lentAddressOf(window),
     )
 
   @overload(int)
-  @overload(NoneType)
-  def installDebugOutputFilter(self, filter: Optional[int]) -> None:
+  def installDebugOutputFilter(self, filter: int) -> None:
     """
     Calls Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugFilter
     filter)'.
@@ -616,18 +813,85 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    filter : Optional[int]
-      The address of a 'bool (*)(VkDebugReportFlagsEXT,
+    filter : int
+      The address of a function of C, a 'bool (*)(VkDebugReportFlagsEXT,
       VkDebugReportObjectTypeEXT, uint64_t, size_t, int32_t, const char *,
-      const char *)', which no cute class stands for, as a number: an int,
-      passed on as it is. None is passed on as no address.
+      const char *)', passed on as it is. A function of Python is handed over
+      itself; see the form taking one.
+
+    Raises
+    ------
+
+    ValueError
+      'filter' is 0, no address: Qt would call nothing at the next message.
     """
     #  void QVulkanInstance::installDebugOutputFilter(DebugFilter filter)
+    if not filter:
+      raise ValueError(
+          'A filter is the address of a function, and was handed 0.')
     self.uglySide.call(
         'ritual_ZN15QVulkanInstance24installDebugOutputFilterEPFbj26VkDebug'
         'ReportObjectTypeEXTmmiPKcS2_E',
         filter,
     )
+
+  @overload(object)
+  def installDebugOutputFilter(self, filter: Callable) -> None:
+    """
+    Calls Qt's 'void
+    QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter filter)' for a
+    function of Python, which is asked about each warning and each error of
+    Vulkan before Qt writes it out. Written by hand, with its ritual.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#installDebugOutputFilter-1
+
+    Parameters
+    ----------
+
+    filter : Callable
+      A function of Python in one of the two forms Qt has, told apart by how
+      many arguments it takes; one that takes both is handed three. One
+      giving True keeps the message from being written.
+
+      - Three, as Qt's DebugUtilsFilter: how bad it is, a
+        DebugMessageSeverityFlags; what it is of, a DebugMessageTypeFlags;
+        and the address of Vulkan's VkDebugUtilsMessengerCallbackDataEXT, an
+        int, good for the call alone.
+      - Seven, as Qt's older DebugFilter: 'flags, objectType, object,
+        location, messageCode, layerPrefix, message'. Qt fills in three of
+        them: 'object', the handle of the first object the message is of, 0
+        for none; 'messageCode', an int; and 'message', the text, a str. The
+        others are 0, and an empty text for 'layerPrefix'.
+
+      cutienator keeps the function until it is removed, or until the C++
+      QVulkanInstance is gone. Vulkan may have it called on any thread. What
+      it raises is raised as the next call of cutienator returns.
+
+    Raises
+    ------
+
+    TypeException
+      'filter' cannot be called.
+
+    TypeError
+      'filter' takes neither three arguments nor seven, or does not say what
+      it takes; or it is a function of C made by 'ctypes', whose address the
+      other form takes.
+    """
+    #  void QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter
+    #      filter)
+    count = self._countOf(filter, 3, 7)
+    ugly = self.uglySide
+    kept, _, __, numbers = self._cuteFilters()
+    number = next(numbers)
+    kept[number] = (ugly.getAddress(), filter, count)
+    try:
+      ugly.call('ritual_cute_vulkan_install_filter', number)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      kept.pop(number, None)
+      raise
 
   @overload(int)
   @overload(NoneType)
@@ -654,6 +918,39 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         'eportObjectTypeEXTmmiPKcS2_E',
         filter,
     )
+
+  @overload(object)
+  def removeDebugOutputFilter(self, filter: Callable) -> None:
+    """
+    Takes out a function of Python 'installDebugOutputFilter' was handed, in
+    either form: it is asked no more. Written by hand: Qt itself removes
+    filters of the older form alone, so what stands for the function in C++
+    stays until 'clearDebugOutputFilters', and lets every message through.
+    One installed twice is taken out once. Nothing happens for one that is
+    not installed, as in Qt.
+
+    Parameters
+    ----------
+
+    filter : Callable
+      The function handed to 'installDebugOutputFilter'.
+
+    Raises
+    ------
+
+    TypeException
+      'filter' cannot be called.
+    """
+    if not callable(filter):
+      from types import FunctionType
+      from worktoy.waitaminute import TypeException
+      raise TypeException('filter', filter, FunctionType)
+    address = self.uglySide.getAddress()
+    kept = self._cuteFilters()[0]
+    for number, (where, held, _) in [*kept.items()]:
+      if where == address and held == filter:
+        kept.pop(number, None)
+        return
 
   def clearDebugOutputFilters(self) -> None:
     """
@@ -842,7 +1139,7 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     #  VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)
     return Rituals.callFrom(
         'QtGui', 'ritual_cute_vulkan_surface_for_window',
-        CuteMixin._addressOf(window),
+        CuteMixin._lentAddressOf(window),
     )
 
   def vkInstance(self) -> int:

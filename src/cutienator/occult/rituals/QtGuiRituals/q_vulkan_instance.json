@@ -101,6 +101,18 @@
     "ritual_cute_vulkan_extension_at": [
       "address", "address", "long long"
     ],
-    "ritual_meta_type_QVulkanInstance": ["address"]
+    "ritual_meta_type_QVulkanInstance": ["address"],
+    "ritual_cute_vulkan_handle": ["address", "address"],
+    "ritual_cute_vulkan_set_filter_functions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_vulkan_filter_ask": ["address"],
+    "ritual_cute_vulkan_filter_drop": ["address"],
+    "ritual_cute_vulkan_install_filter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_vulkan_read_message": [
+      "chars", "address", "address", "address"
+    ]
   }
 }

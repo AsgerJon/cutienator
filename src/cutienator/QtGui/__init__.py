@@ -80,6 +80,7 @@ __all__ = (
     'QPlatformNativeInterface',
     'QPlatformBackingStore',
     'QPlatformTextureList',
+    'QPlatformVulkanInstance',
     'QPlatformBackingStoreRhiConfig',
     'QPlatformGraphicsBuffer',
     'QPlatformPixmap',
@@ -375,6 +376,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_platform_native_interface import QPlatformNativeInterface
   from ._q_platform_backing_store import QPlatformBackingStore
   from ._q_platform_texture_list import QPlatformTextureList
+  from ._q_platform_vulkan_instance import QPlatformVulkanInstance
   from ._q_platform_backing_store_rhi_config import (
     QPlatformBackingStoreRhiConfig,
   )
@@ -685,6 +687,7 @@ else:
       'QPlatformNativeInterface': '_q_platform_native_interface',
       'QPlatformBackingStore': '_q_platform_backing_store',
       'QPlatformTextureList': '_q_platform_texture_list',
+      'QPlatformVulkanInstance': '_q_platform_vulkan_instance',
       'QPlatformBackingStoreRhiConfig':
           '_q_platform_backing_store_rhi_config',
       'QPlatformGraphicsBuffer': '_q_platform_graphics_buffer',
