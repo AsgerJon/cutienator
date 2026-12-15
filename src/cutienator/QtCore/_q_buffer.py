@@ -4,7 +4,9 @@ QBuffer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbuffer.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbuffer.h, Qt 6.12.0. Changes made here are lost, save
+#  'setBuffer', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -258,12 +260,17 @@ class QBuffer(QIODevice):
     ----------
 
     a : Optional[QByteArray]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which the QBuffer keeps:
+      it holds the QByteArray until it is handed another one, or goes. None
+      is passed on as no object: the QBuffer has bytes of its own then.
     """
     #  void QBuffer::setBuffer(QByteArray *a)
+    if not self.isOpen():
+      #  Qt lets go of the bytes it had; an open QBuffer keeps them, and
+      #  takes no others.
+      self._endLending()
     self.uglySide.call(
-        'ritual_ZN7QBuffer9setBufferEP10QByteArray', self._addressOf(a),
+        'ritual_ZN7QBuffer9setBufferEP10QByteArray', self._keptAddressOf(a),
     )
 
   @overload(QByteArray)

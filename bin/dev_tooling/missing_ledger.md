@@ -129,7 +129,8 @@ to fix' below, of each gap row in the tables after it.
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 95 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 16 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
-| P106 | fault | What a program makes for one call stays in memory for good: a QPainter (85 functions), a QStyleOption, a QDataStream | 913 classes to look at | one place in CuteMixin, see the entry |
+| P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
+| P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
@@ -140,7 +141,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 24 problems (at about 20:43 on
+In all: 94 gaps in 15 rows, and 25 problems (at about 21:52 on
+2026-12-15 P106 struck: what a program makes for one call goes with it; P107
+and P108 found and struck the same hour, painters that outlive their call
+and calls that keep the objects around them; P109 and P110 new, no count
+changed; at about 20:43 on
 2026-12-15 QQuickCloseEvent, with the signal 'QQuickWindow.closing', and
 QGraphicsEffectSource, with 'QGraphicsEffect.source', written under P95, no
 count changed; P105 found and struck the same hour; P104 and P106 new; at
@@ -858,7 +863,49 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P106. Found 2026-12-15, not begun: next. An object of Python handed to
+- P110. Found 2026-12-15: worktoy's, for the WorkToy session (not in the
+  chat that evening). An exception and the frame it went through hold each
+  other where a local name keeps it, until Python's collector runs, and the
+  frame holds the function that made the call with all its objects. Two
+  places: 'raised = callException' of the function 'dispatch' in
+  'Dispatcher._createCachedFunction', so any exception out of an overloaded
+  method a program catches; and 'missing' of 'AbstractNamespace.__getitem__',
+  at every name a class body reads and never bound. Shown with worktoy alone:
+  `tmp/keep/lent/knot.py`. The road there: 'finally: raised = None' and
+  'missing = None'. cutienator mends the second for its own classes
+  ('ReadSpace') and the first where it catches the exception itself
+  ('CuteSpace._tryOnce'); both can go once worktoy does it.
+- P109. Found 2026-12-15, not begun: his word, as the road is a change of
+  ClassGenerator. 'a.swap(b)' hands 'b' over as an object Qt may keep, so
+  Python never removes the C++ object of 'b' after it: 255 functions 'swap',
+  less the few of the classes of P106. Nothing goes wrong but the memory.
+  The road: 'self._valueOf(other)' in the place of 'self._addressOf(other)'
+  in ClassGenerator, where the argument is the 'other' of 'swap'.
+  Recommended: do it with the next change of ClassGenerator. Little is lost
+  until then, as Python swaps two names by 'a, b = b, a'.
+- P108. Found and struck 2026-12-15, written by hand. A call that converts
+  what it is handed, as 'painter.setPen('blue')' or
+  'button.setIcon(pixmap)', kept every object of the function that made it
+  until Python's collector ran (4 of 16 kinds of call tried, at every call);
+  and so did the first use of any cute class in a function. A painter in
+  'paintEvent' went on painting after it had returned, and Qt said at every
+  repaint that the painter was still active. The exception the first try of
+  the call raised, and worktoy's 'KeyError' for a name a class body never
+  bound, are let go of now with the frames they hold ('CuteSpace._tryOnce',
+  'ReadSpace').
+- P107. Found and struck 2026-12-15, written by hand. A QPainter the program
+  still held after 'paintEvent' ended the program within 'grab()', or once
+  Qt had removed the widget, 3 of 3 times each; so did one that 'begin' put
+  on a QImage, where the collector took the image first. Now a painter left
+  open on a widget is ended as 'paintEvent' returns or raises
+  ('QWidget._paintToTheEnd'), one whose device Qt has removed raises
+  RuntimeError ('Ugly.readFrom'), and it is removed before its device. With
+  it: a QStylePainter was never removed, and the widget it was made on never
+  let go of; and None for a device or a widget ended the program in 8 forms
+  of QPainter and QStylePainter, and for the painter of a
+  QPainterStateGuard: refused.
+- P106. Found and struck 2026-12-15, written by hand. An object of Python
+  handed to
   Qt by its address is Python's no more ('CuteMixin._addressOf'), as Qt may
   keep it or remove it. Where Qt only reads it for the call, nobody removes
   it: 'icon.paint(QPainter(image), rect)' leaves 6 KB behind each time, so
@@ -870,8 +917,21 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   object of one of 913 classes Python removes; 85 of them a QPainter, some
   70 a QStyleOption or one built on it, 64 a QDataStream. Qt keeps none of
   these three, but for the painter of a QPainterStateGuard, which has to
-  hold it. An event or an item it may keep. The road: one line in
-  '_addressOf' and a mark in those classes, then a look at the others.
+  hold it. An event or an item it may keep.
+  Struck by a table of 22 classes of Qt in CuteMixin ('__lent_classes__'),
+  which Qt never removes and reads for the call alone; some 360 functions
+  hand one over. Beside the three: QByteArray and QString (the 100 KB a
+  QBuffer or a QDataStream was made on stayed, whole), QImage
+  ('QImageReader.read(image)', 360 KB for a picture of 300 by 300),
+  QRegularExpressionMatch (2 KB each search), QOpenGLFramebufferObject
+  ('blitFramebuffer', 1 MB each),
+  QTextStream, the three of CBOR, QJsonParseError and the small ones Qt
+  writes its answer into. Where Qt keeps the address, the object that keeps
+  it holds the other, and is removed first: 'QBuffer.setBuffer',
+  'QTextStream.setString', a copy of a QDebug, QPainterStateGuard. Two keep
+  the old way on purpose, as nobody can tell when Qt is done: a QString
+  under a QStringRef, and the one of Qt Designer's promotion dialog.
+  Measured: growth 0 in each of 14 trials (`tmp/keep/lent/`).
 - P105. Found and struck 2026-12-15, written by hand. 'sourcePixmap' of
   a QGraphicsEffect put on a widget ended the program, 3 of 3 times, when it
   was asked outside of a drawing: Qt reads the painter of the drawing
@@ -1486,6 +1546,26 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 21:52, on his word to go on: what a program makes for one
+  call goes with it (P106), by hand. A QPainter handed to 'QIcon.paint', a
+  QStyleOption, the QByteArray of a QBuffer, an image read into and 18 other
+  classes stay Python's own where they are handed to Qt by their address, by
+  one table in CuteMixin.
+  Found on the way and mended, older: P107, a painter that outlives its
+  'paintEvent' or its widget, which ended the program, with None for a device
+  refused and a QStylePainter removed at all (one ritual by hand,
+  'ritual_cute_style_painter_delete'); P108, calls that keep every object of
+  the function that made them until the collector runs. Found and left: P109,
+  'swap', and P110, two places in worktoy.
+  `tests/test_ledger_lent_by_address.py` (31 tests). 12 by_hand lines; a new
+  class 'ReadSpace' of `cute/`.
+  Checked on his PC, one core: Summon of QtWidgets OK, 1 ritual more, none
+  fewer; keep check "same text True" for the 11 class files; the suite,
+  222 of 222 test files (54 skip something), 6m47s;
+  the five example checks; framebuffers on the software OpenGL. A drawing
+  call on a widget takes 13.9 us, as before. Not checked: another system than
+  Linux; QtDesigner's dialog and QStringRef by reading alone.
 
 - 2026-12-15, at about 20:43, on his word to go on: the first two of the
   classes Qt declares in headers whose names end in '_p.h', by hand.

@@ -4,7 +4,9 @@ QCborStreamWriter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborstreamwriter.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcborstreamwriter.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,8 +46,8 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
   C++ QCborStreamWriter behind a cute one a program made is Python's own: it
   is removed, by the ritual named in '__delete_ritual__', when the cute
   object goes, and its destructor runs then, as it does in C++ at the end of
-  a block. One handed to Qt by its address is Python's no more, and is never
-  removed by Python.
+  a block. One handed to Qt by its address, as to 'QCborValue.toCbor', is
+  Python's own all the same: Qt writes to it for the call alone.
 
   What exists
   -----------
@@ -92,8 +94,7 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python removes the C++ QCborStreamWriter a program made when its cute
-    object goes, unless Qt was handed its address. One Qt made and handed out
-    is Qt's, and stays.
+    object goes. One Qt made and handed out is Qt's, and stays.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

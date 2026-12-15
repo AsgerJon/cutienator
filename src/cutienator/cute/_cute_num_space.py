@@ -9,13 +9,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.keenum import KeeSpace
 
+from . import ReadSpace
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Tuple
 
   from worktoy.keenum import Kee
 
 
-class CuteNumSpace(KeeSpace):
+class CuteNumSpace(ReadSpace, KeeSpace):
   """
   The 'KeeSpace' of worktoy, with one difference: two names are one
   name only when they are written alike. You never make one; 'Cute'

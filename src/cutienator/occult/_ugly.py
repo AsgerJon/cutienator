@@ -91,6 +91,11 @@ class Ugly:
     as it lives, its removal included, as an iterator reads its
     iterable, is removed before that one, in whatever order the two
     Uglies go; see 'standOn'.
+  - One that reads a QObject, as a QPainter reads the QWidget it paints
+    on, is of no use once Qt has removed that: 'getAddress' and 'call'
+    raise 'RuntimeError', and its C++ object is left as it is, as its
+    destructor would read what is gone; see 'readFrom'. 'stepOff' tells
+    that it reads nothing any more, as a QPainter after 'end'.
   - Python stops owning a C++ object for good at 'disown'. The cute
     side calls that when it hands the address to Qt as an address,
     since Qt may then keep it. From there on the object is left as it
@@ -176,7 +181,9 @@ class Ugly:
       if not removal['holds'].pop():
         continue
       try:
-        removal['remove']()
+        #  A destructor would read what Qt has removed; see 'readFrom'.
+        if not Ugly._readsGone(removal):
+          removal['remove']()
       except BaseException:
         #  What the object stood on is let go of all the same: raised
         #  here, the error would leave those never removed. An error of
@@ -185,6 +192,21 @@ class Ugly:
         Ugly._releaseAll(waiting)
         raise
       waiting.extend(removal['under'])
+
+  @staticmethod
+  def _readsGone(removal: Dict[str, Any]) -> bool:
+    """
+    Says whether Qt has removed a QObject the C++ object of a removal
+    reads, itself or through one it stands on: the QWidget of a QPainter,
+    and so of a QPainterStateGuard on that QPainter.
+    """
+    for other in removal['reads']:
+      if other.isGone():
+        return True
+    for under in removal['under']:
+      if Ugly._readsGone(under):
+        return True
+    return False
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +248,8 @@ class Ugly:
   #  'holds' one entry for each that holds the removal back, this Ugly
   #  and each object standing on it not removed yet, the first entry
   #  True and every later one False; under 'under' the removals of what
-  #  the object stands on, let go of once it is removed.
+  #  the object stands on, let go of once it is removed; under 'reads' the
+  #  Uglies of the QObjects it reads, which Qt removes.
   __removal__ = None  # type: Optional[Dict[str, Any]]
   #  Where the C++ QPointer watching the C++ object is, after 'watch'.
   __watcher_address__ = None  # type: Optional[int]
@@ -264,7 +287,8 @@ class Ugly:
 
     RuntimeError
       Qt has removed the C++ object, which is known after 'watch'. Or
-      the C++ object holds nothing any more, after 'setEmptied'. The
+      it has removed one this C++ object reads; see 'readFrom'. Or the
+      C++ object holds nothing any more, after 'setEmptied'. The
       address is of no use any more, so none is given.
     """
     if self.__cpp_address__ is None:
@@ -273,6 +297,13 @@ class Ugly:
       infoSpec = """Qt has removed the C++ object at %s, so the cute
       object in front of it stands for nothing any more. Qt removes a
       QObject together with its parent, and after 'deleteLater'."""
+      info = infoSpec % hex(self.__cpp_address__)
+      raise RuntimeError(' '.join(info.split()))
+    removal = self.__removal__
+    if removal is not None and self._readsGone(removal):
+      infoSpec = """Qt has removed the object the C++ object at %s reads,
+      as the QWidget a QPainter paints on, so it is of no use any more.
+      A QPainter is let go of in time by 'end'."""
       info = infoSpec % hex(self.__cpp_address__)
       raise RuntimeError(' '.join(info.split()))
     self._refuseEmptied()
@@ -359,6 +390,15 @@ class Ugly:
     parent = Rituals.callFrom(
         'QtCore', self.__parent_ritual__, self.getAddress())
     return True if parent else False
+
+  def isReading(self) -> bool:
+    """Says whether the C++ object goes on reading a QObject, which Qt
+    has not removed, as a QPainter painting on a QWidget; see
+    'readFrom'."""
+    removal = self.__removal__
+    if removal is None or not removal['reads']:
+      return False
+    return not Ugly._readsGone(removal)
 
   def isGone(self) -> bool:
     """
@@ -536,6 +576,7 @@ class Ugly:
             Rituals.callFrom, partName, ritualName, address),
         holds=[True],
         under=[],
+        reads=[],
     )  # type: Dict[str, Any]
     self.__removal__ = removal
     watch = weakref.finalize(self, Ugly._release, removal)
@@ -1013,6 +1054,34 @@ class Ugly:
       return
     other.__removal__['holds'].append(False)
     self.__removal__['under'].append(other.__removal__)
+
+  def readFrom(self, other: Ugly) -> None:
+    """
+    Tells this Ugly that its C++ object goes on reading the QObject of
+    'other', as a QPainter reads the QWidget it paints on. Qt removes
+    that when it sees fit, and tells: from then on this one is neither
+    used nor removed; see 'getAddress'. Until 'stepOff'.
+
+    Only for a C++ object Python owns, and a QObject Qt watches; does
+    nothing for any other, where nobody can tell.
+    """
+    if not self.isOwned() or not other.isWatched():
+      return
+    self.__removal__['reads'].append(other)
+
+  def stepOff(self) -> None:
+    """
+    Tells this Ugly that its C++ object reads nothing any more of what it
+    was told to stand on or to read from, as a QPainter after 'end'
+    reads its device no more: none of that waits for it from here on,
+    and one whose Ugly went already is removed now. Does nothing for a
+    C++ object Python never owned. See 'standOn' and 'readFrom'.
+    """
+    removal = self.__removal__
+    if removal is None:
+      return
+    under, removal['under'], removal['reads'] = removal['under'], [], []
+    Ugly._releaseAll(under)
 
   def keepCuteSide(self) -> None:
     """

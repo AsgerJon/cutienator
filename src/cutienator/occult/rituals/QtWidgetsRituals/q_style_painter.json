@@ -32,6 +32,7 @@
       "nothing", "address", "address", "int", "address"
     ],
     "ritual_ZNK13QStylePainter5styleEv": ["address", "address"],
-    "ritual_meta_type_QStylePainter": ["address"]
+    "ritual_meta_type_QStylePainter": ["address"],
+    "ritual_cute_style_painter_delete": ["nothing", "address"]
   }
 }

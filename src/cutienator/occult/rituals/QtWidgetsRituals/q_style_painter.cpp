@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qstylepainter.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qstylepainter.h, Qt 6.12.0. Edited by hand on 2026-12-15:
+//  ritual_cute_style_painter_delete added at the end, as RitualGenerator
+//  writes none for a destructor the header leaves to the compiler. Kept as
+//  it is when RitualGenerator writes the file again.
 #include <QtWidgets/qstylepainter.h>
 #include <QtWidgets/qstyleoption.h>
 #include <QtCore/qrect.h>
@@ -111,4 +114,11 @@ QStyle *ritual_ZNK13QStylePainter5styleEv(const QStylePainter *self) {
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QStylePainter() {
   return new QMetaType(QMetaType::fromType<QStylePainter>());
+}
+
+//  QStylePainter::~QStylePainter(), which its header leaves to the compiler
+//  Added by hand on 2026-12-15.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_style_painter_delete(QStylePainter *self) {
+  delete self;
 }

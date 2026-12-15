@@ -9,13 +9,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.mcls import BaseSpace
 
-from . import CuteFlagsHook
+from . import CuteFlagsHook, ReadSpace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Dict, Optional, Tuple
 
 
-class CuteFlagsSpace(BaseSpace):
+class CuteFlagsSpace(ReadSpace, BaseSpace):
   """
   Keeps the name and the number of each flag that the body of a flags
   class declares, and knows which C++ number the class is. You never

@@ -6,7 +6,8 @@ QTextStream binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost, save
 #  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again
-#  on 2026-12-15) and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-15), and 'setString', written by hand on 2026-12-15, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -570,7 +571,8 @@ class QTextStream(QIODeviceBase):
     ----------
 
     string : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
+      Passed on as the address of its C++ object, which the stream keeps: it
+      holds the QString for as long as it lives. None is passed on as no
       object.
 
     openMode : QIODeviceBase.OpenMode
@@ -581,7 +583,7 @@ class QTextStream(QIODeviceBase):
     self.uglySide.call(
         'ritual_ZN11QTextStream9setStringEP7QString6QFlagsIN13QIODeviceBase'
         '12OpenModeFlagEE',
-        self._addressOf(string), openMode.value,
+        self._keptAddressOf(string), openMode.value,
     )
 
   @overload(Status)

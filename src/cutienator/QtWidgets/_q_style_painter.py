@@ -5,8 +5,9 @@ QStylePainter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qstylepainter.h, Qt 6.12.0. Changes made here are lost, save
-#  'begin', written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'begin', written by hand on 2026-12-12 (again on 2026-12-15), and
+#  '__init__', '__doc__', '__delete_ritual__', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -34,10 +35,6 @@ else:
   QStyleOption = WAIT['QStyleOption']
   QStyleOptionComplex = WAIT['QStyleOptionComplex']
   QWidget = WAIT['QWidget']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QStylePainter(QPainter):
@@ -68,10 +65,10 @@ class QStylePainter(QPainter):
     'QStylePainter(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
-  - Python never removes the C++ QStylePainter.
+  - None is refused for the device to paint on and for the widget whose style
+    it takes: Qt reads both without looking, which ends the program.
+  - Python removes the C++ QStylePainter a program made when its cute object
+    goes, which ends it; see QPainter.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,9 +83,11 @@ class QStylePainter(QPainter):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStylePainter'
 
-  #  Python never removes a C++ QStylePainter. The ritual of the class it is
-  #  built on removes an object of that class alone, and is not inherited.
-  __delete_ritual__ = None
+  #  Qt's '~QStylePainter()', which its header leaves to the compiler, by a
+  #  ritual written by hand. C++ cannot copy the class, and nothing of Qt
+  #  takes one over, so Python owns the C++ QStylePainter behind a cute one a
+  #  program made, and removes it by this ritual when the cute object goes.
+  __delete_ritual__ = 'ritual_cute_style_painter_delete'
 
   #  Fallback Variables
 
@@ -149,8 +148,7 @@ class QStylePainter(QPainter):
     ))
 
   @overload(QWidget)
-  @overload(NoneType)
-  def __init__(self, w: Optional[QWidget]) -> None:
+  def __init__(self, w: QWidget) -> None:
     """
     Notes what was given, for Qt's 'QStylePainter::QStylePainter(QWidget
     *w)', which is called at the first use.
@@ -160,25 +158,18 @@ class QStylePainter(QPainter):
     Parameters
     ----------
 
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    w : QWidget
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end': the painter holds it.
     """
     #  QStylePainter::QStylePainter(QWidget *w)
     self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStylePainterC1EP7QWidget',
-        self._addressOf(w),
+        self._madeOnAddress(w),
     ))
 
   @overload(QPaintDevice, QWidget)
-  @overload(QPaintDevice, NoneType)
-  @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      pd: Optional[QPaintDevice],
-      w: Optional[QWidget],
-  ) -> None:
+  def __init__(self, pd: QPaintDevice, w: QWidget) -> None:
     """
     Notes what was given, for Qt's 'QStylePainter::QStylePainter(QPaintDevice
     *pd, QWidget *w)', which is called at the first use.
@@ -188,18 +179,18 @@ class QStylePainter(QPainter):
     Parameters
     ----------
 
-    pd : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    pd : QPaintDevice
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end': it stays Python's own, and the painter holds it.
 
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    w : QWidget
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end': the painter holds it.
     """
     #  QStylePainter::QStylePainter(QPaintDevice *pd, QWidget *w)
     self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStylePainterC1EP12QPaintDeviceP7QWidget',
-        self._addressOf(pd, 'QPaintDevice'), self._addressOf(w),
+        self._addressOf(pd, 'QPaintDevice'), self._madeOnAddress(w),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,8 +214,7 @@ class QStylePainter(QPainter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWidget)
-  @overload(NoneType)
-  def begin(self, w: Optional[QWidget]) -> bool:
+  def begin(self, w: QWidget) -> bool:
     """
     Calls Qt's 'bool QStylePainter::begin(QWidget *w)'.
 
@@ -238,10 +228,9 @@ class QStylePainter(QPainter):
     Parameters
     ----------
 
-    w : Optional[QWidget]
+    w : QWidget
       Passed on as the address of its C++ object, which Qt borrows until
-      'end', the painter holding it until then. None is passed on as no
-      object.
+      'end', the painter holding it until then.
     """
     #  bool QStylePainter::begin(QWidget *w)
     return self.uglySide.call(
@@ -250,10 +239,7 @@ class QStylePainter(QPainter):
     )
 
   @overload(QPaintDevice, QWidget)
-  @overload(QPaintDevice, NoneType)
-  @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
-  def begin(self, pd: Optional[QPaintDevice], w: Optional[QWidget]) -> bool:
+  def begin(self, pd: QPaintDevice, w: QWidget) -> bool:
     """
     Calls Qt's 'bool QStylePainter::begin(QPaintDevice *pd, QWidget *w)'.
 
@@ -268,15 +254,13 @@ class QStylePainter(QPainter):
     Parameters
     ----------
 
-    pd : Optional[QPaintDevice]
+    pd : QPaintDevice
       Passed on as the address of its C++ object, which Qt borrows until
       'end': it stays Python's own, and the painter holds it until then.
-      None is passed on as no object.
 
-    w : Optional[QWidget]
+    w : QWidget
       Passed on as the address of its C++ object, which Qt borrows until
-      'end', the painter holding it until then. None is passed on as no
-      object.
+      'end', the painter holding it until then.
     """
     #  bool QStylePainter::begin(QPaintDevice *pd, QWidget *w)
     return self.uglySide.call(

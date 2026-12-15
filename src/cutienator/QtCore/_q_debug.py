@@ -9,7 +9,8 @@ QDebug binding of the Qt C++
 #  '__lshift__', its form taking a tuple written by hand on 2026-12-08 and
 #  its form taking a str on 2026-12-12, and its form taking any object on
 #  2026-12-15, and 'maybeQuote', '__doc__', written by hand on 2026-12-12,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'swap' and '__init__', its form taking a QDebug, on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -772,12 +773,14 @@ class QDebug(QIODeviceBase):
 
     o : QDebug
       Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
+      own. Both write to one place from then on, so this one holds the
+      QString or the QByteArray the other was made with.
     """
     #  QDebug::QDebug(const QDebug &o)
     self._noteCreation(QDebug, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QDebugC1ERKS_', self._valueOf(o),
     ))
+    self._standOn(*o._readObjects())
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -812,10 +815,12 @@ class QDebug(QIODeviceBase):
 
     other : QDebug
       Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      change: the change is seen in the object, which stays Python's own.
+      Each of the two holds what both write into from then on.
     """
     #  void QDebug::swap(QDebug &other)
-    self.uglySide.call('ritual_ZN6QDebug4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN6QDebug4swapERS_', self._valueOf(other))
+    self._readAlike(other)
 
   def resetFormat(self) -> Optional[QDebug]:
     """

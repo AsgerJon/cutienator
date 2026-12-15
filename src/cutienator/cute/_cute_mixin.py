@@ -58,6 +58,13 @@ class CuteMixin(BaseObject):
     it. So a C++ object that Python owned until now is Python's no
     more: it is never removed by Python after this. See 'Ugly.disown'.
 
+    An object of a class of Qt named in '__lent_classes__', as a
+    QPainter or a QByteArray, is never removed by Qt, and read for the
+    call alone: Python goes on owning it. Handed to the ritual making a
+    C++ object, as 'QDataStream(data, mode)', the object made holds it
+    as well, as below. The few functions of Qt that keep the address of
+    one give '_keptAddressOf' or '_giveAddress' in the place of this.
+
     A class of Qt named in '__borrowed_classes__', as 'QPaintDevice',
     is only borrowed: Qt never keeps nor removes it, as a QPainter
     paints on its device and lets go. Handed so to the ritual making a
@@ -70,14 +77,52 @@ class CuteMixin(BaseObject):
     if cuteSide is None:
       return None
     uglySide = cuteSide.uglySide
+    lent = qtClass is None and cuteSide._isLentClass()
+    borrowed = lent or qtClass in CuteMixin.__borrowed_classes__
     keeper = CuteMixin.__borrow_keepers__.get(threading.get_ident(), None)
-    if keeper is not None and qtClass in CuteMixin.__borrowed_classes__:
+    if keeper is not None and borrowed:
       keeper.append(cuteSide)
-    else:
+    elif not lent:
       uglySide.disown()
     if qtClass is None:
       return uglySide.getAddress()
     return cuteSide._addressAs(qtClass)
+
+  @staticmethod
+  def _giveAddress(
+      cuteSide: Optional[Any],
+      qtClass: Optional[str] = None,
+  ) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of a cute object that Qt
+    goes on using after the call, whatever its class: its address, or
+    None for None. Python owns it no more. So crosses what a function
+    of a program gives Qt, as the QPainter of 'sharedPainter', and a
+    text a QStringRef reads, which every QStringRef made of that one
+    goes on reading. See '_addressOf'.
+    """
+    if cuteSide is None:
+      return None
+    cuteSide.uglySide.disown()
+    if qtClass is None:
+      return cuteSide.uglySide.getAddress()
+    return cuteSide._addressAs(qtClass)
+
+  @staticmethod
+  def _madeOnAddress(
+      cuteSide: Optional[Any],
+      qtClass: Optional[str] = None,
+  ) -> Optional[int]:
+    """
+    Gives what a ritual making a C++ object takes in the place of a cute
+    object the one made only borrows, though Qt keeps others of its
+    class, as the QWidget of 'QStylePainter(widget)': its address, or
+    None for None. The object made holds it, as one of a class in
+    '__borrowed_classes__'; see '_addressOf'.
+    """
+    if cuteSide is not None:
+      CuteMixin.__borrow_keepers__[threading.get_ident()].append(cuteSide)
+    return CuteMixin._lentAddressOf(cuteSide, qtClass)
 
   @staticmethod
   def _lentAddressOf(
@@ -124,6 +169,10 @@ class CuteMixin(BaseObject):
       return None
     if holder is not None:
       holder.__lent_objects__ = (*(holder.__lent_objects__ or ()), cuteSide)
+      #  Removed after the holder, whichever of the two goes first.
+      if holder.uglySide.isOwned():
+        holder.uglySide.standOn(cuteSide.uglySide)
+        holder._readDevice(holder.uglySide, cuteSide)
     if qtClass is None:
       return cuteSide.uglySide.getAddress()
     return cuteSide._addressAs(qtClass)
@@ -856,7 +905,7 @@ class CuteMixin(BaseObject):
         qtClass = CuteMixin._findNamed(where).__dict__.get(
             '__qt_class__', None)
         Rituals.keepGiven(value)
-        written = CuteMixin._addressOf(value, qtClass)
+        written = CuteMixin._giveAddress(value, qtClass)
       ctypes.c_void_p.from_address(address).value = written
       return
     if how == 'enum reference':
@@ -1323,7 +1372,7 @@ class CuteMixin(BaseObject):
       #  a thread Qt started itself; see 'Rituals.keepGiven'.
       Rituals.keepGiven(given)
       return CuteMixin._valueOf(given, qtClass)
-    return CuteMixin._addressOf(given, qtClass)
+    return CuteMixin._giveAddress(given, qtClass)
 
   @staticmethod
   def _handShared(name: str, where: str, given: Any) -> Optional[int]:
@@ -1460,6 +1509,30 @@ class CuteMixin(BaseObject):
   #  The classes of Qt that Qt only borrows when it is handed one by its
   #  address: it never keeps one nor removes it. See '_addressOf'.
   __borrowed_classes__ = ('QPaintDevice',)
+  #  The classes of Qt whose objects go on reading what they were made
+  #  on until their 'end': a QFontMetrics made for a QWidget reads it
+  #  once, and a QPainter until it ends. See 'Ugly.readFrom'.
+  __reading_classes__ = ('QPainter',)
+  #  The classes of Qt whose objects Qt never removes, and reads or
+  #  writes for the call alone where it is handed one by its address:
+  #  no header of Qt's public API shows one kept, but for what
+  #  '_keptAddressOf' and '_giveAddress' are called for. A class built on
+  #  one of them, as QStyleOptionButton, is one too. Not in here, as Qt
+  #  keeps one or removes it: the items, the events, QPointF
+  #  ('QGlyphRun::setRawData'), QMatrix4x4
+  #  ('QSGBasicGeometryNode::setRendererMatrix') and QXmlStreamReader
+  #  ('QScxmlCompiler'). See '_addressOf'.
+  __lent_classes__ = (
+      'QPainter', 'QStyleOption', 'QStyleHintReturn', 'QDataStream',
+      'QTextStream', 'QCborStreamReader', 'QCborStreamWriter',
+      'QCborParserError', 'QJsonParseError', 'QRegularExpressionMatch',
+      'QOpenGLPixelTransferOptions', 'QOpenGLFramebufferObject',
+      'QByteArray', 'QString', 'QImage', 'QRegion', 'QPalette', 'QRect',
+      'QRectF', 'QPoint', 'QSize', 'QTransform',
+  )
+  #  Whether the class is one of those, as '_isLentClass' found at the
+  #  first object of it handed to Qt. None until then.
+  __lent_by_address__: Optional[bool] = None
   #  The classes of which an object only views memory of others: a copy of
   #  one views the same memory, which C++ lets go of after the call it was
   #  lent for. See '_standAlone'.
@@ -1469,6 +1542,10 @@ class CuteMixin(BaseObject):
   #  class Qt only borrows goes into. Nothing for a thread at any other
   #  time. See '_addressOf'.
   __borrow_keepers__: Dict[int, List[Any]] = dict()
+  #  While a 'paintEvent' of a program runs, under the thread it runs in:
+  #  a weak reference to each QPainter begun since. Nothing for a thread
+  #  at any other time. See '_readDevice'.
+  __painters_begun__: Dict[int, List[Any]] = dict()
   #  In a class whose class of Qt is built on more than one class: for
   #  each class of Qt after the first, the ritual that gives where the
   #  part of an object belonging to it is. None in every other class.
@@ -2019,8 +2096,11 @@ class CuteMixin(BaseObject):
       ugly.standOn(other.uglySide)
     #  What it borrows is removed after it, where Python removes it.
     if ugly.isOwned():
+      reading = self._standsForOne(self.__reading_classes__)
       for other in borrowed:
         ugly.standOn(other.uglySide)
+        if reading:
+          self._readDevice(ugly, other)
     if self.__watched_by_qt__:
       ugly.watch()
     ugly.setCuteSide(self)
@@ -2890,6 +2970,29 @@ class CuteMixin(BaseObject):
     self.__stands_on__ = own.__stands_on__
     self.__held_inside__ = None
 
+  @classmethod
+  def _isLentClass(cls) -> bool:
+    """
+    Says whether Qt only borrows an object of this class where it is
+    handed one by its address: whether the class, or one it is built
+    on, stands for a class of Qt in '__lent_classes__'. Looked up once
+    for each class.
+    """
+    known = cls.__dict__.get('__lent_by_address__', None)
+    if known is None:
+      known = cls._standsForOne(CuteMixin.__lent_classes__)
+      type.__setattr__(cls, '__lent_by_address__', known)
+    return known
+
+  @classmethod
+  def _standsForOne(cls, qtClasses: Tuple[str, ...]) -> bool:
+    """Says whether this class, or one it is built on, stands for one
+    of the classes of Qt named."""
+    for base in cls.__mro__:
+      if base.__dict__.get('__qt_class__', None) in qtClasses:
+        return True
+    return False
+
   def _standOn(self, *others: Any) -> None:
     """
     Tells that the C++ object of this cute object reads the C++ object
@@ -2938,14 +3041,81 @@ class CuteMixin(BaseObject):
     for other in others:
       ugly.standOn(other.uglySide)
 
+  def _keptAddressOf(
+      self,
+      cuteSide: Optional[Any],
+      qtClass: Optional[str] = None,
+  ) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of a cute object whose
+    address Qt keeps in the C++ object of this one, as the text
+    'QTextStream::setString' has the stream write into: its address, or
+    None for None. It lives as long as the C++ object of this one does:
+
+    - Python owns that: it stands on the other, see '_standOn', and Qt
+      may write into it as late as in the removal.
+    - Qt removes that, as a QBuffer: this cute object holds the other
+      until '_endLending', and is itself kept until Qt removes its C++
+      object, where Python did not make it.
+    - Nobody tells when that goes: Python owns the other no more.
+    """
+    if cuteSide is None:
+      return None
+    ugly = self.uglySide
+    if ugly.isOwned():
+      self._standOn(cuteSide)
+      return self._valueOf(cuteSide, qtClass)
+    if not ugly.isWatched():
+      return self._giveAddress(cuteSide, qtClass)
+    if not ugly.isOurs():
+      ugly.keepCuteSide()
+    return self._lentAddressOf(cuteSide, qtClass, self)
+
+  def _readDevice(self, ugly: Any, device: Any) -> None:
+    """
+    Tells that the C++ object of this cute object, whose Ugly is 'ugly',
+    goes on reading 'device' until its 'end', as a QPainter does; see
+    'Ugly.readFrom'. Noted for a 'paintEvent' running in this thread,
+    which ends what it leaves open; see 'QWidget._paintToTheEnd'.
+    """
+    ugly.readFrom(device.uglySide)
+    begun = CuteMixin.__painters_begun__.get(threading.get_ident(), None)
+    if begun is not None:
+      begun.append(weakref.ref(self))
+
+  def _readObjects(self) -> Tuple[Any, ...]:
+    """Gives the cute objects whose C++ objects the C++ object of this
+    one goes on reading: those it was made with and those handed to it
+    since."""
+    return (
+        *(self.__borrowed_objects__ or ()),
+        *(self.__stands_on__ or ()),
+        *(self.__lent_objects__ or ()),
+    )
+
+  def _readAlike(self, other: Any) -> None:
+    """
+    Tells that the C++ objects of this cute object and of 'other' have
+    exchanged what they read, as 'swap' does: from here on what either
+    read lives as long as both; see '_keptAddressOf'.
+    """
+    mine, others = self._readObjects(), other._readObjects()
+    for side, held, more in ((self, mine, others), (other, others, mine)):
+      for cuteSide in more:
+        if not any(cuteSide is each for each in held):
+          side._keptAddressOf(cuteSide)
+
   def _endLending(self) -> None:
     """
     Lets go of the cute objects this one held while Qt borrowed them,
-    as 'QPainter.end' lets go of the device 'QPainter.begin' was
-    handed; see '_lentAddressOf'. Python removes each, where it owns it,
-    when nothing else holds it.
+    as 'QPainter.end' lets go of the device it was made with or 'begin'
+    was handed; see '_lentAddressOf'. Python removes each, where it owns
+    it, when nothing else holds it.
     """
     self.__lent_objects__ = None
+    self.__borrowed_objects__ = None
+    if self.__ugly_side__ is not None:
+      self.__ugly_side__.stepOff()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

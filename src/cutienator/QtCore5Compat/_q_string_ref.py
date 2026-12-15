@@ -7,7 +7,8 @@ QStringRef binding of the Qt C++
 #  QtCore5Compat/qstringref.h, Qt 6.12.0. Changes made here are lost, save
 #  '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
 #  2026-12-05 (the docstrings and messages of the last four written anew by
-#  hand on 2026-12-12) and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-12), and '__init__', 'appendTo', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1439,8 +1440,9 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     ----------
 
     string : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which every QStringRef
+      made of the one given back reads: it is never removed by Python. None
+      is passed on as no object.
 
     Returns
     -------
@@ -1450,7 +1452,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QStringRef QStringRef::appendTo(QString *string) const
     address = self.uglySide.call(
-        'ritual_ZNK10QStringRef8appendToEP7QString', self._addressOf(string),
+        'ritual_ZNK10QStringRef8appendToEP7QString',
+        self._giveAddress(string),
     )
     return QStringRef._cuteOwning(address)
 
@@ -2500,8 +2503,9 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     ----------
 
     string : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which every QStringRef
+      made of this one reads: it is never removed by Python. None is passed
+      on as no object.
 
     position : int
       Passed on as it is.
@@ -2513,7 +2517,7 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #      qsizetype size)
     self._noteCreation(QStringRef, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QStringRefC1EPK7QStringxx',
-        self._addressOf(string), position, size,
+        self._giveAddress(string), position, size,
     ))
     self._getUglySide()
 
@@ -2530,13 +2534,14 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     ----------
 
     string : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which every QStringRef
+      made of this one reads: it is never removed by Python. None is passed
+      on as no object.
     """
     #  QStringRef::QStringRef(const QString *string)
     self._noteCreation(QStringRef, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QStringRefC1EPK7QString',
-        self._addressOf(string),
+        self._giveAddress(string),
     ))
     self._getUglySide()
 

@@ -5,8 +5,9 @@ QWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost, save
-#  'setParent', 'render', written by hand on 2026-12-12 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'setParent', 'render', written by hand on 2026-12-12, and
+#  '__virtual_turns__', '_paintToTheEnd', written by hand on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -443,6 +444,10 @@ class QWidget(QObject, QPaintDevice):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWidget'
+
+  #  What C++ calls in the place of 'paintEvent' of a class of a program;
+  #  see 'CuteMixin._createTakenCall'.
+  __virtual_turns__ = {'paintEvent': '_paintToTheEnd'}
 
   #  The functions Qt calls itself that QWidget is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -4263,6 +4268,31 @@ class QWidget(QObject, QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _paintToTheEnd(self, event: Optional[QPaintEvent]) -> None:
+    """
+    What C++ calls for 'paintEvent' of a class of a program; see
+    '__virtual_turns__'. A QPainter the function began on a widget, this one
+    or its 'viewport', and left open is ended as it returns or raises, as
+    C++ ends one at the end of a block. The program may hold it still, and
+    what it paints through is gone after the call, as within 'grab'.
+    """
+    import threading
+    noted, here = CuteMixin.__painters_begun__, threading.get_ident()
+    before = noted.get(here, None)
+    noted[here] = begun = []
+    try:
+      self.paintEvent(event)
+    finally:
+      if before is None:
+        del noted[here]
+      else:
+        noted[here] = before
+      for held in begun:
+        painter = held()
+        if painter is not None and painter.uglySide.isReading() and any(
+            isinstance(each, QWidget) for each in painter._readObjects()):
+          painter.end()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

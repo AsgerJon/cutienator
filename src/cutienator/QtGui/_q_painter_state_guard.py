@@ -4,7 +4,9 @@ QPainterStateGuard binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpainterstateguard.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpainterstateguard.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'swap', '__doc__', written by hand on 2026-12-15 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,18 +19,12 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from . import QPainter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPainter = WAIT['QPainter']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
@@ -40,8 +36,8 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   the C++ QPainterStateGuard behind a cute one a program made is Python's
   own: it is removed, by the ritual named in '__delete_ritual__', when the
   cute object goes, and its destructor runs then, as it does in C++ at the
-  end of a block. One handed to Qt by its address is Python's no more, and is
-  never removed by Python.
+  end of a block: it takes back each 'save' still open on its painter. The
+  painter lives as long as the guard, though the program lets go of it first.
 
   What exists
   -----------
@@ -73,12 +69,10 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     once, as C++ creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is refused for the painter: Qt saves the state of nothing then,
+    which ends the program.
   - Python removes the C++ QPainterStateGuard a program made when its cute
-    object goes, unless Qt was handed its address. One Qt made and handed out
-    is Qt's, and stays.
+    object goes. One Qt made and handed out is Qt's, and stays.
   """
 
   #  The enums Qt writes inside QPainterStateGuard, each a class in here as
@@ -141,12 +135,10 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter)
-  @overload(NoneType)
   @overload(QPainter, InitialState)
-  @overload(NoneType, InitialState)
   def __init__(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       state: InitialState = InitialState.Save,
   ) -> None:
     """
@@ -160,9 +152,9 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object, which the guard keeps: it
+      holds the painter for as long as it lives. None is refused.
 
     state : InitialState
       Passed on as its number. May be left out, as in Qt: it is then
@@ -209,12 +201,14 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
 
     other : QPainterStateGuard
       Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      change: the change is seen in the object, which stays Python's own.
+      Each of the two guards holds both painters from then on.
     """
     #  void QPainterStateGuard::swap(QPainterStateGuard &other)
     self.uglySide.call(
-        'ritual_ZN18QPainterStateGuard4swapERS_', self._addressOf(other),
+        'ritual_ZN18QPainterStateGuard4swapERS_', self._valueOf(other),
     )
+    self._readAlike(other)
 
   def save(self) -> None:
     """

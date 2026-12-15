@@ -5,8 +5,9 @@ QPainter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost, save 'begin',
-#  'end', written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'end', written by hand on 2026-12-12 (the first again on 2026-12-15), and
+#  '__init__', '__doc__', written by hand on 2026-12-15, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -132,8 +133,13 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
-  - Python never removes the C++ QPainter.
+    is as in C++. A device to paint on is never None: Qt reads it without
+    looking, which ends the program.
+  - Python removes the C++ QPainter a program made when its cute object goes,
+    which ends it, as C++ does at the end of a block. One left open in a
+    'paintEvent' is ended as that returns, though the program holds it still.
+  - A QPainter whose QWidget Qt has removed raises 'RuntimeError' where it is
+    used.
   """
 
   #  The enums Qt writes inside QPainter, each a class in here as in C++, and
@@ -1915,8 +1921,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QPaintDevice)
-  @overload(NoneType)
-  def __init__(self, pd: Optional[QPaintDevice]) -> None:
+  def __init__(self, pd: QPaintDevice) -> None:
     """
     Calls Qt's 'QPainter::QPainter(QPaintDevice *a0)' at once, as C++ does:
     Qt reads what it is handed as it is now.
@@ -1926,9 +1931,9 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pd : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    pd : QPaintDevice
+      Passed on as the address of its C++ object, which Qt borrows until
+      'end': it stays Python's own, and the painter holds it until then.
     """
     #  QPainter::QPainter(QPaintDevice *a0)
     self._noteCreation(QPainter, lambda: Rituals.callFrom(
@@ -1958,8 +1963,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPaintDevice)
-  @overload(NoneType)
-  def begin(self, pd: Optional[QPaintDevice]) -> bool:
+  def begin(self, pd: QPaintDevice) -> bool:
     """
     Calls Qt's 'bool QPainter::begin(QPaintDevice *a0)'.
 
@@ -1974,10 +1978,9 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pd : Optional[QPaintDevice]
+    pd : QPaintDevice
       Passed on as the address of its C++ object, which Qt borrows until
       'end': it stays Python's own, and the painter holds it until then.
-      None is passed on as no object.
     """
     #  bool QPainter::begin(QPaintDevice *a0)
     return self.uglySide.call(

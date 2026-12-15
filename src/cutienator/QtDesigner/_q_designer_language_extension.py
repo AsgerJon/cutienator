@@ -4,7 +4,9 @@ QDesignerLanguageExtension binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractlanguage.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractlanguage.h, Qt 6.12.0. Changes made here are lost,
+#  save 'createPromotionDialog', its form with four arguments written by
+#  hand on 2026-12-15 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -710,8 +712,9 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     promoteToClassName : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which the dialog writes
+      into when it is accepted: it is never removed by Python. None is
+      passed on as no object.
 
     parentWidget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -748,7 +751,8 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QDesignerLanguageExtension21createPromotionDialogEP28QD'
         'esignerFormEditorInterfaceRK7QStringPS2_P7QWidget',
         self._addressOf(formEditor), promotableWidgetClassName,
-        self._addressOf(promoteToClassName), self._addressOf(parentWidget),
+        self._giveAddress(promoteToClassName),
+        self._addressOf(parentWidget),
     )
     from ..QtWidgets import QDialog
     return QDialog._cuteAt(address)

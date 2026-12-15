@@ -18,7 +18,7 @@ from worktoy.waitaminute.dispatch import DispatchException
 from ..occult import Rituals
 
 from . import BytesLike, DoorNumber, CuteFlags, CuteJoin, CuteNum
-from . import CuteLoadHook
+from . import CuteLoadHook, ReadSpace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Sequence
@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 _PASSING = threading.local()
 
 
-class CuteSpace(ABCSpace):
+class CuteSpace(ReadSpace, ABCSpace):
   """
   The namespace 'MetaCute' prepares for the body of every cute class.
   It is worktoy's 'ABCSpace' with two things added: every overloaded
@@ -425,6 +425,11 @@ class CuteSpace(ABCSpace):
           dispatchException.posArgs, dispatchException.keyArgs,
           tried, kwargs):
         raise
+      #  The refusal and the frames it was raised through hold each other,
+      #  and those frames hold the function that made the call, with all
+      #  its objects: a QPainter would go on painting after 'paintEvent'
+      #  returned, until Python's collector ran. Nobody sees this one.
+      dispatchException.__traceback__ = None
     finally:
       tries.pop()
     return False, None
