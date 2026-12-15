@@ -1,0 +1,139 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformWindow, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_window_initialize": ["nothing", "address"],
+    "ritual_cute_platform_window_window": ["address", "address"],
+    "ritual_cute_platform_window_parent": ["address", "address"],
+    "ritual_cute_platform_window_set_geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_window_geometry": ["address", "address"],
+    "ritual_cute_platform_window_normal_geometry": ["address", "address"],
+    "ritual_cute_platform_window_frame_margins": ["address", "address"],
+    "ritual_cute_platform_window_safe_area_margins": ["address", "address"],
+    "ritual_cute_platform_window_set_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_window_set_window_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_window_set_window_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_window_win_id": ["unsigned long long", "address"],
+    "ritual_cute_platform_window_set_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_window_set_window_title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_platform_window_window_title": ["text", "address"],
+    "ritual_cute_platform_window_set_window_file_path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_platform_window_set_window_icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_window_close": ["bool", "address"],
+    "ritual_cute_platform_window_raise": ["nothing", "address"],
+    "ritual_cute_platform_window_lower": ["nothing", "address"],
+    "ritual_cute_platform_window_is_exposed": ["bool", "address"],
+    "ritual_cute_platform_window_is_active": ["bool", "address"],
+    "ritual_cute_platform_window_is_ancestor_of": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_window_is_embedded": ["bool", "address"],
+    "ritual_cute_platform_window_is_foreign_window": ["bool", "address"],
+    "ritual_cute_platform_window_map_to_global": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_window_map_to_global_f": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_window_map_from_global": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_window_map_from_global_f": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_window_propagate_size_hints": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_window_set_opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_platform_window_set_mask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_window_request_activate_window": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_window_handle_content_orientation_change": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_window_device_pixel_ratio": ["double", "address"],
+    "ritual_cute_platform_window_set_keyboard_grab_enabled": [
+      "bool", "address", "bool"
+    ],
+    "ritual_cute_platform_window_set_mouse_grab_enabled": [
+      "bool", "address", "bool"
+    ],
+    "ritual_cute_platform_window_set_window_modified": [
+      "bool", "address", "bool"
+    ],
+    "ritual_cute_platform_window_window_event": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_window_start_system_resize": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_platform_window_start_system_move": ["bool", "address"],
+    "ritual_cute_platform_window_set_frame_strut_events_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_window_frame_strut_events_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_platform_window_set_alert_state": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_window_is_alert_state": ["bool", "address"],
+    "ritual_cute_platform_window_invalidate_surface": ["nothing", "address"],
+    "ritual_cute_platform_window_initial_geometry": [
+      "address", "address", "address", "int", "int", "address"
+    ],
+    "ritual_cute_platform_window_request_update": ["nothing", "address"],
+    "ritual_cute_platform_window_has_pending_update_request": [
+      "bool", "address"
+    ],
+    "ritual_cute_platform_window_deliver_update_request": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_window_allows_independent_threaded_rendering": [
+      "bool", "address"
+    ],
+    "ritual_cute_platform_window_window_minimum_size": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_window_window_maximum_size": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_window_window_base_size": ["address", "address"],
+    "ritual_cute_platform_window_window_size_increment": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_window_window_geometry": ["address", "address"],
+    "ritual_cute_platform_window_window_frame_geometry": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_window_window_closest_acceptable_geometry": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_window_closest_acceptable_geometry": [
+      "address", "address", "address"
+    ]
+  }
+}

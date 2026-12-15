@@ -374,6 +374,7 @@
       "bool", "address", "address", "address", "address"
     ],
     "ritual_list_meta_type_QWindow_ptr": ["address"],
-    "ritual_list_meta_sequence_QWindow_ptr": ["address"]
+    "ritual_list_meta_sequence_QWindow_ptr": ["address"],
+    "ritual_cute_window_handle": ["address", "address"]
   }
 }

@@ -47,7 +47,7 @@ _CLASSES = (
     'setCapabilities', 'setCapability'),
    10, ('q_platform_cursor',)),
   ('QPlatformSurface', '_q_platform_surface', (
-    'format', 'surface', 'screen'), 3, ('q_platform_surface',)),
+    'format', 'surface', 'screen'), 4, ('q_platform_surface',)),
 )
 
 #  Two screens, as Qt's platform 'offscreen' reads them.

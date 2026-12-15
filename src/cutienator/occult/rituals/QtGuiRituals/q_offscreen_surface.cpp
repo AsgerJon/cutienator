@@ -6,6 +6,9 @@
 //  no longer overrides surfaceHandle, which the class overrides privately
 //  and which gives a type of Qt's platform plugins (QPlatformSurface); its
 //  key and typedef went with it, and its slot stays, unused.
+//  Edited by hand on 2026-12-15: ritual_cute_offscreen_surface_handle added
+//  at the end, for QOffscreenSurface.handle, which gives a
+//  QPlatformOffscreenSurface, an eldritch class.
 #include <QtGui/qoffscreensurface.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
@@ -472,3 +475,12 @@ QNativeInterface::QAndroidOffscreenSurface *ritual_ZNK17QOffscreenSurface15nativ
   return self->nativeInterface<QNativeInterface::QAndroidOffscreenSurface>();
 }
 #endif  // defined(Q_OS_ANDROID)
+
+//  QPlatformOffscreenSurface *QOffscreenSurface::handle() const
+//  Added by hand on 2026-12-15: QPlatformOffscreenSurface is an eldritch
+//  class, which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformOffscreenSurface *ritual_cute_offscreen_surface_handle(
+    const QOffscreenSurface *self) {
+  return self->handle();
+}

@@ -5,8 +5,9 @@ QWindow binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qwindow.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
-#  hand on 2026-12-06, and 'setParent', written by hand on 2026-12-14, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06, 'setParent', written by hand on 2026-12-14, and
+#  'handle', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 #  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
 #  function nativeEvent alone, which '__virtual_functions__' holds as well
 #  and the Cute++ class takes.
@@ -31,9 +32,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF, QRect, QSize
   from . import QAccessibleInterface, QCloseEvent, QCursor, QExposeEvent
   from . import QFocusEvent, QHideEvent, QIcon, QKeyEvent, QMouseEvent
-  from . import QMoveEvent, QPaintEvent, QRegion, QResizeEvent, QScreen
-  from . import QShowEvent, QSurfaceFormat, QTabletEvent, QTouchEvent
-  from . import QVulkanInstance, QWheelEvent
+  from . import QMoveEvent, QPaintEvent, QPlatformWindow, QRegion
+  from . import QResizeEvent, QScreen, QShowEvent, QSurfaceFormat
+  from . import QTabletEvent, QTouchEvent, QVulkanInstance, QWheelEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -84,7 +85,7 @@ class QWindow(QObject, QSurface):
   -----------
 
   Every function of Qt's QWindow that has a ritual and that Python can call
-  so far, 152 names in all: 'metaObject', 'tr', 'setSurfaceType',
+  so far, 153 names in all: 'metaObject', 'tr', 'handle', 'setSurfaceType',
   'surfaceType', 'isVisible', 'visibility', 'setVisibility', 'create',
   'winId', 'parent', 'setParent', 'isTopLevel', 'isModal', 'modality',
   'setModality', 'setFormat', 'format', 'requestedFormat', 'setFlags',
@@ -133,7 +134,7 @@ class QWindow(QObject, QSurface):
   What has no ritual
   ------------------
 
-  4 of the 172 functions Qt declares: 2 not a gap; 2 forbidden.
+  3 of the 172 functions Qt declares: 1 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -145,6 +146,9 @@ class QWindow(QObject, QSurface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWindow.
+  - 'handle' gives what the platform of Qt has behind the window, as its
+    frame and its place in the pixels of the screen; see 'QPlatformWindow'.
+    It is written by hand.
   - Qt tells when it has removed the C++ QWindow. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
@@ -510,6 +514,27 @@ class QWindow(QObject, QSurface):
     return QWindow.Visibility(self.uglySide.call(
         'ritual_ZNK7QWindow10visibilityEv',
     ))
+
+  def handle(self) -> Optional[QPlatformWindow]:
+    """
+    Calls Qt's 'QPlatformWindow *QWindow::handle() const': what the platform
+    of Qt has behind this window, as its frame and its place in the pixels
+    of the screen.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#handle
+
+    Returns
+    -------
+
+    Optional[QPlatformWindow]
+      The cute object standing for what Qt gave back, or None before
+      'create()' and after 'destroy()'. It holds this window, and is of no
+      use once Qt has removed what it stands for; see 'QPlatformWindow'.
+    """
+    #  QPlatformWindow *QWindow::handle() const
+    address = self.uglySide.call('ritual_cute_window_handle')
+    from . import QPlatformWindow
+    return QPlatformWindow._cuteAt(address)
 
   def winId(self) -> int:
     """

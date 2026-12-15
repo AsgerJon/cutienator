@@ -7,7 +7,8 @@ QSurface binding of the Qt C++
 #  QtGui/qsurface.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
 #  written by hand on 2026-12-12, and 'surfaceHandle',
 #  '__virtual_functions__' and '__virtual_left_out__', written by hand on
-#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-14, and '__platform_side__', written by hand on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -64,11 +65,12 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSurface.
-  - 'surfaceHandle' gives the QPlatformSurface Qt's platform has behind
-    the surface, an eldritch class: Qt makes it and hands it out. A class
-    of a program built on QSurface writes 'surfaceHandle' itself, and
-    gives back the QPlatformSurface of the QWindow or QOffscreenSurface it
-    draws through, or None. Written by hand on 2026-12-14.
+  - 'surfaceHandle' gives what Qt's platform has behind the surface, a
+    QPlatformWindow or a QPlatformOffscreenSurface, two eldritch classes
+    built on QPlatformSurface: Qt makes it and hands it out. A class of a
+    program built on QSurface writes 'surfaceHandle' itself, and gives
+    back the one of the QWindow or QOffscreenSurface it draws through, or
+    None. Written by hand on 2026-12-14.
   """
 
   #  The enums Qt writes inside QSurface, each a class in here as in C++, and
@@ -148,6 +150,9 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  What was made last for what Qt's platform has behind this surface, held
+  #  weakly; see 'QPlatformSurface._cuteAt'.
+  __platform_side__ = None  # type: Optional[object]
 
   #  Public Variables
   #  The data members of Qt's QSurface, each read and written by rituals of
@@ -212,9 +217,10 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QPlatformSurface]
-      The cute QPlatformSurface standing for what Qt's platform has behind
-      the surface, or None where it has nothing yet, as a QWindow before
-      its 'create()'. Qt owns it.
+      The cute object standing for what Qt's platform has behind the
+      surface, a QPlatformWindow or a QPlatformOffscreenSurface, or None
+      where it has nothing yet, as a QWindow before its 'create()'. Qt owns
+      it.
 
     For a class of a program built on QSurface that does not write
     'surfaceHandle' itself, this gives None: Qt leaves the function open,

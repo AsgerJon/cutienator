@@ -12,6 +12,8 @@
 //  its private header 'qpa/qplatformwindow_p.h' alone, so the line that
 //  read that header went with them. Qt declares no native interface of a
 //  QWindow in its public API.
+//  Edited by hand on 2026-12-15: ritual_cute_window_handle added at the end,
+//  for QWindow.handle, which gives a QPlatformWindow, an eldritch class.
 #include <QtGui/qwindow.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
@@ -2066,4 +2068,12 @@ QMetaType *ritual_list_meta_type_QWindow_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QWindow_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QWindow *>>());
+}
+
+//  QPlatformWindow *QWindow::handle() const
+//  Added by hand on 2026-12-15: QPlatformWindow is an eldritch class, which
+//  Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformWindow *ritual_cute_window_handle(const QWindow *self) {
+  return self->handle();
 }

@@ -126,7 +126,8 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 81 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 27 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 83 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 29 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P96 | fault     | An object of a program's class that writes 'event' anew raises RuntimeError once Python has let go of it | - | found 2026-12-15, cause known, the road is in its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +137,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 07:18 on
+In all: 94 gaps in 15 rows, and 21 problems (at about 14:54 on
+2026-12-15 what Qt's platform has behind a window and behind an
+offscreen surface, QPlatformWindow and QPlatformOffscreenSurface, under
+P95, with 'handle' of QWindow and of QOffscreenSurface, no count
+changed, and P96 new; at about 07:18 on
 2026-12-15 what Qt's platform has behind a screen and behind the
 pointer of the mouse, QPlatformScreen with its struct Mode and
 QPlatformCursor, under P95, with 'QScreen.handle' and
@@ -748,12 +753,20 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   pointer of the mouse, with 'QScreen.handle' and
   'QPlatformSurface.screen' (see the Log). QPlatformSurface leaves
   nothing of Qt's out now.
+  Written 2026-12-15, at about 14:54: QPlatformWindow, what Qt's platform
+  has behind a QWindow, and QPlatformOffscreenSurface, what it has behind
+  a QOffscreenSurface where it needs no hidden window, with 'handle' of
+  both (see the Log). So 25 of the 27 below are left, and 4 more seen
+  since in the headers of those, written along with the class that hands
+  them out: QPlatformMenuItem, QPlatformTextureList,
+  QPlatformGraphicsBuffer and QPlatformBackingStoreRhiConfig. 29 in all.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
   looking at each name found:
   9 of the folder 'qpa', as QPlatformScreen: QPlatformWindow
-  ('QWindow::handle'), QPlatformBackingStore, QPlatformOffscreenSurface,
+  ('QWindow::handle', written), QPlatformBackingStore,
+  QPlatformOffscreenSurface (written),
   QPlatformOpenGLContext, QPlatformPixmap, QPlatformVulkanInstance,
   QPlatformNativeInterface, QPlatformMenu, QPlatformMenuBar;
   16 of headers whose names end in '_p.h': QCustomSeriesData and
@@ -785,6 +798,28 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P96. New 2026-12-15, found testing 'QWindow.handle' and older than
+  it. A class of a program built on a QObject that writes 'event' anew:
+
+    class Dialog(QDialog):
+      def event(self, event):
+        return QDialog.event(self, event)
+
+  Once the program lets go of such an object, and nothing of Qt holds
+  it, Python has Qt remove it by 'deleteLater()'. Qt then sends it one
+  last event of the type 'DeferredDelete', C++ calls the 'event' the
+  program wrote, the cute object is gone, and the RuntimeError "Qt
+  called 'event' of a 'Dialog' that Python has let go of" comes out of
+  whatever runs a ritual next, or is printed as the program ends. A
+  QObject, a QWindow and a QDialog each did so; one that writes
+  'paintEvent' or 'closeEvent' alone did not. An object the program
+  removes by 'deleteLater()' while it holds it is right.
+  The road: as Python lets go, 'CuteMixin._letGoOf' takes each function
+  of the program back from C++ ('ritual_take_...' with no address sets
+  the place empty, and the Cute++ class then runs Qt's own), before
+  'deleteLater' is posted. The Ugly has to know which were handed over.
+  No ritual is new. Until then the tests remove such an object
+  themselves.
 - P93. Struck 2026-12-14, the same evening: written by hand and run
   on gcheap, see the Log. As it stood: New 2026-12-14, found writing
   'QtTaskTree.Storage'. The cute
@@ -1285,6 +1320,39 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 14:54, on his word to go on: a program asks a window
+  for what the system has behind it, as the frame around it and its
+  place in the pixels of the screen: 'window.handle().frameMargins()'.
+  Written by hand: the eldritch class QPlatformWindow, every one of the
+  61 functions Qt offers a program; the eldritch class
+  QPlatformOffscreenSurface (4 functions); 'handle' of QWindow and of
+  QOffscreenSurface. 'QSurface.surfaceHandle' gives one of the two
+  classes now, where it gave the class both are built on. 64 rituals. 12
+  by_hand lines.
+  Other than in C++: Qt removes a QPlatformWindow when its window is
+  destroyed, closed or made anew, and tells nobody; using it then ended
+  the program 9 of 9 times. The cute object holds its QWindow and asks it
+  each time whether it still has the same C++ object, and raises
+  RuntimeError where it has not. It is found by its window and never by
+  its address alone, as Qt soon has another object at the same address.
+  'initialGeometry' gives a tuple, the QRect and the QScreen. None is
+  refused for the window of 'isAncestorOf' and of the two statics and for
+  the event of 'windowEvent', as the program ended 3 of 3 times each.
+  `tests/test_ledger_eldritch_window.py` (18 tests). Two older tests held
+  the old state and were changed: the class 'surfaceHandle' gives, and
+  how many rituals q_platform_surface.cpp has.
+  Found on the way: P96.
+  Checked on his PC, one core: Summon of QtGui OK (326 ritual files, 64
+  rituals more, none fewer); the two new ritual files and
+  q_platform_surface.cpp compile for Windows; keep check "same text True"
+  for the six class files; trials on Qt's platforms 'offscreen',
+  'minimal' and 'minimalegl', behind a widget and behind a window of Qt
+  Quick; the suite,
+  209 of 209 test files pass (54 skip something), 6m10s;
+  the five example checks. Not checked: a real window; macOS;
+  QPlatformOffscreenSurface itself, which no platform of Qt that runs
+  without a display has: it compiles, and nothing more is known.
 
 - 2026-12-15, at about 07:18, on his word to go on: a program asks a screen
   for what the system says of it, as the sizes and refresh rates it can

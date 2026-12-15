@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformOffscreenSurface, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_offscreen_surface_offscreen_surface": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_offscreen_surface_is_valid": ["bool", "address"]
+  }
+}

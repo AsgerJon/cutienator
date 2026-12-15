@@ -5,8 +5,8 @@ QOffscreenSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qoffscreensurface.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'nativeInterface', written by hand on 2026-12-06, and 'handle', written
+#  by hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QSize
-  from . import QScreen, QSurfaceFormat
+  from . import QPlatformOffscreenSurface, QScreen, QSurfaceFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,10 +49,11 @@ class QOffscreenSurface(QObject, QSurface):
   -----------
 
   Every function of Qt's QOffscreenSurface that has a ritual and that Python
-  can call so far, 15 names in all: 'metaObject', 'tr', 'surfaceType',
-  'create', 'destroy', 'isValid', 'setFormat', 'format', 'requestedFormat',
-  'size', 'screen', 'setScreen', 'resolveInterface', 'screenChanged',
-  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 16 names in all: 'metaObject', 'tr', 'handle',
+  'surfaceType', 'create', 'destroy', 'isValid', 'setFormat', 'format',
+  'requestedFormat', 'size', 'screen', 'setScreen', 'resolveInterface',
+  'screenChanged', 'nativeInterface'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +68,7 @@ class QOffscreenSurface(QObject, QSurface):
   What has no ritual
   ------------------
 
-  4 of the 28 functions Qt declares: 2 not a gap; 2 forbidden.
+  3 of the 28 functions Qt declares: 1 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -80,6 +81,9 @@ class QOffscreenSurface(QObject, QSurface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOffscreenSurface.
+  - 'handle' gives what the platform of Qt has behind the surface, or None
+    where that is a hidden window; see 'QPlatformOffscreenSurface'. It is
+    written by hand.
   - Qt tells when it has removed the C++ QOffscreenSurface. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
@@ -195,6 +199,26 @@ class QOffscreenSurface(QObject, QSurface):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def handle(self) -> Optional[QPlatformOffscreenSurface]:
+    """
+    Calls Qt's 'QPlatformOffscreenSurface *QOffscreenSurface::handle()
+    const': what the platform of Qt has behind this surface.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoffscreensurface.html#handle
+
+    Returns
+    -------
+
+    Optional[QPlatformOffscreenSurface]
+      The cute object standing for what Qt gave back, or None: before
+      'create()', after 'destroy()', and always on a platform that has a
+      hidden window behind the surface, which 'surfaceHandle()' then gives.
+    """
+    #  QPlatformOffscreenSurface *QOffscreenSurface::handle() const
+    address = self.uglySide.call('ritual_cute_offscreen_surface_handle')
+    from . import QPlatformOffscreenSurface
+    return QPlatformOffscreenSurface._cuteAt(address)
 
   def surfaceType(self) -> QSurface.SurfaceType:
     """

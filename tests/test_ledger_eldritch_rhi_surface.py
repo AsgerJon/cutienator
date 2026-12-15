@@ -263,20 +263,21 @@ class TestLedgerEldritchRhiSurface(BaseTest):
 
   def test_a_window_hands_out_its_platform_surface(self) -> None:
     """'surfaceHandle' of a QWindow gives nothing before 'create()' and
-    its QPlatformSurface after; so does a QOffscreenSurface."""
+    its QPlatformSurface after, a QPlatformWindow; so does a
+    QOffscreenSurface, one of either class built on QPlatformSurface."""
     from cutienator.QtGui import QOffscreenSurface, QPlatformSurface
-    from cutienator.QtGui import QSurfaceFormat, QWindow
+    from cutienator.QtGui import QPlatformWindow, QSurfaceFormat, QWindow
     window = QWindow()
     self.assertIsNone(window.surfaceHandle())
     window.create()
     handle = window.surfaceHandle()
-    self.assertIs(type(handle), QPlatformSurface)
+    self.assertIs(type(handle), QPlatformWindow)
     self.assertIsInstance(handle.format(), QSurfaceFormat)
     self.assertIs(handle.surface(), window)
     self.assertIs(window.surfaceHandle(), handle)
     offscreen = QOffscreenSurface()
     offscreen.create()
-    self.assertIs(type(offscreen.surfaceHandle()), QPlatformSurface)
+    self.assertIsInstance(offscreen.surfaceHandle(), QPlatformSurface)
 
   def test_a_class_of_a_program_gives_one_back(self) -> None:
     """Qt asks a class of a program built on QSurface for its
