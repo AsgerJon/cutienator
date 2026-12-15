@@ -6,7 +6,10 @@
 //  writes the file again. Edited by hand on 2026-12-14:
 //  ritual_cute_rhi_widget_render_target, _initialize and _render added:
 //  QRhiWidget.renderTarget gives a QRhiRenderTarget, and 'initialize' and
-//  'render' take a QRhiCommandBuffer, eldritch classes.
+//  'render' take a QRhiCommandBuffer, eldritch classes. Edited by hand on
+//  2026-12-15: ritual_cute_rhi_widget_msaa_color_buffer and
+//  _depth_stencil_buffer added: QRhiWidget.msaaColorBuffer and
+//  depthStencilBuffer give a QRhiRenderBuffer, an eldritch class.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qrhiwidget.h>
 #include <QtCore/qstring.h>
@@ -1328,4 +1331,22 @@ void ritual_cute_rhi_widget_initialize(
 extern "C" Q_DECL_EXPORT
 void ritual_cute_rhi_widget_render(QRhiWidget *self, QRhiCommandBuffer *cb) {
   self->render(cb);
+}
+
+//  QRhiRenderBuffer *QRhiWidget::msaaColorBuffer() const
+//  Added by hand on 2026-12-15: QRhiRenderBuffer is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_cute_rhi_widget_msaa_color_buffer(
+    const QRhiWidget *self) {
+  return self->msaaColorBuffer();
+}
+
+//  QRhiRenderBuffer *QRhiWidget::depthStencilBuffer() const
+//  Added by hand on 2026-12-15: QRhiRenderBuffer is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_cute_rhi_widget_depth_stencil_buffer(
+    const QRhiWidget *self) {
+  return self->depthStencilBuffer();
 }

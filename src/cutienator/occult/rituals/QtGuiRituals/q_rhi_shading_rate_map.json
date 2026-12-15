@@ -1,0 +1,14 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiShadingRateMap, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_shading_rate_map_create_from": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_rhi_shading_rate_map_create_from_texture": [
+      "bool", "address", "address"
+    ]
+  }
+}

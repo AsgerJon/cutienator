@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiRenderBuffer::NativeRenderBuffer, a struct of data",
+    "members a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_native_render_buffer_new": ["address"],
+    "ritual_cute_rhi_native_render_buffer_copy": ["address", "address"],
+    "ritual_cute_rhi_native_render_buffer_drop": ["nothing", "address"],
+    "ritual_cute_rhi_native_render_buffer_object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_native_render_buffer_set_object": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

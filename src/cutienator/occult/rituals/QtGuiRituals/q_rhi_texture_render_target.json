@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTextureRenderTarget, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_texture_target_description": ["address", "address"],
+    "ritual_cute_rhi_texture_target_set_description": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_texture_target_flags": ["int", "address"],
+    "ritual_cute_rhi_texture_target_set_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_texture_target_new_render_pass": ["address", "address"],
+    "ritual_cute_rhi_texture_target_create": ["bool", "address"]
+  }
+}

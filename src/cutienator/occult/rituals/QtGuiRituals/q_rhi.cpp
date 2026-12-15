@@ -329,3 +329,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_rhi_remove_cleanup_callback(QRhi *self, const void *key) {
   self->removeCleanupCallback(key);
 }
+
+//  QRhiRenderBuffer *QRhi::newRenderBuffer(QRhiRenderBuffer::Type type,
+//      const QSize &pixelSize, int sampleCount, QRhiRenderBuffer::Flags
+//      flags, QRhiTexture::Format backingFormatHint)
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_cute_rhi_new_render_buffer(
+    QRhi *self,
+    int type,
+    const QSize *pixelSize,
+    int sampleCount,
+    int flags,
+    int backingFormatHint) {
+  return self->newRenderBuffer(
+      static_cast<QRhiRenderBuffer::Type>(type), *pixelSize, sampleCount,
+      QRhiRenderBuffer::Flags::fromInt(flags),
+      static_cast<QRhiTexture::Format>(backingFormatHint));
+}
+
+//  QRhiShadingRateMap *QRhi::newShadingRateMap()
+//  Gives no object where the backend has none, as the Null backend.
+extern "C" Q_DECL_EXPORT
+QRhiShadingRateMap *ritual_cute_rhi_new_shading_rate_map(QRhi *self) {
+  return self->newShadingRateMap();
+}
+
+//  QRhiTextureRenderTarget *QRhi::newTextureRenderTarget(const
+//      QRhiTextureRenderTargetDescription &desc,
+//      QRhiTextureRenderTarget::Flags flags)
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_cute_rhi_new_texture_render_target(
+    QRhi *self,
+    const QRhiTextureRenderTargetDescription *desc,
+    int flags) {
+  return self->newTextureRenderTarget(
+      *desc, QRhiTextureRenderTarget::Flags::fromInt(flags));
+}
+
+//  FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
+//      BeginFrameFlags flags)
+//  Python hands the address of a place for one address. It is empty before
+//  the call, as Qt writes nothing there when it begins no frame.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_begin_offscreen_frame(
+    QRhi *self,
+    QRhiCommandBuffer **cb,
+    int flags) {
+  *cb = nullptr;
+  return static_cast<int>(self->beginOffscreenFrame(
+      cb, QRhi::BeginFrameFlags::fromInt(flags)));
+}
+
+//  FrameOpResult QRhi::endOffscreenFrame(EndFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+int ritual_cute_rhi_end_offscreen_frame(QRhi *self, int flags) {
+  return static_cast<int>(self->endOffscreenFrame(
+      QRhi::EndFrameFlags::fromInt(flags)));
+}

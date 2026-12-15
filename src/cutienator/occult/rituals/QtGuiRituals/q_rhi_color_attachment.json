@@ -1,0 +1,52 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiColorAttachment, a value class a program makes; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_color_attachment_new": ["address"],
+    "ritual_cute_rhi_color_attachment_new_of_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_color_attachment_new_of_render_buffer": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_color_attachment_copy": ["address", "address"],
+    "ritual_cute_rhi_color_attachment_drop": ["nothing", "address"],
+    "ritual_cute_rhi_color_attachment_texture": ["address", "address"],
+    "ritual_cute_rhi_color_attachment_set_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_color_attachment_render_buffer": ["address", "address"],
+    "ritual_cute_rhi_color_attachment_set_render_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_color_attachment_layer": ["int", "address"],
+    "ritual_cute_rhi_color_attachment_set_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_color_attachment_level": ["int", "address"],
+    "ritual_cute_rhi_color_attachment_set_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_color_attachment_resolve_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_color_attachment_set_resolve_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_color_attachment_resolve_layer": ["int", "address"],
+    "ritual_cute_rhi_color_attachment_set_resolve_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_color_attachment_resolve_level": ["int", "address"],
+    "ritual_cute_rhi_color_attachment_set_resolve_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_color_attachment_multi_view_count": ["int", "address"],
+    "ritual_cute_rhi_color_attachment_set_multi_view_count": [
+      "nothing", "address", "int"
+    ]
+  }
+}

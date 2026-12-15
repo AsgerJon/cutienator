@@ -94,6 +94,8 @@
     "ritual_cute_rhi_widget_resolve_texture": ["address", "address"],
     "ritual_cute_rhi_widget_render_target": ["address", "address"],
     "ritual_cute_rhi_widget_initialize": ["nothing", "address", "address"],
-    "ritual_cute_rhi_widget_render": ["nothing", "address", "address"]
+    "ritual_cute_rhi_widget_render": ["nothing", "address", "address"],
+    "ritual_cute_rhi_widget_msaa_color_buffer": ["address", "address"],
+    "ritual_cute_rhi_widget_depth_stencil_buffer": ["address", "address"]
   }
 }

@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 44 classes written (13 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture and QRhiBuffer), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 51 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 03:11 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 04:03 on
+2026-12-15 the seven classes with which a program draws into a
+texture without a window written, under P95, with
+'beginOffscreenFrame' of QRhi, no count changed; at about 03:11 on
 2026-12-15 the two classes with which a program reads a texture or a
 buffer back written, under P95, with 'readBackTexture' and
 'readBackBuffer', no count changed; at about 02:15 on
@@ -683,15 +686,22 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QRhiReadbackResult, with 'readBackTexture' and 'readBackBuffer' of
   QRhiResourceUpdateBatch (see the Log). Every function Qt's
   QRhiResourceUpdateBatch has is there.
+  Written 2026-12-15, at about 04:03: QRhiRenderBuffer,
+  QRhiShadingRateMap and QRhiTextureRenderTarget, the value classes
+  QRhiColorAttachment and QRhiTextureRenderTargetDescription, the two
+  structs Qt writes inside the first two ('NativeRenderBuffer',
+  'NativeShadingRateMap'), the functions of QRhi that make them with
+  'beginOffscreenFrame' and 'endOffscreenFrame', and
+  'msaaColorBuffer' and 'depthStencilBuffer' of QRhiWidget and
+  QQuickRhiItemRenderer (see the Log). A program draws into a texture
+  with no window and no Qt Quick.
   Not there yet, known so far:
-  QRhiRenderBuffer, which QRhiWidget and QQuickRhiItemRenderer hand
-  out ('msaaColorBuffer', 'depthStencilBuffer'); QRhiSwapChain, with
+  QRhiSwapChain, with 'beginFrame' and 'endFrame' of QRhi and
   'QQuickWindow.swapChain' (and then the refusal of a
   QRhiReadbackDescription without a texture in
   'QRhiResourceUpdateBatch._checkReadable' goes, as that stands for
-  the swap chain of the frame); QRhiTextureRenderTarget and its
-  description, with 'QRhi.beginOffscreenFrame', for drawing into a
-  texture without a window; QRhiComputePipeline, QRhiNativeHandles;
+  the swap chain of the frame); QRhiComputePipeline,
+  QRhiNativeHandles; QRhiDriverInfo and QRhiStats;
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
   2026-12-14 searching Qt's headers for QShaderVersion and
   QShaderDescription: a class a program makes, which bakes a QShader
@@ -1206,6 +1216,52 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 04:03, on his "carry on" after a compaction: a
+  program draws into a texture of its own with no window and no Qt
+  Quick: 'result, cb = rhi.beginOffscreenFrame()', a pass into a
+  QRhiTextureRenderTarget, 'rhi.endOffscreenFrame()'. Written by hand,
+  each with every function Qt's class has save two iterators of C++:
+  the value classes QRhiColorAttachment and
+  QRhiTextureRenderTargetDescription; the eldritch classes
+  QRhiRenderBuffer (with 'Type', 'Flag' and the struct
+  'NativeRenderBuffer' inside), QRhiShadingRateMap (with the struct
+  'NativeShadingRateMap') and QRhiTextureRenderTarget (with 'Flag');
+  'newRenderBuffer', 'newShadingRateMap', 'newTextureRenderTarget',
+  'beginOffscreenFrame', 'endOffscreenFrame' and the flags class
+  'BeginFrameFlag' of QRhi; 'msaaColorBuffer' and
+  'depthStencilBuffer' of QRhiWidget and QQuickRhiItemRenderer. 78
+  rituals: 74 in QtGui, 2 in QtWidgets, 2 in QtQuick.
+  Refused with ValueError: a description with a color attachment that
+  has neither a texture nor a render buffer. Qt reads the size of the
+  render buffer without looking, in 'create', in 'pixelSize' and in
+  'beginPass' (tried without the refusal, each in a program of its
+  own: 9 of 9 ended the program).
+  As in C++: a target keeps none of its textures and render buffers
+  alive, and a frame begun inside a frame gives None for the command
+  buffer, after Qt's warning. Other than in C++: the program wraps a
+  texture in a QRhiColorAttachment, which C++ does by itself. A
+  descriptor a target or another descriptor makes holds the cute QRhi
+  now, as all a QRhi makes does. 21 by_hand lines.
+  `tests/test_ledger_eldritch_render_target.py` (20 tests): among them
+  pixels uploaded within a pass and read back after it; a pipeline
+  made with the descriptor of a target, and a pass that draws with it;
+  the example in the docstring run as it stands; a QRhi that stays
+  while a command buffer, a target, a descriptor or a render buffer of
+  it is held; the buffers of a renderer of Qt Quick with 1 and with 4
+  samples a point.
+  Checked on his PC, one core: Summon of QtGui, QtQuick and QtWidgets
+  OK (555 ritual files, 78 rituals more, none fewer); keep check "same
+  text True" for the ten class files; the suite,
+  202 of 202 test files pass (54 skip something), 6m54s;
+  the five example checks. Not checked: a graphics card, and so what is
+  cleared or drawn (the Null backend does neither), and a real
+  QRhiShadingRateMap (the Null backend makes none); the two functions
+  of QRhiWidget on a widget that draws (no headless platform of Qt
+  gives one a QRhi); macOS and Windows.
+  Known and left as it is: Qt wants a render pass descriptor set
+  before 'create()' of a target. The Null backend does without; the
+  source of Qt's Vulkan backend warns and then reads it all the same.
 
 - 2026-12-15, at about 03:11, on his "carry on" after a compaction: a
   program reads a texture or a buffer back from the memory of the

@@ -7,7 +7,10 @@
 //  on 2026-12-14: ritual_cute_quick_rhi_item_renderer_render_target,
 //  _initialize and _render added: QQuickRhiItemRenderer.renderTarget gives a
 //  QRhiRenderTarget, and 'initialize' and 'render' take a QRhiCommandBuffer,
-//  eldritch classes.
+//  eldritch classes. Edited by hand on 2026-12-15:
+//  ritual_cute_quick_rhi_item_renderer_msaa_color_buffer and
+//  _depth_stencil_buffer added: QQuickRhiItemRenderer.msaaColorBuffer and
+//  depthStencilBuffer give a QRhiRenderBuffer, an eldritch class.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickrhiitem.h>
 #include <cstring>
@@ -169,4 +172,22 @@ void ritual_cute_quick_rhi_item_renderer_render(
     QQuickRhiItemRenderer *self,
     QRhiCommandBuffer *cb) {
   self->render(cb);
+}
+
+//  QRhiRenderBuffer *QQuickRhiItemRenderer::msaaColorBuffer() const
+//  Added by hand on 2026-12-15: QRhiRenderBuffer is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_cute_quick_rhi_item_renderer_msaa_color_buffer(
+    const QQuickRhiItemRenderer *self) {
+  return self->msaaColorBuffer();
+}
+
+//  QRhiRenderBuffer *QQuickRhiItemRenderer::depthStencilBuffer() const
+//  Added by hand on 2026-12-15: QRhiRenderBuffer is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_cute_quick_rhi_item_renderer_depth_stencil_buffer(
+    const QQuickRhiItemRenderer *self) {
+  return self->depthStencilBuffer();
 }

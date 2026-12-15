@@ -6,8 +6,10 @@ QQuickRhiItemRenderer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'rhi', 'colorTexture', 'resolveTexture', 'renderTarget', 'initialize',
-#  'render', '__virtual_functions__', '__virtual_left_out__', written by hand
-#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'render', '__virtual_functions__', '__virtual_left_out__',
+#  'msaaColorBuffer', 'depthStencilBuffer', written by hand on 2026-12-14,
+#  the last two on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,8 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtGui import QRhi, QRhiCommandBuffer, QRhiRenderTarget, QRhiTexture
+  from ..QtGui import QRhi, QRhiCommandBuffer, QRhiRenderBuffer
+  from ..QtGui import QRhiRenderTarget, QRhiTexture
   from . import QQuickRhiItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,8 +52,10 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   which a class of a program built on QQuickRhiItemRenderer writes to
   draw, and which take a QRhiCommandBuffer; and 'rhi', 'colorTexture',
   'resolveTexture' and 'renderTarget', which give a QRhi, a QRhiTexture
-  and a QRhiRenderTarget. Those are eldritch classes of Qt's rendering
-  layer. Qt allows the last four inside 'initialize' and 'render' alone.
+  and a QRhiRenderTarget; on 2026-12-15 'msaaColorBuffer' and
+  'depthStencilBuffer', which give a QRhiRenderBuffer. Those are eldritch
+  classes of Qt's rendering layer. Qt allows the last six inside
+  'initialize' and 'render' alone.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +66,7 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 16 functions Qt declares: 2 not a gap; 4 forbidden.
+  4 of the 16 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -183,6 +188,31 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QRhiTexture
     return QRhiTexture._cuteAt(address)
 
+  def msaaColorBuffer(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Calls Qt's 'QRhiRenderBuffer *QQuickRhiItemRenderer::msaaColorBuffer()
+    const'. Written by hand on 2026-12-15: QRhiRenderBuffer is an eldritch
+    class, which Qt hands out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#msaaColorBuffer
+
+    Returns
+    -------
+
+    Optional[QRhiRenderBuffer]
+      The cute QRhiRenderBuffer standing for what the item draws its
+      colors into with several samples a point, or None: Qt gives none
+      where the item's 'sampleCount' is 1, and 'colorTexture' is drawn
+      into then. Qt owns it. Qt allows the call inside 'initialize' and
+      'render' alone.
+    """
+    #  QRhiRenderBuffer *QQuickRhiItemRenderer::msaaColorBuffer() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_msaa_color_buffer')
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
   def resolveTexture(self) -> Optional[QRhiTexture]:
     """
     Calls Qt's 'QRhiTexture *QQuickRhiItemRenderer::resolveTexture()
@@ -206,6 +236,31 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
         'ritual_cute_quick_rhi_item_renderer_resolve_texture')
     from ..QtGui import QRhiTexture
     return QRhiTexture._cuteAt(address)
+
+  def depthStencilBuffer(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Calls Qt's 'QRhiRenderBuffer
+    *QQuickRhiItemRenderer::depthStencilBuffer() const'. Written by hand
+    on 2026-12-15: QRhiRenderBuffer is an eldritch class, which Qt hands
+    out here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#depthStencilBuffer
+
+    Returns
+    -------
+
+    Optional[QRhiRenderBuffer]
+      The cute QRhiRenderBuffer standing for what the item draws depth and
+      stencil into, or None: Qt gives none where the item's
+      'isAutoRenderTargetEnabled' is False. Qt owns it. Qt allows the call
+      inside 'initialize' and 'render' alone.
+    """
+    #  QRhiRenderBuffer *QQuickRhiItemRenderer::depthStencilBuffer() const
+    address = self.uglySide.call(
+        'ritual_cute_quick_rhi_item_renderer_depth_stencil_buffer')
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
 
   def renderTarget(self) -> Optional[QRhiRenderTarget]:
     """

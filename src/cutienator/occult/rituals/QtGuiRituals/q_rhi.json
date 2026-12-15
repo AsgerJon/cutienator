@@ -63,6 +63,17 @@
     ],
     "ritual_cute_rhi_remove_cleanup_callback": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_cute_rhi_new_render_buffer": [
+      "address", "address", "int", "address", "int", "int", "int"
+    ],
+    "ritual_cute_rhi_new_shading_rate_map": ["address", "address"],
+    "ritual_cute_rhi_new_texture_render_target": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_begin_offscreen_frame": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_end_offscreen_frame": ["int", "address", "int"]
   }
 }

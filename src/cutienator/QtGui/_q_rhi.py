@@ -20,14 +20,16 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QByteArray, QSize
-from . import QRhiBuffer, QRhiSampler, QRhiTexture
+from . import QRhiBuffer, QRhiRenderBuffer, QRhiSampler, QRhiTexture
+from . import QRhiTextureRenderTarget, QRhiTextureRenderTargetDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Iterator, Optional, Tuple
 
   from ..QtCore import QList, QThread
-  from . import QMatrix4x4, QRhiGraphicsPipeline, QRhiResourceUpdateBatch
-  from . import QRhiShaderResourceBindings
+  from . import QMatrix4x4, QRhiCommandBuffer, QRhiGraphicsPipeline
+  from . import QRhiResourceUpdateBatch, QRhiShaderResourceBindings
+  from . import QRhiShadingRateMap
 
 #  The class of None, for a signature that takes None in the place of an
 #  object.
@@ -51,9 +53,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   -----------
 
   'create' (the Null backend), 'backend', 'backendName', 'thread',
-  'newBuffer', 'newTexture', 'newTextureArray', 'newSampler',
-  'newShaderResourceBindings', 'newGraphicsPipeline',
-  'nextResourceUpdateBatch',
+  'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
+  'newSampler', 'newShaderResourceBindings', 'newGraphicsPipeline',
+  'newShadingRateMap', 'newTextureRenderTarget',
+  'nextResourceUpdateBatch', 'beginOffscreenFrame', 'endOffscreenFrame',
   'isRecordingFrame', 'currentFrameSlot', 'finish',
   'supportedSampleCounts', 'supportedShadingRates', 'ubufAlignment',
   'ubufAligned', 'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
@@ -63,7 +66,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   'isDeviceLost', 'pipelineCacheData', 'setPipelineCacheData',
   'addCleanupCallback', 'removeCleanupCallback', the constant
   'MAX_MIP_LEVELS', and the enums 'Implementation', 'Flag',
-  'FrameOpResult', 'Feature', 'EndFrameFlag' and 'ResourceLimit'.
+  'FrameOpResult', 'Feature', 'BeginFrameFlag', 'EndFrameFlag' and
+  'ResourceLimit'. With 'beginOffscreenFrame' a program draws into a
+  texture with no window at all; see 'QRhiTextureRenderTarget'.
 
   What is left out, and why
   -------------------------
@@ -71,14 +76,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   - 'create' for the backends that draw, 'probe' and 'enumerateAdapters':
     each takes the parameters of its backend, as QRhiGles2InitParams,
     classes cutienator does not have yet.
-  - 'newRenderBuffer', 'newComputePipeline',
-    'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain',
-    'beginFrame', 'endFrame', 'beginOffscreenFrame', 'endOffscreenFrame',
+  - 'newComputePipeline', 'newSwapChain', 'beginFrame', 'endFrame',
     'driverInfo', 'statistics', 'nativeHandles', 'setQueueSubmitParams'
     and 'updateSwapChainProxyData': each gives or takes a class of Qt's
-    rendering layer cutienator does not have yet, as QRhiRenderBuffer
+    rendering layer cutienator does not have yet, as QRhiComputePipeline
     and QRhiSwapChain.
-  - The enum 'BeginFrameFlag': Qt gives no name in it.
   """
 
   class Implementation(CuteNum):
@@ -176,6 +178,15 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     DrawIndirect = Kee[int](51)
     DrawIndirectMulti = Kee[int](52)
     ShaderDrawParameters = Kee[int](53)
+
+  class BeginFrameFlag(CuteFlags, number='unsigned int'):
+    """
+    The flags enum 'QRhi::BeginFrameFlag' of Qt. Qt gives no name in it so
+    far, so its one value is 'NULL', no flag. Qt names the type of its
+    combinations 'QRhi::BeginFrameFlags'.
+    """
+
+  BeginFrameFlags = BeginFrameFlag
 
   class EndFrameFlag(CuteFlags, number='unsigned int'):
     """
@@ -607,6 +618,73 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     buffer.__kept_rhi__ = self
     return buffer
 
+  @overload(QRhiRenderBuffer.Type, QSize)
+  @overload(QRhiRenderBuffer.Type, QSize, int)
+  @overload(QRhiRenderBuffer.Type, QSize, int, QRhiRenderBuffer.Flags)
+  @overload(
+      QRhiRenderBuffer.Type, QSize, int, QRhiRenderBuffer.Flags,
+      QRhiTexture.Format)
+  def newRenderBuffer(
+      self,
+      type: QRhiRenderBuffer.Type,
+      pixelSize: QSize,
+      sampleCount: int = 1,
+      flags: Optional[QRhiRenderBuffer.Flags] = None,
+      backingFormatHint: Optional[QRhiTexture.Format] = None,
+  ) -> QRhiRenderBuffer:
+    """
+    Calls Qt's 'QRhiRenderBuffer *QRhi::newRenderBuffer(
+    QRhiRenderBuffer::Type type, const QSize &pixelSize, int sampleCount,
+    QRhiRenderBuffer::Flags flags, QRhiTexture::Format
+    backingFormatHint)'. The render buffer has nothing on the graphics
+    card until its 'create()'.
+
+    Parameters
+    ----------
+
+    type : QRhiRenderBuffer.Type
+      Passed on as its number: whether it holds depth and stencil, or
+      colors.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+
+    sampleCount : int
+      How many samples each point has. May be left out, as in Qt: it is
+      then 1.
+
+    flags : QRhiRenderBuffer.Flags
+      Passed on as its number. May be left out, as in Qt: no flag then.
+
+    backingFormatHint : QRhiTexture.Format
+      The format colors are to have, as that of the texture they are
+      brought down to one sample in. Passed on as its number. May be left
+      out, as in Qt: it is then 'QRhiTexture.Format.UnknownFormat', and
+      Qt picks one.
+
+    Returns
+    -------
+
+    QRhiRenderBuffer
+      A new cute QRhiRenderBuffer around the render buffer Qt made. As in
+      C++, the program says when it goes, with 'deleteLater()'. It holds
+      this cute QRhi, so a QRhi Python made outlives it.
+    """
+    #  QRhiRenderBuffer *QRhi::newRenderBuffer(QRhiRenderBuffer::Type type,
+    #      const QSize &pixelSize, int sampleCount, QRhiRenderBuffer::Flags
+    #      flags, QRhiTexture::Format backingFormatHint)
+    hint = backingFormatHint
+    if hint is None:
+      hint = QRhiTexture.Format.UnknownFormat
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_render_buffer', type.value,
+        self._valueOf(pixelSize), sampleCount,
+        0 if flags is None else flags.value, hint.value)
+    renderBuffer = QRhiRenderBuffer._cuteAnew(address)
+    renderBuffer.__kept_rhi__ = self
+    return renderBuffer
+
   @overload(
       QRhiSampler.Filter, QRhiSampler.Filter, QRhiSampler.Filter,
       QRhiSampler.AddressMode, QRhiSampler.AddressMode)
@@ -694,6 +772,81 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     pipeline.__kept_rhi__ = self
     return pipeline
 
+  def newShadingRateMap(self) -> Optional[QRhiShadingRateMap]:
+    """
+    Calls Qt's 'QRhiShadingRateMap *QRhi::newShadingRateMap()'. The map
+    holds nothing until its 'createFrom'.
+
+    Returns
+    -------
+
+    Optional[QRhiShadingRateMap]
+      A new cute QRhiShadingRateMap around the map Qt made, or None where
+      Qt has none, as with the Null backend. As in C++, the program says
+      when it goes, with 'deleteLater()'. It holds this cute QRhi, so a
+      QRhi Python made outlives it.
+    """
+    #  QRhiShadingRateMap *QRhi::newShadingRateMap()
+    address = self.uglySide.call('ritual_cute_rhi_new_shading_rate_map')
+    if address is None:
+      return None
+    from . import QRhiShadingRateMap
+    rateMap = QRhiShadingRateMap._cuteAnew(address)
+    rateMap.__kept_rhi__ = self
+    return rateMap
+
+  @overload(QRhiTextureRenderTargetDescription)
+  @overload(
+      QRhiTextureRenderTargetDescription, QRhiTextureRenderTarget.Flags)
+  def newTextureRenderTarget(
+      self,
+      desc: QRhiTextureRenderTargetDescription,
+      flags: Optional[QRhiTextureRenderTarget.Flags] = None,
+  ) -> QRhiTextureRenderTarget:
+    """
+    Calls Qt's 'QRhiTextureRenderTarget *QRhi::newTextureRenderTarget(
+    const QRhiTextureRenderTargetDescription &desc,
+    QRhiTextureRenderTarget::Flags flags)': what a pass draws into a
+    texture by. It has nothing on the graphics card until its 'create()';
+    see 'QRhiTextureRenderTarget' for what it takes before that.
+
+    Parameters
+    ----------
+
+    desc : QRhiTextureRenderTargetDescription
+      Passed on as a value: the target keeps a copy of the C++ object,
+      which stays Python's own.
+
+    flags : QRhiTextureRenderTarget.Flags
+      Passed on as its number. May be left out, as in Qt: no flag then,
+      and each pass begins by clearing what it draws into.
+
+    Returns
+    -------
+
+    QRhiTextureRenderTarget
+      A new cute QRhiTextureRenderTarget around the target Qt made. As in
+      C++, the program says when it goes, with 'deleteLater()'. It holds
+      this cute QRhi, so a QRhi Python made outlives it.
+
+    Raises
+    ------
+
+    ValueError
+      A color attachment of 'desc' has neither a texture nor a render
+      buffer. Nothing reaches C++ then.
+    """
+    #  QRhiTextureRenderTarget *QRhi::newTextureRenderTarget(const
+    #      QRhiTextureRenderTargetDescription &desc,
+    #      QRhiTextureRenderTarget::Flags flags)
+    desc._checkAttached()
+    address = self.uglySide.call(
+        'ritual_cute_rhi_new_texture_render_target', self._valueOf(desc),
+        0 if flags is None else flags.value)
+    target = QRhiTextureRenderTarget._cuteAnew(address)
+    target.__kept_rhi__ = self
+    return target
+
   def _keptTexture(self, address: int) -> QRhiTexture:
     """Gives the new cute QRhiTexture around a texture this QRhi made,
     holding this cute QRhi for as long as it lives."""
@@ -722,6 +875,75 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  asked to read back before was run, and is none of its new use.
     batch.__asked_readbacks__ = ()
     return batch
+
+  @overload()
+  @overload(BeginFrameFlags)
+  def beginOffscreenFrame(
+      self,
+      flags: Optional[BeginFrameFlags] = None,
+  ) -> Tuple[FrameOpResult, Optional[QRhiCommandBuffer]]:
+    """
+    Calls Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer
+    **cb, BeginFrameFlags flags)': begins a frame that draws into textures
+    alone, with no window. What is drawn is written into the command
+    buffer it gives, pass by pass, and 'endOffscreenFrame()' hands it to
+    the graphics card.
+
+    Parameters
+    ----------
+
+    flags : BeginFrameFlags
+      Passed on as its number. May be left out, as in Qt: no flag then.
+      Qt has none so far.
+
+    Returns
+    -------
+
+    Tuple[FrameOpResult, Optional[QRhiCommandBuffer]]
+      Whether the frame was begun, and the cute QRhiCommandBuffer of the
+      frame, where C++ writes its address to 'cb': 'result, cb =
+      rhi.beginOffscreenFrame()'. None stands for the command buffer
+      where Qt gave none: where the frame was not begun, and inside a
+      frame that is still open, at which Qt warns and goes on with that
+      frame. The command buffer is Qt's, the same one for many frames,
+      and good until 'endOffscreenFrame()'. It holds this cute QRhi.
+    """
+    #  FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
+    #      BeginFrameFlags flags)
+    place = ctypes.c_void_p()
+    result = QRhi.FrameOpResult(self.uglySide.call(
+        'ritual_cute_rhi_begin_offscreen_frame', ctypes.addressof(place),
+        0 if flags is None else flags.value))
+    from . import QRhiCommandBuffer
+    cb = QRhiCommandBuffer._cuteAt(place.value)
+    if cb is not None:
+      cb.__kept_rhi__ = self
+    return result, cb
+
+  @overload()
+  @overload(EndFrameFlags)
+  def endOffscreenFrame(
+      self,
+      flags: Optional[EndFrameFlags] = None,
+  ) -> FrameOpResult:
+    """
+    Calls Qt's 'FrameOpResult QRhi::endOffscreenFrame(EndFrameFlags
+    flags)': ends the frame 'beginOffscreenFrame()' began, and hands it to
+    the graphics card. Where the frame was to read something back, Qt
+    waits for it: the QRhiReadbackResult is written when this returns.
+    What was to go by 'deleteLater()' within the frame goes now.
+
+    Parameters
+    ----------
+
+    flags : EndFrameFlags
+      Passed on as its number. May be left out, as in Qt: no flag then.
+      Qt has no use for it here.
+    """
+    #  FrameOpResult QRhi::endOffscreenFrame(EndFrameFlags flags)
+    return QRhi.FrameOpResult(self.uglySide.call(
+        'ritual_cute_rhi_end_offscreen_frame',
+        0 if flags is None else flags.value))
 
   def finish(self) -> FrameOpResult:
     """Calls Qt's 'QRhi::FrameOpResult QRhi::finish()'."""

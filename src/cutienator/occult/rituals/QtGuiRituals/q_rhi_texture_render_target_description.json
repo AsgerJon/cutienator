@@ -1,0 +1,58 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiTextureRenderTargetDescription, a value class a program makes;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_target_description_new": ["address"],
+    "ritual_cute_rhi_target_description_new_of_color": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_new_of_color_and_buffer": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_new_of_color_and_texture": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_copy": ["address", "address"],
+    "ritual_cute_rhi_target_description_drop": ["nothing", "address"],
+    "ritual_cute_rhi_target_description_set_color_attachments": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_target_description_color_attachment_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_target_description_color_attachment_count": [
+      "long long", "address"
+    ],
+    "ritual_cute_rhi_target_description_depth_stencil_buffer": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_set_depth_stencil_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_depth_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_set_depth_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_depth_layer": ["int", "address"],
+    "ritual_cute_rhi_target_description_set_depth_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_target_description_depth_resolve_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_set_depth_resolve_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_shading_rate_map": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_target_description_set_shading_rate_map": [
+      "nothing", "address", "address"
+    ]
+  }
+}

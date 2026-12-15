@@ -52,7 +52,8 @@ class QRhiCommandBuffer(QRhiResource):
   An eldritch class: a program cannot make one. Qt hands one to the
   functions it calls to have something drawn, as 'QRhiWidget.initialize'
   and 'QRhiWidget.render', and it is good for the length of that call.
-  Python never removes the C++ object.
+  'QRhi.beginOffscreenFrame()' gives one to draw with no window, good
+  until 'QRhi.endOffscreenFrame()'. Python never removes the C++ object.
 
   What exists
   -----------

@@ -30,6 +30,12 @@
     ],
     "ritual_cute_quick_rhi_item_renderer_render": [
       "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_rhi_item_renderer_msaa_color_buffer": [
+      "address", "address"
+    ],
+    "ritual_cute_quick_rhi_item_renderer_depth_stencil_buffer": [
+      "address", "address"
     ]
   }
 }

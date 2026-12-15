@@ -33,9 +33,10 @@ class QRhiRenderPassDescriptor(QRhiResource):
   everything that class has.
 
   An eldritch class: a program cannot make one. Qt hands them out, as
-  'QRhiRenderTarget.renderPassDescriptor()' and
-  'newCompatibleRenderPassDescriptor()'. Python never removes the C++
-  object by itself; see 'QRhiResource'.
+  'QRhiRenderTarget.renderPassDescriptor()', and makes them, by
+  'QRhiTextureRenderTarget.newCompatibleRenderPassDescriptor()' and by the
+  function of the same name here. Python never removes the C++ object by
+  itself; see 'QRhiResource'.
 
   What exists
   -----------
@@ -165,11 +166,14 @@ class QRhiRenderPassDescriptor(QRhiResource):
 
     QRhiRenderPassDescriptor
       A new cute QRhiRenderPassDescriptor around the descriptor Qt made.
-      As in C++, the program says when it goes, with 'deleteLater()'.
+      As in C++, the program says when it goes, with 'deleteLater()'. It
+      holds the cute QRhi this descriptor holds.
     """
     #  QRhiRenderPassDescriptor
     #      *QRhiRenderPassDescriptor::newCompatibleRenderPassDescriptor()
     #      const
     address = self.uglySide.call(
         'ritual_cute_rhi_render_pass_new_compatible')
-    return QRhiRenderPassDescriptor._cuteAnew(address)
+    descriptor = QRhiRenderPassDescriptor._cuteAnew(address)
+    descriptor.__kept_rhi__ = getattr(self, '__kept_rhi__', None)
+    return descriptor

@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiShadingRateMap::NativeShadingRateMap, a struct of data",
+    "members a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_native_shading_rate_map_new": ["address"],
+    "ritual_cute_rhi_native_shading_rate_map_copy": ["address", "address"],
+    "ritual_cute_rhi_native_shading_rate_map_drop": ["nothing", "address"],
+    "ritual_cute_rhi_native_shading_rate_map_object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_native_shading_rate_map_set_object": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

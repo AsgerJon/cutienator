@@ -5,9 +5,10 @@ written by hand on 2026-12-07 (group qtgui-2): the roles Qt declares as
 'QFileSystemModel.Roles') by QStandardItem, QStandardItemModel and
 QFileSystemModel. They run against the real target files; every ritual
 they call is one RitualGenerator wrote. The tests of QRhi's 'beginFrame'
-and 'beginOffscreenFrame' with 'QRhi.BeginFrameFlag' stood on Qt's QRhi,
-out of its public API since 2026-12-08: they are in
-archive/tests/removed_20261212.py.
+and 'beginOffscreenFrame' with 'QRhi.BeginFrameFlag' went on 2026-12-08
+with the class files of that time, to archive/tests/removed_20261212.py;
+'beginOffscreenFrame' is written anew since 2026-12-15 and is tested in
+tests/test_ledger_eldritch_render_target.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen

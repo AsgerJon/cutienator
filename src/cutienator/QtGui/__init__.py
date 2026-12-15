@@ -103,6 +103,11 @@ __all__ = (
     'QRhiTextureCopyDescription',
     'QRhiReadbackDescription',
     'QRhiReadbackResult',
+    'QRhiRenderBuffer',
+    'QRhiShadingRateMap',
+    'QRhiColorAttachment',
+    'QRhiTextureRenderTargetDescription',
+    'QRhiTextureRenderTarget',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -358,6 +363,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_texture_copy_description import QRhiTextureCopyDescription
   from ._q_rhi_readback_description import QRhiReadbackDescription
   from ._q_rhi_readback_result import QRhiReadbackResult
+  from ._q_rhi_render_buffer import QRhiRenderBuffer
+  from ._q_rhi_shading_rate_map import QRhiShadingRateMap
+  from ._q_rhi_color_attachment import QRhiColorAttachment
+  from ._q_rhi_texture_render_target_description import (
+      QRhiTextureRenderTargetDescription)
+  from ._q_rhi_texture_render_target import QRhiTextureRenderTarget
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -618,6 +629,12 @@ else:
       'QRhiTextureCopyDescription': '_q_rhi_texture_copy_description',
       'QRhiReadbackDescription': '_q_rhi_readback_description',
       'QRhiReadbackResult': '_q_rhi_readback_result',
+      'QRhiRenderBuffer': '_q_rhi_render_buffer',
+      'QRhiShadingRateMap': '_q_rhi_shading_rate_map',
+      'QRhiColorAttachment': '_q_rhi_color_attachment',
+      'QRhiTextureRenderTargetDescription':
+          '_q_rhi_texture_render_target_description',
+      'QRhiTextureRenderTarget': '_q_rhi_texture_render_target',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',
@@ -837,6 +854,12 @@ else:
       ('_q_rhi_graphics_pipeline',
        'QRhiGraphicsPipeline.TargetBlend'):
           'QRhiGraphicsPipeline.TargetBlend',
+      ('_q_rhi_render_buffer',
+       'QRhiRenderBuffer.NativeRenderBuffer'):
+          'QRhiRenderBuffer.NativeRenderBuffer',
+      ('_q_rhi_shading_rate_map',
+       'QRhiShadingRateMap.NativeShadingRateMap'):
+          'QRhiShadingRateMap.NativeShadingRateMap',
       ('_q_rhi_texture',
        'QRhiTexture.NativeTexture'):
           'QRhiTexture.NativeTexture',
