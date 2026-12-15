@@ -5,7 +5,8 @@ QOpenGLContext binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
+#  'nativeInterface', written by hand on 2026-12-06, and 'extraFunctions' and
+#  '_keepArray', written by hand on 2026-12-15, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -519,7 +520,12 @@ class QOpenGLContext(QObject):
         'ritual_ZNK14QOpenGLContext14extraFunctionsEv',
     )
     from . import QOpenGLExtraFunctions
-    return QOpenGLExtraFunctions._cuteAt(address)
+    found = QOpenGLExtraFunctions._cuteAt(address)
+    if found is None or isinstance(found, QOpenGLExtraFunctions):
+      return found
+    #  'functions' handed the same object of Qt's over before, as a
+    #  QOpenGLFunctions.
+    return QOpenGLExtraFunctions._cuteAnew(address)
 
   def extensions(self) -> QSet[QByteArray]:
     """
@@ -712,6 +718,47 @@ class QOpenGLContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _keepArray(what: object, memory: object) -> None:
+    """
+    Keeps memory of Python OpenGL was told to read corners, colors and the
+    like from. It notes the address alone and reads there each time it
+    draws, until it is told another for the same thing; so the memory is
+    kept until then, for the context that is current, and for as long as the
+    context is there. Called once OpenGL was told.
+
+    Parameters
+    ----------
+
+    what : object
+      What is read from there: the number of an attribute, or the name of
+      the function of OpenGL telling it, as 'glVertexPointer'.
+
+    memory : object
+      What '_memoryOf' made of the object of the program; None where the
+      program named an address, or a place in a buffer of OpenGL's, which
+      takes the place of the memory kept before.
+    """
+    import ctypes
+    context = QOpenGLContext.currentContext()
+    if context is None:
+      return
+    arrays = globals().setdefault('__kept_arrays__', dict())
+    for address, (ugly, _) in [*arrays.items()]:
+      if ugly.isGone():
+        arrays.pop(address, None)
+    ugly = context.uglySide
+    held = arrays.setdefault(ugly.getAddress(), (ugly, dict()))[1]
+    group = (ctypes.c_int * 1)()
+    if context.format().majorVersion() > 2:
+      #  GL_VERTEX_ARRAY_BINDING: each vertex array object of a program has
+      #  attributes of its own. Older versions have none to ask for.
+      context.functions().glGetIntegerv(0x85b5, group)
+    if memory is None:
+      held.pop((group[0], what), None)
+    else:
+      held[group[0], what] = memory
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

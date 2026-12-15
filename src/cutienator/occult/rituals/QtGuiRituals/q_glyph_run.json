@@ -65,6 +65,9 @@
     "ritual_drop_QGlyphRun__QList_qsizetype": ["nothing", "address"],
     "ritual_meta_type_QGlyphRun": ["address"],
     "ritual_list_meta_type_QGlyphRun": ["address"],
-    "ritual_list_meta_sequence_QGlyphRun": ["address"]
+    "ritual_list_meta_sequence_QGlyphRun": ["address"],
+    "ritual_cute_glyph_run_set_data": [
+      "nothing", "address", "address", "address", "int"
+    ]
   }
 }

@@ -6,6 +6,7 @@ QImage binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qimage.h,
 #  Qt 6.12.0. Changes made here are lost, save 'bits', written by hand on
 #  2026-11-28, 'data_ptr', '__doc__', written by hand on 2026-12-12, and
+#  '__init__', '_cutePixels', '_cutePixelsEnd', '_cuteOver' and
 #  'paintEngine', written by hand on 2026-12-15, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
@@ -131,6 +132,11 @@ class QImage(QPaintDevice):
     is as in C++.
   - A function giving a QImage back gives a copy the ritual made for Python,
     in a new cute QImage.
+  - A QImage made over memory, as 'QImage(data, width, height, format)',
+    reads its pixels there and copies nothing, and so does every copy of it,
+    and a QPixmap or QVariant Qt made of it without converting it. Memory of
+    Python is kept until the last of them is gone, so the program needs to
+    keep nothing. A bytearray cannot be made longer or shorter until then.
   - Each name of Qt's QImage that has no cute function yet, 'data_ptr', holds
     a function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -2486,7 +2492,9 @@ class QImage(QPaintDevice):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Memory of
+      Python is kept until Qt says that the last QImage, QPixmap or QVariant
+      sharing it is gone; see '_cuteOver'.
 
     width : int
       Passed on as it is.
@@ -2513,10 +2521,9 @@ class QImage(QPaintDevice):
     #      format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     cleanupInfo = self._memoryOf(cleanupInfo, None, True)
-    self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_',
-        data[0], width, height, format.value, cleanupFunction,
-        cleanupInfo[0],
+    self._noteCreation(QImage, lambda: self._cuteOver(
+        'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_',
+        data, width, height, format.value, cleanupFunction, cleanupInfo[0],
     ))
     self._getUglySide()
 
@@ -2551,7 +2558,9 @@ class QImage(QPaintDevice):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Memory of
+      Python is kept until Qt says that the last QImage, QPixmap or QVariant
+      sharing it is gone; see '_cuteOver'.
 
     width : int
       Passed on as it is.
@@ -2582,9 +2591,9 @@ class QImage(QPaintDevice):
     #      cleanupFunction, void *cleanupInfo)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     cleanupInfo = self._memoryOf(cleanupInfo, None, True)
-    self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_',
-        data[0], width, height, bytesPerLine, format.value, cleanupFunction,
+    self._noteCreation(QImage, lambda: self._cuteOver(
+        'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_',
+        data, width, height, bytesPerLine, format.value, cleanupFunction,
         cleanupInfo[0],
     ))
     self._getUglySide()
@@ -2618,6 +2627,98 @@ class QImage(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _cutePixels() -> tuple:
+    """
+    Gives what keeps the memory of Python the pictures of a program are read
+    from, made once and kept by the module, as C++ holds only addresses: the
+    memory, by a number of its own; the function of C that lets go of the
+    memory of a number; the address of the function Qt is handed, which calls
+    that one while Python runs; and the numbers to come.
+    """
+    import atexit
+    import itertools
+    state = globals().get('__kept_pixels__', None)
+    if state is None:
+      kept = dict()
+
+      def drop(held: int) -> None:
+        """Lets go of the memory no picture is read from any more."""
+        kept.pop(held, None)
+
+      state = (
+          kept, ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          Rituals.callFrom('QtGui', 'ritual_cute_image_cleanup'),
+          itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__kept_pixels__', state)
+      Rituals.callFrom(
+          'QtGui', 'ritual_cute_image_set_drop',
+          ctypes.cast(state[1], ctypes.c_void_p).value)
+      atexit.register(QImage._cutePixelsEnd, kept)
+    return state
+
+  @staticmethod
+  def _cutePixelsEnd(kept: dict) -> None:
+    """
+    Python is ending: from here on C++ calls no function of it as a picture
+    goes, as one in Qt's QPixmapCache does after Python is gone. The memory
+    still kept stays where it is until the program is over, as a picture may
+    be drawn until then.
+    """
+    Rituals.callFrom('QtGui', 'ritual_cute_image_set_drop', None)
+    ctypes.pythonapi.Py_IncRef(ctypes.py_object(kept))
+
+  @staticmethod
+  def _cuteOver(ritual: str, data: tuple, *args: object) -> Optional[int]:
+    """
+    Has a ritual make the C++ QImage over memory, for the two forms of
+    '__init__' taking some. Every copy C++ makes of the QImage, and a QPixmap
+    or QVariant of it, reads that very memory, and may live longer than the
+    cute QImage. So memory of Python is kept by the module until Qt calls the
+    cleanup function it is handed here, as the last of them is gone. A
+    program naming a cleanup function of its own keeps the memory itself, as
+    does one handing over an address.
+
+    Parameters
+    ----------
+
+    ritual : str
+      The ritual of the constructor.
+
+    data : tuple
+      What '_memoryOf' gave: where the memory begins, and what keeps it.
+
+    args : object
+      What the ritual takes after the memory, the cleanup function and what
+      it is called with the last two.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address of the C++ QImage.
+    """
+    address, memory = data
+    if memory is None or args[-2]:
+      return Rituals.callFrom('QtGui', ritual, address, *args)
+    kept, _, cleanup, numbers = QImage._cutePixels()
+    held = next(numbers)
+    kept[held] = memory
+    isNull = True
+    try:
+      image = Rituals.callFrom(
+          'QtGui', ritual, address, *args[:-2], cleanup, held)
+      isNull = Rituals.callFrom('QtGui', 'ritual_ZNK6QImage6isNullEv', image)
+    finally:
+      if isNull:
+        #  Qt made no picture of it, as with a width of 0, and never calls
+        #  the cleanup function.
+        kept.pop(held, None)
+    return image
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

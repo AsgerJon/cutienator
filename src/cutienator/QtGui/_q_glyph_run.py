@@ -4,7 +4,9 @@ QGlyphRun binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qglyphrun.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qglyphrun.h, Qt 6.12.0. Changes made here are lost, save
+#  'setRawData', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -337,21 +339,45 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Qt goes on
+      reading what it is handed, in every copy of the QGlyphRun too, so what
+      is in memory of Python is copied for it, the positions with it, as
+      'setGlyphIndexes' and 'setPositions' do: the program needs to keep
+      nothing.
 
     glyphPositionArray : Optional[QPointF]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
     size : int
-      Passed on as it is.
+      How many glyphs there are. Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'size' is below 0, or more than the memory of Python has numbers of 4
+      bytes.
     """
     #  void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
     #      QPointF *glyphPositionArray, int size)
-    glyphIndexArray = self._memoryOf(glyphIndexArray, ctypes.c_uint, False)
+    address, memory = self._memoryOf(glyphIndexArray, ctypes.c_uint, False)
+    if memory is None:
+      self.uglySide.call(
+          'ritual_ZN9QGlyphRun10setRawDataEPKjPK7QPointFi',
+          address, self._addressOf(glyphPositionArray), size,
+      )
+      return
+    held = len(memory)
+    if not isinstance(memory, bytes):
+      held = ctypes.sizeof(memory)
+    if not 0 <= size <= held // 4:
+      infoSpec = """A QGlyphRun was to have %d glyphs, and the memory handed
+      over holds the indexes of %d."""
+      raise ValueError(' '.join((infoSpec % (size, held // 4)).split()))
     self.uglySide.call(
-        'ritual_ZN9QGlyphRun10setRawDataEPKjPK7QPointFi',
-        glyphIndexArray[0], self._addressOf(glyphPositionArray), size,
+        'ritual_cute_glyph_run_set_data',
+        address, self._lentAddressOf(glyphPositionArray), size,
     )
 
   @overload(QList['quint32'])

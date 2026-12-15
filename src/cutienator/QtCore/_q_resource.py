@@ -4,7 +4,10 @@ QResource binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qresource.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qresource.h, Qt 6.12.0. Changes made here are lost, save
+#  'registerResource', 'unregisterResource', '_cuteRegistered', '_isWhole'
+#  and '__doc__', written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -74,6 +77,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
   - Python removes the C++ QResource a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
+  - Qt reads a resource file registered from memory where it is, and copies
+    nothing. Memory of Python is kept for it until the same object is handed
+    to 'unregisterResource' and that gives True, so the program needs to keep
+    nothing.
   """
 
   #  The enums Qt writes inside QResource, each a class in here as in C++,
@@ -144,20 +151,43 @@ class QResource(CuteMixin, metaclass=MetaCute):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is. Memory of Python is kept for Qt until
+      the same object is handed to 'unregisterResource'.
 
     resourceRoot : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
       out, as in Qt: it is then None, passed on as a null QString, as Qt's
       'QString()' is, which Qt may tell from an empty one.
+
+    Returns
+    -------
+
+    bool
+      Whether Qt found resources there. False, as for a file, where memory of
+      Python is shorter than the resource file that begins in it says.
+
+    Raises
+    ------
+
+    ValueError
+      'rccData' is None or the address 0.
     """
     #  bool QResource::registerResource(const uchar *rccData, const QString
     #      &resourceRoot)
-    rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
-    return Rituals.callFrom(
+    address, memory = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
+    if not address:
+      info = """No memory was handed over to read resources from: Qt reads
+      there without looking, which ends the program."""
+      raise ValueError(' '.join(info.split()))
+    if memory is not None and not QResource._isWhole(memory):
+      return False
+    isRegistered = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QResource16registerResourceEPKhRK7QString',
-        rccData[0], resourceRoot,
+        address, resourceRoot,
     )
+    if isRegistered and memory is not None:
+      QResource._cuteRegistered().append((rccData, address, memory))
+    return isRegistered
 
   @staticmethod
   @overload(str)
@@ -211,7 +241,10 @@ class QResource(CuteMixin, metaclass=MetaCute):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Qt finds the
+      resources by where they are, so it has to be the very object handed to
+      'registerResource'. Where something still reads the resources, as a
+      QFile that is open, Qt gives False, and the memory stays kept.
 
     resourceRoot : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
@@ -220,11 +253,23 @@ class QResource(CuteMixin, metaclass=MetaCute):
     """
     #  bool QResource::unregisterResource(const uchar *rccData, const QString
     #      &resourceRoot)
-    rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
-    return Rituals.callFrom(
+    registered = QResource._cuteRegistered()
+    entries = [entry for entry in registered if entry[0] is rccData]
+    if entries:
+      address = entries[-1][1]
+    else:
+      address = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)[0]
+    isGone = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QResource18unregisterResourceEPKhRK7QString',
-        rccData[0], resourceRoot,
+        address, resourceRoot,
     )
+    if isGone and entries:
+      #  By what it is, never by '==', which two resource files may be.
+      for index, entry in enumerate(registered):
+        if entry is entries[-1]:
+          del registered[index]
+          break
+    return isGone
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,6 +570,41 @@ class QResource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _cuteRegistered() -> list:
+    """
+    Gives the memory of Python Qt has resources in, kept by the module, as Qt
+    keeps where it begins alone: for each time it was registered, the object
+    the program handed over, where its memory begins, and what keeps that.
+    """
+    return globals().setdefault('__registered_memory__', [])
+
+  @staticmethod
+  def _isWhole(memory: object) -> bool:
+    """
+    Says whether memory of Python is as long as the resource file that begins
+    in it says. Qt asks so of a file, and cannot of memory, whose length it
+    is not told: it would read past the end.
+
+    Parameters
+    ----------
+
+    memory : object
+      What '_memoryOf' made of the object: bytes, or an array of 'ctypes'.
+    """
+    size = len(memory)
+    head = bytes(memory[:24])
+    if size < 20 or head[:4] != b'qres':
+      return False
+    numbers = [
+        int.from_bytes(head[i:i + 4], 'big', signed=True)
+        for i in range(4, 20, 4)
+    ]
+    version, *offsets = numbers
+    if version > 2 and size < 24:
+      return False
+    return all(0 <= offset < size for offset in offsets)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

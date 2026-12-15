@@ -4,7 +4,9 @@ QTranslator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost, save 'load',
+#  written by hand on 2026-12-15 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -483,20 +485,34 @@ class QTranslator(QObject):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Qt goes on
+      reading what it is handed, so it is handed a copy of memory of Python,
+      which goes with the C++ QTranslator: the program needs to keep nothing.
 
     len : int
-      Passed on as it is.
+      How many bytes there are. Passed on as it is.
 
     directory : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
       out, as in Qt: it is then None, passed on as a null QString, as Qt's
       'QString()' is, which Qt may tell from an empty one.
+
+    Raises
+    ------
+
+    ValueError
+      'len' is more than the memory of Python has.
     """
     #  bool QTranslator::load(const uchar *data, int len, const QString
     #      &directory)
-    data = self._memoryOf(data, ctypes.c_ubyte, False)
-    return self.uglySide.call(
-        'ritual_ZN11QTranslator4loadEPKhiRK7QString',
-        data[0], len, directory,
-    )
+    address, memory = self._memoryOf(data, ctypes.c_ubyte, False)
+    if memory is None:
+      ritual = 'ritual_ZN11QTranslator4loadEPKhiRK7QString'
+    else:
+      ritual = 'ritual_cute_translator_load_data'
+      size = memory.__len__()
+      if len > size:
+        infoSpec = """The words of a translation are said to be %d bytes
+        long, and the memory handed over holds %d."""
+        raise ValueError(' '.join((infoSpec % (len, size)).split()))
+    return self.uglySide.call(ritual, address, len, directory)

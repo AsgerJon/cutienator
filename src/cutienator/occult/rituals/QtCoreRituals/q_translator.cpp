@@ -1,12 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-15: ritual_cute_translator_load_data added at
+//  the end, with the member 'cuteWords' of CuteQTranslator and two includes,
+//  for the words of a translation that are in memory of Python.
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_TRANSLATION)
 #include <QtCore/qtranslator.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlocale.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qbytearray.h>
 #include <cstring>
+#include <memory>
 
 //  A QTranslator that Python can take functions over in. Every QTranslator
 //  Python makes is one. Each function below asks the Python
@@ -42,6 +47,9 @@ class CuteQTranslator : public QTranslator {
 public:
   using QTranslator::QTranslator;
   void *taken[9] = {};
+  //  By hand: the words loaded last from memory of Python; see
+  //  ritual_cute_translator_load_data.
+  std::shared_ptr<QByteArray> cuteWords;
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_TRANSLATION)
@@ -501,6 +509,39 @@ QMetaType *ritual_list_meta_type_QTranslator_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QTranslator_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QTranslator *>>());
+}
+
+//  Added by hand on 2026-12-15:
+//  bool QTranslator::load(const uchar *data, int len, const QString
+//      &directory)
+//  Qt copies nothing and reads the words where they are for as long as the
+//  QTranslator lives, which may be longer than the memory of Python they are
+//  in. So they are copied here, and the copy goes with the QTranslator: it
+//  is let go of as 'destroyed' has been emitted, when the application asks
+//  the QTranslator no more, or once other words are loaded.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_translator_load_data(
+    QTranslator *self,
+    const uchar *data,
+    int len,
+    const QString *directory) {
+  if (!data || len < 0) {
+    return self->load(data, len, *directory);
+  }
+  const QByteArray words(reinterpret_cast<const char *>(data), len);
+  const bool loaded = self->load(
+      reinterpret_cast<const uchar *>(words.constData()), len, *directory);
+  auto *ours = dynamic_cast<CuteQTranslator *>(self);
+  if (ours && ours->cuteWords) {
+    *ours->cuteWords = words;
+    return loaded;
+  }
+  auto kept = std::make_shared<QByteArray>(words);
+  if (ours) {
+    ours->cuteWords = kept;
+  }
+  QObject::connect(self, &QObject::destroyed, [kept]() {});
+  return loaded;
 }
 
 #endif  // !defined(QT_NO_TRANSLATION)

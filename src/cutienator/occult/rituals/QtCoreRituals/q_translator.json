@@ -41,6 +41,9 @@
       "text", "address", "chars", "chars", "chars", "int"
     ],
     "ritual_list_meta_type_QTranslator_ptr": ["address"],
-    "ritual_list_meta_sequence_QTranslator_ptr": ["address"]
+    "ritual_list_meta_sequence_QTranslator_ptr": ["address"],
+    "ritual_cute_translator_load_data": [
+      "bool", "address", "address", "int", "text"
+    ]
   }
 }

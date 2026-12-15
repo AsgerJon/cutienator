@@ -127,7 +127,6 @@ to fix' below, of each gap row in the tables after it.
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 89 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 22 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
-| P99 | fault | Copies of a QImage lose its memory | - | by hand |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
@@ -138,7 +137,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 22 problems (at about 18:01 on
+In all: 94 gaps in 15 rows, and 21 problems (at about 18:42 on
+2026-12-15 P99 struck, with P100 and P101 found and mended the same
+hour: memory of Python that Qt goes on reading; at about 18:01 on
 2026-12-15 QPlatformPixmap, what Qt's platform has behind a QPixmap,
 written under P95 with 'QPixmap.handle', no count changed, and P99 new;
 at about 17:28 on
@@ -829,22 +830,33 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P99. New 2026-12-15, found writing QPlatformPixmap and older than it.
-  A QImage made of Python's memory ('QImage(data, 64, 64, format)', with
-  bytes, a bytearray or an array) keeps that memory for as long as it
-  lives itself. Qt shares the memory with every copy of the image and with
-  what is made of it, and none of those keep it: once the image and the
-  memory are gone, 'QImage(image)', 'QPixmap.fromImage(image)' and the
-  value of a QVariant holding it show whatever lies there then, 3 of 3
-  times each (`tmp/keep/image_memory/image_case.py`). 'image.copy()' is
-  right, and so is a QPixmap of an image whose format the screen does not
-  have, as Qt makes pixels of its own for both. The road, by hand, in
-  `_q_image.py`: Qt takes a function it calls as the last of those that
-  share the memory goes, the 'cleanupFunction' of the same constructors;
-  where the memory is Python's and the program names no function of its
-  own, cutienator hands Qt one, and lets go of the memory when it is
-  called. To be thought of first: the program ending while a picture is
-  still there.
+- P101. Found and struck 2026-12-15, written by hand. OpenGL notes where
+  an array begins and reads there as it draws. 'program.setAttributeArray(0,
+  [...], 2)' with a list, or with an array nothing else held, drew nothing,
+  3 of 3 times each, and so did 'glVertexAttribPointer' (Mesa's software
+  OpenGL, `tmp/keep/gl_arrays/array_case.py`). 'QOpenGLContext._keepArray'
+  keeps memory of Python for each context, vertex array object and
+  attribute until OpenGL is told another place, for 33 functions of 7
+  classes. Left as they are, on purpose: 'glSelectBuffer' and
+  'glFeedbackBuffer', where OpenGL writes and a program holds the memory to
+  read it; and the functions of the older version classes, which take an
+  address alone.
+- P100. Found and struck 2026-12-15, written by hand. Three more functions
+  of Qt go on reading memory they are handed: 'QResource.registerResource'
+  with the bytes of a resource file (the program ended 5 of 6 times once
+  they were gone), 'QTranslator.load' with the bytes of a translation
+  (nothing was translated, 3 of 3) and 'QGlyphRun.setRawData' (other glyphs,
+  3 of 3). Trials in `tmp/keep/resource_memory/`. What else takes memory was
+  listed (`tmp/keep/image_memory/memory_users.py`) and looked at: the rest
+  copies, or cutienator keeps it already.
+- P99. Struck 2026-12-15, the same evening: written by hand in
+  `_q_image.py`, with two rituals. A QImage made of Python's memory kept
+  that memory for as long as it lived itself; 'QImage(image)',
+  'QPixmap.fromImage(image)' and the value of a QVariant holding it showed
+  garbage after, 3 of 3 times each. The memory is kept now until Qt calls
+  the cleanup function of the image, as the last one sharing it goes. A
+  picture left in QPixmapCache goes when Python is gone already, so Qt
+  calls a function of C++, which calls Python's only while Python runs.
 - P98. New 2026-12-15. A QHttpServerResponder a handler was handed, and
   that Python's collector removes after its QHttpServer is gone, ends the
   program: its destructor calls the stream of the request, which went with
@@ -1386,6 +1398,31 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 18:42, on his word to go on: P99 struck, and what was
+  found looking for its like, P100 and P101. Memory of Python that Qt, or
+  OpenGL, goes on reading after the call is kept by cutienator for as long
+  as it is read, so a program keeps nothing itself: the pixels of a QImage,
+  a resource file handed over as bytes, the words of a QTranslator, the
+  glyphs of a QGlyphRun and the arrays of OpenGL. 4 rituals; 12 class files;
+  15 by_hand lines.
+  Other than in C++: 'registerResource(None)' raises ValueError (3 of 3
+  times the program ended), and the bytes of a file cut short give False, as
+  Qt gives for a file of a disk. 'QTranslator.load' and 'setRawData' raise
+  ValueError for more than the memory holds. Those two copy what is in
+  memory of Python.
+  Found on the way and mended, older: 'context.extraFunctions()' after
+  'context.functions()' gave the object without the extra functions, as Qt
+  has one for both.
+  `tests/test_ledger_kept_memory.py` (27 tests, of which 24 fail on the
+  class files of before).
+  Checked on his PC, one core: Summon of QtCore and QtGui OK (312 and 332
+  ritual files, 4 rituals more, none fewer); the three ritual files
+  compile for Windows but for what a Summon allows; keep check "same text
+  True" for the 12 class files; 10,000 rounds of pictures leave no memory
+  behind; the suite,
+  216 of 216 test files (54 skip something), 6m59s;
+  the five example checks. Not checked: macOS; OpenGL on a graphics card.
 
 - 2026-12-15, at about 18:01, on his word to go on: a program gets at what
   Qt's platform has behind a QPixmap, 'pixmap.handle()', the picture

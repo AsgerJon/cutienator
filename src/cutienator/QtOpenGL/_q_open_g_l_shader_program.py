@@ -4,7 +4,9 @@ QOpenGLShaderProgram binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglshaderprogram.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglshaderprogram.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setAttributeArray', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1472,7 +1474,9 @@ class QOpenGLShaderProgram(QObject):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Memory of
+      Python is kept for OpenGL, which reads there as it draws, until it is
+      told another place: the program needs to keep nothing.
 
     tupleSize : int
       Passed on as it is.
@@ -1480,6 +1484,7 @@ class QOpenGLShaderProgram(QObject):
     stride : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLShaderProgram::setAttributeArray(int location, const
     #      GLfloat *values, int tupleSize, int stride)
     values = self._memoryOf(values, ctypes.c_float, False)
@@ -1487,6 +1492,8 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEiPKfii',
         location, values[0], tupleSize, stride,
     )
+    if location != -1:
+      QOpenGLContext._keepArray(location, values[1])
 
   @overload(int, int, object, int)
   @overload(int, int, object, int, int)
@@ -1518,7 +1525,9 @@ class QOpenGLShaderProgram(QObject):
       Memory Qt reads: any object with the buffer protocol, as bytes, a
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
 
     tupleSize : int
       Passed on as it is.
@@ -1526,6 +1535,7 @@ class QOpenGLShaderProgram(QObject):
     stride : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLShaderProgram::setAttributeArray(int location, GLenum
     #      type, const void *values, int tupleSize, int stride)
     values = self._memoryOf(values, None, False)
@@ -1533,6 +1543,8 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEijPKvii',
         location, type, values[0], tupleSize, stride,
     )
+    if location != -1:
+      QOpenGLContext._keepArray(location, values[1])
 
   @overload(str, object, int)
   @overload(NoneType, object, int)
@@ -1563,7 +1575,9 @@ class QOpenGLShaderProgram(QObject):
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, and None as no address. Memory of
+      Python is kept for OpenGL, which reads there as it draws, until it is
+      told another place: the program needs to keep nothing.
 
     tupleSize : int
       Passed on as it is.
@@ -1571,6 +1585,7 @@ class QOpenGLShaderProgram(QObject):
     stride : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLShaderProgram::setAttributeArray(const char *name, const
     #      GLfloat *values, int tupleSize, int stride)
     values = self._memoryOf(values, ctypes.c_float, False)
@@ -1578,6 +1593,9 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcPKfii',
         self._bytesOf(name), values[0], tupleSize, stride,
     )
+    location = self.attributeLocation(name)
+    if location != -1:
+      QOpenGLContext._keepArray(location, values[1])
 
   @overload(str, int, object, int)
   @overload(NoneType, int, object, int)
@@ -1611,7 +1629,9 @@ class QOpenGLShaderProgram(QObject):
       Memory Qt reads: any object with the buffer protocol, as bytes, a
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
 
     tupleSize : int
       Passed on as it is.
@@ -1619,6 +1639,7 @@ class QOpenGLShaderProgram(QObject):
     stride : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLShaderProgram::setAttributeArray(const char *name, GLenum
     #      type, const void *values, int tupleSize, int stride)
     values = self._memoryOf(values, None, False)
@@ -1626,6 +1647,9 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcjPKvii',
         self._bytesOf(name), type, values[0], tupleSize, stride,
     )
+    location = self.attributeLocation(name)
+    if location != -1:
+      QOpenGLContext._keepArray(location, values[1])
 
   @overload(int, int, int, int)
   @overload(int, int, int, int, int)

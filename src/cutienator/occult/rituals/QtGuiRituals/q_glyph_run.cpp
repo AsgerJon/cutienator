@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qglyphrun.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-15: ritual_cute_glyph_run_set_data added at
+//  the end, for glyph indexes that are in memory of Python.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_RAWFONT)
 #include <QtGui/qglyphrun.h>
@@ -317,6 +319,28 @@ QMetaType *ritual_list_meta_type_QGlyphRun() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QGlyphRun() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QGlyphRun>>());
+}
+
+//  Added by hand on 2026-12-15:
+//  void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const QPointF
+//      *glyphPositionArray, int size)
+//  Qt copies nothing: the QGlyphRun and every copy C++ makes of it read the
+//  two arrays for as long as they live, and nothing tells when the last one
+//  is gone. So arrays of Python are copied here into lists of Qt's, which
+//  the QGlyphRun and its copies share.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_glyph_run_set_data(
+    QGlyphRun *self,
+    const quint32 *glyphIndexArray,
+    const QPointF *glyphPositionArray,
+    int size) {
+  QList<QPointF> positions;
+  if (glyphPositionArray) {
+    positions.assign(glyphPositionArray, glyphPositionArray + size);
+  }
+  self->setGlyphIndexes(
+      QList<quint32>(glyphIndexArray, glyphIndexArray + size));
+  self->setPositions(positions);
 }
 
 #endif  // !defined(QT_NO_RAWFONT)

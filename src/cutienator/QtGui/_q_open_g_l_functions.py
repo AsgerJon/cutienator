@@ -4,7 +4,9 @@ QOpenGLFunctions binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qopenglfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qopenglfunctions.h, Qt 6.12.0. Changes made here are lost, save
+#  'glVertexAttribPointer', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4849,8 +4851,11 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
       Memory Qt reads: any object with the buffer protocol, as bytes, a
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from . import QOpenGLContext
     #  void QOpenGLFunctions::glVertexAttribPointer(GLuint indx, GLint size,
     #      GLenum type, GLboolean normalized, GLsizei stride, const void
     #      *ptr)
@@ -4860,3 +4865,4 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QOpenGLFunctions21glVertexAttribPointerEjijhiPKv',
         indx, size, type, normalized, stride, ptr[0],
     )
+    QOpenGLContext._keepArray(indx, ptr[1])

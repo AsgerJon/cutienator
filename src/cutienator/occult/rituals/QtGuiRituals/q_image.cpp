@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qimage.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  rituals for functions the generator leaves out: 2. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-15:
+//  ritual_cute_image_set_drop and ritual_cute_image_cleanup added at the
+//  end, for a QImage over memory of Python.
 #include <QtGui/qimage.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qstring.h>
@@ -1598,4 +1600,34 @@ QMetaType *ritual_map_meta_type_QMap_int_QImage() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QMap_int_QImage() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QImage>>());
+}
+
+//  Added by hand on 2026-12-15: the memory of Python a QImage was made
+//  over. Every QImage, QPixmap and QVariant C++ copies of it reads that
+//  memory, and Qt calls the cleanup function a QImage was made with once
+//  the last of them is gone. A picture in Qt's QPixmapCache goes as the
+//  program ends, when no Python is left to call. So Qt is handed a
+//  function of C++, which calls Python's only while there is one.
+#include <atomic>
+
+static std::atomic<QImageCleanupFunction> cuteImageDrop{nullptr};
+
+static void cuteImageCleanup(void *held) {
+  if (QImageCleanupFunction drop = cuteImageDrop.load()) {
+    drop(held);
+  }
+}
+
+//  takes the function of Python that lets go of the memory, or nothing as
+//      Python ends
+extern "C" Q_DECL_EXPORT
+void ritual_cute_image_set_drop(void *drop) {
+  cuteImageDrop.store(reinterpret_cast<QImageCleanupFunction>(drop));
+}
+
+//  gives the address of the function Qt calls once the last QImage over the
+//      memory is gone
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_image_cleanup() {
+  return reinterpret_cast<void *>(&cuteImageCleanup);
 }

@@ -5,7 +5,9 @@ QOpenGLFunctions_4_4_Core binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglfunctions_4_4_core.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'glVertexAttribPointer', 'glVertexAttribIPointer' and
+#  'glVertexAttribLPointer', written by hand on 2026-12-15 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3853,8 +3855,11 @@ class QOpenGLFunctions_4_4_Core(QAbstractOpenGLFunctions):
       Memory Qt reads: any object with the buffer protocol, as bytes, a
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_4_4_Core::glVertexAttribPointer(GLuint index,
     #      GLint size, GLenum type, GLboolean normalized, GLsizei stride,
     #      const void *pointer)
@@ -3864,6 +3869,7 @@ class QOpenGLFunctions_4_4_Core(QAbstractOpenGLFunctions):
         'Kv',
         index, size, type, normalized, stride, pointer[0],
     )
+    QOpenGLContext._keepArray(index, pointer[1])
 
   @overload(int, object)
   def glVertexAttrib4usv(self, index: int, v: object) -> None:
@@ -9355,8 +9361,11 @@ class QOpenGLFunctions_4_4_Core(QAbstractOpenGLFunctions):
       Memory Qt reads: any object with the buffer protocol, as bytes, a
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_4_4_Core::glVertexAttribIPointer(GLuint index,
     #      GLint size, GLenum type, GLsizei stride, const void *pointer)
     pointer = self._memoryOf(pointer, None, False)
@@ -9365,6 +9374,7 @@ class QOpenGLFunctions_4_4_Core(QAbstractOpenGLFunctions):
         'Kv',
         index, size, type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray(index, pointer[1])
 
   def glEndConditionalRender(self) -> None:
     """
@@ -14060,8 +14070,11 @@ class QOpenGLFunctions_4_4_Core(QAbstractOpenGLFunctions):
       Memory Qt reads: any object with the buffer protocol, as bytes, a
       bytearray, a memoryview or an array.array. Qt is handed where it begins
       and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      and passed on as it is, and None as no address. Memory of Python is
+      kept for OpenGL, which reads there as it draws, until it is told
+      another place: the program needs to keep nothing.
     """
+    from ..QtGui import QOpenGLContext
     #  void QOpenGLFunctions_4_4_Core::glVertexAttribLPointer(GLuint index,
     #      GLint size, GLenum type, GLsizei stride, const void *pointer)
     pointer = self._memoryOf(pointer, None, False)
@@ -14070,6 +14083,7 @@ class QOpenGLFunctions_4_4_Core(QAbstractOpenGLFunctions):
         'Kv',
         index, size, type, stride, pointer[0],
     )
+    QOpenGLContext._keepArray(index, pointer[1])
 
   @overload(int, object)
   def glVertexAttribL4dv(self, index: int, v: object) -> None:
