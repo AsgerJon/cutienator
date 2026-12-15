@@ -149,3 +149,29 @@ void ritual_cute_rhi_batch_copy_texture_description(
     const QRhiTextureCopyDescription *desc) {
   self->copyTexture(dst, src, *desc);
 }
+
+//  void QRhiResourceUpdateBatch::readBackBuffer(QRhiBuffer *buf, quint32
+//      offset, quint32 size, QRhiReadbackResult *result)
+//  Qt keeps the address of 'result' until it has written there; Python
+//  holds it as long.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_batch_read_back_buffer(
+    QRhiResourceUpdateBatch *self,
+    QRhiBuffer *buf,
+    quint32 offset,
+    quint32 size,
+    QRhiReadbackResult *result) {
+  self->readBackBuffer(buf, offset, size, result);
+}
+
+//  void QRhiResourceUpdateBatch::readBackTexture(const
+//      QRhiReadbackDescription &rb, QRhiReadbackResult *result)
+//  Qt keeps the address of 'result' until it has written there; Python
+//  holds it as long.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_batch_read_back_texture(
+    QRhiResourceUpdateBatch *self,
+    const QRhiReadbackDescription *rb,
+    QRhiReadbackResult *result) {
+  self->readBackTexture(*rb, result);
+}

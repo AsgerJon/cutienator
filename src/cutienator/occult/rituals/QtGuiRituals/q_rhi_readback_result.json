@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiReadbackResult, a struct a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_readback_result_new": ["address", "address"],
+    "ritual_cute_rhi_readback_result_copy": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_rhi_readback_result_drop": ["nothing", "address"],
+    "ritual_cute_rhi_readback_result_format": ["int", "address"],
+    "ritual_cute_rhi_readback_result_set_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_readback_result_pixel_size": ["address", "address"],
+    "ritual_cute_rhi_readback_result_set_pixel_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_readback_result_data": ["address", "address"],
+    "ritual_cute_rhi_readback_result_set_data": [
+      "nothing", "address", "address"
+    ]
+  }
+}

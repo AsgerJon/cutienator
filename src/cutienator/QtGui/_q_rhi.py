@@ -718,6 +718,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     from . import QRhiResourceUpdateBatch
     batch = QRhiResourceUpdateBatch._cuteAt(address)
     batch.__kept_rhi__ = self
+    #  Qt hands the same few batches out again and again. What this one was
+    #  asked to read back before was run, and is none of its new use.
+    batch.__asked_readbacks__ = ()
     return batch
 
   def finish(self) -> FrameOpResult:

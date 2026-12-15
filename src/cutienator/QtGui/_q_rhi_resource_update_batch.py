@@ -19,13 +19,15 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QByteArray
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Tuple
+  from typing import Any, List, Tuple
 
 #  The cute classes this file names and is not built on. Each is brought
 #  in by the program that uses it, and a signature naming it waits until
 #  then; see 'WAIT'.
 QImage = WAIT['QImage']
 QRhiBuffer = WAIT['QRhiBuffer']
+QRhiReadbackDescription = WAIT['QRhiReadbackDescription']
+QRhiReadbackResult = WAIT['QRhiReadbackResult']
 QRhiTexture = WAIT['QRhiTexture']
 QRhiTextureCopyDescription = WAIT['QRhiTextureCopyDescription']
 QRhiTextureUploadDescription = WAIT['QRhiTextureUploadDescription']
@@ -47,8 +49,9 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   -----------
 
   'release', 'merge', 'hasOptimalCapacity', 'updateDynamicBuffer',
-  'uploadStaticBuffer', 'uploadTexture', 'copyTexture' and
-  'generateMips'.
+  'uploadStaticBuffer', 'uploadTexture', 'copyTexture', 'generateMips',
+  'readBackBuffer' and 'readBackTexture'. Every function Qt's class has is
+  here.
 
   What to expect
   --------------
@@ -59,12 +62,12 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     memoryview, an array.array or an array of numpy. Qt copies memory
     at once. Where C++ has no form without a size, the bytes handed in
     say how many they are.
-
-  What is left out, and why
-  -------------------------
-
-  - Qt's 'readBackBuffer' and 'readBackTexture': each takes a
-    QRhiReadbackResult, a class cutienator does not have yet.
+  - Reading back is for later: 'readBackBuffer' and 'readBackTexture' note
+    what is to be read, and Qt writes it into the QRhiReadbackResult once
+    the batch was run and the graphics card has come to it. cutienator
+    holds the result until then, or until 'release()' gives the batch back
+    unused; see QRhiReadbackResult. A batch merged into another leaves its
+    read-backs to both, as it does all it holds.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,6 +90,9 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The numbers under which the results this batch reads into are held,
+  #  until Qt has written there; see '_holdResult'.
+  __asked_readbacks__ = ()
 
   #  Public Variables
 
@@ -140,17 +146,27 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
 
   def release(self) -> None:
     """Calls Qt's 'void QRhiResourceUpdateBatch::release()': the batch
-    goes back to its QRhi unused."""
+    goes back to its QRhi unused. What it was to read back is never read,
+    and cutienator lets go of the results."""
     #  void QRhiResourceUpdateBatch::release()
     self.uglySide.call('ritual_cute_rhi_batch_release')
+    self._dropResults(*self.__asked_readbacks__)
 
   @overload(THIS)
   def merge(self, other: QRhiResourceUpdateBatch) -> None:
     """Calls Qt's 'void
-    QRhiResourceUpdateBatch::merge(QRhiResourceUpdateBatch *other)'."""
+    QRhiResourceUpdateBatch::merge(QRhiResourceUpdateBatch *other)': this
+    batch does what 'other' was to do as well. 'other' still holds it, and
+    is most often given back with 'release()' then."""
     #  void QRhiResourceUpdateBatch::merge(QRhiResourceUpdateBatch *other)
-    self.uglySide.call(
-        'ritual_cute_rhi_batch_merge', self._addressOf(other))
+    held = [self._holdResult(one) for one in other._getAskedResults()]
+    try:
+      self.uglySide.call(
+          'ritual_cute_rhi_batch_merge', self._addressOf(other))
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing over.
+      self._dropResults(*held)
+      raise
 
   @staticmethod
   def _memoryWithin(name: str, data: Any) -> Tuple[int, Any, int]:
@@ -523,3 +539,190 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     #  void QRhiResourceUpdateBatch::generateMips(QRhiTexture *tex)
     self.uglySide.call(
         'ritual_cute_rhi_batch_generate_mips', self._addressOf(tex))
+
+  @overload(QRhiBuffer, int, int, QRhiReadbackResult)
+  def readBackBuffer(
+      self,
+      buf: QRhiBuffer,
+      offset: int,
+      size: int,
+      result: QRhiReadbackResult,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::readBackBuffer(QRhiBuffer
+    *buf, quint32 offset, quint32 size, QRhiReadbackResult *result)': once
+    the batch was run and the graphics card has come to it, 'result.data'
+    holds 'size' bytes of 'buf' from 'offset' on, and Qt calls
+    'result.completed'.
+
+    Parameters
+    ----------
+
+    buf : QRhiBuffer
+      Passed on as the address of its C++ object. Reading one of another
+      usage than 'UniformBuffer' needs
+      'QRhi.Feature.ReadBackNonUniformBuffer'.
+
+    offset : int
+      Passed on as it is.
+
+    size : int
+      Passed on as it is.
+
+    result : QRhiReadbackResult
+      Passed on as the address of its C++ object, which stays Python's own.
+      It is held until Qt has written into it.
+
+    Raises
+    ------
+
+    ValueError
+      The buffer does not have those bytes: Qt does not look, and would
+      read past them.
+    """
+    #  void QRhiResourceUpdateBatch::readBackBuffer(QRhiBuffer *buf, quint32
+    #      offset, quint32 size, QRhiReadbackResult *result)
+    if offset < 0 or size < 1 or offset + size > buf.size():
+      infoSpec = """QRhiResourceUpdateBatch.readBackBuffer reads one byte or
+      more of those the buffer holds, which are %d, and was handed the
+      offset %d and the size %d."""
+      info = infoSpec % (buf.size(), offset, size)
+      raise ValueError(' '.join(info.split()))
+    self._readInto(
+        result, 'ritual_cute_rhi_batch_read_back_buffer',
+        self._addressOf(buf), offset, size)
+
+  @overload(QRhiReadbackDescription, QRhiReadbackResult)
+  def readBackTexture(
+      self,
+      rb: QRhiReadbackDescription,
+      result: QRhiReadbackResult,
+  ) -> None:
+    """
+    Calls Qt's 'void QRhiResourceUpdateBatch::readBackTexture(const
+    QRhiReadbackDescription &rb, QRhiReadbackResult *result)': once the
+    batch was run and the graphics card has come to it, 'result' holds the
+    pixels 'rb' names, with their format and size, and Qt calls
+    'result.completed'.
+
+    Parameters
+    ----------
+
+    rb : QRhiReadbackDescription
+      Passed on as a value: Qt copies the C++ object, which stays Python's
+      own.
+
+    result : QRhiReadbackResult
+      Passed on as the address of its C++ object, which stays Python's own.
+      It is held until Qt has written into it.
+
+    Raises
+    ------
+
+    ValueError
+      'rb' names no texture, or names a part of a level where Qt's Null
+      backend would write past the end of 'result.data'; see
+      '_checkReadable'.
+    """
+    #  void QRhiResourceUpdateBatch::readBackTexture(const
+    #      QRhiReadbackDescription &rb, QRhiReadbackResult *result)
+    self._checkReadable(rb)
+    self._readInto(
+        result, 'ritual_cute_rhi_batch_read_back_texture',
+        self._valueOf(rb))
+
+  @staticmethod
+  def _checkReadable(rb: QRhiReadbackDescription) -> None:
+    """
+    Refuses what 'readBackTexture' would end the program with.
+
+    Raises
+    ------
+
+    ValueError
+      There is no texture: Qt then reads the swap chain of the frame,
+      without looking whether the frame has one, and cutienator has no
+      QRhiSwapChain yet. Or the texture is an RGBA8 one of Qt's Null
+      backend, which draws nothing and is there for tests, and not the whole
+      of the level is asked for: that backend makes room for the pixels of
+      the rect and writes every row of the level there.
+    """
+    texture = rb.texture()
+    if texture is None:
+      info = """QRhiResourceUpdateBatch.readBackTexture takes a description
+      that names a texture. One without stands for the swap chain of the
+      frame, and cutienator has no QRhiSwapChain yet."""
+      raise ValueError(' '.join(info.split()))
+    rect, rhi = rb.rect(), texture.rhi()
+    if not rect.isValid() or rhi.backend() != rhi.Implementation.Null:
+      return
+    if texture.format() != texture.Format.RGBA8:
+      return
+    size = rhi.sizeForMipLevel(rb.level(), texture.pixelSize())
+    asked = (rect.x(), rect.y(), rect.width(), rect.height())
+    if asked != (0, 0, size.width(), size.height()):
+      infoSpec = """Qt's Null backend reads a level of an RGBA8 texture
+      back whole alone, which is %d by %d pixels here, and was asked for %d
+      by %d pixels from (%d, %d) on. Every other backend takes a part of
+      it."""
+      info = infoSpec % (size.width(), size.height(), *asked[2:], *asked[:2])
+      raise ValueError(' '.join(info.split()))
+
+  def _readInto(
+      self,
+      result: QRhiReadbackResult,
+      ritual: str,
+      *args: Any,
+  ) -> None:
+    """Runs the ritual that asks this batch to read into 'result', which is
+    its last argument, and holds the result from before that."""
+    held = self._holdResult(result)
+    try:
+      self.uglySide.call(ritual, *args, self._valueOf(result))
+    except NotImplementedError:
+      #  No ritual here: Qt was asked for nothing, and never writes.
+      self._dropResults(held)
+      raise
+
+  def _holdResult(self, result: QRhiReadbackResult) -> int:
+    """
+    Holds a result this batch is to read into: Qt keeps its address from
+    now on and writes there later, by when the program may have let go of
+    it. It is let go of as Qt has written, by the function of C in
+    'QRhiReadbackResult._cuteReadbacks', or by 'release'. The same result
+    may be held more than once.
+
+    Returns
+    -------
+
+    int
+      The number it is held under.
+    """
+    waiting, _, numbers = result._cuteReadbacks()
+    number = next(numbers)
+    waiting[number] = (self._valueOf(result), result)
+    asked = [one for one in self.__asked_readbacks__ if one in waiting]
+    self.__asked_readbacks__ = (*asked, number)
+    return number
+
+  def _getAskedResults(self) -> List[QRhiReadbackResult]:
+    """Gives the results this batch was asked to read into and Qt has not
+    written into yet."""
+    if not self.__asked_readbacks__:
+      return []
+    from . import QRhiReadbackResult
+    waiting = QRhiReadbackResult._cuteReadbacks()[0]
+    found = [waiting.get(one, None) for one in self.__asked_readbacks__]
+    return [entry[1] for entry in found if entry is not None]
+
+  def _dropResults(self, *numbers: int) -> None:
+    """Lets go of results Qt will not write into, by the numbers they are
+    held under."""
+    if not numbers:
+      return
+    from . import QRhiReadbackResult
+    waiting = QRhiReadbackResult._cuteReadbacks()[0]
+    for number in numbers:
+      waiting.pop(number, None)
+    asked = self.__asked_readbacks__
+    self.__asked_readbacks__ = (*(n for n in asked if n not in numbers),)

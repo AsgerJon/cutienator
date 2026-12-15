@@ -101,6 +101,8 @@ __all__ = (
     'QRhiTextureUploadEntry',
     'QRhiTextureUploadDescription',
     'QRhiTextureCopyDescription',
+    'QRhiReadbackDescription',
+    'QRhiReadbackResult',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -354,6 +356,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_texture_upload_description import (
       QRhiTextureUploadDescription)
   from ._q_rhi_texture_copy_description import QRhiTextureCopyDescription
+  from ._q_rhi_readback_description import QRhiReadbackDescription
+  from ._q_rhi_readback_result import QRhiReadbackResult
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -612,6 +616,8 @@ else:
       'QRhiTextureUploadEntry': '_q_rhi_texture_upload_entry',
       'QRhiTextureUploadDescription': '_q_rhi_texture_upload_description',
       'QRhiTextureCopyDescription': '_q_rhi_texture_copy_description',
+      'QRhiReadbackDescription': '_q_rhi_readback_description',
+      'QRhiReadbackResult': '_q_rhi_readback_result',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

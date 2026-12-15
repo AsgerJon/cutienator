@@ -1,0 +1,31 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiReadbackDescription, a value class a program makes; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_readback_description_new": ["address"],
+    "ritual_cute_rhi_readback_description_new_texture": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_readback_description_copy": ["address", "address"],
+    "ritual_cute_rhi_readback_description_drop": ["nothing", "address"],
+    "ritual_cute_rhi_readback_description_texture": ["address", "address"],
+    "ritual_cute_rhi_readback_description_set_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_readback_description_layer": ["int", "address"],
+    "ritual_cute_rhi_readback_description_set_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_readback_description_level": ["int", "address"],
+    "ritual_cute_rhi_readback_description_set_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_readback_description_rect": ["address", "address"],
+    "ritual_cute_rhi_readback_description_set_rect": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 42 classes written (13 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture and QRhiBuffer), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 44 classes written (13 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture and QRhiBuffer), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 02:15 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 03:11 on
+2026-12-15 the two classes with which a program reads a texture or a
+buffer back written, under P95, with 'readBackTexture' and
+'readBackBuffer', no count changed; at about 02:15 on
 2026-12-15 three functions of QRhi written, under P95, with which a
 program is told when a QRhi goes and asks for its shading rates, no
 count changed; at about 00:55 on
@@ -676,12 +679,17 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'addCleanupCallback' in its two forms and 'removeCleanupCallback'
   of QRhi (see the Log). The classes written leave out no function
   any more that needs no further class.
+  Written 2026-12-15, at about 03:11: QRhiReadbackDescription and
+  QRhiReadbackResult, with 'readBackTexture' and 'readBackBuffer' of
+  QRhiResourceUpdateBatch (see the Log). Every function Qt's
+  QRhiResourceUpdateBatch has is there.
   Not there yet, known so far:
-  QRhiReadbackResult, which 'readBackBuffer' and 'readBackTexture'
-  fill;
   QRhiRenderBuffer, which QRhiWidget and QQuickRhiItemRenderer hand
   out ('msaaColorBuffer', 'depthStencilBuffer'); QRhiSwapChain, with
-  'QQuickWindow.swapChain'; QRhiTextureRenderTarget and its
+  'QQuickWindow.swapChain' (and then the refusal of a
+  QRhiReadbackDescription without a texture in
+  'QRhiResourceUpdateBatch._checkReadable' goes, as that stands for
+  the swap chain of the frame); QRhiTextureRenderTarget and its
   description, with 'QRhi.beginOffscreenFrame', for drawing into a
   texture without a window; QRhiComputePipeline, QRhiNativeHandles;
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
@@ -1198,6 +1206,48 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 03:11, on his "carry on" after a compaction: a
+  program reads a texture or a buffer back from the memory of the
+  graphics card, and a test sees pixels for the first time. Written
+  by hand: the value class QRhiReadbackDescription (which texture,
+  layer, level and rect), the struct QRhiReadbackResult ('completed',
+  'format', 'pixelSize', 'data' as attributes), and
+  'readBackTexture' and 'readBackBuffer' of QRhiResourceUpdateBatch;
+  23 rituals.
+  How long a result lives: Qt keeps the ADDRESS of a result and
+  writes there later, on a graphics card some frames after the batch
+  was run. So cutienator holds the cute result from the asking until
+  Qt has written: the C++ member 'completed' is a functor of ours
+  from the start, around a function of C that lets go of the result
+  and runs the function the program set. 'release()' lets go of the
+  results of a batch given back unused, 'merge()' holds those of the
+  other batch once more, and a batch Qt hands out again forgets what
+  it was asked before.
+  Refused with ValueError, as each ended the program (tried without
+  the refusal, each in a program of its own): a description without a
+  texture, which stands for the swap chain of the frame, where the
+  frame has none (3 of 3), until cutienator has QRhiSwapChain; on
+  Qt's Null backend, a part of a level of an RGBA8 texture, as that
+  backend makes room for the part and writes the whole (5 of 6). And
+  bytes a buffer does not have. 8 by_hand lines.
+  `tests/test_ledger_eldritch_readback.py` (18 tests): a texture just
+  made is yellow on the Null backend; an image uploaded comes back as
+  it was; an upload of a part and a copy land where their
+  descriptions say, pixel by pixel (open since the upload was written
+  at about 00:25); a level 'generateMips' made; a buffer; a result
+  let go of, released, merged, used again; a pass ended with the
+  batch; what 'completed' raises.
+  Checked on his PC, one core: Summon of QtGui OK (287 ritual files,
+  23 rituals more, none fewer); keep check "same text True" for the
+  four class files; the suite,
+  201 of 201 test files pass (54 skip something), 7m09s;
+  the five example checks. Not checked: a graphics card, where Qt
+  writes some frames later than the batch was run (the Null backend
+  writes at once); macOS and Windows.
+  Known and left as it is: the result of a batch that is neither run
+  nor released stays held, as does one whose reading Qt gives up with
+  a warning (a multisample texture).
 
 - 2026-12-15, at about 02:15, on his "carry on" after a compaction: a
   program is told when a QRhi goes, so that it lets go of its

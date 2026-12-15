@@ -39,6 +39,13 @@
     ],
     "ritual_cute_rhi_batch_copy_texture_description": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_batch_read_back_buffer": [
+      "nothing", "address", "address", "unsigned int", "unsigned int",
+      "address"
+    ],
+    "ritual_cute_rhi_batch_read_back_texture": [
+      "nothing", "address", "address", "address"
     ]
   }
 }
