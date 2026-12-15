@@ -3,8 +3,8 @@ QPlatformSurface binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by hand on 2026-12-14, whole, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Qt declares QPlatformSurface in
+#  Written by hand on 2026-12-14, whole, with 'screen' on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt. Qt declares it in
 #  'qpa/qplatformsurface.h', a folder of headers ClassGenerator writes no
 #  class file for.
 from __future__ import annotations
@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QSurface, QSurfaceFormat
+  from . import QPlatformScreen, QSurface, QSurfaceFormat
 
 
 class QPlatformSurface(CuteMixin, metaclass=MetaCute):
@@ -33,13 +33,8 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  'format' and 'surface'.
-
-  What is left out, and why
-  -------------------------
-
-  - Qt's 'QPlatformScreen *QPlatformSurface::screen() const': gives a
-    QPlatformScreen, a class cutienator does not have yet.
+  Every function Qt's QPlatformSurface offers a program, 3 in all:
+  'format', 'surface' and 'screen'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +96,22 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_cute_platform_surface_surface')
     from . import QSurface
     return QSurface._cuteAt(address)
+
+  def screen(self) -> Optional[QPlatformScreen]:
+    """
+    Calls Qt's 'QPlatformScreen *QPlatformSurface::screen() const'.
+
+    Returns
+    -------
+
+    Optional[QPlatformScreen]
+      The cute object standing for what Qt's platform has behind the screen
+      the surface is on, or None.
+    """
+    #  QPlatformScreen *QPlatformSurface::screen() const
+    address = self.uglySide.call('ritual_cute_platform_surface_screen')
+    from . import QPlatformScreen
+    return QPlatformScreen._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

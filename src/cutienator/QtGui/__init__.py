@@ -73,6 +73,8 @@ __all__ = (
     'QPixelFormat',
     'QPlatformSurfaceEvent',
     'QPlatformSurface',
+    'QPlatformScreen',
+    'QPlatformCursor',
     'QRhiResource',
     'QRhiTexture',
     'QRhiResourceUpdateBatch',
@@ -358,6 +360,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_pixel_format import QPixelFormat
   from ._q_platform_surface_event import QPlatformSurfaceEvent
   from ._q_platform_surface import QPlatformSurface
+  from ._q_platform_screen import QPlatformScreen
+  from ._q_platform_cursor import QPlatformCursor
   from ._q_rhi_resource import QRhiResource
   from ._q_rhi_texture import QRhiTexture
   from ._q_rhi_resource_update_batch import QRhiResourceUpdateBatch
@@ -656,6 +660,8 @@ else:
       'QPixelFormat': '_q_pixel_format',
       'QPlatformSurfaceEvent': '_q_platform_surface_event',
       'QPlatformSurface': '_q_platform_surface',
+      'QPlatformScreen': '_q_platform_screen',
+      'QPlatformCursor': '_q_platform_cursor',
       'QRhiResource': '_q_rhi_resource',
       'QRhiTexture': '_q_rhi_texture',
       'QRhiResourceUpdateBatch': '_q_rhi_resource_update_batch',
@@ -932,6 +938,7 @@ else:
       ('_q_painter', 'QPainter.PixmapFragment'): 'QPainter.PixmapFragment',
       ('_q_painter_path', 'QPainterPath.Element'): 'QPainterPath.Element',
       ('_q_pixmap_cache', 'QPixmapCache.Key'): 'QPixmapCache.Key',
+      ('_q_platform_screen', 'QPlatformScreen.Mode'): 'QPlatformScreen.Mode',
       ('_q_quaternion', 'QQuaternion.Axes'): 'QQuaternion.Axes',
       ('_q_quaternion', 'QQuaternion.Axis'): 'QQuaternion.Axis',
       ('_q_rhi_buffer',

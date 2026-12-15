@@ -1,0 +1,74 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformScreen, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_screen_is_placeholder": ["bool", "address"],
+    "ritual_cute_platform_screen_grab_window": [
+      "address", "address", "unsigned long long", "int", "int", "int", "int"
+    ],
+    "ritual_cute_platform_screen_geometry": ["address", "address"],
+    "ritual_cute_platform_screen_available_geometry": ["address", "address"],
+    "ritual_cute_platform_screen_depth": ["int", "address"],
+    "ritual_cute_platform_screen_format": ["int", "address"],
+    "ritual_cute_platform_screen_color_space": ["address", "address"],
+    "ritual_cute_platform_screen_physical_size": ["address", "address"],
+    "ritual_cute_platform_screen_logical_dpi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_screen_logical_base_dpi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_screen_device_pixel_ratio": ["double", "address"],
+    "ritual_cute_platform_screen_refresh_rate": ["double", "address"],
+    "ritual_cute_platform_screen_native_orientation": ["int", "address"],
+    "ritual_cute_platform_screen_orientation": ["int", "address"],
+    "ritual_cute_platform_screen_top_level_at": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_screen_windows": ["address", "address"],
+    "ritual_cute_platform_screen_virtual_siblings": ["address", "address"],
+    "ritual_cute_platform_screen_screen_for_position": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_screen_screen": ["address", "address"],
+    "ritual_cute_platform_screen_platform_screen_for_window": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_screen_name": ["text", "address"],
+    "ritual_cute_platform_screen_manufacturer": ["text", "address"],
+    "ritual_cute_platform_screen_model": ["text", "address"],
+    "ritual_cute_platform_screen_serial_number": ["text", "address"],
+    "ritual_cute_platform_screen_cursor": ["address", "address"],
+    "ritual_cute_platform_screen_subpixel_antialiasing_type_hint": [
+      "int", "address"
+    ],
+    "ritual_cute_platform_screen_power_state": ["int", "address"],
+    "ritual_cute_platform_screen_set_power_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_screen_modes": ["address", "address"],
+    "ritual_cute_platform_screen_current_mode": ["int", "address"],
+    "ritual_cute_platform_screen_preferred_mode": ["int", "address"],
+    "ritual_cute_platform_screen_angle_between": ["int", "int", "int"],
+    "ritual_cute_platform_screen_transform_between": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_platform_screen_map_between": [
+      "address", "int", "int", "address"
+    ],
+    "ritual_cute_platform_screen_override_dpi": [
+      "nothing", "double", "double", "address"
+    ],
+    "ritual_cute_platform_screen_list_make": ["address"],
+    "ritual_cute_platform_screen_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_screen_list_size": ["long long", "address"],
+    "ritual_cute_platform_screen_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_platform_screen_list_drop": ["nothing", "address"]
+  }
+}

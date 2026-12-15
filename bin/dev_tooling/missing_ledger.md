@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 78 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 81 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 27 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 06:51 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 07:18 on
+2026-12-15 what Qt's platform has behind a screen and behind the
+pointer of the mouse, QPlatformScreen with its struct Mode and
+QPlatformCursor, under P95, with 'QScreen.handle' and
+'QPlatformSurface.screen', no count changed, and the classes of P95
+that are left counted, 27; at about 06:51 on
 2026-12-15 QRhiAdapter, a graphics card a program picks, under P95,
 with 'enumerateAdapters' of QRhi, no count changed; at about 06:15 on
 2026-12-15 the thirteen structs a program makes a QRhi with that draws
@@ -738,13 +743,41 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'enumerateAdapters' of QRhi, the form of 'create' that takes one, and
   'QQuickGraphicsDevice.fromRhiAdapter' (see the Log). QRhi leaves
   nothing of Qt's out now.
-  Not there yet, known so far:
+  Written 2026-12-15, at about 07:18: QPlatformScreen, what Qt's platform
+  has behind a QScreen, with its struct Mode, and QPlatformCursor, the
+  pointer of the mouse, with 'QScreen.handle' and
+  'QPlatformSurface.screen' (see the Log). QPlatformSurface leaves
+  nothing of Qt's out now.
+  Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
+  hands a program that cutienator lacks, found by reading the headers
+  of every package by patterns (`tmp/keep/eldritch/survey/`) and
+  looking at each name found:
+  9 of the folder 'qpa', as QPlatformScreen: QPlatformWindow
+  ('QWindow::handle'), QPlatformBackingStore, QPlatformOffscreenSurface,
+  QPlatformOpenGLContext, QPlatformPixmap, QPlatformVulkanInstance,
+  QPlatformNativeInterface, QPlatformMenu, QPlatformMenuBar;
+  16 of headers whose names end in '_p.h': QCustomSeriesData and
+  QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
+  gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource,
+  QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder and
+  QPlatformVideoSink of QtMultimedia, QQmlComponentAttached,
+  QQmlWebChannelAttached, QQuickCloseEvent (the argument of the signal
+  'QQuickWindow::closing'), QQuickWebEngineView and
+  QQuickWebEngineScriptCollection, QTestTable, QWaylandIntegration;
+  2 Qt writes as it is built: QVulkanFunctions and
+  QVulkanDeviceFunctions, which 'QVulkanInstance.functions' and
+  'deviceFunctions' give as an address.
+  Looked at and no class a program meets: QBindingStatusAccessToken,
+  QFileDialogArgs, QGenericRunnable, QQmlCustomParser,
+  QOpcUaClientImpl, QOpcUaNodeImpl, QOpcUaHistoryReadResponseImpl,
+  QOpcUaX509ExtensionData, QRemoteObjectPendingCallData. Deferred with
+  gRPC: QQmlGrpcMetadata.
+  Besides these, not there yet, known so far:
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
   2026-12-14 searching Qt's headers for QShaderVersion and
   QShaderDescription: a class a program makes, which bakes a QShader
   of a shader's source while the program runs; the cute package
-  QtShaderTools holds no class);
-  QPlatformScreen. And the
+  QtShaderTools holds no class). And the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
   QSSGRenderGraphObject, QGeoMappingManagerEngine,
@@ -1252,6 +1285,37 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 07:18, on his word to go on: a program asks a screen
+  for what the system says of it, as the sizes and refresh rates it can
+  be set to: 'for mode in app.primaryScreen().handle().modes()', each
+  with 'size' and 'refreshRate'. Written by hand: the eldritch class
+  QPlatformScreen, every one of the 35 functions Qt offers a program,
+  with the enumerating classes SubpixelAntialiasingType and PowerState
+  and the struct Mode inside; the eldritch class QPlatformCursor, the
+  pointer of the mouse (10 functions); 'handle' of QScreen and 'screen'
+  of QPlatformSurface. 64 rituals. 10 by_hand lines.
+  Other than in C++: a QDpi, a pair of two numbers, is a tuple of two
+  floats, as 'viewport' of QRhiViewport is a tuple. None is refused for
+  the window of 'platformScreenForWindow', as the program ended 3 of 3
+  times, and for the window of 'changeCursor', which Qt reads without
+  looking on macOS (read in its source, not tried).
+  A QPlatformScreen goes when its screen is unplugged and Qt tells
+  nobody, as in C++; the docstring says to hold on to the QScreen.
+  'setPowerState' turns a real screen off with Qt's platform 'eglfs'
+  alone; it is called on the platform 'offscreen' and nowhere else.
+  The docstring of QScreen said a program can make one; it cannot, and
+  the docstring says so now.
+  `tests/test_ledger_eldritch_screen.py` (16 tests), three of which run
+  programs of their own with no display: two screens, the pointer moved,
+  a platform with no pointer.
+  Checked on his PC, one core: Summon of QtGui OK (324 ritual files, 64
+  rituals more, none fewer); the three new ritual files and
+  q_platform_surface.cpp compile for Windows; keep check "same text True"
+  for the four class files; the suite,
+  208 of 208 test files pass (54 skip something), 6m00s;
+  the five example checks. Not checked: a real screen; a screen
+  unplugged; macOS.
 
 - 2026-12-15, at about 06:51, on his word to go on: a program on a computer
   with several graphics cards picks the one to draw with: 'cards =

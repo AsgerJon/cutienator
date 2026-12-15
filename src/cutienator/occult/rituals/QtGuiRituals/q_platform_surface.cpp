@@ -20,3 +20,12 @@ QSurface *ritual_cute_platform_surface_surface(
     const QPlatformSurface *self) {
   return self->surface();
 }
+
+//  QPlatformScreen *QPlatformSurface::screen() const
+//  Added by hand on 2026-12-15: QPlatformScreen is an eldritch class, which
+//  Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformScreen *ritual_cute_platform_surface_screen(
+    const QPlatformSurface *self) {
+  return self->screen();
+}

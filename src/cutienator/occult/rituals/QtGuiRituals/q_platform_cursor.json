@@ -1,0 +1,26 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformCursor, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_cursor_pointer_event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_cursor_change_cursor": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_platform_cursor_set_override_cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_cursor_clear_override_cursor": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_cursor_pos": ["address", "address"],
+    "ritual_cute_platform_cursor_set_pos": ["nothing", "address", "address"],
+    "ritual_cute_platform_cursor_size": ["address", "address"],
+    "ritual_cute_platform_cursor_capabilities": ["int"],
+    "ritual_cute_platform_cursor_set_capabilities": ["nothing", "int"],
+    "ritual_cute_platform_cursor_set_capability": ["nothing", "int"]
+  }
+}

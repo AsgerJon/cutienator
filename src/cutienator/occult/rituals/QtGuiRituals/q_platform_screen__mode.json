@@ -1,0 +1,29 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformScreen::Mode, a struct inside an eldritch class; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_screen_mode_new": ["address"],
+    "ritual_cute_platform_screen_mode_copy": ["address", "address"],
+    "ritual_cute_platform_screen_mode_drop": ["nothing", "address"],
+    "ritual_cute_platform_screen_mode_size": ["address", "address"],
+    "ritual_cute_platform_screen_mode_set_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_screen_mode_refresh_rate": ["double", "address"],
+    "ritual_cute_platform_screen_mode_set_refresh_rate": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_platform_screen_mode_list_make": ["address"],
+    "ritual_cute_platform_screen_mode_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_screen_mode_list_size": ["long long", "address"],
+    "ritual_cute_platform_screen_mode_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_platform_screen_mode_list_drop": ["nothing", "address"]
+  }
+}

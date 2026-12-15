@@ -4,7 +4,9 @@
 //  runs again. Edited by hand on 2026-12-14 (the ledger's P61): the three
 //  rituals of 2026-12-06 for the native interfaces of a QScreen that Qt
 //  declares in the private header qpa/qplatformscreen_p.h taken out, and
-//  with them the line reading that header (Qt's public API alone).
+//  with them the line reading that header (Qt's public API alone). And on
+//  2026-12-15 ritual_cute_screen_handle added at the end, for
+//  QScreen.handle, which gives a QPlatformScreen, an eldritch class.
 #include <QtGui/qscreen.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
@@ -683,4 +685,12 @@ QMetaType *ritual_list_meta_type_QScreen_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QScreen_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QScreen *>>());
+}
+
+//  QPlatformScreen *QScreen::handle() const
+//  Added by hand on 2026-12-15: QPlatformScreen is an eldritch class, which
+//  Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformScreen *ritual_cute_screen_handle(const QScreen *self) {
+  return self->handle();
 }

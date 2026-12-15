@@ -5,8 +5,8 @@ QScreen binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qscreen.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
-#  hand on 2026-12-06 and again on 2026-12-14, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06 and again on 2026-12-14, and 'handle', written by hand
+#  on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize, QSizeF
-  from . import QPixmap, QTransform
+  from . import QPixmap, QPlatformScreen, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,20 +47,22 @@ class QScreen(QObject):
   -----------
 
   Every function of Qt's QScreen that has a ritual and that Python can call
-  so far, 46 names in all: 'metaObject', 'tr', 'name', 'manufacturer',
-  'model', 'serialNumber', 'depth', 'size', 'geometry', 'physicalSize',
-  'physicalDotsPerInchX', 'physicalDotsPerInchY', 'physicalDotsPerInch',
-  'logicalDotsPerInchX', 'logicalDotsPerInchY', 'logicalDotsPerInch',
-  'devicePixelRatio', 'availableSize', 'availableGeometry',
-  'virtualSiblings', 'virtualSiblingAt', 'virtualSize', 'virtualGeometry',
-  'availableVirtualSize', 'availableVirtualGeometry', 'primaryOrientation',
-  'orientation', 'nativeOrientation', 'angleBetween', 'transformBetween',
-  'mapBetween', 'isPortrait', 'isLandscape', 'grabWindow', 'refreshRate',
-  'resolveInterface', 'geometryChanged', 'availableGeometryChanged',
-  'physicalSizeChanged', 'physicalDotsPerInchChanged',
-  'logicalDotsPerInchChanged', 'virtualGeometryChanged',
-  'primaryOrientationChanged', 'orientationChanged', 'refreshRateChanged',
-  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
+  so far, 47 names in all: 'metaObject', 'tr', 'handle', 'name',
+  'manufacturer', 'model', 'serialNumber', 'depth', 'size', 'geometry',
+  'physicalSize', 'physicalDotsPerInchX', 'physicalDotsPerInchY',
+  'physicalDotsPerInch', 'logicalDotsPerInchX', 'logicalDotsPerInchY',
+  'logicalDotsPerInch', 'devicePixelRatio', 'availableSize',
+  'availableGeometry', 'virtualSiblings', 'virtualSiblingAt', 'virtualSize',
+  'virtualGeometry', 'availableVirtualSize', 'availableVirtualGeometry',
+  'primaryOrientation', 'orientation', 'nativeOrientation', 'angleBetween',
+  'transformBetween', 'mapBetween', 'isPortrait', 'isLandscape',
+  'grabWindow', 'refreshRate', 'resolveInterface', 'geometryChanged',
+  'availableGeometryChanged', 'physicalSizeChanged',
+  'physicalDotsPerInchChanged', 'logicalDotsPerInchChanged',
+  'virtualGeometryChanged', 'primaryOrientationChanged',
+  'orientationChanged', 'refreshRateChanged', 'nativeInterface'. None can be
+  made from Python: Qt makes one for each screen, and
+  'QGuiApplication.screens()' gives them.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,12 +77,13 @@ class QScreen(QObject):
   What has no ritual
   ------------------
 
-  4 of the 57 functions Qt declares: 2 not a gap; 2 forbidden.
+  3 of the 57 functions Qt declares: 1 not a gap; 2 forbidden.
 
   What to expect
   --------------
 
-  - The C++ QScreen is created at the first use, not by 'QScreen(...)'.
+  - 'handle' gives what the platform of Qt has behind the screen, as the
+    modes it can be set to; see 'QPlatformScreen'. It is written by hand.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -196,6 +199,25 @@ class QScreen(QObject):
     address = self.uglySide.call('ritual_ZNK7QScreen10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def handle(self) -> Optional[QPlatformScreen]:
+    """
+    Calls Qt's 'QPlatformScreen *QScreen::handle() const': what the platform
+    of Qt has behind this screen, as the modes it can be set to.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscreen.html#handle
+
+    Returns
+    -------
+
+    Optional[QPlatformScreen]
+      The cute object standing for what Qt gave back, which goes with the
+      screen; or None.
+    """
+    #  QPlatformScreen *QScreen::handle() const
+    address = self.uglySide.call('ritual_cute_screen_handle')
+    from . import QPlatformScreen
+    return QPlatformScreen._cuteAt(address)
 
   def name(self) -> str:
     """
