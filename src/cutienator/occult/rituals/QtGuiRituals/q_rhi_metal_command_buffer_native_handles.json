@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiMetalCommandBufferNativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_metal_cb_handles_new": ["address"],
+    "ritual_cute_rhi_metal_cb_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_metal_cb_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_metal_cb_handles_command_buffer": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_metal_cb_handles_set_command_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_metal_cb_handles_encoder": ["address", "address"],
+    "ritual_cute_rhi_metal_cb_handles_set_encoder": [
+      "nothing", "address", "address"
+    ]
+  }
+}

@@ -204,7 +204,8 @@ class TestLedgerEldritchCompute(BaseTest):
         self.assertIn(ritual, sigils)
         self.assertIn('%s(' % ritual, cpp)
       doc = getattr(QtGui, name).__doc__
-      exists, leftOut = doc.split('What is left out, and why')
+      #  A class that leaves nothing out has no such section.
+      exists, _, leftOut = doc.partition('What is left out, and why')
       for function in functions:
         self.assertIn("'%s'" % function, exists)
         self.assertNotIn("'%s'" % function, leftOut)

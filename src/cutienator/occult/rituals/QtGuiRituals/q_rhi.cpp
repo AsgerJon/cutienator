@@ -518,3 +518,14 @@ extern "C" Q_DECL_EXPORT
 const QRhiNativeHandles *ritual_cute_rhi_get_native_handles(QRhi *self) {
   return self->nativeHandles();
 }
+
+//  void QRhi::setQueueSubmitParams(QRhiNativeHandles *params)
+//  Vulkan alone heeds it, and reads 'params' as a
+//  QRhiVulkanQueueSubmitParams without looking, before it returns; Python
+//  hands over nothing else. Every other backend does nothing.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_queue_submit_params(
+    QRhi *self,
+    QRhiNativeHandles *params) {
+  self->setQueueSubmitParams(params);
+}

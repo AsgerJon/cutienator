@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 64 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 77 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 05:46 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 06:15 on
+2026-12-15 the thirteen structs a program makes a QRhi with that draws
+by Vulkan, Direct 3D or Metal, under P95, with 'setQueueSubmitParams'
+of QRhi, no count changed; at about 05:46 on
 2026-12-15 the six structs a program makes a QRhi with that draws by
 OpenGL, under P95, with 'create', 'probe' and 'nativeHandles' of
 QRhi, no count changed; at about 05:08 on
@@ -723,9 +726,13 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'create' for OpenGL, 'probe' and 'nativeHandles' of QRhi, and
   'nativeHandles' of QRhiCommandBuffer and QRhiRenderPassDescriptor
   (see the Log).
+  Written 2026-12-15, at about 06:15: the same for Vulkan, Direct 3D 11
+  and 12 and Metal: the parameters and the handles of each, what each
+  but Direct 3D 11 records a QRhiCommandBuffer into, what Vulkan knows
+  a QRhiRenderPassDescriptor by, and QRhiVulkanQueueSubmitParams with
+  'setQueueSubmitParams' of QRhi. So 'create', 'probe' and
+  'nativeHandles' know each of Qt's six backends (see the Log).
   Not there yet, known so far:
-  the parameters and handles of Vulkan, Metal and Direct 3D, with
-  'setQueueSubmitParams' of QRhi, which Vulkan alone heeds;
   QRhiAdapter, a graphics card, with 'enumerateAdapters' of QRhi, the
   form of 'create' that takes one, and
   'QQuickGraphicsDevice.fromRhiAdapter';
@@ -1242,6 +1249,64 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 06:15, on his "carry on" after a compaction: a
+  program makes a QRhi that draws by Vulkan ('params =
+  QRhiVulkanInitParams()', 'params.inst = instance', 'rhi =
+  QRhi.create(QRhi.Implementation.Vulkan, params)'), by Direct 3D 11 or
+  12 on Windows and by Metal on macOS. Written by hand, each with
+  everything Qt's struct has: QRhiVulkanInitParams,
+  QRhiVulkanNativeHandles, QRhiVulkanCommandBufferNativeHandles,
+  QRhiVulkanRenderPassNativeHandles, QRhiVulkanQueueSubmitParams;
+  QRhiD3D11InitParams, QRhiD3D11NativeHandles, QRhiD3D12InitParams,
+  QRhiD3D12NativeHandles, QRhiD3D12CommandBufferNativeHandles;
+  QRhiMetalInitParams, QRhiMetalNativeHandles,
+  QRhiMetalCommandBufferNativeHandles; 'setQueueSubmitParams' of QRhi;
+  and 'create', 'probe' and 'nativeHandles' of QRhi, 'nativeHandles' of
+  QRhiCommandBuffer and of QRhiRenderPassDescriptor for all of these,
+  which raised NotImplementedError before. 109 rituals, all in QtGui: 51
+  are in the target file here, 41 of Direct 3D and 17 of Metal behind
+  Qt's own tests for those systems. 33 by_hand lines.
+  How it behaves: a handle of Vulkan is its whole number, 0 for
+  VK_NULL_HANDLE, as 'QVulkanInstance.vkInstance()' gives one; an
+  address is a whole number or None. What a QRhi gives is inside it, for
+  reading alone (ReadOnlyError), and a copy is the program's own. Where
+  Qt has no such graphics API, making a struct of it raises
+  NotImplementedError at once.
+  Other than in C++:
+  Python keeps the QVulkanInstance and the window a QRhi was made with
+  until that QRhi is gone.
+  'waitSemaphores' and its like take a list or tuple of whole numbers,
+  and the count follows it, where C++ has an address and a count.
+  'create' and 'probe' refuse a QRhiVulkanInitParams with no 'inst'
+  (ValueError): without the refusal the program ended 3 of 3 times where
+  Qt can make no instance itself. A number that does not fit its member
+  is refused (OverflowError), and so is a semaphore of 0 (ValueError):
+  that one by the rules of Vulkan, not by a crash seen.
+  `tests/test_ledger_eldritch_platform.py` (16 tests): the example in the
+  docstring of QRhiVulkanInitParams runs as it stands in a program that
+  finds no display, where Qt makes no instance and no QRhi.
+  Three older tests asked for the state this ends: one in
+  `test_ledger_eldritch_create.py` went, one in
+  `test_ledger_eldritch_rhi_surface.py` and one in
+  `test_ledger_eldritch_compute.py` ask for the new one.
+  NOTHING HAS BEEN DRAWN by Vulkan, Direct 3D or Metal: his PC has the
+  Vulkan of its graphics card alone, which Qt reaches through his display
+  alone. Mesa's Vulkan that works by the processor was fetched (the Arch
+  package vulkan-swrast 26.3.1-3, its signature good, unpacked in
+  `tmp/keep/eldritch/soft_vk/`, installed nowhere) and NOT run: the check
+  of the session refused the step, which is his to allow.
+  Compiled for syntax besides: the thirteen ritual files for Windows
+  (clang with Microsoft's headers and Qt's for Windows), those of Metal
+  with Qt's switch for Metal turned on; and, for the first time, the
+  ritual files written or changed since `faabb0d4b`, 70 of 81 for
+  Windows, the other 11 of packages that copy of Qt does not have.
+  Checked on his PC, one core: Summon of QtGui OK (320 ritual files);
+  keep check "same text True" for the 18 class files; the OpenGL trials
+  of the last unit came back as before; the suite,
+  206 of 206 test files pass (54 of them skip something), 6m12s;
+  the five example checks. Not checked: a graphics card; macOS; Windows
+  beyond the syntax.
 
 - 2026-12-15, at about 05:46, on his "carry on" after a compaction: a
   program makes a QRhi that draws, by OpenGL, where Qt Quick alone gave

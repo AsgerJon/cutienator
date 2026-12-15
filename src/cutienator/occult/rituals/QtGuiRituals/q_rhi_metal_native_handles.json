@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiMetalNativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_metal_native_handles_new": ["address"],
+    "ritual_cute_rhi_metal_native_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_metal_native_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_metal_native_handles_dev": ["address", "address"],
+    "ritual_cute_rhi_metal_native_handles_set_dev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_metal_native_handles_cmd_queue": ["address", "address"],
+    "ritual_cute_rhi_metal_native_handles_set_cmd_queue": [
+      "nothing", "address", "address"
+    ]
+  }
+}

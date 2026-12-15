@@ -37,6 +37,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  in by the program that uses it, and a signature naming it waits until
 #  then; see 'WAIT'.
 QRhiSwapChain = WAIT['QRhiSwapChain']
+QRhiVulkanQueueSubmitParams = WAIT['QRhiVulkanQueueSubmitParams']
 QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,17 +53,19 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   An eldritch class: a program cannot make one by calling the class. Qt
   hands them out, as 'QQuickWindow::rhi()' and to a function it calls, as
   'QSGTexture.commitTextureOperations'. 'QRhi.create' is Qt's own way of
-  making one, and is there for OpenGL, see 'QRhiGles2InitParams', and for
-  the Null backend, which draws nothing and needs no graphics card:
-  'QRhi.create(QRhi.Implementation.Null, None)'. Python removes a QRhi that
-  'create' made when its cute object goes, and never one Qt handed out.
+  making one: see 'QRhiVulkanInitParams', 'QRhiGles2InitParams' (OpenGL),
+  'QRhiD3D11InitParams', 'QRhiD3D12InitParams' and 'QRhiMetalInitParams' for
+  what each is made with. One of the Null backend draws nothing and needs
+  no graphics card: 'QRhi.create(QRhi.Implementation.Null, None)'. Python
+  removes a QRhi that 'create' made when its cute object goes, and never
+  one Qt handed out.
 
   What exists
   -----------
 
-  'create' and 'probe' (OpenGL and the Null backend), 'nativeHandles' (of
-  these two), 'backend', 'backendName', 'driverInfo', 'statistics', 'thread',
-  'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
+  'create', 'probe', 'nativeHandles', 'setQueueSubmitParams', 'backend',
+  'backendName', 'driverInfo', 'statistics', 'thread', 'newBuffer',
+  'newRenderBuffer', 'newTexture', 'newTextureArray',
   'newSampler', 'newShaderResourceBindings', 'newGraphicsPipeline',
   'newComputePipeline',
   'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain',
@@ -86,11 +89,6 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   What is left out, and why
   -------------------------
 
-  - 'create', 'probe' and 'nativeHandles' for Vulkan, Metal and Direct 3D:
-    each takes or gives a class of its backend, as QRhiVulkanInitParams,
-    which cutienator does not have yet.
-  - 'setQueueSubmitParams': it does something with Vulkan alone, and takes
-    a QRhiVulkanQueueSubmitParams, a class cutienator does not have yet.
   - 'enumerateAdapters' and the form of 'create' that takes a graphics card
     to draw with: they need QRhiAdapter, a class cutienator does not have
     yet.
@@ -315,26 +313,23 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'const QRhiNativeHandles *QRhi::nativeHandles()': what this
     QRhi draws with, as the graphics API itself knows it. With OpenGL,
-    'rhi.nativeHandles().context' is the OpenGL context.
+    'rhi.nativeHandles().context' is the OpenGL context; with every other,
+    'rhi.nativeHandles().dev' is the device.
 
     Returns
     -------
 
     QRhiNativeHandles
-      With OpenGL a cute QRhiGles2NativeHandles, with the Null backend a
+      Of the class of this QRhi's graphics API: a cute
+      QRhiVulkanNativeHandles, QRhiGles2NativeHandles,
+      QRhiD3D11NativeHandles, QRhiD3D12NativeHandles or
+      QRhiMetalNativeHandles; with the Null backend a
       QRhiNullNativeHandles. It stands for the struct inside this QRhi,
       keeps this cute object alive while it is held, and is for reading
       alone, as in C++.
-
-    Raises
-    ------
-
-    NotImplementedError
-      This QRhi draws by Vulkan, Metal or Direct 3D, whose handles are a
-      class cutienator does not have yet.
     """
     #  const QRhiNativeHandles *QRhi::nativeHandles()
-    _, handlesClass = QRhi._structsOf(self.backend())
+    _, handlesClass, _ = QRhi._structsOf(self.backend())
     address = self.uglySide.call('ritual_cute_rhi_get_native_handles')
     return handlesClass._cuteInside(address, self)
 
@@ -453,6 +448,31 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_set_pipeline_cache_data', self._valueOf(data))
 
+  @overload(QRhiVulkanQueueSubmitParams)
+  @overload(NoneType)
+  def setQueueSubmitParams(
+      self, params: Optional[QRhiVulkanQueueSubmitParams]) -> None:
+    """
+    Calls Qt's 'void QRhi::setQueueSubmitParams(QRhiNativeHandles
+    *params)': says what the next work handed to the graphics card waits
+    for and signals, for a program that has it do work of its own. The next
+    'endFrame', 'endOffscreenFrame' or 'finish' heeds it, and none after
+    that. Only Vulkan knows of it: with every other graphics API Qt does
+    nothing here.
+
+    Parameters
+    ----------
+
+    params : Optional[QRhiVulkanQueueSubmitParams]
+      Passed on as the address of its C++ object, which Qt reads before it
+      returns and never again: it stays Python's own. With None Qt does
+      nothing; what was set before goes when one with no semaphores is set.
+    """
+    #  void QRhi::setQueueSubmitParams(QRhiNativeHandles *params)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_queue_submit_params',
+        self._lentAddressOf(params))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +524,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'static QRhi *QRhi::create(Implementation impl,
     QRhiInitParams *params, Flags flags, QRhiNativeHandles *importDevice)':
     makes a QRhi. One that draws by OpenGL, which 'QRhiGles2InitParams'
-    tells more about:
+    tells more about, as the class of each other graphics API does:
 
       params = QRhiGles2InitParams()
       params.fallbackSurface = QRhiGles2InitParams.newFallbackSurface()
@@ -517,20 +537,23 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     ----------
 
     impl : Implementation
-      The backend: 'Implementation.OpenGLES2' or 'Implementation.Null'.
+      The backend, as 'Implementation.Vulkan'. One the computer has not
+      gives no QRhi, with a warning of Qt.
 
     params : Optional[QRhiInitParams]
-      The parameters of that backend, a 'QRhiGles2InitParams' or a
-      'QRhiNullInitParams'. Passed on as the address of its C++ object,
+      The parameters of that backend, as a 'QRhiVulkanInitParams' for
+      'Implementation.Vulkan'. Passed on as the address of its C++ object,
       which Qt reads before it returns and never again: it stays Python's
-      own. None for the Null backend alone, whose parameters hold nothing.
+      own. None for Metal and the Null backend alone, whose parameters hold
+      nothing.
 
     flags : Flags
       Passed on as its number. May be left out, as in Qt: no flag then.
 
     importDevice : Optional[QRhiNativeHandles]
       What to draw with in the place of something the QRhi makes itself:
-      with OpenGL, a 'QRhiGles2NativeHandles' naming the OpenGL context.
+      with OpenGL, a 'QRhiGles2NativeHandles' naming the OpenGL context;
+      with Vulkan, a 'QRhiVulkanNativeHandles' naming the device.
       Passed on as 'params' is. None is passed on as no object, which is
       what is meant where it is left out, as in Qt.
 
@@ -538,27 +561,25 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhi]
-      A new cute QRhi, which Python owns and removes when the cute
-      object goes. None when Qt made none, as where the computer has no
-      OpenGL. It is used on the thread it was made on alone, as in C++.
-      Python keeps the surface, the window and the contexts it was made
-      with until it is gone. Let go of on another thread, one that draws
-      by OpenGL is removed by the loop of events of its own thread, and
-      stays where that thread is over: Qt would end the program.
+      A new cute QRhi, which Python owns and removes when the cute object
+      goes. None when Qt made none, as where the computer has no such
+      graphics API. It is used on the thread it was made on alone, as in C++.
+      Python keeps the surface, the window, the contexts and the
+      QVulkanInstance it was made with until it is gone. Let go of on another
+      thread, one that draws by OpenGL is removed by the loop of events of
+      its own thread, and stays where that thread is over: Qt would end the
+      program.
 
     Raises
     ------
-
-    NotImplementedError
-      'impl' is a backend whose parameters are a class cutienator does
-      not have yet: Vulkan, Metal and Direct 3D.
 
     TypeException
       'params' or 'importDevice' is not that of the backend 'impl' names:
       Qt would read it as such all the same.
 
     ValueError
-      The parameters name no 'fallbackSurface', which OpenGL needs.
+      The parameters name no 'fallbackSurface', which OpenGL needs, or no
+      'inst', which Vulkan needs.
 
     RuntimeError
       Qt has removed the surface, the window or a context that is named.
@@ -616,27 +637,41 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         CuteMixin._lentAddressOf(params))
 
   @staticmethod
-  def _structsOf(impl: Implementation) -> Tuple[type, type]:
+  def _structsOf(
+      impl: Implementation,
+  ) -> Tuple[type, type, Optional[type]]:
     """
-    Gives the two classes of a backend: that of its parameters and that of
-    its handles.
-
-    Raises
-    ------
-
-    NotImplementedError
-      cutienator does not have them yet.
+    Gives the three classes of a backend: that of its parameters, that of
+    what a QRhi of it draws with, and that of what its QRhiCommandBuffer
+    records into, which is None where there is nothing of the sort. Each is
+    brought in by whoever asks for it.
     """
     if impl is QRhi.Implementation.Null:
       from . import QRhiNullInitParams, QRhiNullNativeHandles
-      return (QRhiNullInitParams, QRhiNullNativeHandles)
+      return (QRhiNullInitParams, QRhiNullNativeHandles, None)
+    if impl is QRhi.Implementation.Vulkan:
+      from . import QRhiVulkanCommandBufferNativeHandles
+      from . import QRhiVulkanInitParams, QRhiVulkanNativeHandles
+      return (
+          QRhiVulkanInitParams, QRhiVulkanNativeHandles,
+          QRhiVulkanCommandBufferNativeHandles)
     if impl is QRhi.Implementation.OpenGLES2:
       from . import QRhiGles2InitParams, QRhiGles2NativeHandles
-      return (QRhiGles2InitParams, QRhiGles2NativeHandles)
-    infoSpec = """QRhi is written for OpenGL and the Null backend alone so
-    far: the parameters and the handles of '%s' are classes cutienator
-    does not have yet."""
-    raise NotImplementedError(' '.join((infoSpec % impl.name).split()))
+      return (QRhiGles2InitParams, QRhiGles2NativeHandles, None)
+    if impl is QRhi.Implementation.D3D11:
+      from . import QRhiD3D11InitParams, QRhiD3D11NativeHandles
+      return (QRhiD3D11InitParams, QRhiD3D11NativeHandles, None)
+    if impl is QRhi.Implementation.Metal:
+      from . import QRhiMetalCommandBufferNativeHandles
+      from . import QRhiMetalInitParams, QRhiMetalNativeHandles
+      return (
+          QRhiMetalInitParams, QRhiMetalNativeHandles,
+          QRhiMetalCommandBufferNativeHandles)
+    from . import QRhiD3D12CommandBufferNativeHandles
+    from . import QRhiD3D12InitParams, QRhiD3D12NativeHandles
+    return (
+        QRhiD3D12InitParams, QRhiD3D12NativeHandles,
+        QRhiD3D12CommandBufferNativeHandles)
 
   @staticmethod
   def _keptFor(
@@ -649,9 +684,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     gives the cute objects a QRhi made of them goes on using. Raises what
     'create' says it raises.
     """
-    paramsClass, handlesClass = QRhi._structsOf(impl)
+    paramsClass, handlesClass, _ = QRhi._structsOf(impl)
     #  None stands for the parameters that hold nothing, and Qt reads none.
-    if params is None and impl is QRhi.Implementation.Null:
+    empty = (QRhi.Implementation.Null, QRhi.Implementation.Metal)
+    if params is None and any(impl is one for one in empty):
       kept = ()
     elif isinstance(params, paramsClass):
       kept = params._keptForRhi()

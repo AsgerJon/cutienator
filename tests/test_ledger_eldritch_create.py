@@ -306,17 +306,6 @@ class TestLedgerEldritchCreate(BaseTest):
         function(gl, params)
     self.assertEqual(_countKept(), before)
 
-  def test_the_backends_that_are_not_there_yet(self) -> None:
-    """Vulkan, Metal and Direct 3D raise NotImplementedError, which names
-    the backend."""
-    from cutienator.QtGui import QRhi
-    for name in ('Vulkan', 'Metal', 'D3D11', 'D3D12'):
-      impl = getattr(QRhi.Implementation, name)
-      for function in (QRhi.create, QRhi.probe):
-        with self.assertRaises(NotImplementedError) as caught:
-          function(impl, None)
-        self.assertIn("'%s'" % name, str(caught.exception))
-
   def test_the_null_backend_takes_its_structs(self) -> None:
     """The Null backend takes None or its own parameters, flags, and None
     or its own handles."""

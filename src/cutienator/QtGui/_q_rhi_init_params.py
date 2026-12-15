@@ -25,7 +25,9 @@ class QRhiInitParams(CuteMixin, metaclass=MetaCute):
   The cute side of Qt's QRhiInitParams: the base of what a program makes a
   QRhi with. Each graphics API has a class of its own built on it, and
   'QRhi.create' takes an object of that class: 'QRhiGles2InitParams' for
-  OpenGL, 'QRhiNullInitParams' for the Null backend, which draws nothing.
+  OpenGL, 'QRhiVulkanInitParams' for Vulkan, 'QRhiD3D11InitParams' and
+  'QRhiD3D12InitParams' for Direct 3D, 'QRhiMetalInitParams' for Metal, and
+  'QRhiNullInitParams' for the Null backend, which draws nothing.
 
   A struct of C++ that holds nothing. A program can make one, and no graphics
   API takes it. C++ hands one around as a copy, so every C++ object behind a

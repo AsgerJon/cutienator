@@ -1,0 +1,38 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiVulkanQueueSubmitParams, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vulkan_submit_params_new": ["address"],
+    "ritual_cute_rhi_vulkan_submit_params_copy": ["address", "address"],
+    "ritual_cute_rhi_vulkan_submit_params_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vulkan_submit_params_wait_semaphores": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_wait_semaphore_count": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_set_wait_semaphores": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_signal_semaphores": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_signal_semaphore_count": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_set_signal_semaphores": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_present_wait_semaphores": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_present_wait_semaphore_count": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_vulkan_submit_params_set_present_wait_semaphores": [
+      "nothing", "address", "address", "unsigned int"
+    ]
+  }
+}

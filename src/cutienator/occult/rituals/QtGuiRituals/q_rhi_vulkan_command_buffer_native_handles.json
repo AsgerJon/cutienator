@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiVulkanCommandBufferNativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vulkan_cb_handles_new": ["address"],
+    "ritual_cute_rhi_vulkan_cb_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_vulkan_cb_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vulkan_cb_handles_command_buffer": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_vulkan_cb_handles_set_command_buffer": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

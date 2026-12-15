@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiVulkanRenderPassNativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vulkan_rp_handles_new": ["address"],
+    "ritual_cute_rhi_vulkan_rp_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_vulkan_rp_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vulkan_rp_handles_render_pass": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_vulkan_rp_handles_set_render_pass": [
+      "nothing", "address", "unsigned long long"
+    ]
+  }
+}

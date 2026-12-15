@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiD3D12NativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_d3d12_native_handles_new": ["address"],
+    "ritual_cute_rhi_d3d12_native_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_d3d12_native_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_d3d12_native_handles_dev": ["address", "address"],
+    "ritual_cute_rhi_d3d12_native_handles_set_dev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_minimum_feature_level": [
+      "int", "address"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_set_minimum_feature_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_adapter_luid_low": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_set_adapter_luid_low": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_adapter_luid_high": [
+      "int", "address"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_set_adapter_luid_high": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_command_queue": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_d3d12_native_handles_set_command_queue": [
+      "nothing", "address", "address"
+    ]
+  }
+}

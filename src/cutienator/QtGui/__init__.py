@@ -121,6 +121,19 @@ __all__ = (
     'QRhiNativeHandles',
     'QRhiNullNativeHandles',
     'QRhiGles2NativeHandles',
+    'QRhiVulkanInitParams',
+    'QRhiVulkanNativeHandles',
+    'QRhiVulkanCommandBufferNativeHandles',
+    'QRhiVulkanRenderPassNativeHandles',
+    'QRhiVulkanQueueSubmitParams',
+    'QRhiD3D11InitParams',
+    'QRhiD3D11NativeHandles',
+    'QRhiD3D12InitParams',
+    'QRhiD3D12NativeHandles',
+    'QRhiD3D12CommandBufferNativeHandles',
+    'QRhiMetalInitParams',
+    'QRhiMetalNativeHandles',
+    'QRhiMetalCommandBufferNativeHandles',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -395,6 +408,23 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_native_handles import QRhiNativeHandles
   from ._q_rhi_null_native_handles import QRhiNullNativeHandles
   from ._q_rhi_gles2_native_handles import QRhiGles2NativeHandles
+  from ._q_rhi_vulkan_init_params import QRhiVulkanInitParams
+  from ._q_rhi_vulkan_native_handles import QRhiVulkanNativeHandles
+  from ._q_rhi_vulkan_command_buffer_native_handles import (
+      QRhiVulkanCommandBufferNativeHandles)
+  from ._q_rhi_vulkan_render_pass_native_handles import (
+      QRhiVulkanRenderPassNativeHandles)
+  from ._q_rhi_vulkan_queue_submit_params import QRhiVulkanQueueSubmitParams
+  from ._q_rhi_d3_d11_init_params import QRhiD3D11InitParams
+  from ._q_rhi_d3_d11_native_handles import QRhiD3D11NativeHandles
+  from ._q_rhi_d3_d12_init_params import QRhiD3D12InitParams
+  from ._q_rhi_d3_d12_native_handles import QRhiD3D12NativeHandles
+  from ._q_rhi_d3_d12_command_buffer_native_handles import (
+      QRhiD3D12CommandBufferNativeHandles)
+  from ._q_rhi_metal_init_params import QRhiMetalInitParams
+  from ._q_rhi_metal_native_handles import QRhiMetalNativeHandles
+  from ._q_rhi_metal_command_buffer_native_handles import (
+      QRhiMetalCommandBufferNativeHandles)
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -674,6 +704,23 @@ else:
       'QRhiNativeHandles': '_q_rhi_native_handles',
       'QRhiNullNativeHandles': '_q_rhi_null_native_handles',
       'QRhiGles2NativeHandles': '_q_rhi_gles2_native_handles',
+      'QRhiVulkanInitParams': '_q_rhi_vulkan_init_params',
+      'QRhiVulkanNativeHandles': '_q_rhi_vulkan_native_handles',
+      'QRhiVulkanCommandBufferNativeHandles':
+          '_q_rhi_vulkan_command_buffer_native_handles',
+      'QRhiVulkanRenderPassNativeHandles':
+          '_q_rhi_vulkan_render_pass_native_handles',
+      'QRhiVulkanQueueSubmitParams': '_q_rhi_vulkan_queue_submit_params',
+      'QRhiD3D11InitParams': '_q_rhi_d3_d11_init_params',
+      'QRhiD3D11NativeHandles': '_q_rhi_d3_d11_native_handles',
+      'QRhiD3D12InitParams': '_q_rhi_d3_d12_init_params',
+      'QRhiD3D12NativeHandles': '_q_rhi_d3_d12_native_handles',
+      'QRhiD3D12CommandBufferNativeHandles':
+          '_q_rhi_d3_d12_command_buffer_native_handles',
+      'QRhiMetalInitParams': '_q_rhi_metal_init_params',
+      'QRhiMetalNativeHandles': '_q_rhi_metal_native_handles',
+      'QRhiMetalCommandBufferNativeHandles':
+          '_q_rhi_metal_command_buffer_native_handles',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

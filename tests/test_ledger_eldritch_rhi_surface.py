@@ -151,12 +151,13 @@ class TestLedgerEldritchRhiSurface(BaseTest):
     small = QRhi.sizeForMipLevel(2, QSize(64, 32))
     self.assertEqual((small.width(), small.height()), (16, 8))
 
-  def test_a_backend_that_is_not_there_yet(self) -> None:
-    """'create' for a backend whose parameters are a class cutienator
-    does not have yet raises NotImplementedError. OpenGL is there since
-    2026-12-15; see 'test_ledger_eldritch_create'."""
+  def test_a_backend_wants_its_parameters(self) -> None:
+    """'create' for a backend that draws refuses None for its parameters.
+    Every backend is there since 2026-12-15; see
+    'test_ledger_eldritch_create' and 'test_ledger_eldritch_platform'."""
+    from worktoy.waitaminute import TypeException
     from cutienator.QtGui import QRhi
-    with self.assertRaises(NotImplementedError):
+    with self.assertRaises(TypeException):
       QRhi.create(QRhi.Implementation.Vulkan, None)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

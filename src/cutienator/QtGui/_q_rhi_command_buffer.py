@@ -78,13 +78,6 @@ class QRhiCommandBuffer(QRhiResource):
   between 'beginComputePass' and 'endComputePass', 'setComputePipeline',
   'setShaderResources' and 'dispatch'; see 'QRhiComputePipeline'.
 
-  What is left out, and why
-  -------------------------
-
-  - 'nativeHandles' for Vulkan, Metal and Direct 3D 12: it gives a class of
-    the backend, as QRhiVulkanCommandBufferNativeHandles, which cutienator
-    does not have yet. With every other backend it gives None, as in C++.
-
   What to expect
   --------------
 
@@ -179,25 +172,22 @@ class QRhiCommandBuffer(QRhiResource):
     -------
 
     Optional[QRhiNativeHandles]
-      None with OpenGL, Direct 3D 11 and the Null backend, which have
-      nothing of the sort.
-
-    Raises
-    ------
-
-    NotImplementedError
-      The frame is drawn by Vulkan, Metal or Direct 3D 12, whose handles
-      are a class cutienator does not have yet.
+      With Vulkan a cute QRhiVulkanCommandBufferNativeHandles, with Direct
+      3D 12 a QRhiD3D12CommandBufferNativeHandles, with Metal a
+      QRhiMetalCommandBufferNativeHandles. It stands for the struct inside
+      this command buffer, keeps this cute object alive while it is held,
+      and is for reading alone, as in C++; what it names is good while the
+      frame is recorded. None with OpenGL, Direct 3D 11 and the Null
+      backend, which have nothing of the sort.
     """
     #  const QRhiNativeHandles *QRhiCommandBuffer::nativeHandles()
     address = self.uglySide.call(
         'ritual_cute_rhi_command_buffer_native_handles')
     if address is None:
       return None
-    infoSpec = """The native handles of this '%s' are a class of its graphics
-    API that cutienator does not have yet."""
-    info = infoSpec % type(self).__name__
-    raise NotImplementedError(' '.join(info.split()))
+    from . import QRhi
+    _, _, handlesClass = QRhi._structsOf(self.rhi().backend())
+    return handlesClass._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

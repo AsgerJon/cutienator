@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiD3D12InitParams, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_d3d12_init_params_new": ["address"],
+    "ritual_cute_rhi_d3d12_init_params_copy": ["address", "address"],
+    "ritual_cute_rhi_d3d12_init_params_drop": ["nothing", "address"],
+    "ritual_cute_rhi_d3d12_init_params_enable_debug_layer": [
+      "bool", "address"
+    ],
+    "ritual_cute_rhi_d3d12_init_params_set_enable_debug_layer": [
+      "nothing", "address", "bool"
+    ]
+  }
+}

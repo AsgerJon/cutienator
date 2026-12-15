@@ -87,6 +87,9 @@
     "ritual_cute_rhi_get_driver_info": ["address", "address"],
     "ritual_cute_rhi_statistics": ["address", "address"],
     "ritual_cute_rhi_probe": ["bool", "int", "address"],
-    "ritual_cute_rhi_get_native_handles": ["address", "address"]
+    "ritual_cute_rhi_get_native_handles": ["address", "address"],
+    "ritual_cute_rhi_set_queue_submit_params": [
+      "nothing", "address", "address"
+    ]
   }
 }

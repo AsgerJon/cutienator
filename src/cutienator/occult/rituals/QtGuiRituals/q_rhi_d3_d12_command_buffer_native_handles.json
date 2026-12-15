@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiD3D12CommandBufferNativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_d3d12_cb_handles_new": ["address"],
+    "ritual_cute_rhi_d3d12_cb_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_d3d12_cb_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_d3d12_cb_handles_command_list": ["address", "address"],
+    "ritual_cute_rhi_d3d12_cb_handles_set_command_list": [
+      "nothing", "address", "address"
+    ]
+  }
+}

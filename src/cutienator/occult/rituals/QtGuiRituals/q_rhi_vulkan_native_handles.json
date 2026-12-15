@@ -1,0 +1,51 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiVulkanNativeHandles, a struct; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_vulkan_native_handles_new": ["address"],
+    "ritual_cute_rhi_vulkan_native_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_vulkan_native_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_vulkan_native_handles_phys_dev": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_set_phys_dev": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_dev": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_set_dev": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_gfx_queue_family_idx": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_set_gfx_queue_family_idx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_gfx_queue_idx": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_set_gfx_queue_idx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_vmem_allocator": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_set_vmem_allocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_gfx_queue": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_set_gfx_queue": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_rhi_vulkan_native_handles_inst": ["address", "address"],
+    "ritual_cute_rhi_vulkan_native_handles_set_inst": [
+      "nothing", "address", "address"
+    ]
+  }
+}
