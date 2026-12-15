@@ -115,6 +115,12 @@ __all__ = (
     'QRhiComputePipeline',
     'QRhiDriverInfo',
     'QRhiStats',
+    'QRhiInitParams',
+    'QRhiNullInitParams',
+    'QRhiGles2InitParams',
+    'QRhiNativeHandles',
+    'QRhiNullNativeHandles',
+    'QRhiGles2NativeHandles',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -383,6 +389,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_compute_pipeline import QRhiComputePipeline
   from ._q_rhi_driver_info import QRhiDriverInfo
   from ._q_rhi_stats import QRhiStats
+  from ._q_rhi_init_params import QRhiInitParams
+  from ._q_rhi_null_init_params import QRhiNullInitParams
+  from ._q_rhi_gles2_init_params import QRhiGles2InitParams
+  from ._q_rhi_native_handles import QRhiNativeHandles
+  from ._q_rhi_null_native_handles import QRhiNullNativeHandles
+  from ._q_rhi_gles2_native_handles import QRhiGles2NativeHandles
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -656,6 +668,12 @@ else:
       'QRhiComputePipeline': '_q_rhi_compute_pipeline',
       'QRhiDriverInfo': '_q_rhi_driver_info',
       'QRhiStats': '_q_rhi_stats',
+      'QRhiInitParams': '_q_rhi_init_params',
+      'QRhiNullInitParams': '_q_rhi_null_init_params',
+      'QRhiGles2InitParams': '_q_rhi_gles2_init_params',
+      'QRhiNativeHandles': '_q_rhi_native_handles',
+      'QRhiNullNativeHandles': '_q_rhi_null_native_handles',
+      'QRhiGles2NativeHandles': '_q_rhi_gles2_native_handles',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

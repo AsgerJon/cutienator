@@ -6,24 +6,83 @@
 #include <QtGui/rhi/qrhi_platform.h>
 #include <QtGui/qmatrix4x4.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qhash.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qpointer.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qthread.h>
 #include <memory>
 
+//  What goes with a QRhi Python made: the thread it was made on, and what
+//  Python keeps for it, the surface it draws onto and the like, which
+//  'drop' lets go of once the QRhi is gone.
+struct CuteRhiKept {
+  QPointer<QThread> thread;
+  void (*drop)(void *);
+  void *held;
+};
+
+//  That of every QRhi Python made which is not gone, and the guard of it:
+//  Python makes and lets go of a QRhi on any thread.
+static QMutex cuteRhiGuard;
+static QHash<QRhi *, CuteRhiKept> &cuteRhiKept() {
+  static auto *all = new QHash<QRhi *, CuteRhiKept>;
+  return *all;
+}
+
 //  static QRhi *QRhi::create(Implementation impl, QRhiInitParams *params,
-//      Flags flags, QRhiNativeHandles *importDevice), for the Null backend,
-//      whose parameters hold nothing
+//      Flags flags, QRhiNativeHandles *importDevice)
+//  Qt reads 'params' and 'importDevice' as the struct of the backend 'impl'
+//  names, and only before it returns. Python hands the number of what it
+//  keeps for the QRhi, 'held', and the function that lets go of it, 'drop',
+//  which is called once the QRhi is gone, and never where none was made.
 extern "C" Q_DECL_EXPORT
-QRhi *ritual_cute_rhi_create_null(int flags) {
-  QRhiNullInitParams params;
-  return QRhi::create(QRhi::Null, &params, QRhi::Flags::fromInt(flags));
+QRhi *ritual_cute_rhi_create(
+    int impl,
+    QRhiInitParams *params,
+    int flags,
+    QRhiNativeHandles *importDevice,
+    void (*drop)(void *),
+    void *held) {
+  QRhi *self = QRhi::create(
+      static_cast<QRhi::Implementation>(impl), params,
+      QRhi::Flags::fromInt(flags), importDevice);
+  if (self) {
+    const QMutexLocker locker(&cuteRhiGuard);
+    cuteRhiKept().insert(self, {QThread::currentThread(), drop, held});
+  }
+  return self;
 }
 
 //  QRhi::~QRhi(), for a QRhi Python made with 'create'
+//  Python lets go of it on whatever thread its collector runs, and an OpenGL
+//  context is made current on its own thread alone: Qt ends the program
+//  elsewhere. So one that draws by OpenGL is removed by the loop of events
+//  of the thread it was made on, as an object removed by 'deleteLater' is.
+//  Where that thread is gone no one can remove it, and it stays.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_rhi_drop(QRhi *self) {
-  delete self;
+  CuteRhiKept kept;
+  {
+    const QMutexLocker locker(&cuteRhiGuard);
+    kept = cuteRhiKept().take(self);
+  }
+  const auto remove = [self, kept]() {
+    delete self;
+    kept.drop(kept.held);
+  };
+  if (self->backend() != QRhi::OpenGLES2
+      || kept.thread == QThread::currentThread()) {
+    remove();
+    return;
+  }
+  if (!kept.thread)
+    return;
+  QObject *last = new QObject;
+  QObject::connect(last, &QObject::destroyed, remove);
+  last->moveToThread(kept.thread);
+  last->deleteLater();
 }
 
 //  Implementation QRhi::backend() const
@@ -443,4 +502,19 @@ QRhiDriverInfo *ritual_cute_rhi_get_driver_info(const QRhi *self) {
 extern "C" Q_DECL_EXPORT
 QRhiStats *ritual_cute_rhi_statistics(const QRhi *self) {
   return new QRhiStats(self->statistics());
+}
+
+//  static bool QRhi::probe(Implementation impl, QRhiInitParams *params)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_probe(int impl, QRhiInitParams *params) {
+  return QRhi::probe(static_cast<QRhi::Implementation>(impl), params);
+}
+
+//  const QRhiNativeHandles *QRhi::nativeHandles()
+//  Gives where the struct is inside the QRhi. The name has a 'get' in it,
+//  as 'ritual_cute_rhi_native_handles_' begins those of QRhiNativeHandles
+//  itself.
+extern "C" Q_DECL_EXPORT
+const QRhiNativeHandles *ritual_cute_rhi_get_native_handles(QRhi *self) {
+  return self->nativeHandles();
 }

@@ -20,7 +20,8 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QByteArray, QSize
-from . import QRhiBuffer, QRhiRenderBuffer, QRhiSampler, QRhiTexture
+from . import QRhiBuffer, QRhiInitParams, QRhiNativeHandles
+from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
 from . import QRhiTextureRenderTarget, QRhiTextureRenderTargetDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,16 +52,16 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   An eldritch class: a program cannot make one by calling the class. Qt
   hands them out, as 'QQuickWindow::rhi()' and to a function it calls, as
   'QSGTexture.commitTextureOperations'. 'QRhi.create' is Qt's own way of
-  making one, and is there for the Null backend, which draws nothing and
-  needs no graphics card: 'QRhi.create(QRhi.Implementation.Null, None)'.
-  Python removes a QRhi that 'create' made when its cute object goes, and
-  never one Qt handed out.
+  making one, and is there for OpenGL, see 'QRhiGles2InitParams', and for
+  the Null backend, which draws nothing and needs no graphics card:
+  'QRhi.create(QRhi.Implementation.Null, None)'. Python removes a QRhi that
+  'create' made when its cute object goes, and never one Qt handed out.
 
   What exists
   -----------
 
-  'create' (the Null backend), 'backend', 'backendName', 'driverInfo',
-  'statistics', 'thread',
+  'create' and 'probe' (OpenGL and the Null backend), 'nativeHandles' (of
+  these two), 'backend', 'backendName', 'driverInfo', 'statistics', 'thread',
   'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
   'newSampler', 'newShaderResourceBindings', 'newGraphicsPipeline',
   'newComputePipeline',
@@ -85,11 +86,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   What is left out, and why
   -------------------------
 
-  - 'create' for the backends that draw, 'probe' and 'enumerateAdapters':
-    each takes the parameters of its backend, as QRhiGles2InitParams,
-    classes cutienator does not have yet.
-  - 'nativeHandles' and 'setQueueSubmitParams': each gives or takes a
-    QRhiNativeHandles, a class cutienator does not have yet.
+  - 'create', 'probe' and 'nativeHandles' for Vulkan, Metal and Direct 3D:
+    each takes or gives a class of its backend, as QRhiVulkanInitParams,
+    which cutienator does not have yet.
+  - 'setQueueSubmitParams': it does something with Vulkan alone, and takes
+    a QRhiVulkanQueueSubmitParams, a class cutienator does not have yet.
+  - 'enumerateAdapters' and the form of 'create' that takes a graphics card
+    to draw with: they need QRhiAdapter, a class cutienator does not have
+    yet.
   """
 
   class Implementation(CuteNum):
@@ -252,6 +256,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether the QRhi made the OpenGL context it draws with itself, and
+  #  'create' made the QRhi: the context then goes with it, so its cute
+  #  object keeps this one alive; see 'QRhiGles2NativeHandles'.
+  __own_context__: bool = False
 
   #  Public Variables
 
@@ -302,6 +310,33 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_cute_rhi_statistics')
     from . import QRhiStats
     return QRhiStats._cuteOwning(address)
+
+  def nativeHandles(self) -> QRhiNativeHandles:
+    """
+    Calls Qt's 'const QRhiNativeHandles *QRhi::nativeHandles()': what this
+    QRhi draws with, as the graphics API itself knows it. With OpenGL,
+    'rhi.nativeHandles().context' is the OpenGL context.
+
+    Returns
+    -------
+
+    QRhiNativeHandles
+      With OpenGL a cute QRhiGles2NativeHandles, with the Null backend a
+      QRhiNullNativeHandles. It stands for the struct inside this QRhi,
+      keeps this cute object alive while it is held, and is for reading
+      alone, as in C++.
+
+    Raises
+    ------
+
+    NotImplementedError
+      This QRhi draws by Vulkan, Metal or Direct 3D, whose handles are a
+      class cutienator does not have yet.
+    """
+    #  const QRhiNativeHandles *QRhi::nativeHandles()
+    _, handlesClass = QRhi._structsOf(self.backend())
+    address = self.uglySide.call('ritual_cute_rhi_get_native_handles')
+    return handlesClass._cuteInside(address, self)
 
   def thread(self) -> Optional[QThread]:
     """
@@ -451,63 +486,182 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(Implementation, QRhiInitParams)
+  @overload(Implementation, QRhiInitParams, Flags)
+  @overload(Implementation, QRhiInitParams, Flags, QRhiNativeHandles)
+  @overload(Implementation, QRhiInitParams, Flags, NoneType)
   @overload(Implementation, NoneType)
   @overload(Implementation, NoneType, Flags)
+  @overload(Implementation, NoneType, Flags, QRhiNativeHandles)
+  @overload(Implementation, NoneType, Flags, NoneType)
   def create(
       impl: Implementation,
-      params: None,
+      params: Optional[QRhiInitParams],
       flags: Optional[Flags] = None,
+      importDevice: Optional[QRhiNativeHandles] = None,
   ) -> Optional[QRhi]:
     """
-    Makes a QRhi, as Qt's 'static QRhi *QRhi::create(Implementation impl,
-    QRhiInitParams *params, Flags flags, QRhiNativeHandles
-    *importDevice)' does, for the Null backend:
-    'QRhi.create(QRhi.Implementation.Null, None)'. The Null backend draws
-    nothing and needs no graphics card; its parameters, Qt's
-    QRhiNullInitParams, hold nothing, so None stands for them.
+    Calls Qt's 'static QRhi *QRhi::create(Implementation impl,
+    QRhiInitParams *params, Flags flags, QRhiNativeHandles *importDevice)':
+    makes a QRhi. One that draws by OpenGL, which 'QRhiGles2InitParams'
+    tells more about:
+
+      params = QRhiGles2InitParams()
+      params.fallbackSurface = QRhiGles2InitParams.newFallbackSurface()
+      rhi = QRhi.create(QRhi.Implementation.OpenGLES2, params)
+
+    And one of the Null backend, which draws nothing and needs no graphics
+    card: 'QRhi.create(QRhi.Implementation.Null, None)'.
 
     Parameters
     ----------
 
     impl : Implementation
-      The backend: 'Implementation.Null'.
+      The backend: 'Implementation.OpenGLES2' or 'Implementation.Null'.
 
-    params : None
-      The parameters of the backend: None, for those of the Null
-      backend.
+    params : Optional[QRhiInitParams]
+      The parameters of that backend, a 'QRhiGles2InitParams' or a
+      'QRhiNullInitParams'. Passed on as the address of its C++ object,
+      which Qt reads before it returns and never again: it stays Python's
+      own. None for the Null backend alone, whose parameters hold nothing.
 
     flags : Flags
       Passed on as its number. May be left out, as in Qt: no flag then.
+
+    importDevice : Optional[QRhiNativeHandles]
+      What to draw with in the place of something the QRhi makes itself:
+      with OpenGL, a 'QRhiGles2NativeHandles' naming the OpenGL context.
+      Passed on as 'params' is. None is passed on as no object, which is
+      what is meant where it is left out, as in Qt.
 
     Returns
     -------
 
     Optional[QRhi]
       A new cute QRhi, which Python owns and removes when the cute
-      object goes; None where Qt made none.
+      object goes. None when Qt made none, as where the computer has no
+      OpenGL. It is used on the thread it was made on alone, as in C++.
+      Python keeps the surface, the window and the contexts it was made
+      with until it is gone. Let go of on another thread, one that draws
+      by OpenGL is removed by the loop of events of its own thread, and
+      stays where that thread is over: Qt would end the program.
 
     Raises
     ------
 
     NotImplementedError
-      'impl' is a backend that draws: its parameters are a class
-      cutienator does not have yet.
+      'impl' is a backend whose parameters are a class cutienator does
+      not have yet: Vulkan, Metal and Direct 3D.
+
+    TypeException
+      'params' or 'importDevice' is not that of the backend 'impl' names:
+      Qt would read it as such all the same.
+
+    ValueError
+      The parameters name no 'fallbackSurface', which OpenGL needs.
+
+    RuntimeError
+      Qt has removed the surface, the window or a context that is named.
     """
     #  static QRhi *QRhi::create(Implementation impl, QRhiInitParams
     #      *params, Flags flags, QRhiNativeHandles *importDevice)
-    if impl is not QRhi.Implementation.Null:
-      infoSpec = """QRhi.create is written for the Null backend alone so
-      far: the parameters of '%s' are a class cutienator does not have
-      yet."""
-      raise NotImplementedError(' '.join((infoSpec % impl.name).split()))
-    address = Rituals.callFrom(
-        'QtGui', 'ritual_cute_rhi_create_null',
-        0 if flags is None else flags.value)
+    named = QRhi._keptFor(impl, params, importDevice)
+    kept, drop, numbers = QRhi._cuteRhiKept()
+    held = next(numbers)
+    kept[held] = named
+    address = None
+    try:
+      address = Rituals.callFrom(
+          'QtGui', 'ritual_cute_rhi_create', impl.value,
+          CuteMixin._lentAddressOf(params),
+          0 if flags is None else flags.value,
+          CuteMixin._lentAddressOf(importDevice),
+          ctypes.cast(drop, ctypes.c_void_p).value, held)
+    finally:
+      if not address:
+        #  No QRhi was made, so nothing is kept for it.
+        kept.pop(held, None)
     if not address:
       return None
     rhi = QRhi._cuteAnew(address)
+    if importDevice is None or not importDevice._keptForRhi():
+      rhi.__own_context__ = True
     rhi.uglySide.setDeleteRitual('ritual_cute_rhi_drop')
     return rhi
+
+  @staticmethod
+  @overload(Implementation, QRhiInitParams)
+  @overload(Implementation, NoneType)
+  def probe(impl: Implementation, params: Optional[QRhiInitParams]) -> bool:
+    """
+    Calls Qt's 'static bool QRhi::probe(Implementation impl, QRhiInitParams
+    *params)': whether 'create' can be expected to make a QRhi of these. Qt
+    makes one and removes it again to find out.
+
+    Parameters
+    ----------
+
+    impl : Implementation
+      The backend, as for 'create'.
+
+    params : Optional[QRhiInitParams]
+      The parameters of that backend, as for 'create', which raises what
+      this raises.
+    """
+    #  static bool QRhi::probe(Implementation impl, QRhiInitParams *params)
+    #  Called for what it refuses: Qt keeps nothing here.
+    QRhi._keptFor(impl, params, None)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_probe', impl.value,
+        CuteMixin._lentAddressOf(params))
+
+  @staticmethod
+  def _structsOf(impl: Implementation) -> Tuple[type, type]:
+    """
+    Gives the two classes of a backend: that of its parameters and that of
+    its handles.
+
+    Raises
+    ------
+
+    NotImplementedError
+      cutienator does not have them yet.
+    """
+    if impl is QRhi.Implementation.Null:
+      from . import QRhiNullInitParams, QRhiNullNativeHandles
+      return (QRhiNullInitParams, QRhiNullNativeHandles)
+    if impl is QRhi.Implementation.OpenGLES2:
+      from . import QRhiGles2InitParams, QRhiGles2NativeHandles
+      return (QRhiGles2InitParams, QRhiGles2NativeHandles)
+    infoSpec = """QRhi is written for OpenGL and the Null backend alone so
+    far: the parameters and the handles of '%s' are classes cutienator
+    does not have yet."""
+    raise NotImplementedError(' '.join((infoSpec % impl.name).split()))
+
+  @staticmethod
+  def _keptFor(
+      impl: Implementation,
+      params: Optional[QRhiInitParams],
+      importDevice: Optional[QRhiNativeHandles],
+  ) -> Tuple[Any, ...]:
+    """
+    Looks whether 'params' and 'importDevice' are those of a backend, and
+    gives the cute objects a QRhi made of them goes on using. Raises what
+    'create' says it raises.
+    """
+    paramsClass, handlesClass = QRhi._structsOf(impl)
+    #  None stands for the parameters that hold nothing, and Qt reads none.
+    if params is None and impl is QRhi.Implementation.Null:
+      kept = ()
+    elif isinstance(params, paramsClass):
+      kept = params._keptForRhi()
+    else:
+      raise TypeException('params', params, paramsClass)
+    if importDevice is None:
+      return kept
+    if not isinstance(importDevice, handlesClass):
+      raise TypeException('importDevice', importDevice, handlesClass)
+    return (*kept, *importDevice._keptForRhi())
 
   @overload()
   def backendName(self) -> str:
@@ -1431,6 +1585,33 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       handed a '%s'."""
       raise TypeError(' '.join((infoSpec % type(key).__name__).split()))
     return CuteMixin._memoryOf(key, None, False)[0]
+
+  @staticmethod
+  def _cuteRhiKept() -> Tuple[Dict[int, Tuple[Any, ...]], Any, Iterator]:
+    """
+    Gives what the QRhi 'create' made go on using, made once and kept by
+    the module, as C++ holds only addresses: the cute objects, for each
+    QRhi that is not gone yet, by its number; the function of C the ritual
+    removing a QRhi calls with that number once it is gone, on whatever
+    thread; and the numbers to come. A QRhi holding them itself would let
+    go of them in an order Python picks, perhaps before it is removed.
+    """
+    state = globals().get('__kept_objects__', None)
+    if state is None:
+      kept = dict()
+
+      def drop(held: int) -> None:
+        """Lets go of what a QRhi used that is gone."""
+        kept.pop(held, None)
+
+      state = (
+          kept, ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__kept_objects__', state)
+    return state
 
   @staticmethod
   def _cuteRhiCleanup() -> Tuple[Dict[int, Callable], Any, Any, Iterator]:

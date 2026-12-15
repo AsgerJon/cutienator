@@ -8,6 +8,7 @@
       "bool", "address", "address"
     ],
     "ritual_cute_rhi_render_pass_new_compatible": ["address", "address"],
-    "ritual_cute_rhi_render_pass_serialized_format": ["address", "address"]
+    "ritual_cute_rhi_render_pass_serialized_format": ["address", "address"],
+    "ritual_cute_rhi_render_pass_native_handles": ["address", "address"]
   }
 }

@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiNullInitParams, a struct that holds nothing; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_null_init_params_new": ["address"],
+    "ritual_cute_rhi_null_init_params_copy": ["address", "address"],
+    "ritual_cute_rhi_null_init_params_drop": ["nothing", "address"]
+  }
+}

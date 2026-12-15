@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiGles2NativeHandles, a struct of one data member; see the ritual",
+    "file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_gles2_native_handles_new": ["address"],
+    "ritual_cute_rhi_gles2_native_handles_copy": ["address", "address"],
+    "ritual_cute_rhi_gles2_native_handles_drop": ["nothing", "address"],
+    "ritual_cute_rhi_gles2_native_handles_context": ["address", "address"],
+    "ritual_cute_rhi_gles2_native_handles_set_context": [
+      "nothing", "address", "address"
+    ]
+  }
+}

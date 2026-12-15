@@ -17,7 +17,10 @@ from worktoy.dispatch import overload
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QList
+  from . import QRhiNativeHandles
 
 
 class QRhiRenderPassDescriptor(QRhiResource):
@@ -41,14 +44,15 @@ class QRhiRenderPassDescriptor(QRhiResource):
   What exists
   -----------
 
-  'isCompatible', 'newCompatibleRenderPassDescriptor' and
-  'serializedFormat'.
+  'isCompatible', 'newCompatibleRenderPassDescriptor', 'serializedFormat'
+  and 'nativeHandles'.
 
   What is left out, and why
   -------------------------
 
-  - Qt's 'nativeHandles': gives a QRhiNativeHandles, a class cutienator
-    does not have yet.
+  - 'nativeHandles' for Vulkan: it gives a
+    QRhiVulkanRenderPassNativeHandles, a class cutienator does not have
+    yet. With every other backend it gives None, as in C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +102,35 @@ class QRhiRenderPassDescriptor(QRhiResource):
         'ritual_cute_rhi_render_pass_serialized_format')
     from ..QtCore import QList
     return QList['quint32']._cuteOwning(address)
+
+  def nativeHandles(self) -> Optional[QRhiNativeHandles]:
+    """
+    Calls Qt's 'const QRhiNativeHandles
+    *QRhiRenderPassDescriptor::nativeHandles()': what the graphics API
+    itself knows the pass by.
+
+    Returns
+    -------
+
+    Optional[QRhiNativeHandles]
+      None with every backend but Vulkan, which have nothing of the sort.
+
+    Raises
+    ------
+
+    NotImplementedError
+      The pass is one of Vulkan, whose handles are a class cutienator does
+      not have yet.
+    """
+    #  const QRhiNativeHandles *QRhiRenderPassDescriptor::nativeHandles()
+    address = self.uglySide.call(
+        'ritual_cute_rhi_render_pass_native_handles')
+    if address is None:
+      return None
+    infoSpec = """The native handles of this '%s' are a class of its graphics
+    API that cutienator does not have yet."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

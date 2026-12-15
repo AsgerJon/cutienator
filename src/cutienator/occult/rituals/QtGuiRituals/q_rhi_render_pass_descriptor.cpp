@@ -31,3 +31,11 @@ QList<quint32> *ritual_cute_rhi_render_pass_serialized_format(
     const QRhiRenderPassDescriptor *self) {
   return new QList<quint32>(self->serializedFormat());
 }
+
+//  virtual const QRhiNativeHandles
+//      *QRhiRenderPassDescriptor::nativeHandles()
+extern "C" Q_DECL_EXPORT
+const QRhiNativeHandles *ritual_cute_rhi_render_pass_native_handles(
+    QRhiRenderPassDescriptor *self) {
+  return self->nativeHandles();
+}

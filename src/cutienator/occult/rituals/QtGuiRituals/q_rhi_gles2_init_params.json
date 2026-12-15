@@ -1,0 +1,34 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiGles2InitParams, a struct of data members; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_gles2_init_params_new": ["address"],
+    "ritual_cute_rhi_gles2_init_params_copy": ["address", "address"],
+    "ritual_cute_rhi_gles2_init_params_drop": ["nothing", "address"],
+    "ritual_cute_rhi_gles2_init_params_format": ["address", "address"],
+    "ritual_cute_rhi_gles2_init_params_set_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_gles2_init_params_fallback_surface": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_gles2_init_params_set_fallback_surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_gles2_init_params_window": ["address", "address"],
+    "ritual_cute_rhi_gles2_init_params_set_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_gles2_init_params_share_context": [
+      "address", "address"
+    ],
+    "ritual_cute_rhi_gles2_init_params_set_share_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_gles2_init_params_new_fallback_surface": [
+      "address", "address"
+    ]
+  }
+}

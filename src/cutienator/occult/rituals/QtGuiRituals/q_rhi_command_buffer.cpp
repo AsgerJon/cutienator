@@ -275,3 +275,10 @@ void ritual_cute_rhi_command_buffer_set_compute_pipeline(
     QRhiComputePipeline *ps) {
   self->setComputePipeline(ps);
 }
+
+//  const QRhiNativeHandles *QRhiCommandBuffer::nativeHandles()
+extern "C" Q_DECL_EXPORT
+const QRhiNativeHandles *ritual_cute_rhi_command_buffer_native_handles(
+    QRhiCommandBuffer *self) {
+  return self->nativeHandles();
+}

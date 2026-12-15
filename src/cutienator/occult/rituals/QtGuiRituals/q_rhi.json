@@ -4,7 +4,9 @@
     "an eldritch class; see the ritual file."
   ],
   "sigils": {
-    "ritual_cute_rhi_create_null": ["address", "int"],
+    "ritual_cute_rhi_create": [
+      "address", "int", "address", "int", "address", "address", "address"
+    ],
     "ritual_cute_rhi_drop": ["nothing", "address"],
     "ritual_cute_rhi_backend": ["int", "address"],
     "ritual_cute_rhi_backend_name": ["chars", "address"],
@@ -83,6 +85,8 @@
     ],
     "ritual_cute_rhi_new_compute_pipeline": ["address", "address"],
     "ritual_cute_rhi_get_driver_info": ["address", "address"],
-    "ritual_cute_rhi_statistics": ["address", "address"]
+    "ritual_cute_rhi_statistics": ["address", "address"],
+    "ritual_cute_rhi_probe": ["bool", "int", "address"],
+    "ritual_cute_rhi_get_native_handles": ["address", "address"]
   }
 }

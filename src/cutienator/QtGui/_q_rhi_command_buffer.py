@@ -23,6 +23,8 @@ from . import QRhiResource
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import List, Optional, Tuple
 
+  from . import QRhiNativeHandles
+
 #  The cute classes this file names and is not built on. Each is brought
 #  in by the program that uses it, and a signature naming it waits until
 #  then; see 'WAIT'.
@@ -68,7 +70,7 @@ class QRhiCommandBuffer(QRhiResource):
   'drawIndexedIndirect', 'debugMarkBegin', 'debugMarkEnd',
   'debugMarkMsg', 'beginComputePass',
   'endComputePass', 'setComputePipeline', 'dispatch', 'beginExternal',
-  'endExternal' and
+  'endExternal', 'nativeHandles' and
   'lastCompletedGpuTime', and the enums 'IndexFormat' and 'BeginPassFlag'.
   With them a program draws shapes: between 'beginPass' and 'endPass',
   'setGraphicsPipeline', 'setShaderResources', 'setViewport',
@@ -79,8 +81,9 @@ class QRhiCommandBuffer(QRhiResource):
   What is left out, and why
   -------------------------
 
-  - Qt's 'nativeHandles': it gives a QRhiNativeHandles, a class
-    cutienator does not have yet.
+  - 'nativeHandles' for Vulkan, Metal and Direct 3D 12: it gives a class of
+    the backend, as QRhiVulkanCommandBufferNativeHandles, which cutienator
+    does not have yet. With every other backend it gives None, as in C++.
 
   What to expect
   --------------
@@ -165,6 +168,36 @@ class QRhiCommandBuffer(QRhiResource):
     #  double QRhiCommandBuffer::lastCompletedGpuTime()
     return self.uglySide.call(
         'ritual_cute_rhi_command_buffer_last_completed_gpu_time')
+
+  def nativeHandles(self) -> Optional[QRhiNativeHandles]:
+    """
+    Calls Qt's 'const QRhiNativeHandles
+    *QRhiCommandBuffer::nativeHandles()': what the graphics API itself
+    records the drawing into.
+
+    Returns
+    -------
+
+    Optional[QRhiNativeHandles]
+      None with OpenGL, Direct 3D 11 and the Null backend, which have
+      nothing of the sort.
+
+    Raises
+    ------
+
+    NotImplementedError
+      The frame is drawn by Vulkan, Metal or Direct 3D 12, whose handles
+      are a class cutienator does not have yet.
+    """
+    #  const QRhiNativeHandles *QRhiCommandBuffer::nativeHandles()
+    address = self.uglySide.call(
+        'ritual_cute_rhi_command_buffer_native_handles')
+    if address is None:
+      return None
+    infoSpec = """The native handles of this '%s' are a class of its graphics
+    API that cutienator does not have yet."""
+    info = infoSpec % type(self).__name__
+    raise NotImplementedError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

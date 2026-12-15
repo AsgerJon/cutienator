@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 58 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 64 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 05:08 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 05:46 on
+2026-12-15 the six structs a program makes a QRhi with that draws by
+OpenGL, under P95, with 'create', 'probe' and 'nativeHandles' of
+QRhi, no count changed; at about 05:08 on
 2026-12-15 three classes written, under P95: QRhiComputePipeline,
 with which the graphics card calculates, QRhiDriverInfo and
 QRhiStats, no count changed; at about 04:32 on
@@ -713,17 +716,25 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   calculate without drawing; and the structs QRhiDriverInfo and
   QRhiStats, with 'driverInfo' and 'statistics' of QRhi: which
   graphics card it is, and how much memory is in use (see the Log).
+  Written 2026-12-15, at about 05:46: what a program makes a QRhi with
+  and what one draws with, QRhiInitParams and QRhiNativeHandles,
+  which are empty, and those of OpenGL (QRhiGles2InitParams,
+  QRhiGles2NativeHandles) and of the Null backend built on them; with
+  'create' for OpenGL, 'probe' and 'nativeHandles' of QRhi, and
+  'nativeHandles' of QRhiCommandBuffer and QRhiRenderPassDescriptor
+  (see the Log).
   Not there yet, known so far:
-  QRhiNativeHandles, what each graphics API gives of its own, with
-  'nativeHandles' of QRhi, QRhiCommandBuffer and
-  QRhiRenderPassDescriptor and 'setQueueSubmitParams' of QRhi;
+  the parameters and handles of Vulkan, Metal and Direct 3D, with
+  'setQueueSubmitParams' of QRhi, which Vulkan alone heeds;
+  QRhiAdapter, a graphics card, with 'enumerateAdapters' of QRhi, the
+  form of 'create' that takes one, and
+  'QQuickGraphicsDevice.fromRhiAdapter';
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
   2026-12-14 searching Qt's headers for QShaderVersion and
   QShaderDescription: a class a program makes, which bakes a QShader
   of a shader's source while the program runs; the cute package
   QtShaderTools holds no class);
-  the parameters of the backends that draw (QRhiGles2InitParams and
-  its like); QPlatformScreen. And the
+  QPlatformScreen. And the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
   QSSGRenderGraphObject, QGeoMappingManagerEngine,
@@ -1231,6 +1242,57 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 05:46, on his "carry on" after a compaction: a
+  program makes a QRhi that draws, by OpenGL, where Qt Quick alone gave
+  one before: 'params = QRhiGles2InitParams()', 'params.fallbackSurface
+  = QRhiGles2InitParams.newFallbackSurface()', 'rhi = QRhi.create(
+  QRhi.Implementation.OpenGLES2, params)'; None where the computer has
+  no OpenGL. 'rhi.nativeHandles().context' is the OpenGL context it
+  draws with, and a QRhiGles2NativeHandles handed to 'create' names a
+  context of the program's to draw with. Written by hand, each with
+  everything Qt's struct has: QRhiInitParams, QRhiNullInitParams,
+  QRhiGles2InitParams, QRhiNativeHandles, QRhiNullNativeHandles,
+  QRhiGles2NativeHandles; 'create' for OpenGL, 'probe' and
+  'nativeHandles' of QRhi; 'nativeHandles' of QRhiCommandBuffer and
+  QRhiRenderPassDescriptor, None but for graphics APIs whose classes
+  are not there yet. 34 rituals, all in QtGui; one went, as Qt's own
+  'create' took its place. 19 by_hand lines.
+  Other than in C++:
+  Python keeps the surface, the window and the contexts a QRhi was
+  made with until that QRhi is gone, and the cute object of a context
+  the QRhi made keeps the QRhi.
+  A QRhi that draws by OpenGL is removed on the thread it was made on,
+  by its loop of events, where Python lets go of it on another, as
+  its collector may: removed on another thread, Qt ended the program.
+  Where that thread is over, the QRhi stays in memory.
+  'create' and 'probe' refuse what Qt reads without looking: the
+  parameters or handles of another backend and None (TypeException),
+  OpenGL with no 'fallbackSurface' (ValueError) and with one Qt has
+  removed (RuntimeError). Tried without the refusal, each in a
+  program of its own: None, no surface and a removed one, 9 of 9
+  ended the program.
+  `tests/test_ledger_eldritch_create.py` (16 tests): the example in
+  the docstring of QRhiGles2InitParams runs as it stands in a program
+  that finds no display, where Qt makes the surface and no QRhi.
+  `tests/test_ledger_eldritch_rhi_surface.py` asks Vulkan now for what
+  is not there yet, where it asked OpenGL.
+  Run for real on the software OpenGL of his PC, with no display and
+  no Qt Quick (`tmp/keep/eldritch/soft_gl/`, not in git): the orange
+  triangle on blue, drawn into a texture, into a window by a
+  QRhiSwapChain, and with an OpenGL context of the program's, came
+  back in its colors, 3 of 3; Qt Quick takes a QRhi a program made
+  ('QQuickGraphicsDevice.fromRhi').
+  Checked on his PC, one core: Summon of QtGui OK (307 ritual files);
+  keep check "same text True" for the nine class files; the suite,
+  205 of 205 test files pass (54 skip something), 6m08s;
+  the five example checks. Not checked: a graphics card; 'shareContext'
+  on a QRhi that draws, and two QRhi with a context each, as the
+  software OpenGL is reached through a platform of Qt with one context
+  for a whole program; macOS and Windows.
+  Known and left as it is, as in C++: a surface the program itself has
+  Qt remove while the QRhi is there ends the program as the QRhi goes
+  (3 of 3).
 
 - 2026-12-15, at about 05:08, on his "carry on" after a compaction: the
   graphics card calculates without drawing: 'pipeline =
