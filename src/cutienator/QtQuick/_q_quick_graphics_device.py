@@ -5,8 +5,8 @@ QQuickGraphicsDevice binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickgraphicsdevice.h, Qt 6.12.0. Changes made here are lost,
-#  save 'fromRhi', written by hand on 2026-12-14, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'fromRhi', 'fromRhiAdapter', written by hand on 2026-12-14, the last
+#  one on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtGui import QOpenGLContext
-  from ..QtGui import QRhi
+  from ..QtGui import QRhi, QRhiAdapter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +51,8 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   can be made from Python, in 2 ways; see '__init__'.
 
   Written by hand on 2026-12-14, beside those: 'fromRhi', which takes a
-  QRhi, an eldritch class of Qt's rendering layer.
+  QRhi, an eldritch class of Qt's rendering layer; and on 2026-12-15
+  'fromRhiAdapter', which takes a QRhiAdapter, another one.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +67,7 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  1 of the 12 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -122,6 +123,45 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     device = QQuickGraphicsDevice._cuteOwning(address)
     device.__kept_rhi__ = rhi
     return device
+
+  @staticmethod
+  @overload(WAIT['QRhiAdapter'])
+  @overload(NoneType)
+  def fromRhiAdapter(adapter: Optional[QRhiAdapter]) -> QQuickGraphicsDevice:
+    """
+    Calls Qt's 'QQuickGraphicsDevice
+    QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter *adapter)': has Qt
+    Quick draw with a graphics card the program picked. Written by hand on
+    2026-12-15: QRhiAdapter is an eldritch class, which Qt takes here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphicsdevice.html#fromRhiAdapter
+
+    Parameters
+    ----------
+
+    adapter : Optional[QRhiAdapter]
+      One 'QRhi.enumerateAdapters' gave, for the graphics API Qt Quick
+      draws by; with Vulkan its QVulkanInstance has to be that of the
+      window. Passed on as the address of its C++ object, which Qt keeps
+      until the window begins to draw: from here on Python never removes it,
+      so the program need not hold it. None is passed on as no object, and
+      leaves the choice to Qt.
+
+    Returns
+    -------
+
+    QQuickGraphicsDevice
+      A new cute QQuickGraphicsDevice around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter
+    #      *adapter)
+    address = Rituals.callFrom(
+        'QtQuick', 'ritual_cute_quick_graphics_device_from_rhi_adapter',
+        CuteMixin._addressOf(adapter),
+    )
+    return QQuickGraphicsDevice._cuteOwning(address)
 
   @staticmethod
   @overload(QOpenGLContext)

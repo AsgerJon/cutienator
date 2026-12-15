@@ -7,7 +7,9 @@
 //  function of Qt's library takes. Kept as it is when the generator runs
 //  again. Edited by hand on 2026-12-14:
 //  ritual_cute_quick_graphics_device_from_rhi added, for
-//  QQuickGraphicsDevice.fromRhi, which takes a QRhi, an eldritch class.
+//  QQuickGraphicsDevice.fromRhi, which takes a QRhi, an eldritch class; and
+//  on 2026-12-15 ritual_cute_quick_graphics_device_from_rhi_adapter, for
+//  fromRhiAdapter, which takes a QRhiAdapter, another one.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickgraphicsdevice.h>
@@ -136,4 +138,15 @@ extern "C" Q_DECL_EXPORT
 QQuickGraphicsDevice *ritual_cute_quick_graphics_device_from_rhi(
     QRhi *rhi) {
   return new QQuickGraphicsDevice(QQuickGraphicsDevice::fromRhi(rhi));
+}
+
+//  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter
+//      *adapter)
+//  Added by hand on 2026-12-15: QRhiAdapter is an eldritch class, which Qt
+//  takes here.
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevice *ritual_cute_quick_graphics_device_from_rhi_adapter(
+    QRhiAdapter *adapter) {
+  return new QQuickGraphicsDevice(
+      QQuickGraphicsDevice::fromRhiAdapter(adapter));
 }

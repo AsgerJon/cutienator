@@ -73,6 +73,13 @@ class QRhiInitParams(CuteMixin, metaclass=MetaCute):
     """
     return ()
 
+  def _checkForAdapters(self) -> None:
+    """
+    Looks whether 'QRhi.enumerateAdapters' can be asked with these
+    parameters: nothing stands in the way here. A class built on this one
+    writes it anew where Qt would crash on its parameters.
+    """
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

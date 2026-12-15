@@ -1,0 +1,10 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QRhiAdapter, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_rhi_adapter_info": ["address", "address"],
+    "ritual_cute_rhi_adapter_drop": ["nothing", "address"]
+  }
+}

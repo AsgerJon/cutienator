@@ -226,7 +226,8 @@ class TestLedgerEldritchRenderTarget(BaseTest):
         self.assertIn(ritual, sigils)
         self.assertIn('%s(' % ritual, cpp)
     from cutienator.QtGui import QRhi
-    exists, leftOut = QRhi.__doc__.split('What is left out, and why')
+    exists, _, leftOut = QRhi.__doc__.partition(
+        'What is left out, and why')
     for function in ('newRenderBuffer', 'newShadingRateMap',
                      'newTextureRenderTarget', 'beginOffscreenFrame',
                      'endOffscreenFrame', 'BeginFrameFlag'):

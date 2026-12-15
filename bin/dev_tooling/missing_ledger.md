@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 77 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 78 classes written (15 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer and QRhiShadingRateMap), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; the rest not counted | by hand, class by class (his order of 2026-12-14) |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -136,7 +136,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 20 problems (at about 06:15 on
+In all: 94 gaps in 15 rows, and 20 problems (at about 06:51 on
+2026-12-15 QRhiAdapter, a graphics card a program picks, under P95,
+with 'enumerateAdapters' of QRhi, no count changed; at about 06:15 on
 2026-12-15 the thirteen structs a program makes a QRhi with that draws
 by Vulkan, Direct 3D or Metal, under P95, with 'setQueueSubmitParams'
 of QRhi, no count changed; at about 05:46 on
@@ -732,10 +734,11 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   a QRhiRenderPassDescriptor by, and QRhiVulkanQueueSubmitParams with
   'setQueueSubmitParams' of QRhi. So 'create', 'probe' and
   'nativeHandles' know each of Qt's six backends (see the Log).
+  Written 2026-12-15, at about 06:51: QRhiAdapter, a graphics card, with
+  'enumerateAdapters' of QRhi, the form of 'create' that takes one, and
+  'QQuickGraphicsDevice.fromRhiAdapter' (see the Log). QRhi leaves
+  nothing of Qt's out now.
   Not there yet, known so far:
-  QRhiAdapter, a graphics card, with 'enumerateAdapters' of QRhi, the
-  form of 'create' that takes one, and
-  'QQuickGraphicsDevice.fromRhiAdapter';
   QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
   2026-12-14 searching Qt's headers for QShaderVersion and
   QShaderDescription: a class a program makes, which bakes a QShader
@@ -1249,6 +1252,39 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 06:51, on his word to go on: a program on a computer
+  with several graphics cards picks the one to draw with: 'cards =
+  QRhi.enumerateAdapters(QRhi.Implementation.Vulkan, params)',
+  'cards[0].info()', 'QRhi.create(impl, params, flags, None,
+  cards[0])', or for Qt Quick 'QQuickGraphicsDevice.fromRhiAdapter'.
+  Written by hand: the eldritch class QRhiAdapter; 'enumerateAdapters'
+  and the 8 forms of 'create' with an adapter in QRhi, which has every
+  function of Qt's QRhi now; 'fromRhiAdapter'. 7 rituals. 9 by_hand
+  lines. Vulkan and Direct 3D give cards, every other backend an empty
+  list, as in C++.
+  Other than in C++:
+  'enumerateAdapters' gives a list of Python, and Python removes each
+  adapter when its cute object goes; one handed to Qt Quick, which keeps
+  its address, is never removed, as a QRhi handed to 'fromRhi' is not.
+  Vulkan with no 'inst', or one never created, is refused (ValueError):
+  without the refusal the program ended 6 of 6 times. 'create' refuses an
+  adapter of another backend, and one asked of another QVulkanInstance
+  (ValueError), for which Qt draws with the first card without a word.
+  Run for real by Vulkan on the processor, which gives one card
+  (`bin/software_vulkan.py`): a triangle drawn on the card picked, by a
+  QRhi of 'create' and by Qt Quick, which also showed a window with it;
+  one card asked for by its handle; 2000 lists in a row.
+  `tests/test_ledger_eldritch_adapter.py` (9 tests), one of which runs
+  that tool where Mesa's Vulkan for the processor is installed. Three
+  older tests read the section "What is left out" of QRhi's docstring,
+  which is gone, and were changed.
+  Checked on his PC, one core: Summon of QtGui and QtQuick OK (385 ritual
+  files); the two ritual files of QtGui compile for Windows; keep check
+  "same text True" for the five class files; the suite,
+  207 of 207 test files pass (54 of them skip something), 6m51s;
+  the five example checks. Not checked: a computer with two cards; Direct
+  3D; macOS.
 
 - 2026-12-15, at about 06:29, on his yes: the five classes of Vulkan of this
   morning HAVE DRAWN, on the processor, with no display and no graphics

@@ -5,7 +5,8 @@
   ],
   "sigils": {
     "ritual_cute_rhi_create": [
-      "address", "int", "address", "int", "address", "address", "address"
+      "address", "int", "address", "int", "address", "address", "address",
+      "address"
     ],
     "ritual_cute_rhi_drop": ["nothing", "address"],
     "ritual_cute_rhi_backend": ["int", "address"],
@@ -90,6 +91,12 @@
     "ritual_cute_rhi_get_native_handles": ["address", "address"],
     "ritual_cute_rhi_set_queue_submit_params": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_cute_rhi_enumerate_adapters": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_cute_rhi_adapters_count": ["long long", "address"],
+    "ritual_cute_rhi_adapters_at": ["address", "address", "long long"],
+    "ritual_cute_rhi_adapters_drop": ["nothing", "address"]
   }
 }

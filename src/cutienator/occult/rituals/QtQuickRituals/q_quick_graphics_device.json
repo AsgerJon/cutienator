@@ -25,6 +25,9 @@
       "address", "address", "address", "int", "int"
     ],
     "ritual_meta_type_QQuickGraphicsDevice": ["address"],
-    "ritual_cute_quick_graphics_device_from_rhi": ["address", "address"]
+    "ritual_cute_quick_graphics_device_from_rhi": ["address", "address"],
+    "ritual_cute_quick_graphics_device_from_rhi_adapter": [
+      "address", "address"
+    ]
   }
 }

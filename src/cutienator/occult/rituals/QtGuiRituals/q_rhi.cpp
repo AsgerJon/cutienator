@@ -32,22 +32,25 @@ static QHash<QRhi *, CuteRhiKept> &cuteRhiKept() {
 }
 
 //  static QRhi *QRhi::create(Implementation impl, QRhiInitParams *params,
-//      Flags flags, QRhiNativeHandles *importDevice)
-//  Qt reads 'params' and 'importDevice' as the struct of the backend 'impl'
-//  names, and only before it returns. Python hands the number of what it
-//  keeps for the QRhi, 'held', and the function that lets go of it, 'drop',
-//  which is called once the QRhi is gone, and never where none was made.
+//      Flags flags, QRhiNativeHandles *importDevice, QRhiAdapter *adapter)
+//  Qt reads 'params', 'importDevice' and 'adapter' as what the backend
+//  'impl' names has for them, and only before it returns; with no adapter
+//  this is Qt's 'create' of four arguments. Python hands the number of what
+//  it keeps for the QRhi, 'held', and the function that lets go of it,
+//  'drop', which is called once the QRhi is gone, and never where none was
+//  made.
 extern "C" Q_DECL_EXPORT
 QRhi *ritual_cute_rhi_create(
     int impl,
     QRhiInitParams *params,
     int flags,
     QRhiNativeHandles *importDevice,
+    QRhiAdapter *adapter,
     void (*drop)(void *),
     void *held) {
   QRhi *self = QRhi::create(
       static_cast<QRhi::Implementation>(impl), params,
-      QRhi::Flags::fromInt(flags), importDevice);
+      QRhi::Flags::fromInt(flags), importDevice, adapter);
   if (self) {
     const QMutexLocker locker(&cuteRhiGuard);
     cuteRhiKept().insert(self, {QThread::currentThread(), drop, held});
@@ -528,4 +531,37 @@ void ritual_cute_rhi_set_queue_submit_params(
     QRhi *self,
     QRhiNativeHandles *params) {
   self->setQueueSubmitParams(params);
+}
+
+//  static AdapterList QRhi::enumerateAdapters(Implementation impl,
+//      QRhiInitParams *params, QRhiNativeHandles *nativeHandles)
+//  Gives a copy of Qt's list, which Python reads with the three rituals
+//  below. The adapters in it are the caller's.
+extern "C" Q_DECL_EXPORT
+QRhi::AdapterList *ritual_cute_rhi_enumerate_adapters(
+    int impl,
+    QRhiInitParams *params,
+    QRhiNativeHandles *nativeHandles) {
+  return new QRhi::AdapterList(QRhi::enumerateAdapters(
+      static_cast<QRhi::Implementation>(impl), params, nativeHandles));
+}
+
+//  how many adapters a list holds
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_rhi_adapters_count(const QRhi::AdapterList *self) {
+  return static_cast<long long>(self->size());
+}
+
+//  one adapter of a list
+extern "C" Q_DECL_EXPORT
+QRhiAdapter *ritual_cute_rhi_adapters_at(
+    const QRhi::AdapterList *self,
+    long long index) {
+  return self->at(static_cast<qsizetype>(index));
+}
+
+//  removes a list, and none of the adapters it holds
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_adapters_drop(QRhi::AdapterList *self) {
+  delete self;
 }

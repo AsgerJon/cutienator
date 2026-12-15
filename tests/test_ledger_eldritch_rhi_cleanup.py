@@ -96,7 +96,7 @@ class TestLedgerEldritchRhiCleanup(BaseTest):
     self.assertNotIn('not written yet', text)
     from cutienator.QtGui import QRhi
     doc = ' '.join(QRhi.__doc__.split())
-    exists, leftOut = doc.split('What is left out, and why')
+    exists, _, leftOut = doc.partition('What is left out, and why')
     for name in ('supportedShadingRates', 'addCleanupCallback',
                  'removeCleanupCallback'):
       self.assertIn("'%s'" % name, exists, name)

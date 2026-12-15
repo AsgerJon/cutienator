@@ -134,6 +134,7 @@ __all__ = (
     'QRhiMetalInitParams',
     'QRhiMetalNativeHandles',
     'QRhiMetalCommandBufferNativeHandles',
+    'QRhiAdapter',
     'QPointingDeviceUniqueId',
     'QResizeEvent',
     'QScrollEvent',
@@ -425,6 +426,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_rhi_metal_native_handles import QRhiMetalNativeHandles
   from ._q_rhi_metal_command_buffer_native_handles import (
       QRhiMetalCommandBufferNativeHandles)
+  from ._q_rhi_adapter import QRhiAdapter
   from ._q_pointing_device_unique_id import QPointingDeviceUniqueId
   from ._q_resize_event import QResizeEvent
   from ._q_scroll_event import QScrollEvent
@@ -721,6 +723,7 @@ else:
       'QRhiMetalNativeHandles': '_q_rhi_metal_native_handles',
       'QRhiMetalCommandBufferNativeHandles':
           '_q_rhi_metal_command_buffer_native_handles',
+      'QRhiAdapter': '_q_rhi_adapter',
       'QPointingDeviceUniqueId': '_q_pointing_device_unique_id',
       'QResizeEvent': '_q_resize_event',
       'QScrollEvent': '_q_scroll_event',

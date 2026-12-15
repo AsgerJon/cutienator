@@ -20,12 +20,12 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QByteArray, QSize
-from . import QRhiBuffer, QRhiInitParams, QRhiNativeHandles
+from . import QRhiAdapter, QRhiBuffer, QRhiInitParams, QRhiNativeHandles
 from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
 from . import QRhiTextureRenderTarget, QRhiTextureRenderTargetDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Iterator, Optional, Tuple
+  from typing import Any, Dict, Iterator, List, Optional, Tuple
 
   from ..QtCore import QList, QThread
   from . import QMatrix4x4, QRhiCommandBuffer, QRhiComputePipeline
@@ -63,8 +63,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  'create', 'probe', 'nativeHandles', 'setQueueSubmitParams', 'backend',
-  'backendName', 'driverInfo', 'statistics', 'thread', 'newBuffer',
+  'create', 'probe', 'enumerateAdapters', 'nativeHandles',
+  'setQueueSubmitParams', 'backend', 'backendName', 'driverInfo',
+  'statistics', 'thread', 'newBuffer',
   'newRenderBuffer', 'newTexture', 'newTextureArray',
   'newSampler', 'newShaderResourceBindings', 'newGraphicsPipeline',
   'newComputePipeline',
@@ -86,12 +87,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   texture with no window at all, see 'QRhiTextureRenderTarget', or has the
   graphics card calculate, see 'QRhiComputePipeline'.
 
-  What is left out, and why
-  -------------------------
-
-  - 'enumerateAdapters' and the form of 'create' that takes a graphics card
-    to draw with: they need QRhiAdapter, a class cutienator does not have
-    yet.
+  Every function of Qt's QRhi is here.
   """
 
   class Implementation(CuteNum):
@@ -514,15 +510,27 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   @overload(Implementation, NoneType, Flags)
   @overload(Implementation, NoneType, Flags, QRhiNativeHandles)
   @overload(Implementation, NoneType, Flags, NoneType)
+  @overload(
+      Implementation, QRhiInitParams, Flags, QRhiNativeHandles, QRhiAdapter)
+  @overload(
+      Implementation, QRhiInitParams, Flags, QRhiNativeHandles, NoneType)
+  @overload(Implementation, QRhiInitParams, Flags, NoneType, QRhiAdapter)
+  @overload(Implementation, QRhiInitParams, Flags, NoneType, NoneType)
+  @overload(Implementation, NoneType, Flags, QRhiNativeHandles, QRhiAdapter)
+  @overload(Implementation, NoneType, Flags, QRhiNativeHandles, NoneType)
+  @overload(Implementation, NoneType, Flags, NoneType, QRhiAdapter)
+  @overload(Implementation, NoneType, Flags, NoneType, NoneType)
   def create(
       impl: Implementation,
       params: Optional[QRhiInitParams],
       flags: Optional[Flags] = None,
       importDevice: Optional[QRhiNativeHandles] = None,
+      adapter: Optional[QRhiAdapter] = None,
   ) -> Optional[QRhi]:
     """
     Calls Qt's 'static QRhi *QRhi::create(Implementation impl,
-    QRhiInitParams *params, Flags flags, QRhiNativeHandles *importDevice)':
+    QRhiInitParams *params, Flags flags, QRhiNativeHandles *importDevice,
+    QRhiAdapter *adapter)', and with no adapter Qt's form without one:
     makes a QRhi. One that draws by OpenGL, which 'QRhiGles2InitParams'
     tells more about, as the class of each other graphics API does:
 
@@ -557,6 +565,12 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       Passed on as 'params' is. None is passed on as no object, which is
       what is meant where it is left out, as in Qt.
 
+    adapter : Optional[QRhiAdapter]
+      The graphics card to draw with, one 'enumerateAdapters' gave. Passed
+      on as 'params' is. None, or left out, leaves the choice to Qt. With
+      both an 'importDevice' and an adapter Qt warns, as the device is on a
+      card already.
+
     Returns
     -------
 
@@ -579,14 +593,20 @@ class QRhi(CuteMixin, metaclass=MetaCute):
 
     ValueError
       The parameters name no 'fallbackSurface', which OpenGL needs, or no
-      'inst', which Vulkan needs.
+      'inst', which Vulkan needs; or 'adapter' was asked of another backend
+      or of another QVulkanInstance.
 
     RuntimeError
       Qt has removed the surface, the window or a context that is named.
     """
     #  static QRhi *QRhi::create(Implementation impl, QRhiInitParams
-    #      *params, Flags flags, QRhiNativeHandles *importDevice)
+    #      *params, Flags flags, QRhiNativeHandles *importDevice,
+    #      QRhiAdapter *adapter)
     named = QRhi._keptFor(impl, params, importDevice)
+    if adapter is not None:
+      if not isinstance(adapter, QRhiAdapter):
+        raise TypeException('adapter', adapter, QRhiAdapter)
+      adapter._checkFor(impl, params)
     kept, drop, numbers = QRhi._cuteRhiKept()
     held = next(numbers)
     kept[held] = named
@@ -597,6 +617,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
           CuteMixin._lentAddressOf(params),
           0 if flags is None else flags.value,
           CuteMixin._lentAddressOf(importDevice),
+          CuteMixin._lentAddressOf(adapter),
           ctypes.cast(drop, ctypes.c_void_p).value, held)
     finally:
       if not address:
@@ -637,6 +658,82 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         CuteMixin._lentAddressOf(params))
 
   @staticmethod
+  @overload(Implementation, QRhiInitParams)
+  @overload(Implementation, QRhiInitParams, QRhiNativeHandles)
+  @overload(Implementation, QRhiInitParams, NoneType)
+  @overload(Implementation, NoneType)
+  @overload(Implementation, NoneType, QRhiNativeHandles)
+  @overload(Implementation, NoneType, NoneType)
+  def enumerateAdapters(
+      impl: Implementation,
+      params: Optional[QRhiInitParams],
+      nativeHandles: Optional[QRhiNativeHandles] = None,
+  ) -> List[QRhiAdapter]:
+    """
+    Calls Qt's 'static AdapterList QRhi::enumerateAdapters(Implementation
+    impl, QRhiInitParams *params, QRhiNativeHandles *nativeHandles)': the
+    graphics cards a QRhi of a backend can draw with, for 'create' to be
+    handed one; see 'QRhiAdapter'.
+
+    Parameters
+    ----------
+
+    impl : Implementation
+      The backend, as for 'create'. Vulkan and Direct 3D can be asked;
+      every other gives an empty list.
+
+    params : Optional[QRhiInitParams]
+      The parameters of that backend, as for 'create'. With Vulkan Qt asks
+      their 'inst', and it has to be there; nothing else is read.
+
+    nativeHandles : Optional[QRhiNativeHandles]
+      The handles of that backend, to ask for one graphics card alone: with
+      Vulkan a QRhiVulkanNativeHandles whose 'physDev' is set, with Direct
+      3D one whose 'adapterLuidLow' and 'adapterLuidHigh' are. The list
+      holds that card, or nothing. None, or left out, asks for them all.
+
+    Returns
+    -------
+
+    List[QRhiAdapter]
+      A list of Python of new cute QRhiAdapter objects. Python owns each,
+      and removes it when its cute object goes.
+
+    Raises
+    ------
+
+    TypeException
+      'params' or 'nativeHandles' is not that of the backend 'impl' names.
+
+    ValueError
+      With Vulkan, the parameters name no 'inst', or one whose 'create()'
+      did not give True: Qt would end the program.
+    """
+    #  static AdapterList QRhi::enumerateAdapters(Implementation impl,
+    #      QRhiInitParams *params, QRhiNativeHandles *nativeHandles)
+    QRhi._checkStructs(impl, params, 'nativeHandles', nativeHandles)
+    if params is not None:
+      params._checkForAdapters()
+    instance = None
+    if impl is QRhi.Implementation.Vulkan:
+      instance = params.inst
+    found = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_enumerate_adapters', impl.value,
+        CuteMixin._lentAddressOf(params),
+        CuteMixin._lentAddressOf(nativeHandles))
+    out = []
+    try:
+      count = Rituals.callFrom(
+          'QtGui', 'ritual_cute_rhi_adapters_count', found)
+      for index in range(count):
+        address = Rituals.callFrom(
+            'QtGui', 'ritual_cute_rhi_adapters_at', found, index)
+        out.append(QRhiAdapter._cuteAsked(address, impl, instance))
+    finally:
+      Rituals.callFrom('QtGui', 'ritual_cute_rhi_adapters_drop', found)
+    return out
+
+  @staticmethod
   def _structsOf(
       impl: Implementation,
   ) -> Tuple[type, type, Optional[type]]:
@@ -674,6 +771,47 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         QRhiD3D12CommandBufferNativeHandles)
 
   @staticmethod
+  def _checkStructs(
+      impl: Implementation,
+      params: Optional[QRhiInitParams],
+      name: str,
+      handles: Optional[QRhiNativeHandles],
+  ) -> None:
+    """
+    Looks whether some parameters and handles are those of a backend, as Qt
+    reads them as such without looking.
+
+    Parameters
+    ----------
+
+    impl : Implementation
+      The backend.
+
+    params : Optional[QRhiInitParams]
+      What was handed over as 'params'. None stands for the parameters that
+      hold nothing, those of Metal and the Null backend, and Qt reads none.
+
+    name : str
+      What the function asking calls the handles.
+
+    handles : Optional[QRhiNativeHandles]
+      What was handed over as the handles, or None for none.
+
+    Raises
+    ------
+
+    TypeException
+      One of them is not.
+    """
+    paramsClass, handlesClass, _ = QRhi._structsOf(impl)
+    empty = (QRhi.Implementation.Null, QRhi.Implementation.Metal)
+    if params is not None or not any(impl is one for one in empty):
+      if not isinstance(params, paramsClass):
+        raise TypeException('params', params, paramsClass)
+    if handles is not None and not isinstance(handles, handlesClass):
+      raise TypeException(name, handles, handlesClass)
+
+  @staticmethod
   def _keptFor(
       impl: Implementation,
       params: Optional[QRhiInitParams],
@@ -684,20 +822,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     gives the cute objects a QRhi made of them goes on using. Raises what
     'create' says it raises.
     """
-    paramsClass, handlesClass, _ = QRhi._structsOf(impl)
-    #  None stands for the parameters that hold nothing, and Qt reads none.
-    empty = (QRhi.Implementation.Null, QRhi.Implementation.Metal)
-    if params is None and any(impl is one for one in empty):
-      kept = ()
-    elif isinstance(params, paramsClass):
-      kept = params._keptForRhi()
-    else:
-      raise TypeException('params', params, paramsClass)
-    if importDevice is None:
-      return kept
-    if not isinstance(importDevice, handlesClass):
-      raise TypeException('importDevice', importDevice, handlesClass)
-    return (*kept, *importDevice._keptForRhi())
+    QRhi._checkStructs(impl, params, 'importDevice', importDevice)
+    named = (one for one in (params, importDevice) if one is not None)
+    return (*(kept for one in named for kept in one._keptForRhi()),)
 
   @overload()
   def backendName(self) -> str:

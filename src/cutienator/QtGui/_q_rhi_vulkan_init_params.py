@@ -231,6 +231,25 @@ class QRhiVulkanInitParams(QRhiInitParams):
       one.uglySide.getAddress()
     return kept
 
+  def _checkForAdapters(self) -> None:
+    """
+    Looks whether 'QRhi.enumerateAdapters' can be asked with these
+    parameters.
+
+    Raises
+    ------
+
+    ValueError
+      'inst' is None, or its 'create()' did not give True: Qt asks it for
+      the functions of Vulkan without looking, and the program would end.
+    """
+    if self.inst is None or not self.inst.isValid():
+      infoSpec = """'QRhi.enumerateAdapters' was handed a '%s' with no
+      'inst' that is there: Vulkan needs the 'QVulkanInstance' of the
+      program, after its 'create()' gave True."""
+      name = type(self).__name__
+      raise ValueError(' '.join((infoSpec % name).split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
