@@ -16,8 +16,9 @@ QString binding of the Qt C++
 #  'toStdU32String', 'toStdWString', written by hand on 2026-12-06,
 #  '__str__', written by hand on 2026-12-07, 'assign', its form taking an
 #  iterable written by hand on 2026-12-08, '__copy__', '__deepcopy__',
-#  written by hand on 2026-12-12, and 'number', 'setNum', written by hand
-#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, 'number', 'setNum', written by hand
+#  on 2026-12-14, and '__add__', '__radd__', '__iadd__', written by hand on
+#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4347,6 +4348,106 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  const QChar QString::operator[](qsizetype i) const
     address = self.uglySide.call('ritual_ZNK7QStringixEx', i)
     return QChar._cuteOwning(address)
+
+  @overload(str)
+  @overload(THIS)
+  @overload(QChar)
+  @overload(QLatin1String)
+  @overload(WAIT['QStringView'])
+  @overload(QByteArray)
+  def __add__(self, other: object) -> QString:
+    """
+    Gives what Qt's 'QString operator+(const QString &s1, const QString &s2)'
+    gives, and its forms with a letter, a view of a text or bytes on the
+    right: Qt's own line, a copy of this text with '+=' of the other. Written
+    by hand on 2026-12-15, on no ritual of its own: Qt's header hides these
+    where QT_USE_QSTRINGBUILDER is set, as the ritual files are compiled.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator-2b
+
+    Parameters
+    ----------
+
+    other : object
+      A str, a QString, a QChar, a QLatin1String, a QStringView, or a
+      QByteArray or Python's bytes, read as UTF-8.
+
+    Returns
+    -------
+
+    QString
+      A new cute QString, as 'a += b' leaves one, where Qt's other functions
+      give their text as a str. Python owns it, and neither side is changed.
+    """
+    made = self.__copy__()
+    made += other
+    return made
+
+  @overload.fallback
+  def __add__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(str)
+  @overload(QChar)
+  @overload(QLatin1String)
+  @overload(WAIT['QStringView'])
+  @overload(QByteArray)
+  def __radd__(self, other: object) -> QString:
+    """
+    Gives what Qt's 'QString operator+(const char *s1, const QString &s2)'
+    gives, and its forms with a letter, a view of a text or a QByteArray on
+    the left, as '"ab" + text'; see '__add__'.
+
+    Parameters
+    ----------
+
+    other : object
+      What stands on the left: what '__add__' takes on the right.
+
+    Returns
+    -------
+
+    QString
+      A new cute QString. Python owns it, and neither side is changed.
+    """
+    made = QString()
+    made += other
+    made += self
+    return made
+
+  @overload.fallback
+  def __radd__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  @overload(WAIT['QStringView'])
+  def __iadd__(self, s: object) -> QString:
+    """
+    Calls Qt's 'QString &QString::operator+=(const QString &s)' with the text
+    of another QString, and of a QStringView, for which Qt has a form of its
+    own that does the same. Written by hand on 2026-12-15.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator+=
+
+    Parameters
+    ----------
+
+    s : object
+      A QString or a QStringView, which stays as it is.
+    """
+    #  QString &QString::operator+=(const QString &s)
+    self.uglySide.call('ritual_ZN7QStringpLERKS_', str(s))
+    return self
 
   @overload(QChar)
   def __iadd__(self, c: QChar) -> QString:

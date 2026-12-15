@@ -16,8 +16,9 @@ QByteArray binding of the Qt C++
 #  'fromPercentEncoding', 'leftJustified', 'number', 'percentDecoded',
 #  'prepend', 'push_back', 'push_front', 'rightJustified', 'setNum',
 #  'toHex', 'toPercentEncoding', written by hand on 2026-12-14, and
-#  'FromBase64Result._setDecoded' and '__doc__', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'FromBase64Result._setDecoded', '__add__', '__radd__' and '__doc__',
+#  written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3156,6 +3157,81 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  char QByteArray::operator[](qsizetype i) const
     letter = self.uglySide.call('ritual_ZNK10QByteArrayixEx', i)
     return letter.decode('latin-1')
+
+  @overload(str)
+  @overload(THIS)
+  @overload(QByteArrayView)
+  def __add__(self, other: object) -> QByteArray:
+    """
+    Gives what Qt's 'QByteArray operator+(const QByteArray &a1, const
+    QByteArray &a2)' gives, and its forms with text, a letter or a
+    QByteArrayView on the right: Qt's own line, a copy of this array with
+    '+=' of the other. Written by hand on 2026-12-15, on no ritual of its
+    own: Qt's header hides these where QT_USE_QSTRINGBUILDER is set, as the
+    ritual files are compiled.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator-2b
+
+    Parameters
+    ----------
+
+    other : object
+      A QByteArray, a QByteArrayView, Python's bytes, or text, taken as '+='
+      takes it: one letter is one byte, as 'at' gives it, and longer text is
+      its bytes in UTF-8.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray. Python owns it, and neither side is changed.
+    """
+    made = QByteArray(self)
+    made += other
+    return made
+
+  @overload.fallback
+  def __add__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(str)
+  @overload(QByteArrayView)
+  def __radd__(self, other: object) -> QByteArray:
+    """
+    Gives what Qt's 'QByteArray operator+(const char *a1, const QByteArray
+    &a2)' gives, and its forms with a letter or a QByteArrayView on the left,
+    as 'b"ab" + array'; see '__add__'.
+
+    Parameters
+    ----------
+
+    other : object
+      What stands on the left: a QByteArrayView, Python's bytes, or text.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray. Python owns it, and neither side is changed.
+    """
+    made = QByteArray()
+    made += other
+    made += self
+    return made
+
+  @overload.fallback
+  def __radd__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   @overload(str)
   def __iadd__(self, c: str) -> QByteArray:

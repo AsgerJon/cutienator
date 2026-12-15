@@ -126,8 +126,8 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 84 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 28 to write, see the entry | by hand, class by class (his order of 2026-12-14) |
-| P97 | gap       | Two QByteArray, or two QString, are not added with '+' | 2 | hand work; found 2026-12-15, see its entry |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 84 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 27 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
@@ -137,7 +137,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 21 problems (at about 16:10 on
+In all: 94 gaps in 15 rows, and 21 problems (at about 16:40 on
+2026-12-15 P97 struck, P98 new, and QPlatformOpenGLContext of P95
+deferred on his word; at about 16:10 on
 2026-12-15 Python's bytes taken wherever a QByteArray is, on his word,
 and P97 new; at about 15:32 on
 2026-12-15 P96 struck, and QPlatformNativeInterface, what Qt's platform
@@ -769,6 +771,10 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Written 2026-12-15, at about 15:32: QPlatformNativeInterface, what Qt's
   platform has of the system's own, as the connection to X11, with
   'platformNativeInterface' of QGuiApplication (see the Log). 28 are left.
+  Deferred on 2026-12-15 by his word ("defer the
+  QPlatformOpenGLContext"): QPlatformOpenGLContext, what Qt's platform has
+  behind an OpenGL context ('QOpenGLContext.handle' and 'shareHandle'). It
+  is taken up on his word alone; the other 27 stay as they were.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -776,7 +782,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   9 of the folder 'qpa', as QPlatformScreen: QPlatformWindow
   ('QWindow::handle', written), QPlatformBackingStore,
   QPlatformOffscreenSurface (written),
-  QPlatformOpenGLContext, QPlatformPixmap, QPlatformVulkanInstance,
+  QPlatformOpenGLContext (deferred), QPlatformPixmap,
+  QPlatformVulkanInstance,
   QPlatformNativeInterface (written), QPlatformMenu, QPlatformMenuBar;
   16 of headers whose names end in '_p.h': QCustomSeriesData and
   QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
@@ -807,7 +814,18 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P97. New 2026-12-15. 'QByteArray(b"a") + QByteArray(b"b")' and
+- P98. New 2026-12-15. A QHttpServerResponder a handler was handed, and
+  that Python's collector removes after its QHttpServer is gone, ends the
+  program: its destructor calls the stream of the request, which went with
+  the server. Found as '+' (P97) moved the moment the collector runs: the
+  committed code before it does the same with 'gc.collect()' there
+  (`tmp/keep/bytes/http_gc.py collect`). The road: where
+  `_q_http_server.py` gives the responder its delete ritual, have the
+  removal ask first whether the server is gone. HTTP, so it waits with P60.
+- P97. Struck 2026-12-15, the same afternoon: written by hand, without
+  a ritual, see the Log. As it stood (and 'QString += QString' did not
+  work either, against what it says): New 2026-12-15.
+  'QByteArray(b"a") + QByteArray(b"b")' and
   'QString("a") + QString("b")' raise TypeError, while '+=' and 'append'
   work. Qt has a plain 'operator+' for both, which its header hides where
   QT_USE_QSTRINGBUILDER is set, as the ritual files are compiled; there
@@ -1337,6 +1355,25 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 16:40, on his word "add the __add__, but defer the
+  QPlatformOpenGLContext": P97 struck. 'a + b' of a QByteArray gives a
+  QByteArray, with Python's bytes, a text or a QByteArrayView on either
+  side; of a QString a QString, with a str, a QChar, a QLatin1String, a
+  QStringView, a QByteArray or bytes. 'QString += QString' and '+=' of a
+  QStringView work too. Written by hand as Qt's own line, a copy with '+='
+  of the other, in `_q_byte_array.py` and `_q_string.py`: no ritual is new,
+  so no Summon.
+  Other than in the rest of cutienator: a sum is a QString and no str, as
+  'a += b' leaves one. One letter added to a QByteArray is one byte, as
+  '+=' has it. None is refused, which '+=' takes as no text.
+  `tests/test_ledger_p97_plus.py` (5 tests). 2 by_hand lines.
+  Found: P98, older than this; a test of HTTP collects what it left before
+  it removes its server.
+  Checked on his PC, one core: keep check "same text True" for the two
+  class files; the suite,
+  212 of 213 test files in one run (6m50s), the 213th since its mend;
+  the five example checks.
 
 - 2026-12-15, at about 16:10, on his word ("yes, make it flexible like
   that; QByteArray('foo') should work"): Python's 'bytes', a 'bytearray'

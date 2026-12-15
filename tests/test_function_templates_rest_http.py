@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import unittest
 
+import gc
 import socket
 import sys
 import threading
@@ -519,6 +520,9 @@ class TestFunctionTemplatesRestHttp(BaseTest):
     except NotImplementedError:
       pass
     self.assertEqual(self._held(), before + count)
+    #  A responder Python removes after its server ends the program (the
+    #  ledger's P98), so those left here go first.
+    gc.collect()
     server.deleteLater()
     QCoreApplication.sendPostedEvents(
         None, QEvent.Type.DeferredDelete.value)
