@@ -1250,6 +1250,28 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-15, at about 06:29, on his yes: the five classes of Vulkan of this
+  morning HAVE DRAWN, on the processor, with no display and no graphics
+  card. He installed Mesa's Vulkan for the processor ('vulkan-swrast'),
+  and allowed a small tool in the dev tools: `bin/software_vulkan.py
+  SCRIPT` runs a script with Qt's platform 'offscreen', to which
+  `bin/dev_tooling/software_vulkan.cpp` gives the Vulkan it lacks. That is
+  built into `tmp/software_vulkan/` and loaded into the program of the
+  script alone; no package of cutienator knows of it. It reads Qt's
+  private headers for platforms, as a tool, not as a ritual.
+  Each in a program of its own, all as they should be: an orange triangle
+  on blue in a texture, in a window by a swap chain, on a QRhi sharing the
+  device of another (QRhiVulkanNativeHandles), with the first going on
+  after the second went, and on the QRhi of Qt Quick; 'physDev' alone, and
+  'dev' alone, which Qt does not heed; a semaphore signalled by one frame
+  and waited for by the next (QRhiVulkanQueueSubmitParams); the handles of
+  the command buffer and of the render pass; a QRhi that goes on another
+  thread, in a cycle, and at the end of the program, its QVulkanInstance
+  going after it.
+  A semaphore of 0, refused this morning by the rules of Vulkan, ended the
+  program 6 of 6 times without the refusal. No class file changed.
+  Not checked: a graphics card; Direct 3D and Metal, which have not drawn.
+
 - 2026-12-15, at about 06:15, on his "carry on" after a compaction: a
   program makes a QRhi that draws by Vulkan ('params =
   QRhiVulkanInitParams()', 'params.inst = instance', 'rhi =
