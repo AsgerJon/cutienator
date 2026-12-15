@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qbackingstore.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-15: ritual_cute_backing_store_handle added at
+//  the end, for QBackingStore.handle, which gives a QPlatformBackingStore,
+//  an eldritch class.
 #include <QtGui/qbackingstore.h>
 #include <QtGui/qregion.h>
 #include <QtCore/qpoint.h>
@@ -105,4 +108,13 @@ bool ritual_ZNK13QBackingStore17hasStaticContentsEv(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QBackingStore() {
   return new QMetaType(QMetaType::fromType<QBackingStore>());
+}
+
+//  QPlatformBackingStore *QBackingStore::handle() const
+//  Added by hand on 2026-12-15: QPlatformBackingStore is an eldritch class,
+//  which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QPlatformBackingStore *ritual_cute_backing_store_handle(
+    const QBackingStore *self) {
+  return self->handle();
 }

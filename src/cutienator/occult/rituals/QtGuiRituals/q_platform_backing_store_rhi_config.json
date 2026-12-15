@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformBackingStoreRhiConfig; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_store_rhi_config_new": ["address"],
+    "ritual_cute_store_rhi_config_new_of_api": ["address", "int"],
+    "ritual_cute_store_rhi_config_copy": ["address", "address"],
+    "ritual_cute_store_rhi_config_drop": ["nothing", "address"],
+    "ritual_cute_store_rhi_config_is_enabled": ["bool", "address"],
+    "ritual_cute_store_rhi_config_set_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_store_rhi_config_api": ["int", "address"],
+    "ritual_cute_store_rhi_config_set_api": ["nothing", "address", "int"],
+    "ritual_cute_store_rhi_config_is_debug_layer_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_store_rhi_config_set_debug_layer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_store_rhi_config_equal": ["bool", "address", "address"]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformBackingStore, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_backing_store_window": ["address", "address"],
+    "ritual_cute_platform_backing_store_backing_store": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_paint_device": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_flush": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_rhi_flush": [
+      "int", "address", "address", "double", "address", "address", "address",
+      "bool", "double"
+    ],
+    "ritual_cute_platform_backing_store_to_image": ["address", "address"],
+    "ritual_cute_platform_backing_store_to_texture": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_graphics_buffer": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_resize": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_scroll": [
+      "bool", "address", "address", "int", "int"
+    ],
+    "ritual_cute_platform_backing_store_begin_paint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_end_paint": ["nothing", "address"],
+    "ritual_cute_platform_backing_store_create_rhi": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_rhi": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_platform_backing_store_graphics_device_reported_lost": [
+      "nothing", "address", "address"
+    ]
+  }
+}

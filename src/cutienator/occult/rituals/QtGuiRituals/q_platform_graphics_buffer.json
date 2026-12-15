@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformGraphicsBuffer, an eldritch class; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_graphics_buffer_meta_object": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_graphics_buffer_tr": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_cute_platform_graphics_buffer_is_locked": ["int", "address"],
+    "ritual_cute_platform_graphics_buffer_lock": [
+      "bool", "address", "int", "address"
+    ],
+    "ritual_cute_platform_graphics_buffer_unlock": ["nothing", "address"],
+    "ritual_cute_platform_graphics_buffer_bind_to_texture": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_graphics_buffer_data": ["address", "address"],
+    "ritual_cute_platform_graphics_buffer_bytes_per_line": [
+      "int", "address"
+    ],
+    "ritual_cute_platform_graphics_buffer_byte_count": ["int", "address"],
+    "ritual_cute_platform_graphics_buffer_origin": ["int", "address"],
+    "ritual_cute_platform_graphics_buffer_size": ["address", "address"],
+    "ritual_cute_platform_graphics_buffer_format": ["address", "address"],
+    "ritual_cute_platform_graphics_buffer_unlocked": [
+      "nothing", "address", "int"
+    ]
+  }
+}

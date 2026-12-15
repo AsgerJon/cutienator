@@ -4,7 +4,10 @@ QBackingStore binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qbackingstore.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qbackingstore.h, Qt 6.12.0. Changes made here are lost, save
+#  'handle', '__init__', '_cuteAt', '_watchWindow', '_getUglySide',
+#  '__platform_side__' and '__window_watch__', written by hand on 2026-12-15
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,13 +15,13 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QPoint, QSize
-  from . import QPaintDevice, QRegion, QWindow
+  from . import QPaintDevice, QPlatformBackingStore, QRegion, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,8 +52,8 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBackingStore that has a ritual and that Python can
-  call so far, 11 names in all: 'window', 'paintDevice', 'flush', 'resize',
-  'size', 'scroll', 'beginPaint', 'endPaint', 'setStaticContents',
+  call so far, 12 names in all: 'window', 'handle', 'paintDevice', 'flush',
+  'resize', 'size', 'scroll', 'beginPaint', 'endPaint', 'setStaticContents',
   'staticContents', 'hasStaticContents'. It can be made from Python, in 1
   way; see '__init__'.
 
@@ -63,7 +66,7 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 not a gap.
+  None of the 14 functions Qt declares.
 
   What to expect
   --------------
@@ -78,6 +81,13 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
   - Python removes the C++ QBackingStore a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
+  - Qt reads the window in nearly every function without looking, so a
+    QBackingStore is of no use once its window is gone, and the one of a
+    widget, 'QWidget.backingStore()', is removed with it. Every call on the
+    cute object, and every use of it as an argument, then raises
+    'RuntimeError', and nothing reaches C++. Written by hand.
+  - 'handle' gives what the platform of Qt has behind the picture, as the
+    picture itself, 'handle().toImage()'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +110,11 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  What was made last for what Qt's platform has behind this picture, held
+  #  weakly; see 'QPlatformBackingStore._cuteAt'.
+  __platform_side__ = None  # type: Optional[object]
+  #  The Ugly Qt tells by that the window is gone; see '_watchWindow'.
+  __window_watch__ = None  # type: Optional[Ugly]
 
   #  Public Variables
 
@@ -126,6 +141,27 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK13QBackingStore6windowEv')
     from . import QWindow
     return QWindow._cuteAt(address)
+
+  def handle(self) -> QPlatformBackingStore:
+    """
+    Calls Qt's 'QPlatformBackingStore *QBackingStore::handle() const': what
+    the platform of Qt has behind this picture, made now where there is
+    none yet. Written by hand on 2026-12-15: QPlatformBackingStore is an
+    eldritch class, which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbackingstore.html#handle
+
+    Returns
+    -------
+
+    QPlatformBackingStore
+      The cute object standing for what Qt gave back, which holds this one,
+      as the two go together.
+    """
+    #  QPlatformBackingStore *QBackingStore::handle() const
+    address = self.uglySide.call('ritual_cute_backing_store_handle')
+    from . import QPlatformBackingStore
+    return QPlatformBackingStore._cuteAt(address)
 
   def size(self) -> QSize:
     """
@@ -214,20 +250,21 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWindow)
-  @overload(NoneType)
-  def __init__(self, window: Optional[QWindow]) -> None:
+  def __init__(self, window: QWindow) -> None:
     """
     Calls Qt's 'QBackingStore::QBackingStore(QWindow *window)' at once, as
-    C++ does: Qt reads what it is handed as it is now.
+    C++ does: Qt reads what it is handed as it is now. Written by hand on
+    2026-12-15: None is refused, and the window is watched.
 
     Qt's own words: https://doc.qt.io/qt-6/qbackingstore.html#QBackingStore
 
     Parameters
     ----------
 
-    window : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QWindow
+      Passed on as the address of its C++ object. None is refused: Qt reads
+      the window without looking. The QBackingStore does not keep the window
+      alive, as in C++, and refuses every call once it is gone.
     """
     #  QBackingStore::QBackingStore(QWindow *window)
     self._noteCreation(QBackingStore, lambda: Rituals.callFrom(
@@ -235,10 +272,79 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
         self._addressOf(window),
     ))
     self._getUglySide()
+    self._watchWindow()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAt(cls, address: Optional[int]) -> Optional[QBackingStore]:
+    """
+    Gives the cute object standing for the C++ object at an address that a
+    ritual gave back, as 'CuteMixin._cuteAt', and watches its window. Written
+    by hand on 2026-12-15. Qt says nothing when it removes the QBackingStore
+    of a widget, and may have that of another widget at the same address soon
+    after: a cute object whose window is gone does not stand for that one.
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      What the ritual gave back: an address, or None.
+
+    Returns
+    -------
+
+    Optional[QBackingStore]
+      The cute object, or None.
+    """
+    cuteSide = super()._cuteAt(address)
+    if cuteSide is None:
+      return None
+    watch, ugly = cuteSide.__window_watch__, cuteSide.__ugly_side__
+    if watch is not None and watch.isGone() and not ugly.isOwned():
+      cuteSide, watch = cls._cuteAnew(address), None
+    if watch is None:
+      cuteSide._watchWindow()
+    return cuteSide
+
+  def _watchWindow(self) -> None:
+    """
+    Has Qt watch the window, by an Ugly of its own that 'Ugly.at' does not
+    find: the cute QWindow may go before its C++ object does, and this one
+    does not keep it. Written by hand on 2026-12-15.
+    """
+    #  QWindow *QBackingStore::window() const
+    address = self.__ugly_side__.call('ritual_ZNK13QBackingStore6windowEv')
+    if address is None:
+      return
+    watch = Ugly()
+    watch.setInnerAddress(address)
+    watch.watch()
+    self.__window_watch__ = watch
+
+  def _getUglySide(self, **kwargs) -> Any:
+    """
+    Gives the Ugly, as 'CuteMixin._getUglySide', which every call and every
+    use as an argument asks for, once Qt has said that the window is still
+    there. Written by hand on 2026-12-15: nearly every function reads the
+    window, and the QBackingStore of a widget goes with it, so a call after
+    that ended the program.
+
+    Raises
+    ------
+
+    RuntimeError
+      The window is gone.
+    """
+    watch = self.__window_watch__
+    if watch is not None and watch.isGone():
+      info = """The window of this QBackingStore is gone, and Qt reads it in
+      nearly every function: a QBackingStore is made anew for another
+      window."""
+      raise RuntimeError(' '.join(info.split()))
+    return super()._getUglySide(**kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

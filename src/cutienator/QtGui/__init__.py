@@ -78,6 +78,10 @@ __all__ = (
     'QPlatformWindow',
     'QPlatformOffscreenSurface',
     'QPlatformNativeInterface',
+    'QPlatformBackingStore',
+    'QPlatformTextureList',
+    'QPlatformBackingStoreRhiConfig',
+    'QPlatformGraphicsBuffer',
     'QRhiResource',
     'QRhiTexture',
     'QRhiResourceUpdateBatch',
@@ -368,6 +372,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_platform_window import QPlatformWindow
   from ._q_platform_offscreen_surface import QPlatformOffscreenSurface
   from ._q_platform_native_interface import QPlatformNativeInterface
+  from ._q_platform_backing_store import QPlatformBackingStore
+  from ._q_platform_texture_list import QPlatformTextureList
+  from ._q_platform_backing_store_rhi_config import (
+    QPlatformBackingStoreRhiConfig,
+  )
+  from ._q_platform_graphics_buffer import QPlatformGraphicsBuffer
   from ._q_rhi_resource import QRhiResource
   from ._q_rhi_texture import QRhiTexture
   from ._q_rhi_resource_update_batch import QRhiResourceUpdateBatch
@@ -671,6 +681,11 @@ else:
       'QPlatformWindow': '_q_platform_window',
       'QPlatformOffscreenSurface': '_q_platform_offscreen_surface',
       'QPlatformNativeInterface': '_q_platform_native_interface',
+      'QPlatformBackingStore': '_q_platform_backing_store',
+      'QPlatformTextureList': '_q_platform_texture_list',
+      'QPlatformBackingStoreRhiConfig':
+          '_q_platform_backing_store_rhi_config',
+      'QPlatformGraphicsBuffer': '_q_platform_graphics_buffer',
       'QRhiResource': '_q_rhi_resource',
       'QRhiTexture': '_q_rhi_texture',
       'QRhiResourceUpdateBatch': '_q_rhi_resource_update_batch',

@@ -1,0 +1,49 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15: the sigils of the rituals of",
+    "QPlatformTextureList; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_texture_list_meta_object": ["address", "address"],
+    "ritual_cute_platform_texture_list_tr": [
+      "text", "chars", "chars", "int"
+    ],
+    "ritual_cute_platform_texture_list_new": ["address", "address"],
+    "ritual_cute_platform_texture_list_count": ["int", "address"],
+    "ritual_cute_platform_texture_list_is_empty": ["bool", "address"],
+    "ritual_cute_platform_texture_list_texture": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_texture_extra": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_geometry": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_clip_rect": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_source": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_flags": ["int", "address", "int"],
+    "ritual_cute_platform_texture_list_lock": ["nothing", "address", "bool"],
+    "ritual_cute_platform_texture_list_is_locked": ["bool", "address"],
+    "ritual_cute_platform_texture_list_append_texture": [
+      "nothing", "address", "unsigned long long", "address", "address",
+      "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_append_textures": [
+      "nothing", "address", "unsigned long long", "address", "address",
+      "address", "address", "int"
+    ],
+    "ritual_cute_platform_texture_list_clear": ["nothing", "address"],
+    "ritual_cute_platform_texture_list_locked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_take_QPlatformTextureList": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QPlatformTextureList": ["address"]
+  }
+}

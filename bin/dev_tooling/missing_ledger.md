@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 84 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 27 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 88 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 23 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
@@ -137,8 +137,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 21 problems (at about 16:40 on
-2026-12-15 P97 struck, P98 new, and QPlatformOpenGLContext of P95
+In all: 94 gaps in 15 rows, and 21 problems (at about 17:28 on
+2026-12-15 what Qt's platform has behind a QBackingStore,
+QPlatformBackingStore with three classes that come with it, written
+under P95 with 'QBackingStore.handle', no count changed; at about 16:40
+on 2026-12-15 P97 struck, P98 new, and QPlatformOpenGLContext of P95
 deferred on his word; at about 16:10 on
 2026-12-15 Python's bytes taken wherever a QByteArray is, on his word,
 and P97 new; at about 15:32 on
@@ -775,12 +778,17 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QPlatformOpenGLContext"): QPlatformOpenGLContext, what Qt's platform has
   behind an OpenGL context ('QOpenGLContext.handle' and 'shareHandle'). It
   is taken up on his word alone; the other 27 stay as they were.
+  Written 2026-12-15, at about 17:28: QPlatformBackingStore, what Qt's
+  platform has behind a QBackingStore, with 'handle' of QBackingStore,
+  and with it QPlatformTextureList, QPlatformBackingStoreRhiConfig and
+  QPlatformGraphicsBuffer (see the Log). 23 are left beside the deferred
+  one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
   looking at each name found:
   9 of the folder 'qpa', as QPlatformScreen: QPlatformWindow
-  ('QWindow::handle', written), QPlatformBackingStore,
+  ('QWindow::handle', written), QPlatformBackingStore (written),
   QPlatformOffscreenSurface (written),
   QPlatformOpenGLContext (deferred), QPlatformPixmap,
   QPlatformVulkanInstance,
@@ -1355,6 +1363,47 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 17:28, on his word to go on: a program gets at what
+  Qt's platform has behind a QBackingStore, 'store.handle()', as the
+  picture of a window itself, 'store.handle().toImage()'. Written by hand,
+  four classes of QtGui:
+  the eldritch class QPlatformBackingStore, 15 functions, its enumerating
+  class FlushResult and its flags class TextureFlag;
+  QPlatformTextureList, a QObject a program makes, 15 names, the signal
+  'locked' among them: the textures 'rhiFlush' draws over and under the
+  picture;
+  QPlatformBackingStoreRhiConfig, a struct a program makes: by which
+  graphics API;
+  the eldritch class QPlatformGraphicsBuffer, 13 names: the memory of the
+  picture. X11 and macOS alone give one.
+  And 'handle' of QBackingStore. 59 rituals. 11 by_hand lines.
+  Left out: 'surfaceAboutToBeDestroyed', which Qt declares and writes
+  nowhere.
+  Other than in C++: 'toImage' gives a copy, as what Qt gives may read
+  memory the next 'resize' removes. 'toTexture' gives a tuple, and raises
+  RuntimeError with no QRhi, where the program ended 3 of 3 times. A place
+  QPlatformTextureList has nothing at raises IndexError (3 of 3 times).
+  None is refused for every window and for the list (3 of 3 times each).
+  'flush' refuses a window with nothing of the platform behind it, by Qt's
+  source for Wayland and macOS, not run. 'rhiFlush' refuses a texture that
+  was removed or belongs to another QRhi. 'data' of the memory raises
+  where it is not locked.
+  Found on the way and mended, both older: 'QBackingStore(None)' ended the
+  program, and so did the QBackingStore of a widget once the widget was
+  gone, 3 of 3 times each. The first is refused; a QBackingStore has Qt
+  watch its window now, and raises RuntimeError once that is gone.
+  `tests/test_ledger_eldritch_backing_store.py` (22 tests).
+  Checked on his PC, one core: Summon of QtGui OK (331 ritual files, 59
+  rituals more, none fewer); the five ritual files compile for Windows;
+  keep check "same text True" for the five class files; 7,500 rounds leave
+  no memory behind; drawing with two textures on Qt's platform
+  'minimalegl' with the Null backend, which draws nothing; the suite,
+  214 of 214 test files (54 skip something), 7m29s;
+  the five example checks. Not checked: drawing that is seen, as
+  'minimalegl' loses its one OpenGL context as Qt makes the QRhi;
+  'toTexture' giving a texture, and QPlatformGraphicsBuffer, which no
+  platform that runs without a display has; macOS.
 
 - 2026-12-15, at about 16:40, on his word "add the __add__, but defer the
   QPlatformOpenGLContext": P97 struck. 'a + b' of a QByteArray gives a
