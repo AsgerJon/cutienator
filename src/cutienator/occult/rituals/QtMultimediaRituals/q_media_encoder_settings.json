@@ -1,0 +1,69 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_media_encoder_settings_make": ["address"],
+    "ritual_cute_media_encoder_settings_copy": ["address", "address"],
+    "ritual_cute_media_encoder_settings_drop": ["nothing", "address"],
+    "ritual_cute_media_encoder_settings_media_format": [
+      "address", "address"
+    ],
+    "ritual_cute_media_encoder_settings_set_media_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_media_encoder_settings_resolve_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_file_format": ["int", "address"],
+    "ritual_cute_media_encoder_settings_video_codec": ["int", "address"],
+    "ritual_cute_media_encoder_settings_audio_codec": ["int", "address"],
+    "ritual_cute_media_encoder_settings_mime_type": ["address", "address"],
+    "ritual_cute_media_encoder_settings_preferred_suffix": [
+      "text", "address"
+    ],
+    "ritual_cute_media_encoder_settings_encoding_mode": ["int", "address"],
+    "ritual_cute_media_encoder_settings_set_encoding_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_quality": ["int", "address"],
+    "ritual_cute_media_encoder_settings_set_quality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_video_resolution": [
+      "address", "address"
+    ],
+    "ritual_cute_media_encoder_settings_set_video_resolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_media_encoder_settings_video_frame_rate": [
+      "double", "address"
+    ],
+    "ritual_cute_media_encoder_settings_set_video_frame_rate": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_media_encoder_settings_video_bit_rate": ["int", "address"],
+    "ritual_cute_media_encoder_settings_set_video_bit_rate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_audio_bit_rate": ["int", "address"],
+    "ritual_cute_media_encoder_settings_set_audio_bit_rate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_audio_channel_count": [
+      "int", "address"
+    ],
+    "ritual_cute_media_encoder_settings_set_audio_channel_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_audio_sample_rate": [
+      "int", "address"
+    ],
+    "ritual_cute_media_encoder_settings_set_audio_sample_rate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_media_encoder_settings_equal": [
+      "bool", "address", "address"
+    ]
+  }
+}

@@ -126,9 +126,10 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 96 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 15 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 98 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 14 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
+| P113 | fault | A QIODevice handed to Qt is never removed, with all it holds: 'pixmap.save(QBuffer(), "PNG")' | 82 functions | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -141,7 +142,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 25 problems (at about 22:44 on
+In all: 94 gaps in 15 rows, and 26 problems (at about 23:27 on
+2026-12-15 QPlatformMediaRecorder, what Qt has behind a QMediaRecorder,
+written under P95 with 'QMediaRecorder.platformRecoder' and
+QMediaEncoderSettings; P113 found, a QIODevice handed to Qt that is never
+removed: mended for QMediaRecorder, open for 82 functions; at about 22:44 on
 2026-12-15 QPlatformVideoSink, what Qt has behind a QVideoSink, written under
 P95 with 'QVideoSink.platformVideoSink', no count changed; P111 and P112
 found and struck the same hour, a QRhi that was never removed and an object
@@ -829,6 +834,11 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Written 2026-12-15, at about 22:44: QPlatformVideoSink of QtMultimedia,
   what Qt has behind a QVideoSink, with 'platformVideoSink' of QVideoSink
   (see the Log). 15 are left beside the deferred one.
+  Written 2026-12-15, at about 23:27: QPlatformMediaRecorder of QtMultimedia,
+  what Qt has behind a QMediaRecorder, with 'platformRecoder' of
+  QMediaRecorder; and QMediaEncoderSettings of the same header, which its
+  'record' takes and a program can make: it was not among those counted. 14
+  are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -844,7 +854,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
   gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource
   (written),
-  QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder and
+  QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder
+  (written) and
   QPlatformVideoSink (written) of QtMultimedia, QQmlComponentAttached,
   QQmlWebChannelAttached, QQuickCloseEvent (the argument of the signal
   'QQuickWindow::closing'; written), QQuickWebEngineView and
@@ -870,6 +881,19 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P113. Found 2026-12-15, mended for QMediaRecorder, open for the rest. A
+  QIODevice Python made and handed to Qt is never removed, with all it
+  holds: 'pixmap.save(QBuffer(), "PNG")' leaves the picture in memory for
+  good. 82 functions hand one over as an object Qt may keep and remove
+  ('CuteMixin._addressOf'; `tmp/keep/eldritch/recorder/device_users.py`
+  lists them). Tried, 10 of 10 stay: 'save' of QImage and QPixmap,
+  QImageReader (made with one, and 'setDevice'), QImageWriter, QDataStream,
+  QTextStream, QXmlStreamWriter, QMimeDatabase.mimeTypeForData,
+  QMediaPlayer.setSourceDevice (`tmp/keep/eldritch/device/family_case.py`).
+  The cure, by hand: where Qt reads the device for the call alone, it is
+  lent ('_lentAddressOf'); where Qt goes on reading it, it is held by the
+  object reading it ('_keptAddressOf', or as 'setOutputDevice' does). Ask of
+  each whether Qt reads on after that object is gone, as a recording does.
 - P112. Found and struck 2026-12-15, written by hand. 'deleteLater()' on an
   object Qt hands out and goes on using ended the program at Qt's next use
   of it: the QPlatformVideoSink of a QVideoSink, the QPlatformCursor of a
@@ -1570,6 +1594,27 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-15, at about 23:27, on his word to go on: QPlatformMediaRecorder of
+  QtMultimedia, what Qt has behind a QMediaRecorder, by hand, whole: 19
+  functions, given by 'QMediaRecorder.platformRecoder', spelled as Qt spells
+  it; and QMediaEncoderSettings, 26 functions, which 'record' takes. 48
+  rituals. 'record' refuses settings that name no file format, with
+  ValueError: Qt's plugin for FFmpeg ended the program, 3 of 3 times.
+  Found on the way: P113, a QIODevice handed to Qt is never removed. Mended
+  for 'setOutputDevice' of QMediaRecorder and of the new class: the recorder
+  holds it, and while a recording runs the module does, as Qt writes a
+  quarter of it after 'stop' has returned (7 of 28 writes of a Wave file),
+  and as much after the recorder is gone.
+  `tests/test_ledger_eldritch_platform_media_recorder.py` (26 tests). 6
+  by_hand lines.
+  Checked on his PC, one core: Summon of QtMultimedia OK, 48 rituals more,
+  none fewer; keep check "same text True" for the 3 class files; the suite,
+  with the display hidden,
+  224 of 224 test files pass (54 skip something), 7m45s;
+  the five example checks. Not checked: another system than Linux; a picture
+  recorded by the new 'record' (one trial of it reached for the encoder of
+  the graphics card, so the tests record sound alone).
 
 - 2026-12-15, at about 22:44, on his word to go on: QPlatformVideoSink of
   QtMultimedia, what Qt has behind a QVideoSink, by hand, whole: 16 functions

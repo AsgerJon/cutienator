@@ -45,6 +45,8 @@ __all__ = (
     'QImageCapture',
     'QMediaCaptureSession',
     'QMediaRecorder',
+    'QMediaEncoderSettings',
+    'QPlatformMediaRecorder',
     'QScreenCapture',
     'QVideoFrameInput',
     'QWindowCapture',
@@ -85,6 +87,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_image_capture import QImageCapture
   from ._q_media_capture_session import QMediaCaptureSession
   from ._q_media_recorder import QMediaRecorder
+  from ._q_media_encoder_settings import QMediaEncoderSettings
+  from ._q_platform_media_recorder import QPlatformMediaRecorder
   from ._q_screen_capture import QScreenCapture
   from ._q_video_frame_input import QVideoFrameInput
   from ._q_window_capture import QWindowCapture
@@ -127,6 +131,8 @@ else:
       'QImageCapture': '_q_image_capture',
       'QMediaCaptureSession': '_q_media_capture_session',
       'QMediaRecorder': '_q_media_recorder',
+      'QMediaEncoderSettings': '_q_media_encoder_settings',
+      'QPlatformMediaRecorder': '_q_platform_media_recorder',
       'QScreenCapture': '_q_screen_capture',
       'QVideoFrameInput': '_q_video_frame_input',
       'QWindowCapture': '_q_window_capture',

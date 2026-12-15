@@ -4,9 +4,14 @@ QMediaRecorder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are lost,
+#  save 'platformRecoder', '__platform_side__', 'setOutputDevice', 'record',
+#  '_recordInto', '__kept_device__', '__recorded_into__' and
+#  '__record_number__', written by hand on 2026-12-15, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import itertools
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,10 +22,13 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Callable, Dict, Optional
 
   from ..QtCore import QIODevice, QMetaObject, QSize, QUrl
-  from . import QMediaCaptureSession, QMediaFormat, QMediaMetaData
+  from . import (
+    QMediaCaptureSession, QMediaFormat, QMediaMetaData,
+    QPlatformMediaRecorder,
+  )
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,6 +42,10 @@ else:
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
+
+#  A number for each recorder that records into a device, never given twice;
+#  see 'QMediaRecorder._recordInto'.
+__record_numbers__ = itertools.count()
 
 
 class QMediaRecorder(QObject):
@@ -65,6 +77,11 @@ class QMediaRecorder(QObject):
   'audioChannelCountChanged', 'audioSampleRateChanged', 'autoStopChanged'. It
   can be made from Python, in 1 way; see '__init__'.
 
+  Written by hand on 2026-12-15: 'platformRecoder', spelled as Qt spells it,
+  which gives what Qt has behind the recorder, a QPlatformMediaRecorder, an
+  eldritch class; and how 'setOutputDevice' and 'record' hold the device that
+  is written into.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -78,7 +95,7 @@ class QMediaRecorder(QObject):
   What has no ritual
   ------------------
 
-  8 of the 69 functions Qt declares: 6 not a gap; 2 forbidden.
+  7 of the 69 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -223,6 +240,15 @@ class QMediaRecorder(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute object 'platformRecoder' gave last, held weakly; see
+  #  'QPlatformMediaRecorder._cuteOf'.
+  __platform_side__ = None  # type: Optional[object]
+  #  The device 'setOutputDevice' was handed last, which Qt does not hold.
+  __kept_device__ = None  # type: Optional[QIODevice]
+  #  The devices recordings are being written into, each at the number of its
+  #  recorder; see '_recordInto'.
+  __recorded_into__ = dict()  # type: Dict[int, QIODevice]
+  __record_number__ = None  # type: Optional[int]
 
   #  Public Variables
 
@@ -550,6 +576,28 @@ class QMediaRecorder(QObject):
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
 
+  def platformRecoder(self) -> Optional[QPlatformMediaRecorder]:
+    """
+    Calls Qt's 'QPlatformMediaRecorder *QMediaRecorder::platformRecoder()
+    const', spelled as Qt spells it: what Qt has behind this recorder.
+    Written by hand on 2026-12-15: QPlatformMediaRecorder is an eldritch
+    class, which Qt hands out here.
+
+    Qt's own words: none. Qt declares the function in its public header and
+    marks it internal.
+
+    Returns
+    -------
+
+    Optional[QPlatformMediaRecorder]
+      The cute object standing for what Qt gave back. None where Qt found no
+      plugin that records.
+    """
+    #  QPlatformMediaRecorder *QMediaRecorder::platformRecoder() const
+    address = self.uglySide.call('ritual_cute_media_recorder_platform')
+    from . import QPlatformMediaRecorder
+    return QPlatformMediaRecorder._cuteOf(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,13 +637,21 @@ class QMediaRecorder(QObject):
 
     device : Optional[QIODevice]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt does not take it over: a QIODevice Python made lives until
+      another one or None is set, or until the recorder is gone, and in any
+      case until a recording into it has stopped. It is removed then where
+      the program holds it no more.
     """
     #  void QMediaRecorder::setOutputDevice(QIODevice *device)
     self.uglySide.call(
         'ritual_ZN14QMediaRecorder15setOutputDeviceEP9QIODevice',
-        self._addressOf(device),
+        self._lentAddressOf(device),
     )
+    self.__kept_device__ = device
+    if not self.uglySide.isOurs():
+      #  Qt made the recorder, as one of QML: the program need not hold the
+      #  cute one.
+      self.uglySide.keepCuteSide()
 
   @overload(QMediaFormat)
   def setMediaFormat(self, format: QMediaFormat) -> None:
@@ -870,6 +926,43 @@ class QMediaRecorder(QObject):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _recordInto(self, begin: Callable) -> None:
+    """
+    Runs what begins a recording, and has the module hold the device it is
+    written into until 'recorderStateChanged' says it has stopped. Written by
+    hand on 2026-12-15. Qt writes on another thread, goes on after 'stop' has
+    returned, and even after the recorder is gone: the cute recorder alone
+    would let go of the device too early. Where the recorder goes while it
+    records, nothing tells when the last is written, and the device stays.
+
+    Parameters
+    ----------
+
+    begin : Callable
+      Calls the ritual that begins the recording, or goes on with a paused
+      one.
+    """
+    device = self.outputDevice()
+    if device is None:
+      begin()
+      return
+    held = QMediaRecorder.__recorded_into__
+    number = self.__record_number__
+    if number is None:
+      number = next(__record_numbers__)
+      self.__record_number__ = number
+      stopped = QMediaRecorder.RecorderState.StoppedState
+      self.recorderStateChanged.connect(
+          lambda state: held.pop(number, None) if state is stopped else None)
+    #  While a recording runs its own device stays, whichever is set since.
+    held.setdefault(number, device)
+    try:
+      begin()
+    finally:
+      if self.recorderState() is QMediaRecorder.RecorderState.StoppedState:
+        #  Nothing began, as without a session.
+        held.pop(number, None)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -914,7 +1007,8 @@ class QMediaRecorder(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qmediarecorder.html#record
     """
     #  void QMediaRecorder::record()
-    self.uglySide.call('ritual_ZN14QMediaRecorder6recordEv')
+    self._recordInto(lambda: self.uglySide.call(
+        'ritual_ZN14QMediaRecorder6recordEv'))
 
   def pause(self) -> None:
     """

@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtMultimedia/qmediarecorder.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK14QMediaRecorder10metaObjectEv": ["address", "address"],
@@ -129,6 +129,7 @@
     ],
     "ritual_ZN14QMediaRecorder15autoStopChangedEv": ["nothing", "address"],
     "ritual_take_QMediaRecorder": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QMediaRecorder": ["address"]
+    "ritual_method_list_QMediaRecorder": ["address"],
+    "ritual_cute_media_recorder_platform": ["address", "address"]
   }
 }

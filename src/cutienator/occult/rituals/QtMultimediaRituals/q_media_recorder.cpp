@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are lost.
+//  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Edited by hand on 2026-12-15:
+//  ritual_cute_media_recorder_platform added, for
+//  QMediaRecorder.platformRecoder, which gives a QPlatformMediaRecorder, an
+//  eldritch class. Kept as it is when RitualGenerator writes the file again.
 #include <QtMultimedia/qmediarecorder.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -679,4 +682,14 @@ bool ritual_take_QMediaRecorder(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QMediaRecorder() {
   return &QMediaRecorder::staticMetaObject;
+}
+
+//  QPlatformMediaRecorder *QMediaRecorder::platformRecoder() const
+//  Added by hand on 2026-12-15: QPlatformMediaRecorder is an eldritch
+//  class, which Qt hands out here. Its header is not needed for its
+//  address.
+extern "C" Q_DECL_EXPORT
+QPlatformMediaRecorder *ritual_cute_media_recorder_platform(
+    const QMediaRecorder *self) {
+  return self->platformRecoder();
 }

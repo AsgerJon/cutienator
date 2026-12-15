@@ -1,0 +1,48 @@
+{
+  "about": [
+    "Written by hand on 2026-12-15, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_platform_media_recorder_is_location_writable": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_state": ["int", "address"],
+    "ritual_cute_platform_media_recorder_record": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_pause": ["nothing", "address"],
+    "ritual_cute_platform_media_recorder_resume": ["nothing", "address"],
+    "ritual_cute_platform_media_recorder_stop": ["nothing", "address"],
+    "ritual_cute_platform_media_recorder_duration": ["long long", "address"],
+    "ritual_cute_platform_media_recorder_set_meta_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_meta_data": ["address", "address"],
+    "ritual_cute_platform_media_recorder_error": ["int", "address"],
+    "ritual_cute_platform_media_recorder_error_string": ["text", "address"],
+    "ritual_cute_platform_media_recorder_output_location": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_set_output_location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_actual_location": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_clear_actual_location": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_media_recorder_clear_error": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_media_recorder_output_device": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_set_output_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_media_recorder_update_auto_stop": [
+      "nothing", "address"
+    ]
+  }
+}
