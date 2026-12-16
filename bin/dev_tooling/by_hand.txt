@@ -2842,3 +2842,8 @@ QtQml - __init__ EDITED 'qmlRegisterSingletonInstance' and 'qmlRegisterUncreatab
 QtCore CuteSlotObject cute_slot_object EDITED by hand on 2026-12-16 (the ledger's P129, on his word of 17:23): the struct CuteObjectMeta, a QDynamicMetaObjectData of Qt's private 'qobject_p.h', for the properties of classes of Python alone; 'ritual_cute_set_class_properties' takes the method list too
 QtQml PythonTypes _python_types EDITED by hand on 2026-12-16 (the ledger's P129): a class with properties is no longer refused as a singleton or an uncreatable type for its base
 QtCore CuteSlotObject cute_slot_object EDITED by hand on 2026-12-16 (the ledger's P132): connections call nothing of Python once it has ended, 'ritual_cute_end_connections'
+QtWebEngineQuick QQuickWebEngineScriptCollection q_quick_web_engine_script_collection EDITED written by hand on 2026-12-16, whole, class file, ritual file and sigil file (the ledger's P95): an eldritch class, the scripts of a profile or a view of Qt Quick's web engine
+QtWebEngineQuick QQuickWebEngineProfile q_quick_web_engine_profile EDITED 'userScripts' by hand on 2026-12-16 (the ledger's P95), in the class file and the ritual file
+QtWebEngineQuick initialize _initialize_function EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtWebEngineQuick - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P133): the rituals of the functions that belong to no class, with their sigil file
+QtWebEngineQuick - __init__ EDITED 'QQuickWebEngineScriptCollection', 'initialize' and the namespace by hand on 2026-12-16

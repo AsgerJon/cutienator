@@ -205,6 +205,9 @@
     "ritual_take_QQuickWebEngineProfile": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QQuickWebEngineProfile": ["address"]
+    "ritual_method_list_QQuickWebEngineProfile": ["address"],
+    "ritual_ZNK22QQuickWebEngineProfile11userScriptsEv": [
+      "address", "address"
+    ]
   }
 }

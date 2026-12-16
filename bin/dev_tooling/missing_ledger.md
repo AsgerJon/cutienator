@@ -126,11 +126,12 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 108 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 9 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 109 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 8 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
+| P133 | gap | Functions in Qt's namespaces that P125 did not count, as 'Qt::endl' and 'QtWebView::initialize'; and the package QtTest | 35 and a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
@@ -145,7 +146,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 29 problems (at about 18:15 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 19:02 on
+2026-12-16
+QQuickWebEngineScriptCollection, the scripts of Qt Quick's web engine,
+written under P95 with 'QQuickWebEngineProfile.userScripts', no count
+changed; P133 new, functions of Qt's namespaces; at about 18:15 on
 2026-12-16
 P129 struck, properties on every class of Qt; P131 new, what was found beside
 it; at about 10:47 on
@@ -905,6 +910,10 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QQmlComponent.qmlAttachedProperties',
   'QQmlWebChannel.qmlAttachedProperties' and
   'QQmlWebChannel.registeredObjects'. 9 are left beside the deferred one.
+  Written 2026-12-16, at about 19:02: QQuickWebEngineScriptCollection of
+  QtWebEngineQuick, the scripts a profile or a view of Qt Quick's web engine
+  runs in its pages, with 'QQuickWebEngineProfile.userScripts'. 8 are left
+  beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -927,7 +936,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QQmlWebChannelAttached (both written), QQuickCloseEvent (the argument of
   the signal
   'QQuickWindow::closing'; written), QQuickWebEngineView and
-  QQuickWebEngineScriptCollection, QTestTable, QWaylandIntegration;
+  QQuickWebEngineScriptCollection (written), QTestTable,
+  QWaylandIntegration;
   2 Qt writes as it is built: QVulkanFunctions and
   QVulkanDeviceFunctions, which 'QVulkanInstance.functions' and
   'deviceFunctions' give as an address.
@@ -963,6 +973,21 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
+- P133. Found 2026-12-16, open, older than the ledger: P125 took the
+  functions of no class of five packages and, of the namespaces, those of
+  'Qt' alone. Found by what the Qt libraries of his PC export in a namespace
+  a public header declares (`tmp/keep/eldritch/scripts/spaces.py`), with no
+  ritual: 'QtWebEngineQuick::initialize', written the same day;
+  24 for a QTextStream, as 'Qt::endl' and 'Qt::hex' ('stream << Qt.endl');
+  'QPasswordDigestor::deriveKeyPbkdf1' and 'deriveKeyPbkdf2' of QtNetwork;
+  'QtWebView::initialize'; 'QQuickOpenGLUtils::resetOpenGLState';
+  'QAudio::convertVolume'; 'QWebEngineGlobalSettings::setDnsMode', with the
+  struct it takes; 'Qt::codecForHtml' and 4 of QBinaryJson, of QtCore5Compat.
+  And QtTest: cutienator has no such package. PySide6 has one, with 'QTest',
+  by which a program presses keys and clicks in its own tests; QTestTable of
+  P95 is in it. Left out, as they help C++ alone: 'QtPrivate',
+  'QtSharedPointer', 'QQmlPrivate'. Not looked at: functions written in a
+  header alone, and the packages his PC has not.
 - P132. Found and struck 2026-12-16, by hand, older: a program whose object
   was made before the application and still held at its end could crash
   there. Qt removes such an object after Python is gone, and ending its
@@ -1946,6 +1971,25 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 19:02, on his word to go on:
+  QQuickWebEngineScriptCollection (7 functions, a signal, 9 rituals), an
+  eldritch class of P95, with 'QQuickWebEngineProfile.userScripts', by hand,
+  on Qt's public functions alone: what its meta-object names is called by its
+  name, and no private header is read. With it
+  'QtWebEngineQuick.initialize', and P133, what was not counted beside it.
+  `tests/test_ledger_eldritch_web_scripts.py` (13 tests).
+  Found by the trials, Qt's own: a view skips its own scripts in some pages,
+  in QML alone too, 45 of 144; a profile's ran in each of 144. The docstring
+  says it.
+  Checked on his PC, one core, with the display hidden: a script in a page of
+  a view of QML; the profile, the view or the engine gone first; a profile
+  QML made; memory over 12000 rounds; the new tests 25 times, with freed
+  memory spoiled; the Summon of QtWebEngineQuick, nothing left out; the
+  suite,
+  238 of 238 test files pass (55 skip something), 9m07s;
+  the five example checks. Not checked: another system than Linux, and a
+  page from the network.
 
 - 2026-12-16, at about 18:15, on his word "Please implement
   QDynamicMetaObjectData": P129 struck, see its entry; P131 new; P132 found

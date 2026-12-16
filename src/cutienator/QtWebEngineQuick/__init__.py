@@ -8,6 +8,9 @@ it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Qt's namespace 'QtWebEngineQuick' is this package: its one function,
+'initialize', which belongs to no class, is brought in the same way.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -19,24 +22,32 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QQuickWebEngineDownloadRequest',
     'QQuickWebEngineProfile',
+    'QQuickWebEngineScriptCollection',
+    'initialize',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
+  from ._initialize_function import initialize
   from ._q_quick_web_engine_download_request import (
       QQuickWebEngineDownloadRequest)
   from ._q_quick_web_engine_profile import QQuickWebEngineProfile
+  from ._q_quick_web_engine_script_collection import (
+      QQuickWebEngineScriptCollection)
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
-  __qt_space__ = ''
+  __qt_space__ = 'QtWebEngineQuick'
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
   __class_files__ = {
       'QQuickWebEngineDownloadRequest':
           '_q_quick_web_engine_download_request',
       'QQuickWebEngineProfile': '_q_quick_web_engine_profile',
+      'QQuickWebEngineScriptCollection':
+          '_q_quick_web_engine_script_collection',
+      'initialize': '_initialize_function',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

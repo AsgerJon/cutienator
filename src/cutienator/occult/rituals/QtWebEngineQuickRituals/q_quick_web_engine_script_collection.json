@@ -1,0 +1,28 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_quick_web_scripts_contains": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_quick_web_scripts_find": ["address", "address", "text"],
+    "ritual_cute_quick_web_scripts_collection": ["address", "address"],
+    "ritual_cute_quick_web_scripts_set_collection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_web_scripts_insert": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_web_scripts_insert_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_web_scripts_remove": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_quick_web_scripts_clear": ["nothing", "address"],
+    "ritual_cute_quick_web_scripts_collection_changed": [
+      "nothing", "address"
+    ]
+  }
+}

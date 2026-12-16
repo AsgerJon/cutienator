@@ -5,7 +5,8 @@ QQuickWebEngineProfile binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineQuick/qquickwebengineprofile.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'userScripts', written by hand on 2026-12-16 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtWebEngineCore import QWebEngineUrlRequestInterceptor
   from ..QtWebEngineCore import QWebEngineUrlSchemeHandler
   from . import QQuickWebEngineDownloadRequest
+  from . import QQuickWebEngineScriptCollection
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -57,7 +59,7 @@ class QQuickWebEngineProfile(QObject):
   -----------
 
   Every function of Qt's QQuickWebEngineProfile that has a ritual and that
-  Python can call so far, 64 names in all: 'metaObject', 'tr', 'storageName',
+  Python can call so far, 65 names in all: 'metaObject', 'tr', 'storageName',
   'setStorageName', 'isOffTheRecord', 'setOffTheRecord',
   'persistentStoragePath', 'setPersistentStoragePath', 'cachePath',
   'setCachePath', 'httpUserAgent', 'setHttpUserAgent', 'httpCacheType',
@@ -80,8 +82,8 @@ class QQuickWebEngineProfile(QObject):
   'spellCheckLanguagesChanged', 'spellCheckEnabledChanged',
   'downloadPathChanged', 'pushServiceEnabledChanged',
   'clearHttpCacheCompleted', 'persistentPermissionsPolicyChanged',
-  'downloadRequested', 'downloadFinished', 'presentNotification'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'downloadRequested', 'downloadFinished', 'presentNotification',
+  'userScripts'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,7 +98,7 @@ class QQuickWebEngineProfile(QObject):
   What has no ritual
   ------------------
 
-  7 of the 76 functions Qt declares: 7 not a gap.
+  6 of the 76 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -557,6 +559,32 @@ class QQuickWebEngineProfile(QObject):
     return self.uglySide.call(
         'ritual_ZNK22QQuickWebEngineProfile19isSpellCheckEnabledEv',
     )
+
+  def userScripts(self) -> Optional[QQuickWebEngineScriptCollection]:
+    """
+    Calls Qt's 'QQuickWebEngineScriptCollection
+    *QQuickWebEngineProfile::userScripts() const': the scripts the profile
+    runs in each page it loads. Written by hand on 2026-12-16:
+    QQuickWebEngineScriptCollection is an eldritch class, which Qt hands out
+    here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineprofile.html#userScripts-prop
+
+    Returns
+    -------
+
+    Optional[QQuickWebEngineScriptCollection]
+      The cute object standing for what Qt gave back, the same each time. Qt
+      removes it together with the profile. None when Qt gave back no object.
+    """
+    #  QQuickWebEngineScriptCollection *QQuickWebEngineProfile::userScripts()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK22QQuickWebEngineProfile11userScriptsEv',
+    )
+    from . import QQuickWebEngineScriptCollection
+    return QQuickWebEngineScriptCollection._cuteAt(address)
 
   def downloadPath(self) -> str:
     """

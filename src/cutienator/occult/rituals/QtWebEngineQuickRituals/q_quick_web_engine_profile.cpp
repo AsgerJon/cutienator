@@ -792,3 +792,11 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QQuickWebEngineProfile() {
   return &QQuickWebEngineProfile::staticMetaObject;
 }
+
+//  QQuickWebEngineScriptCollection *QQuickWebEngineProfile::userScripts()
+//      const, by hand on 2026-12-16
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineScriptCollection *ritual_ZNK22QQuickWebEngineProfile11userScriptsEv(
+    const QQuickWebEngineProfile *self) {
+  return self->userScripts();
+}
