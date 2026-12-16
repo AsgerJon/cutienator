@@ -1995,8 +1995,11 @@ class Signal(Object):
         info = infoSpec % type(cuteObject).__name__
         raise RuntimeError(' '.join(info.split()))
       address = cuteObject._addressAs('QObject')
+      #  Of a class with properties alone no method is ever called.
       if not Rituals.callFrom(
-          'QtCore', 'ritual_cute_set_class_meta', address, held[0]):
+          'QtCore', 'ritual_cute_set_class_meta', address, held[0]) and (
+              declared or Slot.findForms(type(cuteObject))
+              or not Property.isListed(held[0])):
         infoSpec = """The signals and slots of '%s' cannot be given to its
         C++ object: it is no Cute++ object."""
         info = infoSpec % type(cuteObject).__name__
@@ -2134,12 +2137,14 @@ class Signal(Object):
 
   @classmethod
   def endCalls(cls) -> None:
-    """Python ends: Qt calls no slot and asks for no property of a
-    program any more. Set to run after everything else of Python's end;
-    see 'CuteMixin._createUglySide'."""
+    """Python ends: Qt calls no slot and no function connected to a
+    signal, and asks for no property of a program any more. Set to run
+    after everything else of Python's end; see
+    'CuteMixin._createUglySide'."""
     for ritualName in ('ritual_cute_set_slot_call',
                        'ritual_cute_set_property_call'):
       Rituals.callFrom('QtCore', ritualName, None)
+    Rituals.callFrom('QtCore', 'ritual_cute_end_connections')
 
   @classmethod
   def _callClassSlot(cls, address: int, meta: int, place: int,

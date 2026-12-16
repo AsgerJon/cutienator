@@ -21,9 +21,10 @@
     "ritual_cute_meta_of": ["address", "address"],
     "ritual_cute_method_offset": ["int", "address"],
     "ritual_cute_set_class_meta": ["bool", "address", "address"],
-    "ritual_cute_set_class_properties": ["bool", "address"],
+    "ritual_cute_set_class_properties": ["bool", "address", "address"],
     "ritual_cute_emit": ["nothing", "address", "int", "address"],
     "ritual_cute_value_free": ["nothing", "address", "int"],
-    "ritual_cute_connection_made": ["bool", "address"]
+    "ritual_cute_connection_made": ["bool", "address"],
+    "ritual_cute_end_connections": ["nothing"]
   }
 }

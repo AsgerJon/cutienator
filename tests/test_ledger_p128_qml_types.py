@@ -402,32 +402,21 @@ class TestLedgerP128QmlTypes(BaseTest):
           type(QObject)('Own', (QObject,), {
               'bad': Property(given, lambda self: '')})
 
-  def test_classes_qt_is_not_told_of(self) -> None:
-    """A class built on one no type of QML is built on keeps its property
-    to itself, and D-Bus, as before."""
-    from cutienator.QtCore import QThread
-
-    class Own(QThread):
-      """Built on such a one."""
-      size = Property(int, lambda self: 3)
-    own = Own()
-    self.assertEqual(own.metaObject().indexOfProperty('size'), -1)
-    self.assertEqual(own.size, 3)
-
-  def test_an_older_target_file(self) -> None:
-    """An object whose C++ side does not answer for properties says so."""
+  def test_an_object_with_no_place(self) -> None:
+    """An object Qt lets no properties of a program be given to says
+    so."""
     from cutienator.occult import Rituals
     callFrom = Rituals.callFrom
 
-    def older(part: str, name: str, *args: Any) -> Any:
-      """As a target file made before."""
+    def refusing(part: str, name: str, *args: Any) -> Any:
+      """As for an object Qt tells the properties of itself."""
       if name == 'ritual_cute_set_class_properties':
         return False
       return callFrom(part, name, *args)
-    with mock.patch.object(Rituals, 'callFrom', older):
+    with mock.patch.object(Rituals, 'callFrom', refusing):
       with self.assertRaises(RuntimeError) as caught:
         self.Page()
-    self.assertIn('summoned again', str(caught.exception))
+    self.assertIn('Qt tells itself', str(caught.exception))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  TYPES OF QML # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -814,11 +803,9 @@ class TestLedgerP128QmlTypes(BaseTest):
     from cutienator.QtCore import QTimer
     from cutienator.QtQml import qmlRegisterSingletonInstance
     from cutienator.QtQml import qmlRegisterSingletonType, qmlRegisterType
-    from cutienator.QtQml import qmlRegisterUncreatableType
 
     class Far(QThread):
-      """On a class no type of QML is built on."""
-      size = Property(int, lambda self: 3)
+      """On a class QML makes no object of."""
 
     class Open(QAbstractListModel):
       """With abstract methods."""
@@ -832,8 +819,6 @@ class TestLedgerP128QmlTypes(BaseTest):
         (lambda: qmlRegisterType(int, name, 1, 0, 'Int'), TypeException),
         (lambda: qmlRegisterType(QTimer, name, 1, 0, 'Beat'), TypeError),
         (lambda: qmlRegisterType(Far, name, 1, 0, 'Far'),
-         NotImplementedError),
-        (lambda: qmlRegisterUncreatableType(Far, name, 1, 0, 'Far', 'no'),
          NotImplementedError),
         (lambda: qmlRegisterType(Open, name, 1, 0, 'Open'),
          MissingImplementation),
@@ -860,16 +845,19 @@ class TestLedgerP128QmlTypes(BaseTest):
 
     class Far(QThread):
       """On a class QML makes no object of."""
+      size = Property(int, lambda self: 3)
     qmlRegisterUncreatableType(Far, module, 1, 0, 'Far', 'No.')
     self.assertIn('Ask.', self._errorOf('Page {}', module))
     page, far = self.Page(), Far()
     made = self._make('''QtObject { property Page p: page
-      property Far f: far; property string seen: p.title }''', module,
+      property Far f: far; property string seen: p.title
+      property int size: f.size }''', module,
                       page=page, far=far)
     page.title = 'given'
     self.assertEqual(made.property('seen').value(), 'given')
     self.assertIs(made.property('p').value(), page)
     self.assertIs(made.property('f').value(), far)
+    self.assertEqual(made.property('size').value(), 3)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SINGLETONS # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

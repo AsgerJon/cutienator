@@ -1,4 +1,4 @@
-"""Property is a property of Python with a type, which Qt, QML and D-Bus
+"""Property is a Field of worktoy with a type, which Qt, QML and D-Bus
 know."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -9,7 +9,10 @@ import inspect
 import weakref
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.utilities import maybe
 from worktoy.waitaminute import TypeException
+from worktoy.waitaminute.desc import ProtectedError, ReadOnlyError
 
 from ..occult import Rituals
 from ._bytes_like import BytesLike
@@ -19,11 +22,33 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 
-class Property(property):
+class Property(Field):
   """
-  A property of Python with a type, as PySide6 writes one: a property
-  of Qt, as 'Q_PROPERTY' of C++ declares one. QML reads and writes it,
-  and an object put on D-Bus offers it to other programs:
+  A 'Field' of worktoy with a type: a property of Qt, as 'Q_PROPERTY' of
+  C++ declares one. QML reads and writes it, and an object put on D-Bus
+  offers it to other programs.
+
+  It is written as a Field is, the getter and the setter found by their
+  names in the class of the object:
+
+    class Dial(QWidget):
+      angleChanged = Signal()
+      angle = Property(float, notify=angleChanged)
+
+      @angle.GET
+      def _getAngle(self) -> float:
+        return self.__angle_value__
+
+      @angle.SET
+      def _setAngle(self, angle: float) -> None:
+        self.__angle_value__ = angle
+        self.angleChanged.emit()
+
+  and has what a Field has: 'preGet', 'onGet', 'preSet', 'onSet',
+  'DELETE' and the others, run whoever reads or sets it, Qt and QML too.
+  A class built on 'Dial' that writes '_getAngle' anew has its own asked.
+
+  Or it is written as PySide6 has it:
 
     class Player(QObject):
 
@@ -39,9 +64,11 @@ class Property(property):
       def Volume(self, value: float) -> None:
         self.volume = value
 
-  or 'Volume = Property(float, getVolume, setVolume)'. '@Property' bare
-  takes the type of the getter's return hint. In Python it is a plain
-  property: 'player.Volume'.
+  or 'Volume = Property(float, getVolume, setVolume)'. The functions
+  given so are called themselves, whatever a class built on 'Player'
+  has by their names. '@Property' bare takes the type of the getter's
+  return hint, and 'Property()' that of the one 'GET' marks. In Python
+  each is read and set as any attribute: 'player.Volume'.
 
   In QML, where the object is handed over by 'setContextProperty' or its
   class is a type of QML by 'qmlRegisterType':
@@ -66,7 +93,8 @@ class Property(property):
   --------------
 
   - With a setter, other programs may set it; without, it is read
-    only, as D-Bus says.
+    only, as D-Bus says, and setting it raises worktoy's ReadOnlyError,
+    an AttributeError.
   - Each time it changes, the objects watching are told, so an object
     on D-Bus sends 'PropertiesChanged', as D-Bus standards as MPRIS
     ask: clients see the new value at once. With 'notify', a change is
@@ -77,15 +105,14 @@ class Property(property):
     anything else raises worktoy's TypeException.
   - A type no property takes raises TypeError where the object is put
     on D-Bus; see 'DBusTypes'.
-  - Qt knows the property in a class built on one a type of QML may be
-    built on: QObject, QTimer, QAbstractItemModel, QAbstractListModel,
-    QAbstractTableModel, QSortFilterProxyModel, QIdentityProxyModel,
-    QQuickItem, QQuickPaintedItem, QQuickRhiItem,
-    QQuickFramebufferObject, QQuickWindow and QCanvasPainterItem. There
-    'QObject.property' and 'setProperty' of its name come to its getter
-    and setter. In a class built on another, as QWidget, Qt does not
-    know it: QML reads 'undefined', and 'setProperty' of its name sets a
-    property of Qt apart from it.
+  - Qt knows the property in every class built on QObject, and whatever
+    goes by the name of a property finds it: 'QObject.property' and
+    'setProperty', 'QPropertyAnimation(dial, b'angle')', a style sheet's
+    'qproperty-angle', 'QState.assignProperty'. Each comes to the getter
+    and the setter.
+  - Only in a class built on QQmlPropertyMap or QDBusInterface does it
+    stay with Python and D-Bus: each object of those tells Qt itself
+    what properties it has.
   - The types Qt is told of are those of a signal or slot of a program;
     see 'Slot'. Another, or none, raises TypeError with the class.
   - What the getter or setter raises while QML asks is raised where
@@ -100,12 +127,20 @@ class Property(property):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Private Variables
-  #  The type, the name the property is set at in its class, and what
-  #  watches each object, by the identity of the object, let go of when
-  #  the object goes.
+  #  The type, and what watches each object, by the identity of the
+  #  object, let go of when the object goes.
   __property_type__ = None
-  __property_name__ = None
   __property_watchers__ = None
+  #  The functions given as PySide6 has them, '@angle.setter' and its
+  #  like: they bear the name of the property itself, at which the class
+  #  has the property, so they are held and never looked up.
+  fget = None  # type: Optional[Callable]
+  fset = None  # type: Optional[Callable]
+  fdel = None  # type: Optional[Callable]
+  #  The text 'doc' was given; without one it is that of the getter.
+  __written_doc__ = None  # type: Optional[str]
+  #  The getter 'GET' marked, for its return hint and its text alone.
+  __marked_getter__ = None  # type: Optional[Callable]
   #  The signal telling of each change, or None; and the connection made
   #  to it for each object watched, by its identity.
   __property_notify__ = None
@@ -123,6 +158,10 @@ class Property(property):
   #  The lists of classes with a property, their own or of a class they are
   #  built on.
   __property_lists__ = set()  # type: Set[int]
+  #  The classes of Qt whose objects each tell Qt themselves what they
+  #  have, as what was put into a QQmlPropertyMap or what another program
+  #  offers: a method list of a class of a program would hide that.
+  __telling_classes__ = ('QQmlPropertyMap', 'QDBusInterface')
   #  What C++ calls for a property, made as the first one is known.
   __property_function__ = None
 
@@ -162,7 +201,12 @@ class Property(property):
         and getattr(type_, '__origin__', None) is None:
       #  '@Property' bare over the getter.
       type_, fget = None, type_
-    property.__init__(self, fget, fset, fdel, doc)
+    Field.__init__(self)
+    self.fget, self.fset, self.fdel = fget, fset, fdel
+    self.__written_doc__ = doc
+    self.__doc__ = doc
+    if doc is None and fget is not None:
+      self.__doc__ = fget.__doc__
     self.__property_type__ = type_
     self.__property_notify__ = notify
     self.__property_reset__ = freset
@@ -180,16 +224,78 @@ class Property(property):
     """'@Property(str)' over the getter: a property of that type."""
     return self._again(fget, self.fset, self.fdel)
 
-  def __set_name__(self, owner: type, name: str) -> None:
-    """Notes the name the property is set at."""
-    self.__property_name__ = name
+  def GET(self, callMeMaybe: Callable) -> Callable:
+    """'@angle.GET' over the getter, as of every Field; its return hint
+    is the type of the property where none is written."""
+    _, getter = self._peelCallback(callMeMaybe)
+    self.__marked_getter__ = getter
+    if self.__doc__ is None:
+      self.__doc__ = getter.__doc__
+    return Field.GET(self, callMeMaybe)
 
-  def __set__(self, instance: Any, value: Any) -> None:
-    """Sets the value through the setter, then tells what watches the
+  def __instance_get__(self, instance: Any, owner: type,
+                       **kwargs: Any) -> Any:
+    """The value: what the getter held gives, else what the one 'GET'
+    marked does."""
+    if self.fget is None:
+      return Field.__instance_get__(self, instance, owner, **kwargs)
+    if not kwargs.get('_deleting', False):
+      return self.fget(instance)
+    #  Looked at before the value is deleted; none is no fault there.
+    try:
+      return self.fget(instance)
+    except Exception:
+      return None
+
+  def __instance_set__(self, instance: Any, value: Any,
+                       **kwargs: Any) -> None:
+    """Sets the value through the setter held, and each 'SET' marked.
+
+    Raises
+    ------
+
+    ReadOnlyError
+      There is neither.
+    """
+    if not self.isWritable():
+      raise ReadOnlyError(instance, self, value)
+    if self.fset is not None:
+      self.fset(instance, value)
+    if self._getSetterKeys():
+      Field.__instance_set__(self, instance, value, **kwargs)
+
+  def __instance_delete__(self, instance: Any, old: Any = None,
+                          **kwargs: Any) -> None:
+    """Deletes the value through the deleter held, and each 'DELETE'
+    marked.
+
+    Raises
+    ------
+
+    ProtectedError
+      There is neither.
+    """
+    if self.fdel is None and not self._getDeleterKeys():
+      raise ProtectedError(instance, self, old)
+    if self.fdel is not None:
+      self.fdel(instance)
+    if self._getDeleterKeys():
+      Field.__instance_delete__(self, instance, old, **kwargs)
+
+  def hookOnSet(self, instance: Any, value: Any, **kwargs: Any) -> None:
+    """After each setting: what 'onSet' marked, then what watches the
     object, when no signal tells of its changes."""
-    property.__set__(self, instance, value)
+    Field.hookOnSet(self, instance, value, **kwargs)
     if self.__property_notify__ is None:
       self._tellWatchers(instance)
+
+  def clone(self) -> Property:
+    """A copy to stand in another class, as of every Field; nothing
+    watches it yet."""
+    made = Field.clone(self)
+    made.__property_watchers__ = dict()
+    made.__notify_links__ = dict()
+    return made
 
   def getter(self, fget: Callable) -> Property:
     """A copy with another getter, the type kept."""
@@ -210,8 +316,8 @@ class Property(property):
   def getPropertyName(self) -> str:
     """Gives the name the property is set at in its class, or that of
     its getter."""
-    if self.__property_name__ is not None:
-      return self.__property_name__
+    if self.__field_name__ is not None:
+      return self.__field_name__
     return getattr(self.fget, '__name__', '')
 
   def getPropertyType(self, owner: Optional[type] = None) -> Any:
@@ -227,15 +333,16 @@ class Property(property):
     """
     if self.__property_type__ is not None:
       return self.__property_type__
-    hint = Slot.readSignature(self.fget).return_annotation \
-        if self.fget is not None else inspect.Signature.empty
+    getter = maybe(self.fget, self.__marked_getter__)
+    hint = Slot.readSignature(getter).return_annotation \
+        if getter is not None else inspect.Signature.empty
     if hint is inspect.Signature.empty:
       infoSpec = """The property '%s' has no type: write it,
       '@Property(str)', or hint what its getter gives back."""
       raise TypeError(' '.join((infoSpec % self.getPropertyName()).split()))
     text = Slot.hintText(hint)
     if text is not None:
-      space = dict(getattr(self.fget, '__globals__', {}))
+      space = dict(getattr(getter, '__globals__', {}))
       if owner is not None:
         space.setdefault(owner.__name__, owner)
       try:
@@ -251,9 +358,13 @@ class Property(property):
     """Gives the signal telling of each change, or None."""
     return self.__property_notify__
 
+  def isReadable(self) -> bool:
+    """Says whether the property has a getter."""
+    return self.fget is not None or self.__get_key__ is not None
+
   def isWritable(self) -> bool:
     """Says whether the property has a setter."""
-    return self.fset is not None
+    return self.fset is not None or bool(self._getSetterKeys())
 
   def getReset(self) -> Optional[Callable]:
     """Gives the function setting the property back, or None."""
@@ -291,14 +402,13 @@ class Property(property):
 
   def _again(self, fget: Optional[Callable], fset: Optional[Callable],
              fdel: Optional[Callable]) -> Property:
-    """A copy with these functions and all else that is said of it."""
-    words = self.__property_words__
-    return Property(self.__property_type__, fget, fset, fdel,
-                    self.__doc__, self.__property_notify__,
-                    freset=self.__property_reset__, constant='c' in words,
-                    final='f' in words, user='u' in words,
-                    designable='d' in words, scriptable='s' in words,
-                    stored='t' in words)
+    """A copy with these functions and all else that is said of it, what
+    'GET', 'SET' and the hooks marked too."""
+    made = self.clone()
+    made.fget, made.fset, made.fdel = fget, fset, fdel
+    if fget is not None:
+      made.__doc__ = maybe(made.__written_doc__, fget.__doc__)
+    return made
 
   def _tellWatchers(self, instance: Any) -> None:
     """Tells each watcher of the object the property changed."""
@@ -341,12 +451,12 @@ class Property(property):
   @staticmethod
   def findKnown(objectClass: type) -> Dict[str, Property]:
     """Gives the properties of a class Qt is told of, by name: all of
-    them where a type of QML may be built on the cute class it is built
-    on, as the Cute++ class of that one answers for properties, and none
-    where it may not; see 'CuteMixin._findPlacing'."""
+    them, and none in a class built on one of '__telling_classes__'."""
     found = Property.findProperties(objectClass)
-    if found and objectClass._findPlacing() is None:
-      return {}
+    for holder in objectClass.__mro__ if found else ():
+      if vars(holder).get(
+          '__qt_class__', None) in Property.__telling_classes__:
+        return {}
     return found
 
   def writeLine(self, objectClass: type, signals: Dict[str, int]) -> str:
@@ -365,8 +475,8 @@ class Property(property):
     name = self.getPropertyName()
     typeName = Signal._typeNameOf(self.getPropertyType(objectClass))
     words = ''.join(letter for letter, there in (
-        ('r', self.fget), ('w', self.fset), ('e', self.__property_reset__))
-                    if there is not None)
+        ('r', self.isReadable()), ('w', self.isWritable()),
+        ('e', self.__property_reset__ is not None)) if there)
     notify = ''
     if self.__property_notify__ is not None:
       notify = self.__property_notify__.getFieldName()
@@ -428,6 +538,12 @@ class Property(property):
           held.getPropertyName(), held, given, typeId, None]
 
   @classmethod
+  def isListed(cls, meta: int) -> bool:
+    """Says whether an extra method list has properties, its own or of
+    one it is built on."""
+    return meta in cls.__property_lists__
+
+  @classmethod
   def settleObject(cls, cuteObject: Any, meta: int) -> None:
     """
     Has the C++ object of a QObject answer for the properties of its
@@ -437,15 +553,16 @@ class Property(property):
     ------
 
     RuntimeError
-      The target file of its package is older than the properties.
+      Qt tells what that very object has itself, so it has no place for
+      properties of a program.
     """
-    if meta not in cls.__property_lists__:
+    if not cls.isListed(meta):
       return
     if not Rituals.callFrom(
         'QtCore', 'ritual_cute_set_class_properties',
-        cuteObject._addressAs('QObject')):
+        cuteObject._addressAs('QObject'), meta):
       infoSpec = """The properties of '%s' cannot be given to its C++
-      object: the target file of its package has to be summoned again."""
+      object: Qt tells itself which properties that object has."""
       info = infoSpec % type(cuteObject).__name__
       raise RuntimeError(' '.join(info.split()))
 

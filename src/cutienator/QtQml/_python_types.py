@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import TypeException
 from worktoy.waitaminute.meta import MissingImplementation
 
-from ..cute import CuteMixin, Property, Signal
+from ..cute import CuteMixin, Signal
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -98,7 +98,7 @@ class PythonTypes:
     if reason is None:
       placing = type_._findPlacing()
       if placing is None:
-        cls._refuseBase(type_, 'QML can make no object of')
+        cls._refuseBase(type_)
       missing = type.__getattribute__(type_, '__missing_implementations__')
       if missing:
         raise MissingImplementation(type_, *missing)
@@ -209,18 +209,18 @@ class PythonTypes:
     return number
 
   @staticmethod
-  def _refuseBase(type_: type, what: str) -> None:
-    """Says that a class is built on one a type of QML cannot be built on
-    yet."""
+  def _refuseBase(type_: type) -> None:
+    """Says that a class is built on one QML can make no object of yet."""
     for holder in type_.__mro__:
       if '__qt_class__' in vars(holder):
         break
-    infoSpec = """%s '%s' yet, as it is built on %s. A type of QML is built
-    on one of these: QObject, QTimer, QAbstractItemModel,
+    infoSpec = """QML can make no object of '%s' yet, as it is built on %s.
+    A class QML makes objects of is built on one of these: QObject, QTimer,
+    QAbstractItemModel,
     QAbstractListModel, QAbstractTableModel, QSortFilterProxyModel,
     QIdentityProxyModel, QQuickItem, QQuickPaintedItem, QQuickRhiItem,
     QQuickFramebufferObject, QQuickWindow, QCanvasPainterItem."""
-    info = infoSpec % (what, type_.__name__, holder.__name__)
+    info = infoSpec % (type_.__name__, holder.__name__)
     raise NotImplementedError(' '.join(info.split()))
 
   @classmethod
@@ -237,10 +237,6 @@ class PythonTypes:
 
     TypeError
       It is Qt's own.
-
-    NotImplementedError
-      It has properties, and is built on a class of Qt whose C++ objects
-      do not answer for them yet.
     """
     if not isinstance(type_, type) or not Signal._isQObjectClass(type_):
       raise TypeException('type_', type_, type)
@@ -249,8 +245,6 @@ class PythonTypes:
       built on it: 'class Own(%s)'."""
       info = infoSpec % (type_.__name__, type_.__name__)
       raise TypeError(' '.join(info.split()))
-    if type_._findPlacing() is None and Property.findProperties(type_):
-      cls._refuseBase(type_, 'QML cannot see the properties of')
     return Signal._findClassList(type_, address)[0]
 
   @classmethod

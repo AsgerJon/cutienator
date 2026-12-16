@@ -23,7 +23,9 @@
 //  QMetaObjectBuilder, which Qt keeps in a private header: Qt has no
 //  public way to make a method list while a program runs (his word of
 //  2026-12-08: Signal/Slot may use Qt's private parts where nothing
-//  public does it).
+//  public does it). So is the struct QDynamicMetaObjectData, for the
+//  properties of classes of Python and nothing else (his word of
+//  2026-12-16, 17:23: "Please implement QDynamicMetaObjectData").
 #include <QtCore/qglobal.h>
 #include <QtCore/qobject.h>
 #include <QtCore/qobjectdefs.h>
@@ -34,18 +36,25 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/private/qmetaobjectbuilder_p.h>
+#include <QtCore/private/qobject_p.h>
 #include <QtCore/qhash.h>
 #include <array>
 #include <atomic>
 #include <cstddef>
 #include <cstdlib>
 #include <memory>
+#include <mutex>
 #include <utility>
 
 //  The function Python gives for a call: the key, and Qt's arguments.
 typedef void (*CuteSlotCall)(void *key, void **args);
 //  The function Python gives for the end of a connection: the key.
 typedef void (*CuteSlotDrop)(void *key);
+
+//  Whether Python has ended: its functions are gone then, and Qt still
+//  removes objects, with their connections, as the program goes on to its
+//  end. See 'ritual_cute_end_connections'.
+static std::atomic<bool> cutePythonOver{false};
 
 //  What a connection keeps for Python: the two functions and the key.
 //  Python is told the connection ended when this goes, which is when Qt
@@ -55,7 +64,10 @@ struct CuteSlotKeep {
   CuteSlotCall cuteCall;
   CuteSlotDrop cuteDrop;
   void *cuteKey;
-  ~CuteSlotKeep() { cuteDrop(cuteKey); }
+  ~CuteSlotKeep() {
+    if (!cutePythonOver.load())
+      cuteDrop(cuteKey);
+  }
 };
 
 //  An argument as Qt hands it to the functor: its address is all that is
@@ -82,7 +94,8 @@ struct CuteSlotFunctor<std::index_sequence<I...>> {
     void *args[] = {
         nullptr,
         const_cast<void *>(static_cast<const void *>(&given))...};
-    keep->cuteCall(keep->cuteKey, args);
+    if (!cutePythonOver.load())
+      keep->cuteCall(keep->cuteKey, args);
   }
 };
 
@@ -108,6 +121,13 @@ template <std::size_t... N>
 static constexpr std::array<CuteSlotConnect, sizeof...(N)>
 cuteConnectTable(std::index_sequence<N...>) {
   return {{&cuteConnectOf<N>...}};
+}
+
+//  Python ends: no connection calls a function of it any more, nor tells
+//  it that it is over.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_end_connections() {
+  cutePythonOver = true;
 }
 
 //  Connects the signal of the sender at a method index of its
@@ -338,11 +358,11 @@ void ritual_cute_set_property_call(void *call) {
   cuteClassPropertyCall = reinterpret_cast<CuteClassPropertyCall>(call);
 }
 
-//  Reads, sets or resets a property of an extra method list, for the
-//  Cute++ classes that answer for properties: those of the classes a type
-//  of QML may be built on. 'meta' is the list of the class of the object,
-//  'index' the property's among all of them. Gives whether it is one of a
-//  class of Python: every other goes on to Qt.
+//  Reads, sets or resets a property of an extra method list: called by the
+//  Cute++ classes a type of QML may be built on, and by 'CuteObjectMeta' for
+//  every other. 'meta' is the list of the class of the object, 'index' the
+//  property's among all of them. Gives whether it is one of a class of
+//  Python: every other goes on to Qt.
 static bool cuteMetaProperty(QObject *object, const QMetaObject *meta,
                              QMetaObject::Call kind, int index,
                              void **args) {
@@ -423,16 +443,67 @@ bool ritual_cute_set_class_meta(QObject *object, const QMetaObject *meta) {
                              argv) == 1;
 }
 
-//  Hands an object the function that answers for the properties of the
-//  list 'ritual_cute_set_class_meta' gave it, the same way (the index is
-//  one less). Gives false for an object whose Cute++ class answers for
-//  none: it is not of a class a type of QML may be built on, or its
-//  target file is older than 2026-12-16.
+//  What an object has Qt ask before its own 'qt_metacall', where its class
+//  of Python has properties and its Cute++ class does not answer for them:
+//  Qt keeps the address of one in 'd_ptr->metaObject' of the object, as of
+//  what QML adds to an object it made. It answers for the properties of the
+//  list, and hands on everything else, the methods of the list too, to the
+//  object as before. One for each method list, kept as long as the program
+//  runs, as the list is: an object that goes takes nothing with it.
+struct CuteObjectMeta final : QDynamicMetaObjectData {
+  const QMetaObject *cuteList;
+
+  explicit CuteObjectMeta(const QMetaObject *list) : cuteList(list) {}
+
+  void objectDestroyed(QObject *) override {}
+
+#if QT_VERSION >= QT_VERSION_CHECK(7, 0, 0)
+  const QMetaObject *toDynamicMetaObject(QObject *) const override {
+    return cuteList;
+  }
+#else
+  QMetaObject *toDynamicMetaObject(QObject *) override {
+    return const_cast<QMetaObject *>(cuteList);
+  }
+#endif
+
+  int metaCall(QObject *object, QMetaObject::Call kind, int index,
+               void **args) override {
+    if (cuteMetaProperty(object, cuteList, kind, index, args))
+      return -1;
+    return object->qt_metacall(kind, index, args);
+  }
+
+  static CuteObjectMeta *of(const QMetaObject *list) {
+    static std::mutex guard;
+    static QHash<const QMetaObject *, CuteObjectMeta *> made;
+    const std::lock_guard<std::mutex> locked(guard);
+    CuteObjectMeta *&one = made[list];
+    if (!one)
+      one = new CuteObjectMeta(list);
+    return one;
+  }
+};
+
+//  Has an object answer for the properties of the method list of its class
+//  of Python. The Cute++ class of one a type of QML may be built on is
+//  handed the function doing it, as 'ritual_cute_set_class_meta' hands it
+//  its own (the index is one less), and answers in its 'qt_metacall': what
+//  QML puts in front of an object it made asks that alone. Every other is
+//  given a CuteObjectMeta. Gives false for an object Qt has given such a
+//  thing itself, as each QQmlPropertyMap: that one stays.
 extern "C" Q_DECL_EXPORT
-bool ritual_cute_set_class_properties(QObject *object) {
+bool ritual_cute_set_class_properties(
+    QObject *object,
+    const QMetaObject *meta) {
   void *argv[] = {reinterpret_cast<void *>(&cuteMetaProperty)};
-  return object->qt_metacall(QMetaObject::CustomCall, -0x43757466,
-                             argv) == 1;
+  if (object->qt_metacall(QMetaObject::CustomCall, -0x43757466, argv) == 1)
+    return true;
+  QObjectPrivate *data = QObjectPrivate::get(object);
+  if (data->metaObject)
+    return false;
+  data->metaObject = CuteObjectMeta::of(meta);
+  return true;
 }
 
 //  Emits the signal at a method index of the object's meta-object, with

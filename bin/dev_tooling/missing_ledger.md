@@ -131,7 +131,7 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P129 | gap | Properties of a class of Python Qt is not told of: those of a class built on another class of Qt than the 13 a type of QML may be built on, as QWidget | about 915 classes of Qt | one more private struct of Qt, his word; see the entry |
+| P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
@@ -145,7 +145,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 29 problems (at about 10:47 on
+In all: 94 gaps in 15 rows, and 29 problems (at about 18:15 on
+2026-12-16
+P129 struck, properties on every class of Qt; P131 new, what was found beside
+it; at about 10:47 on
 2026-12-16
 P128 struck, a class of Python as a type of QML; P129 and P130 new, what is
 left beside it; at about 09:56 on
@@ -535,8 +538,8 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   C++ that waits (the cleanup's last group,
   never begun): a meta-type for a Python object so that
   'Signal(object)' carries any; class infos of more than one line;
-  Python properties in Qt's property system (done 2026-12-16 for 13
-  classes of Qt with P128, the rest is P129); 'ritual_cute_text_new',
+  Python properties in Qt's property system (done 2026-12-16, P128 and
+  P129); 'ritual_cute_text_new',
   which nothing calls, taken out.
 
 ### E. Waiting for his word
@@ -960,6 +963,22 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
+- P132. Found and struck 2026-12-16, by hand, older: a program whose object
+  was made before the application and still held at its end could crash
+  there. Qt removes such an object after Python is gone, and ending its
+  connection called a function of Python ('CuteSlotKeep' of
+  `cute_slot_object.cpp`).
+  'Signal.endCalls' tells C++ now, the last thing of Python's end
+  ('ritual_cute_end_connections').
+- P131. Found 2026-12-16, open, older. Each QQmlPropertyMap and each
+  QDBusInterface tells Qt itself what it has, in a method list of its own
+  beside that of its class. A class of a program with a signal or slot has an
+  extra method list, which is handed to Qt in the place of that one: with
+  'said = Signal(int)' in a class built on QQmlPropertyMap QML reads
+  'undefined' for every entry of the map. Without one it reads them. Qt's own
+  road for the map: its constructor for derived classes is handed the method
+  list of the class, and builds the map's on that. A property does not do it:
+  in these two classes it stays with Python ('Property.__telling_classes__').
 - P130. Found 2026-12-16, open, with P128. What C++ or PySide6 has for QML
   and cutienator has not: a property of a class of Python that is a list
   QML adds to ('QQmlListProperty' made by a program, as PySide6's
@@ -970,7 +989,17 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'qmlRegisterAnonymousType' and 'qmlRegisterInterface'. And reading a QML
   list out of a QVariant, 'made.property('many').value()', raises TypeError:
   'QQmlListReference(made, 'many')' reads it.
-- P129. Found 2026-12-16, open, older. A property of a class of Python is one
+- P129. Struck 2026-12-16, on his word "Please implement
+  QDynamicMetaObjectData", by road (b) below: the struct CuteObjectMeta of
+  `cute_slot_object.cpp`, one for each method list, put into
+  'd_ptr->metaObject' of an object whose class has properties. The 13 classes
+  go on answering themselves: what QML puts in front of an object it made
+  asks the object alone. A property of a class of Python is one of Qt in
+  every class built on QObject but for two, P131. On his word "Property
+  should be a subclass of Field I think" 'Property' is a 'Field' of worktoy
+  since: 'GET', 'SET', 'DELETE' and the hooks, beside the way PySide6 writes
+  it. As it stood:
+  Found 2026-12-16, open, older. A property of a class of Python is one
   of Qt only where the Cute++ class answers for it in its 'qt_metacall',
   written by hand in the 13 classes a type of QML may be built on. In a class
   built on QWidget it is not: 'QPropertyAnimation(dial, b'angle')' and a
@@ -1917,6 +1946,22 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 18:15, on his word "Please implement
+  QDynamicMetaObjectData": P129 struck, see its entry; P131 new; P132 found
+  and struck. 'Property' a subclass of worktoy's 'Field', on his word.
+  `tests/test_ledger_p129_properties_everywhere.py` (15 tests), 7 more in
+  `tests/test_cute_property.py`; three tests of P128 that held the limit are
+  changed with it.
+  Checked on his PC, one core, with the display hidden: a property on each
+  class of 22 packages that can be made with nothing, read, set, bound in QML
+  and removed, 341 of 342, QQmlPropertyMap the one (before 'Property' was a
+  Field); 12 cases, each in a program of its own, also with freed memory
+  spoiled; with the 26 of P128 again on the Field; the Summon of QtCore,
+  nothing left out; its one ritual file that changed compiles for Windows;
+  the suite,
+  237 of 237 test files pass (55 skip something), 9m19s;
+  the five example checks. Not checked: macOS, Windows itself.
 
 - 2026-12-16, at about 10:47, on his word of 10:02: P128 struck, see its
   entry; P129 and P130 new.

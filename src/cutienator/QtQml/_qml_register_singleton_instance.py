@@ -55,8 +55,7 @@ class _Function(BaseObject, metaclass=MetaCute):
     ----------
 
     type_ : type
-      The class, built on QObject. With properties it is built on one of the
-      classes 'qmlRegisterType' names.
+      The class, built on QObject or any other class of Qt that is.
 
     uri : str
       The name of the module, as 'Own.Things'. Passed on as the bytes of the
@@ -89,10 +88,6 @@ class _Function(BaseObject, metaclass=MetaCute):
 
     TypeError
       'type_' is Qt's own class.
-
-    NotImplementedError
-      The class has properties, and is built on another class of Qt than
-      those 'qmlRegisterType' names.
 
     ValueError
       The name begins with no capital letter, so that no QML text could use

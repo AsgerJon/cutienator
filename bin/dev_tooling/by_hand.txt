@@ -2839,3 +2839,6 @@ QtQml qmlRegisterUncreatableType _qml_register_uncreatable_type EDITED written b
 QtQml qmlRegisterType _qml_register_type EDITED the form taking a class of Python by hand on 2026-12-16 (the ledger's P128)
 QtQml qmlRegisterSingletonType _qml_register_singleton_type EDITED the forms taking a class of Python, a function and a value of JavaScript by hand on 2026-12-16 (the ledger's P128)
 QtQml - __init__ EDITED 'qmlRegisterSingletonInstance' and 'qmlRegisterUncreatableType' by hand on 2026-12-16 (the ledger's P128)
+QtCore CuteSlotObject cute_slot_object EDITED by hand on 2026-12-16 (the ledger's P129, on his word of 17:23): the struct CuteObjectMeta, a QDynamicMetaObjectData of Qt's private 'qobject_p.h', for the properties of classes of Python alone; 'ritual_cute_set_class_properties' takes the method list too
+QtQml PythonTypes _python_types EDITED by hand on 2026-12-16 (the ledger's P129): a class with properties is no longer refused as a singleton or an uncreatable type for its base
+QtCore CuteSlotObject cute_slot_object EDITED by hand on 2026-12-16 (the ledger's P132): connections call nothing of Python once it has ended, 'ritual_cute_end_connections'
