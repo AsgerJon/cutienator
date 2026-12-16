@@ -544,6 +544,16 @@ void ritual_cute_debug_put_tuple(
   }
   *self << ')';
 }
+
+//  Writes one value as 'd << value' does, for 'QDebug.__lshift__' of a value
+//  whose type Python knows only when it runs. Added by hand on 2026-12-16.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_debug_put_value(
+    QDebug *self,
+    const QMetaType *type,
+    const void *object) {
+  cuteStreamErased(*self, CuteDebugErased{*type, object});
+}
 #endif  // QT_NO_DEBUG_STREAM
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

@@ -6,8 +6,9 @@ QDataStream binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost, save
 #  'readBytes', written by hand on 2026-12-06, and '__lshift__', '__doc__',
-#  written by hand on 2026-12-12, and 'setDevice', '__init__', written by
-#  hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12 (the first, its forms taking a number and a
+#  bool, again on 2026-12-16), and 'setDevice', '__init__', written by hand
+#  on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -99,28 +100,16 @@ class QDataStream(QIODeviceBase):
     what 'QDataStream &QDataStream::operator<<(const char *str)' takes
     (written by hand on 2026-12-12: a str is text, written as Qt writes
     one, its bytes in UTF-8 and the length before them).
-  - Qt's 'QDataStream &QDataStream::operator<<(quint8 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'QDataStream &QDataStream::operator<<(qint16 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'QDataStream &QDataStream::operator<<(quint16 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'QDataStream &QDataStream::operator<<(qint32 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'QDataStream &QDataStream::operator<<(quint32 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'QDataStream &QDataStream::operator<<(qint64 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
-  - Qt's 'QDataStream &QDataStream::operator<<(quint64 i)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
+  - Qt's 'QDataStream &QDataStream::operator<<(qint8 i)': one byte is written
+    by 'quint8', as 'stream << quint8(-5 % 256)' for -5.
   - Qt's 'QDataStream &QDataStream::operator<<(std::nullptr_t a0)': an
     operator Python has no name for.
-  - Qt's 'QDataStream &QDataStream::operator<<(double f)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(float f)' takes.
+  - Qt's 'QDataStream &QDataStream::operator<<(float f)': takes in Python
+    what 'QDataStream &QDataStream::operator<<(double f)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(char16_t c)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
+    what 'QDataStream &QDataStream::operator<<(quint16 i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(char32_t c)': takes in Python
-    what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
+    what 'QDataStream &QDataStream::operator<<(quint32 i)' takes.
   - Qt's 'QDataStream &operator<<(QDataStream &out, const QString &str)': an
     operator between other classes, written inside this one.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QString &str)': an
@@ -523,7 +512,11 @@ class QDataStream(QIODeviceBase):
   @overload(int)
   def __lshift__(self, i: int) -> Optional[QDataStream]:
     """
-    Calls Qt's 'QDataStream &QDataStream::operator<<(qint8 i)'.
+    Calls Qt's 'QDataStream &QDataStream::operator<<(qint32 i)', which writes
+    four bytes, as C++'s 'stream << 5' does. Another size is said by the
+    number, as 'stream << quint8(5)' for one byte, with the sized numbers of
+    'cutienator.cute': quint8, qint16, quint16, qint32, quint32, qint64 and
+    quint64. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator<<
 
@@ -531,6 +524,49 @@ class QDataStream(QIODeviceBase):
     ----------
 
     i : int
+      From -2 ** 31 to 2 ** 31 - 1, or a sized number.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      An int of Python is out of that range: what is read back has to know
+      the size, so none is chosen for it.
+    """
+    #  QDataStream &QDataStream::operator<<(qint32 i)
+    #  and the forms for the other sizes
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(i, {
+        'uchar': 'ritual_ZN11QDataStreamlsEh',
+        'short': 'ritual_ZN11QDataStreamlsEs',
+        'ushort': 'ritual_ZN11QDataStreamlsEt',
+        'int': 'ritual_ZN11QDataStreamlsEi',
+        'uint': 'ritual_ZN11QDataStreamlsEj',
+        'qlonglong': 'ritual_ZN11QDataStreamlsEx',
+        'qulonglong': 'ritual_ZN11QDataStreamlsEy',
+    }, plain='int')
+    address = self.uglySide.call(ritual, i)
+    return QDataStream._cuteAt(address)
+
+  @overload(bool)
+  def __lshift__(self, i: bool) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QDataStream::operator<<(bool i)', which writes
+    one byte. Written by hand on 2026-12-16.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator<<
+
+    Parameters
+    ----------
+
+    i : bool
       Passed on as it is.
 
     Returns
@@ -540,14 +576,17 @@ class QDataStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QDataStream &QDataStream::operator<<(qint8 i)
-    address = self.uglySide.call('ritual_ZN11QDataStreamlsEa', i)
+    #  QDataStream &QDataStream::operator<<(bool i)
+    address = self.uglySide.call('ritual_ZN11QDataStreamlsIbLb1EEERS_T_', i)
     return QDataStream._cuteAt(address)
 
   @overload(float)
   def __lshift__(self, f: float) -> Optional[QDataStream]:
     """
-    Calls Qt's 'QDataStream &QDataStream::operator<<(float f)'.
+    Calls Qt's 'QDataStream &QDataStream::operator<<(double f)', which writes
+    eight bytes, or four where 'setFloatingPointPrecision' was handed
+    'SinglePrecision'. A float of Python is a 'double', of which Qt's form
+    for a 'float' keeps seven digits. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator<<
 
@@ -564,8 +603,8 @@ class QDataStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QDataStream &QDataStream::operator<<(float f)
-    address = self.uglySide.call('ritual_ZN11QDataStreamlsEf', f)
+    #  QDataStream &QDataStream::operator<<(double f)
+    address = self.uglySide.call('ritual_ZN11QDataStreamlsEd', f)
     return QDataStream._cuteAt(address)
 
   @overload(NoneType)

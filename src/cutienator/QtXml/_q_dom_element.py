@@ -4,7 +4,9 @@ QDomElement binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'setAttribute', 'setAttributeNS',
+#  '__doc__', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -56,30 +58,23 @@ class QDomElement(QDomNode):
 
   - Qt's 'QDomElement &QDomElement::operator=(const QDomElement &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QDomElement::setAttribute(const QString &name, qulonglong
-    value)': takes in Python what 'void QDomElement::setAttribute(const
-    QString &name, qlonglong value)' takes.
   - Qt's 'void QDomElement::setAttribute(const QString &name, int value)':
     takes in Python what 'void QDomElement::setAttribute(const QString &name,
     qlonglong value)' takes.
   - Qt's 'void QDomElement::setAttribute(const QString &name, uint value)':
     takes in Python what 'void QDomElement::setAttribute(const QString &name,
     qlonglong value)' takes.
-  - Qt's 'void QDomElement::setAttribute(const QString &name, double value)':
+  - Qt's 'void QDomElement::setAttribute(const QString &name, float value)':
     takes in Python what 'void QDomElement::setAttribute(const QString &name,
-    float value)' takes.
+    double value)' takes.
+  - Qt's 'void QDomElement::setAttributeNS(const QString &nsURI, const
+    QString &qName, int value)': takes in Python what 'void
+    QDomElement::setAttributeNS(const QString &nsURI, const QString &qName,
+    qlonglong value)' takes.
   - Qt's 'void QDomElement::setAttributeNS(const QString &nsURI, const
     QString &qName, uint value)': takes in Python what 'void
     QDomElement::setAttributeNS(const QString &nsURI, const QString &qName,
-    int value)' takes.
-  - Qt's 'void QDomElement::setAttributeNS(const QString &nsURI, const
-    QString &qName, qlonglong value)': takes in Python what 'void
-    QDomElement::setAttributeNS(const QString &nsURI, const QString &qName,
-    int value)' takes.
-  - Qt's 'void QDomElement::setAttributeNS(const QString &nsURI, const
-    QString &qName, qulonglong value)': takes in Python what 'void
-    QDomElement::setAttributeNS(const QString &nsURI, const QString &qName,
-    int value)' takes.
+    qlonglong value)' takes.
   - Qt's 'QDomElement::~QDomElement()': the destructor: Python removes its
     C++ QDomElement by it, and has no other use for it.
 
@@ -405,7 +400,8 @@ class QDomElement(QDomNode):
   def setAttribute(self, name: str, value: int) -> None:
     """
     Calls Qt's 'void QDomElement::setAttribute(const QString &name, qlonglong
-    value)'.
+    value)', and for a number above 2 ** 63 - 1 the form for a 'qulonglong'.
+    Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomelement.html#setAttribute
 
@@ -417,17 +413,30 @@ class QDomElement(QDomNode):
 
     value : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
     #  void QDomElement::setAttribute(const QString &name, qlonglong value)
-    self.uglySide.call(
-        'ritual_ZN11QDomElement12setAttributeERK7QStringx', name, value,
-    )
+    #  void QDomElement::setAttribute(const QString &name, qulonglong value)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(value, {
+        'qlonglong': 'ritual_ZN11QDomElement12setAttributeERK7QStringx',
+        'qulonglong': 'ritual_ZN11QDomElement12setAttributeERK7QStringy',
+    })
+    self.uglySide.call(ritual, name, value)
 
   @overload(str, float)
   def setAttribute(self, name: str, value: float) -> None:
     """
-    Calls Qt's 'void QDomElement::setAttribute(const QString &name, float
-    value)'.
+    Calls Qt's 'void QDomElement::setAttribute(const QString &name, double
+    value)', which writes as many figures as it takes to read the same number
+    back: 0.1 as '0.10000000000000001'. Text of your own is set as text.
+    Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomelement.html#setAttribute
 
@@ -440,9 +449,9 @@ class QDomElement(QDomNode):
     value : float
       Passed on as it is.
     """
-    #  void QDomElement::setAttribute(const QString &name, float value)
+    #  void QDomElement::setAttribute(const QString &name, double value)
     self.uglySide.call(
-        'ritual_ZN11QDomElement12setAttributeERK7QStringf', name, value,
+        'ritual_ZN11QDomElement12setAttributeERK7QStringd', name, value,
     )
 
   @overload(QDomAttr)
@@ -505,7 +514,8 @@ class QDomElement(QDomNode):
   def setAttributeNS(self, nsURI: str, qName: str, value: int) -> None:
     """
     Calls Qt's 'void QDomElement::setAttributeNS(const QString &nsURI, const
-    QString &qName, int value)'.
+    QString &qName, qlonglong value)', and for a number above 2 ** 63 - 1 the
+    form for a 'qulonglong'. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdomelement.html#setAttributeNS
 
@@ -520,13 +530,25 @@ class QDomElement(QDomNode):
 
     value : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
     #  void QDomElement::setAttributeNS(const QString &nsURI, const QString
-    #      &qName, int value)
-    self.uglySide.call(
-        'ritual_ZN11QDomElement14setAttributeNSERK7QStringS2_i',
-        nsURI, qName, value,
-    )
+    #      &qName, qlonglong value)
+    #  void QDomElement::setAttributeNS(const QString &nsURI, const QString
+    #      &qName, qulonglong value)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(value, {
+        'qlonglong': 'ritual_ZN11QDomElement14setAttributeNSERK7QStringS2_x',
+        'qulonglong':
+            'ritual_ZN11QDomElement14setAttributeNSERK7QStringS2_y',
+    })
+    self.uglySide.call(ritual, nsURI, qName, value)
 
   @overload(str, str, float)
   def setAttributeNS(self, nsURI: str, qName: str, value: float) -> None:

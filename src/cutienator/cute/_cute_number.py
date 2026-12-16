@@ -7,7 +7,7 @@ import operator
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Dict, Optional
 
 
 class CuteNumber(int):
@@ -40,6 +40,8 @@ class CuteNumber(int):
   __dbus_letter__ = None
   __least__ = None
   __most__ = None
+  #  The class of each size by its '__qt_type__', as 'uint'.
+  __sized_classes__ = dict()  # type: Dict[str, type]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +96,85 @@ class CuteNumber(int):
     return cls.__least__ <= value <= cls.__most__
 
   @classmethod
+  def chooseForm(
+      cls,
+      number: int,
+      forms: Dict[str, str],
+      plain: Optional[str] = None,
+  ) -> str:
+    """
+    Gives the ritual a whole number goes to where Qt has one form of a
+    function for each size, as 'QString::number(int)' and
+    'QString::number(qlonglong)'. C++ picks the form by the type of the
+    number; Python's int has no type that says it, so its value does:
+
+    - A sized number, as 'quint32(5)', goes to the form of its size,
+      where Qt has one.
+    - Any other goes to the first form with a sign that holds it, else to
+      the first one without: no number is cut down, and none refused that
+      one of the forms holds.
+    - Where the size is seen outside, as in the bytes of a QDataStream,
+      'plain' names the one size of every number that is not sized.
+
+    Parameters
+    ----------
+
+    number : int
+      The number, as a program handed it.
+
+    forms : Dict[str, str]
+      The name of the ritual of each form, by the name Qt's meta-types
+      give its type: {'int': 'ritual_...Ei', 'qlonglong': 'ritual_...Ex'},
+      the narrowest first.
+
+    plain : Optional[str]
+      The type of a number that is not sized, as 'int'. None: the form is
+      the one holding it.
+
+    Returns
+    -------
+
+    str
+      The name of the ritual.
+
+    Raises
+    ------
+
+    OverflowError
+      No form holds the number, or the one 'plain' names does not.
+    """
+    sizes = cls.__sized_classes__
+    if isinstance(number, CuteNumber):
+      if type(number).__qt_type__ in forms:
+        return forms[type(number).__qt_type__]
+    elif plain is not None:
+      sized = sizes[plain]
+      if sized.__least__ <= number <= sized.__most__:
+        return forms[plain]
+      for name in forms:
+        if not sizes[name].__least__ <= number <= sizes[name].__most__:
+          continue
+        infoSpec = """An int of Python is C++'s '%s' here, which holds %d
+        to %d, not %d: say the size of a number outside of it, as
+        '%s(%d)'."""
+        info = infoSpec % (
+            plain, sized.__least__, sized.__most__, number,
+            sizes[name].__name__, number)
+        raise OverflowError(' '.join(info.split()))
+    for signed in (True, False):
+      for name, ritual in forms.items():
+        sized = sizes[name]
+        if signed is not (sized.__least__ < 0):
+          continue
+        if sized.__least__ <= number <= sized.__most__:
+          return ritual
+    infoSpec = """Qt takes a whole number from %d to %d here, not %d."""
+    info = infoSpec % (
+        min(sizes[name].__least__ for name in forms),
+        max(sizes[name].__most__ for name in forms), number)
+    raise OverflowError(info)
+
+  @classmethod
   def makeSized(cls, name: str, qtType: str, letter: str,
                 bits: int, signed: bool) -> type:
     """Gives the class of one size, as 'quint32': its name, the name
@@ -101,7 +182,7 @@ class CuteNumber(int):
     bits, with a sign or without."""
     least = -(1 << (bits - 1)) if signed else 0
     most = (1 << (bits - 1)) - 1 if signed else (1 << bits) - 1
-    return type(cls)(name, (cls,), {
+    made = type(cls)(name, (cls,), {
         '__qt_type__': qtType,
         '__dbus_letter__': letter,
         '__least__': least,
@@ -112,3 +193,5 @@ class CuteNumber(int):
             bits, 'with a sign' if signed else 'without a sign', name,
             letter),
     })
+    cls.__sized_classes__[qtType] = made
+    return made

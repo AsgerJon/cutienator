@@ -1,0 +1,8 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_convert_volume": ["float", "float", "int", "int"]
+  }
+}

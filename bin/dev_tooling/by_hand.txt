@@ -2857,3 +2857,62 @@ QtWebEngineCore QWebEngineProfile _q_web_engine_profile EDITED '_keepForResult' 
 QtWebEngineCore QWebEnginePage q_web_engine_page EDITED 'runJavaScript' and 'printToPdf' with a function of Python, and 'printToPdf' with the name of a file alone, by hand on 2026-12-16 (the ledger's P134), on the hand rituals ritual_cute_page_run_java_script and ritual_cute_page_print_to_pdf; '_checkNamed' and '_refuseDiscarded', asked by 'action', 'save', 'setLifecycleState' and 'printToPdf' (P135)
 QtWebEngineCore QWebEngineFrame q_web_engine_frame EDITED 'runJavaScript' and 'printToPdf' with a function of Python, by hand on 2026-12-16 (the ledger's P134), on the hand rituals ritual_cute_frame_run_java_script and ritual_cute_frame_print_to_pdf
 QtWebEngineWidgets QWebEngineView q_web_engine_view EDITED 'printToPdf' with a function of Python and with the name of a file alone, by hand on 2026-12-16 (the ledger's P134), on the hand ritual ritual_cute_web_engine_view_print_to_pdf; 'pageAction', 'setPage', 'print' and 'printToPdf' refuse what ended the program (P135)
+QtCore QTextStream _q_text_stream EDITED __lshift__, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares; it takes a QTextStreamManipulator, a function of a stream as Qt.endl (_runInside; __rshift__ as well), a member of an enumerating class, a QString, a QStringView and a QLatin1Char (P133)
+QtCore QDebug _q_debug EDITED __lshift__, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares; its form taking any object writes a value of a class of Qt, a list and a dict as toString does, and takes Qt's functions of a QTextStream (P133)
+QtQml QQmlInfo _q_qml_info EDITED __lshift__, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares; its form taking any object as that of QDebug (P133)
+QtCore QDataStream _q_data_stream EDITED __lshift__, by hand on 2026-12-16 (the ledger's P136): an int is four bytes as in C++, a sized number as many as it says, a bool one byte (new form), a float a 'double'
+QtDBus QDBusArgument _q_d_bus_argument EDITED __lshift__, by hand on 2026-12-16 (the ledger's P136): an int is an 'int64' of D-Bus, a sized number what it says; it was a byte
+QtCore QCborStreamWriter _q_cbor_stream_writer EDITED append, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QByteArray _q_byte_array EDITED setNum and number, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QString _q_string EDITED setNum and number, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QString _q_string EDITED arg, its forms for a number with a fraction, for a text and for several texts, by hand on 2026-12-16 (the ledger's P137): stubs before
+QtCore QCborValue _q_cbor_value EDITED __init__ of an int, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QJsonValue _q_json_value EDITED __init__ of an int, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QVariant _q_variant EDITED __init__ of an int, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtQml QJSValue _q_j_s_value EDITED __init__ of an int, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares; a number beyond 32 bits is a 'double', refused where that is another
+QtCore QLocale _q_locale EDITED toString and toCurrencyString of an int, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtXml QDomElement _q_dom_element EDITED setAttribute and setAttributeNS, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QRandomGenerator _q_random_generator EDITED bounded, by hand on 2026-12-16 (the ledger's P136): a number goes to the form of Qt holding it, by CuteNumber.chooseForm, in the place of the first one Qt declares
+QtCore QPoint _q_point EDITED __mul__, __rmul__ and __imul__ by a float, by hand on 2026-12-16 (the ledger's P136): the form for a 'double'
+QtCore qfloat16 _qfloat16 EDITED the six comparisons and the four sums and products with an int, by hand on 2026-12-16 (the ledger's P136): by the form for a 'double'; they took a 'qint8'
+QtCore QChar _q_char EDITED __init__ of a letter, a number, a special character and a QLatin1Char, _isOneLetter and __cast_as__ (a str of one letter is taken where Qt takes a QChar), by hand on 2026-12-16 (the ledger's P137)
+QtCore QDebug q_debug EDITED ritual_cute_debug_put_value added by hand on 2026-12-16 (sigil in q_debug.json): one value by its QMetaType, as ritual_cute_debug_put_tuple writes each of several (P133)
+QtCore - functions_of_no_class EDITED ritual_cute_text_stream_function and ritual_cute_debug_text_stream_function added by hand on 2026-12-16 (the ledger's P133): Qt's 24 functions put into a stream, by name
+QtWebEngineCore - functions_of_no_class EDITED ritual_cute_set_dns_mode added by hand on 2026-12-16 (the ledger's P133)
+QtQml - functions_of_no_class EDITED the nine rituals of qmlInfo, qmlWarning and qmlDebug added by hand on 2026-12-16 (the ledger's P133)
+QtNetwork - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P133): the rituals of the functions that belong to no class, with their sigil file
+QtWebView - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P133): the rituals of the functions that belong to no class, with their sigil file
+QtQuick - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P133): the rituals of the functions that belong to no class, with their sigil file
+QtMultimedia - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P133): the rituals of the functions that belong to no class, with their sigil file
+QtCore5Compat - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P133): the rituals of the functions that belong to no class, with their sigil file
+QtCore qSetFieldWidth _q_set_field_width EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore qSetRealNumberPrecision _q_set_real_number_precision EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore qSetPadChar _q_set_pad_char EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore - _text_stream_functions EDITED written by hand on 2026-12-16, whole (the ledger's P133): Qt's 24 functions put into a QTextStream, which belong to no class
+QtCore codecForHtml _codec_for_html EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtNetwork deriveKeyPbkdf1 _derive_key_pbkdf1 EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtNetwork deriveKeyPbkdf2 _derive_key_pbkdf2 EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtWebView initialize _initialize_function EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtQuick resetOpenGLState _reset_open_g_l_state EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtMultimedia convertVolume _convert_volume EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtWebEngineCore setDnsMode _set_dns_mode EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore5Compat fromBinaryData _from_binary_data EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore5Compat toBinaryData _to_binary_data EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore5Compat fromRawData _from_raw_data EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtCore5Compat toRawData _to_raw_data EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtQml qmlInfo _qml_info EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtQml qmlWarning _qml_warning EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtQml qmlDebug _qml_debug EDITED written by hand on 2026-12-16, whole (the ledger's P133): a function of Qt that belongs to no class
+QtNetwork QPasswordDigestor __init__ EDITED written by hand on 2026-12-16, whole (the ledger's P133): the package of a namespace
+QtQuick QQuickOpenGLUtils __init__ EDITED written by hand on 2026-12-16, whole (the ledger's P133): the package of a namespace
+QtMultimedia QtAudio __init__ EDITED written by hand on 2026-12-16, whole (the ledger's P133): the package of a namespace
+QtCore - __init__ EDITED 'qSetFieldWidth', 'qSetPadChar' and 'qSetRealNumberPrecision' by hand on 2026-12-16 (the ledger's P133)
+QtCore Qt __init__ EDITED the 24 functions put into a QTextStream and 'codecForHtml' by hand on 2026-12-16 (the ledger's P133)
+QtNetwork - __init__ EDITED the namespace 'QPasswordDigestor' by hand on 2026-12-16 (the ledger's P133)
+QtQuick - __init__ EDITED the namespace 'QQuickOpenGLUtils' by hand on 2026-12-16 (the ledger's P133)
+QtWebView - __init__ EDITED 'initialize' by hand on 2026-12-16 (the ledger's P133)
+QtMultimedia - __init__ EDITED the namespace 'QtAudio' by hand on 2026-12-16 (the ledger's P133)
+QtMultimedia QAudio __init__ EDITED 'convertVolume' by hand on 2026-12-16 (the ledger's P133)
+QtWebEngineCore QWebEngineGlobalSettings __init__ EDITED 'setDnsMode' by hand on 2026-12-16 (the ledger's P133)
+QtCore5Compat QBinaryJson __init__ EDITED its four functions by hand on 2026-12-16 (the ledger's P133)
+QtQml - __init__ EDITED 'qmlInfo', 'qmlWarning' and 'qmlDebug' by hand on 2026-12-16 (the ledger's P133)

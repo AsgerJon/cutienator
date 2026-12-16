@@ -82,6 +82,7 @@ __all__ = (
     'QOcspCertificateStatus',
     'QOcspRevocationReason',
     'QSsl',
+    'QPasswordDigestor',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -154,6 +155,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_ocsp_certificate_status import QOcspCertificateStatus
   from ._q_ocsp_revocation_reason import QOcspRevocationReason
   from . import QSsl
+  from . import QPasswordDigestor
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -238,6 +240,7 @@ else:
   #  The namespaces right inside this package, each a package of its own.
   __space_packages__ = (
       'QSsl',
+      'QPasswordDigestor',
   )
   #  The same namespace in the other parts of Qt that write in it: a name
   #  this package does not hold is asked of theirs.

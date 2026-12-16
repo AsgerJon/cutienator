@@ -8,9 +8,10 @@ QDebug binding of the Qt C++
 #  'toBytes', 'toString', '_findErased', written by hand on 2026-12-06, and
 #  '__lshift__', its form taking a tuple written by hand on 2026-12-08 and
 #  its form taking a str on 2026-12-12, and its form taking any object on
-#  2026-12-15, and 'maybeQuote', '__doc__', written by hand on 2026-12-12,
-#  and 'swap' and '__init__', its forms taking a QDebug and a QIODevice, on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-15 and again on 2026-12-16, with its forms taking a number, and
+#  'maybeQuote', '__doc__', written by hand on 2026-12-12, and 'swap' and
+#  '__init__', its forms taking a QDebug and a QIODevice, on 2026-12-15, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -22,7 +23,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QtMsgType, QIODeviceBase, Qt
 
@@ -82,26 +83,24 @@ class QDebug(QIODeviceBase):
     binds a name and has no operator for it.
   - Qt's 'QDebug::~QDebug()': the destructor: Python removes its C++ QDebug
     by it, and has no other use for it.
+  - Qt's 'QDebug &QDebug::operator<<(short t)': takes in Python what 'QDebug
+    &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(unsigned short t)': takes in Python what
-    'QDebug &QDebug::operator<<(short t)' takes.
+    'QDebug &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(char16_t t)': takes in Python what
-    'QDebug &QDebug::operator<<(short t)' takes.
+    'QDebug &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(char32_t t)': takes in Python what
-    'QDebug &QDebug::operator<<(short t)' takes.
+    'QDebug &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(int t)': takes in Python what 'QDebug
-    &QDebug::operator<<(short t)' takes.
+    &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(unsigned int t)': takes in Python what
-    'QDebug &QDebug::operator<<(short t)' takes.
+    'QDebug &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(long t)': takes in Python what 'QDebug
-    &QDebug::operator<<(short t)' takes.
+    &QDebug::operator<<(qint64 t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(unsigned long t)': takes in Python what
-    'QDebug &QDebug::operator<<(short t)' takes.
-  - Qt's 'QDebug &QDebug::operator<<(qint64 t)': takes in Python what 'QDebug
-    &QDebug::operator<<(short t)' takes.
-  - Qt's 'QDebug &QDebug::operator<<(quint64 t)': takes in Python what
-    'QDebug &QDebug::operator<<(short t)' takes.
-  - Qt's 'QDebug &QDebug::operator<<(double t)': takes in Python what 'QDebug
-    &QDebug::operator<<(float t)' takes.
+    'QDebug &QDebug::operator<<(qint64 t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(float t)': takes in Python what 'QDebug
+    &QDebug::operator<<(double t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(char t)': takes in Python what 'QDebug
     &QDebug::operator<<(const QString &t)' takes (written by hand on
     2026-12-12: a str is text, as Qt writes a QString, quoted).
@@ -367,7 +366,10 @@ class QDebug(QIODeviceBase):
   @overload(int)
   def __lshift__(self, t: int) -> Optional[QDebug]:
     """
-    Calls Qt's 'QDebug &QDebug::operator<<(short t)'.
+    Calls Qt's 'QDebug &QDebug::operator<<(qint64 t)'. Python's int has no
+    size: the number goes to the form for a 'qint64', and one above 2 ** 63 -
+    1 to the form for a 'quint64'. Qt writes the same figures by its narrower
+    forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
 
@@ -383,9 +385,22 @@ class QDebug(QIODeviceBase):
     Optional[QDebug]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QDebug &QDebug::operator<<(short t)
-    address = self.uglySide.call('ritual_ZN6QDebuglsEs', t)
+    #  QDebug &QDebug::operator<<(qint64 t)
+    #  QDebug &QDebug::operator<<(quint64 t)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(t, {
+        'qlonglong': 'ritual_ZN6QDebuglsEx',
+        'qulonglong': 'ritual_ZN6QDebuglsEy',
+    })
+    address = self.uglySide.call(ritual, t)
     return QDebug._cuteAt(address)
 
   @overload(qfloat16)
@@ -418,7 +433,9 @@ class QDebug(QIODeviceBase):
   @overload(float)
   def __lshift__(self, t: float) -> Optional[QDebug]:
     """
-    Calls Qt's 'QDebug &QDebug::operator<<(float t)'.
+    Calls Qt's 'QDebug &QDebug::operator<<(double t)'. A float of Python is a
+    'double', of which Qt's form for a 'float' keeps seven digits. Written by
+    hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
 
@@ -435,8 +452,8 @@ class QDebug(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QDebug &QDebug::operator<<(float t)
-    address = self.uglySide.call('ritual_ZN6QDebuglsEf', t)
+    #  QDebug &QDebug::operator<<(double t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEd', t)
     return QDebug._cuteAt(address)
 
   @overload(NoneType)
@@ -574,7 +591,17 @@ class QDebug(QIODeviceBase):
   @overload(object)
   def __lshift__(self, t: object) -> Optional[QDebug]:
     """
-    Calls Qt's 'QDebug &QDebug::operator<<(const char16_t *t)'.
+    Puts into the QDebug what its other forms do not name, as
+    Qt's operator for the type of it writes it:
+
+    - A value of a class of Qt, as 'debug << QPoint(1, 2)', a QObject, a
+      list and a dict: see 'QDebug.toString'.
+    - Qt's functions of a QTextStream, as 'debug << Qt.hex << 255': Qt's
+      'QDebug &QDebug::operator<<(QTextStreamFunction f)'.
+    - bytes and a bytearray are a QByteArray.
+    - Any other object with the buffer protocol, as an array.array, is the
+      letters of a text with a zero at its end: Qt's 'QDebug
+      &QDebug::operator<<(const char16_t *t)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
 
@@ -582,12 +609,7 @@ class QDebug(QIODeviceBase):
     ----------
 
     t : object
-      Memory Qt reads: any object with the buffer protocol, as a memoryview
-      or an array.array; bytes and a bytearray are a QByteArray. Qt is handed
-      where it begins and reads as much as it needs, as in C++. A list or
-      tuple of numbers is made into numbers as C has them for the call. An
-      int is taken as an address and passed on as it is, and None as no
-      address.
+      One of these.
 
     Returns
     -------
@@ -600,6 +622,27 @@ class QDebug(QIODeviceBase):
       #  Python's bytes are a QByteArray, and not where memory begins.
       from . import QByteArray
       return self << QByteArray(bytes(t))
+    if isinstance(t, (CuteMixin, CuteNum, CuteFlags, list, dict)):
+      #  As Qt's operator for the type of the value writes it: 'held' holds
+      #  what the ritual reads.
+      held, target, place = QDebug._findErased(t)
+      self.uglySide.call(
+          'ritual_cute_debug_put_value', self._valueOf(target), place,
+      )
+      return self
+    if callable(t):
+      #  QDebug &QDebug::operator<<(QTextStreamFunction f)
+      from .Qt._text_stream_functions import _Function
+      name = _Function._nameOf(t)
+      if name is None:
+        infoSpec = """A QDebug takes Qt's functions of a QTextStream, as
+        'Qt.hex', and no function of a program: the stream it would be
+        handed is inside of it."""
+        raise TypeError(' '.join(infoSpec.split()))
+      self.uglySide.call(
+          'ritual_cute_debug_text_stream_function', name.encode('ascii'),
+      )
+      return self
     #  QDebug &QDebug::operator<<(const char16_t *t)
     t = self._memoryOf(t, ctypes.c_ushort, False)
     address = self.uglySide.call('ritual_ZN6QDebuglsEPKDs', t[0])

@@ -4,7 +4,9 @@ QDBusArgument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusargument.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusargument.h, Qt 6.12.0. Changes made here are lost, save
+#  '__lshift__', '__doc__', written by hand on 2026-12-16 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -66,18 +68,6 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusArgument::~QDBusArgument()': the destructor: Python removes
     its C++ QDBusArgument by it, and has no other use for it.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(short arg)': takes in
-    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(ushort arg)': takes in
-    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(int arg)': takes in Python
-    what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(uint arg)': takes in
-    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(qlonglong arg)': takes in
-    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(qulonglong arg)': takes in
-    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uchar &arg) const':
     an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(bool &arg) const':
@@ -268,7 +258,12 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __lshift__(self, arg: int) -> Optional[QDBusArgument]:
     """
-    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(uchar arg)'.
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(qlonglong arg)': an
+    int of Python is an 'int64' of D-Bus ('x'), as everywhere else in QtDBus.
+    Another size is said by the number, as 'argument << quint32(5)' for a
+    'uint32' ('u'), with the sized numbers of 'cutienator.cute': quint8
+    ('y'), qint16 ('n'), quint16 ('q'), qint32 ('i'), quint32 ('u'), qint64
+    ('x') and quint64 ('t'). Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
 
@@ -276,7 +271,7 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     ----------
 
     arg : int
-      Passed on as it is.
+      From -2 ** 63 to 2 ** 63 - 1, or a sized number.
 
     Returns
     -------
@@ -284,9 +279,26 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      An int of Python is out of that range.
     """
-    #  QDBusArgument &QDBusArgument::operator<<(uchar arg)
-    address = self.uglySide.call('ritual_ZN13QDBusArgumentlsEh', arg)
+    #  QDBusArgument &QDBusArgument::operator<<(qlonglong arg)
+    #  and the forms for the other sizes
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(arg, {
+        'uchar': 'ritual_ZN13QDBusArgumentlsEh',
+        'short': 'ritual_ZN13QDBusArgumentlsEs',
+        'ushort': 'ritual_ZN13QDBusArgumentlsEt',
+        'int': 'ritual_ZN13QDBusArgumentlsEi',
+        'uint': 'ritual_ZN13QDBusArgumentlsEj',
+        'qlonglong': 'ritual_ZN13QDBusArgumentlsEx',
+        'qulonglong': 'ritual_ZN13QDBusArgumentlsEy',
+    }, plain='qlonglong')
+    address = self.uglySide.call(ritual, arg)
     return QDBusArgument._cuteAt(address)
 
   @overload(bool)

@@ -133,14 +133,15 @@ class TestFunctionTemplatesWholeNumbers(BaseTest):
     with self.assertRaises(OverflowError):
       text.arg(Qt.Key(2 ** 64))
 
-  def test_arg_of_other_types_waits(self) -> None:
-    """Qt's other templates of 'arg' have no cute function yet, and a
-    whole 'float' is not written as a whole number meanwhile."""
+  def test_arg_of_a_whole_float(self) -> None:
+    """A 'float' is a number with a fraction also where it is whole: it has
+    a format and no base. The rest of those forms is tested in
+    'test_ledger_p136_numbers'."""
     from cutienator.QtCore import QString
     text = QString('<%1>')
-    for given in ((2.0,), (2.5,), (2.0, 5, 10), ('x',), ('x', 5)):
-      with self.assertRaises(NotImplementedError):
-        text.arg(*given)
+    self.assertEqual(text.arg(2.0, 0, 'f', 1), '<2.0>')
+    with self.assertRaises(TypeError):
+      text.arg(2.0, 5, 10)
 
   def test_fill_range(self) -> None:
     """The buffer says the type: 32 bits or 64, without a sign."""

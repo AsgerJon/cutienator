@@ -73,6 +73,9 @@ __all__ = (
     'QQmlExpression',
     'QJSValueList',
     'qmlEngine',
+    'qmlInfo',
+    'qmlWarning',
+    'qmlDebug',
     'qmlContext',
     'qjsEngine',
     'qmlRegisterType',
@@ -142,6 +145,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_expression import QQmlExpression
   from ._q_j_s_value import QJSValueList
   from ._qml_engine import qmlEngine
+  from ._qml_info import qmlInfo
+  from ._qml_warning import qmlWarning
+  from ._qml_debug import qmlDebug
   from ._qml_context import qmlContext
   from ._qjs_engine import qjsEngine
   from ._qml_register_type import qmlRegisterType
@@ -219,6 +225,9 @@ else:
       'QQmlExpression': '_q_qml_expression',
       'QJSValueList': '_q_j_s_value',
       'qmlEngine': '_qml_engine',
+      'qmlInfo': '_qml_info',
+      'qmlWarning': '_qml_warning',
+      'qmlDebug': '_qml_debug',
       'qmlContext': '_qml_context',
       'qjsEngine': '_qjs_engine',
       'qmlRegisterType': '_qml_register_type',

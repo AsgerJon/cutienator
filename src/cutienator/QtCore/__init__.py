@@ -338,6 +338,9 @@ __all__ = (
     'qRound',
     'qRound64',
     'qNextPowerOfTwo',
+    'qSetFieldWidth',
+    'qSetPadChar',
+    'qSetRealNumberPrecision',
     'qFuzzyCompare',
     'qFuzzyIsNull',
     'qIsNull',
@@ -705,6 +708,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_round import qRound
   from ._q_round64 import qRound64
   from ._q_next_power_of_two import qNextPowerOfTwo
+  from ._q_set_field_width import qSetFieldWidth
+  from ._q_set_pad_char import qSetPadChar
+  from ._q_set_real_number_precision import qSetRealNumberPrecision
   from ._q_fuzzy_compare import qFuzzyCompare
   from ._q_fuzzy_is_null import qFuzzyIsNull
   from ._q_is_null import qIsNull
@@ -1071,6 +1077,9 @@ else:
       'qRound': '_q_round',
       'qRound64': '_q_round64',
       'qNextPowerOfTwo': '_q_next_power_of_two',
+      'qSetFieldWidth': '_q_set_field_width',
+      'qSetPadChar': '_q_set_pad_char',
+      'qSetRealNumberPrecision': '_q_set_real_number_precision',
       'qFuzzyCompare': '_q_fuzzy_compare',
       'qFuzzyIsNull': '_q_fuzzy_is_null',
       'qIsNull': '_q_is_null',

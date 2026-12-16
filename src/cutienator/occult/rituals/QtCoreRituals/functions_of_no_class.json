@@ -79,6 +79,10 @@
     "ritual_cute_q_set_global_q_hash_seed": ["nothing", "int"],
     "ritual_cute_qt_tr_id": ["text", "chars", "int"],
     "ritual_cute_q_install_message_handler": ["nothing", "address"],
-    "ritual_cute_q_add_post_routine": ["nothing", "address"]
+    "ritual_cute_q_add_post_routine": ["nothing", "address"],
+    "ritual_cute_text_stream_function": ["nothing", "address", "chars"],
+    "ritual_cute_debug_text_stream_function": [
+      "nothing", "address", "chars"
+    ]
   }
 }

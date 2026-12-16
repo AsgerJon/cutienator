@@ -131,7 +131,9 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P133 | gap | Functions in Qt's namespaces that P125 did not count, as 'Qt::endl' and 'QtWebView::initialize'; and the package QtTest | 35 and a package | by hand; see the entry |
+| P138 | gap | 'stream >> x': a number or a text read out of a QDataStream or a QTextStream, and a QString or a QChar written into a QDataStream | 2 classes | a design, shown to him first; see the entry |
+| P139 | gap | A member of an enumerating class put into a QDebug: refused, where C++ writes 'Qt::AlignLeft' | 1 form | by hand; see the entry |
+| P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
@@ -146,7 +148,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 20:29 on
+In all: 94 gaps in 15 rows, and 32 problems (at about 23:26 on
+2026-12-16
+the 35 functions of Qt's namespaces of P133 written, QtTest left; P136 and
+P137 found and struck, numbers that reached Qt as others and letters that
+made no QChar; P138 and P139 new, what is left beside them; at about 20:29 on
 2026-12-16
 QQuickWebEngineView, the web view of Qt Quick, written under P95 with
 QQuickWebEngineFrame, no count changed; P134 and P135 found and struck, a
@@ -990,6 +996,46 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
+- P139. Found 2026-12-16, open, older: 'QDebug << Qt.AlignLeft' raises
+  TypeError, where C++ writes 'Qt::AlignLeft' by the QMetaEnum of the class;
+  'QDebug.toString' does too. A value of a class of Qt, a QObject, a list and
+  a dict go in since P133.
+- P138. Found 2026-12-16, open, older than the ledger: a program cannot read
+  a number out of a QDataStream. C++ writes 'stream >> x', which fills a
+  variable of its own type; a number of Python cannot be filled, and those 14
+  operators of QDataStream and 13 of QTextStream stand in the class files as
+  "an operator taking a number, text or list to change". PySide6 has
+  functions of its own for a QDataStream, as 'readInt32()' and
+  'writeInt32(5)', which Qt has not. What is needed is a way to say the type,
+  as 'QDBusArgument.asVariant' and 'readBytes(cls)' have one. And a QString
+  and a QChar are refused by a QDataStream ('QDataStream &operator<<(
+  QDataStream &, const QString &)'); a str goes in as C's text, its bytes
+  with their length and a zero at the end (2026-12-12).
+- P137. Found and struck 2026-12-16, by hand, older: a QChar could be made of
+  its two bytes alone. 'QChar('a')', 'QChar(0x61)', 'QChar(QChar.
+  SpecialCharacter.Nbsp)' and 'QChar(QLatin1Char(b'a'))' are Qt's other
+  constructors, and a str of one letter is taken wherever Qt takes a QChar,
+  as C++ takes "u'a'": 'stream.setPadChar('0')', 'QString('a').
+  rightJustified(5, '.')'. With it 'QString.arg' of a number with a fraction,
+  of a text and of several texts, stubs before, whose rituals were there.
+- P136. Found and struck 2026-12-16, by hand, older than the ledger: a number
+  reached Qt as another. Where Qt has one form of a function for each size of
+  a number, the class file called the first Qt declares, often the narrowest:
+  'QDebug << 40000' wrote -25536, 'QString().setNum(40000)' gave '-25536',
+  'QVariant(4294967295)' and 'QString.number(4294967295)' gave -1, all
+  without a word; 'QVariant(2 ** 40)' raised OverflowError; 'QTextStream <<
+  5' wrote the letter of that number; a float went through seven digits. In
+  17 class files, found by two scripts (`tmp/keep/eldritch/narrow/scan.py`,
+  by the class files' own "takes in Python what", and `scan_rituals.py`, by
+  the rituals): QTextStream, QDebug, QQmlInfo, QDataStream, QDBusArgument,
+  QCborStreamWriter, QByteArray, QString, QCborValue, QJsonValue, QVariant,
+  QJSValue, QLocale, QDomElement, QRandomGenerator, QPoint and qfloat16.
+  'CuteNumber.chooseForm' picks the form by the number. Where the size shows
+  outside it is one, and a sized number says another: four bytes in a
+  QDataStream ('stream << quint8(5)' is one), an 'int64' on D-Bus; both wrote
+  one byte. Left: QBluetoothUuid of a number of 32 bits, deferred with
+  Bluetooth. ClassText still picks the first form: a class file written anew
+  by ClassGenerator keeps these by their headings.
 - P135. Found and struck 2026-12-16, by hand, older: five things a program
   can do with QWebEnginePage and QWebEngineView that ended it, found by
   trying the same on QQuickWebEngineView. An action or a format of saving
@@ -1007,7 +1053,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QWebEnginePage and QWebEngineFrame and 'printToPdf' of QWebEngineView take
   a function of Python, as Qt's function templates take one of C++, and
   'printToPdf' takes the name of a file alone, as Qt does.
-- P133. Found 2026-12-16, open, older than the ledger: P125 took the
+- P133. The 35 functions written 2026-12-16, at about 23:26, by
+  hand, and with them 'qSetFieldWidth', 'qSetPadChar' and
+  'qSetRealNumberPrecision', which Qt writes in its header alone, and
+  'qmlInfo', 'qmlWarning' and 'qmlDebug', the only ones giving a QQmlInfo,
+  found by asking the libraries for what belongs to no class and no
+  namespace. A QTextStream, a QDebug and a QQmlInfo take Qt's functions
+  ('stream << Qt.hex << 255 << Qt.endl'), and the two last a value of a class
+  of Qt, as 'debug << QPoint(1, 2)'. 'QtAudio' is there as the newer name of
+  'QAudio'. Open: the package QtTest. Found 2026-12-16, older than the
+  ledger: P125 took the
   functions of no class of five packages and, of the namespaces, those of
   'Qt' alone. Found by what the Qt libraries of his PC export in a namespace
   a public header declares (`tmp/keep/eldritch/scripts/spaces.py`), with no
@@ -2005,6 +2060,24 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 23:26, on his word to go on: P133, the 35 functions of
+  Qt's namespaces and six more, in 23 rituals; P136, numbers that reached Qt
+  as others, in 17 class files; P137, QChar of a letter and 'QString.arg' of
+  text, see their entries.
+  `tests/test_ledger_p133_namespaces.py` (13 tests),
+  `tests/test_ledger_p136_numbers.py` (16). Three older tests changed, each
+  as it held the state before: 'QString.arg' as a stub, the count of the
+  functions of no class, and the folders they are looked for in.
+  Checked on his PC, one core, with the display hidden: every function taking
+  a number with 17 numbers before and after, as a table; every function of
+  the namespaces with right uses and wrong ones; the keys of
+  QPasswordDigestor against Python's hashlib; 'resetOpenGLState' and the
+  uniforms of a shader with the software OpenGL, which showed that Qt's form
+  for a 'GLuint' calls OpenGL's for an 'int', so that class was left as it
+  was; the Summon of eight packages, nothing left out; the suite,
+  243 of 243 test files pass (55 skip something), 11m07s;
+  the five example checks. Not checked: another system than Linux.
 
 - 2026-12-16, at about 20:29, on his word to go on: QQuickWebEngineView, the
   web view of Qt Quick, an eldritch class of P95, by hand: each of its 29

@@ -5,8 +5,9 @@ QRandomGenerator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost, save
-#  '_findUIntRow', 'fillRange', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_findUIntRow', 'fillRange', written by hand on 2026-12-06, and 'bounded',
+#  '__doc__', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -54,31 +55,20 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     removes its C++ QRandomGenerator by it, and has no other use for it.
   - Qt's 'int QRandomGenerator::bounded(int highest)': takes in Python what
     'quint32 QRandomGenerator::bounded(quint32 highest)' takes.
-  - Qt's 'int QRandomGenerator::bounded(int lowest, int highest)': takes in
-    Python what 'quint32 QRandomGenerator::bounded(quint32 lowest, quint32
-    highest)' takes.
-  - Qt's 'quint64 QRandomGenerator::bounded(quint64 highest)': takes in
-    Python what 'quint32 QRandomGenerator::bounded(quint32 highest)' takes.
-  - Qt's 'quint64 QRandomGenerator::bounded(quint64 lowest, quint64
-    highest)': takes in Python what 'quint32
-    QRandomGenerator::bounded(quint32 lowest, quint32 highest)' takes.
   - Qt's 'qint64 QRandomGenerator::bounded(qint64 highest)': takes in Python
     what 'quint32 QRandomGenerator::bounded(quint32 highest)' takes.
-  - Qt's 'qint64 QRandomGenerator::bounded(qint64 lowest, qint64 highest)':
-    takes in Python what 'quint32 QRandomGenerator::bounded(quint32 lowest,
-    quint32 highest)' takes.
   - Qt's 'qint64 QRandomGenerator::bounded(int lowest, qint64 highest)':
-    takes in Python what 'quint32 QRandomGenerator::bounded(quint32 lowest,
-    quint32 highest)' takes.
+    takes in Python what 'qint64 QRandomGenerator::bounded(qint64 lowest,
+    qint64 highest)' takes.
   - Qt's 'qint64 QRandomGenerator::bounded(qint64 lowest, int highest)':
-    takes in Python what 'quint32 QRandomGenerator::bounded(quint32 lowest,
-    quint32 highest)' takes.
+    takes in Python what 'qint64 QRandomGenerator::bounded(qint64 lowest,
+    qint64 highest)' takes.
   - Qt's 'quint64 QRandomGenerator::bounded(unsigned int lowest, quint64
-    highest)': takes in Python what 'quint32
-    QRandomGenerator::bounded(quint32 lowest, quint32 highest)' takes.
+    highest)': takes in Python what 'quint64
+    QRandomGenerator::bounded(quint64 lowest, quint64 highest)' takes.
   - Qt's 'quint64 QRandomGenerator::bounded(quint64 lowest, unsigned int
-    highest)': takes in Python what 'quint32
-    QRandomGenerator::bounded(quint32 lowest, quint32 highest)' takes.
+    highest)': takes in Python what 'quint64
+    QRandomGenerator::bounded(quint64 lowest, quint64 highest)' takes.
   - Qt's 'void QRandomGenerator::generate(quint32 *begin, quint32 *end)':
     takes in Python what 'quint32 QRandomGenerator::generate()' takes.
   - Qt's 'void QRandomGenerator::seed(std::seed_seq &sseq)': names
@@ -509,7 +499,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def bounded(self, highest: int) -> int:
     """
-    Calls Qt's 'quint32 QRandomGenerator::bounded(quint32 highest)'.
+    Calls Qt's 'quint32 QRandomGenerator::bounded(quint32 highest)', and for
+    a number no 'quint32' holds the form for a 'quint64'. Qt's forms for
+    numbers with a sign give the same numbers. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator.html#bounded
 
@@ -518,17 +510,29 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
 
     highest : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below 0 or above 2 ** 64 - 1.
     """
     #  quint32 QRandomGenerator::bounded(quint32 highest)
-    return self.uglySide.call(
-        'ritual_ZN16QRandomGenerator7boundedEj', highest,
-    )
+    #  quint64 QRandomGenerator::bounded(quint64 highest)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(highest, {
+        'uint': 'ritual_ZN16QRandomGenerator7boundedEj',
+        'qulonglong': 'ritual_ZN16QRandomGenerator7boundedEy',
+    })
+    return self.uglySide.call(ritual, highest)
 
   @overload(int, int)
   def bounded(self, lowest: int, highest: int) -> int:
     """
     Calls Qt's 'quint32 QRandomGenerator::bounded(quint32 lowest, quint32
-    highest)'.
+    highest)', or the same for two 'int', two 'qint64' or two 'quint64', the
+    first of these that holds both numbers: a lowest number below 0 is one Qt
+    takes. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator.html#bounded
 
@@ -540,11 +544,26 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
 
     highest : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      No type of C++ holds both numbers.
     """
     #  quint32 QRandomGenerator::bounded(quint32 lowest, quint32 highest)
-    return self.uglySide.call(
-        'ritual_ZN16QRandomGenerator7boundedEjj', lowest, highest,
-    )
+    #  and the forms for two int, two qint64 and two quint64
+    from ..cute import qint32, qint64, quint32, quint64
+    for sized, ritual in (
+        (quint32, 'ritual_ZN16QRandomGenerator7boundedEjj'),
+        (qint32, 'ritual_ZN16QRandomGenerator7boundedEii'),
+        (qint64, 'ritual_ZN16QRandomGenerator7boundedExx'),
+        (quint64, 'ritual_ZN16QRandomGenerator7boundedEyy')):
+      least, most = sized.__least__, sized.__most__
+      if least <= lowest <= most and least <= highest <= most:
+        return self.uglySide.call(ritual, lowest, highest)
+    infoSpec = """No type of C++ holds both %d and %d."""
+    raise OverflowError(infoSpec % (lowest, highest))
 
   @overload()
   @overload(int)

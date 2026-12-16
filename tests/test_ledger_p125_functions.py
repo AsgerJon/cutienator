@@ -109,7 +109,9 @@ class TestLedgerP125Functions(BaseTest):
           #  The two for a class of Python do what a template of Qt does.
           self.assertRegex(
               function.__doc__, "(Calls|Does what) Qt's '")
-    self.assertEqual(count, 119)
+    #  119 of 2026-12-16, and of the same day 28 for a
+    #  QTextStream and 3 giving a QQmlInfo (P133).
+    self.assertEqual(count, 119 + 28 + 3)
 
   def test_each_ritual_is_used(self) -> None:
     """The ritual files and their sigil files name the same rituals, and the
@@ -118,9 +120,8 @@ class TestLedgerP125Functions(BaseTest):
     here = os.path.dirname(cutienator.__file__)
     named = set()
     for partName in PACKAGES:
-      for folder in (partName, os.path.join(partName, 'Qt')):
-        folder = os.path.join(here, folder)
-        for name in os.listdir(folder) if os.path.isdir(folder) else ():
+      for folder, _, names in os.walk(os.path.join(here, partName)):
+        for name in names:
           if name.endswith('.py'):
             with open(os.path.join(folder, name), encoding='utf-8') as file:
               named |= {*re.findall(r"'(ritual_cute_\w+)'", file.read())}

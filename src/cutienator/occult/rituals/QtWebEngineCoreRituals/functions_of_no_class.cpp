@@ -35,3 +35,12 @@ extern "C" Q_DECL_EXPORT
 QString *ritual_cute_q_web_engine_get_domain_and_registry(const QUrl *url) {
   return new QString(qWebEngineGetDomainAndRegistry(*url));
 }
+
+#include <QtWebEngineCore/qwebengineglobalsettings.h>
+
+//  bool QWebEngineGlobalSettings::setDnsMode(DnsMode dnsMode)
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_set_dns_mode(
+    const QWebEngineGlobalSettings::DnsMode *dnsMode) {
+  return QWebEngineGlobalSettings::setDnsMode(*dnsMode);
+}

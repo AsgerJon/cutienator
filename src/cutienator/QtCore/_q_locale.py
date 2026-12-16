@@ -7,9 +7,10 @@ QLocale binding of the Qt C++
 #  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost, save
 #  '_takeTerritory', 'territory', 'codeToTerritory', written by hand on
 #  2026-12-01, and '_createDayOfWeekList', 'weekdays', written by hand on
-#  2026-12-07, and 'toString', written by hand on 2026-12-12, and '__eq__',
-#  '__ne__', '__doc__', written by hand on 2026-12-13, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  2026-12-07, and 'toString', written by hand on 2026-12-12 (its forms
+#  taking an int again on 2026-12-16), and 'toCurrencyString', written by
+#  hand on 2026-12-16, and '__eq__', '__ne__', '__doc__', written by hand on
+#  2026-12-13, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -108,8 +109,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - Qt's 'double QLocale::toDouble(QStringView s, bool *ok) const': takes in
     Python what 'double QLocale::toDouble(const QString &s, bool *ok) const'
     takes.
-  - Qt's 'QString QLocale::toString(qulonglong i) const': takes in Python
-    what 'QString QLocale::toString(qlonglong i) const' takes.
   - Qt's 'QString QLocale::toString(long i) const': takes in Python what
     'QString QLocale::toString(qlonglong i) const' takes.
   - Qt's 'QString QLocale::toString(ulong i) const': takes in Python what
@@ -122,10 +121,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     'QString QLocale::toString(qlonglong i) const' takes.
   - Qt's 'QString QLocale::toString(uint i) const': takes in Python what
     'QString QLocale::toString(qlonglong i) const' takes.
-  - Qt's 'QString QLocale::toString(qulonglong number, int fieldWidth,
-    char32_t fillChar) const': takes in Python what 'QString
-    QLocale::toString(qlonglong number, int fieldWidth, char32_t fillChar)
-    const' takes.
   - Qt's 'QString QLocale::toString(int number, int fieldWidth, char32_t
     fillChar) const': takes in Python what 'QString
     QLocale::toString(qlonglong number, int fieldWidth, char32_t fillChar)
@@ -162,10 +157,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - Qt's 'QString QLocale::toString(const QDateTime &dateTime, QStringView
     format) const': takes in Python what 'QString QLocale::toString(const
     QDateTime &dateTime, const QString &format) const' takes.
-  - Qt's 'QString QLocale::toCurrencyString(qulonglong a0, const QString
-    &symbol) const': takes in Python what 'QString
-    QLocale::toCurrencyString(qlonglong a0, const QString &symbol) const'
-    takes.
   - Qt's 'QString QLocale::toCurrencyString(short i, const QString &symbol)
     const': takes in Python what 'QString QLocale::toCurrencyString(qlonglong
     a0, const QString &symbol) const' takes.
@@ -2118,7 +2109,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def toString(self, i: int) -> str:
     """
-    Calls Qt's 'QString QLocale::toString(qlonglong i) const'.
+    Calls Qt's 'QString QLocale::toString(qlonglong i) const', and for a
+    number above 2 ** 63 - 1 the form for a 'qulonglong'. Written by hand on
+    2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toString
 
@@ -2133,15 +2126,29 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
     #  QString QLocale::toString(qlonglong i) const
-    return self.uglySide.call('ritual_ZNK7QLocale8toStringEx', i)
+    #  QString QLocale::toString(qulonglong i) const
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(i, {
+        'qlonglong': 'ritual_ZNK7QLocale8toStringEx',
+        'qulonglong': 'ritual_ZNK7QLocale8toStringEy',
+    })
+    return self.uglySide.call(ritual, i)
 
   @overload(int, int, int)
   def toString(self, number: int, fieldWidth: int, fillChar: int) -> str:
     """
     Calls Qt's 'QString QLocale::toString(qlonglong number, int fieldWidth,
-    char32_t fillChar) const'.
+    char32_t fillChar) const', and for a number above 2 ** 63 - 1 the form
+    for a 'qulonglong'. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toString
 
@@ -2162,12 +2169,24 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
     #  QString QLocale::toString(qlonglong number, int fieldWidth, char32_t
     #      fillChar) const
-    return self.uglySide.call(
-        'ritual_ZNK7QLocale8toStringExiDi', number, fieldWidth, fillChar,
-    )
+    #  QString QLocale::toString(qulonglong number, int fieldWidth, char32_t
+    #      fillChar) const
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(number, {
+        'qlonglong': 'ritual_ZNK7QLocale8toStringExiDi',
+        'qulonglong': 'ritual_ZNK7QLocale8toStringEyiDi',
+    })
+    return self.uglySide.call(ritual, number, fieldWidth, fillChar)
 
   @overload(float)
   @overload(float, str)
@@ -3482,7 +3501,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   ) -> str:
     """
     Calls Qt's 'QString QLocale::toCurrencyString(qlonglong a0, const QString
-    &symbol) const'.
+    &symbol) const', and for a number above 2 ** 63 - 1 the form for a
+    'qulonglong'. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toCurrencyString
 
@@ -3502,12 +3522,24 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
     #  QString QLocale::toCurrencyString(qlonglong a0, const QString &symbol)
     #      const
-    return self.uglySide.call(
-        'ritual_ZNK7QLocale16toCurrencyStringExRK7QString', value, symbol,
-    )
+    #  QString QLocale::toCurrencyString(qulonglong a0, const QString
+    #      &symbol) const
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(value, {
+        'qlonglong': 'ritual_ZNK7QLocale16toCurrencyStringExRK7QString',
+        'qulonglong': 'ritual_ZNK7QLocale16toCurrencyStringEyRK7QString',
+    })
+    return self.uglySide.call(ritual, value, symbol)
 
   @overload(float)
   @overload(float, str)

@@ -6,9 +6,10 @@ QTextStream binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtextstream.h, Qt 6.12.0. Changes made here are lost, save
 #  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again on
-#  2026-12-15), and 'setString', written by hand on 2026-12-15, and
-#  'setDevice', '__init__', written by hand on 2026-12-15, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  2026-12-15 and 2026-12-16), and 'setString', written by hand on
+#  2026-12-15, and '__rshift__' and '_runInside', written by hand on
+#  2026-12-16, and 'setDevice', '__init__', written by hand on 2026-12-15,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -22,9 +23,10 @@ from ..occult import Rituals
 from . import QIODeviceBase, QStringConverter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Callable, Optional
 
   from . import QByteArray, QChar, QIODevice, QLatin1String, QLocale, QString
+  from . import QTextStreamManipulator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +37,7 @@ else:
   QLatin1String = WAIT['QLatin1String']
   QLocale = WAIT['QLocale']
   QString = WAIT['QString']
+  QTextStreamManipulator = WAIT['QTextStreamManipulator']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -99,24 +102,22 @@ class QTextStream(QIODeviceBase):
     taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(QString &s)': an operator
     taking a number, text or list to change.
+  - Qt's 'QTextStream &QTextStream::operator<<(char16_t ch)': a letter is
+    handed over as a QChar or as text: an int is written in figures.
   - Qt's 'QTextStream &QTextStream::operator<<(short i)': takes in Python
-    what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+    what 'QTextStream &QTextStream::operator<<(qlonglong i)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(unsigned short i)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+    Python what 'QTextStream &QTextStream::operator<<(qlonglong i)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(int i)': takes in Python what
-    'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+    'QTextStream &QTextStream::operator<<(qlonglong i)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(unsigned int i)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+    Python what 'QTextStream &QTextStream::operator<<(qlonglong i)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(long i)': takes in Python what
-    'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+    'QTextStream &QTextStream::operator<<(qlonglong i)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(unsigned long i)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
-  - Qt's 'QTextStream &QTextStream::operator<<(qlonglong i)': takes in Python
-    what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
-  - Qt's 'QTextStream &QTextStream::operator<<(qulonglong i)': takes in
-    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
-  - Qt's 'QTextStream &QTextStream::operator<<(double f)': takes in Python
-    what 'QTextStream &QTextStream::operator<<(float f)' takes.
+    Python what 'QTextStream &QTextStream::operator<<(qlonglong i)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(float f)': takes in Python
+    what 'QTextStream &QTextStream::operator<<(double f)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(char ch)': takes in Python
     what 'QTextStream &QTextStream::operator<<(const QString &s)' takes
     (written by hand on 2026-12-12: a str is text, as Qt writes a QString).
@@ -140,6 +141,9 @@ class QTextStream(QIODeviceBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTextStream.
+  - Qt's functions and manipulators are put into the stream as in C++,
+    written by hand: 'stream << Qt.hex << 255 << Qt.endl', 'stream <<
+    qSetFieldWidth(8) << 42' and 'stream >> Qt.ws'.
   """
 
   #  The enums Qt writes inside QTextStream, each a class in here as in C++,
@@ -802,7 +806,10 @@ class QTextStream(QIODeviceBase):
   @overload(object)
   def __rshift__(self, c: object) -> Optional[QTextStream]:
     """
-    Calls Qt's 'QTextStream &QTextStream::operator>>(char *c)'.
+    Calls Qt's 'QTextStream &QTextStream::operator>>(char *c)'; and a
+    function taking the stream and giving it back with the stream, as
+    'stream >> Qt.ws': Qt's 'QTextStream &operator>>(QTextStream &s,
+    QTextStreamFunction f)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator>>
 
@@ -823,6 +830,9 @@ class QTextStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
+    if callable(c):
+      #  QTextStream &operator>>(QTextStream &s, QTextStreamFunction f)
+      return self._runInside(c)
     #  QTextStream &QTextStream::operator>>(char *c)
     c = self._memoryOf(c, ctypes.c_char, True)
     address = self.uglySide.call('ritual_ZN11QTextStreamrsEPc', c[0])
@@ -891,17 +901,22 @@ class QTextStream(QIODeviceBase):
     return QTextStream._cuteAt(address)
 
   @overload(int)
-  def __lshift__(self, ch: int) -> Optional[QTextStream]:
+  def __lshift__(self, i: int) -> Optional[QTextStream]:
     """
-    Calls Qt's 'QTextStream &QTextStream::operator<<(char16_t ch)'.
+    Calls Qt's 'QTextStream &QTextStream::operator<<(qlonglong i)': the
+    number is written in figures, in the base and with the signs the stream
+    was told, as C++ writes an int. A letter is a QChar or a str. Python's
+    int has no size: the number goes to the form for a 'qlonglong', and one
+    above 2 ** 63 - 1 to the form for a 'qulonglong'. Qt writes the same
+    figures by its narrower forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
 
     Parameters
     ----------
 
-    ch : int
-      Passed on as it is.
+    i : int
+      Passed on as it is; a bool is written as 1 or 0, as in C++.
 
     Returns
     -------
@@ -909,15 +924,30 @@ class QTextStream(QIODeviceBase):
     Optional[QTextStream]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QTextStream &QTextStream::operator<<(char16_t ch)
-    address = self.uglySide.call('ritual_ZN11QTextStreamlsEDs', ch)
+    #  QTextStream &QTextStream::operator<<(qlonglong i)
+    #  QTextStream &QTextStream::operator<<(qulonglong i)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(i, {
+        'qlonglong': 'ritual_ZN11QTextStreamlsEx',
+        'qulonglong': 'ritual_ZN11QTextStreamlsEy',
+    })
+    address = self.uglySide.call(ritual, i)
     return QTextStream._cuteAt(address)
 
   @overload(float)
   def __lshift__(self, f: float) -> Optional[QTextStream]:
     """
-    Calls Qt's 'QTextStream &QTextStream::operator<<(float f)'.
+    Calls Qt's 'QTextStream &QTextStream::operator<<(double f)'. A float of
+    Python is a 'double', of which Qt's form for a 'float' keeps seven
+    digits. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
 
@@ -934,8 +964,8 @@ class QTextStream(QIODeviceBase):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QTextStream &QTextStream::operator<<(float f)
-    address = self.uglySide.call('ritual_ZN11QTextStreamlsEf', f)
+    #  QTextStream &QTextStream::operator<<(double f)
+    address = self.uglySide.call('ritual_ZN11QTextStreamlsEd', f)
     return QTextStream._cuteAt(address)
 
   @overload(QLatin1String)
@@ -993,6 +1023,33 @@ class QTextStream(QIODeviceBase):
     )
     return QTextStream._cuteAt(address)
 
+  @overload(QTextStreamManipulator)
+  def __lshift__(self, m: QTextStreamManipulator) -> QTextStream:
+    """
+    Calls Qt's 'QTextStream &operator<<(QTextStream &s,
+    QTextStreamManipulator m)': 'stream << qSetFieldWidth(8) << 42'. Written
+    by hand on 2026-12-16.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextstream.html#qtextstream-manipulators
+
+    Parameters
+    ----------
+
+    m : QTextStreamManipulator
+      Passed on as a value: Qt reads the C++ QTextStreamManipulator, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QTextStream
+      This stream.
+    """
+    #  QTextStream &operator<<(QTextStream &s, QTextStreamManipulator m)
+    m.exec(self)
+    return self
+
   @overload(NoneType)
   def __lshift__(self, c: Optional[str]) -> Optional[QTextStream]:
     """
@@ -1022,7 +1079,19 @@ class QTextStream(QIODeviceBase):
   @overload(object)
   def __lshift__(self, ptr: object) -> Optional[QTextStream]:
     """
-    Calls Qt's 'QTextStream &QTextStream::operator<<(const void *ptr)'.
+    Puts into the stream what its other forms do not name:
+
+    - A function taking the stream and giving it back is called with it, as
+      'stream << Qt.hex << 255 << Qt.endl': Qt's 'QTextStream
+      &operator<<(QTextStream &s, QTextStreamFunction f)'. One a program
+      wrote is taken as well.
+    - A member of an enumerating class is written as its number, as in C++,
+      where the class is not a scoped one.
+    - bytes and a bytearray are a QByteArray, a QString and a QStringView
+      are their text, a QLatin1Char is a QChar.
+    - Of any other object with the buffer protocol, as an array.array, the
+      address is written: Qt's 'QTextStream &QTextStream::operator<<(const
+      void *ptr)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
 
@@ -1030,10 +1099,7 @@ class QTextStream(QIODeviceBase):
     ----------
 
     ptr : object
-      Memory Qt reads: any object with the buffer protocol, as a memoryview
-      or an array.array; bytes and a bytearray are a QByteArray. Qt is handed
-      where it begins and reads as much as it needs, as in C++. An int is
-      taken as an address and passed on as it is, and None as no address.
+      One of these.
 
     Returns
     -------
@@ -1046,6 +1112,28 @@ class QTextStream(QIODeviceBase):
       #  Python's bytes are a QByteArray, and not where memory begins.
       from . import QByteArray
       return self << QByteArray(bytes(ptr))
+    from ..cute import CuteJoin, CuteMixin
+    if isinstance(ptr, CuteMixin):
+      from . import QChar, QLatin1Char, QString, QStringView
+      if isinstance(ptr, QString):
+        return self << str(ptr)
+      if isinstance(ptr, QStringView):
+        return self << ptr.toString()
+      if isinstance(ptr, QLatin1Char):
+        return self << QChar(ptr)
+      infoSpec = """Qt has no operator writing a '%s' to a QTextStream."""
+      raise TypeError(infoSpec % type(ptr).__name__)
+    if isinstance(ptr, (CuteNum, CuteFlags, CuteJoin)):
+      if not isinstance(ptr, CuteJoin) and type(ptr).isScoped():
+        infoSpec = """A QTextStream takes a member of an enumerating class as
+        its number, but not of a scoped one ('enum class'), as '%s': give
+        its number, as 'member.value'."""
+        info = infoSpec % type(ptr).__name__
+        raise TypeError(' '.join(info.split()))
+      return self << ptr.value
+    if callable(ptr):
+      #  QTextStream &operator<<(QTextStream &s, QTextStreamFunction f)
+      return self._runInside(ptr)
     #  QTextStream &QTextStream::operator<<(const void *ptr)
     ptr = self._memoryOf(ptr, None, False)
     address = self.uglySide.call('ritual_ZN11QTextStreamlsEPKv', ptr[0])
@@ -1059,6 +1147,27 @@ class QTextStream(QIODeviceBase):
     other side of the operator.
     """
     return NotImplemented
+
+  def _runInside(self, function: Callable) -> QTextStream:
+    """
+    Calls a function put into the stream, as 'Qt.endl', with the stream, as
+    Qt's 'operator<<' and 'operator>>' for a QTextStreamFunction do, and
+    gives what it gives. Written by hand on 2026-12-16.
+
+    Raises
+    ------
+
+    TypeError
+      The function gives something else than a QTextStream, which the next
+      '<<' could not write into.
+    """
+    stream = function(self)
+    if isinstance(stream, QTextStream):
+      return stream
+    infoSpec = """A function put into a QTextStream takes the stream and
+    gives it back: '%s' gave '%r'."""
+    name = getattr(function, '__name__', type(function).__name__)
+    raise TypeError(' '.join((infoSpec % (name, stream)).split()))
 
   def __bool__(self) -> bool:
     """

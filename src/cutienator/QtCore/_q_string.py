@@ -16,14 +16,16 @@ QString binding of the Qt C++
 #  'toStdU32String', 'toStdWString', written by hand on 2026-12-06,
 #  '__str__', written by hand on 2026-12-07, 'assign', its form taking an
 #  iterable written by hand on 2026-12-08, '__copy__', '__deepcopy__',
-#  written by hand on 2026-12-12, 'number', 'setNum', written by hand
-#  on 2026-12-14, and '__add__', '__radd__', '__iadd__', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, 'number', 'setNum', written by hand on
+#  2026-12-14, these two and the forms of 'arg' for a number with a fraction
+#  and for text on 2026-12-16, and '__add__', '__radd__', '__iadd__', written
+#  by hand on 2026-12-15, and '__doc__', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
 from typing import TYPE_CHECKING
-from worktoy.core.sentinels import THIS
+from worktoy.core.sentinels import ARGS, THIS
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
@@ -180,33 +182,29 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QString::localeAwareCompare(QStringView s1, QStringView s2)':
     takes in Python what 'int QString::localeAwareCompare(const QString &s1,
     const QString &s2)' takes.
+  - Qt's 'QString &QString::setNum(short a0, int base)': takes in Python what
+    'QString &QString::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QString &QString::setNum(ushort a0, int base)': takes in Python
-    what 'QString &QString::setNum(short a0, int base)' takes.
+    what 'QString &QString::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QString &QString::setNum(int a0, int base)': takes in Python what
-    'QString &QString::setNum(short a0, int base)' takes.
+    'QString &QString::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QString &QString::setNum(uint a0, int base)': takes in Python what
-    'QString &QString::setNum(short a0, int base)' takes.
+    'QString &QString::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QString &QString::setNum(long a0, int base)': takes in Python what
-    'QString &QString::setNum(short a0, int base)' takes.
+    'QString &QString::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QString &QString::setNum(ulong a0, int base)': takes in Python what
-    'QString &QString::setNum(short a0, int base)' takes.
-  - Qt's 'QString &QString::setNum(qlonglong a0, int base)': takes in Python
-    what 'QString &QString::setNum(short a0, int base)' takes.
-  - Qt's 'QString &QString::setNum(qulonglong a0, int base)': takes in Python
-    what 'QString &QString::setNum(short a0, int base)' takes.
-  - Qt's 'QString &QString::setNum(double a0, char format, int precision)':
-    takes in Python what 'QString &QString::setNum(float a0, char format, int
-    precision)' takes.
+    'QString &QString::setNum(qlonglong a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(float a0, char format, int precision)':
+    takes in Python what 'QString &QString::setNum(double a0, char format,
+    int precision)' takes.
+  - Qt's 'QString QString::number(int a0, int base)': takes in Python what
+    'QString QString::number(qlonglong a0, int base)' takes.
   - Qt's 'QString QString::number(uint a0, int base)': takes in Python what
-    'QString QString::number(int a0, int base)' takes.
+    'QString QString::number(qlonglong a0, int base)' takes.
   - Qt's 'QString QString::number(long a0, int base)': takes in Python what
-    'QString QString::number(int a0, int base)' takes.
+    'QString QString::number(qlonglong a0, int base)' takes.
   - Qt's 'QString QString::number(ulong a0, int base)': takes in Python what
-    'QString QString::number(int a0, int base)' takes.
-  - Qt's 'QString QString::number(qlonglong a0, int base)': takes in Python
-    what 'QString QString::number(int a0, int base)' takes.
-  - Qt's 'QString QString::number(qulonglong a0, int base)': takes in Python
-    what 'QString QString::number(int a0, int base)' takes.
+    'QString QString::number(qlonglong a0, int base)' takes.
   - Qt's 'bool operator==(const QString &lhs, const QString &rhs)': an
     operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QString &lhs, const QString &rhs)': an
@@ -462,9 +460,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     number, is written by hand: the type is that of the number given, a
     bool, an int for C++'s 'int', one of cutienator's sized numbers, as
     'arg(quint64(7))', or a member of an enum of Qt. Qt's other templates of
-    'arg', for a number with a fraction, for text and for several texts,
-    have no cute function yet: 'arg' with a 'float' or with one 'str' raises
-    'NotImplementedError'.
+    'arg', for a number with a fraction, for text and for several texts, are
+    written by hand too: 'arg(2.5, 0, 'f', 2)', 'arg('text')', 'arg('a',
+    'b')'.
   - Qt's conversion operator 'operator std::u16string_view()', which C++
     calls by itself wherever a std::u16string_view is taken, is '__str__',
     written by hand: 'str(QString("abc"))' gives 'abc', every letter.
@@ -1342,7 +1340,10 @@ class QString(CuteMixin, metaclass=MetaCute):
   @overload(int, int)
   def number(n: int, base: int = 10) -> str:
     """
-    Calls Qt's 'QString QString::number(int a0, int base)'.
+    Calls Qt's 'QString QString::number(qlonglong a0, int base)'. Python's
+    int has no size: the number goes to the form for a 'qlonglong', and one
+    above 2 ** 63 - 1 to the form for a 'qulonglong'. Qt writes the same
+    figures by its narrower forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#number
 
@@ -1360,9 +1361,22 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QString QString::number(int a0, int base)
-    return Rituals.callFrom('QtCore', 'ritual_ZN7QString6numberEii', n, base)
+    #  QString QString::number(qlonglong a0, int base)
+    #  QString QString::number(qulonglong a0, int base)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(n, {
+        'qlonglong': 'ritual_ZN7QString6numberExi',
+        'qulonglong': 'ritual_ZN7QString6numberEyi',
+    })
+    return Rituals.callFrom('QtCore', ritual, n, base)
 
   @staticmethod
   @overload(float)
@@ -3892,7 +3906,10 @@ class QString(CuteMixin, metaclass=MetaCute):
   @overload(int, int)
   def setNum(self, n: int, base: int = 10) -> str:
     """
-    Calls Qt's 'QString &QString::setNum(short a0, int base)'.
+    Calls Qt's 'QString &QString::setNum(qlonglong a0, int base)'. Python's
+    int has no size: the number goes to the form for a 'qlonglong', and one
+    above 2 ** 63 - 1 to the form for a 'qulonglong'. Qt writes the same
+    figures by its narrower forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#setNum
 
@@ -3910,9 +3927,22 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QString &QString::setNum(short a0, int base)
-    address = self.uglySide.call('ritual_ZN7QString6setNumEsi', n, base)
+    #  QString &QString::setNum(qlonglong a0, int base)
+    #  QString &QString::setNum(qulonglong a0, int base)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(n, {
+        'qlonglong': 'ritual_ZN7QString6setNumExi',
+        'qulonglong': 'ritual_ZN7QString6setNumEyi',
+    })
+    address = self.uglySide.call(ritual, n, base)
     return Rituals.takeText(address)
 
   @overload(float)
@@ -3925,8 +3955,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       precision: int = 6,
   ) -> str:
     """
-    Calls Qt's 'QString &QString::setNum(float a0, char format, int
-    precision)'.
+    Calls Qt's 'QString &QString::setNum(double a0, char format, int
+    precision)'. A float of Python is a 'double', of which Qt's form for a
+    'float' keeps seven digits. Written by hand on 2026-12-16.
 
     Written by hand on 2026-12-14 (the ledger's P49): 'format' may be left
     out, as Qt lets it; 'setNum(2.5)' was refused.
@@ -3953,11 +3984,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back, read from its own QString.
     """
-    #  QString &QString::setNum(float a0, char format, int precision)
+    #  QString &QString::setNum(double a0, char format, int precision)
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     address = self.uglySide.call(
-        'ritual_ZN7QString6setNumEfci',
+        'ritual_ZN7QString6setNumEdci',
         n, format.encode('latin-1'), precision,
     )
     return Rituals.takeText(address)
@@ -6566,26 +6597,159 @@ class QString(CuteMixin, metaclass=MetaCute):
 
   @overload(float)
   @overload(float, int)
-  @overload(float, int, int)
-  @overload(float, int, int, QChar)
   @overload(float, int, str)
   @overload(float, int, str, int)
   @overload(float, int, str, int, QChar)
+  def arg(
+      self,
+      a: float,
+      fieldWidth: int = 0,
+      format: str = 'g',
+      precision: int = -1,
+      fillChar: Optional[QChar] = None,
+  ) -> str:
+    """
+    Gives a copy of this text with its lowest numbered place marker, as
+    '%1', replaced by a number with a fraction, as Qt's template 'QString
+    QString::arg<T>(T a, int fieldWidth, char format, int precision, QChar
+    fillChar) const': 'QString('%1 m').arg(2.5, 0, 'f', 2)' is '2.50 m'.
+    Written by hand on 2026-12-16.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#arg-3
+
+    Parameters
+    ----------
+
+    a : float
+      The number.
+
+    fieldWidth : int
+      The least number of letters, filled up in front, or behind where it is
+      below 0. May be left out, as in Qt: it is then 0.
+
+    format : str
+      One letter, 'e', 'E', 'f', 'F', 'g' or 'G', as in Qt's
+      'QString.number'. May be left out, as in Qt: it is then 'g'.
+
+    precision : int
+      The number of digits, as the format counts them. May be left out, as
+      in Qt: it is then -1, for which Qt writes six.
+
+    fillChar : Optional[QChar]
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+      May be left out, as in Qt: it is then a space.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      'format' is none of those six letters.
+    """
+    if len(format) != 1 or format not in 'eEfFgG':
+      infoSpec = """Qt's 'QString::arg' writes a number with a fraction in
+      one of the formats 'e', 'E', 'f', 'F', 'g' and 'G', not %r."""
+      raise ValueError(' '.join((infoSpec % format).split()))
+    fill = QChar(0x20, 0) if fillChar is None else fillChar
+    #  QString QString::arg<double>(double a, int fieldWidth, char format,
+    #      int precision, QChar fillChar) const
+    return self.uglySide.call(
+        'ritual_ZNK7QString3argIdLb1EEES_T_ici5QChar',
+        a, fieldWidth, format.encode('latin-1'), precision,
+        self._valueOf(fill),
+    )
+
+  @overload(float, int, int)
+  @overload(float, int, int, QChar)
+  def arg(self, a: float, *__: object) -> Never:
+    """
+    Refuses a base for a number with a fraction, which is no whole number to
+    Qt even where it is one, as 2.0: what stands there is the format, as
+    'f'. Written by hand.
+    """
+    infoSpec = """Qt's 'QString::arg' writes a whole number in a base, and
+    %r is a number with a fraction: hand over 'int(%r)', or a format, as
+    'f', in the place of the base."""
+    raise TypeError(' '.join((infoSpec % (a, a)).split()))
+
   @overload(str)
   @overload(str, int)
   @overload(str, int, QChar)
-  def arg(self, *__: object, **_: object) -> Never:
+  def arg(
+      self,
+      a: str,
+      fieldWidth: int = 0,
+      fillChar: Optional[QChar] = None,
+  ) -> str:
     """
-    Qt's other templates of 'QString::arg', for a number with a fraction
-    and for text: each a template, a pattern and no single function, with
-    no cute function yet. A 'float' is refused here even where it is a
-    whole number, which the cute function for whole numbers would write
-    as one.
+    Gives a copy of this text with its lowest numbered place marker, as
+    '%1', replaced by a text, as Qt's template 'QString QString::arg<T>(const
+    T &a, int fieldWidth, QChar fillChar) const'. Written by hand on
+    2026-12-16.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#arg-1
+
+    Parameters
+    ----------
+
+    a : str
+      The text.
+
+    fieldWidth : int
+      The least number of letters, filled up in front, or behind where it is
+      below 0. May be left out, as in Qt: it is then 0.
+
+    fillChar : Optional[QChar]
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+      May be left out, as in Qt: it is then a space.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
     """
-    raise NotImplementedError(
-        "'QString.arg' has no cute function yet for a number with a "
-        "fraction or for text. Qt's 'QString::arg': a template: a pattern "
-        "and no single function.")
+    fill = QChar(0x20, 0) if fillChar is None else fillChar
+    #  QString QString::arg<QString>(const QString &a, int fieldWidth,
+    #      QChar fillChar) const
+    return self.uglySide.call(
+        'ritual_ZNK7QString3argIS_Lb1EEES_RKT_i5QChar',
+        a, fieldWidth, self._valueOf(fill),
+    )
+
+  @overload(str, str)
+  @overload(str, str, ARGS[str])
+  def arg(self, *args: str) -> str:
+    """
+    Gives a copy of this text with its place markers replaced by several
+    texts in one go, as Qt's template 'QString QString::arg<Args...>(Args
+    &&...args) const': a '%1' inside of one of them stays as it is, where
+    'arg' called again and again would replace it. See 'QStringView.arg',
+    which Qt's template hands them to. Written by hand on 2026-12-16.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#arg
+
+    Parameters
+    ----------
+
+    *args : str
+      The texts: the first replaces every marker of the lowest number, the
+      second every one of the next.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    from . import QAnyStringView
+    return QAnyStringView._argToQStringDispatch(
+        'QString::arg', self, args)
 
   @overload(complex)
   @overload(complex, int)

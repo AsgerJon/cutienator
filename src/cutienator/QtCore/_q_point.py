@@ -4,8 +4,9 @@ QPoint binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qpoint.h,
-#  Qt 6.12.0. Changes made here are lost, save 'rx', 'ry', written by hand
-#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Qt 6.12.0. Changes made here are lost, save 'rx', 'ry', written by hand on
+#  2026-12-06, and '__mul__', '__rmul__', '__imul__', '__doc__', written by
+#  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -45,12 +46,12 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPoint &QPoint::operator*=(double factor)': takes in Python what
-    'QPoint &QPoint::operator*=(float factor)' takes.
-  - Qt's 'QPoint operator*(const QPoint &p, double factor)': takes in Python
-    what 'QPoint operator*(const QPoint &p, float factor)' takes.
-  - Qt's 'QPoint operator*(double factor, const QPoint &p)': takes in Python
-    what 'QPoint operator*(float factor, const QPoint &p)' takes.
+  - Qt's 'QPoint &QPoint::operator*=(float factor)': takes in Python what
+    'QPoint &QPoint::operator*=(double factor)' takes.
+  - Qt's 'QPoint operator*(const QPoint &p, float factor)': takes in Python
+    what 'QPoint operator*(const QPoint &p, double factor)' takes.
+  - Qt's 'QPoint operator*(float factor, const QPoint &p)': takes in Python
+    what 'QPoint operator*(double factor, const QPoint &p)' takes.
   - Qt's 'QPoint::QPoint(Representation xpos, Representation ypos)': takes a
     type Python has no way to hand over yet.
   - Qt's 'QPoint::~QPoint()': the destructor: Python removes its C++ QPoint
@@ -315,7 +316,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   @overload(float)
   def __imul__(self, factor: float) -> QPoint:
     """
-    Calls Qt's 'QPoint &QPoint::operator*=(float factor)'.
+    Calls Qt's 'QPoint &QPoint::operator*=(double factor)'. A float of Python
+    is a 'double', of which Qt's form for a 'float' keeps seven digits.
+    Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qpoint.html#operator*=
 
@@ -325,8 +328,8 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     factor : float
       Passed on as it is.
     """
-    #  QPoint &QPoint::operator*=(float factor)
-    self.uglySide.call('ritual_ZN6QPointmLEf', factor)
+    #  QPoint &QPoint::operator*=(double factor)
+    self.uglySide.call('ritual_ZN6QPointmLEd', factor)
     return self
 
   @overload(int)
@@ -514,7 +517,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   @overload(float)
   def __mul__(self, factor: float) -> QPoint:
     """
-    Calls Qt's 'QPoint operator*(const QPoint &p, float factor)'.
+    Calls Qt's 'QPoint operator*(const QPoint &p, double factor)'. A float of
+    Python is a 'double', of which Qt's form for a 'float' keeps seven
+    digits. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qpoint.html#operator*
 
@@ -530,9 +535,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
-    #  QPoint operator*(const QPoint &p, float factor)
+    #  QPoint operator*(const QPoint &p, double factor)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmlRK6QPointf', CuteMixin._valueOf(self), factor,
+        'QtCore', 'ritual_ZmlRK6QPointd', CuteMixin._valueOf(self), factor,
     )
     return QPoint._cuteOwning(address)
 
@@ -573,7 +578,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   @overload(float)
   def __rmul__(self, factor: float) -> QPoint:
     """
-    Calls Qt's 'QPoint operator*(float factor, const QPoint &p)'.
+    Calls Qt's 'QPoint operator*(double factor, const QPoint &p)'. A float of
+    Python is a 'double', of which Qt's form for a 'float' keeps seven
+    digits. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qpoint.html#operator*
 
@@ -589,9 +596,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     QPoint
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
-    #  QPoint operator*(float factor, const QPoint &p)
+    #  QPoint operator*(double factor, const QPoint &p)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmlfRK6QPoint', factor, CuteMixin._valueOf(self),
+        'QtCore', 'ritual_ZmldRK6QPoint', factor, CuteMixin._valueOf(self),
     )
     return QPoint._cuteOwning(address)
 

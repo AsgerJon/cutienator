@@ -95,6 +95,9 @@
     ],
     "ritual_cute_debug_to_string": ["text", "address", "address"],
     "ritual_cute_debug_to_bytes": ["address", "address", "address"],
+    "ritual_cute_debug_put_value": [
+      "nothing", "address", "address", "address"
+    ],
     "ritual_cute_debug_put_tuple": [
       "nothing", "address", "size_t", "address", "address"
     ],

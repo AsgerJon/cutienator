@@ -6,8 +6,8 @@ QCborStreamWriter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborstreamwriter.h, Qt 6.12.0. Changes made here are lost, save
 #  '__doc__', written by hand on 2026-12-15, and 'setDevice', '__init__',
-#  written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-15, and 'append', written by hand on
+#  2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -64,20 +64,18 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCborStreamWriter::~QCborStreamWriter()': the destructor: Python
     removes its C++ QCborStreamWriter by it, and has no other use for it.
-  - Qt's 'void QCborStreamWriter::append(qint64 i)': takes in Python what
-    'void QCborStreamWriter::append(quint64 u)' takes.
   - Qt's 'void QCborStreamWriter::append(QCborNegativeInteger n)': names the
     enum 'QCborNegativeInteger', whose class cannot be named here.
   - Qt's 'void QCborStreamWriter::append(QUtf8StringView str)': takes a type
     Python has no way to hand over yet.
   - Qt's 'void QCborStreamWriter::append(QCborTag tag)': names the enum
     'QCborTag', whose class cannot be named here.
-  - Qt's 'void QCborStreamWriter::append(double d)': takes in Python what
-    'void QCborStreamWriter::append(float f)' takes.
+  - Qt's 'void QCborStreamWriter::append(float f)': takes in Python what
+    'void QCborStreamWriter::append(double d)' takes.
   - Qt's 'void QCborStreamWriter::append(int i)': takes in Python what 'void
-    QCborStreamWriter::append(quint64 u)' takes.
+    QCborStreamWriter::append(qint64 i)' takes.
   - Qt's 'void QCborStreamWriter::append(uint u)': takes in Python what 'void
-    QCborStreamWriter::append(quint64 u)' takes.
+    QCborStreamWriter::append(qint64 i)' takes.
 
   What has no ritual
   ------------------
@@ -255,20 +253,36 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def append(self, u: int) -> None:
+  def append(self, i: int) -> None:
     """
-    Calls Qt's 'void QCborStreamWriter::append(quint64 u)'.
+    Calls Qt's 'void QCborStreamWriter::append(qint64 i)', and for a number
+    above 2 ** 63 - 1 'void QCborStreamWriter::append(quint64 u)'. CBOR keeps
+    a whole number in as few bytes as it needs, whatever the type of C++ was.
+    Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborstreamwriter.html#append
 
     Parameters
     ----------
 
-    u : int
+    i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
+    #  void QCborStreamWriter::append(qint64 i)
     #  void QCborStreamWriter::append(quint64 u)
-    self.uglySide.call('ritual_ZN17QCborStreamWriter6appendEy', u)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(i, {
+        'qlonglong': 'ritual_ZN17QCborStreamWriter6appendEx',
+        'qulonglong': 'ritual_ZN17QCborStreamWriter6appendEy',
+    })
+    self.uglySide.call(ritual, i)
 
   @overload(QByteArrayView)
   def append(self, ba: QByteArrayView) -> None:
@@ -394,20 +408,22 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(float)
-  def append(self, f: float) -> None:
+  def append(self, d: float) -> None:
     """
-    Calls Qt's 'void QCborStreamWriter::append(float f)'.
+    Calls Qt's 'void QCborStreamWriter::append(double d)', which writes eight
+    bytes. A float of Python is a 'double', of which Qt's form for a 'float'
+    keeps seven digits. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborstreamwriter.html#append
 
     Parameters
     ----------
 
-    f : float
+    d : float
       Passed on as it is.
     """
-    #  void QCborStreamWriter::append(float f)
-    self.uglySide.call('ritual_ZN17QCborStreamWriter6appendEf', f)
+    #  void QCborStreamWriter::append(double d)
+    self.uglySide.call('ritual_ZN17QCborStreamWriter6appendEd', d)
 
   @overload(bool)
   def append(self, b: bool) -> None:

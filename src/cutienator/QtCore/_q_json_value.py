@@ -5,8 +5,9 @@ QJsonValue binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', '__implicit_from__', written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', '__implicit_from__', written by hand on 2026-12-07 (the first,
+#  its form taking an int, again on 2026-12-16), and '__doc__', written by
+#  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -67,8 +68,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QJsonValue::QJsonValue(qint64 v)': takes in Python what
-    'QJsonValue::QJsonValue(int n)' takes.
+  - Qt's 'QJsonValue::QJsonValue(int n)': takes in Python what
+    'QJsonValue::QJsonValue(qint64 v)' takes.
   - Qt's 'QJsonValue::QJsonValue(QJsonArray &&a)': takes a type Python has no
     way to hand over yet.
   - Qt's 'QJsonValue::QJsonValue(QJsonObject &&o)': takes a type Python has
@@ -888,8 +889,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __init__(self, n: int) -> None:
     """
-    Notes what was given, for Qt's 'QJsonValue::QJsonValue(int n)', which is
-    called at the first use.
+    Notes what was given, for Qt's 'QJsonValue::QJsonValue(qint64 v)', which
+    is called at the first use. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonvalue.html#QJsonValue
 
@@ -898,10 +899,21 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 63 - 1, which a QJsonValue
+      does not hold.
     """
-    #  QJsonValue::QJsonValue(int n)
+    #  QJsonValue::QJsonValue(qint64 v)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(n, {
+        'qlonglong': 'ritual_ZN10QJsonValueC1Ex',
+    })
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1Ei', n,
+        'QtCore', ritual, n,
     ))
 
   @overload(str)

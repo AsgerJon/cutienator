@@ -52,6 +52,7 @@ __all__ = (
     'QWindowCapture',
     'QMediaPlayer',
     'QAudio',
+    'QtAudio',
     'QtVideo',
 )
 
@@ -94,6 +95,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_window_capture import QWindowCapture
   from ._q_media_player import QMediaPlayer
   from . import QAudio
+  from . import QtAudio
   from . import QtVideo
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
@@ -148,6 +150,7 @@ else:
   #  The namespaces right inside this package, each a package of its own.
   __space_packages__ = (
       'QAudio',
+      'QtAudio',
       'QtVideo',
   )
   #  The same namespace in the other parts of Qt that write in it: a name

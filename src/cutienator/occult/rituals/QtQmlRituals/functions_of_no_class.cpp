@@ -121,3 +121,77 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_qml_clear_type_registrations() {
   qmlClearTypeRegistrations();
 }
+
+#include <QtQml/qqmlinfo.h>
+
+//  QQmlInfo qmlInfo(const QObject *me)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_info_1(
+    const QObject *me) {
+  return new QQmlInfo(qmlInfo(me));
+}
+
+//  QQmlInfo qmlInfo(const QObject *me, const QQmlError &error)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_info_2(
+    const QObject *me,
+    const QQmlError *error) {
+  return new QQmlInfo(qmlInfo(me, *error));
+}
+
+//  QQmlInfo qmlInfo(const QObject *me, const QList<QQmlError>
+//      &errors)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_info_3(
+    const QObject *me,
+    const QList<QQmlError> *errors) {
+  return new QQmlInfo(qmlInfo(me, *errors));
+}
+
+//  QQmlInfo qmlWarning(const QObject *me)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_warning_1(
+    const QObject *me) {
+  return new QQmlInfo(qmlWarning(me));
+}
+
+//  QQmlInfo qmlWarning(const QObject *me, const QQmlError &error)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_warning_2(
+    const QObject *me,
+    const QQmlError *error) {
+  return new QQmlInfo(qmlWarning(me, *error));
+}
+
+//  QQmlInfo qmlWarning(const QObject *me, const QList<QQmlError>
+//      &errors)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_warning_3(
+    const QObject *me,
+    const QList<QQmlError> *errors) {
+  return new QQmlInfo(qmlWarning(me, *errors));
+}
+
+//  QQmlInfo qmlDebug(const QObject *me)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_debug_1(
+    const QObject *me) {
+  return new QQmlInfo(qmlDebug(me));
+}
+
+//  QQmlInfo qmlDebug(const QObject *me, const QQmlError &error)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_debug_2(
+    const QObject *me,
+    const QQmlError *error) {
+  return new QQmlInfo(qmlDebug(me, *error));
+}
+
+//  QQmlInfo qmlDebug(const QObject *me, const QList<QQmlError>
+//      &errors)
+extern "C" Q_DECL_EXPORT
+QQmlInfo *ritual_cute_qml_debug_3(
+    const QObject *me,
+    const QList<QQmlError> *errors) {
+  return new QQmlInfo(qmlDebug(me, *errors));
+}

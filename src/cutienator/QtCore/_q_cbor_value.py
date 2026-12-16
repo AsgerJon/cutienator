@@ -6,7 +6,9 @@ QCborValue binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', '_cuteTagNumber', 'tag', '__implicit_from__', written by hand
-#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-07 (the first, its form taking an int, again on 2026-12-16),
+#  and '__doc__', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -81,10 +83,10 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCborValue::QCborValue(std::nullptr_t a0)': takes in Python what
     'QCborValue::QCborValue()' takes.
+  - Qt's 'QCborValue::QCborValue(int i)': takes in Python what
+    'QCborValue::QCborValue(qint64 i)' takes.
   - Qt's 'QCborValue::QCborValue(unsigned int u)': takes in Python what
-    'QCborValue::QCborValue(int i)' takes.
-  - Qt's 'QCborValue::QCborValue(qint64 i)': takes in Python what
-    'QCborValue::QCborValue(int i)' takes.
+    'QCborValue::QCborValue(qint64 i)' takes.
   - Qt's 'QCborValue::QCborValue(QStringView s)': takes in Python what
     'QCborValue::QCborValue(const QString &s)' takes.
   - Qt's 'QCborValue::QCborValue(QCborArray &&a)': takes a type Python has no
@@ -1594,8 +1596,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __init__(self, i: int) -> None:
     """
-    Notes what was given, for Qt's 'QCborValue::QCborValue(int i)', which is
-    called at the first use.
+    Notes what was given, for Qt's 'QCborValue::QCborValue(qint64 i)', which
+    is called at the first use. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#QCborValue
 
@@ -1604,10 +1606,21 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 63 - 1, which a QCborValue
+      does not hold.
     """
-    #  QCborValue::QCborValue(int i)
+    #  QCborValue::QCborValue(qint64 i)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(i, {
+        'qlonglong': 'ritual_ZN10QCborValueC1Ex',
+    })
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1Ei', i,
+        'QtCore', ritual, i,
     ))
 
   @overload(float)

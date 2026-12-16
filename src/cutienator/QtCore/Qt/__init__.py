@@ -9,7 +9,7 @@ A class is brought in the first time it is asked for.
 
 Qt's functions that belong to no class, as 'mightBeRichText', are
 written by hand on 2026-12-16, each in a file of its own, and brought in
-as a class is.
+as a class is. The 24 put into a QTextStream, as 'endl', are in one file.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -29,6 +29,31 @@ __all__ = (
     'convertFromPlainText',
     'beginPropertyUpdateGroup',
     'endPropertyUpdateGroup',
+    'bin',
+    'oct',
+    'dec',
+    'hex',
+    'showbase',
+    'forcesign',
+    'forcepoint',
+    'noshowbase',
+    'noforcesign',
+    'noforcepoint',
+    'uppercasebase',
+    'uppercasedigits',
+    'lowercasebase',
+    'lowercasedigits',
+    'fixed',
+    'scientific',
+    'left',
+    'right',
+    'center',
+    'endl',
+    'flush',
+    'reset',
+    'bom',
+    'ws',
+    'codecForHtml',
     'AlignmentFlag',
     'Alignment',
     'AnchorPoint',
@@ -1341,6 +1366,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._convert_from_plain_text import convertFromPlainText
   from ._begin_property_update_group import beginPropertyUpdateGroup
   from ._end_property_update_group import endPropertyUpdateGroup
+  from ._text_stream_functions import bin, oct, dec, hex, showbase
+  from ._text_stream_functions import forcesign, forcepoint, noshowbase
+  from ._text_stream_functions import noforcesign, noforcepoint
+  from ._text_stream_functions import uppercasebase, uppercasedigits
+  from ._text_stream_functions import lowercasebase, lowercasedigits, fixed
+  from ._text_stream_functions import scientific, left, right, center, endl
+  from ._text_stream_functions import flush, reset, bom, ws
+  from ._codec_for_html import codecForHtml
   from ._alignment_flag import AlignmentFlag
   from ._alignment_flag import Alignment
   from ._anchor_point import AnchorPoint
@@ -2682,6 +2715,31 @@ else:
       'convertFromPlainText': '_convert_from_plain_text',
       'beginPropertyUpdateGroup': '_begin_property_update_group',
       'endPropertyUpdateGroup': '_end_property_update_group',
+      'bin': '_text_stream_functions',
+      'oct': '_text_stream_functions',
+      'dec': '_text_stream_functions',
+      'hex': '_text_stream_functions',
+      'showbase': '_text_stream_functions',
+      'forcesign': '_text_stream_functions',
+      'forcepoint': '_text_stream_functions',
+      'noshowbase': '_text_stream_functions',
+      'noforcesign': '_text_stream_functions',
+      'noforcepoint': '_text_stream_functions',
+      'uppercasebase': '_text_stream_functions',
+      'uppercasedigits': '_text_stream_functions',
+      'lowercasebase': '_text_stream_functions',
+      'lowercasedigits': '_text_stream_functions',
+      'fixed': '_text_stream_functions',
+      'scientific': '_text_stream_functions',
+      'left': '_text_stream_functions',
+      'right': '_text_stream_functions',
+      'center': '_text_stream_functions',
+      'endl': '_text_stream_functions',
+      'flush': '_text_stream_functions',
+      'reset': '_text_stream_functions',
+      'bom': '_text_stream_functions',
+      'ws': '_text_stream_functions',
+      'codecForHtml': '_codec_for_html',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

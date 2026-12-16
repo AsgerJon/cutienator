@@ -6,6 +6,9 @@ what Qt writes inside it, under the names C++ has for it.
   QAudio.Error
 
 A class is brought in the first time it is asked for.
+
+Qt's function 'convertVolume', which belongs to no class, is
+written by hand on 2026-12-16, and brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -17,6 +20,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
+    'convertVolume',
     'Error',
     'State',
     'VolumeScale',
@@ -41,6 +45,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._error import Error
   from ._state import State
   from ._volume_scale import VolumeScale
+  from ._convert_volume import convertVolume
 
   NoError = Error.NoError
   OpenError = Error.OpenError
@@ -61,7 +66,9 @@ else:
   __qt_space__ = 'QAudio'
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
-  __class_files__ = {}
+  __class_files__ = {
+      'convertVolume': '_convert_volume',
+  }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
   __enumerating_files__ = {

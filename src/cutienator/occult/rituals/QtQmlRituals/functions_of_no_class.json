@@ -24,6 +24,15 @@
     "ritual_cute_qml_unregister_module_import": [
       "nothing", "chars", "int", "chars", "int", "int"
     ],
-    "ritual_cute_qml_clear_type_registrations": ["nothing"]
+    "ritual_cute_qml_clear_type_registrations": ["nothing"],
+    "ritual_cute_qml_info_1": ["address", "address"],
+    "ritual_cute_qml_info_2": ["address", "address", "address"],
+    "ritual_cute_qml_info_3": ["address", "address", "address"],
+    "ritual_cute_qml_warning_1": ["address", "address"],
+    "ritual_cute_qml_warning_2": ["address", "address", "address"],
+    "ritual_cute_qml_warning_3": ["address", "address", "address"],
+    "ritual_cute_qml_debug_1": ["address", "address"],
+    "ritual_cute_qml_debug_2": ["address", "address", "address"],
+    "ritual_cute_qml_debug_3": ["address", "address", "address"]
   }
 }

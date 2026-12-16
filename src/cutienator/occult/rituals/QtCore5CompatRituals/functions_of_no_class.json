@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_codec_for_html": ["address", "address"],
+    "ritual_cute_from_binary_data": ["address", "address", "int"],
+    "ritual_cute_to_binary_data": ["address", "address"],
+    "ritual_cute_from_raw_data": ["address", "chars", "int", "int"],
+    "ritual_cute_to_raw_data": ["address", "address"]
+  }
+}

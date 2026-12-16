@@ -503,3 +503,60 @@ void ritual_cute_q_add_post_routine(void *call) {
   cutePostCall.store(reinterpret_cast<CutePostCall>(call));
   if (call) qAddPostRoutine(&cuteRunPost);
 }
+
+#include <QtCore/qdebug.h>
+#include <QtCore/qtextstream.h>
+#include <cstring>
+
+//  Qt's functions put into a QTextStream, by their names.
+static QTextStreamFunction cuteTextStreamFunction(const char *name) {
+  static const struct {
+    const char *name;
+    QTextStreamFunction function;
+  } known[] = {
+      {"bin", &Qt::bin},
+      {"oct", &Qt::oct},
+      {"dec", &Qt::dec},
+      {"hex", &Qt::hex},
+      {"showbase", &Qt::showbase},
+      {"forcesign", &Qt::forcesign},
+      {"forcepoint", &Qt::forcepoint},
+      {"noshowbase", &Qt::noshowbase},
+      {"noforcesign", &Qt::noforcesign},
+      {"noforcepoint", &Qt::noforcepoint},
+      {"uppercasebase", &Qt::uppercasebase},
+      {"uppercasedigits", &Qt::uppercasedigits},
+      {"lowercasebase", &Qt::lowercasebase},
+      {"lowercasedigits", &Qt::lowercasedigits},
+      {"fixed", &Qt::fixed},
+      {"scientific", &Qt::scientific},
+      {"left", &Qt::left},
+      {"right", &Qt::right},
+      {"center", &Qt::center},
+      {"endl", &Qt::endl},
+      {"flush", &Qt::flush},
+      {"reset", &Qt::reset},
+      {"bom", &Qt::bom},
+      {"ws", &Qt::ws},
+  };
+  for (const auto &one : known) {
+    if (!std::strcmp(one.name, name)) {
+      return one.function;
+    }
+  }
+  qFatal("no function of a QTextStream named %s here", name);
+}
+
+//  QTextStream &operator<<(QTextStream &s, QTextStreamFunction f)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_text_stream_function(QTextStream *s, const char *name) {
+  *s << cuteTextStreamFunction(name);
+}
+
+//  QDebug &QDebug::operator<<(QTextStreamFunction f)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_debug_text_stream_function(
+    QDebug *self,
+    const char *name) {
+  *self << cuteTextStreamFunction(name);
+}

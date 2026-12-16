@@ -7,6 +7,10 @@ C++ has for it.
   QBinaryJson.DataValidation
 
 A class is brought in the first time it is asked for.
+
+Qt's functions 'fromBinaryData', 'toBinaryData', 'fromRawData' and
+'toRawData', which belong to no class, are
+written by hand on 2026-12-16, and brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -18,6 +22,10 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
+    'fromBinaryData',
+    'toBinaryData',
+    'fromRawData',
+    'toRawData',
     'DataValidation',
     'Validate',
     'BypassValidation',
@@ -27,6 +35,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._data_validation import DataValidation
+  from ._from_binary_data import fromBinaryData
+  from ._to_binary_data import toBinaryData
+  from ._from_raw_data import fromRawData
+  from ._to_raw_data import toRawData
 
   Validate = DataValidation.Validate
   BypassValidation = DataValidation.BypassValidation
@@ -36,7 +48,12 @@ else:
   __qt_space__ = 'QBinaryJson'
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
-  __class_files__ = {}
+  __class_files__ = {
+      'fromBinaryData': '_from_binary_data',
+      'toBinaryData': '_to_binary_data',
+      'fromRawData': '_from_raw_data',
+      'toRawData': '_to_raw_data',
+  }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
   __enumerating_files__ = {

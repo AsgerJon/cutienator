@@ -5,7 +5,10 @@ QChar binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qchar.h,
 #  Qt 6.12.0. Changes made here are lost, save 'fromUcs4', written by hand
-#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-06, and '__init__', its forms taking a letter, a number, a
+#  special character and a QLatin1Char, '_isOneLetter', '__cast_as__' and
+#  '__doc__', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -24,6 +27,13 @@ NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from . import QLatin1Char
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QLatin1Char = WAIT['QLatin1Char']
 
 
 class QChar(CuteMixin, metaclass=MetaCute):
@@ -49,7 +59,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
   'isLowSurrogate', 'isSurrogate', 'cell', 'row', 'setCell', 'setRow',
   'requiresSurrogates', 'surrogateToUcs4', 'highSurrogate', 'lowSurrogate',
   'currentUnicodeVersion', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'fromUcs4'. It can be made from Python, in 3 ways; see
+  '__ge__', 'fromUcs4'. It can be made from Python, in 7 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -102,6 +112,10 @@ class QChar(CuteMixin, metaclass=MetaCute):
   - Qt's 'fromUcs4', which gives a struct Qt declares inside the function,
     is written by hand, on the hand ritual 'ritual_cute_char_from_ucs4':
     it gives the letter as a str; see 'fromUcs4'.
+  - Qt's constructors taking a letter, a number, a special character or a
+    QLatin1Char are written by hand: 'QChar('a')', 'QChar(0x61)',
+    'QChar(QChar.SpecialCharacter.Nbsp)'. Where Qt takes a QChar, a str of
+    one letter is taken as it is, as C++ takes "u'a'".
   """
 
   #  The enums Qt writes inside QChar, each a class in here as in C++, and
@@ -2292,6 +2306,111 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QCharC1Ehh', c, r,
     ))
 
+  @overload(str)
+  def __init__(self, letter: str) -> None:
+    """
+    Notes a letter, for Qt's 'QChar::QChar(char16_t ch)': 'QChar('a')' is
+    C++'s 'QChar(u'a')'. Written by hand on 2026-12-16, on Qt's constructor
+    taking the two bytes of the letter.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#QChar-4
+
+    Parameters
+    ----------
+
+    letter : str
+      One letter.
+
+    Raises
+    ------
+
+    ValueError
+      It is no letter, or several, or one a QChar has no room for, as most
+      emoji: Qt keeps such a letter as two QChar, and a text has them.
+    """
+    if not QChar._isOneLetter(letter):
+      infoSpec = """A QChar is one letter of 16 bits, not %r: a text holds
+      the others."""
+      raise ValueError(' '.join((infoSpec % letter).split()))
+    number = ord(letter)
+    #  QChar::QChar(uchar c, uchar r)
+    self._noteCreation(QChar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QCharC1Ehh', number & 0xff, number >> 8,
+    ))
+
+  @overload(int)
+  def __init__(self, rc: int) -> None:
+    """
+    Notes the number of a letter, for Qt's 'QChar::QChar(int rc)':
+    'QChar(0x61)' is 'a'. Written by hand on 2026-12-16, on Qt's constructor
+    taking the two bytes of the letter.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#QChar-6
+
+    Parameters
+    ----------
+
+    rc : int
+      From 0 to 0xffff.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is out of that range.
+    """
+    if not 0 <= rc <= 0xffff:
+      infoSpec = """A QChar is a letter of 16 bits, from 0 to 65535, not
+      %d."""
+      raise OverflowError(' '.join((infoSpec % rc).split()))
+    #  QChar::QChar(uchar c, uchar r)
+    self._noteCreation(QChar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QCharC1Ehh', rc & 0xff, rc >> 8,
+    ))
+
+  @overload(SpecialCharacter)
+  def __init__(self, s: SpecialCharacter) -> None:
+    """
+    Notes what was given, for Qt's 'QChar::QChar(QChar::SpecialCharacter
+    s)'. Written by hand on 2026-12-16, on Qt's constructor taking the two
+    bytes of the letter.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#QChar-1
+
+    Parameters
+    ----------
+
+    s : SpecialCharacter
+      As 'QChar.SpecialCharacter.Nbsp'. Of 'LastValidCodePoint' a QChar has
+      the lower 16 bits, as in C++.
+    """
+    number = s.value
+    #  QChar::QChar(uchar c, uchar r)
+    self._noteCreation(QChar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QCharC1Ehh', number & 0xff, number >> 8 & 0xff,
+    ))
+
+  @overload(QLatin1Char)
+  def __init__(self, ch: QLatin1Char) -> None:
+    """
+    Notes what was given, for Qt's 'QChar::QChar(QLatin1Char ch)'. Written
+    by hand on 2026-12-16, on Qt's constructor taking the two bytes of the
+    letter.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#QChar-2
+
+    Parameters
+    ----------
+
+    ch : QLatin1Char
+      Read at once: a change of it later changes nothing here.
+    """
+    number = ch.unicode()
+    #  QChar::QChar(uchar c, uchar r)
+    self._noteCreation(QChar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QCharC1Ehh', number & 0xff, number >> 8,
+    ))
+
   @overload(THIS)
   def __init__(self, other: QChar) -> None:
     """
@@ -2315,6 +2434,30 @@ class QChar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _isOneLetter(value: object) -> bool:
+    """Says whether a value is a str of one letter a QChar has room for.
+    Written by hand."""
+    if not isinstance(value, str) or len(value) != 1:
+      return False
+    return True if ord(value) <= 0xffff else False
+
+  @classmethod
+  def __cast_as__(cls, value: object) -> object:
+    """
+    Gives a new QChar of a letter handed over where Qt takes a QChar, as C++
+    makes one unasked of "u'0'", of a member of 'QChar::SpecialCharacter'
+    and of a QLatin1Char: 'stream.setPadChar('0')'. NotImplemented for
+    anything else, as for a text of two letters or a number, which C++ asks
+    to be written out, as 'QChar(48)'. Written by hand on 2026-12-16.
+    """
+    from . import QLatin1Char
+    if cls._isOneLetter(value):
+      return QChar(value)
+    if isinstance(value, (QChar.SpecialCharacter, QLatin1Char)):
+      return QChar(value)
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

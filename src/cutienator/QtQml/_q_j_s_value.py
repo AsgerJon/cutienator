@@ -4,7 +4,9 @@ QJSValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qjsvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qjsvalue.h, Qt 6.12.0. Changes made here are lost, save '__init__',
+#  '__doc__', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -66,8 +68,6 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QJSValue &QJSValue::operator=(QJSValue &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QJSValue::QJSValue(uint value)': takes in Python what
-    'QJSValue::QJSValue(int value)' takes.
   - Qt's 'QJSValue &QJSValue::operator=(const QJSValue &other)': assignment:
     Python binds a name and has no operator for it.
   - Qt's 'QJSValue::QJSValue(QJSPrimitiveValue &&value)': takes a type Python
@@ -898,7 +898,9 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   def __init__(self, value: int) -> None:
     """
     Notes what was given, for Qt's 'QJSValue::QJSValue(int value)', which is
-    called at the first use.
+    called at the first use. Every number of JavaScript is a 'double': one no
+    'int' and no 'uint' holds goes to Qt's 'QJSValue::QJSValue(double
+    value)'. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsvalue.html#QJSValue
 
@@ -907,10 +909,33 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
 
     value : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      JavaScript has no number that is this one, as for 2 ** 53 + 1:
+      'float(value)' gives the nearest it has.
     """
-    #  QJSValue::QJSValue(int value)
+    if -2 ** 31 <= value < 2 ** 32:
+      #  QJSValue::QJSValue(int value)
+      #  QJSValue::QJSValue(uint value)
+      from ..cute import CuteNumber
+      ritual = CuteNumber.chooseForm(value, {
+          'int': 'ritual_ZN8QJSValueC1Ei',
+          'uint': 'ritual_ZN8QJSValueC1Ej',
+      })
+    else:
+      #  QJSValue::QJSValue(double value)
+      ritual, number = 'ritual_ZN8QJSValueC1Ed', value
+      value = float(number)
+      if value != number:
+        infoSpec = """JavaScript keeps every number as a 'double', and
+        none is %d: 'float(%d)' gives the nearest one."""
+        info = infoSpec % (number, number)
+        raise OverflowError(' '.join(info.split()))
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1Ei', value,
+        'QtQml', ritual, value,
     ))
 
   @overload(float)

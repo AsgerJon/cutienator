@@ -11,7 +11,8 @@ QVariant binding of the Qt C++
 #  were typedData and verifySuitableForEmplace), and 'data_ptr',
 #  'Private.get', 'Private.__doc__', and the docstring of the stub
 #  'Private.hasAlwaysBeenAbleToUseInternalSpace', written by hand on
-#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and '__init__', '__doc__', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -109,12 +110,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QVariant::~QVariant()': the destructor: Python removes its C++
     QVariant by it, and has no other use for it.
-  - Qt's 'QVariant::QVariant(uint ui)': takes in Python what
-    'QVariant::QVariant(int i)' takes.
-  - Qt's 'QVariant::QVariant(qlonglong ll)': takes in Python what
-    'QVariant::QVariant(int i)' takes.
-  - Qt's 'QVariant::QVariant(qulonglong ull)': takes in Python what
-    'QVariant::QVariant(int i)' takes.
   - Qt's 'QVariant::QVariant(float f)': takes in Python what
     'QVariant::QVariant(double d)' takes.
   - Qt's 'QVariant::QVariant(QBitArray &&bitarray)': takes a type Python has
@@ -2155,7 +2150,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   def __init__(self, i: int) -> None:
     """
     Notes what was given, for Qt's 'QVariant::QVariant(int i)', which is
-    called at the first use.
+    called at the first use. A number no 'int' holds is kept as a
+    'qlonglong', one no 'qlonglong' holds as a 'qulonglong', and a sized
+    number, as 'quint32(5)', as what it is. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qvariant.html#QVariant
 
@@ -2164,10 +2161,27 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
     #  QVariant::QVariant(int i)
+    #  QVariant::QVariant(uint ui)
+    #  QVariant::QVariant(qlonglong ll)
+    #  QVariant::QVariant(qulonglong ull)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(i, {
+        'int': 'ritual_ZN8QVariantC1Ei',
+        'uint': 'ritual_ZN8QVariantC1Ej',
+        'qlonglong': 'ritual_ZN8QVariantC1Ex',
+        'qulonglong': 'ritual_ZN8QVariantC1Ey',
+    })
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1Ei', i,
+        'QtCore', ritual, i,
     ))
 
   @overload(bool)

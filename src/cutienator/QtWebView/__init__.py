@@ -7,6 +7,9 @@ of Qt named QtWebView, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Qt's namespace 'QtWebView' is this package: its one function,
+'initialize', which belongs to no class, is brought in the same way.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -19,6 +22,7 @@ __all__ = (
     'QWebViewLoadingInfo',
     'QWebViewSettings',
     'QWebView',
+    'initialize',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -27,6 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_web_view_loading_info import QWebViewLoadingInfo
   from ._q_web_view_settings import QWebViewSettings
   from ._q_web_view import QWebView
+  from ._initialize_function import initialize
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -37,6 +42,7 @@ else:
       'QWebViewLoadingInfo': '_q_web_view_loading_info',
       'QWebViewSettings': '_q_web_view_settings',
       'QWebView': '_q_web_view',
+      'initialize': '_initialize_function',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

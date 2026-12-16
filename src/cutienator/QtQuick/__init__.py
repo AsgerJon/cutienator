@@ -65,6 +65,7 @@ __all__ = (
     'QSGSimpleTextureNode',
     'QSGTextureMaterial',
     'QNativeInterface',
+    'QQuickOpenGLUtils',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -119,6 +120,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_s_g_simple_texture_node import QSGSimpleTextureNode
   from ._q_s_g_texture_material import QSGTextureMaterial
   from . import QNativeInterface
+  from . import QQuickOpenGLUtils
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -185,6 +187,7 @@ else:
   #  The namespaces right inside this package, each a package of its own.
   __space_packages__ = (
       'QNativeInterface',
+      'QQuickOpenGLUtils',
   )
   #  The same namespace in the other parts of Qt that write in it: a name
   #  this package does not hold is asked of theirs.

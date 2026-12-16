@@ -5,8 +5,9 @@ QQmlInfo binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlinfo.h, Qt 6.12.0. Changes made here are lost, save
-#  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again
-#  on 2026-12-15) and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', '__doc__', written by hand on 2026-12-12 (the first again on
+#  2026-12-15 and 2026-12-16) and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteFlags, CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QDebug
 
@@ -62,22 +63,20 @@ class QQmlInfo(QDebug):
 
   - Qt's 'QQmlInfo::~QQmlInfo()': the destructor: Python removes its C++
     QQmlInfo by it, and has no other use for it.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(short t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(qint64 t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned short t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+    what 'QQmlInfo &QQmlInfo::operator<<(qint64 t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(int t)': takes in Python what
-    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+    'QQmlInfo &QQmlInfo::operator<<(qint64 t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned int t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+    what 'QQmlInfo &QQmlInfo::operator<<(qint64 t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(long t)': takes in Python what
-    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+    'QQmlInfo &QQmlInfo::operator<<(qint64 t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned long t)': takes in Python
-    what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(qint64 t)': takes in Python what
-    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(quint64 t)': takes in Python what
-    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(double t)': takes in Python what
-    'QQmlInfo &QQmlInfo::operator<<(float t)' takes.
+    what 'QQmlInfo &QQmlInfo::operator<<(qint64 t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(float t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(double t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(char t)': takes in Python what
     'QQmlInfo &QQmlInfo::operator<<(const QString &t)' takes (written by
     hand on 2026-12-12: a str is text, as Qt writes a QString).
@@ -235,7 +234,10 @@ class QQmlInfo(QDebug):
   @overload(int)
   def __lshift__(self, t: int) -> Optional[QQmlInfo]:
     """
-    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(short t)'.
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(qint64 t)'. Python's int has
+    no size: the number goes to the form for a 'qint64', and one above 2 **
+    63 - 1 to the form for a 'quint64'. Qt writes the same figures by its
+    narrower forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
 
@@ -251,15 +253,30 @@ class QQmlInfo(QDebug):
     Optional[QQmlInfo]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QQmlInfo &QQmlInfo::operator<<(short t)
-    address = self.uglySide.call('ritual_ZN8QQmlInfolsEs', t)
+    #  QQmlInfo &QQmlInfo::operator<<(qint64 t)
+    #  QQmlInfo &QQmlInfo::operator<<(quint64 t)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(t, {
+        'qlonglong': 'ritual_ZN8QQmlInfolsEx',
+        'qulonglong': 'ritual_ZN8QQmlInfolsEy',
+    })
+    address = self.uglySide.call(ritual, t)
     return QQmlInfo._cuteAt(address)
 
   @overload(float)
   def __lshift__(self, t: float) -> Optional[QQmlInfo]:
     """
-    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(float t)'.
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(double t)'. A float of Python
+    is a 'double', of which Qt's form for a 'float' keeps seven digits.
+    Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
 
@@ -276,8 +293,8 @@ class QQmlInfo(QDebug):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QQmlInfo &QQmlInfo::operator<<(float t)
-    address = self.uglySide.call('ritual_ZN8QQmlInfolsEf', t)
+    #  QQmlInfo &QQmlInfo::operator<<(double t)
+    address = self.uglySide.call('ritual_ZN8QQmlInfolsEd', t)
     return QQmlInfo._cuteAt(address)
 
   @overload(NoneType)
@@ -416,7 +433,17 @@ class QQmlInfo(QDebug):
   @overload(object)
   def __lshift__(self, t: object) -> Optional[QQmlInfo]:
     """
-    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const void *t)'.
+    Puts into the QQmlInfo what its other forms do not name, as
+    Qt's operator for the type of it writes it:
+
+    - A value of a class of Qt, as 'info << QPoint(1, 2)', a QObject, a
+      list and a dict: see 'QDebug.toString'.
+    - Qt's functions of a QTextStream, as 'info << Qt.hex << 255': Qt's
+      'QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)'.
+    - bytes and a bytearray are a QByteArray.
+    - Of any other object with the buffer protocol, as an array.array, the
+      address is written: Qt's 'QQmlInfo &QQmlInfo::operator<<(const void
+      *t)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
 
@@ -424,10 +451,7 @@ class QQmlInfo(QDebug):
     ----------
 
     t : object
-      Memory Qt reads: any object with the buffer protocol, as a memoryview
-      or an array.array; bytes and a bytearray are a QByteArray. Qt is handed
-      where it begins and reads as much as it needs, as in C++. An int is
-      taken as an address and passed on as it is, and None as no address.
+      One of these.
 
     Returns
     -------
@@ -440,6 +464,27 @@ class QQmlInfo(QDebug):
       #  Python's bytes are a QByteArray, and not where memory begins.
       from ..QtCore import QByteArray
       return self << QByteArray(bytes(t))
+    if isinstance(t, (CuteMixin, CuteNum, CuteFlags, list, dict)):
+      #  As Qt's operator for the type of the value writes it: 'held' holds
+      #  what the ritual reads.
+      held, target, place = QDebug._findErased(t)
+      self.uglySide.call(
+          'ritual_cute_debug_put_value', self._valueOf(target), place,
+      )
+      return self
+    if callable(t):
+      #  QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)
+      from ..QtCore.Qt._text_stream_functions import _Function
+      name = _Function._nameOf(t)
+      if name is None:
+        infoSpec = """A QQmlInfo takes Qt's functions of a QTextStream, as
+        'Qt.hex', and no function of a program: the stream it would be
+        handed is inside of it."""
+        raise TypeError(' '.join(infoSpec.split()))
+      self.uglySide.call(
+          'ritual_cute_debug_text_stream_function', name.encode('ascii'),
+      )
+      return self
     #  QQmlInfo &QQmlInfo::operator<<(const void *t)
     t = self._memoryOf(t, None, False)
     address = self.uglySide.call('ritual_ZN8QQmlInfolsEPKv', t[0])

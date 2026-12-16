@@ -5,7 +5,10 @@ qfloat16 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qfloat16.h, Qt 6.12.0. Changes made here are lost, save
-#  '__float__', written by hand on 2026-12-07 and kept by hand; see
+#  '__float__', written by hand on 2026-12-07, and '__eq__', '__ne__',
+#  '__lt__', '__le__', '__gt__', '__ge__', '__add__', '__radd__', '__sub__',
+#  '__rsub__', '__mul__', '__rmul__', '__truediv__', '__rtruediv__',
+#  '__doc__', written by hand on 2026-12-16, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -993,7 +996,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __add__(self, rhs: int) -> float:
     """
-    Calls Qt's 'double operator+(qfloat16 lhs, int rhs)'.
+    Calls Qt's 'double operator+(qfloat16 lhs, double rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator+
 
@@ -1003,9 +1007,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  double operator+(qfloat16 lhs, int rhs)
+    #  double operator+(qfloat16 lhs, double rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zpl8qfloat16i', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_Zpl8qfloat16d',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1065,7 +1070,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __sub__(self, rhs: int) -> float:
     """
-    Calls Qt's 'double operator-(qfloat16 lhs, int rhs)'.
+    Calls Qt's 'double operator-(qfloat16 lhs, double rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator-
 
@@ -1075,9 +1081,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  double operator-(qfloat16 lhs, int rhs)
+    #  double operator-(qfloat16 lhs, double rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zmi8qfloat16i', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_Zmi8qfloat16d',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1137,7 +1144,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __mul__(self, rhs: int) -> float:
     """
-    Calls Qt's 'double operator*(qfloat16 lhs, int rhs)'.
+    Calls Qt's 'double operator*(qfloat16 lhs, double rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator*
 
@@ -1147,9 +1155,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  double operator*(qfloat16 lhs, int rhs)
+    #  double operator*(qfloat16 lhs, double rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zml8qfloat16i', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_Zml8qfloat16d',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1209,7 +1218,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __truediv__(self, rhs: int) -> float:
     """
-    Calls Qt's 'double operator/(qfloat16 lhs, int rhs)'.
+    Calls Qt's 'double operator/(qfloat16 lhs, double rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator/
 
@@ -1219,9 +1229,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  double operator/(qfloat16 lhs, int rhs)
+    #  double operator/(qfloat16 lhs, double rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zdv8qfloat16i', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_Zdv8qfloat16d',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1254,7 +1265,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __radd__(self, lhs: int) -> float:
     """
-    Calls Qt's 'double operator+(int lhs, qfloat16 rhs)'.
+    Calls Qt's 'double operator+(double lhs, qfloat16 rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator+
 
@@ -1264,9 +1276,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  double operator+(int lhs, qfloat16 rhs)
+    #  double operator+(double lhs, qfloat16 rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zpli8qfloat16', lhs, CuteMixin._valueOf(self),
+        'QtCore', 'ritual_Zpld8qfloat16',
+        float(lhs), CuteMixin._valueOf(self),
     )
 
   @overload.fallback
@@ -1299,7 +1312,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __rsub__(self, lhs: int) -> float:
     """
-    Calls Qt's 'double operator-(int lhs, qfloat16 rhs)'.
+    Calls Qt's 'double operator-(double lhs, qfloat16 rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator-
 
@@ -1309,9 +1323,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  double operator-(int lhs, qfloat16 rhs)
+    #  double operator-(double lhs, qfloat16 rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zmii8qfloat16', lhs, CuteMixin._valueOf(self),
+        'QtCore', 'ritual_Zmid8qfloat16',
+        float(lhs), CuteMixin._valueOf(self),
     )
 
   @overload.fallback
@@ -1344,7 +1359,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __rmul__(self, lhs: int) -> float:
     """
-    Calls Qt's 'double operator*(int lhs, qfloat16 rhs)'.
+    Calls Qt's 'double operator*(double lhs, qfloat16 rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator*
 
@@ -1354,9 +1370,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  double operator*(int lhs, qfloat16 rhs)
+    #  double operator*(double lhs, qfloat16 rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zmli8qfloat16', lhs, CuteMixin._valueOf(self),
+        'QtCore', 'ritual_Zmld8qfloat16',
+        float(lhs), CuteMixin._valueOf(self),
     )
 
   @overload.fallback
@@ -1389,7 +1406,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __rtruediv__(self, lhs: int) -> float:
     """
-    Calls Qt's 'double operator/(int lhs, qfloat16 rhs)'.
+    Calls Qt's 'double operator/(double lhs, qfloat16 rhs)', which Qt's form
+    for an 'int' calls the same way. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator/
 
@@ -1399,9 +1417,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     lhs : int
       Passed on as it is.
     """
-    #  double operator/(int lhs, qfloat16 rhs)
+    #  double operator/(double lhs, qfloat16 rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zdvi8qfloat16', lhs, CuteMixin._valueOf(self),
+        'QtCore', 'ritual_Zdvd8qfloat16',
+        float(lhs), CuteMixin._valueOf(self),
     )
 
   @overload.fallback
@@ -1454,7 +1473,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __eq__(self, rhs: int) -> bool:
     """
-    Calls Qt's 'bool operator==(const qfloat16 &lhs, const qint8 &rhs)'.
+    Calls Qt's 'bool operator==(const qfloat16 &lhs, const double &rhs)': a
+    'double' is nowhere near a whole number it does not hold where a
+    qfloat16, 65504 at most, could tell. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator==
 
@@ -1464,9 +1485,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  bool operator==(const qfloat16 &lhs, const qint8 &rhs)
+    #  bool operator==(const qfloat16 &lhs, const double &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_ZeqRK8qfloat16RKd',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1519,7 +1541,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __ne__(self, rhs: int) -> bool:
     """
-    Calls Qt's 'bool operator!=(const qfloat16 &lhs, const qint8 &rhs)'.
+    Calls Qt's 'bool operator!=(const qfloat16 &lhs, const double &rhs)': a
+    'double' is nowhere near a whole number it does not hold where a
+    qfloat16, 65504 at most, could tell. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator!=
 
@@ -1529,9 +1553,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  bool operator!=(const qfloat16 &lhs, const qint8 &rhs)
+    #  bool operator!=(const qfloat16 &lhs, const double &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_ZneRK8qfloat16RKd',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1584,7 +1609,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __lt__(self, rhs: int) -> bool:
     """
-    Calls Qt's 'bool operator<(const qfloat16 &lhs, const qint8 &rhs)'.
+    Calls Qt's 'bool operator<(const qfloat16 &lhs, const double &rhs)': a
+    'double' is nowhere near a whole number it does not hold where a
+    qfloat16, 65504 at most, could tell. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator<
 
@@ -1594,9 +1621,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  bool operator<(const qfloat16 &lhs, const qint8 &rhs)
+    #  bool operator<(const qfloat16 &lhs, const double &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_ZltRK8qfloat16RKd',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1649,7 +1677,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __gt__(self, rhs: int) -> bool:
     """
-    Calls Qt's 'bool operator>(const qfloat16 &lhs, const qint8 &rhs)'.
+    Calls Qt's 'bool operator>(const qfloat16 &lhs, const double &rhs)': a
+    'double' is nowhere near a whole number it does not hold where a
+    qfloat16, 65504 at most, could tell. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator>
 
@@ -1659,9 +1689,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  bool operator>(const qfloat16 &lhs, const qint8 &rhs)
+    #  bool operator>(const qfloat16 &lhs, const double &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_ZgtRK8qfloat16RKd',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1714,7 +1745,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __le__(self, rhs: int) -> bool:
     """
-    Calls Qt's 'bool operator<=(const qfloat16 &lhs, const qint8 &rhs)'.
+    Calls Qt's 'bool operator<=(const qfloat16 &lhs, const double &rhs)': a
+    'double' is nowhere near a whole number it does not hold where a
+    qfloat16, 65504 at most, could tell. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator<=
 
@@ -1724,9 +1757,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  bool operator<=(const qfloat16 &lhs, const qint8 &rhs)
+    #  bool operator<=(const qfloat16 &lhs, const double &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_ZleRK8qfloat16RKd',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback
@@ -1779,7 +1813,9 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   @overload(int)
   def __ge__(self, rhs: int) -> bool:
     """
-    Calls Qt's 'bool operator>=(const qfloat16 &lhs, const qint8 &rhs)'.
+    Calls Qt's 'bool operator>=(const qfloat16 &lhs, const double &rhs)': a
+    'double' is nowhere near a whole number it does not hold where a
+    qfloat16, 65504 at most, could tell. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator>=
 
@@ -1789,9 +1825,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     rhs : int
       Passed on as it is.
     """
-    #  bool operator>=(const qfloat16 &lhs, const qint8 &rhs)
+    #  bool operator>=(const qfloat16 &lhs, const double &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK8qfloat16RKa', CuteMixin._valueOf(self), rhs,
+        'QtCore', 'ritual_ZgeRK8qfloat16RKd',
+        CuteMixin._valueOf(self), float(rhs),
     )
 
   @overload.fallback

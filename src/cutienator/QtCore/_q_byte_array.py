@@ -4,21 +4,20 @@ QByteArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost,
-#  save '__bytes__', written by hand on 2026-11-29 and again on
-#  2026-12-07, '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend',
-#  written by hand on 2026-12-05 (the last four again on 2026-12-12),
-#  'fromStdString', 'removeIf', 'toStdString', written by hand on
-#  2026-12-06, 'fromRawData', 'setRawData', 'const_reverse_iterator'
-#  and 'data_ptr' (its docstring and message), written by hand on
-#  2026-12-12, and '__iadd__', 'append', 'begin', 'cbegin', 'cend',
-#  'constBegin', 'constData', 'constEnd', 'data', 'end',
-#  'fromPercentEncoding', 'leftJustified', 'number', 'percentDecoded',
-#  'prepend', 'push_back', 'push_front', 'rightJustified', 'setNum',
-#  'toHex', 'toPercentEncoding', written by hand on 2026-12-14, and
-#  'FromBase64Result._setDecoded', '__add__', '__radd__' and '__doc__',
-#  written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost, save
+#  '__bytes__', written by hand on 2026-11-29 and again on 2026-12-07,
+#  '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
+#  2026-12-05 (the last four again on 2026-12-12), 'fromStdString',
+#  'removeIf', 'toStdString', written by hand on 2026-12-06, 'fromRawData',
+#  'setRawData', 'const_reverse_iterator' and 'data_ptr' (its docstring and
+#  message), written by hand on 2026-12-12, and '__iadd__', 'append',
+#  'begin', 'cbegin', 'cend', 'constBegin', 'constData', 'constEnd', 'data',
+#  'end', 'fromPercentEncoding', 'leftJustified', 'number', 'percentDecoded',
+#  'prepend', 'push_back', 'push_front', 'rightJustified', 'setNum', 'toHex',
+#  'toPercentEncoding', written by hand on 2026-12-14 (number and setNum
+#  again on 2026-12-16), and 'FromBase64Result._setDecoded', '__add__',
+#  '__radd__' and '__doc__', written by hand on 2026-12-15, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -112,33 +111,32 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'QByteArray &QByteArray::insert(qsizetype i, char c)': takes in
     Python what 'QByteArray &QByteArray::insert(qsizetype i, const char *s)'
     takes.
+  - Qt's 'QByteArray &QByteArray::setNum(short a0, int base)': takes in
+    Python what 'QByteArray &QByteArray::setNum(qlonglong a0, int base)'
+    takes.
   - Qt's 'QByteArray &QByteArray::setNum(ushort a0, int base)': takes in
-    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+    Python what 'QByteArray &QByteArray::setNum(qlonglong a0, int base)'
+    takes.
   - Qt's 'QByteArray &QByteArray::setNum(int a0, int base)': takes in Python
-    what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+    what 'QByteArray &QByteArray::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QByteArray &QByteArray::setNum(uint a0, int base)': takes in Python
-    what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+    what 'QByteArray &QByteArray::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QByteArray &QByteArray::setNum(long a0, int base)': takes in Python
-    what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+    what 'QByteArray &QByteArray::setNum(qlonglong a0, int base)' takes.
   - Qt's 'QByteArray &QByteArray::setNum(ulong a0, int base)': takes in
-    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
-  - Qt's 'QByteArray &QByteArray::setNum(qlonglong a0, int base)': takes in
-    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
-  - Qt's 'QByteArray &QByteArray::setNum(qulonglong a0, int base)': takes in
-    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
-  - Qt's 'QByteArray &QByteArray::setNum(double a0, char format, int
-    precision)': takes in Python what 'QByteArray &QByteArray::setNum(float
+    Python what 'QByteArray &QByteArray::setNum(qlonglong a0, int base)'
+    takes.
+  - Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
+    precision)': takes in Python what 'QByteArray &QByteArray::setNum(double
     a0, char format, int precision)' takes.
+  - Qt's 'QByteArray QByteArray::number(int a0, int base)': takes in Python
+    what 'QByteArray QByteArray::number(qlonglong a0, int base)' takes.
   - Qt's 'QByteArray QByteArray::number(uint a0, int base)': takes in Python
-    what 'QByteArray QByteArray::number(int a0, int base)' takes.
+    what 'QByteArray QByteArray::number(qlonglong a0, int base)' takes.
   - Qt's 'QByteArray QByteArray::number(long a0, int base)': takes in Python
-    what 'QByteArray QByteArray::number(int a0, int base)' takes.
+    what 'QByteArray QByteArray::number(qlonglong a0, int base)' takes.
   - Qt's 'QByteArray QByteArray::number(ulong a0, int base)': takes in Python
-    what 'QByteArray QByteArray::number(int a0, int base)' takes.
-  - Qt's 'QByteArray QByteArray::number(qlonglong a0, int base)': takes in
-    Python what 'QByteArray QByteArray::number(int a0, int base)' takes.
-  - Qt's 'QByteArray QByteArray::number(qulonglong a0, int base)': takes in
-    Python what 'QByteArray QByteArray::number(int a0, int base)' takes.
+    what 'QByteArray QByteArray::number(qlonglong a0, int base)' takes.
   - Qt's 'FromBase64Result QByteArray::fromBase64Encoding(QByteArray
     &&base64, Base64Options options)': takes a type Python has no way to hand
     over yet.
@@ -1125,7 +1123,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(int, int)
   def number(n: int, base: int = 10) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QByteArray::number(int a0, int base)'.
+    Calls Qt's 'QByteArray QByteArray::number(qlonglong a0, int base)'.
+    Python's int has no size: the number goes to the form for a 'qlonglong',
+    and one above 2 ** 63 - 1 to the form for a 'qulonglong'. Qt writes the
+    same figures by its narrower forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#number
 
@@ -1143,11 +1144,22 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QByteArray QByteArray::number(int a0, int base)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QByteArray6numberEii', n, base,
-    )
+    #  QByteArray QByteArray::number(qlonglong a0, int base)
+    #  QByteArray QByteArray::number(qulonglong a0, int base)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(n, {
+        'qlonglong': 'ritual_ZN10QByteArray6numberExi',
+        'qulonglong': 'ritual_ZN10QByteArray6numberEyi',
+    })
+    address = Rituals.callFrom('QtCore', ritual, n, base)
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -2964,7 +2976,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(int, int)
   def setNum(self, n: int, base: int = 10) -> Optional[QByteArray]:
     """
-    Calls Qt's 'QByteArray &QByteArray::setNum(short a0, int base)'.
+    Calls Qt's 'QByteArray &QByteArray::setNum(qlonglong a0, int base)'.
+    Python's int has no size: the number goes to the form for a 'qlonglong',
+    and one above 2 ** 63 - 1 to the form for a 'qulonglong'. Qt writes the
+    same figures by its narrower forms. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#setNum
 
@@ -2983,9 +2998,22 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
+      holds.
     """
-    #  QByteArray &QByteArray::setNum(short a0, int base)
-    address = self.uglySide.call('ritual_ZN10QByteArray6setNumEsi', n, base)
+    #  QByteArray &QByteArray::setNum(qlonglong a0, int base)
+    #  QByteArray &QByteArray::setNum(qulonglong a0, int base)
+    from ..cute import CuteNumber
+    ritual = CuteNumber.chooseForm(n, {
+        'qlonglong': 'ritual_ZN10QByteArray6setNumExi',
+        'qulonglong': 'ritual_ZN10QByteArray6setNumEyi',
+    })
+    address = self.uglySide.call(ritual, n, base)
     return QByteArray._cuteAt(address)
 
   @overload(float)
@@ -2998,8 +3026,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       precision: int = 6,
   ) -> Optional[QByteArray]:
     """
-    Calls Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
-    precision)'.
+    Calls Qt's 'QByteArray &QByteArray::setNum(double a0, char format, int
+    precision)'. A float of Python is a 'double', of which Qt's form for a
+    'float' keeps seven digits. Written by hand on 2026-12-16.
 
     Written by hand on 2026-12-14 (the ledger's P49): 'format' may be left
     out, as Qt lets it; 'setNum(2.5)' was refused.
@@ -3027,11 +3056,11 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
     """
-    #  QByteArray &QByteArray::setNum(float a0, char format, int precision)
+    #  QByteArray &QByteArray::setNum(double a0, char format, int precision)
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     address = self.uglySide.call(
-        'ritual_ZN10QByteArray6setNumEfci',
+        'ritual_ZN10QByteArray6setNumEdci',
         n, format.encode('latin-1'), precision,
     )
     return QByteArray._cuteAt(address)

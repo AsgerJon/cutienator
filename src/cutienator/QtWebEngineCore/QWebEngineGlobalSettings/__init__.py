@@ -7,6 +7,9 @@ C++ has for it.
   QWebEngineGlobalSettings.DnsMode
 
 A class is brought in the first time it is asked for.
+
+Qt's function 'setDnsMode', which belongs to no class, is
+written by hand on 2026-12-16, and brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -19,6 +22,7 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'DnsMode',
+    'setDnsMode',
     'SecureDnsMode',
 )
 
@@ -27,6 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._dns_mode import DnsMode
   from ._secure_dns_mode import SecureDnsMode
+  from ._set_dns_mode import setDnsMode
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -35,6 +40,7 @@ else:
   #  class is asked for.
   __class_files__ = {
       'DnsMode': '_dns_mode',
+      'setDnsMode': '_set_dns_mode',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
