@@ -692,11 +692,13 @@ class TestCuteCuteMixin(BaseTest):
       cute = self._made(_Watched)
       ugly = cute.uglySide
       self.assertIs(ugly.isKept(), True)
-      held = weakref.ref(cute)
+      held, gone = weakref.ref(cute), [ugly.getAddress()]
       del cute
       gc.collect()
       self.assertIsNotNone(held())
       self.calls.answers[Ugly.__watch_ask_ritual__] = True
+      self.calls.answers[Ugly.__next_gone_ritual__] = (
+          lambda: gone.pop() if gone else None)
       Ugly.releaseGone()
       gc.collect()
       self.assertIsNone(held())

@@ -131,7 +131,8 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P123 | fault | The Python side of an object that Qt removed with its parent stays in memory until some later call looks for such ones | - | a change of the core, with a suite run of its own; see the entry |
+| P125 | gap | Functions of Qt that belong to no class, as 'qVersion()', 'qInstallMessageHandler' and 'qmlRegisterType': a program can bring in none of them | about 100 | his word, then by hand; see the entry |
+| P124 | fault | 'signal.connect(function)' takes 1 to 3.5 thousandths of a second, the longer the more methods the class has | - | a change in Signal: his word; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
@@ -145,7 +146,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 29 problems (at about 07:03 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 07:42 on
+2026-12-16
+P123 struck, what Python keeps of an object Qt removed with its parent; P124
+new, the time a 'connect' takes; P125 new, the functions of Qt that belong
+to no class, which no row counted before; at about 07:03 on
 2026-12-16
 P122 struck, what QtGraphs goes on reading after it is gone; with it
 QCustomSeriesData, one item of a QCustomSeries, written under P95 with
@@ -918,14 +923,39 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P123. Found 2026-12-16, open, older. 'bars.append(QBarSet('a'))': the
-  series is the parent of the set then, and the cute QBarSet is kept until Qt
-  removes the C++ one (P115). It does, with the series, but the cute object
-  stays until a later call runs 'Ugly.releaseGone', which only some do: about
-  1 KB for each, 100 of 100 after a loop of nothing else. The road: let go of
-  it as 'destroyed' tells, or have 'releaseGone' run each time the number of
-  kept ones has doubled. A change of `occult/_ugly.py`: a suite run of its
-  own.
+- P125. Found 2026-12-16, open, older than the ledger: no row counted them.
+  Qt has functions that belong to no class: 'qVersion()',
+  'qInstallMessageHandler', 'qCompress', 'qEnvironmentVariable' of QtCore;
+  'qRgb', 'qRed' of QtGui; 'qmlRegisterType', 'qmlContext', 'qmlEngine',
+  'qmlAttachedPropertiesObject' of QtQml; 'qDrawShadeRect' of QtWidgets;
+  those of a namespace too, as 'Qt::mightBeRichText'. Tried:
+  'from cutienator.QtCore import qVersion' raises ImportError, and so 26 of
+  26 tried. Counted roughly (`tmp/keep/eldritch/kept/no_class.py`): some 85
+  that the Qt libraries of his PC export and a public header declares, and
+  those written in a header, as 'qRgb'; PySide6 offers about 80. The road: by
+  hand, each a function in a file of its own, under the name Qt has, brought
+  in by `__init__.py` as a class is. 'qmlAttachedPropertiesObject' is needed
+  by the two attached classes of P95: only by it does a program reach the
+  attached object QML itself uses.
+- P124. Found 2026-12-16, open, older. One 'connect' takes 1 to 3.5 ms:
+  'Signal._findMethods' asks every method of the meta-object of the sender
+  for its type and its name, each time anew; three quarters of the time go
+  there. A window with 200 connections waits half a second. It also makes
+  'view.setModel(model)' slow, which connects to 'destroyed'
+  ('Ugly._noteUser'). The road: remember the methods found, by meta-object
+  and name. A change in Signal: his word.
+- P123. Found and struck 2026-12-16, by hand, the core. A label put into a
+  window by a layout, or a bar set into a series, is kept by Python until Qt
+  removes it (P115). Its cute object stayed for good where C++ made the next
+  one at the same address, and until some later call elsewhere. And each
+  object made with a parent had every one kept asked whether it is gone:
+  4000 labels in a window took 16 seconds. C++ tells now which are gone, and
+  what one is kept for no more: 'CuteKeptObjects' in `q_pointer.cpp` (4
+  rituals), asked by 'Ugly.releaseGone', which runs wherever one more is kept
+  until Qt removes it. 4000 labels take 0.6 seconds, and 20000 children cost
+  as much each as 500. Of more than 512 kept, C++ looks at 512 in each call:
+  one Qt removed is let go of a few objects later. A window that filters a
+  field is free at the moment a layout puts the field into it.
 - P122. Found and struck 2026-12-16, written by hand, in QtGraphs. A program
   removes an object ('edge.deleteLater()') that another one has and Qt goes
   on reading: the edges of a QAreaSeries, a QBarSet, a QPieSlice, the
@@ -1761,6 +1791,20 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 07:42, on his word to go on: P123 struck, by hand:
+  what Python keeps of an object that Qt removed with its parent is let go
+  of, and C++ says which those are, so that making one more object costs the
+  same where thousands are kept. `occult/_ugly.py`, `q_pointer.cpp` (4
+  rituals).
+  `tests/test_ledger_kept_until_gone.py` (10 tests; 6 fail on the code
+  before). P124 and P125 found, open.
+  Checked on his PC, one core, with the display hidden: memory over 2000
+  rounds, 7 threads at once, 3000 objects at one address, 1000 fields
+  filtered by their window, each on the code before too; the Summon of
+  QtCore, nothing left out; the suite,
+  231 of 231 test files pass (54 skip something), 11m20s;
+  the five example checks. Not checked: another system than Linux.
 
 - 2026-12-16, at about 07:03, on his word to go on: P122 struck, by hand:
   what a series, a slice, an axis or a model mapper of QtGraphs has is let go

@@ -584,10 +584,12 @@ class TestOccultUgly(BaseTest):
     """Handed to Qt, a watched object keeps its cute side alive until Qt
     removes it, and a second keeping does nothing; one not watched is
     not kept."""
-    call = self._calls()
+    call, gone = self._calls(), []
     answers = {Ugly.__watch_make_ritual__: self._address(),
                Ugly.__watch_ask_ritual__: False}
-    call.side_effect = lambda partName, name, *args: answers.get(name)
+    call.side_effect = lambda partName, name, *args: (
+        gone.pop() if gone and name == Ugly.__next_gone_ritual__
+        else answers.get(name))
     with mock.patch.object(Ugly, '__kept_uglies__', dict()) as kept:
       plain, side = self._ugly(), _CuteSide()
       plain.setCuteSide(side)
@@ -605,6 +607,7 @@ class TestOccultUgly(BaseTest):
       del cute
       gc.collect()
       self.assertIsNotNone(held())
+      gone.append(ugly.getAddress())
       answers[Ugly.__watch_ask_ritual__] = True
       Ugly.releaseGone()
       self.assertIs(ugly.isKept(), False)

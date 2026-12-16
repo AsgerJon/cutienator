@@ -314,6 +314,14 @@ class Ugly:
   #  remove it once Qt's loop of events gets to it.
   __parent_ritual__ = 'ritual_ZNK7QObject6parentEv'
   __remove_ritual__ = 'ritual_ZN7QObject11deleteLaterEv'
+  #  Four written by hand: the one noting a QObject whose cute side is
+  #  kept, the one giving the address of the next of those Qt has removed,
+  #  the one noting what it is kept for, and the one giving the address of
+  #  the user in the next use that is over.
+  __note_kept_ritual__ = 'ritual_cute_note_kept'
+  __next_gone_ritual__ = 'ritual_cute_next_gone'
+  __note_use_ritual__ = 'ritual_cute_note_use'
+  __next_over_ritual__ = 'ritual_cute_next_use_over'
   #  Every Ugly whose cute side is kept, by the address of its C++
   #  object; see 'keepCuteSide'. Held strongly.
   __kept_uglies__ = dict()  # type: Dict[int, Any]
@@ -371,6 +379,9 @@ class Ugly:
   #  The cute side, held strongly while Qt holds the C++ object; see
   #  'keepCuteSide'.
   __kept_side__ = None  # type: Any
+  #  Whether C++ has noted the C++ object, to tell of its end; see
+  #  '_noteKept'.
+  __end_noted__ = False  # type: bool
   #  What the cute side is kept for, where that is known: the users and
   #  the keys of '__used_by__'. None where it is kept until Qt removes
   #  the C++ object, or not at all.
@@ -1207,7 +1218,8 @@ class Ugly:
     wrote anew, or hand it back: the cute side that answers is the one
     the program made, with all it holds. Only for a watched QObject; a
     second call does nothing. Each call lets go of the cute sides kept
-    whose C++ objects Qt has removed since; see 'releaseGone'.
+    whose C++ objects Qt has removed since, and of those kept only for
+    what has become a child of them; see 'releaseGone'.
 
     Raises
     ------
@@ -1219,28 +1231,66 @@ class Ugly:
     self.__kept_for__ = None
     if self.__kept_side__ is not None:
       return
+    self._startKeeping()
+
+  def _startKeeping(self) -> None:
+    """Holds the cute side until '_endKeeping', and has C++ note the end
+    of the C++ object."""
+    self._noteKept()
     self.__kept_side__ = self.getCuteSide()
-    type(self).__kept_uglies__[self.getAddress()] = self
+    Ugly.__kept_uglies__[self.getAddress()] = self
+
+  def _noteKept(self) -> None:
+    """
+    Has C++ note the C++ QObject, once, to tell 'releaseGone' when Qt has
+    removed it. C++ makes the next object where one was before: what stood
+    at the address is let go of here, as nothing would tell of it any more.
+    """
+    if self.__end_noted__:
+      return
+    self.__end_noted__ = True
+    address = self.getAddress()
+    before = Ugly.__kept_uglies__.get(address, None)
+    if before is not None and before.isGone():
+      before._endKeeping()
+    if address in Ugly.__used_by__ and Ugly._isUserGone(address):
+      Ugly.endUses(address)
+    Rituals.callFrom('QtCore', self.__note_kept_ritual__, address)
 
   @classmethod
   def releaseGone(cls) -> None:
-    """Lets go of each cute side kept whose C++ object Qt has removed,
-    so Python can collect it, and of each kept only for what it has
-    become a parent of since; see '_outlives'."""
-    kept = cls.__kept_uglies__
-    for address, ugly in list(kept.items()):
-      if ugly.isGone():
-        kept.pop(address, None)
-        ugly.__kept_side__ = None
-      elif ugly.__kept_for__ is not None:
-        for user, key in list(ugly.__kept_for__):
-          if user not in cls.__used_by__:
-            ugly._endUse(user, key)
-          elif cls._isUserGone(user):
-            cls.endUses(user)
-          elif ugly._outlives(user):
-            cls.__used_by__[user].pop(key, None)
-            ugly._endUse(user, key)
+    """
+    Lets go of each cute side kept whose C++ object Qt has removed, so
+    Python can collect it, and of each kept only for what it has become a
+    parent of since; see '_outlives'.
+
+    Called wherever one more is kept until Qt removes it. C++ tells which
+    ones they are, so it takes no longer where many are kept: of more than
+    512, C++ looks at some in each call, and at the others in the next.
+    """
+    uses = cls.__used_by__
+    while True:
+      address = Rituals.callFrom('QtCore', cls.__next_gone_ritual__)
+      if address is None:
+        break
+      ugly = cls.__kept_uglies__.get(address, None)
+      if ugly is not None and ugly.isGone():
+        ugly._endKeeping()
+      if address in uses and cls._isUserGone(address):
+        cls.endUses(address)
+    while True:
+      user = Rituals.callFrom('QtCore', cls.__next_over_ritual__)
+      if user is None:
+        break
+      if user in uses and cls._isUserGone(user):
+        cls.endUses(user)
+      used = uses.get(user, dict())
+      for key, ugly in list(used.items()):
+        if ugly.isGone():
+          used.pop(key, None)
+        elif ugly._outlives(user):
+          used.pop(key, None)
+          ugly._endUse(user, key)
 
   def handOver(self, address: int) -> None:
     """
@@ -1261,8 +1311,7 @@ class Ugly:
       self.disown()
       return
     self.__kept_before__, self.__kept_for__ = self.__kept_for__, None
-    self.__kept_side__ = self.getCuteSide()
-    Ugly.__kept_uglies__[self.getAddress()] = self
+    self._startKeeping()
     handed[address] = (threading.get_ident(), weakref.ref(self))
 
   @staticmethod
@@ -1290,6 +1339,8 @@ class Ugly:
     if user is not None:
       needed.add((user, key))
       Ugly.__used_by__[user][key] = self
+      Rituals.callFrom(
+          'QtCore', self.__note_use_ritual__, self.getAddress(), user)
     self.__kept_for__ = needed
     if not needed:
       self._endKeeping()
@@ -1329,10 +1380,8 @@ class Ugly:
 
   def _noteUser(self, user: int) -> None:
     """This one, at the address 'user', goes on using another QObject:
-    has 'endUses' called as Qt removes it. One noted there before and gone
-    since, unknown to anybody, ends its uses first."""
-    if user in Ugly.__used_by__ and Ugly._isUserGone(user):
-      Ugly.endUses(user)
+    has 'endUses' called as Qt removes it."""
+    self._noteKept()
     if user not in Ugly.__used_by__:
       Ugly.__used_by__[user] = dict()
       Ugly.__user_watchers__[user] = Rituals.callFrom(
@@ -1377,6 +1426,7 @@ class Ugly:
     handling = Ugly._handlingOf(ritualName, len(args))
     if handling == 'set' and ritualName in uses.get(user, ()):
       uses[user].pop(ritualName)._endUse(user, ritualName)
+    stays = False
     for ugly in taken:
       if ugly.isGone():
         continue
@@ -1386,6 +1436,7 @@ class Ugly:
           if isinstance(key, tuple) and key[1] == address:
             uses[user].pop(key)._endUse(user, key)
       if ugly.hasParent():
+        stays = True
         continue
       watched = self.isWatched()
       if handling in ('read', 'end') or watched and ugly._outlives(user):
@@ -1397,7 +1448,9 @@ class Ugly:
         ugly.keepFor(
             user, ritualName if handling == 'set' else (ritualName, address))
       else:
-        Ugly.releaseGone()
+        stays = True
+    if stays:
+      Ugly.releaseGone()
 
   def letGo(self) -> None:
     """

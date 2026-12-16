@@ -6,6 +6,10 @@
   "sigils": {
     "ritual_ZN8QPointerI7QObjectEC1IvEEPS0_": ["address", "address"],
     "ritual_ZN8QPointerI7QObjectED1Ev": ["nothing", "address"],
-    "ritual_ZNK8QPointerI7QObjectE6isNullEv": ["bool", "address"]
+    "ritual_ZNK8QPointerI7QObjectE6isNullEv": ["bool", "address"],
+    "ritual_cute_note_kept": ["nothing", "address"],
+    "ritual_cute_next_gone": ["address"],
+    "ritual_cute_note_use": ["nothing", "address", "address"],
+    "ritual_cute_next_use_over": ["address"]
   }
 }
