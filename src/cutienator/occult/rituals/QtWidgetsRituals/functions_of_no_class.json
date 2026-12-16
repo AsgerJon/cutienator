@@ -1,0 +1,63 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_q_draw_shade_rect_1": [
+      "nothing", "address", "int", "int", "int", "int", "address",
+      "bool", "int", "int", "address"
+    ],
+    "ritual_cute_q_draw_shade_rect_2": [
+      "nothing", "address", "address", "address", "bool", "int",
+      "int", "address"
+    ],
+    "ritual_cute_q_draw_shade_panel_1": [
+      "nothing", "address", "int", "int", "int", "int", "address",
+      "bool", "int", "address"
+    ],
+    "ritual_cute_q_draw_shade_panel_2": [
+      "nothing", "address", "address", "address", "bool", "int",
+      "address"
+    ],
+    "ritual_cute_q_draw_win_button_1": [
+      "nothing", "address", "int", "int", "int", "int", "address",
+      "bool", "address"
+    ],
+    "ritual_cute_q_draw_win_button_2": [
+      "nothing", "address", "address", "address", "bool", "address"
+    ],
+    "ritual_cute_q_draw_win_panel_1": [
+      "nothing", "address", "int", "int", "int", "int", "address",
+      "bool", "address"
+    ],
+    "ritual_cute_q_draw_win_panel_2": [
+      "nothing", "address", "address", "address", "bool", "address"
+    ],
+    "ritual_cute_q_draw_plain_rect_1": [
+      "nothing", "address", "int", "int", "int", "int", "address",
+      "int", "address"
+    ],
+    "ritual_cute_q_draw_plain_rect_2": [
+      "nothing", "address", "address", "address", "int", "address"
+    ],
+    "ritual_cute_q_draw_plain_rounded_rect": [
+      "nothing", "address", "int", "int", "int", "int", "double",
+      "double", "address", "int", "address"
+    ],
+    "ritual_cute_q_draw_shade_line_1": [
+      "nothing", "address", "int", "int", "int", "int", "address",
+      "bool", "int", "int"
+    ],
+    "ritual_cute_q_draw_shade_line_2": [
+      "nothing", "address", "address", "address", "address", "bool",
+      "int", "int"
+    ],
+    "ritual_cute_q_draw_border_pixmap_1": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_draw_border_pixmap_2": [
+      "nothing", "address", "address", "address", "address",
+      "address", "address", "address"
+    ]
+  }
+}

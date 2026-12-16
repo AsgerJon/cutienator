@@ -2693,3 +2693,128 @@ QtWaylandCompositorQtShell QWaylandQtShellChrome _q_wayland_qt_shell_chrome EDIT
 QtCanvasPainter QCanvasPainterItem _q_canvas_painter_item EDITED the class statement, the imports, the heading, __doc__ and the docstring of createRenderer, by hand on 2026-12-16 (the ledger's P86): built on QQuickRhiItem, as Qt builds it; kept by hand whole since
 QtCanvasPainter QCanvasPainterItemRenderer _q_canvas_painter_item_renderer EDITED the class statement, the imports, the heading, __doc__, initialize and render, by hand on 2026-12-16 (the ledger's P86): built on QQuickRhiItemRenderer, as Qt builds it; 'initialize' and 'render' run Qt's own of this class under 'super()', on the rituals of 'own' the file had; kept by hand whole since
 QtCanvasPainter QCanvasPainterWidget _q_canvas_painter_widget EDITED the class statement, the imports, the heading, __doc__, initialize and render, by hand on 2026-12-16 (the ledger's P86): built on QRhiWidget, as Qt builds it; 'initialize' and 'render' run Qt's own of this class under 'super()', on the rituals of 'own' the file had; kept by hand whole since
+QtCore QMetaObject q_meta_object EDITED ritual_cute_meta_object_signals_named added by hand on 2026-12-16 (the ledger's P124): the numbers of the signals of a name in one question, for 'Signal._askIndexes'
+QtCore qInstallMessageHandler _q_install_message_handler EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qAddPostRoutine _q_add_post_routine EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qRemovePostRoutine _q_remove_post_routine EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qVersion _q_version EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qSharedBuild _q_shared_build EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qAppName _q_app_name EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qDebug _q_debug_function EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qInfo _q_info EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qWarning _q_warning EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCritical _q_critical EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFatal _q_fatal EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCDebug _q_c_debug EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCInfo _q_c_info EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCWarning _q_c_warning EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCCritical _q_c_critical EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qErrnoWarning _q_errno_warning EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qSetMessagePattern _q_set_message_pattern EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFormatLogMessage _q_format_log_message EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qEnvironmentVariable _q_environment_variable EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qEnvironmentVariableIsSet _q_environment_variable_is_set EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qEnvironmentVariableIsEmpty _q_environment_variable_is_empty EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qEnvironmentVariableIntValue _q_environment_variable_int_value EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qEnvironmentVariableIntegerValue _q_environment_variable_integer_value EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qgetenv _qgetenv EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qputenv _qputenv EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qunsetenv _qunsetenv EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCompress _q_compress EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qUncompress _q_uncompress EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qChecksum _q_checksum EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qSin _q_sin EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCos _q_cos EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qTan _q_tan EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qAsin _q_asin EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qAcos _q_acos EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qAtan _q_atan EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qAtan2 _q_atan2 EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qSqrt _q_sqrt EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qLn _q_ln EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qExp _q_exp EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qPow _q_pow EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFabs _q_fabs EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFastSin _q_fast_sin EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFastCos _q_fast_cos EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qDegreesToRadians _q_degrees_to_radians EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qRadiansToDegrees _q_radians_to_degrees EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qHypot _q_hypot EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qCeil _q_ceil EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFloor _q_floor EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qRound _q_round EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qRound64 _q_round64 EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qNextPowerOfTwo _q_next_power_of_two EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFuzzyCompare _q_fuzzy_compare EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFuzzyIsNull _q_fuzzy_is_null EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qIsNull _q_is_null EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qIsFinite _q_is_finite EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qIsInf _q_is_inf EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qIsNaN _q_is_na_n EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qInf _q_inf EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qQNaN _q_q_na_n EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qSNaN _q_s_na_n EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFpClassify _q_fp_classify EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qFloatDistance _q_float_distance EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qGlobalQHashSeed _q_global_q_hash_seed EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qSetGlobalQHashSeed _q_set_global_q_hash_seed EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore qtTrId _qt_tr_id EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore mightBeRichText _might_be_rich_text EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class, of the namespace 'Qt'
+QtCore convertFromPlainText _convert_from_plain_text EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class, of the namespace 'Qt'
+QtCore beginPropertyUpdateGroup _begin_property_update_group EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class, of the namespace 'Qt'
+QtCore endPropertyUpdateGroup _end_property_update_group EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class, of the namespace 'Qt'
+QtGui qRgb _q_rgb EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qRgba _q_rgba EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qRed _q_red EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qGreen _q_green EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qBlue _q_blue EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qAlpha _q_alpha EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qGray _q_gray EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qIsGray _q_is_gray EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPremultiply _q_premultiply EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qUnpremultiply _q_unpremultiply EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qRgba64 _q_rgba64_function EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatRgba _q_pixel_format_rgba EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatGrayscale _q_pixel_format_grayscale EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatAlpha _q_pixel_format_alpha EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatCmyk _q_pixel_format_cmyk EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatHsl _q_pixel_format_hsl EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatHsv _q_pixel_format_hsv EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qPixelFormatYuv _q_pixel_format_yuv EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qFuzzyCompare _q_fuzzy_compare EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qAccessibleRoleString _q_accessible_role_string EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qAccessibleEventString _q_accessible_event_string EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qAccessibleLocalizedActionDescription _q_accessible_localized_action_description EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtGui qt_set_sequence_auto_mnemonic _qt_set_sequence_auto_mnemonic EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawShadeRect _q_draw_shade_rect EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawShadePanel _q_draw_shade_panel EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawWinButton _q_draw_win_button EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawWinPanel _q_draw_win_panel EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawPlainRect _q_draw_plain_rect EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawPlainRoundedRect _q_draw_plain_rounded_rect EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawShadeLine _q_draw_shade_line EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWidgets qDrawBorderPixmap _q_draw_border_pixmap_function EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlEngine _qml_engine EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlContext _qml_context EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qjsEngine _qjs_engine EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlRegisterType _qml_register_type EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlRegisterSingletonType _qml_register_singleton_type EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlRegisterTypeNotAvailable _qml_register_type_not_available EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlTypeId _qml_type_id EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlProtectModule _qml_protect_module EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlRegisterModule _qml_register_module EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlRegisterModuleImport _qml_register_module_import EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlUnregisterModuleImport _qml_unregister_module_import EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtQml qmlClearTypeRegistrations _qml_clear_type_registrations EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWebEngineCore qWebEngineVersion _q_web_engine_version EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWebEngineCore qWebEngineChromiumVersion _q_web_engine_chromium_version EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWebEngineCore qWebEngineChromiumSecurityPatchVersion _q_web_engine_chromium_security_patch_version EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWebEngineCore qWebEngineProcessName _q_web_engine_process_name EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtWebEngineCore qWebEngineGetDomainAndRegistry _q_web_engine_get_domain_and_registry EDITED written by hand on 2026-12-16, whole (the ledger's P125): a function of Qt that belongs to no class
+QtCore MessageHandling _message_handling EDITED written by hand on 2026-12-16, whole (the ledger's P125): what stands behind 'qInstallMessageHandler', taken back from C++ as Python ends
+QtCore PostRoutines _post_routines EDITED written by hand on 2026-12-16, whole (the ledger's P125): what stands behind 'qAddPostRoutine', taken back from C++ as Python ends
+QtCore - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P125): the rituals of the functions that belong to no class, with their sigil file
+QtGui - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P125): the rituals of the functions that belong to no class, with their sigil file
+QtWidgets - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P125): the rituals of the functions that belong to no class, with their sigil file
+QtQml - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P125): the rituals of the functions that belong to no class, with their sigil file
+QtWebEngineCore - functions_of_no_class EDITED written by hand on 2026-12-16, whole (the ledger's P125): the rituals of the functions that belong to no class, with their sigil file

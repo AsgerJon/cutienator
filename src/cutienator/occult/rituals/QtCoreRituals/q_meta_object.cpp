@@ -1,8 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_invoke_function, written by hand on 2026-12-08 and kept by
-//  hand, for QMetaObject.invokeMethod with a function of Python; see
-//  bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-08: the ritual of
+//  hand, for QMetaObject.invokeMethod with a function of Python, and
+//  ritual_cute_meta_object_signals_named, written by hand on 2026-12-16 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-08: the ritual of
 //  Qt's private newInstanceImpl taken out (Qt's public API alone).
 #include <QtCore/qobjectdefs.h>
 #include <QtCore/qstring.h>
@@ -736,4 +737,28 @@ QMetaType *ritual_map_meta_type_QHash_QString_QMetaObject_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QString_QMetaObject_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QMetaObject *>>());
+}
+
+//  the numbers of the signals of a name in a meta-object, in their order,
+//      without those Qt makes of a default argument; gives how many there
+//      are, and writes as many of them as there is room for
+//  Written by hand on 2026-12-16 (the ledger's P124), for 'Signal'.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_meta_object_signals_named(
+    const QMetaObject *self,
+    const char *name,
+    int *numbers,
+    int room) {
+  const QByteArray wanted = QByteArray::fromRawData(name, qstrlen(name));
+  const int count = self->methodCount();
+  int found = 0;
+  for (int index = 0; index < count; ++index) {
+    const QMetaMethod method = self->method(index);
+    if (method.methodType() != QMetaMethod::Signal) continue;
+    if (method.attributes() & QMetaMethod::Cloned) continue;
+    if (method.name() != wanted) continue;
+    if (found < room) numbers[found] = index;
+    ++found;
+  }
+  return found;
 }

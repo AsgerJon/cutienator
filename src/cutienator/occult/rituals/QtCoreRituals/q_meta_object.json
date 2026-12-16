@@ -133,6 +133,9 @@
     "ritual_list_meta_type_QMetaObject": ["address"],
     "ritual_list_meta_sequence_QMetaObject": ["address"],
     "ritual_map_meta_type_QHash_QString_QMetaObject_ptr": ["address"],
-    "ritual_map_meta_association_QHash_QString_QMetaObject_ptr": ["address"]
+    "ritual_map_meta_association_QHash_QString_QMetaObject_ptr": ["address"],
+    "ritual_cute_meta_object_signals_named": [
+      "int", "address", "chars", "address", "int"
+    ]
   }
 }

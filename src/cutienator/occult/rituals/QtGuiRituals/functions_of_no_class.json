@@ -1,0 +1,52 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_might_be_rich_text": ["bool", "text"],
+    "ritual_cute_convert_from_plain_text": ["text", "text", "int"],
+    "ritual_cute_q_rgb": ["unsigned int", "int", "int", "int"],
+    "ritual_cute_q_rgba": ["unsigned int", "int", "int", "int", "int"],
+    "ritual_cute_q_red": ["int", "unsigned int"],
+    "ritual_cute_q_green": ["int", "unsigned int"],
+    "ritual_cute_q_blue": ["int", "unsigned int"],
+    "ritual_cute_q_alpha": ["int", "unsigned int"],
+    "ritual_cute_q_gray_1": ["int", "int", "int", "int"],
+    "ritual_cute_q_gray_2": ["int", "unsigned int"],
+    "ritual_cute_q_is_gray": ["bool", "unsigned int"],
+    "ritual_cute_q_premultiply": ["unsigned int", "unsigned int"],
+    "ritual_cute_q_unpremultiply": ["unsigned int", "unsigned int"],
+    "ritual_cute_q_rgba64_1": ["address", "int", "int", "int", "int"],
+    "ritual_cute_q_rgba64_2": ["address", "unsigned long long"],
+    "ritual_cute_q_pixel_format_rgba": [
+      "address", "int", "int", "int", "int", "int", "int", "int",
+      "int"
+    ],
+    "ritual_cute_q_pixel_format_grayscale": ["address", "int", "int"],
+    "ritual_cute_q_pixel_format_alpha": ["address", "int", "int"],
+    "ritual_cute_q_pixel_format_cmyk": [
+      "address", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_q_pixel_format_hsl": [
+      "address", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_q_pixel_format_hsv": [
+      "address", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_q_pixel_format_yuv": [
+      "address", "int", "int", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_q_fuzzy_compare_1": ["bool", "address", "address"],
+    "ritual_cute_q_fuzzy_compare_2": ["bool", "address", "address"],
+    "ritual_cute_q_fuzzy_compare_3": ["bool", "address", "address"],
+    "ritual_cute_q_fuzzy_compare_4": ["bool", "address", "address"],
+    "ritual_cute_q_fuzzy_compare_5": ["bool", "address", "address"],
+    "ritual_cute_q_fuzzy_compare_6": ["bool", "address", "address"],
+    "ritual_cute_q_accessible_role_string": ["text", "int"],
+    "ritual_cute_q_accessible_event_string": ["text", "int"],
+    "ritual_cute_q_accessible_localized_action_description": [
+      "text", "text"
+    ],
+    "ritual_cute_qt_set_sequence_auto_mnemonic": ["nothing", "bool"]
+  }
+}

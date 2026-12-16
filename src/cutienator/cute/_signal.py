@@ -69,6 +69,8 @@ ENUMS = {
 QSTRING = 10
 QOBJECT_STAR = 39
 VOID_STAR = 31
+#  QMetaType::User: the types built into Qt have the numbers below it.
+USER_TYPE = 0x10000
 #  The flags of QMetaType::TypeFlag telling an enum and a QObject *.
 ENUMERATION = 0x10
 POINTER_TO_QOBJECT = 0x8
@@ -623,6 +625,9 @@ class Signal(Object):
   #  place of each key there. '_dropLink' lets go of both when Qt ends
   #  the connection.
   __sender_records__ = dict()  # type: Dict[Tuple[int, str], dict]
+  #  The flags and the name of each type built into Qt a signal hands
+  #  over, by its number; see '_askMetaType'.
+  __known_types__ = dict()  # type: Dict[int, Tuple[int, str]]
   __record_places__ = dict()  # type: Dict[int, Tuple[int, str]]
   __next_keys__ = itertools.count(1)
   #  The two functions of C every connection calls, made at the first.
@@ -927,31 +932,48 @@ class Signal(Object):
     LookupError
       The sender's meta-object has no such signal.
     """
-    from ..QtCore import QMetaMethod
-    name = self.getFieldName().encode()
     meta = sender.metaObject()
     if not self.isDeclaredByQt():
       indexes = Signal._indexesOf(sender)
       found = [meta.method(indexes[key]) for key in sorted(indexes)
                if key[0] == self.getFieldName()]
     else:
-      found = []
-      signal = QMetaMethod.MethodType.Signal
-      cloned = QMetaMethod.Attributes.Cloned.value
-      for index in range(meta.methodCount()):
-        method = meta.method(index)
-        if method.methodType() != signal:
-          continue
-        if bytes(method.name()) != name:
-          continue
-        if method.attributes() & cloned:
-          continue
-        found.append(method)
+      name = self.getFieldName().encode()
+      found = [meta.method(index) for index in self._askIndexes(meta, name)]
     if not found:
       infoSpec = """The meta-object of %r has no signal '%s'."""
       info = infoSpec % (sender, self.getFieldName())
       raise LookupError(' '.join(info.split()))
     return found
+
+  @staticmethod
+  def _askIndexes(meta: Any, name: bytes, room: int = 8) -> List[int]:
+    """
+    Gives the numbers of the signals of a name in a meta-object, in the
+    order Qt declares them, without those Qt makes of a default argument.
+    C++ goes over the methods: asked one by one from here, they took three
+    quarters of the time of a 'connect' (the ledger's P124).
+
+    Parameters
+    ----------
+
+    meta : Any
+      The cute QMetaObject.
+
+    name : bytes
+      The name of the signal.
+
+    room : int
+      How many numbers C++ may write. Where there are more it is asked
+      again with room for all.
+    """
+    numbers = (ctypes.c_int * room)()
+    found = meta.uglySide.call(
+        'ritual_cute_meta_object_signals_named', name,
+        ctypes.addressof(numbers), room)
+    if found > room:
+      return Signal._askIndexes(meta, name, found)
+    return numbers[:found]
 
   def _findTypes(self, method: Any, sender: Any) -> Form:
     """Gives the types of Python a form of the signal hands over: for a
@@ -1047,6 +1069,32 @@ class Signal(Object):
     return None
 
   @staticmethod
+  def _askMetaType(typeId: int) -> Tuple[int, str]:
+    """
+    Gives the flags and the name of a meta-type, the name empty where it
+    has none. Those of a type built into Qt are asked of Qt once: their
+    numbers, below 'USER_TYPE', stand for the same type in every program,
+    for as long as it runs. A type registered while the program runs is
+    asked anew each time.
+
+    Parameters
+    ----------
+
+    typeId : int
+      The number of the meta-type.
+    """
+    known = Signal.__known_types__.get(typeId, None)
+    if known is not None:
+      return known
+    from ..QtCore import QMetaType
+    metaType = QMetaType(typeId)
+    found = (metaType.flags().value, metaType.name() or '')
+    #  The types of QtGui and QtWidgets have no name until those are there.
+    if found[1] and 0 < typeId < USER_TYPE:
+      Signal.__known_types__[typeId] = found
+    return found
+
+  @staticmethod
   def _typeFitsMeta(given: Any, typeId: int) -> bool:
     """
     Tells whether a type of Python a form of a signal names may be the
@@ -1055,10 +1103,9 @@ class Signal(Object):
     and a class of Qt that class or one built on it. What cannot be
     told apart, as a list or a type Python does not read yet, fits.
     """
-    from ..QtCore import QMetaType
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
-    flags = QMetaType(typeId).flags().value
+    flags = Signal._askMetaType(typeId)[0]
     pointer = bool(flags & (POINTER_TO_QOBJECT | IS_POINTER)) or (
         typeId in (QOBJECT_STAR, VOID_STAR))
     if given is type(None):
@@ -1084,12 +1131,11 @@ class Signal(Object):
   def _nameFitsMeta(name: str, typeId: int) -> bool:
     """Tells whether the name of a type of C++, as 'QString' or 'const
     QString &', is that of a meta-type."""
-    from ..QtCore import QMetaType
     plain = name.replace(' ', '')
     if plain.startswith('const'):
       plain = plain[len('const'):]
     plain = plain.rstrip('&')
-    return plain == (QMetaType(typeId).name() or '').replace(' ', '')
+    return plain == Signal._askMetaType(typeId)[1].replace(' ', '')
 
   def _findFormMethods(
       self,
@@ -1133,7 +1179,7 @@ class Signal(Object):
     TypeError
       Python cannot take an argument of that type from a signal yet.
     """
-    from ..QtCore import QMetaType, QObject
+    from ..QtCore import QObject
     if typeId == 1:
       return bool
     if typeId in (6, 38):
@@ -1142,13 +1188,11 @@ class Signal(Object):
       return int
     if typeId == QSTRING:
       return str
-    metaType = QMetaType(typeId)
-    flags = metaType.flags().value
+    flags, name = Signal._askMetaType(typeId)
     if flags & ENUMERATION:
       return int
     if flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR:
       return QObject
-    name = metaType.name() or ''
     if name.replace(' ', '') in SOURCE_LOCATION:
       return tuple
     if flags & IS_POINTER:
@@ -1190,12 +1234,11 @@ class Signal(Object):
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
     at = Signal._argumentAt
-    metaType = QMetaType(typeId)
-    if (metaType.name() or '').replace(' ', '') in SOURCE_LOCATION:
+    flags, named = Signal._askMetaType(typeId)
+    if named.replace(' ', '') in SOURCE_LOCATION:
       #  Before 'CuteValue.findKind', which takes a tuple for a
       #  QVariantList and would copy the pair as one.
       return Signal._makeLocationReader(given)
-    flags = metaType.flags().value
     kind = CuteValue.findKind(given)
     if kind is not None and (
         flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR):

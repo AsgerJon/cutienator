@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_q_web_engine_version": ["text"],
+    "ritual_cute_q_web_engine_chromium_version": ["text"],
+    "ritual_cute_q_web_engine_chromium_security_patch_version": ["text"],
+    "ritual_cute_q_web_engine_process_name": ["text"],
+    "ritual_cute_q_web_engine_get_domain_and_registry": ["text", "address"]
+  }
+}

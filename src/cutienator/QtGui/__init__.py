@@ -7,6 +7,10 @@ Qt named QtGui, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Qt's functions that belong to no class, as 'qRgb' and
+'qPixelFormatRgba', are written by hand on 2026-12-16, each in a file of
+its own, and brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -305,6 +309,29 @@ __all__ = (
     'QGuiApplication',
     'QSessionManager',
     'QWindowList',
+    'qRgb',
+    'qRgba',
+    'qRed',
+    'qGreen',
+    'qBlue',
+    'qAlpha',
+    'qGray',
+    'qIsGray',
+    'qPremultiply',
+    'qUnpremultiply',
+    'qRgba64',
+    'qPixelFormatRgba',
+    'qPixelFormatGrayscale',
+    'qPixelFormatAlpha',
+    'qPixelFormatCmyk',
+    'qPixelFormatHsl',
+    'qPixelFormatHsv',
+    'qPixelFormatYuv',
+    'qFuzzyCompare',
+    'qAccessibleRoleString',
+    'qAccessibleEventString',
+    'qAccessibleLocalizedActionDescription',
+    'qt_set_sequence_auto_mnemonic',
     'QNativeInterface',
     'QTest',
 )
@@ -619,6 +646,31 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_gui_application import QGuiApplication
   from ._q_session_manager import QSessionManager
   from ._q_window import QWindowList
+  from ._q_rgb import qRgb
+  from ._q_rgba import qRgba
+  from ._q_red import qRed
+  from ._q_green import qGreen
+  from ._q_blue import qBlue
+  from ._q_alpha import qAlpha
+  from ._q_gray import qGray
+  from ._q_is_gray import qIsGray
+  from ._q_premultiply import qPremultiply
+  from ._q_unpremultiply import qUnpremultiply
+  from ._q_rgba64_function import qRgba64
+  from ._q_pixel_format_rgba import qPixelFormatRgba
+  from ._q_pixel_format_grayscale import qPixelFormatGrayscale
+  from ._q_pixel_format_alpha import qPixelFormatAlpha
+  from ._q_pixel_format_cmyk import qPixelFormatCmyk
+  from ._q_pixel_format_hsl import qPixelFormatHsl
+  from ._q_pixel_format_hsv import qPixelFormatHsv
+  from ._q_pixel_format_yuv import qPixelFormatYuv
+  from ._q_fuzzy_compare import qFuzzyCompare
+  from ._q_accessible_role_string import qAccessibleRoleString
+  from ._q_accessible_event_string import qAccessibleEventString
+  from ._q_accessible_localized_action_description import (
+      qAccessibleLocalizedActionDescription)
+  from ._qt_set_sequence_auto_mnemonic import (
+      qt_set_sequence_auto_mnemonic)
   from . import QNativeInterface
   from . import QTest
 else:
@@ -926,6 +978,30 @@ else:
       'QGuiApplication': '_q_gui_application',
       'QSessionManager': '_q_session_manager',
       'QWindowList': '_q_window',
+      'qRgb': '_q_rgb',
+      'qRgba': '_q_rgba',
+      'qRed': '_q_red',
+      'qGreen': '_q_green',
+      'qBlue': '_q_blue',
+      'qAlpha': '_q_alpha',
+      'qGray': '_q_gray',
+      'qIsGray': '_q_is_gray',
+      'qPremultiply': '_q_premultiply',
+      'qUnpremultiply': '_q_unpremultiply',
+      'qRgba64': '_q_rgba64_function',
+      'qPixelFormatRgba': '_q_pixel_format_rgba',
+      'qPixelFormatGrayscale': '_q_pixel_format_grayscale',
+      'qPixelFormatAlpha': '_q_pixel_format_alpha',
+      'qPixelFormatCmyk': '_q_pixel_format_cmyk',
+      'qPixelFormatHsl': '_q_pixel_format_hsl',
+      'qPixelFormatHsv': '_q_pixel_format_hsv',
+      'qPixelFormatYuv': '_q_pixel_format_yuv',
+      'qFuzzyCompare': '_q_fuzzy_compare',
+      'qAccessibleRoleString': '_q_accessible_role_string',
+      'qAccessibleEventString': '_q_accessible_event_string',
+      'qAccessibleLocalizedActionDescription':
+          '_q_accessible_localized_action_description',
+      'qt_set_sequence_auto_mnemonic': '_qt_set_sequence_auto_mnemonic',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

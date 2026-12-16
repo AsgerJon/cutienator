@@ -1,0 +1,29 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_qml_engine": ["address", "address"],
+    "ritual_cute_qml_context": ["address", "address"],
+    "ritual_cute_qjs_engine": ["address", "address"],
+    "ritual_cute_qml_register_type": [
+      "int", "address", "chars", "int", "int", "chars"
+    ],
+    "ritual_cute_qml_register_singleton_type": [
+      "int", "address", "chars", "int", "int", "chars"
+    ],
+    "ritual_cute_qml_register_type_not_available": [
+      "int", "chars", "int", "int", "chars", "text"
+    ],
+    "ritual_cute_qml_type_id": ["int", "chars", "int", "int", "chars"],
+    "ritual_cute_qml_protect_module": ["bool", "chars", "int"],
+    "ritual_cute_qml_register_module": ["nothing", "chars", "int", "int"],
+    "ritual_cute_qml_register_module_import": [
+      "nothing", "chars", "int", "chars", "int", "int"
+    ],
+    "ritual_cute_qml_unregister_module_import": [
+      "nothing", "chars", "int", "chars", "int", "int"
+    ],
+    "ritual_cute_qml_clear_type_registrations": ["nothing"]
+  }
+}

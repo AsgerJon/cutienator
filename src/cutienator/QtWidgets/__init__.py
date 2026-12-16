@@ -7,6 +7,10 @@ of Qt named QtWidgets, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Qt's functions that belong to no class, as 'qDrawShadeRect', are written
+by hand on 2026-12-16, each in a file of its own, and brought in as a
+class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -212,6 +216,14 @@ __all__ = (
     'QDateEdit',
     'QTimeEdit',
     'QWidgetList',
+    'qDrawShadeRect',
+    'qDrawShadePanel',
+    'qDrawWinButton',
+    'qDrawWinPanel',
+    'qDrawPlainRect',
+    'qDrawPlainRoundedRect',
+    'qDrawShadeLine',
+    'qDrawBorderPixmap',
     'QDrawBorderPixmap',
     'QTest',
 )
@@ -416,6 +428,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_date_edit import QDateEdit
   from ._q_time_edit import QTimeEdit
   from ._q_widget import QWidgetList
+  from ._q_draw_shade_rect import qDrawShadeRect
+  from ._q_draw_shade_panel import qDrawShadePanel
+  from ._q_draw_win_button import qDrawWinButton
+  from ._q_draw_win_panel import qDrawWinPanel
+  from ._q_draw_plain_rect import qDrawPlainRect
+  from ._q_draw_plain_rounded_rect import qDrawPlainRoundedRect
+  from ._q_draw_shade_line import qDrawShadeLine
+  from ._q_draw_border_pixmap_function import qDrawBorderPixmap
   from . import QDrawBorderPixmap
   from . import QTest
 else:
@@ -622,6 +642,14 @@ else:
       'QDateEdit': '_q_date_edit',
       'QTimeEdit': '_q_time_edit',
       'QWidgetList': '_q_widget',
+      'qDrawShadeRect': '_q_draw_shade_rect',
+      'qDrawShadePanel': '_q_draw_shade_panel',
+      'qDrawWinButton': '_q_draw_win_button',
+      'qDrawWinPanel': '_q_draw_win_panel',
+      'qDrawPlainRect': '_q_draw_plain_rect',
+      'qDrawPlainRoundedRect': '_q_draw_plain_rounded_rect',
+      'qDrawShadeLine': '_q_draw_shade_line',
+      'qDrawBorderPixmap': '_q_draw_border_pixmap_function',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

@@ -6,6 +6,10 @@ writes inside it, under the names C++ has for it.
   Qt.Disambiguated_t
 
 A class is brought in the first time it is asked for.
+
+Qt's functions that belong to no class, as 'mightBeRichText', are
+written by hand on 2026-12-16, each in a file of its own, and brought in
+as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -21,6 +25,10 @@ __all__ = (
     'partial_ordering',
     'strong_ordering',
     'weak_ordering',
+    'mightBeRichText',
+    'convertFromPlainText',
+    'beginPropertyUpdateGroup',
+    'endPropertyUpdateGroup',
     'AlignmentFlag',
     'Alignment',
     'AnchorPoint',
@@ -1329,6 +1337,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._partial_ordering import partial_ordering
   from ._strong_ordering import strong_ordering
   from ._weak_ordering import weak_ordering
+  from ._might_be_rich_text import mightBeRichText
+  from ._convert_from_plain_text import convertFromPlainText
+  from ._begin_property_update_group import beginPropertyUpdateGroup
+  from ._end_property_update_group import endPropertyUpdateGroup
   from ._alignment_flag import AlignmentFlag
   from ._alignment_flag import Alignment
   from ._anchor_point import AnchorPoint
@@ -2666,6 +2678,10 @@ else:
       'partial_ordering': '_partial_ordering',
       'strong_ordering': '_strong_ordering',
       'weak_ordering': '_weak_ordering',
+      'mightBeRichText': '_might_be_rich_text',
+      'convertFromPlainText': '_convert_from_plain_text',
+      'beginPropertyUpdateGroup': '_begin_property_update_group',
+      'endPropertyUpdateGroup': '_end_property_update_group',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

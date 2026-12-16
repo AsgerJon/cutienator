@@ -131,8 +131,7 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P125 | gap | Functions of Qt that belong to no class, as 'qVersion()', 'qInstallMessageHandler' and 'qmlRegisterType': a program can bring in none of them | about 100 | his word, then by hand; see the entry |
-| P124 | fault | 'signal.connect(function)' takes 1 to 3.5 thousandths of a second, the longer the more methods the class has | - | a change in Signal: his word; see the entry |
+| P128 | gap | A class of Python as a type of QML: 'qmlRegisterType(Cls, ...)', 'qmlRegisterSingletonInstance' and their like | about 6 function templates | a unit of its own, by hand; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
@@ -145,7 +144,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 29 problems (at about 09:09 on
+In all: 94 gaps in 15 rows, and 28 problems (at about 09:56 on
+2026-12-16
+P125 struck, the functions of Qt that belong to no class; P128 new, a class
+of Python as a type of QML; at about 09:35 on
+2026-12-16
+P124 struck, the time a 'connect' takes; at about 09:09 on
 2026-12-16
 P86 struck, six cute classes on the class Qt builds them on; at
 about 08:35 on
@@ -951,7 +955,35 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
-- P125. Found 2026-12-16, open, older than the ledger: no row counted them.
+- P128. Found 2026-12-16, open, older. 'qmlRegisterType' of cutienator takes
+  a file of QML. In C++ it is a template as well, for a class of C++ that QML
+  then makes objects of: 'qmlRegisterType<Page>("Own", 1, 0, "Page")'; so are
+  'qmlRegisterSingletonType', 'qmlRegisterSingletonInstance',
+  'qmlRegisterUncreatableType', 'qmlRegisterAnonymousType' and
+  'qmlRegisterInterface'. PySide6 takes a class of Python in four of them. A
+  program of today hands QML its objects by 'setContextProperty', which
+  works. The road: the struct 'QQmlPrivate::RegisterType' is filled by hand,
+  with the extra method list a class of Python has ('ritual_cute_class_meta')
+  and a function of C++ that makes the Cute++ object where QML wants it and
+  asks Python for its cute side. 'QQmlPrivate' stands in a public header and
+  is what the public templates fill; whether a ritual may fill it is the
+  question of P88 again (`project-private-exceptions.md`): his word.
+- P125. Struck 2026-12-16, on his word "Please write the functions": 117
+  functions, by hand, each in a file of its own, laid out from tables
+  (`tmp/keep/eldritch/functions/`): 69 of QtCore, 4 of them of the namespace
+  'Qt', 23 of QtGui, 8 of QtWidgets, 12 of QtQml and 5 of QtWebEngineCore;
+  and 'qmlAttachedPropertiesObject' before them. 133 rituals, one file
+  'functions_of_no_class' for each package. Each stands in a small class of
+  'MetaCute' as forms of '@overload', so bytes, members by name and the like
+  are taken as by every cute function. Left out, as they help C++ alone or
+  Python has them: the functions on C's texts and memory ('qstrcpy',
+  'qMallocAligned'), the templates for values ('qMin', 'qAsConst',
+  'qPopulationCount'), 'qRegisterMetaType' (cutienator does it itself);
+  'qRegisterResourceData', which no public header declares
+  ('QResource.registerResource' takes a file of resources); the three for the
+  permissions of NTFS, on Windows alone; 'qmlRegisterType' and its like for a
+  class of Python: P128. As it stood:
+  Found 2026-12-16, open, older than the ledger: no row counted them.
   Qt has functions that belong to no class: 'qVersion()',
   'qInstallMessageHandler', 'qCompress', 'qEnvironmentVariable' of QtCore;
   'qRgb', 'qRed' of QtGui; 'qmlRegisterType', 'qmlContext', 'qmlEngine',
@@ -967,7 +999,14 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   attached object QML itself uses. It is written since the same day, the
   first of them, with those classes
   (`QtQml/_qml_attached_properties_object.py`): the model for the others.
-- P124. Found 2026-12-16, open, older. One 'connect' takes 1 to 3.5 ms:
+- P124. Struck 2026-12-16, on his word "feel free to optimize Signal": C++
+  gives the numbers of the signals of a name in one question
+  ('ritual_cute_meta_object_signals_named', 'Signal._askIndexes'), and what
+  Qt says of a type built into it is asked once ('Signal._askMetaType').
+  'QPushButton.clicked.connect' takes 0.33 ms, 3.0 before;
+  'QLineEdit.textChanged' 0.33, 3.2 before; 'QObject.destroyed' 0.44, 1.5
+  before; 'QTimer.timeout.emit()' 0.13, 0.60 before. As it stood:
+  Found 2026-12-16, open, older. One 'connect' takes 1 to 3.5 ms:
   'Signal._findMethods' asks every method of the meta-object of the sender
   for its type and its name, each time anew; three quarters of the time go
   there. A window with 200 connections waits half a second. It also makes
@@ -1833,6 +1872,27 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 09:56, on his word "Please write the functions": P125
+  struck, see its entry; P128 new.
+  `tests/test_ledger_p125_functions.py` (23 tests).
+  Found by the tests and mended: 'qmlEngine(None)' and its like ended the
+  program, and refuse None; Qt registers a type of QML whose name no QML text
+  can use, and 'qmlRegisterType' refuses it.
+  Checked on his PC, one core, with the display hidden: 151 answers against
+  what Python or a class of Qt says; messages of 6 threads at once, one that
+  raises, one inside of one, and the end of Python with a function left
+  installed; the Summon of the five packages, nothing left out; the suite,
+  235 of 235 test files pass (55 skip something), 8m59s;
+  the five example checks. Not checked: another system than Linux.
+
+- 2026-12-16, at about 09:35, on his word "feel free to optimize Signal": P124
+  struck, `cute/_signal.py` and a ritual of `q_meta_object.cpp`.
+  `tests/test_ledger_p124_connect.py` (4 tests).
+  Checked on his PC, one core, with the display hidden: the old loop and C++
+  give the same methods for each of the 4,764 signals of the 361 classes
+  with signals here (`tmp/keep/eldritch/signal/same.py`); the suite, 234 of
+  234 test files pass (55 skip something), 9m15s; the five example checks.
 
 - 2026-12-16, at about 09:09, on his word "Fix those five classes": P86
   struck, by hand: QQmlWebChannel is built on QWebChannel,

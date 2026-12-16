@@ -15,6 +15,10 @@ PackageGenerator does not name. So are, on 2026-12-16,
 'QQmlComponentAttached', a class of a header ClassGenerator reads no
 class of, and 'qmlAttachedPropertiesObject', a function of Qt that belongs
 to no class, which is brought in as a class is.
+
+Qt's functions that belong to no class, as 'qmlRegisterType' and
+'qmlContext', are written by hand on 2026-12-16, each in a file of its
+own, and brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -68,6 +72,18 @@ __all__ = (
     'QQmlScriptString',
     'QQmlExpression',
     'QJSValueList',
+    'qmlEngine',
+    'qmlContext',
+    'qjsEngine',
+    'qmlRegisterType',
+    'qmlRegisterSingletonType',
+    'qmlRegisterTypeNotAvailable',
+    'qmlTypeId',
+    'qmlProtectModule',
+    'qmlRegisterModule',
+    'qmlRegisterModuleImport',
+    'qmlUnregisterModuleImport',
+    'qmlClearTypeRegistrations',
     'QQmlModuleImportSpecialVersions',
     'QQmlModuleImportModuleAny',
     'QQmlModuleImportLatest',
@@ -123,6 +139,19 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_script_string import QQmlScriptString
   from ._q_qml_expression import QQmlExpression
   from ._q_j_s_value import QJSValueList
+  from ._qml_engine import qmlEngine
+  from ._qml_context import qmlContext
+  from ._qjs_engine import qjsEngine
+  from ._qml_register_type import qmlRegisterType
+  from ._qml_register_singleton_type import qmlRegisterSingletonType
+  from ._qml_register_type_not_available import (
+      qmlRegisterTypeNotAvailable)
+  from ._qml_type_id import qmlTypeId
+  from ._qml_protect_module import qmlProtectModule
+  from ._qml_register_module import qmlRegisterModule
+  from ._qml_register_module_import import qmlRegisterModuleImport
+  from ._qml_unregister_module_import import qmlUnregisterModuleImport
+  from ._qml_clear_type_registrations import qmlClearTypeRegistrations
   from ._q_qml_module_import_special_versions import (
       QQmlModuleImportSpecialVersions)
 
@@ -184,6 +213,18 @@ else:
       'QQmlScriptString': '_q_qml_script_string',
       'QQmlExpression': '_q_qml_expression',
       'QJSValueList': '_q_j_s_value',
+      'qmlEngine': '_qml_engine',
+      'qmlContext': '_qml_context',
+      'qjsEngine': '_qjs_engine',
+      'qmlRegisterType': '_qml_register_type',
+      'qmlRegisterSingletonType': '_qml_register_singleton_type',
+      'qmlRegisterTypeNotAvailable': '_qml_register_type_not_available',
+      'qmlTypeId': '_qml_type_id',
+      'qmlProtectModule': '_qml_protect_module',
+      'qmlRegisterModule': '_qml_register_module',
+      'qmlRegisterModuleImport': '_qml_register_module_import',
+      'qmlUnregisterModuleImport': '_qml_unregister_module_import',
+      'qmlClearTypeRegistrations': '_qml_clear_type_registrations',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

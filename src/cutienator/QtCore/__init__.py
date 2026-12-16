@@ -7,6 +7,10 @@ Qt named QtCore, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Qt's functions that belong to no class, as 'qVersion' and 'qCompress',
+are written by hand on 2026-12-16, each in a file of its own, and
+brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -283,6 +287,71 @@ __all__ = (
     'QVariantHash',
     'QVariantMap',
     'QFileInfoList',
+    'qInstallMessageHandler',
+    'qAddPostRoutine',
+    'qRemovePostRoutine',
+    'qVersion',
+    'qSharedBuild',
+    'qAppName',
+    'qDebug',
+    'qInfo',
+    'qWarning',
+    'qCritical',
+    'qFatal',
+    'qCDebug',
+    'qCInfo',
+    'qCWarning',
+    'qCCritical',
+    'qErrnoWarning',
+    'qSetMessagePattern',
+    'qFormatLogMessage',
+    'qEnvironmentVariable',
+    'qEnvironmentVariableIsSet',
+    'qEnvironmentVariableIsEmpty',
+    'qEnvironmentVariableIntValue',
+    'qEnvironmentVariableIntegerValue',
+    'qgetenv',
+    'qputenv',
+    'qunsetenv',
+    'qCompress',
+    'qUncompress',
+    'qChecksum',
+    'qSin',
+    'qCos',
+    'qTan',
+    'qAsin',
+    'qAcos',
+    'qAtan',
+    'qAtan2',
+    'qSqrt',
+    'qLn',
+    'qExp',
+    'qPow',
+    'qFabs',
+    'qFastSin',
+    'qFastCos',
+    'qDegreesToRadians',
+    'qRadiansToDegrees',
+    'qHypot',
+    'qCeil',
+    'qFloor',
+    'qRound',
+    'qRound64',
+    'qNextPowerOfTwo',
+    'qFuzzyCompare',
+    'qFuzzyIsNull',
+    'qIsNull',
+    'qIsFinite',
+    'qIsInf',
+    'qIsNaN',
+    'qInf',
+    'qQNaN',
+    'qSNaN',
+    'qFpClassify',
+    'qFloatDistance',
+    'qGlobalQHashSeed',
+    'qSetGlobalQHashSeed',
+    'qtTrId',
     'QCborKnownTags',
     'QCborSimpleType',
     'QtMsgType',
@@ -582,6 +651,74 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_variant import QVariantHash
   from ._q_variant import QVariantMap
   from ._q_file_info import QFileInfoList
+  from ._q_install_message_handler import qInstallMessageHandler
+  from ._q_add_post_routine import qAddPostRoutine
+  from ._q_remove_post_routine import qRemovePostRoutine
+  from ._q_version import qVersion
+  from ._q_shared_build import qSharedBuild
+  from ._q_app_name import qAppName
+  from ._q_debug_function import qDebug
+  from ._q_info import qInfo
+  from ._q_warning import qWarning
+  from ._q_critical import qCritical
+  from ._q_fatal import qFatal
+  from ._q_c_debug import qCDebug
+  from ._q_c_info import qCInfo
+  from ._q_c_warning import qCWarning
+  from ._q_c_critical import qCCritical
+  from ._q_errno_warning import qErrnoWarning
+  from ._q_set_message_pattern import qSetMessagePattern
+  from ._q_format_log_message import qFormatLogMessage
+  from ._q_environment_variable import qEnvironmentVariable
+  from ._q_environment_variable_is_set import qEnvironmentVariableIsSet
+  from ._q_environment_variable_is_empty import (
+      qEnvironmentVariableIsEmpty)
+  from ._q_environment_variable_int_value import (
+      qEnvironmentVariableIntValue)
+  from ._q_environment_variable_integer_value import (
+      qEnvironmentVariableIntegerValue)
+  from ._qgetenv import qgetenv
+  from ._qputenv import qputenv
+  from ._qunsetenv import qunsetenv
+  from ._q_compress import qCompress
+  from ._q_uncompress import qUncompress
+  from ._q_checksum import qChecksum
+  from ._q_sin import qSin
+  from ._q_cos import qCos
+  from ._q_tan import qTan
+  from ._q_asin import qAsin
+  from ._q_acos import qAcos
+  from ._q_atan import qAtan
+  from ._q_atan2 import qAtan2
+  from ._q_sqrt import qSqrt
+  from ._q_ln import qLn
+  from ._q_exp import qExp
+  from ._q_pow import qPow
+  from ._q_fabs import qFabs
+  from ._q_fast_sin import qFastSin
+  from ._q_fast_cos import qFastCos
+  from ._q_degrees_to_radians import qDegreesToRadians
+  from ._q_radians_to_degrees import qRadiansToDegrees
+  from ._q_hypot import qHypot
+  from ._q_ceil import qCeil
+  from ._q_floor import qFloor
+  from ._q_round import qRound
+  from ._q_round64 import qRound64
+  from ._q_next_power_of_two import qNextPowerOfTwo
+  from ._q_fuzzy_compare import qFuzzyCompare
+  from ._q_fuzzy_is_null import qFuzzyIsNull
+  from ._q_is_null import qIsNull
+  from ._q_is_finite import qIsFinite
+  from ._q_is_inf import qIsInf
+  from ._q_is_na_n import qIsNaN
+  from ._q_inf import qInf
+  from ._q_q_na_n import qQNaN
+  from ._q_s_na_n import qSNaN
+  from ._q_fp_classify import qFpClassify
+  from ._q_float_distance import qFloatDistance
+  from ._q_global_q_hash_seed import qGlobalQHashSeed
+  from ._q_set_global_q_hash_seed import qSetGlobalQHashSeed
+  from ._qt_tr_id import qtTrId
   from ._q_cbor_known_tags import QCborKnownTags
   from ._q_cbor_simple_type import QCborSimpleType
   from ._qt_msg_type import QtMsgType
@@ -882,6 +1019,72 @@ else:
       'QVariantHash': '_q_variant',
       'QVariantMap': '_q_variant',
       'QFileInfoList': '_q_file_info',
+      'qInstallMessageHandler': '_q_install_message_handler',
+      'qAddPostRoutine': '_q_add_post_routine',
+      'qRemovePostRoutine': '_q_remove_post_routine',
+      'qVersion': '_q_version',
+      'qSharedBuild': '_q_shared_build',
+      'qAppName': '_q_app_name',
+      'qDebug': '_q_debug_function',
+      'qInfo': '_q_info',
+      'qWarning': '_q_warning',
+      'qCritical': '_q_critical',
+      'qFatal': '_q_fatal',
+      'qCDebug': '_q_c_debug',
+      'qCInfo': '_q_c_info',
+      'qCWarning': '_q_c_warning',
+      'qCCritical': '_q_c_critical',
+      'qErrnoWarning': '_q_errno_warning',
+      'qSetMessagePattern': '_q_set_message_pattern',
+      'qFormatLogMessage': '_q_format_log_message',
+      'qEnvironmentVariable': '_q_environment_variable',
+      'qEnvironmentVariableIsSet': '_q_environment_variable_is_set',
+      'qEnvironmentVariableIsEmpty': '_q_environment_variable_is_empty',
+      'qEnvironmentVariableIntValue': '_q_environment_variable_int_value',
+      'qEnvironmentVariableIntegerValue':
+          '_q_environment_variable_integer_value',
+      'qgetenv': '_qgetenv',
+      'qputenv': '_qputenv',
+      'qunsetenv': '_qunsetenv',
+      'qCompress': '_q_compress',
+      'qUncompress': '_q_uncompress',
+      'qChecksum': '_q_checksum',
+      'qSin': '_q_sin',
+      'qCos': '_q_cos',
+      'qTan': '_q_tan',
+      'qAsin': '_q_asin',
+      'qAcos': '_q_acos',
+      'qAtan': '_q_atan',
+      'qAtan2': '_q_atan2',
+      'qSqrt': '_q_sqrt',
+      'qLn': '_q_ln',
+      'qExp': '_q_exp',
+      'qPow': '_q_pow',
+      'qFabs': '_q_fabs',
+      'qFastSin': '_q_fast_sin',
+      'qFastCos': '_q_fast_cos',
+      'qDegreesToRadians': '_q_degrees_to_radians',
+      'qRadiansToDegrees': '_q_radians_to_degrees',
+      'qHypot': '_q_hypot',
+      'qCeil': '_q_ceil',
+      'qFloor': '_q_floor',
+      'qRound': '_q_round',
+      'qRound64': '_q_round64',
+      'qNextPowerOfTwo': '_q_next_power_of_two',
+      'qFuzzyCompare': '_q_fuzzy_compare',
+      'qFuzzyIsNull': '_q_fuzzy_is_null',
+      'qIsNull': '_q_is_null',
+      'qIsFinite': '_q_is_finite',
+      'qIsInf': '_q_is_inf',
+      'qIsNaN': '_q_is_na_n',
+      'qInf': '_q_inf',
+      'qQNaN': '_q_q_na_n',
+      'qSNaN': '_q_s_na_n',
+      'qFpClassify': '_q_fp_classify',
+      'qFloatDistance': '_q_float_distance',
+      'qGlobalQHashSeed': '_q_global_q_hash_seed',
+      'qSetGlobalQHashSeed': '_q_set_global_q_hash_seed',
+      'qtTrId': '_qt_tr_id',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

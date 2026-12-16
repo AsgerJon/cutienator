@@ -7,6 +7,10 @@ the part of Qt named QtWebEngineCore, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+Qt's functions that belong to no class, as 'qWebEngineVersion', are
+written by hand on 2026-12-16, each in a file of its own, and brought in
+as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -54,6 +58,11 @@ __all__ = (
     'QWebEngineProfileBuilder',
     'QWebEngineNewWindowRequest',
     'QWebEnginePage',
+    'qWebEngineVersion',
+    'qWebEngineChromiumVersion',
+    'qWebEngineChromiumSecurityPatchVersion',
+    'qWebEngineProcessName',
+    'qWebEngineGetDomainAndRegistry',
     'ReferrerPolicy',
     'QWebEngineGlobalSettings',
 )
@@ -106,6 +115,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_web_engine_profile_builder import QWebEngineProfileBuilder
   from ._q_web_engine_new_window_request import QWebEngineNewWindowRequest
   from ._q_web_engine_page import QWebEnginePage
+  from ._q_web_engine_version import qWebEngineVersion
+  from ._q_web_engine_chromium_version import qWebEngineChromiumVersion
+  from ._q_web_engine_chromium_security_patch_version import (
+      qWebEngineChromiumSecurityPatchVersion)
+  from ._q_web_engine_process_name import qWebEngineProcessName
+  from ._q_web_engine_get_domain_and_registry import (
+      qWebEngineGetDomainAndRegistry)
   from ._referrer_policy import ReferrerPolicy
   from . import QWebEngineGlobalSettings
 else:
@@ -158,6 +174,13 @@ else:
       'QWebEngineProfileBuilder': '_q_web_engine_profile_builder',
       'QWebEngineNewWindowRequest': '_q_web_engine_new_window_request',
       'QWebEnginePage': '_q_web_engine_page',
+      'qWebEngineVersion': '_q_web_engine_version',
+      'qWebEngineChromiumVersion': '_q_web_engine_chromium_version',
+      'qWebEngineChromiumSecurityPatchVersion':
+          '_q_web_engine_chromium_security_patch_version',
+      'qWebEngineProcessName': '_q_web_engine_process_name',
+      'qWebEngineGetDomainAndRegistry':
+          '_q_web_engine_get_domain_and_registry',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
