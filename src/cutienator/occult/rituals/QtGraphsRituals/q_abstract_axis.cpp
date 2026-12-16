@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qabstractaxis.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qabstractaxis.h, Qt 6.12.0. Changes made here are lost, save
+//  the functions 'cute...' at the top and the rituals that call them,
+//  written by hand on 2026-12-16 (the ledger's P122) and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
 #include <QtGraphs/QtGraphs>
@@ -10,6 +13,22 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtQml/qqmlcomponent.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): the component of the
+//  labels goes.
+static void cuteLetLabelDelegateGo(QObject *user, QObject *gone) {
+  QAbstractAxis *axis = static_cast<QAbstractAxis *>(user);
+  if (reinterpret_cast<QObject *>(axis->labelDelegate()) == gone)
+    axis->setLabelDelegate(nullptr);
+}
 
 //  A QAbstractAxis that Python can take functions over in. Every QAbstractAxis
 //  Python makes is one. Each function below asks the Python
@@ -389,8 +408,10 @@ qreal ritual_ZNK13QAbstractAxis11labelsAngleEv(const QAbstractAxis *self) {
 //  QQmlComponent *QAbstractAxis::labelDelegate() const
 extern "C" Q_DECL_EXPORT
 QQmlComponent *ritual_ZNK13QAbstractAxis13labelDelegateEv(
-    const QAbstractAxis *self) {
-  return self->labelDelegate();
+    QAbstractAxis *self) {
+  QQmlComponent *held = self->labelDelegate();
+  cuteNoteHeld(self, held, cuteLetLabelDelegateGo);
+  return held;
 }
 
 //  void QAbstractAxis::setLabelDelegate(QQmlComponent *newLabelDelegate)
@@ -398,6 +419,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QAbstractAxis16setLabelDelegateEP13QQmlComponent(
     QAbstractAxis *self,
     QQmlComponent *newLabelDelegate) {
+  cuteNoteHeld(self, newLabelDelegate, cuteLetLabelDelegateGo);
   self->setLabelDelegate(newLabelDelegate);
 }
 

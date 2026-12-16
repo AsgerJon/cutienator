@@ -5,8 +5,8 @@ QPieSlice binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qpieslice.h, Qt 6.12.0. Changes made here are lost, save
-#  'sliceChildren', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'sliceChildren', written by hand on 2026-12-07, and 'deleteLater' and
+#  'take', on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,7 +49,7 @@ class QPieSlice(QObject):
   -----------
 
   Every function of Qt's QPieSlice that has a ritual and that Python can call
-  so far, 69 names in all: 'metaObject', 'tr', 'setLabel', 'label',
+  so far, 70 names in all: 'metaObject', 'tr', 'setLabel', 'label',
   'setLabelVisible', 'isLabelVisible', 'setLabelPosition', 'labelPosition',
   'setLabelColor', 'labelColor', 'setLabelFont', 'labelFont',
   'setLabelArmLengthFactor', 'labelArmLengthFactor', 'setColor', 'color',
@@ -67,7 +67,8 @@ class QPieSlice(QObject):
   'colorChanged', 'borderColorChanged', 'borderWidthChanged',
   'subSlicesAdded', 'subSlicesRemoved', 'subSlicesReplaced',
   'subSlicesCountChanged', 'subSlicesSumChanged', 'subSlicesRatioChanged',
-  'sliceChildren'. It can be made from Python, in 2 ways; see '__init__'.
+  'sliceChildren', 'deleteLater'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1102,7 +1103,22 @@ class QPieSlice(QObject):
     slice : Optional[QPieSlice]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The pie is in a graph, which removes what draws the label of a slice
+      that leaves the pie: the next use of the slice ended the program. Such
+      a slice is removed ('remove') and another one made. Written by hand on
+      2026-12-16.
     """
+    pie = self.series()
+    drawn = False if pie is None else pie.graph() is not None
+    if drawn and slice in self.subSlices():
+      infoSpec = """a slice cannot be taken out of a pie that is in a graph:
+      the graph removes a part of it. 'remove' it, and make another one."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  bool QPieSlice::take(QPieSlice *slice)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice4takeEPS_', self._addressOf(slice),
@@ -1373,6 +1389,29 @@ class QPieSlice(QObject):
     self.uglySide.call(
         'ritual_ZN9QPieSlice21subSlicesRatioChangedEd', newSubSlicesRatio,
     )
+
+  def deleteLater(self) -> None:
+    """
+    Calls Qt's 'void QObject::deleteLater()'. The pie, or the slice, it is in
+    lets go of it right before Qt removes it. Written by hand on 2026-12-16.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
+
+    Raises
+    ------
+
+    RuntimeError
+      The numbers of 'QPieSeries.setSliceData' say which slices the pie has,
+      and Qt takes none of them out: the pie would go on reading it, which
+      ended the program.
+    """
+    from . import QPieSeries
+    pie = self.parent()
+    if isinstance(pie, QPieSeries) and pie.sliceData().size():
+      infoSpec = """'sliceData' of the QPieSeries says which slices it has: a
+      slice goes as 'setSliceData' is handed other numbers."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    QObject.deleteLater(self)
 
   def sliceChildren(self) -> QQmlListProperty:
     """

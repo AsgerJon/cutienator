@@ -4,7 +4,9 @@ QBarSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qbarseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qbarseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'insert', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -914,7 +916,17 @@ class QBarSeries(QAbstractSeries):
     set : Optional[QBarSet]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    IndexError
+      The place is before the first or after the end. Qt does not look, which
+      ended the program. Written by hand on 2026-12-16.
     """
+    if not 0 <= index <= self.count():
+      infoSpec = 'a QBarSeries of %d sets has no place %d to insert one at'
+      raise IndexError(infoSpec % (self.count(), index))
     #  bool QBarSeries::insert(qsizetype index, QBarSet *set)
     return self.uglySide.call(
         'ritual_ZN10QBarSeries6insertExP7QBarSet',

@@ -1,8 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost, save
 //  the six rituals of 'gradient' and 'selectedGradient', after
-//  ritual_ZN11QAreaSeries18lowerSeriesChangedEv, and the destructor of
-//  CuteQAreaSeries, written by hand on 2026-12-16 and kept by hand; see
+//  ritual_ZN11QAreaSeries18lowerSeriesChangedEv, the destructor of
+//  CuteQAreaSeries, and cuteLetEdgeGo with the four rituals that call it,
+//  written by hand on 2026-12-16 and kept by hand; see
 //  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))
@@ -16,6 +17,23 @@
 #include <QtCore/qpointer.h>
 #include <QtQuick/qquickitem.h>
 #include <cstring>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): an edge of the area
+//  goes.
+static void cuteLetEdgeGo(QObject *user, QObject *gone) {
+  QAreaSeries *area = static_cast<QAreaSeries *>(user);
+  if (static_cast<QObject *>(area->upperSeries()) == gone)
+    area->setUpperSeries(nullptr);
+  if (static_cast<QObject *>(area->lowerSeries()) == gone)
+    area->setLowerSeries(nullptr);
+}
 
 //  A QAreaSeries that Python can take functions over in. Every QAreaSeries
 //  Python makes is one. Each function below asks the Python
@@ -430,8 +448,10 @@ void ritual_ZN11QAreaSeries11setSelectedEb(
 
 //  QXYSeries *QAreaSeries::upperSeries() const
 extern "C" Q_DECL_EXPORT
-QXYSeries *ritual_ZNK11QAreaSeries11upperSeriesEv(const QAreaSeries *self) {
-  return self->upperSeries();
+QXYSeries *ritual_ZNK11QAreaSeries11upperSeriesEv(QAreaSeries *self) {
+  QXYSeries *held = self->upperSeries();
+  cuteNoteHeld(self, held, cuteLetEdgeGo);
+  return held;
 }
 
 //  void QAreaSeries::setUpperSeries(QXYSeries *newUpperSeries)
@@ -439,13 +459,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QAreaSeries14setUpperSeriesEP9QXYSeries(
     QAreaSeries *self,
     QXYSeries *newUpperSeries) {
+  cuteNoteHeld(self, newUpperSeries, cuteLetEdgeGo);
   self->setUpperSeries(newUpperSeries);
 }
 
 //  QXYSeries *QAreaSeries::lowerSeries() const
 extern "C" Q_DECL_EXPORT
-QXYSeries *ritual_ZNK11QAreaSeries11lowerSeriesEv(const QAreaSeries *self) {
-  return self->lowerSeries();
+QXYSeries *ritual_ZNK11QAreaSeries11lowerSeriesEv(QAreaSeries *self) {
+  QXYSeries *held = self->lowerSeries();
+  cuteNoteHeld(self, held, cuteLetEdgeGo);
+  return held;
 }
 
 //  void QAreaSeries::setLowerSeries(QXYSeries *newLowerSeries)
@@ -453,6 +476,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QAreaSeries14setLowerSeriesEP9QXYSeries(
     QAreaSeries *self,
     QXYSeries *newLowerSeries) {
+  cuteNoteHeld(self, newLowerSeries, cuteLetEdgeGo);
   self->setLowerSeries(newLowerSeries);
 }
 

@@ -30,6 +30,11 @@
 //  q_abstract_series.cpp.
 void cuteLeaveGraph(QAbstractSeries *series);
 
+#if QT_CONFIG(graphs_2d_donut_pie)
+//  The pie or the slice whose 'replace' runs; see q_pie_series.cpp.
+extern QObject *cuteReplacing;
+#endif  // QT_CONFIG(graphs_2d_donut_pie)
+
 //  Which graph has what that it goes on reading: a theme, an axis, or the
 //  component of the box a drag draws. Qt does not tell a graph that its
 //  theme or that component is gone, nor two graphs that have one axis
@@ -78,7 +83,7 @@ public:
   void forgetSlice(QObject *gone) {
     QPieSeries *pie = qobject_cast<QPieSeries *>(gone->parent());
     QPieSlice *slice = static_cast<QPieSlice *>(gone);
-    if (pie && pie->slices().contains(slice))
+    if (pie && pie != cuteReplacing && pie->slices().contains(slice))
       pie->take(slice);
   }
 #endif  // QT_CONFIG(graphs_2d_donut_pie)

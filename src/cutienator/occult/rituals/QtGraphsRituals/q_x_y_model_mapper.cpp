@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qxymodelmapper.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qxymodelmapper.h, Qt 6.12.0. Changes made here are lost, save
+//  the functions 'cute...' at the top and the rituals that call them,
+//  written by hand on 2026-12-16 (the ledger's P122) and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
 #include <QtGraphs/QtGraphs>
@@ -7,6 +10,35 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qabstractitemmodel.h>
+#include <QtGraphs/qxyseries.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): Qt writes what
+//  changes in the series into the model without looking whether there is
+//  one. So a mapper with no model is told of no such change; 'setModel' has
+//  it told again.
+static void cutePart(QXYModelMapper *mapper) {
+  QXYSeries *series = mapper->series();
+  if (!series)
+    return;
+  QObject::disconnect(series, &QXYSeries::pointAdded, mapper, nullptr);
+  QObject::disconnect(series, &QXYSeries::pointRemoved, mapper, nullptr);
+  QObject::disconnect(series, &QXYSeries::pointReplaced, mapper, nullptr);
+  QObject::disconnect(series, &QXYSeries::pointsRemoved, mapper, nullptr);
+}
+
+static void cuteLetModelGo(QObject *user, QObject *gone) {
+  QXYModelMapper *mapper = static_cast<QXYModelMapper *>(user);
+  if (!mapper->model() || static_cast<QObject *>(mapper->model()) == gone)
+    cutePart(mapper);
+}
 
 //  A QXYModelMapper that Python can take functions over in. Every QXYModelMapper
 //  Python makes is one. Each function below asks the Python
@@ -272,8 +304,10 @@ void ritual_ZN14QXYModelMapperD1Ev(QXYModelMapper *self) {
 //  QAbstractItemModel *QXYModelMapper::model() const
 extern "C" Q_DECL_EXPORT
 QAbstractItemModel *ritual_ZNK14QXYModelMapper5modelEv(
-    const QXYModelMapper *self) {
-  return self->model();
+    QXYModelMapper *self) {
+  QAbstractItemModel *held = self->model();
+  cuteNoteHeld(self, held, cuteLetModelGo);
+  return held;
 }
 
 //  void QXYModelMapper::setModel(QAbstractItemModel *model)
@@ -281,7 +315,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QXYModelMapper8setModelEP18QAbstractItemModel(
     QXYModelMapper *self,
     QAbstractItemModel *model) {
+  if (model && !self->model() && self->series()) {
+    const QSignalBlocker quiet(self);
+    self->setSeries(self->series());
+  }
+  cuteNoteHeld(self, model, cuteLetModelGo);
   self->setModel(model);
+  if (!self->model())
+    cutePart(self);
 }
 
 //  QXYSeries *QXYModelMapper::series() const
@@ -295,7 +336,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QXYModelMapper9setSeriesEP9QXYSeries(
     QXYModelMapper *self,
     QXYSeries *series) {
+  if (!series && self->series()) {
+    //  Qt takes a series from this class only as the series goes: handed
+    //  none, it has the old one still, and is not told of its end any more.
+    //  So it is handed one that goes at once.
+    cutePart(self);
+    {
+      const QSignalBlocker quiet(self);
+#if QT_CONFIG(graphs_2d_scatter)
+      QScatterSeries passing;
+#elif QT_CONFIG(graphs_2d_spline)
+      QSplineSeries passing;
+#else
+      QLineSeries passing;
+#endif
+      self->setSeries(&passing);
+    }
+    emit self->seriesChanged();
+    return;
+  }
+  if (self->series() != series)
+    cutePart(self);
   self->setSeries(series);
+  if (!self->model())
+    cutePart(self);
 }
 
 //  qsizetype QXYModelMapper::first() const

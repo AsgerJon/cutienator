@@ -5,8 +5,9 @@ QCustomSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qcustomseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'mapX' and 'mapY', written by hand on 2026-12-16 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'mapX', 'mapY', 'dataItems', 'insert' and 'remove' with
+#  '_refuseBefore', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +16,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QList, QMap, QObject
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -24,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QVariant
   from ..QtQml import QQmlComponent
   from ..QtQuick import QQuickItem
-  from . import QCustomSeriesCanvasRenderer
+  from . import QCustomSeriesCanvasRenderer, QCustomSeriesData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,11 +53,11 @@ class QCustomSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QCustomSeries that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'type', 'delegate',
+  call so far, 17 names in all: 'metaObject', 'tr', 'type', 'delegate',
   'setDelegate', 'setCustomSeriesPainter', 'mapX', 'mapY', 'append',
   'insert', 'remove', 'clear', 'delegateChanged', 'componentComplete',
-  'updateDelegate', 'event'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'updateDelegate', 'event', 'dataItems'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,7 +74,7 @@ class QCustomSeries(QAbstractSeries):
   What has no ritual
   ------------------
 
-  9 of the 32 functions Qt declares: 5 not a gap; 4 forbidden.
+  8 of the 32 functions Qt declares: none of them a gap.
 
   What to expect
   --------------
@@ -218,6 +219,26 @@ class QCustomSeries(QAbstractSeries):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QCustomSeries4typeEv'
     return QAbstractSeries.SeriesType(self.uglySide.call(ritual))
+
+  def dataItems(self) -> QList[QCustomSeriesData]:
+    """
+    Calls Qt's 'QList<QCustomSeriesData *> QCustomSeries::dataItems() const':
+    the items of the series, in their order. Written by hand on 2026-12-16:
+    QCustomSeriesData is an eldritch class, which Qt hands out here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcustomseries.html#dataItems
+
+    Returns
+    -------
+
+    QList[QCustomSeriesData]
+      A new cute list around the copy Qt gave back. Python owns the list, and
+      the series its items.
+    """
+    from . import QCustomSeriesData
+    #  QList<QCustomSeriesData *> QCustomSeries::dataItems() const
+    address = self.uglySide.call('ritual_ZNK13QCustomSeries9dataItemsEv')
+    return QList[QCustomSeriesData]._cuteOwning(address)
 
   def delegate(self) -> Optional[QQmlComponent]:
     """
@@ -410,6 +431,15 @@ class QCustomSeries(QAbstractSeries):
     #  qreal QCustomSeries::mapY(qreal y)
     return self.uglySide.call('ritual_ZN13QCustomSeries4mapYEd', y)
 
+  @staticmethod
+  def _refuseBefore(index: int) -> None:
+    """
+    Refuses a place before the first item. Written by hand on 2026-12-16.
+    """
+    if index < 0:
+      infoSpec = 'a QCustomSeries has no place %d: its first is 0'
+      raise IndexError(infoSpec % index)
+
   @overload(QMap[str, QVariant])
   def append(self, data: QMap[str, QVariant]) -> None:
     """
@@ -453,13 +483,21 @@ class QCustomSeries(QAbstractSeries):
     ----------
 
     index : int
-      Passed on as it is.
+      Passed on as it is. Qt inserts nothing where there is no item yet.
 
     data : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
+
+    Raises
+    ------
+
+    IndexError
+      The place is before the first item. Qt does not look, and writes
+      outside of its list. Written by hand on 2026-12-16.
     """
+    self._refuseBefore(index)
     #  void QCustomSeries::insert(qsizetype index, const QVariantMap &data)
     self.uglySide.call(
         'ritual_ZN13QCustomSeries6insertExRK4QMapI7QString8QVariantE',
@@ -477,8 +515,16 @@ class QCustomSeries(QAbstractSeries):
     ----------
 
     index : int
-      Passed on as it is.
+      Passed on as it is. Qt inserts nothing where there is no item yet.
+
+    Raises
+    ------
+
+    IndexError
+      The place is before the first item. Qt does not look, and writes
+      outside of its list. Written by hand on 2026-12-16.
     """
+    self._refuseBefore(index)
     #  void QCustomSeries::insert(qsizetype index)
     self.uglySide.call('ritual_ZN13QCustomSeries6insertEx', index)
 
@@ -493,8 +539,16 @@ class QCustomSeries(QAbstractSeries):
     ----------
 
     index : int
-      Passed on as it is.
+      Passed on as it is. Qt removes nothing where there is no item.
+
+    Raises
+    ------
+
+    IndexError
+      The place is before the first item. Qt does not look, and writes
+      outside of its list. Written by hand on 2026-12-16.
     """
+    self._refuseBefore(index)
     #  void QCustomSeries::remove(qsizetype index)
     self.uglySide.call('ritual_ZN13QCustomSeries6removeEx', index)
 

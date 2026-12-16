@@ -4,7 +4,9 @@ QPieSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qpieseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qpieseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'take', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1018,7 +1020,20 @@ class QPieSeries(QAbstractSeries):
     slice : Optional[QPieSlice]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The pie is in a graph, which removes what draws the label of a slice
+      that leaves the pie: the next use of the slice ended the program. Such
+      a slice is removed ('remove') and another one made. Written by hand on
+      2026-12-16.
     """
+    if self.graph() is not None and slice in self.slices():
+      infoSpec = """a slice cannot be taken out of a pie that is in a graph:
+      the graph removes a part of it. 'remove' it, and make another one."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  bool QPieSeries::take(QPieSlice *slice)
     return self.uglySide.call(
         'ritual_ZN10QPieSeries4takeEP9QPieSlice', self._addressOf(slice),

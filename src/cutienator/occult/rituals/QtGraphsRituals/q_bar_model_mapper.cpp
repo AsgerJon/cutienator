@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qbarmodelmapper.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qbarmodelmapper.h, Qt 6.12.0. Changes made here are lost, save
+//  the functions 'cute...' at the top and the rituals that call them,
+//  written by hand on 2026-12-16 (the ledger's P122) and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))
 #include <QtGraphs/QtGraphs>
@@ -7,6 +10,56 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qabstractitemmodel.h>
+#include <QtCore/qhash.h>
+#include <QtCore/qlist.h>
+#include <QtGraphs/qbarseries.h>
+#include <QtGraphs/qbarset.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): Qt writes what
+//  changes in the series into the model without looking whether there is
+//  one. So a mapper with no model is told of no such change; 'setModel' has
+//  it told again.
+static void cutePart(QBarModelMapper *mapper) {
+  QBarSeries *series = mapper->series();
+  if (!series)
+    return;
+  QObject::disconnect(series, &QBarSeries::barsetsAdded, mapper, nullptr);
+  QObject::disconnect(series, &QBarSeries::barsetsRemoved, mapper, nullptr);
+  const QList<QBarSet *> sets = series->barSets();
+  for (QBarSet *set : sets)
+    QObject::disconnect(set, nullptr, mapper, nullptr);
+}
+
+static void cuteLetModelGo(QObject *user, QObject *gone) {
+  QBarModelMapper *mapper = static_cast<QBarModelMapper *>(user);
+  if (!mapper->model() || static_cast<QObject *>(mapper->model()) == gone)
+    cutePart(mapper);
+}
+
+//  With every change of one bar set Qt makes all of them anew, and goes on
+//  being told by the old ones, which it finds in its list no more: the next
+//  change of one of those ended the program. So a set that leaves the series
+//  tells the mapper nothing.
+static void cuteWatchSets(QBarModelMapper *mapper) {
+  static QHash<QBarModelMapper *, QMetaObject::Connection> watched;
+  QObject::disconnect(watched.take(mapper));
+  if (!mapper->series())
+    return;
+  watched.insert(mapper, QObject::connect(
+      mapper->series(), &QBarSeries::barsetsRemoved, mapper,
+      [mapper](const QList<QBarSet *> &gone) {
+        for (QBarSet *set : gone)
+          QObject::disconnect(set, nullptr, mapper, nullptr);
+      }));
+}
 
 //  A QBarModelMapper that Python can take functions over in. Every QBarModelMapper
 //  Python makes is one. Each function below asks the Python
@@ -272,8 +325,10 @@ void ritual_ZN15QBarModelMapperD1Ev(QBarModelMapper *self) {
 //  QAbstractItemModel *QBarModelMapper::model() const
 extern "C" Q_DECL_EXPORT
 QAbstractItemModel *ritual_ZNK15QBarModelMapper5modelEv(
-    const QBarModelMapper *self) {
-  return self->model();
+    QBarModelMapper *self) {
+  QAbstractItemModel *held = self->model();
+  cuteNoteHeld(self, held, cuteLetModelGo);
+  return held;
 }
 
 //  void QBarModelMapper::setModel(QAbstractItemModel *model)
@@ -281,7 +336,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QBarModelMapper8setModelEP18QAbstractItemModel(
     QBarModelMapper *self,
     QAbstractItemModel *model) {
+  if (model && !self->model() && self->series()) {
+    const QSignalBlocker quiet(self);
+    self->setSeries(self->series());
+    cuteWatchSets(self);
+  }
+  cuteNoteHeld(self, model, cuteLetModelGo);
   self->setModel(model);
+  if (!self->model())
+    cutePart(self);
 }
 
 //  QBarSeries *QBarModelMapper::series() const
@@ -296,7 +359,12 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QBarModelMapper9setSeriesEP10QBarSeries(
     QBarModelMapper *self,
     QBarSeries *series) {
+  if (self->series() != series)
+    cutePart(self);
   self->setSeries(series);
+  cuteWatchSets(self);
+  if (!self->model())
+    cutePart(self);
 }
 
 //  qsizetype QBarModelMapper::firstBarSetSection() const

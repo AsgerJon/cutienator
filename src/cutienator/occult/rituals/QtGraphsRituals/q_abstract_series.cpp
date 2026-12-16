@@ -1,8 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qabstractseries.h, Qt 6.12.0. Changes made here are lost, save
 //  the class CuteAxisUsers, the four rituals of 'axisX' and 'axisY' that ask
-//  it, cuteLeaveGraph, CuteSeriesLeaver, and the rituals
-//  ritual_ZNK15QAbstractSeries5graphEv and
+//  it, CuteHeldUsers, cuteNoteHeld, cuteLeaveGraph, CuteSeriesLeaver, and
+//  the rituals ritual_ZNK15QAbstractSeries5graphEv and
 //  ritual_cute_abstract_series_leave_later, written by hand on 2026-12-16
 //  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
@@ -21,6 +21,7 @@
 #include <cstring>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
+#include <utility>
 
 //  Only a class built on QAbstractSeries may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -66,6 +67,78 @@ public:
   }
 };
 
+//  Written by hand on 2026-12-16 (the ledger's P122): who has what that Qt
+//  goes on reading after it is gone: the edges of an area, the bar sets of
+//  a series, the slices of a pie and of a slice, the component of a
+//  delegate. Each 'user' is told by the function handed over with it, as
+//  the one it has goes: while that is still whole, where 'deleteLater'
+//  removes it; else as it says 'destroyed'.
+class CuteHeldUsers : public QObject {
+public:
+  typedef void (*LetGo)(QObject *user, QObject *gone);
+  QMultiHash<QObject *, std::pair<QPointer<QObject>, LetGo>> users;
+
+  void note(QObject *user, QObject *held, LetGo letGo) {
+    if (!held)
+      return;
+    const std::pair<QPointer<QObject>, LetGo> one(user, letGo);
+    for (auto at = users.find(held);
+         at != users.end() && at.key() == held;) {
+      if (*at == one)
+        return;
+      if (at->first)
+        ++at;
+      else
+        at = users.erase(at);
+    }
+    if (!users.contains(held) && held->thread() == thread())
+      held->installEventFilter(this);
+    users.insert(held, one);
+    connect(
+        held, &QObject::destroyed, this, &CuteHeldUsers::forget,
+        static_cast<Qt::ConnectionType>(
+            Qt::DirectConnection | Qt::UniqueConnection));
+  }
+
+  void forget(QObject *gone) {
+    const QList<std::pair<QPointer<QObject>, LetGo>> found =
+        users.values(gone);
+    users.remove(gone);
+    for (const std::pair<QPointer<QObject>, LetGo> &one : found) {
+      if (one.first)
+        one.second(one.first, gone);
+    }
+  }
+
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete)
+      forget(watched);
+    return false;
+  }
+
+  //  Never removed: Qt may remove a series as the program ends.
+  static CuteHeldUsers *all() {
+    static CuteHeldUsers *one = new CuteHeldUsers();
+    return one;
+  }
+};
+
+//  Notes that 'user' has 'held'. The ritual files of the series, of a slice
+//  and of an axis declare this function, and call it where such an object
+//  is handed over or handed out.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone)) {
+  CuteHeldUsers::all()->note(user, held, letGo);
+}
+
+#if QT_CONFIG(graphs_2d_donut_pie)
+//  Has a pie tell of the slices inside of its slices; written by hand in
+//  q_pie_series.cpp.
+void cuteNotePie(QPieSeries *pie);
+#endif  // QT_CONFIG(graphs_2d_donut_pie)
+
 //  Written by hand on 2026-12-16: takes a series out of its graph, while it
 //  is still whole. Three come here: 'removeSeries' of QGraphsView,
 //  'deleteLater', and the destructor of each Cute++ class of a series, which
@@ -108,8 +181,10 @@ void cuteLeaveGraph(QAbstractSeries *series) {
   }
 #endif  // QT_CONFIG(graphs_2d_bar)
 #if QT_CONFIG(graphs_2d_donut_pie)
-  if (QPieSeries *pie = qobject_cast<QPieSeries *>(series))
+  if (QPieSeries *pie = qobject_cast<QPieSeries *>(series)) {
+    cuteNotePie(pie);
     pie->clear();
+  }
 #endif  // QT_CONFIG(graphs_2d_donut_pie)
   QMetaObject::invokeMethod(
       graph, "removeSeries", Qt::DirectConnection,

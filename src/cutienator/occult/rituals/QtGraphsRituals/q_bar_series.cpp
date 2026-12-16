@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qbarseries.h, Qt 6.12.0. Changes made here are lost, save
-//  the destructor of CuteQBarSeries, written by hand on 2026-12-16 and
+//  the destructor of CuteQBarSeries, the classes and functions 'cute...' at
+//  the top and the rituals that call them, written by hand on 2026-12-16 and
 //  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))
@@ -12,6 +13,29 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtQml/qqmlcomponent.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): a bar set of the
+//  series goes, or the component of its bars.
+static void cuteLetSetGo(QObject *user, QObject *gone) {
+  QBarSeries *bars = static_cast<QBarSeries *>(user);
+  QBarSet *set = static_cast<QBarSet *>(gone);
+  if (bars->barSets().contains(set))
+    bars->take(set);
+}
+
+static void cuteLetBarDelegateGo(QObject *user, QObject *gone) {
+  QBarSeries *bars = static_cast<QBarSeries *>(user);
+  if (reinterpret_cast<QObject *>(bars->barDelegate()) == gone)
+    bars->setBarDelegate(nullptr);
+}
 
 //  Only a class built on QBarSeries may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -405,6 +429,7 @@ qreal ritual_ZNK10QBarSeries8barWidthEv(const QBarSeries *self) {
 //  bool QBarSeries::append(QBarSet *set)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QBarSeries6appendEP7QBarSet(QBarSeries *self, QBarSet *set) {
+  cuteNoteHeld(self, set, cuteLetSetGo);
   return self->append(set);
 }
 
@@ -425,6 +450,8 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QBarSeries6appendERK5QListIP7QBarSetE(
     QBarSeries *self,
     const QList<QBarSet *> *sets) {
+  for (QBarSet *set : *sets)
+    cuteNoteHeld(self, set, cuteLetSetGo);
   return self->append(*sets);
 }
 
@@ -440,6 +467,7 @@ bool ritual_ZN10QBarSeries6insertExP7QBarSet(
     QBarSeries *self,
     qsizetype index,
     QBarSet *set) {
+  cuteNoteHeld(self, set, cuteLetSetGo);
   return self->insert(index, set);
 }
 
@@ -455,13 +483,16 @@ void ritual_ZN10QBarSeries7replaceExP7QBarSet(
     QBarSeries *self,
     qsizetype index,
     QBarSet *set) {
+  cuteNoteHeld(self, set, cuteLetSetGo);
   self->replace(index, set);
 }
 
 //  QBarSet *QBarSeries::at(qsizetype index)
 extern "C" Q_DECL_EXPORT
 QBarSet *ritual_ZN10QBarSeries2atEx(QBarSeries *self, qsizetype index) {
-  return self->at(index);
+  QBarSet *held = self->at(index);
+  cuteNoteHeld(self, held, cuteLetSetGo);
+  return held;
 }
 
 //  qsizetype QBarSeries::find(QBarSet *set) const
@@ -493,6 +524,7 @@ bool ritual_ZN10QBarSeries7replaceEP7QBarSetS1_(
     QBarSeries *self,
     QBarSet *oldValue,
     QBarSet *newValue) {
+  cuteNoteHeld(self, newValue, cuteLetSetGo);
   return self->replace(oldValue, newValue);
 }
 
@@ -501,13 +533,18 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QBarSeries7replaceERK5QListIP7QBarSetE(
     QBarSeries *self,
     const QList<QBarSet *> *sets) {
+  for (QBarSet *set : *sets)
+    cuteNoteHeld(self, set, cuteLetSetGo);
   return self->replace(*sets);
 }
 
 //  QList<QBarSet *> QBarSeries::barSets() const
 extern "C" Q_DECL_EXPORT
-QList<QBarSet *> *ritual_ZNK10QBarSeries7barSetsEv(const QBarSeries *self) {
-  return new QList<QBarSet *>(self->barSets());
+QList<QBarSet *> *ritual_ZNK10QBarSeries7barSetsEv(QBarSeries *self) {
+  const QList<QBarSet *> held = self->barSets();
+  for (QBarSet *set : held)
+    cuteNoteHeld(self, set, cuteLetSetGo);
+  return new QList<QBarSet *>(held);
 }
 
 //  void QBarSeries::setLabelsVisible(bool visible)
@@ -596,8 +633,10 @@ int ritual_ZNK10QBarSeries15labelsPrecisionEv(const QBarSeries *self) {
 //  QQmlComponent *QBarSeries::barDelegate() const
 extern "C" Q_DECL_EXPORT
 QQmlComponent *ritual_ZNK10QBarSeries11barDelegateEv(
-    const QBarSeries *self) {
-  return self->barDelegate();
+    QBarSeries *self) {
+  QQmlComponent *held = self->barDelegate();
+  cuteNoteHeld(self, held, cuteLetBarDelegateGo);
+  return held;
 }
 
 //  void QBarSeries::setBarDelegate(QQmlComponent *newBarDelegate)
@@ -605,6 +644,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QBarSeries14setBarDelegateEP13QQmlComponent(
     QBarSeries *self,
     QQmlComponent *newBarDelegate) {
+  cuteNoteHeld(self, newBarDelegate, cuteLetBarDelegateGo);
   self->setBarDelegate(newBarDelegate);
 }
 

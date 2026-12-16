@@ -4,7 +4,9 @@ QBarModelMapper binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qbarmodelmapper.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qbarmodelmapper.h, Qt 6.12.0. Changes made here are lost, save
+#  the docstring of 'setSeries', written by hand on 2026-12-16 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -309,6 +311,12 @@ class QBarModelMapper(QObject):
   def setSeries(self, series: Optional[QBarSeries]) -> None:
     """
     Calls Qt's 'void QBarModelMapper::setSeries(QBarSeries *series)'.
+
+    With every change of one bar set, or of the model's shape, Qt makes all
+    the bar sets of the series anew. One the program asked for before is out
+    of the series then, and changes nothing in it or in the model: ask the
+    series for it again. The model is the better place for a change of many.
+    Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qbarmodelmapper.html#setSeries
 

@@ -1,0 +1,23 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_cute_custom_series_data_data": ["address", "address"],
+    "ritual_cute_custom_series_data_set_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_list_make_custom_series_data": ["address"],
+    "ritual_cute_list_add_custom_series_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_list_size_custom_series_data": ["long long", "address"],
+    "ritual_cute_list_at_custom_series_data": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_list_drop_custom_series_data": ["nothing", "address"]
+  }
+}

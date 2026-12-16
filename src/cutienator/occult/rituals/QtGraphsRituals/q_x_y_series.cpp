@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qxyseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qxyseries.h, Qt 6.12.0. Changes made here are lost, save
+//  the functions 'cute...' at the top and the rituals that call them,
+//  written by hand on 2026-12-16 (the ledger's P122) and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
 #include <QtGraphs/QtGraphs>
@@ -12,6 +15,22 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <QtCore/QList>
+#include <QtQml/qqmlcomponent.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): the component of the
+//  points goes.
+static void cuteLetPointDelegateGo(QObject *user, QObject *gone) {
+  QXYSeries *points = static_cast<QXYSeries *>(user);
+  if (reinterpret_cast<QObject *>(points->pointDelegate()) == gone)
+    points->setPointDelegate(nullptr);
+}
 
 //  A QXYSeries that Python can take functions over in. Every QXYSeries
 //  Python makes is one. Each function below asks the Python
@@ -594,8 +613,10 @@ QList<qsizetype> *ritual_ZNK9QXYSeries14selectedPointsEv(
 
 //  QQmlComponent *QXYSeries::pointDelegate() const
 extern "C" Q_DECL_EXPORT
-QQmlComponent *ritual_ZNK9QXYSeries13pointDelegateEv(const QXYSeries *self) {
-  return self->pointDelegate();
+QQmlComponent *ritual_ZNK9QXYSeries13pointDelegateEv(QXYSeries *self) {
+  QQmlComponent *held = self->pointDelegate();
+  cuteNoteHeld(self, held, cuteLetPointDelegateGo);
+  return held;
 }
 
 //  void QXYSeries::setPointDelegate(QQmlComponent *newPointDelegate)
@@ -603,6 +624,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QXYSeries16setPointDelegateEP13QQmlComponent(
     QXYSeries *self,
     QQmlComponent *newPointDelegate) {
+  cuteNoteHeld(self, newPointDelegate, cuteLetPointDelegateGo);
   self->setPointDelegate(newPointDelegate);
 }
 

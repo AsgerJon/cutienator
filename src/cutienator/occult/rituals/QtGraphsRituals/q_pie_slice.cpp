@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qpieslice.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qpieslice.h, Qt 6.12.0. Changes made here are lost, save
+//  the functions 'cute...' at the top and the rituals that call them,
+//  written by hand on 2026-12-16 (the ledger's P122) and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
 #include <QtGraphs/QtGraphs>
@@ -13,6 +16,30 @@
 #include <QtCore/qmetatype.h>
 #include <QtQml/QQmlListProperty>
 #include <QtGraphs/QPieSlice>
+#include <QtCore/qscopedvaluerollback.h>
+
+//  Has a pie tell of the slices inside of its slices; written by hand in
+//  q_pie_series.cpp.
+void cuteNotePie(QPieSeries *pie);
+
+//  The pie or the slice whose 'replace' runs; see q_pie_series.cpp.
+extern QObject *cuteReplacing;
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): a slice inside of the
+//  slice goes.
+static void cuteLetSubSliceGo(QObject *user, QObject *gone) {
+  QPieSlice *outer = static_cast<QPieSlice *>(user);
+  QPieSlice *slice = static_cast<QPieSlice *>(gone);
+  if (outer != cuteReplacing && outer->subSlices().contains(slice))
+    outer->take(slice);
+}
 
 //  A QPieSlice that Python can take functions over in. Every QPieSlice
 //  Python makes is one. Each function below asks the Python
@@ -479,6 +506,8 @@ QPieSeries *ritual_ZNK9QPieSlice6seriesEv(const QPieSlice *self) {
 //  bool QPieSlice::append(QPieSlice *slice)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QPieSlice6appendEPS_(QPieSlice *self, QPieSlice *slice) {
+  cuteNotePie(self->series());
+  cuteNoteHeld(self, slice, cuteLetSubSliceGo);
   return self->append(slice);
 }
 
@@ -487,6 +516,9 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QPieSlice6appendERK5QListIPS_E(
     QPieSlice *self,
     const QList<QPieSlice *> *slices) {
+  cuteNotePie(self->series());
+  for (QPieSlice *slice : *slices)
+    cuteNoteHeld(self, slice, cuteLetSubSliceGo);
   return self->append(*slices);
 }
 
@@ -496,18 +528,22 @@ bool ritual_ZN9QPieSlice6insertExPS_(
     QPieSlice *self,
     qsizetype index,
     QPieSlice *slice) {
+  cuteNotePie(self->series());
+  cuteNoteHeld(self, slice, cuteLetSubSliceGo);
   return self->insert(index, slice);
 }
 
 //  bool QPieSlice::remove(QPieSlice *slice)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QPieSlice6removeEPS_(QPieSlice *self, QPieSlice *slice) {
+  cuteNotePie(self->series());
   return self->remove(slice);
 }
 
 //  void QPieSlice::clear()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9QPieSlice5clearEv(QPieSlice *self) {
+  cuteNotePie(self->series());
   self->clear();
 }
 
@@ -517,23 +553,32 @@ QPieSlice *ritual_ZN9QPieSlice6appendERK7QStringd(
     QPieSlice *self,
     const QString *label,
     qreal value) {
-  return self->append(*label, value);
+  cuteNotePie(self->series());
+  QPieSlice *held = self->append(*label, value);
+  cuteNoteHeld(self, held, cuteLetSubSliceGo);
+  return held;
 }
 
 //  QPieSlice *QPieSlice::at(qsizetype index) const
 extern "C" Q_DECL_EXPORT
 QPieSlice *ritual_ZNK9QPieSlice2atEx(
-    const QPieSlice *self,
+    QPieSlice *self,
     qsizetype index) {
-  return self->at(index);
+  cuteNotePie(self->series());
+  QPieSlice *held = self->at(index);
+  cuteNoteHeld(self, held, cuteLetSubSliceGo);
+  return held;
 }
 
 //  QPieSlice *QPieSlice::find(const QString &label) const
 extern "C" Q_DECL_EXPORT
 QPieSlice *ritual_ZNK9QPieSlice4findERK7QString(
-    const QPieSlice *self,
+    QPieSlice *self,
     const QString *label) {
-  return self->find(*label);
+  cuteNotePie(self->series());
+  QPieSlice *held = self->find(*label);
+  cuteNoteHeld(self, held, cuteLetSubSliceGo);
+  return held;
 }
 
 //  bool QPieSlice::replace(qsizetype index, QPieSlice *slice)
@@ -542,6 +587,9 @@ bool ritual_ZN9QPieSlice7replaceExPS_(
     QPieSlice *self,
     qsizetype index,
     QPieSlice *slice) {
+  const QScopedValueRollback<QObject *> busy(cuteReplacing, self);
+  cuteNotePie(self->series());
+  cuteNoteHeld(self, slice, cuteLetSubSliceGo);
   return self->replace(index, slice);
 }
 
@@ -551,12 +599,14 @@ void ritual_ZN9QPieSlice14removeMultipleExi(
     QPieSlice *self,
     qsizetype index,
     int count) {
+  cuteNotePie(self->series());
   self->removeMultiple(index, count);
 }
 
 //  bool QPieSlice::remove(qsizetype index)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QPieSlice6removeEx(QPieSlice *self, qsizetype index) {
+  cuteNotePie(self->series());
   return self->remove(index);
 }
 
@@ -566,6 +616,9 @@ bool ritual_ZN9QPieSlice7replaceEPS_S0_(
     QPieSlice *self,
     QPieSlice *oldSlice,
     QPieSlice *newSlice) {
+  const QScopedValueRollback<QObject *> busy(cuteReplacing, self);
+  cuteNotePie(self->series());
+  cuteNoteHeld(self, newSlice, cuteLetSubSliceGo);
   return self->replace(oldSlice, newSlice);
 }
 
@@ -574,19 +627,28 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QPieSlice10replaceAllERK5QListIPS_E(
     QPieSlice *self,
     const QList<QPieSlice *> *slices) {
+  const QScopedValueRollback<QObject *> busy(cuteReplacing, self);
+  cuteNotePie(self->series());
+  for (QPieSlice *slice : *slices)
+    cuteNoteHeld(self, slice, cuteLetSubSliceGo);
   return self->replaceAll(*slices);
 }
 
 //  bool QPieSlice::take(QPieSlice *slice)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QPieSlice4takeEPS_(QPieSlice *self, QPieSlice *slice) {
+  cuteNotePie(self->series());
   return self->take(slice);
 }
 
 //  QList<QPieSlice *> QPieSlice::subSlices() const
 extern "C" Q_DECL_EXPORT
-QList<QPieSlice *> *ritual_ZNK9QPieSlice9subSlicesEv(const QPieSlice *self) {
-  return new QList<QPieSlice *>(self->subSlices());
+QList<QPieSlice *> *ritual_ZNK9QPieSlice9subSlicesEv(QPieSlice *self) {
+  cuteNotePie(self->series());
+  const QList<QPieSlice *> held = self->subSlices();
+  for (QPieSlice *slice : held)
+    cuteNoteHeld(self, slice, cuteLetSubSliceGo);
+  return new QList<QPieSlice *>(held);
 }
 
 //  qsizetype QPieSlice::subSlicesCount() const

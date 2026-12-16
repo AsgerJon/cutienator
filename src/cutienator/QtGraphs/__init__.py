@@ -51,6 +51,7 @@ __all__ = (
     'QAbstractSeries',
     'QCustomSeries',
     'QCustomSeriesCanvasRenderer',
+    'QCustomSeriesData',
     'QXYSeries',
     'QBarCategoryAxis',
     'QDateTimeAxis',
@@ -112,6 +113,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_abstract_series import QAbstractSeries
   from ._q_custom_series import QCustomSeries
   from ._q_custom_series_canvas_renderer import QCustomSeriesCanvasRenderer
+  from ._q_custom_series_data import QCustomSeriesData
   from ._q_x_y_series import QXYSeries
   from ._q_bar_category_axis import QBarCategoryAxis
   from ._q_date_time_axis import QDateTimeAxis
@@ -175,6 +177,7 @@ else:
       'QAbstractSeries': '_q_abstract_series',
       'QCustomSeries': '_q_custom_series',
       'QCustomSeriesCanvasRenderer': '_q_custom_series_canvas_renderer',
+      'QCustomSeriesData': '_q_custom_series_data',
       'QXYSeries': '_q_x_y_series',
       'QBarCategoryAxis': '_q_bar_category_axis',
       'QDateTimeAxis': '_q_date_time_axis',

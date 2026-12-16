@@ -3,8 +3,9 @@
 //  ledger's P61): the line reading Qt's private header
 //  <QtGraphs/private/qcustomseriesdata_p.h> taken out, as nothing here needs
 //  it: the file compiles and links without it; and on 2026-12-16, the
-//  destructor of CuteQCustomSeries. Kept as it is when RitualGenerator runs
-//  again.
+//  destructor of CuteQCustomSeries, the functions 'cute...' at the top with
+//  the two rituals that call them, and the ritual of 'dataItems'. Kept as it
+//  is when RitualGenerator runs again.
 #include <QtCore/qset.h>
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))
@@ -23,6 +24,48 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/qurl.h>
+#include <QtQml/qqml.h>
+#include <QtQml/qqmlcomponent.h>
+#include <QtQml/qqmlengine.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): the component of the
+//  items goes. A graph goes on making items of the last component a series
+//  had, also where the series has none any more. So a series in a graph is
+//  given a blank one then, which 'delegate' does not hand out.
+static const char *const cuteBlankName = "cuteBlankDelegate";
+
+static QQmlComponent *cuteGivenDelegate(const QCustomSeries *series) {
+  QQmlComponent *held = series->delegate();
+  if (held && held->objectName() == QLatin1String(cuteBlankName))
+    return nullptr;
+  return held;
+}
+
+static void cuteLetDelegateGo(QObject *user, QObject *gone) {
+  QCustomSeries *series = static_cast<QCustomSeries *>(user);
+  if (series->delegate() && series->delegate() != gone)
+    return;
+  QObject *graph = reinterpret_cast<QObject *>(series->graph());
+  QQmlEngine *engine = graph ? qmlEngine(graph) : nullptr;
+  QQmlComponent *blank = nullptr;
+  if (engine)
+    blank = series->findChild<QQmlComponent *>(
+        QLatin1String(cuteBlankName), Qt::FindDirectChildrenOnly);
+  if (engine && !blank) {
+    blank = new QQmlComponent(engine, series);
+    blank->setObjectName(QLatin1String(cuteBlankName));
+    blank->setData("import QtQuick\nItem { }", QUrl());
+  }
+  series->setDelegate(blank);
+}
 
 //  Only a class built on QCustomSeries may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -378,8 +421,18 @@ QAbstractSeries::SeriesType ritual_ZNK13QCustomSeries4typeEv(
 //  QQmlComponent *QCustomSeries::delegate() const
 extern "C" Q_DECL_EXPORT
 QQmlComponent *ritual_ZNK13QCustomSeries8delegateEv(
+    QCustomSeries *self) {
+  QQmlComponent *held = cuteGivenDelegate(self);
+  cuteNoteHeld(self, held, cuteLetDelegateGo);
+  return held;
+}
+
+//  QList<QCustomSeriesData *> QCustomSeries::dataItems() const, written by
+//  hand on 2026-12-16: an eldritch class, which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QList<QCustomSeriesData *> *ritual_ZNK13QCustomSeries9dataItemsEv(
     const QCustomSeries *self) {
-  return self->delegate();
+  return new QList<QCustomSeriesData *>(self->dataItems());
 }
 
 //  void QCustomSeries::setDelegate(QQmlComponent *newDelegate)
@@ -387,6 +440,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QCustomSeries11setDelegateEP13QQmlComponent(
     QCustomSeries *self,
     QQmlComponent *newDelegate) {
+  cuteNoteHeld(self, newDelegate, cuteLetDelegateGo);
   self->setDelegate(newDelegate);
 }
 

@@ -126,12 +126,12 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 105 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 12 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 106 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 11 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P122 | fault | An object that is removed while another of QtGraphs has it is read all the same: the edges of a QAreaSeries, a QBarSet, a QPieSlice, the component of a delegate | 7 cases tried | who has what is told as it goes; see the entry |
+| P123 | fault | The Python side of an object that Qt removed with its parent stays in memory until some later call looks for such ones | - | a change of the core, with a suite run of its own; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
@@ -145,7 +145,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 29 problems (at about 05:57 on
+In all: 94 gaps in 15 rows, and 29 problems (at about 07:03 on
+2026-12-16
+P122 struck, what QtGraphs goes on reading after it is gone; with it
+QCustomSeriesData, one item of a QCustomSeries, written under P95 with
+'QCustomSeries.dataItems', no count changed; P123 new; at about 05:57 on
 2026-12-16
 QGraphsView of QtGraphs, the graph itself, written under P95 with 'graph' of
 QAbstractSeries, no count changed; P121 found and struck with it, a series
@@ -868,6 +872,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Written 2026-12-16, at about 05:57: QGraphsView of QtGraphs, the graph
   itself, with 'graph' of QAbstractSeries (see the Log). 12 are left beside
   the deferred one.
+  Written 2026-12-16, at about 07:03: QCustomSeriesData of QtGraphs, one
+  item of a QCustomSeries, with 'dataItems' of that. 11 are left beside the
+  deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -880,7 +887,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QPlatformNativeInterface (written), QPlatformMenu (written),
   QPlatformMenuBar (written);
   16 of headers whose names end in '_p.h': QCustomSeriesData and
-  QGraphsView of QtGraphs (written), QQuickShapeGradient ('QAreaSeries::
+  QGraphsView of QtGraphs (both written), QQuickShapeGradient ('QAreaSeries::
   gradient', written), QGeoMappingManager of QtLocation,
   QGraphicsEffectSource
   (written),
@@ -911,16 +918,40 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P122. Found 2026-12-16, open. Seven cases of one fault, each tried and each
-  ending the program, as in C++: a program removes an object while another
-  one of QtGraphs has it ('edge.deleteLater()'), and asks that one for it
-  after. They are 'upperSeries' and 'lowerSeries' of QAreaSeries, a QBarSet
-  of a QBarSeries, a QPieSlice of a QPieSeries in no graph, 'barDelegate',
-  'pointDelegate' and 'delegate'. Letting go of it in Python does no harm:
-  it is kept as long as it is in use (P115). The road: the watch
-  'CuteAxisUsers' has for the axes of a series; or, for all of Qt at once,
-  what P115 notes ('Ugly.__used_by__') used the other way around, so that
-  what 'setX' was handed is taken out by 'setX(None)' as it goes.
+- P123. Found 2026-12-16, open, older. 'bars.append(QBarSet('a'))': the
+  series is the parent of the set then, and the cute QBarSet is kept until Qt
+  removes the C++ one (P115). It does, with the series, but the cute object
+  stays until a later call runs 'Ugly.releaseGone', which only some do: about
+  1 KB for each, 100 of 100 after a loop of nothing else. The road: let go of
+  it as 'destroyed' tells, or have 'releaseGone' run each time the number of
+  kept ones has doubled. A change of `occult/_ugly.py`: a suite run of its
+  own.
+- P122. Found and struck 2026-12-16, written by hand, in QtGraphs. A program
+  removes an object ('edge.deleteLater()') that another one has and Qt goes
+  on reading: the edges of a QAreaSeries, a QBarSet, a QPieSlice, the
+  component of a delegate, of the labels of an axis too. Each is let go of
+  as it goes now, while it is whole: 'CuteHeldUsers' in
+  `q_abstract_series.cpp` is the model for what one object of Qt has of
+  another. Found with it, each tried and each ending the program before:
+  - a slice inside of a slice that goes by any way in a graph: Qt tells the
+    graph of those of the pie alone ('CutePieNotes');
+  - a graph making items of a QCustomSeries by the last delegate it had,
+    gone or taken away: a blank one takes its place;
+  - a series that changes while its model mapper has no model, or after the
+    model is gone; 'setSeries(None)' of two of the three mappers, which left
+    them with the old series; and a bar set changed after Qt had made the
+    sets of a mapped series anew, as in 'for one in bars.barSets():
+    one.setLabel('z')': the first is changed, and the others are out of the
+    series, which the docstring says;
+  - 'QBarSeries.insert', 'QCustomSeries.insert' and 'remove' at a place that
+    is not there: IndexError;
+  - 'take' of a slice of a pie in a graph, which removes a part of it, in
+    QML alone too: refused; and 'deleteLater' of a slice where 'sliceData'
+    says which there are: refused.
+  A fault of the same morning was mended with them: 'replace' of a pie in a
+  graph lost the slice after the one replaced (`dee80cd07`). Not covered: an
+  object of QML a program reaches by 'findChild' or 'children' alone, where
+  no function of the one that has it handed it out.
 - P121. Found and struck 2026-12-16, written by hand, in QtGraphs. A series
   that goes while it is in a graph tells the graph of it in the destructor
   of QAbstractSeries, when it is no QLineSeries any more, so that what draws
@@ -1730,6 +1761,23 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 07:03, on his word to go on: P122 struck, by hand:
+  what a series, a slice, an axis or a model mapper of QtGraphs has is let go
+  of as it goes; and QCustomSeriesData, an eldritch class of P95 (2
+  functions, 7 rituals), with 'QCustomSeries.dataItems'. 13 ritual files and
+  6 class files of QtGraphs.
+  `tests/test_ledger_held_by_graphs.py` (16 tests; 16 fail on the code
+  before) and `tests/test_ledger_eldritch_custom_series_data.py` (8 tests).
+  19 by_hand lines. P123 found, open.
+  Checked on his PC, one core, with the display hidden: 89 trials with
+  nothing drawn and 41 drawn by Qt's renderer for the processor, with the
+  mouse moved over the graph (35 of the 41 fail on the code before); the
+  Summon of QtGraphs, nothing left out; keep check "same text True" for the
+  6 class files; the suite,
+  230 of 230 test files pass (54 skip something), 11m20s;
+  the five example checks. Not checked: another system than Linux; a graph
+  drawn by a graphics card; 'setCustomSeriesPainter', which this Qt has not.
 
 - 2026-12-16, at about 05:57, on his word to go on: QGraphsView of
   QtGraphs, the graph itself, an eldritch class of P95, by hand: 60

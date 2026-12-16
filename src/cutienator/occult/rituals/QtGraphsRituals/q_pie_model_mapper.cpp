@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qpiemodelmapper.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qpiemodelmapper.h, Qt 6.12.0. Changes made here are lost, save
+//  the functions 'cute...' at the top and the rituals that call them,
+//  written by hand on 2026-12-16 (the ledger's P122) and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
 #include <QtGraphs/QtGraphs>
@@ -7,6 +10,37 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qabstractitemmodel.h>
+#include <QtGraphs/qpieseries.h>
+#include <QtGraphs/qpieslice.h>
+
+//  Has an object let go of one that goes; written by hand in
+//  q_abstract_series.cpp.
+void cuteNoteHeld(
+    QObject *user,
+    QObject *held,
+    void (*letGo)(QObject *user, QObject *gone));
+
+//  Written by hand on 2026-12-16 (the ledger's P122): Qt writes what
+//  changes in the series into the model without looking whether there is
+//  one. So a mapper with no model is told of no such change; 'setModel' has
+//  it told again.
+static void cutePart(QPieModelMapper *mapper) {
+  QPieSeries *series = mapper->series();
+  if (!series)
+    return;
+  QObject::disconnect(series, &QPieSeries::added, mapper, nullptr);
+  QObject::disconnect(series, &QPieSeries::removed, mapper, nullptr);
+  const QList<QPieSlice *> slices = series->slices();
+  for (QPieSlice *slice : slices)
+    QObject::disconnect(slice, nullptr, mapper, nullptr);
+}
+
+static void cuteLetModelGo(QObject *user, QObject *gone) {
+  QPieModelMapper *mapper = static_cast<QPieModelMapper *>(user);
+  if (!mapper->model() || static_cast<QObject *>(mapper->model()) == gone)
+    cutePart(mapper);
+}
 
 //  A QPieModelMapper that Python can take functions over in. Every QPieModelMapper
 //  Python makes is one. Each function below asks the Python
@@ -281,7 +315,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QPieModelMapper9setSeriesEP10QPieSeries(
     QPieModelMapper *self,
     QPieSeries *series) {
+  if (!series && self->series()) {
+    //  Qt takes a series from this class only as the series goes: handed
+    //  none, it has the old one still, and is not told of its end any more.
+    //  So it is handed one that goes at once.
+    cutePart(self);
+    {
+      const QSignalBlocker quiet(self);
+      QPieSeries passing;
+      self->setSeries(&passing);
+    }
+    emit self->seriesChanged();
+    return;
+  }
+  if (self->series() != series)
+    cutePart(self);
   self->setSeries(series);
+  if (!self->model())
+    cutePart(self);
 }
 
 //  qsizetype QPieModelMapper::first() const
@@ -360,8 +411,10 @@ void ritual_ZN15QPieModelMapper14setOrientationEN2Qt11OrientationE(
 //  QAbstractItemModel *QPieModelMapper::model() const
 extern "C" Q_DECL_EXPORT
 QAbstractItemModel *ritual_ZNK15QPieModelMapper5modelEv(
-    const QPieModelMapper *self) {
-  return self->model();
+    QPieModelMapper *self) {
+  QAbstractItemModel *held = self->model();
+  cuteNoteHeld(self, held, cuteLetModelGo);
+  return held;
 }
 
 //  void QPieModelMapper::setModel(QAbstractItemModel *model)
@@ -369,7 +422,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QPieModelMapper8setModelEP18QAbstractItemModel(
     QPieModelMapper *self,
     QAbstractItemModel *model) {
+  if (model && !self->model() && self->series()) {
+    const QSignalBlocker quiet(self);
+    self->setSeries(self->series());
+  }
+  cuteNoteHeld(self, model, cuteLetModelGo);
   self->setModel(model);
+  if (!self->model())
+    cutePart(self);
 }
 
 //  void QPieModelMapper::seriesChanged()
