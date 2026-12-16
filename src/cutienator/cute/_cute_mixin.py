@@ -1466,9 +1466,13 @@ class CuteMixin(BaseObject):
   __watched_by_qt__: bool = False
   #  What Qt removes an object of this class together with, in words, as
   #  'its QVideoSink', for a QObject Qt hands out and goes on using without
-  #  looking whether it is still there: 'QObject.deleteLater' is refused on
-  #  it. None for every other class.
+  #  looking whether it is still there: 'QObject.deleteLater' and
+  #  'QObject.setParent' are refused on it. None for every other class.
   __removed_with__: Optional[str] = None
+  #  Whether an object of such a class may be given another parent all the
+  #  same, as the gradient of a QAreaSeries, which then outlives the series
+  #  it was made in: whatever has it lets go of it as it goes.
+  __takes_other_parent__: bool = False
   #  The ritual of Qt's QCoreApplication that gives the application, or
   #  nothing; the ritual written by hand that runs the events posted to
   #  objects and gives how many it ran, and Qt's own, which gives nothing,

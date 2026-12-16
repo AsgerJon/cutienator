@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 106 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 11 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 108 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 9 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
@@ -146,7 +146,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 07:42 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 08:35 on
+2026-12-16
+QQmlComponentAttached and QQmlWebChannelAttached, the attached objects of
+QML, written under P95 with 'qmlAttachedPropertiesObject', the first
+function of P125, and 'QQmlWebChannel.registeredObjects', no count changed;
+P126 and P127 found and struck; at about 07:42 on
 2026-12-16
 P123 struck, what Python keeps of an object Qt removed with its parent; P124
 new, the time a 'connect' takes; P125 new, the functions of Qt that belong
@@ -880,6 +885,12 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Written 2026-12-16, at about 07:03: QCustomSeriesData of QtGraphs, one
   item of a QCustomSeries, with 'dataItems' of that. 11 are left beside the
   deferred one.
+  Written 2026-12-16, at about 08:35: QQmlComponentAttached of QtQml and
+  QQmlWebChannelAttached of QtWebChannelQuick, what stands behind 'Component'
+  and 'WebChannel' in an object of QML, with 'qmlAttachedPropertiesObject',
+  'QQmlComponent.qmlAttachedProperties',
+  'QQmlWebChannel.qmlAttachedProperties' and
+  'QQmlWebChannel.registeredObjects'. 9 are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -898,8 +909,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   (written),
   QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder
   (written) and
-  QPlatformVideoSink (written) of QtMultimedia, QQmlComponentAttached,
-  QQmlWebChannelAttached, QQuickCloseEvent (the argument of the signal
+  QPlatformVideoSink (written) of QtMultimedia, QQmlComponentAttached and
+  QQmlWebChannelAttached (both written), QQuickCloseEvent (the argument of
+  the signal
   'QQuickWindow::closing'; written), QQuickWebEngineView and
   QQuickWebEngineScriptCollection, QTestTable, QWaylandIntegration;
   2 Qt writes as it is built: QVulkanFunctions and
@@ -923,6 +935,20 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P127. Found and struck 2026-12-16, by hand: an object handed to a
+  QQmlListProperty, as by 'item.data().append(child)', kept its Python side
+  after Qt had removed it, until some later call elsewhere looked for such
+  ones: of 6000 put into a list, taken out and removed, 5279 stayed. The
+  list looks itself now, each time it takes one ('Ugly.releaseGone' in
+  'QQmlListProperty._listObject').
+- P126. Found and struck 2026-12-16, by hand: 'setParent' on an object Qt
+  hands out, goes on using and removes itself. With another parent it went
+  together with that, and the next use by Qt ended the program: 8 classes
+  tried, as the QPlatformVideoSink of a QVideoSink, the theme every graph has
+  of its own and the source of a graphics effect. 'QObject.setParent' raises
+  RuntimeError there, as 'deleteLater' does since P112. The gradient of a
+  shape or a QAreaSeries and the stops of a gradient take another parent all
+  the same ('__takes_other_parent__'): what has them lets go of them.
 - P125. Found 2026-12-16, open, older than the ledger: no row counted them.
   Qt has functions that belong to no class: 'qVersion()',
   'qInstallMessageHandler', 'qCompress', 'qEnvironmentVariable' of QtCore;
@@ -936,7 +962,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   hand, each a function in a file of its own, under the name Qt has, brought
   in by `__init__.py` as a class is. 'qmlAttachedPropertiesObject' is needed
   by the two attached classes of P95: only by it does a program reach the
-  attached object QML itself uses.
+  attached object QML itself uses. It is written since the same day, the
+  first of them, with those classes
+  (`QtQml/_qml_attached_properties_object.py`): the model for the others.
 - P124. Found 2026-12-16, open, older. One 'connect' takes 1 to 3.5 ms:
   'Signal._findMethods' asks every method of the meta-object of the sender
   for its type and its name, each time anew; three quarters of the time go
@@ -1342,6 +1370,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   those Qt names under a condition (tooling, and the full class run to
   see what else it moves), or the 5 class statements by hand, which
   ClassGenerator has no way to keep yet. His word.
+  Seen again 2026-12-16: a 'WebChannel' QML made comes to Python as a
+  QWebChannel, as the cute QQmlWebChannel is no QObject: its
+  'registeredObjects' is the map of that class, and not the list.
   Found with P63. 5 cute classes are built on
   CuteMixin alone though their class of Qt is built on a class that has
   a cute class, each in another package: QWaylandQuickItem and
@@ -1791,6 +1822,22 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 08:35, on his word to go on: QQmlComponentAttached (2
+  signals, 4 rituals) and QQmlWebChannelAttached (3 functions, 5 rituals),
+  eldritch classes of P95, and the function 'qmlAttachedPropertiesObject',
+  by hand, on Qt's public functions alone: no private header is read. With
+  them 'qmlAttachedProperties' of QQmlComponent and QQmlWebChannel, and
+  'QQmlWebChannel.registeredObjects' (2 rituals): Qt keeps those objects by
+  their addresses and reads one that has gone, so it is watched, None given
+  in its place, and 'clear' refused. P126 and P127 found and struck.
+  `tests/test_ledger_eldritch_attached.py` (21 tests).
+  Checked on his PC, one core, with the display hidden: a transport of
+  Python standing for a web page; 300 objects coming and going, about half
+  at an address used before; 6 threads at once; memory over 6000 rounds; the
+  Summon of QtQml and QtWebChannelQuick, nothing left out; the suite,
+  232 of 232 test files pass (54 skip something), 11m25s;
+  the five example checks. Not checked: another system than Linux.
 
 - 2026-12-16, at about 07:42, on his word to go on: P123 struck, by hand:
   what Python keeps of an object that Qt removed with its parent is let go

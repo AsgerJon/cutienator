@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_qml_web_channel_attached_of": [
+      "address", "address", "bool"
+    ],
+    "ritual_cute_qml_web_channel_attached_new": ["address", "address"],
+    "ritual_cute_qml_web_channel_attached_id": ["text", "address"],
+    "ritual_cute_qml_web_channel_attached_set_id": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_qml_web_channel_attached_id_changed": [
+      "nothing", "address", "text"
+    ]
+  }
+}

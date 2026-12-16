@@ -32,6 +32,10 @@
     "ritual_method_list_QQmlWebChannel": ["address"],
     "ritual_drop_QQmlWebChannel__QQmlListProperty_QObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_qml_web_channel_registered_objects": [
+      "address", "address"
+    ],
+    "ritual_cute_qml_web_channel_any_gone": ["bool", "address"]
   }
 }

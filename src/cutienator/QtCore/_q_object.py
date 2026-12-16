@@ -1071,7 +1071,24 @@ class QObject(CuteMixin, metaclass=MetaCute):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt goes on using the object and removes it itself, as the
+      QPlatformVideoSink of a QVideoSink: with another parent it would go
+      together with that, and the next use of it by Qt would end the
+      program. See 'CuteMixin.__removed_with__', and
+      '__takes_other_parent__' for the few that may have another. Written by
+      hand on 2026-12-16.
     """
+    held = False if self.__removed_with__ is None else True
+    if held and not self.__takes_other_parent__:
+      infoSpec = """Qt goes on using the C++ %s and removes it itself,
+      together with %s: a program gives it no other parent."""
+      info = infoSpec % (type(self).__name__, self.__removed_with__)
+      raise RuntimeError(' '.join(info.split()))
     #  void QObject::setParent(QObject *parent)
     self.uglySide.call(
         'ritual_ZN7QObject9setParentEPS_', self._addressOf(parent),

@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-from ..occult import Rituals
+from ..occult import Rituals, Ugly
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -591,8 +591,9 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
     """Gives the address the function 'name' takes for 'value', an
     object of the class the list holds, or None, once the guard of the
     list has taken the call; see '_listGuarded'. The object is Qt's
-    from then on; see 'CuteMixin._addressOf'. Written by hand on
-    2026-12-07.
+    from then on; see 'CuteMixin._addressOf'. The cute sides of those Qt
+    has removed since are let go of; see 'Ugly.releaseGone'. Written by
+    hand on 2026-12-07, the last on 2026-12-16.
 
     Raises
     ------
@@ -606,6 +607,7 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
     self._listGuarded(name, value)
     if value is None:
       return None
+    Ugly.releaseGone()
     return CuteMixin._addressOf(value, element.__qt_class__)
 
   def _listGuarded(self, name: str, value: Any) -> None:

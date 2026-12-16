@@ -4,7 +4,9 @@ QQmlComponent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlcomponent.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlcomponent.h, Qt 6.12.0. Changes made here are lost, save
+#  'qmlAttachedProperties', written by hand on 2026-12-16 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
+  from . import QQmlComponentAttached
   from . import QQmlContext, QQmlEngine, QQmlError, QQmlIncubator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,13 +52,13 @@ class QQmlComponent(QObject):
   -----------
 
   Every function of Qt's QQmlComponent that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'status', 'isNull',
+  call so far, 26 names in all: 'metaObject', 'tr', 'status', 'isNull',
   'isReady', 'isError', 'isLoading', 'isBound', 'errors', 'errorString',
   'progress', 'url', 'create', 'createWithInitialProperties',
   'setInitialProperties', 'beginCreate', 'completeCreate', 'creationContext',
   'engine', 'loadUrl', 'loadFromModule', 'setData', 'statusChanged',
-  'progressChanged', 'createObject'. It can be made from Python, in 8 ways;
-  see '__init__'.
+  'progressChanged', 'createObject', 'qmlAttachedProperties'. It can be made
+  from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +79,7 @@ class QQmlComponent(QObject):
   What has no ritual
   ------------------
 
-  9 of the 49 functions Qt declares: 7 not a gap; 2 forbidden.
+  8 of the 49 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -92,6 +95,8 @@ class QQmlComponent(QObject):
   - Qt tells when it has removed the C++ QQmlComponent. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - What stands behind 'Component.onCompleted' of an object of QML is given
+    by 'qmlAttachedPropertiesObject(QQmlComponent, made)'.
   """
 
   #  The enums Qt writes inside QQmlComponent, each a class in here as in
@@ -119,6 +124,35 @@ class QQmlComponent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QObject)
+  def qmlAttachedProperties(obj: QObject) -> QQmlComponentAttached:
+    """
+    Calls Qt's 'static QQmlComponentAttached
+    *QQmlComponent::qmlAttachedProperties(QObject *obj)'. Written by hand on
+    2026-12-16.
+
+    It makes another one at each call, and QML does not know it: 'completed'
+    never comes to it. A program calls
+    'qmlAttachedPropertiesObject(QQmlComponent, obj)', which gives the one
+    QML uses.
+
+    Parameters
+    ----------
+
+    obj : QObject
+      Passed on as the address of its C++ object, which stays whose it is.
+      None is refused: Qt reads the object without looking.
+
+    Returns
+    -------
+
+    QQmlComponentAttached
+      The new one, a child of 'obj', which goes together with it.
+    """
+    from . import QQmlComponentAttached
+    return QQmlComponentAttached._cuteMadeFor(obj)
 
   @staticmethod
   @overload(str)
@@ -170,6 +204,9 @@ class QQmlComponent(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlComponent'
+  #  The package and the name of the class of its attached objects; see
+  #  'qmlAttachedPropertiesObject'. Written by hand on 2026-12-16.
+  __attached_class__ = ('QtQml', 'QQmlComponentAttached')
   #  The signals Qt declares in QQmlComponent, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('statusChanged', 'progressChanged')

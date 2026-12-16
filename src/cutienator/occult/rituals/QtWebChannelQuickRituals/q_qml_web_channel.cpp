@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebChannelQuick/qqmlwebchannel.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save CuteRegisteredObjects and the two rituals after it, written
+//  by hand on 2026-12-16 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtWebChannelQuick/QtWebChannelQuick>
 #include <QtWebChannelQuick/qqmlwebchannel.h>
 #include <QtCore/qstring.h>
@@ -12,6 +14,9 @@
 #include <cstring>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
+#include <QtCore/qlist.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qpointer.h>
 
 //  A QQmlWebChannel that Python can take functions over in. Every QQmlWebChannel
 //  Python makes is one. Each function below asks the Python
@@ -327,6 +332,106 @@ bool ritual_take_QQmlWebChannel(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QQmlWebChannel() {
   return &QQmlWebChannel::staticMetaObject;
+}
+
+//  Written by hand on 2026-12-16. Qt keeps the registered objects of a
+//  channel by their addresses, and neither 'at' nor 'clear' of that list
+//  looks whether one has gone in between: both ended the program. So each
+//  object a program puts into the list, or finds there, is noted here, at
+//  its place in the list, by its address and a QPointer, which tells: a new
+//  object may be at the address of one that has gone. What QML changes is
+//  noted as it is read. The notes of a channel go as it goes.
+class CuteRegisteredObjects {
+public:
+  //  The list as Qt gives it, with the 'append' and 'at' below.
+  static QQmlListProperty<QObject> listOf(QQmlWebChannel *channel) {
+    QQmlListProperty<QObject> list = channel->registeredObjects();
+    list.append = &CuteRegisteredObjects::append;
+    list.at = &CuteRegisteredObjects::at;
+    return list;
+  }
+
+  static bool anyGone(QQmlWebChannel *channel) {
+    QQmlListProperty<QObject> own = channel->registeredObjects();
+    const qsizetype size = own.count(&own);
+    for (qsizetype index = 0; index < size; ++index) {
+      if (isGone(channel, index, own.at(&own, index))) return true;
+    }
+    return false;
+  }
+
+private:
+  struct Note {
+    QObject *address = nullptr;
+    QPointer<QObject> object;
+  };
+  typedef QList<Note> Notes;
+
+  static QMutex *lock() {
+    static QMutex *const kept = new QMutex;
+    return kept;
+  }
+
+  static QHash<QObject *, Notes> *notes() {
+    static QHash<QObject *, Notes> *const kept =
+        new QHash<QObject *, Notes>;
+    return kept;
+  }
+
+  static void note(QObject *channel, qsizetype index, QObject *object) {
+    QMutexLocker locked(lock());
+    if (!notes()->contains(channel)) {
+      QObject::connect(channel, &QObject::destroyed, [channel]() {
+        QMutexLocker locked(lock());
+        notes()->remove(channel);
+      });
+    }
+    Notes &of = (*notes())[channel];
+    if (of.size() <= index) of.resize(index + 1);
+    of[index].address = object;
+    of[index].object = object;
+  }
+
+  static bool isGone(QObject *channel, qsizetype index, QObject *object) {
+    QMutexLocker locked(lock());
+    const auto found = notes()->constFind(channel);
+    if (found == notes()->constEnd() || found->size() <= index) return false;
+    const Note &one = found->at(index);
+    return one.address == object && one.object.isNull();
+  }
+
+  static QQmlListProperty<QObject> ownOf(QQmlListProperty<QObject> *list) {
+    return static_cast<QQmlWebChannel *>(list->object)->registeredObjects();
+  }
+
+  static void append(QQmlListProperty<QObject> *list, QObject *object) {
+    QQmlListProperty<QObject> own = ownOf(list);
+    const qsizetype before = own.count(&own);
+    own.append(&own, object);
+    if (own.count(&own) > before) note(list->object, before, object);
+  }
+
+  static QObject *at(QQmlListProperty<QObject> *list, qsizetype index) {
+    QQmlListProperty<QObject> own = ownOf(list);
+    QObject *object = own.at(&own, index);
+    if (!object || isGone(list->object, index, object)) return nullptr;
+    note(list->object, index, object);
+    return object;
+  }
+};
+
+//  QQmlListProperty<QObject> QQmlWebChannel::registeredObjects(), giving
+//      no object in the place of one that has gone
+extern "C" Q_DECL_EXPORT
+QQmlListProperty<QObject> *ritual_cute_qml_web_channel_registered_objects(
+    QQmlWebChannel *self) {
+  return new QQmlListProperty<QObject>(CuteRegisteredObjects::listOf(self));
+}
+
+//  whether one of those objects has gone
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_qml_web_channel_any_gone(QQmlWebChannel *self) {
+  return CuteRegisteredObjects::anyGone(self);
 }
 
 //  a QQmlListProperty<QObject> a ritual of QQmlWebChannel gave

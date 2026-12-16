@@ -5,7 +5,9 @@ QQmlWebChannel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebChannelQuick/qqmlwebchannel.h, Qt 6.12.0. Changes made here are lost,
-#  save 'transports', written by hand on 2026-12-07 and kept by hand; see
+#  save 'transports', written by hand on 2026-12-07, and
+#  'registeredObjects', '_guardRegistered' and 'qmlAttachedProperties',
+#  written by hand on 2026-12-16, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -18,9 +20,11 @@ from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QObject, QVariant
+  from ..QtQml import QQmlListProperty
+  from . import QQmlWebChannelAttached
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,9 +46,10 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlWebChannel that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'tr', 'registerObjects',
-  'connectTo', 'disconnectFrom', 'transports'. It can be made from Python, in
-  1 way; see '__init__'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'registerObjects',
+  'connectTo', 'disconnectFrom', 'transports', 'registeredObjects',
+  'qmlAttachedProperties'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,13 +62,11 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     inner workings.
   - Qt's 'QQmlWebChannel::~QQmlWebChannel()': the destructor: Python never
     removes a C++ QQmlWebChannel.
-  - Qt's 'QQmlListProperty<QObject> QQmlWebChannel::registeredObjects()':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  3 of the 27 functions Qt declares: 1 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -79,14 +82,44 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQmlWebChannel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - 'transports' is written by hand: it gives a cute 'QQmlListProperty' of
-    QObject, which reads as a sequence of Python and holds the channel
-    alive; see 'QQmlListProperty'.
+  - 'transports' and 'registeredObjects' are written by hand: each gives a
+    cute 'QQmlListProperty' of QObject, which reads as a sequence of Python
+    and holds the channel alive; see 'QQmlListProperty'.
+  - What stands behind 'WebChannel.id' of an object is given by
+    'qmlAttachedPropertiesObject(QQmlWebChannel, obj)' of QtQml.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QObject)
+  def qmlAttachedProperties(obj: QObject) -> QQmlWebChannelAttached:
+    """
+    Calls Qt's 'static QQmlWebChannelAttached
+    *QQmlWebChannel::qmlAttachedProperties(QObject *obj)'. Written by hand
+    on 2026-12-16.
+
+    It makes another one at each call, and QML does not know it: an 'id' set
+    there is not the one of the object. A program calls
+    'qmlAttachedPropertiesObject(QQmlWebChannel, obj)' of QtQml, which gives
+    the one QML uses.
+
+    Parameters
+    ----------
+
+    obj : QObject
+      Passed on as the address of its C++ object, which stays whose it is.
+
+    Returns
+    -------
+
+    QQmlWebChannelAttached
+      The new one, a child of 'obj', which goes together with it.
+    """
+    from . import QQmlWebChannelAttached
+    return QQmlWebChannelAttached._cuteMadeFor(obj)
 
   @staticmethod
   @overload(str)
@@ -138,6 +171,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlWebChannel'
+  #  The package and the name of the class of its attached objects; see
+  #  'qmlAttachedPropertiesObject' of QtQml. Written by hand on 2026-12-16.
+  __attached_class__ = ('QtWebChannelQuick', 'QQmlWebChannelAttached')
 
   #  A C++ QQmlWebChannel Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -323,3 +359,72 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     return QQmlListProperty._cuteListOf(
         address, self, QObject, 'QtWebChannelQuick',
         'ritual_drop_QQmlWebChannel__QQmlListProperty_QObject')
+
+  def registeredObjects(self) -> QQmlListProperty:
+    """
+    Calls Qt's 'QQmlListProperty<QObject>
+    QQmlWebChannel::registeredObjects()': the objects a web page reaches by
+    the name 'WebChannel.id' gives each. Written by hand on 2026-12-16.
+
+    An object gets its name first. One that has no attached object yet Qt
+    does not take: it writes a warning and the list stays as it is.
+
+      qmlAttachedPropertiesObject(QQmlWebChannel, page).setId('page')
+      channel.registeredObjects().append(page)
+
+    An object that has gone since stays in Qt's list, and 'None' is given in
+    its place: Qt itself would read it, which ends the program. The web page
+    is told that it went.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qml-qtwebchannel-webchannel.html
+    #registeredObjects-prop
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this channel alive; see
+      'QQmlListProperty'. Its 'clear', 'replace' and 'removeLast' raise
+      'RuntimeError' where one of its objects has gone.
+    """
+    from ..QtCore import QObject
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QQmlWebChannel::registeredObjects()
+    address = self.uglySide.call(
+        'ritual_cute_qml_web_channel_registered_objects')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWebChannelQuick',
+        'ritual_drop_QQmlWebChannel__QQmlListProperty_QObject',
+        self._guardRegistered)
+
+  def _guardRegistered(self, name: str, value: Any) -> None:
+    """
+    Refuses what Qt's 'registeredObjects' would end the program on: Qt's
+    'clear', by which it replaces an object and takes the last one out as
+    well, reads every object of the list, also one that has gone. Written by
+    hand on 2026-12-16.
+
+    Parameters
+    ----------
+
+    name : str
+      The function of the list about to be called, as 'clear'.
+
+    value : Any
+      What it is given, or None.
+
+    Raises
+    ------
+
+    RuntimeError
+      An object of the list has gone.
+    """
+    if name == 'append':
+      return
+    if self.uglySide.call('ritual_cute_qml_web_channel_any_gone'):
+      infoSpec = """An object in 'registeredObjects' has gone since it was
+      put there, and Qt would read it in '%s'. Take the objects out with
+      'clear' before they go."""
+      raise RuntimeError(' '.join((infoSpec % name).split()))

@@ -78,6 +78,8 @@ class QQuickGradientStop(QObject):
   #  Qt goes on using the C++ object and removes it itself: 'deleteLater'
   #  is refused. See 'CuteMixin.__removed_with__'.
   __removed_with__ = 'its gradient'
+  #  Its gradient lets go of it as it goes, so 'setParent' is taken.
+  __takes_other_parent__ = True
 
   #  Fallback Variables
 

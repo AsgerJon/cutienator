@@ -66,7 +66,7 @@ class QQuickShapeGradient(QQuickGradient):
     is written inside of in QML. Every call on the cute object, and every
     use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++. A program does not remove it: 'deleteLater' raises
-    'RuntimeError'.
+    'RuntimeError'. Given another parent by 'setParent' it goes with that.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   """
@@ -106,6 +106,8 @@ class QQuickShapeGradient(QQuickGradient):
   #  Qt goes on using the C++ object and removes it itself: 'deleteLater'
   #  is refused. See 'CuteMixin.__removed_with__'.
   __removed_with__ = 'what it was made in, as a QAreaSeries'
+  #  What has it lets go of it as it goes, so 'setParent' is taken.
+  __takes_other_parent__ = True
 
   #  Fallback Variables
 

@@ -11,7 +11,10 @@ program pays for the classes it uses.
 'QQmlListProperty' is written by hand on 2026-12-07, its file whole and
 its name here, in '__all__', the imports for the type checker and
 '__class_files__': Qt's QQmlListProperty is a pattern for classes, which
-PackageGenerator does not name.
+PackageGenerator does not name. So are, on 2026-12-16,
+'QQmlComponentAttached', a class of a header ClassGenerator reads no
+class of, and 'qmlAttachedPropertiesObject', a function of Qt that belongs
+to no class, which is brought in as a class is.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -22,6 +25,8 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QQmlListProperty',
+    'QQmlComponentAttached',
+    'qmlAttachedPropertiesObject',
     'QJSListForInIterator',
     'QJSListForOfIterator',
     'QJSListIndexClamp',
@@ -73,6 +78,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_qml_list_property import QQmlListProperty
+  from ._q_qml_component_attached import QQmlComponentAttached
+  from ._qml_attached_properties_object import qmlAttachedPropertiesObject
   from ._q_j_s_list_for_in_iterator import QJSListForInIterator
   from ._q_j_s_list_for_of_iterator import QJSListForOfIterator
   from ._q_j_s_list_index_clamp import QJSListIndexClamp
@@ -132,6 +139,8 @@ else:
   #  class is asked for.
   __class_files__ = {
       'QQmlListProperty': '_q_qml_list_property',
+      'QQmlComponentAttached': '_q_qml_component_attached',
+      'qmlAttachedPropertiesObject': '_qml_attached_properties_object',
       'QJSListForInIterator': '_q_j_s_list_for_in_iterator',
       'QJSListForOfIterator': '_q_j_s_list_for_of_iterator',
       'QJSListIndexClamp': '_q_j_s_list_index_clamp',

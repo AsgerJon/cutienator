@@ -8,6 +8,10 @@ it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+'QQmlWebChannelAttached' is written by hand on 2026-12-16, its file whole
+and its name here, in '__all__', the imports for the type checker and
+'__class_files__': a class of a header ClassGenerator reads no class of.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -18,12 +22,14 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QQmlWebChannel',
+    'QQmlWebChannelAttached',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_qml_web_channel import QQmlWebChannel
+  from ._q_qml_web_channel_attached import QQmlWebChannelAttached
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -32,6 +38,7 @@ else:
   #  class is asked for.
   __class_files__ = {
       'QQmlWebChannel': '_q_qml_web_channel',
+      'QQmlWebChannelAttached': '_q_qml_web_channel_attached',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
