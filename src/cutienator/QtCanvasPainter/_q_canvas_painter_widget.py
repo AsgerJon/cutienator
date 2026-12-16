@@ -3,24 +3,27 @@ QCanvasPainterWidget binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by dev_tooling.ClassGenerator from the records of
-#  QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0. Changes made here are
-#  lost, save 'grabCanvas', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  Written first by the dev tooling from the records of
+#  QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0, and kept by hand,
+#  whole, since 2026-12-16: it is built on QRhiWidget, of a package
+#  ClassGenerator does not know this one to need. 'grabCanvas' is written by
+#  hand, on 2026-12-06, and 'initialize' and 'render', on 2026-12-16. See
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtWidgets import QRhiWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Callable, Never, Optional
 
   from ..QtCore import QEvent, QMetaObject, QObject
-  from ..QtGui import QColor
+  from ..QtGui import QColor, QRhiCommandBuffer
   from . import QCanvasOffscreenCanvas, QCanvasPainter
   from ..QtWidgets import QWidget
 else:
@@ -32,6 +35,7 @@ else:
   QColor = WAIT['QColor']
   QEvent = WAIT['QEvent']
   QObject = WAIT['QObject']
+  QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -39,20 +43,24 @@ else:
 NoneType = type(None)
 
 
-class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
+class QCanvasPainterWidget(QRhiWidget):
   """
   The cute side of Qt's QCanvasPainterWidget: a plain Python object standing
   in front of one C++ QCanvasPainterWidget.
+
+  It is built on the cute 'QRhiWidget', as Qt's QCanvasPainterWidget is built
+  on Qt's QRhiWidget, and has everything that class has.
 
   What exists
   -----------
 
   Every function of Qt's QCanvasPainterWidget that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'fillColor',
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'fillColor',
   'setFillColor', 'hasSharedPainter', 'setSharedPainter',
   'initializeResources', 'prePaint', 'paint', 'graphicsResourcesInvalidated',
-  'releaseResources', 'event', 'beginCanvasPainting', 'endCanvasPainting',
-  'grabCanvas'. It can be made from Python, in 1 way; see '__init__'.
+  'initialize', 'render', 'releaseResources', 'event',
+  'beginCanvasPainting', 'endCanvasPainting', 'grabCanvas'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +81,8 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCanvasPainterWidget is created at the first use, not by
-    'QCanvasPainterWidget(...)'.
+  - The C++ QCanvasPainterWidget is created by 'QCanvasPainterWidget(...)'
+    at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -441,6 +449,67 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN20QCanvasPainterWidget28graphicsResourcesInvalidate'
           'dEv')
     self.uglySide.call(ritual)
+
+  @overload(WAIT['QRhiCommandBuffer'])
+  def initialize(self, cb: QRhiCommandBuffer) -> None:
+    """
+    Calls Qt's 'void
+    QCanvasPainterWidget::initialize(QRhiCommandBuffer *cb)'.
+    Written by hand on 2026-12-16.
+
+    Qt calls this before the first 'render', and again whenever the
+    widget's QRhi or its texture has changed.
+
+    Qt's own makes the painter, and calls 'initializeResources': that is the
+    one a class of a program writes. One that writes this anew calls
+    'super().initialize(cb)' first.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainterwidget.html
+
+    Parameters
+    ----------
+
+    cb : QRhiCommandBuffer
+      The command buffer of the frame, passed on as the address of its
+      C++ object. It is good for the length of the call.
+    """
+    #  void QCanvasPainterWidget::initialize(QRhiCommandBuffer *cb)
+    ritual = 'ritual_cute_rhi_widget_initialize'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QCanvasPainterWidget10initializeEP17QRhiCommandBuf'
+          'fer')
+    self.uglySide.call(ritual, self._addressOf(cb))
+
+  @overload(WAIT['QRhiCommandBuffer'])
+  def render(self, cb: QRhiCommandBuffer) -> None:
+    """
+    Calls Qt's 'void
+    QCanvasPainterWidget::render(QRhiCommandBuffer *cb)'.
+    Written by hand on 2026-12-16.
+
+    Qt calls this whenever the widget has to draw its content anew.
+
+    Qt's own calls 'prePaint' and 'paint': 'paint' is the one a class of a
+    program writes. One that writes this anew calls 'super().render(cb)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainterwidget.html
+
+    Parameters
+    ----------
+
+    cb : QRhiCommandBuffer
+      The command buffer of the frame, passed on as the address of its
+      C++ object. It is good for the length of the call.
+    """
+    #  void QCanvasPainterWidget::render(QRhiCommandBuffer *cb)
+    ritual = 'ritual_cute_rhi_widget_render'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QCanvasPainterWidget6renderEP17QRhiCommandBuffer')
+    self.uglySide.call(ritual, self._addressOf(cb))
 
   def releaseResources(self) -> None:
     """

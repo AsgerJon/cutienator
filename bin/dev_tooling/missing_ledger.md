@@ -139,14 +139,16 @@ to fix' below, of each gap row in the tables after it.
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
-| P86 | fault     | Cute classes not built on the cute class their class of Qt is built on |  5 | cause read 2026-12-14 (which packages a package needs); his word: the tooling, or by hand with a way to keep it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 08:35 on
+In all: 94 gaps in 15 rows, and 29 problems (at about 09:09 on
+2026-12-16
+P86 struck, six cute classes on the class Qt builds them on; at
+about 08:35 on
 2026-12-16
 QQmlComponentAttached and QQmlWebChannelAttached, the attached objects of
 QML, written under P95 with 'qmlAttachedPropertiesObject', the first
@@ -1358,7 +1360,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   "Function Templates" (53 printed, 1 a gap), so that line is not row
   6. To mend: that branch leaves out a template under 'private', and
   a class run writes the 25 class files anew. His word (a generator).
-- P86. Cause read from the code on 2026-12-14, not run: a cute class
+- P86. Struck 2026-12-16, by hand, on his word "Fix those five classes": the
+  class statements of the 5, and of a sixth, QCanvasPainterItemRenderer (Qt
+  builds it on QQuickRhiItemRenderer), found by comparing every cute class
+  with every header of Qt (`tmp/keep/eldritch/attached/bases.py`).
+  Not looked at: the 6 Qt builds on a QList (QPolygon, QPolygonF,
+  QItemSelection, QXmlStreamAttributes, QMqttUserProperties, QNdefMessage),
+  which are built on no QList in Python.
+  The six files are kept by hand whole: their headings name no tool, so
+  ClassGenerator gives them back as they are. As it stood:
+  Cause read from the code on 2026-12-14, not run: a cute class
   is built on the cute class of its base in another package only where
   the tree has that package among those its own package needs
   ('ClassGenerator._isMadeBefore', on 'DependencyTree.getNeededParts',
@@ -1822,6 +1833,24 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 09:09, on his word "Fix those five classes": P86
+  struck, by hand: QQmlWebChannel is built on QWebChannel,
+  QWaylandQuickItem and QWaylandQtShellChrome on QQuickItem,
+  QCanvasPainterItem on QQuickRhiItem, QCanvasPainterItemRenderer on
+  QQuickRhiItemRenderer and QCanvasPainterWidget on QRhiWidget. The last
+  two have 'initialize' and 'render' of their own, on rituals their ritual
+  files had. No ritual file changed.
+  `tests/test_ledger_p86_bases.py` (13 tests).
+  Checked on his PC, one core, with the display hidden: QQmlWebChannel as it
+  is; the others on Qt's canvas painter and Wayland compositor, built from
+  Qt's source into `tmp/scratch/canvas_build` and `wayland_build`
+  (`tmp/keep/eldritch/bases/canvas.sh`), with a canvas item of a program
+  drawn on the Null backend; the older canvas tests there, which skip on his
+  Qt; the suite,
+  233 of 233 test files pass (55 skip something), 9m28s;
+  the five example checks. Not checked: another system than Linux, and a
+  canvas widget that draws, which needs a display.
 
 - 2026-12-16, at about 08:35, on his word to go on: QQmlComponentAttached (2
   signals, 4 rituals) and QQmlWebChannelAttached (3 functions, 5 rituals),

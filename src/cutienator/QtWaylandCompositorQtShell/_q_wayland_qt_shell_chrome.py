@@ -3,29 +3,30 @@ QWaylandQtShellChrome binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by dev_tooling.ClassGenerator from the records of
-#  QtWaylandCompositorQtShell/qwaylandqtshellchrome.h, Qt 6.12.0. Changes
-#  made here are lost.
+#  Written first by the dev tooling from the records of
+#  QtWaylandCompositorQtShell/qwaylandqtshellchrome.h, Qt 6.12.0, and kept by
+#  hand, whole, since 2026-12-16: it is built on QQuickItem, of a package
+#  ClassGenerator does not know this one to need. See
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QRect
   from ..QtWaylandCompositor import QWaylandQuickShellSurfaceItem
-  from ..QtQuick import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QQuickItem = WAIT['QQuickItem']
   QRect = WAIT['QRect']
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
 
@@ -34,10 +35,13 @@ else:
 NoneType = type(None)
 
 
-class QWaylandQtShellChrome(CuteMixin, metaclass=MetaCute):
+class QWaylandQtShellChrome(QQuickItem):
   """
   The cute side of Qt's QWaylandQtShellChrome: a plain Python object standing
   in front of one C++ QWaylandQtShellChrome.
+
+  It is built on the cute 'QQuickItem', as Qt's QWaylandQtShellChrome is
+  built on Qt's QQuickItem, and has everything that class has.
 
   What exists
   -----------

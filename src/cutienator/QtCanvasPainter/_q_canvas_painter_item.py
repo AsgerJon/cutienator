@@ -3,18 +3,21 @@ QCanvasPainterItem binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by dev_tooling.ClassGenerator from the records of
-#  QtCanvasPainter/qcanvaspainteritem.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  Written first by the dev tooling from the records of
+#  QtCanvasPainter/qcanvaspainteritem.h, Qt 6.12.0, and kept by hand, whole,
+#  since 2026-12-16: it is built on QQuickRhiItem, of a package
+#  ClassGenerator does not know this one to need. See
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
+from ..QtQuick import QQuickRhiItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -36,10 +39,13 @@ else:
 NoneType = type(None)
 
 
-class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
+class QCanvasPainterItem(QQuickRhiItem):
   """
   The cute side of Qt's QCanvasPainterItem: a plain Python object standing in
   front of one C++ QCanvasPainterItem.
+
+  It is built on the cute 'QQuickRhiItem', as Qt's QCanvasPainterItem is
+  built on Qt's QQuickRhiItem, and has everything that class has.
 
   What exists
   -----------
@@ -350,6 +356,9 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
   def createRenderer(self) -> Optional[QQuickRhiItemRenderer]:
     """
     Calls Qt's 'QQuickRhiItemRenderer *QCanvasPainterItem::createRenderer()'.
+    Qt's own calls 'createItemRenderer', which a class of a program writes.
+    Qt lets no class write this one anew: an object of a class of a program
+    that does is refused, with 'TypeError'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaspainteritem.html#createRenderer
