@@ -131,7 +131,8 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P128 | gap | A class of Python as a type of QML: 'qmlRegisterType(Cls, ...)', 'qmlRegisterSingletonInstance' and their like | about 6 function templates | a unit of its own, by hand; see the entry |
+| P129 | gap | Properties of a class of Python Qt is not told of: those of a class built on another class of Qt than the 13 a type of QML may be built on, as QWidget | about 915 classes of Qt | one more private struct of Qt, his word; see the entry |
+| P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
 | P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
@@ -144,7 +145,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 28 problems (at about 09:56 on
+In all: 94 gaps in 15 rows, and 29 problems (at about 10:47 on
+2026-12-16
+P128 struck, a class of Python as a type of QML; P129 and P130 new, what is
+left beside it; at about 09:56 on
 2026-12-16
 P125 struck, the functions of Qt that belong to no class; P128 new, a class
 of Python as a type of QML; at about 09:35 on
@@ -531,7 +535,8 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   C++ that waits (the cleanup's last group,
   never begun): a meta-type for a Python object so that
   'Signal(object)' carries any; class infos of more than one line;
-  Python properties in Qt's property system; 'ritual_cute_text_new',
+  Python properties in Qt's property system (done 2026-12-16 for 13
+  classes of Qt with P128, the rest is P129); 'ritual_cute_text_new',
   which nothing calls, taken out.
 
 ### E. Waiting for his word
@@ -955,7 +960,47 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
-- P128. Found 2026-12-16, open, older. 'qmlRegisterType' of cutienator takes
+- P130. Found 2026-12-16, open, with P128. What C++ or PySide6 has for QML
+  and cutienator has not: a property of a class of Python that is a list
+  QML adds to ('QQmlListProperty' made by a program, as PySide6's
+  'ListProperty'), so that 'Book { Page {} Page {} }' fills it; the names of
+  a signal's arguments, which QML may use in a handler with no parameters
+  (PySide6's 'Signal(int, arguments=['number'])'; 'onTurned: (number) => ...'
+  works);
+  'qmlRegisterAnonymousType' and 'qmlRegisterInterface'. And reading a QML
+  list out of a QVariant, 'made.property('many').value()', raises TypeError:
+  'QQmlListReference(made, 'many')' reads it.
+- P129. Found 2026-12-16, open, older. A property of a class of Python is one
+  of Qt only where the Cute++ class answers for it in its 'qt_metacall',
+  written by hand in the 13 classes a type of QML may be built on. In a class
+  built on QWidget it is not: 'QPropertyAnimation(dial, b'angle')' and a
+  style sheet's 'qproperty-angle' do not find it, and QML reads 'undefined'.
+  Two roads. (a) The same lines in the other 915 ritual files: a change of
+  RitualGenerator's CuteClassExpert, and a Summon of everything. (b) One
+  object for each class of Python, of the struct QDynamicMetaObjectData, put
+  into 'd_ptr->metaObject', the way QML's own engine does it: one ritual file
+  and no other, all classes at once; but the struct stands in Qt's private
+  header 'qobject_p.h'. Tried outside of `src`
+  (`tmp/keep/eldritch/types/every.cpp`, `every.py`): a QPushButton with a
+  property animated, set by a style sheet and read and written by QML.
+  Recommended: (b). His word, as it is a private part of Qt.
+- P128. Struck 2026-12-16, on his word "Include instruction to make Python
+  classes usable as QML types". 'qmlRegisterType',
+  'qmlRegisterSingletonType', 'qmlRegisterSingletonInstance' and
+  'qmlRegisterUncreatableType' take a class of Python, and
+  'qmlRegisterSingletonType' a function giving a QJSValue. QML
+  makes the objects in memory of its own: the Cute++ class of each of 13
+  classes of Qt can be placed there ('ritual_cute_place_...'), and the class
+  of Python is called around it ('CuteMixin._placeUglySide'). With it
+  'Property' is a property of Qt in a class built on one of the 13, in its
+  extra method list ('cuteAddProperty'), with 'notify', 'constant', 'freset'
+  and the other words of 'Q_PROPERTY': before, QML read 'undefined' and a
+  write went nowhere. The 13: QObject, QTimer, QAbstractItemModel,
+  QAbstractListModel, QAbstractTableModel, QSortFilterProxyModel,
+  QIdentityProxyModel, QQuickItem, QQuickPaintedItem, QQuickRhiItem,
+  QQuickFramebufferObject, QQuickWindow, QCanvasPainterItem. Scripts in
+  `tmp/keep/eldritch/types/`. As it stood:
+  Found 2026-12-16, open, older. 'qmlRegisterType' of cutienator takes
   a file of QML. In C++ it is a template as well, for a class of C++ that QML
   then makes objects of: 'qmlRegisterType<Page>("Own", 1, 0, "Page")'; so are
   'qmlRegisterSingletonType', 'qmlRegisterSingletonInstance',
@@ -1872,6 +1917,20 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 10:47, on his word of 10:02: P128 struck, see its
+  entry; P129 and P130 new.
+  `tests/test_ledger_p128_qml_types.py` (30 tests).
+  Found while writing and mended: Qt keeps another version where a number of
+  it is over 254, and 'qmlRegisterType' refuses it; a slot of a program is no
+  longer called once Python has ended.
+  Checked on his PC, one core, with the display hidden: 22 cases, each in a
+  program of its own, also with freed memory spoiled; 6000 objects made by
+  QML and removed, none left; the Summon of QtCore, QtQml and QtQuick,
+  nothing left out, 32 new rituals, none lost; the suite,
+  236 of 236 test files pass (55 skip something), 7m45s;
+  the five example checks. Not checked: another system than Linux;
+  QCanvasPainterItem, whose library his PC has not: its ritual file compiles.
 
 - 2026-12-16, at about 09:56, on his word "Please write the functions": P125
   struck, see its entry; P128 new.

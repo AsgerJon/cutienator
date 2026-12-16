@@ -218,6 +218,8 @@
     "ritual_map_meta_type_QHash_int_QObject_ptr": ["address"],
     "ritual_map_meta_association_QHash_int_QObject_ptr": ["address"],
     "ritual_map_meta_type_QMap_int_QObject_ptr": ["address"],
-    "ritual_map_meta_association_QMap_int_QObject_ptr": ["address"]
+    "ritual_map_meta_association_QMap_int_QObject_ptr": ["address"],
+    "ritual_cute_placed_size_QObject": ["int", "address"],
+    "ritual_cute_place_QObject": ["address", "address", "address"]
   }
 }

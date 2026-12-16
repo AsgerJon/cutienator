@@ -77,6 +77,8 @@ __all__ = (
     'qjsEngine',
     'qmlRegisterType',
     'qmlRegisterSingletonType',
+    'qmlRegisterSingletonInstance',
+    'qmlRegisterUncreatableType',
     'qmlRegisterTypeNotAvailable',
     'qmlTypeId',
     'qmlProtectModule',
@@ -144,6 +146,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._qjs_engine import qjsEngine
   from ._qml_register_type import qmlRegisterType
   from ._qml_register_singleton_type import qmlRegisterSingletonType
+  from ._qml_register_singleton_instance import (
+      qmlRegisterSingletonInstance)
+  from ._qml_register_uncreatable_type import qmlRegisterUncreatableType
   from ._qml_register_type_not_available import (
       qmlRegisterTypeNotAvailable)
   from ._qml_type_id import qmlTypeId
@@ -218,6 +223,8 @@ else:
       'qjsEngine': '_qjs_engine',
       'qmlRegisterType': '_qml_register_type',
       'qmlRegisterSingletonType': '_qml_register_singleton_type',
+      'qmlRegisterSingletonInstance': '_qml_register_singleton_instance',
+      'qmlRegisterUncreatableType': '_qml_register_uncreatable_type',
       'qmlRegisterTypeNotAvailable': '_qml_register_type_not_available',
       'qmlTypeId': '_qml_type_id',
       'qmlProtectModule': '_qml_protect_module',

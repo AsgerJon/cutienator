@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtCore/qabstractitemmodel.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK19QAbstractTableModel10metaObjectEv": ["address", "address"],
@@ -50,6 +50,8 @@
     ],
     "ritual_own_ZNK19QAbstractTableModel5flagsERK11QModelIndex": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_cute_placed_size_QAbstractTableModel": ["int", "address"],
+    "ritual_cute_place_QAbstractTableModel": ["address", "address", "address"]
   }
 }

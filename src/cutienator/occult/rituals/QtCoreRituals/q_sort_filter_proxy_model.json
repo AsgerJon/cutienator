@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qsortfilterproxymodel.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtCore/qsortfilterproxymodel.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK21QSortFilterProxyModel10metaObjectEv": [
@@ -370,6 +370,8 @@
     ],
     "ritual_drop_QSortFilterProxyModel__QBindable_bool": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_placed_size_QSortFilterProxyModel": ["int", "address"],
+    "ritual_cute_place_QSortFilterProxyModel": ["address", "address", "address"]
   }
 }

@@ -1,6 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qtimer.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qtimer.h, Qt 6.12.0. Edited by hand on 2026-12-16 (the ledger's
+//  P128): the Cute++ class answers for the properties of a class of Python
+//  and for what QML adds to one object, and 'ritual_cute_placed_size_QTimer'
+//  and 'ritual_cute_place_QTimer' added, for a class of Python that is a
+//  type of QML. Kept as it is when RitualGenerator writes the file again.
 #include <QtCore/qglobal.h>
+#include <new>
 #if !defined(QT_NO_QOBJECT)
 #include <QtCore/qtimer.h>
 #include <QtCore/qstring.h>
@@ -191,9 +196,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-16: what QML adds to one object, as the
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QTimer::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QTimer::metaObject();
   }
+  //  The function reading and writing the properties of the list
+  //  (cuteMetaProperty of cute_slot_object), handed over by
+  //  ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
   //  in ASCII) and its function, and hands that function each
@@ -215,6 +230,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-16: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -262,6 +290,42 @@ QString *ritual_ZN6QTimer2trEPKcS1_i(const char *s, const char *c, int n) {
 extern "C" Q_DECL_EXPORT
 QTimer *ritual_ZN6QTimerC1EP7QObject(QObject *parent) {
   return new CuteQTimer(parent);
+}
+
+//  By hand on 2026-12-16 (the ledger's P128): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQTimer final : public CuteQTimer {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQTimer(CuteEnd end)
+      : CuteQTimer(nullptr), cuteEnd(end) {}
+  ~CutePlacedQTimer() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QTimer(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQTimer));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_cute_place_QTimer(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQTimer(
+      reinterpret_cast<CutePlacedQTimer::CuteEnd>(end));
 }
 
 //  QTimer::~QTimer()

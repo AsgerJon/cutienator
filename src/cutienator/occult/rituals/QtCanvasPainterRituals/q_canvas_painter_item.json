@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCanvasPainter/qcanvaspainteritem.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "QtCanvasPainter/qcanvaspainteritem.h, Qt 6.12.0. Edited by hand:",
+    "see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK18QCanvasPainterItem10metaObjectEv": ["address", "address"],
@@ -41,6 +41,8 @@
     "ritual_method_list_QCanvasPainterItem": ["address"],
     "ritual_own_ZN18QCanvasPainterItem5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_cute_placed_size_QCanvasPainterItem": ["int", "address"],
+    "ritual_cute_place_QCanvasPainterItem": ["address", "address", "address"]
   }
 }

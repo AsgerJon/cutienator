@@ -19,6 +19,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 
 from ..occult import Rituals, Ugly
 from ._bytes_like import BytesLike
+from ._property import Property
 from ._slot import Slot
 from ._cute_value import CuteValue
 from ._cute_number import CuteNumber
@@ -1949,8 +1950,8 @@ class Signal(Object):
     if isinstance(given, type) and issubclass(given, CuteNumber):
       return given.__qt_type__
     if not isinstance(given, type):
-      infoSpec = """A signal or slot of a program cannot hand over a
-      '%s'."""
+      infoSpec = """A signal, slot or property of a program cannot hand
+      over a '%s'."""
       raise TypeError(' '.join((infoSpec % (given,)).split()))
     if issubclass(given, (CuteNum, CuteFlags)):
       return 'int'
@@ -1959,9 +1960,10 @@ class Signal(Object):
     qtClass = getattr(given, '__qt_class__', None)
     if isinstance(qtClass, str):
       return qtClass
-    infoSpec = """A signal of a program cannot hand over a '%s' yet. It
-    takes bool, int, float, str, bytes, a list, a dict, an enum or flags
-    of Qt, a QObject of any cute class and a value class of Qt."""
+    infoSpec = """A signal, slot or property of a program cannot hand
+    over a '%s' yet. It takes bool, int, float, str, bytes, a list, a
+    dict, an enum or flags of Qt, a QObject of any cute class and a value
+    class of Qt."""
     raise TypeError(' '.join((infoSpec % given.__name__).split()))
 
   @classmethod
@@ -1999,6 +2001,7 @@ class Signal(Object):
         C++ object: it is no Cute++ object."""
         info = infoSpec % type(cuteObject).__name__
         raise RuntimeError(' '.join(info.split()))
+      Property.settleObject(cuteObject, held[0])
     for name, slotName in connected:
       getattr(cuteObject, name).connect(getattr(cuteObject, slotName))
 
@@ -2014,8 +2017,8 @@ class Signal(Object):
   def settleClass(cls, newClass: type) -> None:
     """
     Makes the extra method list of a class of a program as MetaCute
-    makes the class, when its objects have signals or slots of a
-    program: a QObject of a class Qt does not declare. Where Qt's
+    makes the class, when its objects have signals, slots or properties
+    of a program: a QObject of a class Qt does not declare. Where Qt's
     library does not offer the method list it is built on, as for many
     private classes, the error is kept, and the list is built when the
     first object of the class is made, on the list that object tells Qt
@@ -2025,7 +2028,9 @@ class Signal(Object):
     ------
 
     TypeError
-      A slot has a parameter with no type, or one Qt cannot be told of.
+      A slot has a parameter with no type, or one Qt cannot be told of,
+      or a property does; or Qt cannot tell the changes of a property by
+      the signal it names.
 
     ValueError
       A class info holds what its line cannot; see '_findInfoLines'.
@@ -2043,6 +2048,8 @@ class Signal(Object):
       for form, giving in entries:
         for given in (*form, *(() if giving is None else (giving,))):
           cls._typeNameOf(given)
+    for held in Property.findKnown(newClass).values():
+      cls._typeNameOf(held.getPropertyType(newClass))
     cls._findInfoLines(newClass)
     try:
       cls._findClassList(newClass)
@@ -2100,11 +2107,12 @@ class Signal(Object):
 
   @classmethod
   def _hasEntries(cls, objectClass: type) -> bool:
-    """Says whether the objects of a class have signals, slots or class
-    infos of a program, which its extra method list holds; see 'Slot'
-    and 'ClassInfo'."""
+    """Says whether the objects of a class have signals, slots,
+    properties or class infos of a program, which its extra method list
+    holds; see 'Slot', 'Property' and 'ClassInfo'."""
     return bool(cls._findDeclared(objectClass)
                 or Slot.findForms(objectClass)
+                or Property.findKnown(objectClass)
                 or any(vars(holder).get('__class_info__', None)
                        for holder in objectClass.__mro__))
 
@@ -2123,6 +2131,15 @@ class Signal(Object):
           'QtCore', 'ritual_cute_set_slot_call',
           ctypes.cast(function, ctypes.c_void_p).value)
     return cls.__slot_call_function__
+
+  @classmethod
+  def endCalls(cls) -> None:
+    """Python ends: Qt calls no slot and asks for no property of a
+    program any more. Set to run after everything else of Python's end;
+    see 'CuteMixin._createUglySide'."""
+    for ritualName in ('ritual_cute_set_slot_call',
+                       'ritual_cute_set_property_call'):
+      Rituals.callFrom('QtCore', ritualName, None)
 
   @classmethod
   def _callClassSlot(cls, address: int, meta: int, place: int,
@@ -2301,13 +2318,14 @@ class Signal(Object):
     of a program its objects have, by name and form. The list holds the
     signals its parent's list does not, as their own; a signal a class
     declares again at a name of its parent's hides the parent's. After
-    them it holds the slots its parent's list does not; see 'Slot'.
+    them it holds the slots its parent's list does not, and its own
+    properties; see 'Slot' and 'Property'.
 
     Raises
     ------
 
     TypeError
-      A signal or slot takes a type Qt cannot be told of.
+      A signal, slot or property takes a type Qt cannot be told of.
     """
     held = cls.__class_lists__.get(objectClass, None)
     if isinstance(held, BaseException):
@@ -2323,10 +2341,12 @@ class Signal(Object):
       superMeta = cls._findQtMethodList(objectClass, address)
       indexes, inherited = {}, {}  # type: Dict, Dict
       inheritedSlots = {}  # type: Dict[str, List[Form]]
+      inheritedProperties = {}  # type: Dict[str, Property]
     else:
       superMeta, indexes = cls._findClassList(parent, address)
       inherited = cls._findDeclared(parent)
       inheritedSlots = Slot.findForms(parent)
+      inheritedProperties = Property.findKnown(parent)
     lines, keys = [], []
     for name, signal in declared.items():
       if inherited.get(name, None) is signal:
@@ -2348,10 +2368,18 @@ class Signal(Object):
           line = '%s\t%s' % (line, cls._typeNameOf(giving))
         lines.append(line)
         slotKeys.append((name, form, giving))
+    places = {}  # type: Dict[str, int]
+    for place, (name, _) in enumerate(keys):
+      places.setdefault(name, place)
+    properties = [
+        one for name, one in Property.findKnown(objectClass).items()
+        if inheritedProperties.get(name, None) is not one]
+    lines.extend(one.writeLine(objectClass, places) for one in properties)
     lines.extend(cls._findInfoLines(objectClass))
     meta = Rituals.callFrom(
         'QtCore', 'ritual_cute_class_meta', superMeta,
         objectClass.__name__.encode(), '\n'.join(lines).encode())
+    Property.noteList(objectClass, meta, properties)
     if slotKeys:
       cls._getSlotCallFunction()
     for place, (name, form, giving) in enumerate(slotKeys, len(keys)):

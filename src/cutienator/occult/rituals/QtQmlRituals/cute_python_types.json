@@ -1,0 +1,22 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16: classes of Python as types of QML.",
+    "See the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_set_python_types": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_qml_element_end": ["address"],
+    "ritual_cute_register_python_type": [
+      "int", "address", "int", "address", "int", "int", "chars", "int",
+      "int", "chars", "text"
+    ],
+    "ritual_cute_register_python_singleton": [
+      "int", "address", "int", "address", "chars", "int", "int", "chars"
+    ],
+    "ritual_cute_register_script_singleton": [
+      "int", "int", "chars", "int", "int", "chars"
+    ]
+  }
+}

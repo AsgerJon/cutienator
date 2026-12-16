@@ -21,7 +21,7 @@ from worktoy.mcls import BaseObject
 from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteMixin, CuteSpace
+from cutienator.cute import CuteMixin, CuteSpace, Signal
 from cutienator.occult import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -717,13 +717,15 @@ class TestCuteCuteMixin(BaseTest):
   def test_the_first_qobject_sets_the_end(self) -> None:
     """The first QObject made sets the removals Qt has not got to, to
     run as Python ends, and after them, which is set before, that C++ is
-    left no function of Python; later ones do not again."""
+    left no function of Python and asks for no slot and no property;
+    later ones do not again."""
     self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
     with mock.patch.object(CuteMixin, '__finish_noted__', False), \
         mock.patch('atexit.register') as register:
       first, second = self._made(_Watched), self._made(_Watched)
       self.assertEqual(register.call_args_list, [
-          mock.call(Ugly.endTaken), mock.call(CuteMixin._finishDeletes)])
+          mock.call(Signal.endCalls), mock.call(Ugly.endTaken),
+          mock.call(CuteMixin._finishDeletes)])
       self.assertIs(CuteMixin.__finish_noted__, True)
 
   def test_the_removals_left_as_python_ends(self) -> None:

@@ -276,6 +276,8 @@
       "address", "address", "address", "int"
     ],
     "ritual_cute_quick_window_swap_chain": ["address", "address"],
-    "ritual_cute_quick_window_closing": ["nothing", "address", "address"]
+    "ritual_cute_quick_window_closing": ["nothing", "address", "address"],
+    "ritual_cute_placed_size_QQuickWindow": ["int", "address"],
+    "ritual_cute_place_QQuickWindow": ["address", "address", "address"]
   }
 }

@@ -106,8 +106,10 @@ class TestLedgerP125Functions(BaseTest):
           self.assertTrue(callable(function))
           self.assertFalse(isinstance(function, type))
           self.assertEqual(function.__name__, name)
-          self.assertIn("Calls Qt's '", function.__doc__)
-    self.assertEqual(count, 117)
+          #  The two for a class of Python do what a template of Qt does.
+          self.assertRegex(
+              function.__doc__, "(Calls|Does what) Qt's '")
+    self.assertEqual(count, 119)
 
   def test_each_ritual_is_used(self) -> None:
     """The ritual files and their sigil files name the same rituals, and the

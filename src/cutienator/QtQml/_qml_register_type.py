@@ -13,6 +13,7 @@ from worktoy.mcls import BaseObject
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QUrl
+from ._python_types import PythonTypes
 
 
 class _Function(BaseObject, metaclass=MetaCute):
@@ -35,9 +36,6 @@ class _Function(BaseObject, metaclass=MetaCute):
 
     The module is there for every engine from then on: 'import Own.Things
     1.0' in QML.
-
-    A class of Python is not taken yet: what C++ takes there is a template,
-    for a class of C++.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqml-h.html#qmlRegisterType
@@ -82,9 +80,7 @@ class _Function(BaseObject, metaclass=MetaCute):
       raise ValueError(
           "'qmlRegisterType' takes a whole address, as "
           "'QUrl.fromLocalFile(path)' gives it.")
-    if not qmlName[:1].isupper():
-      raise ValueError('A type of QML begins with a capital letter, not '
-                       'as %r.' % qmlName)
+    PythonTypes.checkName(versionMajor, versionMinor, qmlName)
     number = Rituals.callFrom(
         'QtQml', 'ritual_cute_qml_register_type',
         CuteMixin._valueOf(url), CuteMixin._bytesOf(uri), versionMajor,
@@ -92,6 +88,112 @@ class _Function(BaseObject, metaclass=MetaCute):
     if number < 0:
       raise ValueError('Qt takes no type %r of %r.' % (qmlName, uri))
     return number
+
+  @staticmethod
+  @overload(type, str, int, int, str)
+  def qmlRegisterType(
+      type_: type,
+      uri: str,
+      versionMajor: int,
+      versionMinor: int,
+      qmlName: str,
+  ) -> int:
+    """
+    Does what Qt's 'int qmlRegisterType<T>(const char *uri, int versionMajor,
+    int versionMinor, const char *qmlName)' does for a class of C++: has a
+    class of the program be a type of a module, which QML makes objects of.
+
+        class Page(QObject):
+          titleChanged = Signal()
+
+          def __init__(self, parent: QObject = None) -> None:
+            super().__init__(parent)
+            self._title = ''
+
+          @Property(str, notify=titleChanged)
+          def title(self) -> str:
+            return self._title
+
+          @title.setter
+          def title(self, title: str) -> None:
+            self._title = title
+            self.titleChanged.emit()
+
+        qmlRegisterType(Page, 'Own', 1, 0, 'Page')
+
+    and in QML:
+
+        import Own 1.0
+        Page { title: "x"; onTitleChanged: console.log(title) }
+
+    What to expect
+    --------------
+
+    - QML makes an object by calling the class with nothing, 'Page()', and
+      gives it its parent itself, after '__init__'.
+    - The object is QML's, which removes it. Python has its cute object for
+      as long as the C++ object lives, whether a name of the program holds it
+      or not.
+    - What '__init__' raises is raised where Python was, as at
+      'QQmlComponent.create()'. QML has an object all the same: where the
+      '__init__' of Qt's class had not run yet, one that answers for nothing
+      of the program's.
+    - The class is built on QObject, QTimer, QAbstractItemModel,
+      QAbstractListModel, QAbstractTableModel, QSortFilterProxyModel,
+      QIdentityProxyModel, QQuickItem, QQuickPaintedItem, QQuickRhiItem,
+      QQuickFramebufferObject, QQuickWindow or QCanvasPainterItem, or on
+      another class of the program that is.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqml-h.html#qmlRegisterType
+
+    Parameters
+    ----------
+
+    type_ : type
+      The class.
+
+    uri : str
+      The name of the module, as 'Own.Things'. Passed on as the bytes of the
+      text.
+
+    versionMajor : int
+      The first number of its version. Passed on as it is.
+
+    versionMinor : int
+      The second number of its version. Passed on as it is.
+
+    qmlName : str
+      The name in QML, with a capital letter first. Passed on as the bytes of
+      the text.
+
+    Returns
+    -------
+
+    int
+      The number of the type.
+
+    Raises
+    ------
+
+    TypeException
+      'type_' is not built on QObject.
+
+    TypeError
+      'type_' is Qt's own class.
+
+    NotImplementedError
+      The class is built on another class of Qt.
+
+    MissingImplementation
+      An abstract method of the class is not written.
+
+    ValueError
+      The name begins with no capital letter, so that no QML text could use
+      it, a number of the version is not from 0 to 254, or Qt refuses them.
+    """
+    return PythonTypes.register(
+        type_, uri, versionMajor, versionMinor, qmlName)
 
 
 qmlRegisterType = _Function.qmlRegisterType

@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost."
+    "QtQuick/qquickrhiitem.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZNK13QQuickRhiItem10metaObjectEv": ["address", "address"],
@@ -105,6 +106,8 @@
     ],
     "ritual_own_ZN13QQuickRhiItem16releaseResourcesEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_placed_size_QQuickRhiItem": ["int", "address"],
+    "ritual_cute_place_QQuickRhiItem": ["address", "address", "address"]
   }
 }

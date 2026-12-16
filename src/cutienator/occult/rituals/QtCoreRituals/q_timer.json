@@ -1,7 +1,7 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qtimer.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qtimer.h, Qt 6.12.0. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK6QTimer10metaObjectEv": ["address", "address"],
@@ -61,6 +61,8 @@
     ],
     "ritual_drop_QTimer__QBindable_bool": ["nothing", "address"],
     "ritual_drop_QTimer__QBindable_int": ["nothing", "address"],
-    "ritual_drop_QTimer__QBindable_Qt_TimerType": ["nothing", "address"]
+    "ritual_drop_QTimer__QBindable_Qt_TimerType": ["nothing", "address"],
+    "ritual_cute_placed_size_QTimer": ["int", "address"],
+    "ritual_cute_place_QTimer": ["address", "address", "address"]
   }
 }

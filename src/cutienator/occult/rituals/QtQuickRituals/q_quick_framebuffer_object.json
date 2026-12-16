@@ -74,6 +74,8 @@
     "ritual_take_QQuickFramebufferObject": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QQuickFramebufferObject": ["address"]
+    "ritual_method_list_QQuickFramebufferObject": ["address"],
+    "ritual_cute_placed_size_QQuickFramebufferObject": ["int", "address"],
+    "ritual_cute_place_QQuickFramebufferObject": ["address", "address", "address"]
   }
 }

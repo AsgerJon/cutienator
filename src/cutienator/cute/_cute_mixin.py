@@ -1612,6 +1612,11 @@ class CuteMixin(BaseObject):
   #  What makes the C++ object, noted by the '__init__' that was called
   #  and kept until the first use. None when nothing was noted.
   __creation_call__: Optional[Callable] = None
+  #  For an object QML makes of a class of a program that is a type of
+  #  QML, until its C++ object is there: the address of the memory QML
+  #  reserved for that, and of the function of Qt it calls as it goes. See
+  #  '_placeUglySide'.
+  __placed_at__: Optional[Tuple[int, int]] = None
   #  The bytes the rituals making the C++ object were handed, and the
   #  memory '_memoryOf' made or wrapped for them, kept as long as this
   #  object lives: Qt may keep their address, as a QLatin1String does,
@@ -2059,6 +2064,38 @@ class CuteMixin(BaseObject):
       return 0
     return ran or 0
 
+  @classmethod
+  def _findPlacing(cls) -> Optional[Tuple[str, str]]:
+    """
+    Gives the package and the class of Qt whose C++ object an object of
+    the class has, where a class of a program built on it may be a type of
+    QML, as ('QtQuick', 'QQuickItem'): the nearest cute class there is a
+    ritual 'ritual_cute_place_...' of, which makes a C++ object in memory
+    QML reserved. None for every other class.
+    """
+    for cuteClass in cls.__mro__:
+      if '__qt_class__' in vars(cuteClass):
+        break
+    else:
+      return None
+    partName = cuteClass._getPartName()
+    name = cuteClass.__qt_class__.replace('::', '_')
+    if 'ritual_cute_place_%s' % name in Rituals.getSigils(partName):
+      return partName, name
+    return None
+
+  def _placeUglySide(self) -> int:
+    """
+    Makes the C++ object of an object of a class of a program in the
+    memory QML reserved for it, '__placed_at__', in the place of what the
+    '__init__' of the cute class it called would make, and gives its
+    address. QML gives it its parent.
+    """
+    (memory, end), self.__placed_at__ = self.__placed_at__, None
+    partName, name = self._findPlacing()
+    return Rituals.callFrom(
+        partName, 'ritual_cute_place_%s' % name, memory, end)
+
   def _createUglySide(self, ) -> None:
     """
     Creates the C++ object and the Ugly standing for it, by what the
@@ -2103,8 +2140,9 @@ class CuteMixin(BaseObject):
     borrowedBefore = keepers.get(here, None)
     handedBefore = handedKeepers.get(here, None)
     keepers[here], handedKeepers[here] = borrowed, handed
+    placed = self.__placed_at__ is not None
     try:
-      address = creationCall()
+      address = self._placeUglySide() if placed else creationCall()
     finally:
       Rituals.keepBytesIn(before)
       if borrowedBefore is None:
@@ -2158,6 +2196,7 @@ class CuteMixin(BaseObject):
       if not CuteMixin.__finish_noted__:
         type.__setattr__(CuteMixin, '__finish_noted__', True)
         #  Run in the turned order: the removals first.
+        atexit.register(Signal.endCalls)
         atexit.register(Ugly.endTaken)
         atexit.register(CuteMixin._finishDeletes)
       #  A QObject made with a parent is held by Qt from the start, and
@@ -2166,7 +2205,8 @@ class CuteMixin(BaseObject):
       #  as long as the program runs, as PySide6 keeps it, though no
       #  name of the program holds it: 'QCoreApplication(argv)' alone
       #  makes the one every later 'QCoreApplication.instance()' gives.
-      if ugly.hasParent() or self._isApplication():
+      #  One QML made is QML's, which removes it.
+      if placed or ugly.hasParent() or self._isApplication():
         ugly.keepCuteSide()
       else:
         letting = weakref.finalize(self, CuteMixin._letGoOf, ugly)

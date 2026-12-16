@@ -1,7 +1,8 @@
 //  Written by hand on 2026-11-30: the link from a signal of Qt to a
 //  function of Python, and the signals and slots a class of Python
 //  declares, for 'cute.Signal' and 'cute.Slot' (the slots on
-//  2026-12-03). Kept as it is when the generator runs again.
+//  2026-12-03, the properties of 'cute.Property' on 2026-12-16). Kept as
+//  it is when the generator runs again.
 //
 //  'CuteSlotFunctor' is a functor handed to Qt's public template
 //  'QMetaObject::connect(sender, QMetaMethod signal, context, functor,
@@ -33,8 +34,11 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/private/qmetaobjectbuilder_p.h>
+#include <QtCore/qhash.h>
 #include <array>
+#include <atomic>
 #include <cstddef>
+#include <cstdlib>
 #include <memory>
 #include <utility>
 
@@ -149,30 +153,61 @@ void *ritual_cute_slot_copy(void **args, int i, int typeId) {
   return QMetaType(typeId).create(args[i]);
 }
 
-//  The extra method list of a class of Python: the method list of the
-//  class it is built on, 'superClass', with the signals and slots the
-//  class of Python adds, as Qt's QMetaObjectBuilder makes one: its class
-//  name and one line for each method, its normalized signature after
-//  its code as Qt's SIGNAL and SLOT write it: "2derp(int)" for a
-//  signal, "1onChanged(QString)" for a slot, and for a slot giving a
-//  value the name of its type after a tab, "1volume()\tqlonglong". A
-//  line "c" names a class info, as Q_CLASSINFO does, its value after a
-//  tab: "cD-Bus Interface\torg.example.Player". The signals come first,
-//  as moc orders them: Qt takes the place of a signal among the methods
-//  of its list for its place among the signals. One for each class of
-//  Python, kept as long as the program runs, as moc's are. Its object
-//  hands it to Qt from 'metaObject()' of its Cute++ class, which hands
-//  every call of a method of it to 'cuteMetaInvoke'; see
-//  'ritual_cute_set_class_meta'.
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_cute_class_meta(
-    const QMetaObject *superClass,
-    const char *className,
-    const char *signatures) {
-  //  The lists of numbers a signal or slot of Python takes, which Qt
-  //  knows by name only once they are registered.
-  qRegisterMetaType<QList<qlonglong>>();
-  qRegisterMetaType<QList<double>>();
+//  Adds a property of a class of Python to its extra method list, from
+//  its line, parted at the tabs: "p" and its name, its type, a letter for
+//  each thing that can be said of it, and the signal telling of its
+//  changes: the place of one among the signals of this list, the name of
+//  one of a list this one is built on, or nothing. Such a name is noted
+//  in 'places', and the place of its text used, once it is known there;
+//  Qt then looks the signal up by its name, as it does where moc found
+//  the NOTIFY signal of a property in a base class.
+static void cuteAddProperty(QMetaObjectBuilder &builder,
+                            const QList<QByteArray> &line,
+                            QHash<QByteArray, int> &places) {
+  const QByteArray said = line.value(2);
+  const QByteArray notify = line.value(3);
+  bool isPlace = false;
+  int signal = notify.toInt(&isPlace);
+  if (notify.isEmpty()) {
+    signal = -1;
+  } else if (!isPlace) {
+    //  The text has to be among those of the list: as a class info.
+    builder.addClassInfo("Cute Notify", notify);
+    const int place = places.value(notify, 0);
+    signal = static_cast<int>(IsUnresolvedSignal) | place;
+    places.insert(notify, place);
+  }
+  QMetaPropertyBuilder made =
+      builder.addProperty(line.value(0).mid(1), line.value(1), signal);
+  made.setReadable(said.contains('r'));
+  made.setWritable(said.contains('w'));
+  made.setResettable(said.contains('e'));
+  made.setDesignable(said.contains('d'));
+  made.setScriptable(said.contains('s'));
+  made.setStored(said.contains('t'));
+  made.setUser(said.contains('u'));
+  made.setConstant(said.contains('c'));
+  made.setFinal(said.contains('f'));
+}
+
+//  The place of a text among the texts of a method list, as its
+//  properties name them; 0, its class name, for one that is not there.
+static int cutePlaceOfText(const QMetaObject *meta, const QByteArray &text) {
+  const uint *table = meta->d.stringdata;
+  const char *texts = reinterpret_cast<const char *>(table);
+  const uint count = table[0] / (2 * sizeof(uint));
+  for (uint i = 0; i < count; ++i) {
+    if (QByteArrayView(texts + table[2 * i], table[2 * i + 1]) == text)
+      return static_cast<int>(i);
+  }
+  return 0;
+}
+
+//  Makes the method list 'ritual_cute_class_meta' gives.
+static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
+                                      const char *className,
+                                      const char *signatures,
+                                      QHash<QByteArray, int> &places) {
   QMetaObjectBuilder builder;
   builder.setClassName(QByteArray(className));
   builder.setSuperClass(superClass);
@@ -188,9 +223,63 @@ const QMetaObject *ritual_cute_class_meta(
         slot.setReturnType(tail);
     } else if (head.startsWith('c')) {
       builder.addClassInfo(head.mid(1), tail);
+    } else if (head.startsWith('p')) {
+      cuteAddProperty(builder, line.split('\t'), places);
     }
   }
   return builder.toMetaObject();
+}
+
+//  The extra method list of a class of Python: the method list of the
+//  class it is built on, 'superClass', with the signals and slots the
+//  class of Python adds, as Qt's QMetaObjectBuilder makes one: its class
+//  name and one line for each method, its normalized signature after
+//  its code as Qt's SIGNAL and SLOT write it: "2derp(int)" for a
+//  signal, "1onChanged(QString)" for a slot, and for a slot giving a
+//  value the name of its type after a tab, "1volume()\tqlonglong". A
+//  line "c" names a class info, as Q_CLASSINFO does, its value after a
+//  tab: "cD-Bus Interface\torg.example.Player". A line "p" names a
+//  property; see 'cuteAddProperty'. The signals come first,
+//  as moc orders them: Qt takes the place of a signal among the methods
+//  of its list for its place among the signals. One for each class of
+//  Python, kept as long as the program runs, as moc's are. Its object
+//  hands it to Qt from 'metaObject()' of its Cute++ class, which hands
+//  every call of a method of it to 'cuteMetaInvoke'; see
+//  'ritual_cute_set_class_meta'.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_cute_class_meta(
+    const QMetaObject *superClass,
+    const char *className,
+    const char *signatures) {
+  //  The lists of numbers a signal or slot of Python takes, which Qt
+  //  knows by name only once they are registered.
+  qRegisterMetaType<QList<qlonglong>>();
+  qRegisterMetaType<QList<double>>();
+  QHash<QByteArray, int> places;
+  QMetaObject *meta =
+      cuteMakeClassMeta(superClass, className, signatures, places);
+  if (places.isEmpty())
+    return meta;
+  //  A signal of a list this one is built on is told by the place of its
+  //  name among the texts of this list, known once the list is made: it
+  //  is made again with the places, its texts in the same order.
+  for (auto it = places.begin(); it != places.end(); ++it)
+    it.value() = cutePlaceOfText(meta, it.key());
+  std::free(meta);
+  return cuteMakeClassMeta(superClass, className, signatures, places);
+}
+
+//  Gives the place of the first property of an extra method list whose
+//  signal Qt does not find, or finds with other arguments than none or
+//  the value; -1 where there is none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_unnotified_property(const QMetaObject *meta) {
+  for (int i = meta->propertyOffset(); i < meta->propertyCount(); ++i) {
+    const QMetaProperty property = meta->property(i);
+    if (property.hasNotifySignal() && property.notifySignalIndex() < 0)
+      return i - meta->propertyOffset();
+  }
+  return -1;
 }
 
 //  The function Python gives for a call of a slot of a class of Python:
@@ -202,10 +291,10 @@ const QMetaObject *ritual_cute_class_meta(
 //  method raised. Set once; see 'ritual_cute_set_slot_call'.
 typedef int (*CuteClassSlotCall)(QObject *object, const QMetaObject *meta,
                                  int place, void **args);
-static CuteClassSlotCall cuteClassSlotCall = nullptr;
+static std::atomic<CuteClassSlotCall> cuteClassSlotCall{nullptr};
 
 //  Sets the function Python gives for a call of a slot of a class of
-//  Python.
+//  Python; with none, as Python ends, a slot is not called any more.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_set_slot_call(void *call) {
   cuteClassSlotCall = reinterpret_cast<CuteClassSlotCall>(call);
@@ -226,9 +315,53 @@ static int cuteMetaInvoke(QObject *object, const QMetaObject *meta,
     QMetaObject::activate(object, meta, place, args);
     return -1;
   }
-  if (!cuteClassSlotCall)
+  const CuteClassSlotCall call = cuteClassSlotCall.load();
+  if (!call)
     return place;
-  return cuteClassSlotCall(object, meta, place, args) ? place : -1;
+  return call(object, meta, place, args) ? place : -1;
+}
+
+//  The function Python gives for the properties of a class of Python: the
+//  object, the extra method list the property is in, its place among the
+//  properties of that list, what Qt asks for (0 its value, 1 to set it, 2
+//  to reset it), and Qt's arguments: 'args[0]' the value, to be read or
+//  to be written in place. Set once; see 'ritual_cute_set_property_call'.
+typedef void (*CuteClassPropertyCall)(QObject *object,
+                                      const QMetaObject *meta, int place,
+                                      int asked, void **args);
+static std::atomic<CuteClassPropertyCall> cuteClassPropertyCall{nullptr};
+
+//  Sets the function Python gives for the properties of a class of
+//  Python; with none, as Python ends, Qt reads each as an empty value.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_property_call(void *call) {
+  cuteClassPropertyCall = reinterpret_cast<CuteClassPropertyCall>(call);
+}
+
+//  Reads, sets or resets a property of an extra method list, for the
+//  Cute++ classes that answer for properties: those of the classes a type
+//  of QML may be built on. 'meta' is the list of the class of the object,
+//  'index' the property's among all of them. Gives whether it is one of a
+//  class of Python: every other goes on to Qt.
+static bool cuteMetaProperty(QObject *object, const QMetaObject *meta,
+                             QMetaObject::Call kind, int index,
+                             void **args) {
+  int asked = 0;
+  if (kind == QMetaObject::WriteProperty)
+    asked = 1;
+  else if (kind == QMetaObject::ResetProperty)
+    asked = 2;
+  else if (kind != QMetaObject::ReadProperty)
+    return false;
+  if (index >= meta->propertyCount())
+    return false;
+  while (meta && index < meta->propertyOffset())
+    meta = meta->superClass();
+  if (!meta || meta->d.static_metacall)
+    return false;
+  if (const CuteClassPropertyCall call = cuteClassPropertyCall.load())
+    call(object, meta, index - meta->propertyOffset(), asked, args);
+  return true;
 }
 
 //  Puts what a slot of Python gives where Qt asked for it, 'args[0]',
@@ -287,6 +420,18 @@ bool ritual_cute_set_class_meta(QObject *object, const QMetaObject *meta) {
   void *argv[] = {const_cast<QMetaObject *>(meta),
                   reinterpret_cast<void *>(&cuteMetaInvoke)};
   return object->qt_metacall(QMetaObject::CustomCall, -0x43757465,
+                             argv) == 1;
+}
+
+//  Hands an object the function that answers for the properties of the
+//  list 'ritual_cute_set_class_meta' gave it, the same way (the index is
+//  one less). Gives false for an object whose Cute++ class answers for
+//  none: it is not of a class a type of QML may be built on, or its
+//  target file is older than 2026-12-16.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_set_class_properties(QObject *object) {
+  void *argv[] = {reinterpret_cast<void *>(&cuteMetaProperty)};
+  return object->qt_metacall(QMetaObject::CustomCall, -0x43757466,
                              argv) == 1;
 }
 
