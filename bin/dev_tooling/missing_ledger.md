@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 109 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 8 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 111 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 7 to write, 11 more QQuickWebEngineView hands out, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
@@ -146,7 +146,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 19:02 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 20:29 on
+2026-12-16
+QQuickWebEngineView, the web view of Qt Quick, written under P95 with
+QQuickWebEngineFrame, no count changed; P134 and P135 found and struck, a
+function of Python that takes what a web page answers, and what ended the
+program in the web page of widgets; at about 19:02 on
 2026-12-16
 QQuickWebEngineScriptCollection, the scripts of Qt Quick's web engine,
 written under P95 with 'QQuickWebEngineProfile.userScripts', no count
@@ -914,6 +919,18 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QtWebEngineQuick, the scripts a profile or a view of Qt Quick's web engine
   runs in its pages, with 'QQuickWebEngineProfile.userScripts'. 8 are left
   beside the deferred one.
+  Written 2026-12-16, at about 20:29: QQuickWebEngineView of
+  QtWebEngineQuick, the web view of Qt Quick, with
+  'QQuickWebEngineDownloadRequest.view', and QQuickWebEngineFrame, which it
+  hands out. 7 are left beside the deferred one. The view hands out 11 more
+  that cutienator has not, each coming as the QObject it is:
+  QQuickWebEngineSettings and QQuickWebEngineAction, and, by its signals,
+  QQuickWebEngineAuthenticationDialogRequest,
+  ...JavaScriptDialogRequest, ...ColorDialogRequest, ...FileDialogRequest,
+  ...TooltipRequest, ...TouchSelectionMenuRequest, ...NewWindowRequest (as
+  the QWebEngineNewWindowRequest it is built on), and
+  ...ClientCertificateSelection with ...ClientCertificateOption. A dialog
+  request can be read from Python and not answered until its class is there.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -936,7 +953,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QQmlWebChannelAttached (both written), QQuickCloseEvent (the argument of
   the signal
   'QQuickWindow::closing'; written), QQuickWebEngineView and
-  QQuickWebEngineScriptCollection (written), QTestTable,
+  QQuickWebEngineScriptCollection (both written), QTestTable,
   QWaylandIntegration;
   2 Qt writes as it is built: QVulkanFunctions and
   QVulkanDeviceFunctions, which 'QVulkanInstance.functions' and
@@ -973,6 +990,23 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
+- P135. Found and struck 2026-12-16, by hand, older: five things a program
+  can do with QWebEnginePage and QWebEngineView that ended it, found by
+  trying the same on QQuickWebEngineView. An action or a format of saving
+  whose number has no name, as 'page.action(WebAction.WebActionCount)', is
+  refused with ValueError, and so is a state of the page
+  ('setLifecycleState', where Qt read past the end of its names). A page that
+  is discarded is neither printed nor given to another view: RuntimeError.
+  'QWebEngineView.pageAction(NoWebAction)' gives None, as 'action' of the
+  page does, and 'QWebEngineView.print' refuses None. Left as it is, and said
+  in its docstring: the frame of a discarded page, which nothing tells that
+  it is one, ends the program where it is printed.
+- P134. Found and struck 2026-12-16, by hand, older: 'page.runJavaScript(
+  code, function)' was refused, so a program of widgets could run a script in
+  a web page and not read what it gives. 'runJavaScript' and 'printToPdf' of
+  QWebEnginePage and QWebEngineFrame and 'printToPdf' of QWebEngineView take
+  a function of Python, as Qt's function templates take one of C++, and
+  'printToPdf' takes the name of a file alone, as Qt does.
 - P133. Found 2026-12-16, open, older than the ledger: P125 took the
   functions of no class of five packages and, of the namespaces, those of
   'Qt' alone. Found by what the Qt libraries of his PC export in a namespace
@@ -1971,6 +2005,35 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 20:29, on his word to go on: QQuickWebEngineView, the
+  web view of Qt Quick, an eldritch class of P95, by hand: each of its 29
+  properties, 28 slots, 3 functions and 52 signals, and its 13 enumerating
+  classes, in 60 rituals, with no private header read: a member of an
+  enumerating class goes to C++ as its number beside the name of its type.
+  With it QQuickWebEngineFrame (5 rituals) and
+  'QQuickWebEngineDownloadRequest.view'; P134 and P135, see their entries.
+  A function of Python is called by one of JavaScript made for it
+  ('WebAnswer'), as Qt's functions here take no other.
+  `tests/test_ledger_eldritch_web_view.py` (30 tests),
+  `tests/test_ledger_p134_web_answers.py` (16),
+  `tests/test_ledger_p135_web_refusals.py` (4).
+  Found by the trials, Qt's own, in QML alone too: the view's 'printToPdf'
+  with a function ended the program wherever a printing failed, as of two at
+  once; it is not called any more, see the docstring. A view whose profile
+  was gone ended it at its next use: 'deleteLater' of a profile waits for the
+  views that have it.
+  Checked on his PC, one core, with the display hidden: each function of the
+  view and 51 of its 52 signals (not 'webAuthUxRequested'), with the mouse
+  and with a process of the page that ends; each object it has gone first, with freed memory spoiled; memory over
+  10000 answers; the new tests, six times or more; the Summon of the three
+  packages, nothing left out; the suite,
+  240 of 241 test files pass (55 skip something), 11m11s;
+  the one that did not is of threads, older, and looked for an exception of a
+  thread in 'wait' alone, where 'start' raises it in 59 of 3000 threads; it
+  is mended, and passes 400 of 400 times; the five example checks. Not
+  checked: another system than Linux, a page from the network, a certificate,
+  a passkey, a touch screen.
 
 - 2026-12-16, at about 19:02, on his word to go on:
   QQuickWebEngineScriptCollection (7 functions, a signal, 9 rituals), an

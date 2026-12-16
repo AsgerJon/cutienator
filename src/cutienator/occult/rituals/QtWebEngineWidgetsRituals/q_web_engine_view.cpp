@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineWidgets/qwebengineview.h, Qt 6.12.0. Changes made here are
 //  lost, save ritual_cute_web_engine_view_find_text, written by hand on
-//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-06, and ritual_cute_web_engine_view_print_to_pdf, written by
+//  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWebEngineWidgets/qwebengineview.h>
@@ -19,6 +20,7 @@
 #include <QtWebEngineCore/qwebenginefindtextresult.h>
 #include <cstring>
 #include <memory>
+#include <functional>
 
 //  Only a class built on QWebEngineView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1620,3 +1622,34 @@ void ritual_own_ZN14QWebEngineView9dropEventEP10QDropEvent(
   static_cast<OwnQWebEngineView *>(self)->OwnQWebEngineView::dropEvent(e);
 }
 #endif  // QT_CONFIG(draganddrop)
+
+//  Written by hand on 2026-12-16 (P134), for 'printToPdf' of
+//  QWebEngineView with a function of Python:
+//  the callback is a functor of C++ around two functions of C that Python
+//  hands over. Qt calling a copy of it calls 'call' with 'key' and the
+//  address of the result. Qt keeps the functor until the answer comes, and
+//  Python its function as long: 'drop' is called with 'key' when the last
+//  copy goes; the shared pointer counts the copies.
+template <typename Result>
+static std::function<void (const Result &)> cuteViewCallback(
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return [call, held](const Result &result) { call(held.get(), &result); };
+}
+
+//  void QWebEngineView::printToPdf(const std::function<void (const
+//      QByteArray &)> &resultCallback, const QPageLayout &layout, const
+//      QPageRanges &ranges)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_web_engine_view_print_to_pdf(
+    QWebEngineView *self,
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key,
+    const QPageLayout *layout,
+    const QPageRanges *ranges) {
+  self->printToPdf(
+      cuteViewCallback<QByteArray>(call, drop, key), *layout, *ranges);
+}

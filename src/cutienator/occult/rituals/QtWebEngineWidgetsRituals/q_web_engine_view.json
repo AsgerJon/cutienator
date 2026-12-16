@@ -184,6 +184,10 @@
     ],
     "ritual_own_ZN14QWebEngineView9dropEventEP10QDropEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_cute_web_engine_view_print_to_pdf": [
+      "nothing", "address", "address", "address", "address", "address",
+      "address"
     ]
   }
 }

@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineQuick/qquickwebenginedownloadrequest.h, Qt 6.12.0. Changes
 //  made here are lost.
+//  Edited by hand on 2026-12-16: the ritual of view, at the end of the file.
 #include <QtWebEngineQuick/QtWebEngineQuick>
 #include <QtWebEngineQuick/qquickwebenginedownloadrequest.h>
 #include <QtCore/qstring.h>
@@ -280,4 +281,13 @@ bool ritual_take_QQuickWebEngineDownloadRequest(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QQuickWebEngineDownloadRequest() {
   return &QQuickWebEngineDownloadRequest::staticMetaObject;
+}
+
+//  QQuickWebEngineView *QQuickWebEngineDownloadRequest::view() const, by
+//      hand on 2026-12-16: Qt's public header only names the class, so its
+//      object is handed on by the property, as the QObject it is
+extern "C" Q_DECL_EXPORT
+QObject *ritual_ZNK30QQuickWebEngineDownloadRequest4viewEv(
+    const QQuickWebEngineDownloadRequest *self) {
+  return self->property("view").value<QObject *>();
 }

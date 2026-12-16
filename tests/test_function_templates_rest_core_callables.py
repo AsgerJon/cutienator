@@ -525,8 +525,9 @@ class TestFunctionTemplatesRestCoreCallables(BaseTest):
       raise IndexError(text)
 
     failing = QThread.create(fail, 'raised in the thread')
-    failing.start()
+    #  A thread that is quick raises before 'start' has come back.
     with self.assertRaises(IndexError):
+      failing.start()
       failing.wait(10000)
     self.assertTrue(failing.wait(10000))
     self._remove(failing)

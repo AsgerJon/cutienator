@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_quick_web_frame_remove": ["nothing", "address"],
+    "ritual_cute_quick_web_frame_copy": ["address", "address"],
+    "ritual_cute_quick_web_frame_run_java_script": [
+      "nothing", "address", "text", "unsigned int", "address"
+    ],
+    "ritual_cute_quick_web_frame_print_to_pdf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QQuickWebEngineFrame": ["address"]
+  }
+}

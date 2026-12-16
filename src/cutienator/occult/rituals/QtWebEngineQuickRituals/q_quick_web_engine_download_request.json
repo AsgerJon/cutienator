@@ -23,6 +23,9 @@
     "ritual_take_QQuickWebEngineDownloadRequest": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QQuickWebEngineDownloadRequest": ["address"]
+    "ritual_method_list_QQuickWebEngineDownloadRequest": ["address"],
+    "ritual_ZNK30QQuickWebEngineDownloadRequest4viewEv": [
+      "address", "address"
+    ]
   }
 }

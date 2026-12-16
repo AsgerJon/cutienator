@@ -7,6 +7,9 @@
 //  runJavaScript(script, worldId) and printToPdf with an empty callback,
 //  which run the same, in place of Qt's private runJavaScriptImpl and
 //  printToPdfImpl.
+//  Edited by hand on 2026-12-16: ritual_cute_frame_run_java_script and
+//  ritual_cute_frame_print_to_pdf, at the end of the file, for
+//  runJavaScript and printToPdf with a function of Python.
 #include <QtWebEngineCore/qwebengineframe.h>
 #include <QtWebEngineCore/qtwebenginecoreversion.h>
 #include <functional>
@@ -20,6 +23,9 @@
 #include <QtCore/qlist.h>
 #include <QtCore/QWeakPointer>
 #include <QtWebEngineCore/QtWebEngineCore>
+#include <memory>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qvariant.h>
 
 //  QWebEngineFrame::QWebEngineFrame()
 extern "C" Q_DECL_EXPORT
@@ -306,4 +312,45 @@ QMetaType *ritual_list_meta_type_QWebEngineFrame() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QWebEngineFrame() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QWebEngineFrame>>());
+}
+
+//  Written by hand on 2026-12-16 (P134), for 'runJavaScript' and
+//  'printToPdf' of QWebEngineFrame with a function of Python:
+//  the callback is a functor of C++ around two functions of C that Python
+//  hands over. Qt calling a copy of it calls 'call' with 'key' and the
+//  address of the result. Qt keeps the functor until the answer comes, and
+//  Python its function as long: 'drop' is called with 'key' when the last
+//  copy goes; the shared pointer counts the copies.
+template <typename Result>
+static std::function<void (const Result &)> cuteFrameCallback(
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return [call, held](const Result &result) { call(held.get(), &result); };
+}
+
+//  void QWebEngineFrame::runJavaScript(const QString &script, quint32
+//      worldId, Functor &&resultCallback), Qt's public function template
+extern "C" Q_DECL_EXPORT
+void ritual_cute_frame_run_java_script(
+    QWebEngineFrame *self,
+    const QString *script,
+    quint32 worldId,
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key) {
+  self->runJavaScript(
+      *script, worldId, cuteFrameCallback<QVariant>(call, drop, key));
+}
+
+//  void QWebEngineFrame::printToPdf(Functor &&resultCallback), Qt's public
+//      function template
+extern "C" Q_DECL_EXPORT
+void ritual_cute_frame_print_to_pdf(
+    QWebEngineFrame *self,
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key) {
+  self->printToPdf(cuteFrameCallback<QByteArray>(call, drop, key));
 }

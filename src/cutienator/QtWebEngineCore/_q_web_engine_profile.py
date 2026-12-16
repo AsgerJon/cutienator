@@ -7,8 +7,9 @@ QWebEngineProfile binding of the Qt C++
 #  QtWebEngineCore/qwebengineprofile.h, Qt 6.12.0. Changes made here are
 #  lost, save '_checkCallback', '_keepForQt', 'requestIconForIconURL',
 #  'requestIconForPageURL', 'setCryptoModulePasswordFunction',
-#  'setNotificationPresenter', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setNotificationPresenter', written by hand on 2026-12-06, and
+#  '_keepForResult' and '_checkWorld', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1261,6 +1262,85 @@ class QWebEngineProfile(QObject):
       #  function kept: Qt holds the functor.
       waiting.pop(key, None)
       raise
+
+  @staticmethod
+  def _keepForResult(
+      function: Callable,
+      qtName: str,
+      cls: type,
+      run: Callable,
+  ) -> None:
+    """
+    Hands Qt a function of Python it calls once, with a QVariant or a
+    QByteArray: the callback of 'runJavaScript' and of 'printToPdf' in
+    QWebEnginePage, QWebEngineFrame and QWebEngineView. Written by hand on
+    2026-12-16; see '_checkCallback' and '_keepForQt', which do the work.
+
+    Parameters
+    ----------
+
+    function : Callable
+      What the program gave: called with a copy of the result, Python's own.
+
+    qtName : str
+      Qt's function, for the message, as 'QWebEnginePage::printToPdf'.
+
+    cls : type
+      QVariant or QByteArray, the class of the result.
+
+    run : Callable
+      Calls the ritual with the three numbers '_keepForQt' gives it.
+
+    Raises
+    ------
+
+    TypeException
+      'function' cannot be called.
+
+    TypeError
+      'function' cannot be called with one argument. Nothing reaches C++
+      then.
+    """
+    import ctypes
+    from ..QtCore import QVariant
+    QWebEngineProfile._checkCallback(function, 'resultCallback', 1, qtName)
+    if cls is QVariant:
+      copying = 'ritual_ZN8QVariantC1ERKS_'
+    else:
+      copying = 'ritual_ZN10QByteArrayC1ERKS_'
+
+    def handed(result: int) -> None:
+      """Hands the callback a copy of the result Qt hands the functor."""
+      function(cls._cuteOwning(Rituals.callFrom('QtCore', copying, result)))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (None, ctypes.c_void_p), run)
+
+  @staticmethod
+  def _checkWorld(worldId: int) -> None:
+    """
+    Refuses a number of a world of scripts C++ has no room for, before a
+    function of Python is kept for a script that never runs. Written by hand
+    on 2026-12-16, for 'runJavaScript' of QWebEnginePage and
+    QWebEngineFrame.
+
+    Parameters
+    ----------
+
+    worldId : int
+      What the program gave.
+
+    Raises
+    ------
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+    """
+    if not 0 <= worldId < 2 ** 32:
+      infoSpec = """The number of a world of scripts is from 0 to %d, and
+      %d is not."""
+      info = infoSpec % (2 ** 32 - 1, worldId)
+      raise OverflowError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

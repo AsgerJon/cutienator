@@ -6,10 +6,11 @@ QWebEngineView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineWidgets/qwebengineview.h, Qt 6.12.0. Changes made here are
 #  lost, save 'findText', written by hand on 2026-12-06, and 'forPage',
-#  written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'printToPdf', 'pageAction', 'setPage' and 'print', written by hand on
+#  2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..QtWidgets import QWidget
 from ..QtWebEngineCore import QWebEnginePage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Callable, Never, Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QSize, QUrl
   from ..QtGui import QAction, QCloseEvent, QContextMenuEvent
@@ -95,10 +96,6 @@ class QWebEngineView(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineView::~QWebEngineView()': the destructor: Python never
     removes a C++ QWebEngineView.
-  - Qt's 'void QWebEngineView::printToPdf(const std::function<void (const
-    QByteArray &)> &resultCallback, const QPageLayout &layout, const
-    QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -123,7 +120,8 @@ class QWebEngineView(QWidget):
     any function of Python, called with the result, a
     QWebEngineFindTextResult, as 'view.findText("cute",
     QWebEnginePage.FindFlags(), lambda result: ...)', and Python holds it as
-    long as Qt keeps it.
+    long as Qt keeps it. So does 'printToPdf', which hands a QByteArray to
+    it: 'view.printToPdf(lambda pdf: ...)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,7 +418,18 @@ class QWebEngineView(QWidget):
     Optional[QAction]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      'WebActionCount', or a number with no name there: Qt ended the
+      program.
     """
+    QWebEnginePage._checkNamed(action, QWebEnginePage.WebActionCount)
+    if action is QWebEnginePage.NoWebAction:
+      #  What 'QWebEnginePage.action' answers; Qt ended the program here.
+      return None
     #  QAction *QWebEngineView::pageAction(QWebEnginePage::WebAction action)
     #      const
     address = self.uglySide.call(
@@ -519,7 +528,16 @@ class QWebEngineView(QWidget):
     page : Optional[QWebEnginePage]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The page is discarded; see 'QWebEnginePage.setLifecycleState'. Qt
+      ended the program.
     """
+    if page is not None:
+      page._refuseDiscarded('shown by another view')
     #  void QWebEngineView::setPage(QWebEnginePage *page)
     self.uglySide.call(
         'ritual_ZN14QWebEngineView7setPageEP14QWebEnginePage',
@@ -844,12 +862,13 @@ class QWebEngineView(QWidget):
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
+  @overload(str)
   @overload(str, QPageLayout)
   @overload(str, QPageLayout, QPageRanges)
   def printToPdf(
       self,
       filePath: str,
-      layout: QPageLayout,
+      layout: Optional[QPageLayout] = None,
       ranges: Optional[QPageRanges] = None,
   ) -> None:
     """
@@ -864,17 +883,28 @@ class QWebEngineView(QWidget):
     filePath : str
       Passed on as it is: a QString is made of it for the call.
 
-    layout : QPageLayout
+    layout : Optional[QPageLayout]
       Passed on as a value: Qt reads the C++ QPageLayout, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: it is then A4, upright, with
+      no margins.
 
     ranges : Optional[QPageRanges]
       Passed on as a value: Qt reads the C++ QPageRanges, which stays
       Python's own. May be left out, as in Qt: a new 'QPageRanges()' is then
       passed on.
+
+    Raises
+    ------
+
+    RuntimeError
+      The page is discarded; see 'QWebEnginePage.setLifecycleState'. Qt
+      ended the program.
     """
+    self.page()._refuseDiscarded()
     #  void QWebEngineView::printToPdf(const QString &filePath, const
     #      QPageLayout &layout, const QPageRanges &ranges)
+    if layout is None:
+      layout = QWebEnginePage._paperOfQt()
     if ranges is None:
       from ..QtGui import QPageRanges
       ranges = QPageRanges()
@@ -884,9 +914,80 @@ class QWebEngineView(QWidget):
         filePath, self._valueOf(layout), self._valueOf(ranges),
     )
 
+  @overload(Callable)
+  @overload(Callable, QPageLayout)
+  @overload(Callable, QPageLayout, QPageRanges)
+  def printToPdf(
+      self,
+      resultCallback: Callable,
+      layout: Optional[QPageLayout] = None,
+      ranges: Optional[QPageRanges] = None,
+  ) -> None:
+    """
+    Prints the page as a PDF document and hands its bytes to a function of
+    Python, as Qt's 'void QWebEngineView::printToPdf(const
+    std::function<void (const QByteArray &)> &resultCallback, const
+    QPageLayout &layout, const QPageRanges &ranges)' does with a function of
+    C++: 'view.printToPdf(lambda pdf: print(pdf.size()))'. Written by hand
+    on 2026-12-16, on the hand ritual
+    'ritual_cute_web_engine_view_print_to_pdf'.
+
+    Qt returns at once, and calls the function when the document is made,
+    with a QByteArray of Python's own: empty where the printing failed, as
+    with a layout that is not valid, or while another printing of the page
+    still runs. A view that goes before it is made calls no function.
+    Python holds the function until Qt lets go of it, after that call. What
+    it raises is kept by 'Rituals.keepException' and raised where Python
+    was. None is refused: nothing would have the document.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineview.html#printToPdf-1
+
+    Parameters
+    ----------
+
+    resultCallback : Callable
+      Called with a QByteArray.
+
+    layout : Optional[QPageLayout]
+      Passed on as a value: Qt reads the C++ QPageLayout, which stays
+      Python's own. May be left out, as in Qt: it is then A4, upright, with
+      no margins.
+
+    ranges : Optional[QPageRanges]
+      Passed on as a value: Qt reads the C++ QPageRanges, which stays
+      Python's own. May be left out, as in Qt: a new 'QPageRanges()' is then
+      passed on, which is every page.
+
+    Raises
+    ------
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+
+    RuntimeError
+      The page is discarded; see 'QWebEnginePage.setLifecycleState'. Qt
+      ended the program.
+    """
+    from ..QtCore import QByteArray
+    from ..QtGui import QPageRanges
+    from ..QtWebEngineCore import QWebEngineProfile
+    self.page()._refuseDiscarded()
+    if layout is None:
+      layout = QWebEnginePage._paperOfQt()
+    if ranges is None:
+      ranges = QPageRanges()
+    address = self._valueOf(self)
+    paper, pages = self._valueOf(layout), self._valueOf(ranges)
+    QWebEngineProfile._keepForResult(
+        resultCallback, 'QWebEngineView::printToPdf', QByteArray,
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineWidgets', 'ritual_cute_web_engine_view_print_to_pdf',
+            address, call, drop, key, paper, pages))
+
   @overload(QPrinter)
-  @overload(NoneType)
-  def print(self, printer: Optional[QPrinter]) -> None:
+  def print(self, printer: QPrinter) -> None:
     """
     Calls Qt's 'void QWebEngineView::print(QPrinter *printer)'.
 
@@ -895,10 +996,18 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    printer : Optional[QPrinter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    printer : QPrinter
+      Passed on as the address of its C++ object. None is refused: Qt ended
+      the program.
+
+    Raises
+    ------
+
+    RuntimeError
+      The page is discarded; see 'QWebEnginePage.setLifecycleState'. Qt
+      ended the program.
     """
+    self.page()._refuseDiscarded()
     #  void QWebEngineView::print(QPrinter *printer)
     self.uglySide.call(
         'ritual_ZN14QWebEngineView5printEP8QPrinter',

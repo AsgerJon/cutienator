@@ -21,8 +21,10 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QQuickWebEngineDownloadRequest',
+    'QQuickWebEngineFrame',
     'QQuickWebEngineProfile',
     'QQuickWebEngineScriptCollection',
+    'QQuickWebEngineView',
     'initialize',
 )
 
@@ -32,9 +34,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._initialize_function import initialize
   from ._q_quick_web_engine_download_request import (
       QQuickWebEngineDownloadRequest)
+  from ._q_quick_web_engine_frame import QQuickWebEngineFrame
   from ._q_quick_web_engine_profile import QQuickWebEngineProfile
   from ._q_quick_web_engine_script_collection import (
       QQuickWebEngineScriptCollection)
+  from ._q_quick_web_engine_view import QQuickWebEngineView
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -44,9 +48,11 @@ else:
   __class_files__ = {
       'QQuickWebEngineDownloadRequest':
           '_q_quick_web_engine_download_request',
+      'QQuickWebEngineFrame': '_q_quick_web_engine_frame',
       'QQuickWebEngineProfile': '_q_quick_web_engine_profile',
       'QQuickWebEngineScriptCollection':
           '_q_quick_web_engine_script_collection',
+      'QQuickWebEngineView': '_q_quick_web_engine_view',
       'initialize': '_initialize_function',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for

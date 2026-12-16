@@ -1,0 +1,119 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_quick_web_view_url": ["address", "address"],
+    "ritual_cute_quick_web_view_icon": ["address", "address"],
+    "ritual_cute_quick_web_view_is_loading": ["bool", "address"],
+    "ritual_cute_quick_web_view_load_progress": ["int", "address"],
+    "ritual_cute_quick_web_view_title": ["text", "address"],
+    "ritual_cute_quick_web_view_can_go_back": ["bool", "address"],
+    "ritual_cute_quick_web_view_can_go_forward": ["bool", "address"],
+    "ritual_cute_quick_web_view_is_full_screen": ["bool", "address"],
+    "ritual_cute_quick_web_view_zoom_factor": ["double", "address"],
+    "ritual_cute_quick_web_view_profile": ["address", "address"],
+    "ritual_cute_quick_web_view_settings": ["address", "address"],
+    "ritual_cute_quick_web_view_history": ["address", "address"],
+    "ritual_cute_quick_web_view_web_channel": ["address", "address"],
+    "ritual_cute_quick_web_view_user_scripts": ["address", "address"],
+    "ritual_cute_quick_web_view_active_focus_on_press": ["bool", "address"],
+    "ritual_cute_quick_web_view_background_color": ["address", "address"],
+    "ritual_cute_quick_web_view_contents_size": ["address", "address"],
+    "ritual_cute_quick_web_view_scroll_position": ["address", "address"],
+    "ritual_cute_quick_web_view_is_audio_muted": ["bool", "address"],
+    "ritual_cute_quick_web_view_recently_audible": ["bool", "address"],
+    "ritual_cute_quick_web_view_web_channel_world": [
+      "unsigned int", "address"
+    ],
+    "ritual_cute_quick_web_view_inspected_view": ["address", "address"],
+    "ritual_cute_quick_web_view_dev_tools_view": ["address", "address"],
+    "ritual_cute_quick_web_view_dev_tools_id": ["text", "address"],
+    "ritual_cute_quick_web_view_lifecycle_state": ["int", "address"],
+    "ritual_cute_quick_web_view_recommended_state": ["int", "address"],
+    "ritual_cute_quick_web_view_render_process_pid": [
+      "long long", "address"
+    ],
+    "ritual_cute_quick_web_view_touch_handle_delegate": [
+      "address", "address"
+    ],
+    "ritual_cute_quick_web_view_main_frame": ["address", "address"],
+    "ritual_cute_quick_web_view_set_url": ["nothing", "address", "address"],
+    "ritual_cute_quick_web_view_set_zoom_factor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_quick_web_view_set_background_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_web_view_set_audio_muted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_quick_web_view_set_web_channel_world": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_quick_web_view_set_lifecycle_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN19QQuickWebEngineView10setProfileEP22QQuickWebEngineProfile": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickWebEngineView13setWebChannelEP14QQmlWebChannel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickWebEngineView16setInspectedViewEPS_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickWebEngineView15setDevToolsViewEPS_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickWebEngineView22setTouchHandleDelegateEP13QQmlComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_web_view_run_java_script": [
+      "nothing", "address", "text", "unsigned int", "address"
+    ],
+    "ritual_cute_quick_web_view_load_html": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_cute_quick_web_view_go_back": ["nothing", "address"],
+    "ritual_cute_quick_web_view_go_forward": ["nothing", "address"],
+    "ritual_cute_quick_web_view_reload": ["nothing", "address"],
+    "ritual_cute_quick_web_view_reload_and_bypass_cache": [
+      "nothing", "address"
+    ],
+    "ritual_cute_quick_web_view_stop": ["nothing", "address"],
+    "ritual_cute_quick_web_view_full_screen_cancelled": [
+      "nothing", "address"
+    ],
+    "ritual_cute_quick_web_view_go_back_or_forward": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_quick_web_view_set_active_focus_on_press": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_quick_web_view_find_text": [
+      "nothing", "address", "text", "int", "address"
+    ],
+    "ritual_cute_quick_web_view_grant_feature_permission": [
+      "nothing", "address", "address", "int", "bool"
+    ],
+    "ritual_cute_quick_web_view_trigger_web_action": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_quick_web_view_print_to_pdf": [
+      "nothing", "address", "text", "int", "int"
+    ],
+    "ritual_cute_quick_web_view_replace_misspelled_word": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_quick_web_view_save": ["nothing", "address", "text", "int"],
+    "ritual_cute_quick_web_view_action": ["address", "address", "int"],
+    "ritual_cute_quick_web_view_accept_as_new_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_web_view_find_frame_by_name": [
+      "address", "address", "text"
+    ],
+    "ritual_cute_quick_web_profile_spare": ["nothing", "address"]
+  }
+}

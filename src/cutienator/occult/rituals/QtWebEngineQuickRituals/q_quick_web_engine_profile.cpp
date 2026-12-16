@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineQuick/qquickwebengineprofile.h, Qt 6.12.0. Changes made here
 //  are lost.
+//  Edited by hand on 2026-12-16: the two rituals that make a profile call
+//  cuteSpareWebProfile of q_quick_web_engine_view.cpp, so that a profile
+//  stays while a view has it.
 #include <QtWebEngineQuick/QtWebEngineQuick>
 #include <QtWebEngineQuick/qquickwebengineprofile.h>
 #include <QtCore/qstring.h>
@@ -35,6 +38,11 @@ typedef void (*CuteQQuickWebEngineProfileCall5)(const void *, const QMetaMethod 
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickWebEngineProfileCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Has a profile stay while a view has it, where it is asked to go by
+//  'deleteLater'; written by hand in q_quick_web_engine_view.cpp on
+//  2026-12-16, as are the two rituals below that call it.
+void cuteSpareWebProfile(QObject *profile);
+
 class CuteQQuickWebEngineProfile : public QQuickWebEngineProfile {
 public:
   using QQuickWebEngineProfile::QQuickWebEngineProfile;
@@ -265,7 +273,9 @@ QString *ritual_ZN22QQuickWebEngineProfile2trEPKcS1_i(
 extern "C" Q_DECL_EXPORT
 QQuickWebEngineProfile *ritual_ZN22QQuickWebEngineProfileC1EP7QObject(
     QObject *parent) {
-  return new CuteQQuickWebEngineProfile(parent);
+  QQuickWebEngineProfile *made = new CuteQQuickWebEngineProfile(parent);
+  cuteSpareWebProfile(made);
+  return made;
 }
 
 //  QQuickWebEngineProfile::QQuickWebEngineProfile(const QString
@@ -274,7 +284,10 @@ extern "C" Q_DECL_EXPORT
 QQuickWebEngineProfile *ritual_ZN22QQuickWebEngineProfileC1ERK7QStringP7QObject(
     const QString *storageName,
     QObject *parent) {
-  return new CuteQQuickWebEngineProfile(*storageName, parent);
+  QQuickWebEngineProfile *made =
+      new CuteQQuickWebEngineProfile(*storageName, parent);
+  cuteSpareWebProfile(made);
+  return made;
 }
 
 //  QQuickWebEngineProfile::~QQuickWebEngineProfile()

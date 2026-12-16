@@ -8,7 +8,9 @@
 //  Qt's public functions alone.
 //  Edited by hand on 2026-12-06: ritual_cute_page_find_text,
 //  ritual_cute_page_to_html and ritual_cute_page_to_plain_text, for
-//  QWebEnginePage.findText, toHtml and toPlainText.
+//  QWebEnginePage.findText, toHtml and toPlainText; and on 2026-12-16
+//  ritual_cute_page_run_java_script and ritual_cute_page_print_to_pdf, at
+//  the end of the file, for runJavaScript and printToPdf with a function.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineCore/qwebenginepage.h>
 #include <QtCore/qstring.h>
@@ -44,6 +46,7 @@
 #include <utility>
 #include <QtWebEngineCore/QWebEngineFrame>
 #include <QtCore/QAnyStringView>
+#include <QtCore/qvariant.h>
 
 //  Only a class built on QWebEnginePage may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1642,3 +1645,47 @@ void ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges(
 }
 #endif  // QT_DEPRECATED_SINCE(6, 12)
 
+//  Written by hand on 2026-12-16 (P134), for 'runJavaScript' and
+//  'printToPdf' of QWebEnginePage with a function of Python:
+//  the callback is a functor of C++ around two functions of C that Python
+//  hands over. Qt calling a copy of it calls 'call' with 'key' and the
+//  address of the result. Qt keeps the functor until the answer comes, and
+//  Python its function as long: 'drop' is called with 'key' when the last
+//  copy goes; the shared pointer counts the copies.
+template <typename Result>
+static std::function<void (const Result &)> cutePageCallback(
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return [call, held](const Result &result) { call(held.get(), &result); };
+}
+
+//  void QWebEnginePage::runJavaScript(const QString &script, quint32
+//      worldId, Functor &&resultCallback), Qt's public function template
+extern "C" Q_DECL_EXPORT
+void ritual_cute_page_run_java_script(
+    QWebEnginePage *self,
+    const QString *script,
+    quint32 worldId,
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key) {
+  self->runJavaScript(
+      *script, worldId, cutePageCallback<QVariant>(call, drop, key));
+}
+
+//  void QWebEnginePage::printToPdf(Functor &&resultCallback, const
+//      QPageLayout &layout, const QPageRanges &ranges), Qt's public function
+//      template
+extern "C" Q_DECL_EXPORT
+void ritual_cute_page_print_to_pdf(
+    QWebEnginePage *self,
+    void (*call)(void *, const void *),
+    void (*drop)(void *),
+    void *key,
+    const QPageLayout *layout,
+    const QPageRanges *ranges) {
+  self->printToPdf(
+      cutePageCallback<QByteArray>(call, drop, key), *layout, *ranges);
+}

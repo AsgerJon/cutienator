@@ -324,6 +324,14 @@
     ],
     "ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_page_run_java_script": [
+      "nothing", "address", "text", "unsigned int", "address", "address",
+      "address"
+    ],
+    "ritual_cute_page_print_to_pdf": [
+      "nothing", "address", "address", "address", "address", "address",
+      "address"
     ]
   }
 }

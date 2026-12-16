@@ -53,6 +53,13 @@
     "ritual_meta_type_QWebEngineFrame": ["address"],
     "ritual_method_list_QWebEngineFrame": ["address"],
     "ritual_list_meta_type_QWebEngineFrame": ["address"],
-    "ritual_list_meta_sequence_QWebEngineFrame": ["address"]
+    "ritual_list_meta_sequence_QWebEngineFrame": ["address"],
+    "ritual_cute_frame_run_java_script": [
+      "nothing", "address", "text", "unsigned int", "address", "address",
+      "address"
+    ],
+    "ritual_cute_frame_print_to_pdf": [
+      "nothing", "address", "address", "address", "address"
+    ]
   }
 }

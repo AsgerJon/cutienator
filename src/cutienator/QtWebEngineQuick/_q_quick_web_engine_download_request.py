@@ -5,7 +5,8 @@ QQuickWebEngineDownloadRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineQuick/qquickwebenginedownloadrequest.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'view', written by hand on 2026-12-16 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,6 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from . import QQuickWebEngineView
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,9 +42,9 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   -----------
 
   Every function of Qt's QQuickWebEngineDownloadRequest that has a ritual and
-  that Python can call so far, 2 names in all: 'metaObject', 'tr'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'view'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +59,7 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   What has no ritual
   ------------------
 
-  6 of the 11 functions Qt declares: 4 not a gap; 2 forbidden.
+  5 of the 11 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -185,6 +187,26 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def view(self) -> Optional[QQuickWebEngineView]:
+    """
+    Calls Qt's 'QQuickWebEngineView *QQuickWebEngineDownloadRequest::view()
+    const': the view whose page the download was asked for in. Written by
+    hand on 2026-12-16: QQuickWebEngineView is an eldritch class, which Qt
+    hands out here.
+
+    Returns
+    -------
+
+    Optional[QQuickWebEngineView]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object, as where the view is gone.
+    """
+    #  QQuickWebEngineView *QQuickWebEngineDownloadRequest::view() const
+    address = self.uglySide.call(
+        'ritual_ZNK30QQuickWebEngineDownloadRequest4viewEv')
+    from . import QQuickWebEngineView
+    return QQuickWebEngineView._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

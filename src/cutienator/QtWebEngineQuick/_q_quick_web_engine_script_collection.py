@@ -40,9 +40,8 @@ class QQuickWebEngineScriptCollection(QObject):
   is built on Qt's QObject, and has everything that class has.
 
   An eldritch class: a program cannot make one by its name. Qt makes them,
-  and 'QQuickWebEngineProfile.userScripts' hands them out. A 'WebEngineView'
-  of QML has one of its own, for its pages alone, in its property
-  'userScripts'.
+  and 'QQuickWebEngineProfile.userScripts' hands them out. A view has one of
+  its own, for its pages alone: 'QQuickWebEngineView.userScripts'.
 
   Qt's own words, for QML:
   https://doc.qt.io/qt-6/qml-qtwebengine-webenginescriptcollection.html

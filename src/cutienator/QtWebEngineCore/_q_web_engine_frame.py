@@ -4,9 +4,12 @@ QWebEngineFrame binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebEngineCore/qwebengineframe.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebEngineCore/qwebengineframe.h, Qt 6.12.0. Changes made here are lost,
+#  save 'runJavaScript' and 'printToPdf', written by hand on 2026-12-16 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,6 +20,8 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QSizeF, QUrl
   from ..QtQml import QJSValue
 else:
@@ -24,6 +29,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJSValue = WAIT['QJSValue']
+
+#  The class of None, for a signature that takes None in the place of a
+#  function.
+NoneType = type(None)
 
 
 class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
@@ -62,7 +71,7 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  9 of the 32 functions Qt declares: 6 not a gap; 3 a template.
+  6 of the 32 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -455,12 +464,108 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
         script, worldId, self._valueOf(callback),
     )
 
+  @overload(str, Callable)
+  @overload(str, NoneType)
+  def runJavaScript(
+      self,
+      script: str,
+      callback: Optional[Callable],
+  ) -> None:
+    """
+    Runs a script in the frame and hands its result to a function of Python,
+    as Qt's template 'void QWebEngineFrame::runJavaScript(const QString
+    &script, Functor &&callback)' does with a function of C++:
+    'frame.runJavaScript("document.title", lambda result:
+    print(result.value()))'. The script runs in the world of the number 0,
+    that of the page itself; see the form with 'worldId'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineframe.html#runJavaScript
+
+    Parameters
+    ----------
+
+    script : str
+      Passed on as it is: a QString is made of it for the call.
+
+    callback : Optional[Callable]
+      Called with the result, a QVariant; see the form with 'worldId'.
+      None, as left out: the script runs, and nothing has its result.
+    """
+    self.runJavaScript(script, 0, callback)
+
+  @overload(str, int, Callable)
+  @overload(str, int, NoneType)
+  def runJavaScript(
+      self,
+      script: str,
+      worldId: int,
+      callback: Optional[Callable],
+  ) -> None:
+    """
+    Runs a script in one world of the frame and hands its result to a
+    function of Python, as Qt's template 'void
+    QWebEngineFrame::runJavaScript(const QString &script, quint32 worldId,
+    Functor &&callback)' does with a function of C++. Written by hand
+    on 2026-12-16, on the hand ritual 'ritual_cute_frame_run_java_script'.
+
+    Qt returns at once, and calls the function once the script has run,
+    with Python's own copy of the result, a QVariant: 'result.value()' is
+    the number, the text, the list or the dict the script ends with, and
+    None for nothing, as where it raised. Python holds the function until Qt
+    lets go of it, after that call. What it raises is kept by
+    'Rituals.keepException' and raised where Python was. A frame the page no
+    longer has runs nothing, and the function is called with an invalid
+    QVariant: 'result.isValid()' is False. A frame with no page, as
+    'QWebEngineFrame()', lets go of the function and does not call it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineframe.html#runJavaScript-2
+
+    Parameters
+    ----------
+
+    script : str
+      Passed on as it is: a QString is made of it for the call.
+
+    worldId : int
+      Passed on as it is: the world of scripts this one runs in, as a member
+      of QWebEngineScript.ScriptWorldId.
+
+    callback : Optional[Callable]
+      Called with a QVariant. None: the script runs, and nothing has its
+      result.
+
+    Raises
+    ------
+
+    TypeError
+      'callback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+    """
+    from ..QtCore import QVariant
+    from . import QWebEngineProfile
+    if callback is None:
+      self.runJavaScript(script, worldId)
+      return
+    QWebEngineProfile._checkWorld(worldId)
+    address = self._valueOf(self)
+    QWebEngineProfile._keepForResult(
+        callback, 'QWebEngineFrame::runJavaScript', QVariant,
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', 'ritual_cute_frame_run_java_script', address,
+            script, worldId, call, drop, key))
+
   @overload(str)
   def printToPdf(self, filePath: str) -> None:
     """
     Calls Qt's 'void QWebEngineFrame::printToPdf(const QString &filePath)'.
 
-    Qt's own words: https://doc.qt.io/qt-6/qwebengineframe.html#printToPdf
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineframe.html#printToPdf-1
 
     Parameters
     ----------
@@ -502,6 +607,55 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QWebEngineFrame10printToPdfERK8QJSValue',
         self._valueOf(callback),
     )
+
+  @overload(Callable)
+  def printToPdf(self, resultCallback: Callable) -> None:
+    """
+    Prints the frame as a PDF document and hands its bytes to a function of
+    Python, as Qt's template 'void QWebEngineFrame::printToPdf(Functor
+    &&resultCallback)' does with a function of C++. Written by hand on
+    2026-12-16, on the hand ritual 'ritual_cute_frame_print_to_pdf'.
+
+    Qt returns at once, and calls the function when the document is made,
+    with a QByteArray of Python's own: empty where the printing failed, as
+    while another printing of the page still runs. A frame that is not valid
+    has no document: the function is called with an empty one, at once. The
+    frame of a page that is discarded must not be printed: Qt ends the
+    program, and nothing tells a frame that; QWebEnginePage refuses it.
+    Python holds the function until Qt lets go of it, after that call. What
+    it raises is kept by 'Rituals.keepException' and raised where Python
+    was. None is refused: nothing would have the document.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineframe.html#printToPdf
+
+    Parameters
+    ----------
+
+    resultCallback : Callable
+      Called with a QByteArray.
+
+    Raises
+    ------
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+    """
+    from ..QtCore import QByteArray
+    from . import QWebEngineProfile
+    if not self.isValid():
+      #  Qt would keep the function of a frame with no page for good.
+      QWebEngineProfile._checkCallback(
+          resultCallback, 'resultCallback', 1, 'QWebEngineFrame::printToPdf')
+      resultCallback(QByteArray())
+      return
+    address = self._valueOf(self)
+    QWebEngineProfile._keepForResult(
+        resultCallback, 'QWebEngineFrame::printToPdf', QByteArray,
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', 'ritual_cute_frame_print_to_pdf', address,
+            call, drop, key))
 
 
 #  Qt's 'QList<QWebEngineFrame>': the list of QWebEngineFrame, which
