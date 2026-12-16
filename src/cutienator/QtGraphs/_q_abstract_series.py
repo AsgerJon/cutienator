@@ -5,7 +5,8 @@ QAbstractSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qabstractseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'seriesChildren', written by hand on 2026-12-07 and kept by hand; see
+#  'seriesChildren', written by hand on 2026-12-07, and 'graph', on
+#  2026-12-16, with '_finishSeries' and 'deleteLater', kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from . import QAbstractAxis, QLegendData
+  from . import QAbstractAxis, QGraphsView, QLegendData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +51,7 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QAbstractSeries that has a ritual and that Python
-  can call so far, 45 names in all: 'metaObject', 'tr', 'classBegin',
+  can call so far, 47 names in all: 'metaObject', 'tr', 'classBegin',
   'componentComplete', 'type', 'name', 'setName', 'isVisible', 'setVisible',
   'isSelectable', 'setSelectable', 'opacity', 'setOpacity',
   'valuesMultiplier', 'setValuesMultiplier', 'legendData', 'show', 'hide',
@@ -59,8 +60,8 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   'nameChanged', 'visibleChanged', 'selectableChanged', 'hoverableChanged',
   'opacityChanged', 'valuesMultiplierChanged', 'legendDataChanged',
   'hoverEnter', 'hoverExit', 'hover', 'hoveredChanged', 'axisXChanged',
-  'axisYChanged', 'zValueChanged', 'seriesChildren'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'axisYChanged', 'zValueChanged', 'seriesChildren', 'graph',
+  'deleteLater'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +78,8 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   What has no ritual
   ------------------
 
-  2 of the 56 functions Qt declares: 2 not a gap.
+  1 of the 56 functions Qt declares, not a gap: 'setGraph', Qt's own step
+  inside of 'addSeries' and 'removeSeries' of QGraphsView.
 
   What to expect
   --------------
@@ -416,6 +418,25 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     from . import QAbstractAxis
     return QAbstractAxis._cuteAt(address)
 
+  def graph(self) -> Optional[QGraphsView]:
+    """
+    Calls Qt's 'QGraphsView *QAbstractSeries::graph() const': the graph the
+    series is in. Written by hand on 2026-12-16: QGraphsView is an eldritch
+    class, which Qt hands out here. A series gets into one by
+    'QGraphsView.addSeries'.
+
+    Returns
+    -------
+
+    Optional[QGraphsView]
+      The cute object standing for what Qt gave back. None where the series
+      is in no graph.
+    """
+    #  QGraphsView *QAbstractSeries::graph() const
+    address = self.uglySide.call('ritual_ZNK15QAbstractSeries5graphEv')
+    from . import QGraphsView
+    return QGraphsView._cuteAt(address)
+
   def zValue(self) -> int:
     """
     Calls Qt's 'int QAbstractSeries::zValue() const'.
@@ -627,6 +648,13 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _finishSeries(self) -> None:
+    """
+    Finishes a series that a program made, before a graph or an area gets it,
+    where Qt leaves a step of that to QML: 'QSplineSeries' has one. Written
+    by hand on 2026-12-16.
+    """
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,6 +670,18 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def deleteLater(self) -> None:
+    """
+    Calls Qt's 'void QObject::deleteLater()', and has the series leave its
+    graph right before Qt removes it: Qt tells the graph too late, and the
+    next move of the mouse over it ended the program. Written by hand on
+    2026-12-16.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
+    """
+    self.uglySide.call('ritual_cute_abstract_series_leave_later')
+    QObject.deleteLater(self)
 
   def classBegin(self) -> None:
     """

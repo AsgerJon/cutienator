@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qabstractseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qabstractseries.h, Qt 6.12.0. Changes made here are lost, save
+//  the class CuteAxisUsers, the four rituals of 'axisX' and 'axisY' that ask
+//  it, cuteLeaveGraph, CuteSeriesLeaver, and the rituals
+//  ritual_ZNK15QAbstractSeries5graphEv and
+//  ritual_cute_abstract_series_leave_later, written by hand on 2026-12-16
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
 #include <QtGraphs/QtGraphs>
@@ -7,6 +12,11 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qhash.h>
+#include <QtCore/qpointer.h>
+#include <QtGui/qevent.h>
+#include <QtQuick/qquickitem.h>
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <QtQml/QQmlListProperty>
@@ -18,6 +28,93 @@ struct OwnQAbstractSeries : QAbstractSeries {
   using QAbstractSeries::classBegin;
   using QAbstractSeries::componentComplete;
 };
+
+//  Written by hand on 2026-12-16: which series has which axis of its own, of
+//  those a program was given or set. Qt tells a series that its axis is gone
+//  only where the series is in a graph; else it goes on reading where the
+//  axis was. So as one goes, while it can still be read, each series that
+//  has it is given none.
+class CuteAxisUsers : public QObject {
+public:
+  QMultiHash<QObject *, QPointer<QAbstractSeries>> users;
+
+  void note(QAbstractSeries *series, QObject *axis) {
+    if (!axis || users.contains(axis, QPointer<QAbstractSeries>(series)))
+      return;
+    users.insert(axis, QPointer<QAbstractSeries>(series));
+    connect(
+        axis, &QObject::destroyed, this, &CuteAxisUsers::forget,
+        static_cast<Qt::ConnectionType>(
+            Qt::DirectConnection | Qt::UniqueConnection));
+  }
+
+  void forget(QObject *gone) {
+    const QList<QPointer<QAbstractSeries>> found = users.values(gone);
+    users.remove(gone);
+    for (const QPointer<QAbstractSeries> &series : found) {
+      if (series && static_cast<QObject *>(series->axisX()) == gone)
+        series->setAxisX(nullptr);
+      if (series && static_cast<QObject *>(series->axisY()) == gone)
+        series->setAxisY(nullptr);
+    }
+  }
+
+  //  Never removed: Qt may remove an axis as the program ends.
+  static CuteAxisUsers *all() {
+    static CuteAxisUsers *one = new CuteAxisUsers();
+    return one;
+  }
+};
+
+//  Written by hand on 2026-12-16: takes a series out of its graph, while it
+//  is still whole. Three come here: 'removeSeries' of QGraphsView,
+//  'deleteLater', and the destructor of each Cute++ class of a series, which
+//  declares this. Qt's own destructor of a series tells the graph when the
+//  series is no QLineSeries any more, so that what draws it goes on reading
+//  it; and what draws bars and pies remembers three things of a series that
+//  has left, which ended the program at the next move of the mouse or the
+//  next drawing:
+//  - that the pointer is over it: so the pointer leaves the graph first;
+//  - where each bar is, unless it can be neither selected nor hovered: so it
+//    is drawn once as one that can not, with nobody told;
+//  - the slices of a pie, which Qt removes then: so the pie is emptied.
+//  The graph is asked by name: its header is a private one.
+void cuteLeaveGraph(QAbstractSeries *series) {
+  QObject *asked = reinterpret_cast<QObject *>(series->graph());
+  QQuickItem *graph = qobject_cast<QQuickItem *>(asked);
+  if (!graph)
+    return;
+  if (series->isHovered()) {
+    const QPointer<QAbstractSeries> held(series);
+    const QPointF away(-1e6, -1e6);
+    QHoverEvent left(QEvent::HoverMove, away, away, away);
+    QCoreApplication::sendEvent(graph, &left);
+    //  A function of the program was told, and may have done anything.
+    if (!held || reinterpret_cast<QObject *>(series->graph()) != asked)
+      return;
+  }
+#if QT_CONFIG(graphs_2d_bar)
+  if (qobject_cast<QBarSeries *>(series)) {
+    const bool selectable = series->isSelectable();
+    const bool hoverable = series->isHoverable();
+    if (selectable || hoverable) {
+      const QSignalBlocker quiet(series);
+      series->setSelectable(false);
+      series->setHoverable(false);
+      graph->ensurePolished();
+      series->setSelectable(selectable);
+      series->setHoverable(hoverable);
+    }
+  }
+#endif  // QT_CONFIG(graphs_2d_bar)
+#if QT_CONFIG(graphs_2d_donut_pie)
+  if (QPieSeries *pie = qobject_cast<QPieSeries *>(series))
+    pie->clear();
+#endif  // QT_CONFIG(graphs_2d_donut_pie)
+  QMetaObject::invokeMethod(
+      graph, "removeSeries", Qt::DirectConnection,
+      Q_ARG(QObject *, static_cast<QObject *>(series)));
+}
 
 //  A QAbstractSeries that Python can take functions over in. Every QAbstractSeries
 //  Python makes is one. Each function below asks the Python
@@ -477,8 +574,10 @@ void ritual_ZN15QAbstractSeries10setHoveredEb(
 //  QAbstractAxis *QAbstractSeries::axisX() const
 extern "C" Q_DECL_EXPORT
 QAbstractAxis *ritual_ZNK15QAbstractSeries5axisXEv(
-    const QAbstractSeries *self) {
-  return self->axisX();
+    QAbstractSeries *self) {
+  QAbstractAxis *given = self->axisX();
+  CuteAxisUsers::all()->note(self, given);
+  return given;
 }
 
 //  void QAbstractSeries::setAxisX(QAbstractAxis *newAxisX)
@@ -486,14 +585,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QAbstractSeries8setAxisXEP13QAbstractAxis(
     QAbstractSeries *self,
     QAbstractAxis *newAxisX) {
+  CuteAxisUsers::all()->note(self, newAxisX);
   self->setAxisX(newAxisX);
 }
 
 //  QAbstractAxis *QAbstractSeries::axisY() const
 extern "C" Q_DECL_EXPORT
 QAbstractAxis *ritual_ZNK15QAbstractSeries5axisYEv(
-    const QAbstractSeries *self) {
-  return self->axisY();
+    QAbstractSeries *self) {
+  QAbstractAxis *given = self->axisY();
+  CuteAxisUsers::all()->note(self, given);
+  return given;
 }
 
 //  void QAbstractSeries::setAxisY(QAbstractAxis *newAxisY)
@@ -501,7 +603,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QAbstractSeries8setAxisYEP13QAbstractAxis(
     QAbstractSeries *self,
     QAbstractAxis *newAxisY) {
+  CuteAxisUsers::all()->note(self, newAxisY);
   self->setAxisY(newAxisY);
+}
+
+//  QGraphsView *QAbstractSeries::graph() const, written by hand on
+//  2026-12-16: an eldritch class, which Qt hands out here.
+extern "C" Q_DECL_EXPORT
+QGraphsView *ritual_ZNK15QAbstractSeries5graphEv(
+    const QAbstractSeries *self) {
+  return self->graph();
+}
+
+//  Written by hand on 2026-12-16: has a series leave its graph right before
+//  Qt removes it on a 'deleteLater', for a series QML made, which has no
+//  Cute++ class; see 'cuteLeaveGraph'.
+class CuteSeriesLeaver : public QObject {
+public:
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete) {
+      if (QAbstractSeries *series = qobject_cast<QAbstractSeries *>(watched))
+        cuteLeaveGraph(series);
+    }
+    return false;
+  }
+
+  //  Never removed: Qt may remove a series as the program ends.
+  static CuteSeriesLeaver *all() {
+    static CuteSeriesLeaver *one = new CuteSeriesLeaver();
+    return one;
+  }
+};
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_abstract_series_leave_later(QAbstractSeries *self) {
+  self->installEventFilter(CuteSeriesLeaver::all());
 }
 
 //  int QAbstractSeries::zValue() const

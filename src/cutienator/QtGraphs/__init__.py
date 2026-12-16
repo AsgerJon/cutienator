@@ -63,6 +63,7 @@ __all__ = (
     'QScatterSeries',
     'QAreaSeries',
     'QBarSeries',
+    'QGraphsView',
     'QSplineSeries',
     'QBarModelMapper',
     'QBarDataRow',
@@ -123,6 +124,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_scatter_series import QScatterSeries
   from ._q_area_series import QAreaSeries
   from ._q_bar_series import QBarSeries
+  from ._q_graphs_view import QGraphsView
   from ._q_spline_series import QSplineSeries
   from ._q_bar_model_mapper import QBarModelMapper
   from ._q_bar_data_item import QBarDataRow
@@ -185,6 +187,7 @@ else:
       'QScatterSeries': '_q_scatter_series',
       'QAreaSeries': '_q_area_series',
       'QBarSeries': '_q_bar_series',
+      'QGraphsView': '_q_graphs_view',
       'QSplineSeries': '_q_spline_series',
       'QBarModelMapper': '_q_bar_model_mapper',
       'QBarDataRow': '_q_bar_data_item',

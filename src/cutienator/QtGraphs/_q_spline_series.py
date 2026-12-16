@@ -5,8 +5,8 @@ QSplineSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qsplineseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'getControlPoints', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'getControlPoints', written by hand on 2026-12-07, and '_finishSeries', on
+#  2026-12-16, kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -331,6 +331,17 @@ class QSplineSeries(QXYSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _finishSeries(self) -> None:
+    """
+    Has Qt find the curve between the points, once: it does so as QML says
+    that the series is whole, by 'componentComplete', and from there on at
+    each change of the points. What draws the series reads the curve without
+    looking whether it is there, which ended the program for one a program
+    made. Written by hand on 2026-12-16.
+    """
+    if not self.hasLoaded():
+      self.componentComplete()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

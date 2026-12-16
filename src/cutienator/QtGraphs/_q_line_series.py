@@ -4,7 +4,9 @@ QLineSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qlineseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qlineseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'dataPointCoordinatesAt', written by hand on 2026-12-16 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -549,7 +551,21 @@ class QLineSeries(QXYSeries):
 
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The series is in no graph, or in one that never had an axis: Qt asks
+      both without looking, which ended the program. Written by hand on
+      2026-12-16.
     """
+    graph = self.graph()
+    if graph is None:
+      infoSpec = """The QLineSeries is in no graph, so no place stands for a
+      value of it: 'QGraphsView.addSeries' puts it into one."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    graph._refuseNoAxes()
     #  QPointF QLineSeries::dataPointCoordinatesAt(qreal x, qreal y)
     address = self.uglySide.call(
         'ritual_ZN11QLineSeries22dataPointCoordinatesAtEdd', x, y,

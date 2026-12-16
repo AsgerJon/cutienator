@@ -4,7 +4,9 @@ QCustomSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qcustomseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qcustomseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'mapX' and 'mapY', written by hand on 2026-12-16 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -355,8 +357,24 @@ class QCustomSeries(QAbstractSeries):
     ----------
 
     x : float
-      Passed on as it is.
+      Passed on as it is. Qt gives it back as it is where the series is in no
+      graph.
+
+    Raises
+    ------
+
+    RuntimeError
+      The graph never had an axis. Qt does not look, which ended the program.
+      Written by hand on 2026-12-16.
     """
+    graph = self.graph()
+    if graph is not None:
+      from ..QtQml import QQmlEngine
+      graph._refuseNoAxes()
+      if QQmlEngine.contextForObject(self) is None:
+        #  What Qt asks the engine of QML for on the way, which a series of
+        #  Python has not, is for a binding alone.
+        return graph.mapX(self, x)
     #  qreal QCustomSeries::mapX(qreal x)
     return self.uglySide.call('ritual_ZN13QCustomSeries4mapXEd', x)
 
@@ -371,8 +389,24 @@ class QCustomSeries(QAbstractSeries):
     ----------
 
     y : float
-      Passed on as it is.
+      Passed on as it is. Qt gives it back as it is where the series is in no
+      graph.
+
+    Raises
+    ------
+
+    RuntimeError
+      The graph never had an axis. Qt does not look, which ended the program.
+      Written by hand on 2026-12-16.
     """
+    graph = self.graph()
+    if graph is not None:
+      from ..QtQml import QQmlEngine
+      graph._refuseNoAxes()
+      if QQmlEngine.contextForObject(self) is None:
+        #  What Qt asks the engine of QML for on the way, which a series of
+        #  Python has not, is for a binding alone.
+        return graph.mapY(self, y)
     #  qreal QCustomSeries::mapY(qreal y)
     return self.uglySide.call('ritual_ZN13QCustomSeries4mapYEd', y)
 

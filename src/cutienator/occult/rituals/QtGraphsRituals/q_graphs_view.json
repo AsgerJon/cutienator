@@ -1,0 +1,187 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "parts first": [
+    "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_ZN11QGraphsView9addSeriesEP7QObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11QGraphsView12insertSeriesExP7QObject": [
+      "nothing", "address", "long long", "address"
+    ],
+    "ritual_ZN11QGraphsView12removeSeriesEP7QObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphs_view_has_series": ["bool", "address", "address"],
+    "ritual_cute_graphs_view_get_series_list": ["address", "address"],
+    "ritual_cute_graphs_view_series_list": ["address", "address"],
+    "ritual_cute_graphs_view_drop_series_list": ["nothing", "address"],
+    "ritual_cute_graphs_view_has_axes": ["bool", "address"],
+    "ritual_cute_graphs_view_get_data_point_coordinates": [
+      "address", "address", "address", "double", "double"
+    ],
+    "ritual_cute_graphs_view_map_x": [
+      "double", "address", "address", "double"
+    ],
+    "ritual_cute_graphs_view_map_y": [
+      "double", "address", "address", "double"
+    ],
+    "ritual_cute_graphs_view_theme": ["address", "address"],
+    "ritual_ZN11QGraphsView8setThemeEP12QGraphsTheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphs_view_own_theme": ["address", "address"],
+    "ritual_cute_graphs_view_axis_x": ["address", "address"],
+    "ritual_ZN11QGraphsView8setAxisXEP13QAbstractAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphs_view_axis_y": ["address", "address"],
+    "ritual_ZN11QGraphsView8setAxisYEP13QAbstractAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphs_view_zoom_area_delegate": ["address", "address"],
+    "ritual_ZN11QGraphsView19setZoomAreaDelegateEP13QQmlComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphs_view_makes_item": ["bool", "address"],
+    "ritual_cute_graphs_view_margin_top": ["double", "address"],
+    "ritual_cute_graphs_view_set_margin_top": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_margin_bottom": ["double", "address"],
+    "ritual_cute_graphs_view_set_margin_bottom": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_margin_left": ["double", "address"],
+    "ritual_cute_graphs_view_set_margin_left": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_margin_right": ["double", "address"],
+    "ritual_cute_graphs_view_set_margin_right": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_clip_plot_area": ["bool", "address"],
+    "ritual_cute_graphs_view_set_clip_plot_area": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_graphs_view_axis_x_smoothing": ["double", "address"],
+    "ritual_cute_graphs_view_set_axis_x_smoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_axis_y_smoothing": ["double", "address"],
+    "ritual_cute_graphs_view_set_axis_y_smoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_grid_smoothing": ["double", "address"],
+    "ritual_cute_graphs_view_set_grid_smoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_shadow_visible": ["bool", "address"],
+    "ritual_cute_graphs_view_set_shadow_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_graphs_view_shadow_bar_width": ["double", "address"],
+    "ritual_cute_graphs_view_set_shadow_bar_width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_shadow_x_offset": ["double", "address"],
+    "ritual_cute_graphs_view_set_shadow_x_offset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_shadow_y_offset": ["double", "address"],
+    "ritual_cute_graphs_view_set_shadow_y_offset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_shadow_smoothing": ["double", "address"],
+    "ritual_cute_graphs_view_set_shadow_smoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_zoom_area_enabled": ["bool", "address"],
+    "ritual_cute_graphs_view_set_zoom_area_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_graphs_view_zoom_sensitivity": ["double", "address"],
+    "ritual_cute_graphs_view_set_zoom_sensitivity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_graphs_view_use_canvas_painter": ["bool", "address"],
+    "ritual_cute_graphs_view_set_use_canvas_painter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_graphs_view_dynamic_label_margins": ["bool", "address"],
+    "ritual_cute_graphs_view_set_dynamic_label_margins": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_graphs_view_plot_area": ["address", "address"],
+    "ritual_cute_graphs_view_shadow_color": ["address", "address"],
+    "ritual_cute_graphs_view_set_shadow_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_graphs_view_orientation": ["int", "address"],
+    "ritual_cute_graphs_view_set_orientation": ["nothing", "address", "int"],
+    "ritual_cute_graphs_view_zoom_style": ["int", "address"],
+    "ritual_cute_graphs_view_set_zoom_style": ["nothing", "address", "int"],
+    "ritual_cute_graphs_view_pan_style": ["int", "address"],
+    "ritual_cute_graphs_view_set_pan_style": ["nothing", "address", "int"],
+    "ritual_cute_graphs_view_theme_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_margin_top_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_margin_bottom_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_margin_left_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_margin_right_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_clip_plot_area_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_plot_area_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_hover_enter": [
+      "nothing", "address", "text", "address", "address"
+    ],
+    "ritual_cute_graphs_view_hover_exit": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_cute_graphs_view_hover": [
+      "nothing", "address", "text", "address", "address"
+    ],
+    "ritual_cute_graphs_view_axis_x_smoothing_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_axis_y_smoothing_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_grid_smoothing_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_shadow_visible_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_shadow_color_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_shadow_bar_width_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_shadow_x_offset_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_shadow_y_offset_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_shadow_smoothing_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_axis_x_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_axis_y_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_orientation_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_zoom_style_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_pan_style_changed": ["nothing", "address"],
+    "ritual_cute_graphs_view_zoom_area_enabled_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_zoom_area_delegate_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_zoom_sensitivity_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_use_canvas_painter_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_graphs_view_dynamic_label_margins_changed": [
+      "nothing", "address"
+    ]
+  }
+}

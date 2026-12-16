@@ -56,6 +56,8 @@
     "ritual_ZN15QAbstractSeries10setHoveredEb": [
       "nothing", "address", "bool"
     ],
+    "ritual_ZNK15QAbstractSeries5graphEv": ["address", "address"],
+    "ritual_cute_abstract_series_leave_later": ["nothing", "address"],
     "ritual_ZNK15QAbstractSeries5axisXEv": ["address", "address"],
     "ritual_ZN15QAbstractSeries8setAxisXEP13QAbstractAxis": [
       "nothing", "address", "address"

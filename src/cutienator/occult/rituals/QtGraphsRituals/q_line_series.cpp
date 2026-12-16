@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qlineseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qlineseries.h, Qt 6.12.0. Changes made here are lost, save
+//  the destructor of CuteQLineSeries, written by hand on 2026-12-16 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_area))
 #include <QtGraphs/QtGraphs>
@@ -43,9 +45,19 @@ typedef void (*CuteQLineSeriesCall8)(const void *, const QMetaMethod *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQLineSeriesCall9)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Written by hand in q_abstract_series.cpp.
+void cuteLeaveGraph(QAbstractSeries *series);
+
 class CuteQLineSeries : public QLineSeries {
 public:
   using QLineSeries::QLineSeries;
+
+  //  Written by hand on 2026-12-16: a series that goes gets out of its graph
+  //  while it is still whole; see 'cuteLeaveGraph'.
+  ~CuteQLineSeries() override {
+    cuteLeaveGraph(this);
+  }
+
   void *taken[10] = {};
 
   bool take(const char *key, void *call) {

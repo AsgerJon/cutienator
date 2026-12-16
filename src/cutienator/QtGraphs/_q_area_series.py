@@ -7,7 +7,8 @@ QAreaSeries binding of the Qt C++
 #  QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost, save
 #  'gradient', 'selectedGradient', 'setGradient', 'setSelectedGradient',
 #  'gradientChanged', 'selectedGradientChanged', written by hand on
-#  2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, with 'setUpperSeries' and 'setLowerSeries', and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -522,8 +523,11 @@ class QAreaSeries(QAbstractSeries):
 
     newUpperSeries : Optional[QXYSeries]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A QSplineSeries gets its curve found first; see
+      'QSplineSeries._finishSeries', by hand on 2026-12-16.
     """
+    if newUpperSeries is not None:
+      newUpperSeries._finishSeries()
     #  void QAreaSeries::setUpperSeries(QXYSeries *newUpperSeries)
     self.uglySide.call(
         'ritual_ZN11QAreaSeries14setUpperSeriesEP9QXYSeries',
@@ -543,8 +547,11 @@ class QAreaSeries(QAbstractSeries):
 
     newLowerSeries : Optional[QXYSeries]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A QSplineSeries gets its curve found first; see
+      'QSplineSeries._finishSeries', by hand on 2026-12-16.
     """
+    if newLowerSeries is not None:
+      newLowerSeries._finishSeries()
     #  void QAreaSeries::setLowerSeries(QXYSeries *newLowerSeries)
     self.uglySide.call(
         'ritual_ZN11QAreaSeries14setLowerSeriesEP9QXYSeries',

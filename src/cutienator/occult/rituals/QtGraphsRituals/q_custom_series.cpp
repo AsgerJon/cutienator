@@ -2,8 +2,9 @@
 //  QtGraphs/qcustomseries.h, Qt 6.12.0. Edited by hand on 2026-12-13 (the
 //  ledger's P61): the line reading Qt's private header
 //  <QtGraphs/private/qcustomseriesdata_p.h> taken out, as nothing here needs
-//  it: the file compiles and links without it. Kept as it is when the
-//  generator runs again.
+//  it: the file compiles and links without it; and on 2026-12-16, the
+//  destructor of CuteQCustomSeries. Kept as it is when RitualGenerator runs
+//  again.
 #include <QtCore/qset.h>
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))
@@ -59,9 +60,19 @@ typedef void (*CuteQCustomSeriesCall9)(const void *, const QMetaMethod *, int *)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQCustomSeriesCall10)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Written by hand in q_abstract_series.cpp.
+void cuteLeaveGraph(QAbstractSeries *series);
+
 class CuteQCustomSeries : public QCustomSeries {
 public:
   using QCustomSeries::QCustomSeries;
+
+  //  Written by hand on 2026-12-16: a series that goes gets out of its graph
+  //  while it is still whole; see 'cuteLeaveGraph'.
+  ~CuteQCustomSeries() override {
+    cuteLeaveGraph(this);
+  }
+
   void *taken[11] = {};
 
   bool take(const char *key, void *call) {
