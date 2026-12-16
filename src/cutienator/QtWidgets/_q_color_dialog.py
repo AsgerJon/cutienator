@@ -4,7 +4,9 @@ QColorDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qcolordialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qcolordialog.h, Qt 6.12.0. Changes made here are lost, save
+#  'getColor', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -204,7 +206,7 @@ class QColorDialog(QDialog):
         'QtWidgets',
         'ritual_ZN12QColorDialog8getColorERK6QColorP7QWidgetRK7QString6QFla'
         'gsINS_17ColorDialogOptionEE',
-        CuteMixin._valueOf(initial), CuteMixin._addressOf(parent), title,
+        CuteMixin._valueOf(initial), CuteMixin._lentAddressOf(parent), title,
         options.value,
     )
     from ..QtGui import QColor

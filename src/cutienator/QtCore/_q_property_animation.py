@@ -6,7 +6,8 @@ QPropertyAnimation binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qpropertyanimation.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindablePropertyName', 'bindableTargetObject', written by hand on
-#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and 'setTargetObject', '__init__', written by hand on
+#  2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -247,7 +248,7 @@ class QPropertyAnimation(QVariantAnimation):
     #  void QPropertyAnimation::setTargetObject(QObject *target)
     self.uglySide.call(
         'ritual_ZN18QPropertyAnimation15setTargetObjectEP7QObject',
-        self._addressOf(target),
+        self._lentAddressOf(target),
     )
 
   @overload(QByteArray)
@@ -349,7 +350,7 @@ class QPropertyAnimation(QVariantAnimation):
     self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QPropertyAnimationC1EP7QObjectRK10QByteArrayS1_',
-        self._addressOf(target), self._valueOf(propertyName),
+        self._lentAddressOf(target), self._valueOf(propertyName),
         self._addressOf(parent),
     ))
 

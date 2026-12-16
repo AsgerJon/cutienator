@@ -4,7 +4,9 @@ QQmlListReference binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmllist.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmllist.h, Qt 6.12.0. Changes made here are lost, save 'append',
+#  'replace', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -250,7 +252,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     #  bool QQmlListReference::append(QObject *a0) const
     return self.uglySide.call(
         'ritual_ZNK17QQmlListReference6appendEP7QObject',
-        self._addressOf(object),
+        self._giveAddress(object),
     )
 
   @overload(int)
@@ -327,7 +329,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     #  bool QQmlListReference::replace(qsizetype a0, QObject *a1) const
     return self.uglySide.call(
         'ritual_ZNK17QQmlListReference7replaceExP7QObject',
-        index, self._addressOf(object),
+        index, self._giveAddress(object),
     )
 
   def removeLast(self) -> bool:

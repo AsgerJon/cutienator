@@ -4,7 +4,9 @@ QLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  'closestAcceptableSize', written by hand on 2026-12-16 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -194,7 +196,7 @@ class QLayout(QObject, QLayoutItem):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN7QLayout21closestAcceptableSizeEPK7QWidgetRK5QSize',
-        CuteMixin._addressOf(w), CuteMixin._valueOf(s),
+        CuteMixin._lentAddressOf(w), CuteMixin._valueOf(s),
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)

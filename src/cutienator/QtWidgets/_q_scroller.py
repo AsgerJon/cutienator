@@ -4,7 +4,10 @@ QScroller binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qscroller.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qscroller.h, Qt 6.12.0. Changes made here are lost, save
+#  'hasScroller', 'scroller', 'grabGesture', 'grabbedGesture',
+#  'ungrabGesture', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -180,7 +183,7 @@ class QScroller(QObject):
     #  bool QScroller::hasScroller(QObject *target)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller11hasScrollerEP7QObject',
-        CuteMixin._addressOf(target),
+        CuteMixin._lentAddressOf(target),
     )
 
   @staticmethod
@@ -209,7 +212,7 @@ class QScroller(QObject):
     #  QScroller *QScroller::scroller(QObject *target)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller8scrollerEP7QObject',
-        CuteMixin._addressOf(target),
+        CuteMixin._lentAddressOf(target),
     )
     return QScroller._cuteAt(address)
 
@@ -253,7 +256,7 @@ class QScroller(QObject):
         'QtWidgets',
         'ritual_ZN9QScroller11grabGestureEP7QObjectNS_19ScrollerGestureType'
         'E',
-        CuteMixin._addressOf(target), gestureType.value,
+        CuteMixin._lentAddressOf(target), gestureType.value,
     ))
 
   @staticmethod
@@ -283,7 +286,7 @@ class QScroller(QObject):
     #  Qt::GestureType QScroller::grabbedGesture(QObject *target)
     return Qt.GestureType(Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller14grabbedGestureEP7QObject',
-        CuteMixin._addressOf(target),
+        CuteMixin._lentAddressOf(target),
     ))
 
   @staticmethod
@@ -305,7 +308,7 @@ class QScroller(QObject):
     #  void QScroller::ungrabGesture(QObject *target)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller13ungrabGestureEP7QObject',
-        CuteMixin._addressOf(target),
+        CuteMixin._lentAddressOf(target),
     )
 
   @staticmethod

@@ -6,8 +6,9 @@ QGeoPositionInfoSource binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qgeopositioninfosource.h, Qt 6.12.0. Changes made here are
 #  lost, save 'bindablePreferredPositioningMethods',
-#  'bindableUpdateInterval', written by hand on 2026-12-04 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'bindableUpdateInterval', written by hand on 2026-12-04, and
+#  'createDefaultSource', 'createSource', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -202,7 +203,7 @@ class QGeoPositionInfoSource(QObject):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent),
+        CuteMixin._lentAddressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -247,7 +248,7 @@ class QGeoPositionInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource19createDefaultSourceERK4QMapI7QS'
         'tring8QVariantEP7QObject',
-        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent),
+        CuteMixin._valueOf(parameters), CuteMixin._lentAddressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -289,7 +290,7 @@ class QGeoPositionInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource12createSourceERK7QStringP7QObjec'
         't',
-        sourceName, CuteMixin._addressOf(parent),
+        sourceName, CuteMixin._lentAddressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -339,7 +340,7 @@ class QGeoPositionInfoSource(QObject):
         'ritual_ZN22QGeoPositionInfoSource12createSourceERK7QStringRK4QMapI'
         'S0_8QVariantEP7QObject',
         sourceName, CuteMixin._valueOf(parameters),
-        CuteMixin._addressOf(parent),
+        CuteMixin._lentAddressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 

@@ -5,8 +5,11 @@ QFileDialog binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qfiledialog.h, Qt 6.12.0. Changes made here are lost, save
-#  'getOpenFileContent', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'getOpenFileContent', written by hand on 2026-12-06, and
+#  'getOpenFileName', 'getOpenFileUrl', 'getSaveFileName', 'getSaveFileUrl',
+#  'getExistingDirectory', 'getExistingDirectoryUrl', 'getOpenFileNames',
+#  'getOpenFileUrls', 'saveFileContent', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -292,7 +295,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog15getOpenFileNameEP7QWidgetRK7QStringS4_S4_P'
         'S2_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, filter,
+        CuteMixin._lentAddressOf(parent), caption, dir, filter,
         CuteMixin._addressOf(selectedFilter), options.value,
     )
 
@@ -388,7 +391,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog14getOpenFileUrlEP7QWidgetRK7QStringRK4QUrlS'
         '4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
-        CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
+        CuteMixin._lentAddressOf(parent), caption, CuteMixin._valueOf(dir),
         filter, CuteMixin._addressOf(selectedFilter), options.value,
         CuteMixin._valueOf(supportedSchemes),
     )
@@ -471,7 +474,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog15getSaveFileNameEP7QWidgetRK7QStringS4_S4_P'
         'S2_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, filter,
+        CuteMixin._lentAddressOf(parent), caption, dir, filter,
         CuteMixin._addressOf(selectedFilter), options.value,
     )
 
@@ -567,7 +570,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog14getSaveFileUrlEP7QWidgetRK7QStringRK4QUrlS'
         '4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
-        CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
+        CuteMixin._lentAddressOf(parent), caption, CuteMixin._valueOf(dir),
         filter, CuteMixin._addressOf(selectedFilter), options.value,
         CuteMixin._valueOf(supportedSchemes),
     )
@@ -630,7 +633,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog20getExistingDirectoryEP7QWidgetRK7QStringS4'
         '_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, options.value,
+        CuteMixin._lentAddressOf(parent), caption, dir, options.value,
     )
 
   @staticmethod
@@ -704,7 +707,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog23getExistingDirectoryUrlEP7QWidgetRK7QStrin'
         'gRK4QUrl6QFlagsINS_6OptionEERK5QListIS2_E',
-        CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
+        CuteMixin._lentAddressOf(parent), caption, CuteMixin._valueOf(dir),
         options.value, CuteMixin._valueOf(supportedSchemes),
     )
     from ..QtCore import QUrl
@@ -786,7 +789,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog16getOpenFileNamesEP7QWidgetRK7QStringS4_S4_'
         'PS2_6QFlagsINS_6OptionEE',
-        CuteMixin._addressOf(parent), caption, dir, filter,
+        CuteMixin._lentAddressOf(parent), caption, dir, filter,
         CuteMixin._addressOf(selectedFilter), options.value,
     )
     return QStringList._cuteOwning(address)
@@ -883,7 +886,7 @@ class QFileDialog(QDialog):
         'QtWidgets',
         'ritual_ZN11QFileDialog15getOpenFileUrlsEP7QWidgetRK7QStringRK4QUrl'
         'S4_PS2_6QFlagsINS_6OptionEERK5QListIS2_E',
-        CuteMixin._addressOf(parent), caption, CuteMixin._valueOf(dir),
+        CuteMixin._lentAddressOf(parent), caption, CuteMixin._valueOf(dir),
         filter, CuteMixin._addressOf(selectedFilter), options.value,
         CuteMixin._valueOf(supportedSchemes),
     )
@@ -926,7 +929,7 @@ class QFileDialog(QDialog):
         'ritual_ZN11QFileDialog15saveFileContentERK10QByteArrayRK7QStringP7'
         'QWidget',
         CuteMixin._valueOf(fileContent), fileNameHint,
-        CuteMixin._addressOf(parent),
+        CuteMixin._lentAddressOf(parent),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2396,7 +2399,7 @@ class QFileDialog(QDialog):
     #  Asked before the function is held: asking runs a ritual, which
     #  raises 'RuntimeError' for a parent Qt removed, or an exception
     #  kept, and Qt then takes nothing.
-    parentAddress = CuteMixin._addressOf(parent)
+    parentAddress = CuteMixin._lentAddressOf(parent)
     waiting, call, drop, keys = state
     key = next(keys)
     waiting[key] = fileContentsReady

@@ -7,7 +7,8 @@ QWidget binding of the Qt C++
 #  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'setParent', 'render', written by hand on 2026-12-12, and
 #  '__virtual_turns__', '_paintToTheEnd', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setTabOrder', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -295,7 +296,7 @@ class QWidget(QObject, QPaintDevice):
     #  void QWidget::setTabOrder(QWidget *a0, QWidget *a1)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN7QWidget11setTabOrderEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
+        CuteMixin._lentAddressOf(first), CuteMixin._lentAddressOf(second),
     )
 
   @staticmethod

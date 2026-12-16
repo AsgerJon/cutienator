@@ -179,7 +179,7 @@ class QTimer(QObject):
     #      *member)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN6QTimer10singleShotEiPK7QObjectPKc', msec,
-        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._lentAddressOf(receiver, 'QObject'),
         CuteMixin._bytesOf(member))
 
   @staticmethod
@@ -220,7 +220,7 @@ class QTimer(QObject):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QTimer10singleShotEiN2Qt9TimerTypeEPK7QObjectPKc', msec,
-        timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
+        timerType.value, CuteMixin._lentAddressOf(receiver, 'QObject'),
         CuteMixin._bytesOf(member))
 
   @staticmethod

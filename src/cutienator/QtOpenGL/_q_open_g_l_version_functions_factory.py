@@ -5,7 +5,8 @@ QOpenGLVersionFunctionsFactory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglversionfunctionsfactory.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'get', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -127,7 +128,8 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
         'QtOpenGL',
         'ritual_ZN30QOpenGLVersionFunctionsFactory3getERK21QOpenGLVersionPr'
         'ofileP14QOpenGLContext',
-        CuteMixin._valueOf(versionProfile), CuteMixin._addressOf(context),
+        CuteMixin._valueOf(versionProfile),
+        CuteMixin._lentAddressOf(context),
     )
     from . import QAbstractOpenGLFunctions
     return QAbstractOpenGLFunctions._cuteAt(address)

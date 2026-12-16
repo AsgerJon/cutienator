@@ -6,8 +6,8 @@ QOpenGLContext binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost, save
 #  'nativeInterface', written by hand on 2026-12-06, and 'extraFunctions' and
-#  '_keepArray', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_keepArray', written by hand on 2026-12-15, and 'areSharing', written by
+#  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -210,7 +210,7 @@ class QOpenGLContext(QObject):
     #      *second)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContext10areSharingEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
+        CuteMixin._lentAddressOf(first), CuteMixin._lentAddressOf(second),
     )
 
   @staticmethod

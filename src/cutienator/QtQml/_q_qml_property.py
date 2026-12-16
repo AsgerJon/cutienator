@@ -4,7 +4,9 @@ QQmlProperty binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlproperty.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlproperty.h, Qt 6.12.0. Changes made here are lost, save 'read',
+#  'write', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -324,7 +326,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QString',
-        CuteMixin._addressOf(object), name,
+        CuteMixin._lentAddressOf(object), name,
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
@@ -370,7 +372,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP11QQmlContext',
-        CuteMixin._addressOf(object), name, CuteMixin._addressOf(a2),
+        CuteMixin._lentAddressOf(object), name, CuteMixin._lentAddressOf(a2),
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
@@ -414,7 +416,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP10QQmlEngine',
-        CuteMixin._addressOf(object), name, CuteMixin._addressOf(a2),
+        CuteMixin._lentAddressOf(object), name, CuteMixin._lentAddressOf(a2),
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
@@ -489,7 +491,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariant',
-        CuteMixin._addressOf(object), name, CuteMixin._valueOf(value),
+        CuteMixin._lentAddressOf(object), name, CuteMixin._valueOf(value),
     )
 
   @staticmethod
@@ -533,8 +535,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP11QQm'
         'lContext',
-        CuteMixin._addressOf(object), name, CuteMixin._valueOf(value),
-        CuteMixin._addressOf(a3),
+        CuteMixin._lentAddressOf(object), name, CuteMixin._valueOf(value),
+        CuteMixin._lentAddressOf(a3),
     )
 
   @staticmethod
@@ -576,8 +578,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP10QQm'
         'lEngine',
-        CuteMixin._addressOf(object), name, CuteMixin._valueOf(value),
-        CuteMixin._addressOf(a3),
+        CuteMixin._lentAddressOf(object), name, CuteMixin._valueOf(value),
+        CuteMixin._lentAddressOf(a3),
     )
 
   @overload(QObject, str, QVariant)

@@ -4,7 +4,10 @@ QMessageBox binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qmessagebox.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qmessagebox.h, Qt 6.12.0. Changes made here are lost, save
+#  'information', 'question', 'warning', 'critical', 'about', 'aboutQt',
+#  written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -306,7 +309,7 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox11informationEP7QWidgetRK7QStringS4_6QFlagsI'
         'NS_14StandardButtonEES6_',
-        CuteMixin._addressOf(parent), title, text, buttons.value,
+        CuteMixin._lentAddressOf(parent), title, text, buttons.value,
         defaultButton.value,
     ))
 
@@ -358,7 +361,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox11informationEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+        CuteMixin._lentAddressOf(parent), title, text, button0, button1,
+        button2,
     )
 
   @staticmethod
@@ -430,7 +434,8 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox11informationEP7QWidgetRK7QStringS4_S4_S4_S4'
         '_ii',
-        CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
+        CuteMixin._lentAddressOf(parent), title, text, button0Text,
+        button1Text,
         button2Text, defaultButtonNumber, escapeButtonNumber,
     )
 
@@ -491,7 +496,7 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox8questionEP7QWidgetRK7QStringS4_6QFlagsINS_1'
         '4StandardButtonEES6_',
-        CuteMixin._addressOf(parent), title, text, buttons.value,
+        CuteMixin._lentAddressOf(parent), title, text, buttons.value,
         defaultButton.value,
     ))
 
@@ -543,7 +548,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8questionEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+        CuteMixin._lentAddressOf(parent), title, text, button0, button1,
+        button2,
     )
 
   @staticmethod
@@ -614,7 +620,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8questionEP7QWidgetRK7QStringS4_S4_S4_S4_ii',
-        CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
+        CuteMixin._lentAddressOf(parent), title, text, button0Text,
+        button1Text,
         button2Text, defaultButtonNumber, escapeButtonNumber,
     )
 
@@ -675,7 +682,7 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox7warningEP7QWidgetRK7QStringS4_6QFlagsINS_14'
         'StandardButtonEES6_',
-        CuteMixin._addressOf(parent), title, text, buttons.value,
+        CuteMixin._lentAddressOf(parent), title, text, buttons.value,
         defaultButton.value,
     ))
 
@@ -725,7 +732,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox7warningEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+        CuteMixin._lentAddressOf(parent), title, text, button0, button1,
+        button2,
     )
 
   @staticmethod
@@ -796,7 +804,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox7warningEP7QWidgetRK7QStringS4_S4_S4_S4_ii',
-        CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
+        CuteMixin._lentAddressOf(parent), title, text, button0Text,
+        button1Text,
         button2Text, defaultButtonNumber, escapeButtonNumber,
     )
 
@@ -857,7 +866,7 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox8criticalEP7QWidgetRK7QStringS4_6QFlagsINS_1'
         '4StandardButtonEES6_',
-        CuteMixin._addressOf(parent), title, text, buttons.value,
+        CuteMixin._lentAddressOf(parent), title, text, buttons.value,
         defaultButton.value,
     ))
 
@@ -907,7 +916,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8criticalEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+        CuteMixin._lentAddressOf(parent), title, text, button0, button1,
+        button2,
     )
 
   @staticmethod
@@ -978,7 +988,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8criticalEP7QWidgetRK7QStringS4_S4_S4_S4_ii',
-        CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
+        CuteMixin._lentAddressOf(parent), title, text, button0Text,
+        button1Text,
         button2Text, defaultButtonNumber, escapeButtonNumber,
     )
 
@@ -1009,7 +1020,7 @@ class QMessageBox(QDialog):
     #      QString &text)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBox5aboutEP7QWidgetRK7QStringS4_',
-        CuteMixin._addressOf(parent), title, text,
+        CuteMixin._lentAddressOf(parent), title, text,
     )
 
   @staticmethod
@@ -1042,7 +1053,7 @@ class QMessageBox(QDialog):
     #  void QMessageBox::aboutQt(QWidget *parent, const QString &title)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBox7aboutQtEP7QWidgetRK7QString',
-        CuteMixin._addressOf(parent), title,
+        CuteMixin._lentAddressOf(parent), title,
     )
 
   @staticmethod

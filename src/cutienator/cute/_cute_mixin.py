@@ -57,6 +57,9 @@ class CuteMixin(BaseObject):
     Qt may keep an object it is handed by its address, and may remove
     it. So a C++ object that Python owned until now is Python's no
     more: it is never removed by Python after this. See 'Ugly.disown'.
+    Of a QObject Qt tells more once the call has run: whether it has a
+    parent now, and what it was handed to; see 'Ugly.handOver'. The one
+    an object is made with as its parent is not kept by its child.
 
     An object of a class of Qt named in '__lent_classes__', as a
     QPainter or a QByteArray, is never removed by Qt, and read for the
@@ -82,11 +85,20 @@ class CuteMixin(BaseObject):
     keeper = CuteMixin.__borrow_keepers__.get(threading.get_ident(), None)
     if keeper is not None and borrowed:
       keeper.append(cuteSide)
-    elif not lent:
-      uglySide.disown()
     if qtClass is None:
-      return uglySide.getAddress()
-    return cuteSide._addressAs(qtClass)
+      address = uglySide.getAddress()
+    else:
+      address = cuteSide._addressAs(qtClass)
+    if not lent and (keeper is None or not borrowed):
+      handed = None
+      if keeper is not None:
+        handed = CuteMixin.__handed_keepers__[threading.get_ident()]
+      #  One object may be both, as in 'QPropertyAnimation(w, name, w)'.
+      if handed is None or address not in handed:
+        uglySide.handOver(address)
+      if handed is not None:
+        handed.append(address)
+    return address
 
   @staticmethod
   def _giveAddress(
@@ -174,8 +186,12 @@ class CuteMixin(BaseObject):
         holder.uglySide.standOn(cuteSide.uglySide)
         holder._readDevice(holder.uglySide, cuteSide)
     if qtClass is None:
-      return cuteSide.uglySide.getAddress()
-    return cuteSide._addressAs(qtClass)
+      address = cuteSide.uglySide.getAddress()
+    else:
+      address = cuteSide._addressAs(qtClass)
+    #  A note of an earlier call, which had no object, is not this one's.
+    Ugly.__handed_over__.pop(address, None)
+    return address
 
   @staticmethod
   def _valueOf(cuteSide: Any, qtClass: Optional[str] = None) -> int:
@@ -1547,6 +1563,9 @@ class CuteMixin(BaseObject):
   #  class Qt only borrows goes into. Nothing for a thread at any other
   #  time. See '_addressOf'.
   __borrow_keepers__: Dict[int, List[Any]] = dict()
+  #  The addresses of the QObjects the ritual making a C++ object in each
+  #  thread is handed, its parent among them; see '_createUglySide'.
+  __handed_keepers__: Dict[int, List[int]] = dict()
   #  While a 'paintEvent' of a program runs, under the thread it runs in:
   #  a weak reference to each QPainter begun since. Nothing for a thread
   #  at any other time. See '_readDevice'.
@@ -2073,18 +2092,21 @@ class CuteMixin(BaseObject):
     ugly = self._createUgly()
     kept = []  # type: List[Any]
     borrowed = []  # type: List[Any]
+    handed = []  # type: List[int]
     before = Rituals.keepBytesIn(kept)
     here, keepers = threading.get_ident(), CuteMixin.__borrow_keepers__
+    handedKeepers = CuteMixin.__handed_keepers__
     borrowedBefore = keepers.get(here, None)
-    keepers[here] = borrowed
+    handedBefore = handedKeepers.get(here, None)
+    keepers[here], handedKeepers[here] = borrowed, handed
     try:
       address = creationCall()
     finally:
       Rituals.keepBytesIn(before)
       if borrowedBefore is None:
-        del keepers[here]
+        del keepers[here], handedKeepers[here]
       else:
-        keepers[here] = borrowedBefore
+        keepers[here], handedKeepers[here] = borrowedBefore, handedBefore
     kept.extend(self._madeMemoryOf(creationCall))
     if kept:
       #  Added to the bytes a function of the class may have kept there
@@ -2111,6 +2133,11 @@ class CuteMixin(BaseObject):
           self._readDevice(ugly, other)
     if self.__watched_by_qt__:
       ugly.watch()
+      if handed:
+        #  A child does not keep its parent, which Python may hold alone.
+        for other in Ugly.takeHanded(*handed):
+          if not other.isGone() and other._outlives(address):
+            other.keepFor()
     ugly.setCuteSide(self)
     self._notePartAddresses(ugly)
     self._takeOver(ugly)
@@ -2126,6 +2153,8 @@ class CuteMixin(BaseObject):
     if self.__watched_by_qt__:
       if not CuteMixin.__finish_noted__:
         type.__setattr__(CuteMixin, '__finish_noted__', True)
+        #  Run in the turned order: the removals first.
+        atexit.register(Ugly.endTaken)
         atexit.register(CuteMixin._finishDeletes)
       #  A QObject made with a parent is held by Qt from the start, and
       #  one made without is Python's alone until Qt takes it; see
@@ -3132,6 +3161,13 @@ class CuteMixin(BaseObject):
         if not ugly.isOurs():
           ugly.keepCuteSide()
     held[:] = devices
+
+  def _tellEnd(self, call: Callable[[int], None], address: int) -> None:
+    """Has 'call' run with 'address' as Qt removes the C++ object of this
+    QObject. What is connected holds neither side; see 'Ugly.endUses'.
+    Nothing for the application, which lives as long as the program."""
+    if not self._isApplication():
+      self.destroyed.connect(lambda *_: call(address))
 
   def _readDevice(self, ugly: Any, device: Any) -> None:
     """

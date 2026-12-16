@@ -6,7 +6,9 @@ Ugly encapsulates the C++ representation of something cute.
 from __future__ import annotations
 
 import functools
+import re
 import sys
+import threading
 import weakref
 from typing import TYPE_CHECKING
 
@@ -15,7 +17,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 from . import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 class Ugly:
@@ -116,6 +118,11 @@ class Ugly:
     'keepCuteSide'. One Qt does not hold, which Python alone holds, is
     removed by Qt's 'deleteLater' when the program lets go of it, as
     PySide does; see 'letGo'.
+  - A function of Qt that took the address of one need not hold it for
+    good. 'handOver' notes what a call is handed, and 'call' tells, once
+    Qt has run, what it is kept for: nothing, where Qt only read it or
+    where it is the parent; the object called, where that goes on using
+    it, as the model of 'view.setModel(model)'; see '_settleHanded'.
   - Qt calls some of its functions itself, as 'paintEvent', and a class
     of a program may write such a function anew. For that, the C++
     object Python makes is of a Cute++ class, built on the class
@@ -208,6 +215,87 @@ class Ugly:
         return True
     return False
 
+  @staticmethod
+  def _handlingOf(ritualName: str, count: int) -> Optional[str]:
+    """
+    Says what the function of Qt a ritual runs does with a QObject it is
+    handed, by what C++ and the name of the function tell:
+
+    - 'read': reads it for the call alone. So does every function C++
+      declares 'const', as 'QStyle::drawControl(..., widget) const'.
+    - 'end': lets go of it, as 'removeEventFilter'.
+    - 'set': goes on using it in the place of the one before, as
+      'setModel' with nothing but the model.
+    - 'add': goes on using it beside those before, as
+      'installEventFilter', or 'setItemDelegateForRow(row, delegate)'.
+    - None: nobody can tell, as 'createObject', whose result may use it.
+
+    Parameters
+    ----------
+
+    ritualName : str
+      The name of the ritual, which has in it the name C++ gives the
+      function. Of one written by hand nobody can tell.
+
+    count : int
+      How many arguments the function takes.
+    """
+    known = Ugly.__handlings__
+    if ritualName in known:
+      found = known[ritualName]
+    else:
+      found, words = None, Ugly.__handling_words__
+      parts = re.match(r'ritual_(?:own_)?ZN(K?)(\d.*)', ritualName)
+      if parts is not None and parts.group(1):
+        found = 'read'
+      elif parts is not None:
+        rest, name = parts.group(2), ''
+        while rest[:1].isdigit():
+          size = re.match(r'\d+', rest).group(0)
+          name = rest[len(size):len(size) + int(size)]
+          rest = rest[len(size) + int(size):]
+        word = re.match(r'[a-z]*', name).group(0)
+        if word in words['use'] and word != name:
+          found = word
+        elif word in words['end']:
+          found = 'end'
+        elif name in words['read']:
+          found = 'read'
+      known[ritualName] = found
+    if found is None or found in ('read', 'end'):
+      return found
+    return 'set' if found == 'set' and count == 1 else 'add'
+
+  @staticmethod
+  def _parentAt(address: int) -> Optional[int]:
+    """Gives the address of the parent of the QObject at an address, or
+    None."""
+    return Rituals.callFrom('QtCore', Ugly.__parent_ritual__, address)
+
+  @staticmethod
+  def endUses(user: int) -> None:
+    """
+    Qt is removing the QObject at an address, so what that used is needed
+    by it no more, as the model of a view: each is let go of that nothing
+    else needs; see '_endUse'. A function connected to the 'destroyed' of
+    the user calls this; see '_noteUser'.
+    """
+    used = Ugly.__used_by__.pop(user, None)
+    if used is None:
+      return
+    watcher = Ugly.__user_watchers__.pop(user)
+    Rituals.callFrom('QtCore', Ugly.__watch_drop_ritual__, watcher)
+    for key, ugly in used.items():
+      ugly._endUse(user, key)
+
+  @staticmethod
+  def _isUserGone(user: int) -> bool:
+    """Says whether Qt has removed a QObject of '__used_by__', where
+    nothing told: a QVideoSink cuts its connections as it goes, that to
+    its 'destroyed' among them."""
+    return Rituals.callFrom(
+        'QtCore', Ugly.__watch_ask_ritual__, Ugly.__user_watchers__[user])
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +317,28 @@ class Ugly:
   #  Every Ugly whose cute side is kept, by the address of its C++
   #  object; see 'keepCuteSide'. Held strongly.
   __kept_uglies__ = dict()  # type: Dict[int, Any]
+  #  Every Ugly handed over whose call has not run yet, weakly, under the
+  #  address it was handed over by, with the thread; see 'handOver'.
+  __handed_over__ = dict()  # type: Dict[int, Tuple[int, Any]]
+  #  What each QObject is still used by, as the model by its view: under
+  #  the address of the user, under a key naming the call, the Ugly of the
+  #  one used; see '_settleHanded'.
+  __used_by__ = dict()  # type: Dict[int, Dict[Any, Any]]
+  #  Where the C++ QPointer watching each of those users is.
+  __user_watchers__ = dict()  # type: Dict[int, int]
+  #  The rituals of functions that put one object in the place of another,
+  #  as 'setModel', of which some call is noted in '__used_by__'.
+  __replacing_rituals__ = set()  # type: Set[str]
+  #  What the name of a function says Qt does with a QObject it is handed;
+  #  see '_handlingOf'. 'use' is for a name going on with a capital.
+  __handling_words__ = {
+      'use': ('set', 'add', 'insert', 'install', 'append', 'prepend',
+              'push', 'register', 'attach'),
+      'read': ('polish', 'eventFilter'),
+      'end': ('remove', 'uninstall', 'unregister', 'detach', 'unpolish'),
+  }
+  #  What '_handlingOf' found for each ritual.
+  __handlings__ = dict()  # type: Dict[str, Optional[str]]
 
   #  Fallback Variables
 
@@ -261,6 +371,12 @@ class Ugly:
   #  The cute side, held strongly while Qt holds the C++ object; see
   #  'keepCuteSide'.
   __kept_side__ = None  # type: Any
+  #  What the cute side is kept for, where that is known: the users and
+  #  the keys of '__used_by__'. None where it is kept until Qt removes
+  #  the C++ object, or not at all.
+  __kept_for__ = None  # type: Optional[Set[Tuple[int, Any]]]
+  #  What '__kept_for__' was as 'handOver' was called.
+  __kept_before__ = None  # type: Optional[Set[Tuple[int, Any]]]
   #  Why the C++ object holds nothing any more, as C++ leaves one it
   #  moved from; see 'setEmptied'. None for one that holds what it did.
   __emptied_reason__ = None  # type: Optional[str]
@@ -1100,6 +1216,7 @@ class Ugly:
       'setCuteSide' has not been called on this Ugly.
     """
     type(self).releaseGone()
+    self.__kept_for__ = None
     if self.__kept_side__ is not None:
       return
     self.__kept_side__ = self.getCuteSide()
@@ -1108,12 +1225,179 @@ class Ugly:
   @classmethod
   def releaseGone(cls) -> None:
     """Lets go of each cute side kept whose C++ object Qt has removed,
-    so Python can collect it."""
+    so Python can collect it, and of each kept only for what it has
+    become a parent of since; see '_outlives'."""
     kept = cls.__kept_uglies__
     for address, ugly in list(kept.items()):
       if ugly.isGone():
-        del kept[address]
+        kept.pop(address, None)
         ugly.__kept_side__ = None
+      elif ugly.__kept_for__ is not None:
+        for user, key in list(ugly.__kept_for__):
+          if user not in cls.__used_by__:
+            ugly._endUse(user, key)
+          elif cls._isUserGone(user):
+            cls.endUses(user)
+          elif ugly._outlives(user):
+            cls.__used_by__[user].pop(key, None)
+            ugly._endUse(user, key)
+
+  def handOver(self, address: int) -> None:
+    """
+    Tells this Ugly that the call whose arguments are being gathered hands
+    its C++ object to Qt, by an address that is its own or that of a part
+    of it. It is disowned, see 'disown'. For a QObject that nothing kept
+    until now, 'call' tells once Qt has run what it is kept for from
+    there on; see '_settleHanded'. Where nobody does, as for a function
+    of Qt that has no object, or where the call raises, it stays kept
+    until Qt removes it.
+    """
+    handed = Ugly.__handed_over__
+    if handed:
+      handed.pop(address, None)
+    self._refuseEmptied()
+    free = self.__kept_side__ is None or self.__kept_for__ is not None
+    if not self.isWatched() or not free:
+      self.disown()
+      return
+    self.__kept_before__, self.__kept_for__ = self.__kept_for__, None
+    self.__kept_side__ = self.getCuteSide()
+    Ugly.__kept_uglies__[self.getAddress()] = self
+    handed[address] = (threading.get_ident(), weakref.ref(self))
+
+  @staticmethod
+  def takeHanded(*addresses: Any) -> List[Any]:
+    """Gives the Ugly of each QObject 'handOver' noted in this thread
+    under one of the addresses, and forgets the note."""
+    handed, here, out = Ugly.__handed_over__, threading.get_ident(), []
+    for address in addresses:
+      if isinstance(address, int) and address in handed:
+        thread, held = handed.pop(address)
+        ugly = held()
+        if ugly is not None and thread == here:
+          out.append(ugly)
+    return out
+
+  def keepFor(self, user: Optional[int] = None, key: Any = None) -> None:
+    """
+    Tells what the cute side is kept for after 'handOver': what it was
+    kept for before, and the QObject at the address 'user', which goes on
+    using it, under a key naming the call. Where that is nothing at all
+    Python alone holds it again, and it goes as the program lets go of
+    it.
+    """
+    needed = set(self.__kept_before__ or ())
+    if user is not None:
+      needed.add((user, key))
+      Ugly.__used_by__[user][key] = self
+    self.__kept_for__ = needed
+    if not needed:
+      self._endKeeping()
+
+  def _endUse(self, user: int, key: Any) -> None:
+    """The QObject at the address 'user' uses this one no more: where
+    nothing else does, and no parent holds it, it is kept no more."""
+    if self.__kept_before__ is not None:
+      self.__kept_before__.discard((user, key))
+    if self.__kept_for__ is None:
+      return
+    self.__kept_for__.discard((user, key))
+    if self.__kept_for__:
+      return
+    if not self.isGone() and self.hasParent():
+      self.__kept_for__ = None
+      return
+    self._endKeeping()
+
+  def _endKeeping(self) -> None:
+    """Lets go of the cute side, which goes where the program holds it
+    no more; see 'letGo'."""
+    self.__kept_for__ = None
+    Ugly.__kept_uglies__.pop(self.__cpp_address__, None)
+    self.__kept_side__ = None
+
+  def _outlives(self, user: int) -> bool:
+    """Says whether the QObject at an address is this one, or goes with
+    it as a child of it or of its children: what that uses of this one
+    needs no keeping."""
+    mine, other = self.getAddress(), user  # type: int, Optional[int]
+    while other:
+      if other == mine:
+        return True
+      other = Ugly._parentAt(other)
+    return False
+
+  def _noteUser(self, user: int) -> None:
+    """This one, at the address 'user', goes on using another QObject:
+    has 'endUses' called as Qt removes it. One noted there before and gone
+    since, unknown to anybody, ends its uses first."""
+    if user in Ugly.__used_by__ and Ugly._isUserGone(user):
+      Ugly.endUses(user)
+    if user not in Ugly.__used_by__:
+      Ugly.__used_by__[user] = dict()
+      Ugly.__user_watchers__[user] = Rituals.callFrom(
+          'QtCore', Ugly.__watch_make_ritual__, user)
+      self.getCuteSide()._tellEnd(Ugly.endUses, user)
+
+  def _settleHanded(
+      self,
+      ritualName: str,
+      args: Tuple[Any, ...],
+      taken: List[Any],
+  ) -> None:
+    """
+    Qt has run a ritual on the C++ object. Tells each QObject the call
+    handed over what it is kept for from here on:
+
+    - Qt has given it a parent: it is kept until Qt removes it.
+    - It is this one, or a parent of it, as the window of
+      'field.installEventFilter(window)', or was only read: nothing.
+    - This one goes on using it, as a view its model: it is kept until
+      Qt removes this one, or until 'removeEventFilter' and its like
+      are handed it. One that 'setModel' and its like put in its place
+      ends its use as well.
+    - Nobody can tell, or this one is no QObject, whose end Qt tells, as
+      a QDBusConnection: it is kept until Qt removes it.
+
+    Parameters
+    ----------
+
+    ritualName : str
+      The ritual that ran.
+
+    args : Tuple[Any, ...]
+      What it was handed after the address of this one.
+
+    taken : List[Any]
+      The Uglies of what was handed over; see 'takeHanded'.
+    """
+    if self.isGone():
+      return
+    user, uses = self.getAddress(), Ugly.__used_by__
+    handling = Ugly._handlingOf(ritualName, len(args))
+    if handling == 'set' and ritualName in uses.get(user, ()):
+      uses[user].pop(ritualName)._endUse(user, ritualName)
+    for ugly in taken:
+      if ugly.isGone():
+        continue
+      address = ugly.getAddress()
+      if handling == 'end':
+        for key in list(uses.get(user, ())):
+          if isinstance(key, tuple) and key[1] == address:
+            uses[user].pop(key)._endUse(user, key)
+      if ugly.hasParent():
+        continue
+      watched = self.isWatched()
+      if handling in ('read', 'end') or watched and ugly._outlives(user):
+        ugly.keepFor()
+      elif handling is not None and watched:
+        if handling == 'set':
+          Ugly.__replacing_rituals__.add(ritualName)
+        self._noteUser(user)
+        ugly.keepFor(
+            user, ritualName if handling == 'set' else (ritualName, address))
+      else:
+        Ugly.releaseGone()
 
   def letGo(self) -> None:
     """
@@ -1139,10 +1423,30 @@ class Ugly:
     if self.isGone() or self.hasParent():
       return
     address = self.getAddress()
+    self._dropTaken()
+    Rituals.callFrom('QtCore', self.__remove_ritual__, address)
+
+  def _dropTaken(self) -> None:
+    """Takes back from C++ each function of the program handed to it, so
+    that Qt's own run from here on; see 'noteTaken'."""
+    address = self.getAddress()
     for partName, takeRitual, key in self.__taken_keys__:
       Rituals.callFrom(partName, takeRitual, address, key, None)
     self.__taken_keys__ = ()
-    Rituals.callFrom('QtCore', self.__remove_ritual__, address)
+
+  @classmethod
+  def endTaken(cls) -> None:
+    """
+    Python ends: takes back from C++ each function of the program that a
+    QObject still there was handed. Qt removes the application after Python
+    is gone, and still asks the filters installed on it then, so that
+    'app.installEventFilter(Own())' ended the program in a crash. Set to
+    run after 'CuteMixin._finishDeletes'.
+    """
+    for ugly in list(cls.__by_address__.values()):
+      if ugly.__taken_keys__ and ugly.isWatched() and not ugly.isEmptied():
+        if not ugly.isGone():
+          ugly._dropTaken()
 
   def call(self, ritualName: str, *args: Any) -> Any:
     """
@@ -1211,5 +1515,9 @@ class Ugly:
     """
     if self.__part_name__ is None:
       raise MissingVariable(self, '__part_name__', str)
-    return Rituals.callFrom(
+    taken = Ugly.takeHanded(*args) if Ugly.__handed_over__ else None
+    out = Rituals.callFrom(
         self.__part_name__, ritualName, self.getAddress(), *args)
+    if taken or ritualName in Ugly.__replacing_rituals__:
+      self._settleHanded(ritualName, args, taken or [])
+    return out

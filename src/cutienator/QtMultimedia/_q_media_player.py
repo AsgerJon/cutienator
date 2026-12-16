@@ -5,8 +5,9 @@ QMediaPlayer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qmediaplayer.h, Qt 6.12.0. Changes made here are lost, save
-#  'setSourceDevice', 'setSource', written by hand on 2026-12-15 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setSourceDevice', 'setSource', written by hand on 2026-12-15, and
+#  'setAudioOutput', 'setAudioBufferOutput', written by hand on 2026-12-16,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -789,13 +790,16 @@ class QMediaPlayer(QObject):
 
     output : Optional[QAudioBufferOutput]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It stays in memory until Qt removes it: written by hand on
+      2026-12-16 (the ledger's P115), as one another was put in the place
+      of still calls the player as it goes, which takes the other away, or
+      ends the program where the player is gone.
     """
     #  void QMediaPlayer::setAudioBufferOutput(QAudioBufferOutput *output)
     self.uglySide.call(
         'ritual_ZN12QMediaPlayer20setAudioBufferOutputEP18QAudioBufferOutpu'
         't',
-        self._addressOf(output),
+        self._giveAddress(output),
     )
 
   @overload(QAudioOutput)
@@ -812,12 +816,19 @@ class QMediaPlayer(QObject):
     output : Optional[QAudioOutput]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Written by hand on 2026-12-16 (the ledger's P115): the one before is
+    taken away first, by None. Handed the next one straight away, Qt
+    forgets it half way, and 'audioOutput' gives None: the next one then
+    calls the player as it goes, which ends the program where the player
+    is gone.
     """
     #  void QMediaPlayer::setAudioOutput(QAudioOutput *output)
-    self.uglySide.call(
-        'ritual_ZN12QMediaPlayer14setAudioOutputEP12QAudioOutput',
-        self._addressOf(output),
-    )
+    ritual = 'ritual_ZN12QMediaPlayer14setAudioOutputEP12QAudioOutput'
+    before = self.audioOutput()
+    if before is not None and before is not output:
+      self.uglySide.call(ritual, None)
+    self.uglySide.call(ritual, self._addressOf(output))
 
   @overload(QObject)
   @overload(NoneType)

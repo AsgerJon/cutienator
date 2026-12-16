@@ -4,7 +4,9 @@ QInputDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qinputdialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qinputdialog.h, Qt 6.12.0. Changes made here are lost, save
+#  'getText', 'getMultiLineText', 'getItem', 'getInt', 'getDouble', written
+#  by hand on 2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -240,7 +242,7 @@ class QInputDialog(QDialog):
         'ritual_ZN12QInputDialog7getTextEP7QWidgetRK7QStringS4_N9QLineEdit8'
         'EchoModeES4_Pb6QFlagsIN2Qt10WindowTypeEES8_INS9_15InputMethodHintE'
         'E',
-        CuteMixin._addressOf(parent), title, label, echo.value, text,
+        CuteMixin._lentAddressOf(parent), title, label, echo.value, text,
         ctypes.addressof(ok), flags.value, inputMethodHints.value,
     )
     return given, ok.value
@@ -309,7 +311,7 @@ class QInputDialog(QDialog):
         'QtWidgets',
         'ritual_ZN12QInputDialog16getMultiLineTextEP7QWidgetRK7QStringS4_S4'
         '_Pb6QFlagsIN2Qt10WindowTypeEES6_INS7_15InputMethodHintEE',
-        CuteMixin._addressOf(parent), title, label, text,
+        CuteMixin._lentAddressOf(parent), title, label, text,
         ctypes.addressof(ok), flags.value, inputMethodHints.value,
     )
     return given, ok.value
@@ -396,7 +398,7 @@ class QInputDialog(QDialog):
         'QtWidgets',
         'ritual_ZN12QInputDialog7getItemEP7QWidgetRK7QStringS4_RK5QListIS2_'
         'EibPb6QFlagsIN2Qt10WindowTypeEESA_INSB_15InputMethodHintEE',
-        CuteMixin._addressOf(parent), title, label,
+        CuteMixin._lentAddressOf(parent), title, label,
         CuteMixin._valueOf(items), current, editable, ctypes.addressof(ok),
         flags.value, inputMethodHints.value,
     )
@@ -475,7 +477,7 @@ class QInputDialog(QDialog):
         'QtWidgets',
         'ritual_ZN12QInputDialog6getIntEP7QWidgetRK7QStringS4_iiiiPb6QFlags'
         'IN2Qt10WindowTypeEE',
-        CuteMixin._addressOf(parent), title, label, value, minValue,
+        CuteMixin._lentAddressOf(parent), title, label, value, minValue,
         maxValue, step, ctypes.addressof(ok), flags.value,
     )
     return given, ok.value
@@ -565,7 +567,7 @@ class QInputDialog(QDialog):
         'QtWidgets',
         'ritual_ZN12QInputDialog9getDoubleEP7QWidgetRK7QStringS4_dddiPb6QFl'
         'agsIN2Qt10WindowTypeEEd',
-        CuteMixin._addressOf(parent), title, label, value, minValue,
+        CuteMixin._lentAddressOf(parent), title, label, value, minValue,
         maxValue, decimals, ctypes.addressof(ok), flags.value, step,
     )
     return given, ok.value

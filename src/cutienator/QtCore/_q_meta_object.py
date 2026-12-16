@@ -6,11 +6,13 @@ QMetaObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
 #  'staticMetaObject', written by hand on 2026-12-06, 'invokeMethod' (its
-#  forms taking a function; the others as ClassGenerator wrote them),
-#  written by hand on 2026-12-08, and '__cast_as__', 'Connection.__bool__',
+#  forms taking a function; the others as ClassGenerator wrote them), written
+#  by hand on 2026-12-08, and '__cast_as__', 'Connection.__bool__',
 #  'Connection.__doc__', 'SuperData.__doc__', written by hand on 2026-12-07,
-#  and 'SuperData.link', written by hand on 2026-12-12, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  and 'SuperData.link', written by hand on 2026-12-12, and 'connect',
+#  'disconnect', 'disconnectOne', 'connectSlotsByName', 'activate',
+#  'metacall', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1068,8 +1070,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     types = CuteMixin._memoryOf(types, ctypes.c_int, True)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject7connectEPK7QObjectiS2_iiPi',
-        CuteMixin._addressOf(sender), signal_index,
-        CuteMixin._addressOf(receiver), method_index, type, types[0],
+        CuteMixin._lentAddressOf(sender), signal_index,
+        CuteMixin._lentAddressOf(receiver), method_index, type, types[0],
     )
     return QMetaObject.Connection._cuteOwning(address)
 
@@ -1111,8 +1113,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      const QObject *receiver, int method_index)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject10disconnectEPK7QObjectiS2_i',
-        CuteMixin._addressOf(sender), signal_index,
-        CuteMixin._addressOf(receiver), method_index,
+        CuteMixin._lentAddressOf(sender), signal_index,
+        CuteMixin._lentAddressOf(receiver), method_index,
     )
 
   @staticmethod
@@ -1153,8 +1155,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #      signal_index, const QObject *receiver, int method_index)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject13disconnectOneEPK7QObjectiS2_i',
-        CuteMixin._addressOf(sender), signal_index,
-        CuteMixin._addressOf(receiver), method_index,
+        CuteMixin._lentAddressOf(sender), signal_index,
+        CuteMixin._lentAddressOf(receiver), method_index,
     )
 
   @staticmethod
@@ -1177,7 +1179,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  void QMetaObject::connectSlotsByName(QObject *o)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject18connectSlotsByNameEP7QObject',
-        CuteMixin._addressOf(o),
+        CuteMixin._lentAddressOf(o),
     )
 
   @staticmethod
@@ -1216,7 +1218,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject8activateEP7QObjectiPPv',
-        CuteMixin._addressOf(sender), signal_index, argv[0],
+        CuteMixin._lentAddressOf(sender), signal_index, argv[0],
     )
 
   @staticmethod
@@ -1262,7 +1264,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject8activateEP7QObjectPKS_iPPv',
-        CuteMixin._addressOf(sender), CuteMixin._addressOf(a1),
+        CuteMixin._lentAddressOf(sender), CuteMixin._addressOf(a1),
         local_signal_index, argv[0],
     )
 
@@ -1306,7 +1308,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject8activateEP7QObjectiiPPv',
-        CuteMixin._addressOf(sender), signal_offset, local_signal_index,
+        CuteMixin._lentAddressOf(sender), signal_offset, local_signal_index,
         argv[0],
     )
 
@@ -1429,7 +1431,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKcN2Qt14ConnectionT'
         'ypeE22QGenericReturnArgument16QGenericArgumentS7_S7_S7_S7_S7_S7_S7'
         '_S7_S7_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
+        CuteMixin._lentAddressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
         type.value, CuteMixin._valueOf(ret), CuteMixin._valueOf(val0),
         CuteMixin._valueOf(val1), CuteMixin._valueOf(val2),
         CuteMixin._valueOf(val3), CuteMixin._valueOf(val4),
@@ -1551,7 +1553,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKc22QGenericReturnA'
         'rgument16QGenericArgumentS5_S5_S5_S5_S5_S5_S5_S5_S5_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
+        CuteMixin._lentAddressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
         CuteMixin._valueOf(ret), CuteMixin._valueOf(val0),
         CuteMixin._valueOf(val1), CuteMixin._valueOf(val2),
         CuteMixin._valueOf(val3), CuteMixin._valueOf(val4),
@@ -1670,7 +1672,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKcN2Qt14ConnectionT'
         'ypeE16QGenericArgumentS6_S6_S6_S6_S6_S6_S6_S6_S6_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
+        CuteMixin._lentAddressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
         type.value, CuteMixin._valueOf(val0), CuteMixin._valueOf(val1),
         CuteMixin._valueOf(val2), CuteMixin._valueOf(val3),
         CuteMixin._valueOf(val4), CuteMixin._valueOf(val5),
@@ -1781,7 +1783,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN11QMetaObject12invokeMethodEP7QObjectPKc16QGenericArgumen'
         'tS4_S4_S4_S4_S4_S4_S4_S4_S4_',
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
+        CuteMixin._lentAddressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
         CuteMixin._valueOf(val0), CuteMixin._valueOf(val1),
         CuteMixin._valueOf(val2), CuteMixin._valueOf(val3),
         CuteMixin._valueOf(val4), CuteMixin._valueOf(val5),
@@ -1929,7 +1931,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     blocking = Qt.ConnectionType.BlockingQueuedConnection
     if context is not None and connection.value == blocking.value:
       here = CuteMixin._addressOf(QThread.currentThread(), 'QObject')
-      lives = CuteMixin._addressOf(context.thread(), 'QObject')
+      lives = CuteMixin._lentAddressOf(context.thread(), 'QObject')
       if here is not None and here == lives:
         infoSpec = """Qt's 'QMetaObject::invokeMethod' would wait forever:
         'BlockingQueuedConnection' waits for a call that only this thread,
@@ -2068,7 +2070,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     try:
       return Rituals.callFrom(
           'QtCore', 'ritual_cute_invoke_function',
-          CuteMixin._addressOf(context, 'QObject'),
+          CuteMixin._lentAddressOf(context, 'QObject'),
           ctypes.cast(callForQt, ctypes.c_void_p).value,
           ctypes.cast(dropForQt, ctypes.c_void_p).value,
           key, connection.value)
@@ -2117,7 +2119,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     argv = CuteMixin._memoryOf(argv, ctypes.c_void_p, True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject8metacallEP7QObjectNS_4CallEiPPv',
-        CuteMixin._addressOf(object), cl.value, idx, argv[0],
+        CuteMixin._lentAddressOf(object), cl.value, idx, argv[0],
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

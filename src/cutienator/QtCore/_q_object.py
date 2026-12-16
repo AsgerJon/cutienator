@@ -6,11 +6,11 @@ QObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save
 #  '_matchesChild', '_checkFind', 'findChild', 'findChildren',
-#  'moveToThread', 'objectNameChanged', written by hand on 2026-12-01 and
-#  kept by hand (the last on 2026-12-03), and 'bindableObjectName', written
-#  by hand on 2026-12-04 and kept by hand, and 'setParent', 'deleteLater',
-#  written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'moveToThread', 'objectNameChanged', written by hand on 2026-12-01, and
+#  'connect', 'disconnect', written by hand on 2026-12-16, and kept by hand
+#  (the last on 2026-12-03), and 'bindableObjectName', written by hand on
+#  2026-12-04 and kept by hand, and 'setParent', 'deleteLater', written by
+#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -239,8 +239,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QObject7connectEPKS_PKcS1_S3_N2Qt14ConnectionTypeE',
-        CuteMixin._addressOf(sender), CuteMixin._bytesOf(signal),
-        CuteMixin._addressOf(receiver), CuteMixin._bytesOf(member),
+        CuteMixin._lentAddressOf(sender), CuteMixin._bytesOf(signal),
+        CuteMixin._lentAddressOf(receiver), CuteMixin._bytesOf(member),
         type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
@@ -305,8 +305,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN7QObject7connectEPKS_RK11QMetaMethodS1_S4_N2Qt14Connectio'
         'nTypeE',
-        CuteMixin._addressOf(sender), CuteMixin._valueOf(signal),
-        CuteMixin._addressOf(receiver), CuteMixin._valueOf(method),
+        CuteMixin._lentAddressOf(sender), CuteMixin._valueOf(signal),
+        CuteMixin._lentAddressOf(receiver), CuteMixin._valueOf(method),
         type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
@@ -369,7 +369,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      char *signal, const char *member, Qt::ConnectionType type) const
     address = self.uglySide.call(
         'ritual_ZNK7QObject7connectEPKS_PKcS3_N2Qt14ConnectionTypeE',
-        self._addressOf(sender), self._bytesOf(signal),
+        self._lentAddressOf(sender), self._bytesOf(signal),
         self._bytesOf(member), type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
@@ -482,8 +482,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      const QObject *receiver, const char *member)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QObject10disconnectEPKS_PKcS1_S3_',
-        CuteMixin._addressOf(sender), CuteMixin._bytesOf(signal),
-        CuteMixin._addressOf(receiver), CuteMixin._bytesOf(member),
+        CuteMixin._lentAddressOf(sender), CuteMixin._bytesOf(signal),
+        CuteMixin._lentAddressOf(receiver), CuteMixin._bytesOf(member),
     )
 
   @staticmethod
@@ -527,8 +527,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      &signal, const QObject *receiver, const QMetaMethod &member)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QObject10disconnectEPKS_RK11QMetaMethodS1_S4_',
-        CuteMixin._addressOf(sender), CuteMixin._valueOf(signal),
-        CuteMixin._addressOf(receiver), CuteMixin._valueOf(member),
+        CuteMixin._lentAddressOf(sender), CuteMixin._valueOf(signal),
+        CuteMixin._lentAddressOf(receiver), CuteMixin._valueOf(member),
     )
 
   @overload()
@@ -577,7 +577,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      const char *member) const
     return self.uglySide.call(
         'ritual_ZNK7QObject10disconnectEPKcPKS_S1_',
-        self._bytesOf(signal), self._addressOf(receiver),
+        self._bytesOf(signal), self._lentAddressOf(receiver),
         self._bytesOf(member),
     )
 
@@ -611,7 +611,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      const
     return self.uglySide.call(
         'ritual_ZNK7QObject10disconnectEPKS_PKc',
-        self._addressOf(receiver), self._bytesOf(member),
+        self._lentAddressOf(receiver), self._bytesOf(member),
     )
 
   @staticmethod

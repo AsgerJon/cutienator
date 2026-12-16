@@ -4,14 +4,14 @@ QDBusConnection binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusconnection.h, Qt 6.12.0. Changes made here are lost,
-#  save 'connect', 'disconnect', 'registerObject', 'unregisterObject',
-#  'send', 'interface', 'registerService', 'unregisterService', written
-#  by hand on 2026-12-03 and kept by hand: a slot named as text, and a
-#  function, are connected through a DBusReceiver, see
-#  QtDBus/_d_bus_receiver.py; an object of a program is served by a
-#  DBusExporter, see QtDBus/_d_bus_exporter.py; where no D-Bus runs, a
-#  service runs on the carrier, see QtDBus/_d_bus_carrier.py, and
+#  QtDBus/qdbusconnection.h, Qt 6.12.0. Changes made here are lost, save
+#  'connect', 'disconnect', 'registerObject', 'unregisterObject', 'send',
+#  'interface', 'registerService', 'unregisterService', written by hand on
+#  2026-12-03, and 'callWithCallback', written by hand on 2026-12-16, and
+#  kept by hand: a slot named as text, and a function, are connected through
+#  a DBusReceiver, see QtDBus/_d_bus_receiver.py; an object of a program is
+#  served by a DBusExporter, see QtDBus/_d_bus_exporter.py; where no D-Bus
+#  runs, a service runs on the carrier, see QtDBus/_d_bus_carrier.py, and
 #  'interface' gives a CarrierBusInterface.
 from __future__ import annotations
 
@@ -570,7 +570,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK15QDBusConnection16callWithCallbackERK12QDBusMessageP7QO'
         'bjectPKcS6_i',
-        self._valueOf(message), self._addressOf(receiver),
+        self._valueOf(message), self._giveAddress(receiver),
         self._bytesOf(returnMethod), self._bytesOf(errorMethod), timeout,
     )
 
@@ -618,7 +618,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK15QDBusConnection16callWithCallbackERK12QDBusMessageP7QO'
         'bjectPKci',
-        self._valueOf(message), self._addressOf(receiver),
+        self._valueOf(message), self._giveAddress(receiver),
         self._bytesOf(slot), timeout,
     )
 

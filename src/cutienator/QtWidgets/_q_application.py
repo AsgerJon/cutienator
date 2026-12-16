@@ -4,7 +4,9 @@ QApplication binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qapplication.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qapplication.h, Qt 6.12.0. Changes made here are lost, save
+#  'palette', 'font', 'setActiveWindow', 'alert', written by hand on
+#  2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -240,7 +242,7 @@ class QApplication(QGuiApplication):
     #  QPalette QApplication::palette(const QWidget *a0)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication7paletteEPK7QWidget',
-        CuteMixin._addressOf(a0),
+        CuteMixin._lentAddressOf(a0),
     )
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
@@ -346,7 +348,7 @@ class QApplication(QGuiApplication):
     #  QFont QApplication::font(const QWidget *a0)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication4fontEPK7QWidget',
-        CuteMixin._addressOf(a0),
+        CuteMixin._lentAddressOf(a0),
     )
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
@@ -571,7 +573,7 @@ class QApplication(QGuiApplication):
     #  void QApplication::setActiveWindow(QWidget *act)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication15setActiveWindowEP7QWidget',
-        CuteMixin._addressOf(act),
+        CuteMixin._lentAddressOf(act),
     )
 
   @staticmethod
@@ -730,7 +732,7 @@ class QApplication(QGuiApplication):
     #  void QApplication::alert(QWidget *widget, int duration)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication5alertEP7QWidgeti',
-        CuteMixin._addressOf(widget), duration,
+        CuteMixin._lentAddressOf(widget), duration,
     )
 
   @staticmethod

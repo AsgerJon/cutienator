@@ -6,10 +6,11 @@ QJSEngine binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qjsengine.h, Qt 6.12.0. Changes made here are lost, save
 #  '_castFrom', '_findSource', '_findTargetType', '_refuseWide',
-#  '_makeOfVariant' (written by hand on 2026-12-14),
-#  '_takeFrom', 'coerceValue', 'fromManagedValue', 'fromPrimitiveValue',
+#  '_makeOfVariant' (written by hand on 2026-12-14), '_takeFrom',
+#  'coerceValue', 'fromManagedValue', 'fromPrimitiveValue',
 #  'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
-#  'toScriptValue', written by hand on 2026-12-06 and kept by hand; see
+#  'toScriptValue', written by hand on 2026-12-06, and 'objectOwnership',
+#  written by hand on 2026-12-16, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -240,7 +241,7 @@ class QJSEngine(QObject):
     #  ObjectOwnership QJSEngine::objectOwnership(QObject *a0)
     return QJSEngine.ObjectOwnership(Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngine15objectOwnershipEP7QObject',
-        CuteMixin._addressOf(object),
+        CuteMixin._lentAddressOf(object),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

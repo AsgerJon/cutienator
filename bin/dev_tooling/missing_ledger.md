@@ -129,8 +129,8 @@ to fix' below, of each gap row in the tables after it.
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 98 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 14 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
-| P115 | fault | A QObject handed to a function of Qt that does not take it over stays in memory for good: 'view.setModel(QStandardItemModel())' | some 400 functions named 'set...' | a change in the core, tried as a table first; see the entry |
-| P114 | fault | A copy of a QScxmlCompiler ends the program | 1 class | by hand: refuse the copy; see the entry |
+| P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
+| P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -143,8 +143,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 27 problems (at about 00:08 on
+In all: 94 gaps in 15 rows, and 27 problems (at about 01:25 on
 2026-12-16
+P114, P115 and P116 struck: a window, and what it was handed to or handed
+over, is removed once nothing uses it; P117 and P118 found with it; at about
+00:08 on 2026-12-16
 P113 struck: a QIODevice handed to Qt is removed once nothing uses it; P114
 and P115 found with it, a copy that ends the program, and the same fault for
 every other QObject; at about 23:27 on
@@ -886,31 +889,66 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
-- P115. Found 2026-12-16, open. What P113 was for a QIODevice holds for
-  every QObject: one Python made and handed to a function of Qt that does
-  not take it over is never removed. Tried, 5 of 5 stay after the object
-  they were handed to is gone: 'QTableView.setModel', 'QLabel.setMovie',
-  'QGraphicsView.setScene', 'QTextEdit.setDocument', 'QCompleter.setModel'
-  (`tmp/keep/eldritch/device/sibling_case.py`). So a window that makes a
-  model for its table leaves the model behind each time it is closed. Some
-  400 functions named 'set...' hand a QObject over by '_addressOf', and
-  1,500 functions in all, in 452 class files (`sibling_count.py` there); for
-  each Qt's documentation says whether it takes the object over, as
-  'QWidget.setLayout' does. The cure is that of P113, the object held by the
-  one it was handed to. Not file by file, and no generator: in the core,
-  where a call that handed a QObject over looks, once Qt has run, whether
-  that has a parent now. With one, Qt removes it, as today; with none, the
-  object called holds it, under the name of the ritual, so that the next
-  'setModel' lets go of the one before. To be looked at first: what takes an
-  object over without becoming its parent, and functions that take several
-  one after the other, as 'installEventFilter'.
-- P114. Found 2026-12-16, open. 'QScxmlCompiler(other)', and 'copy.copy' of
-  one, ends the program as the two go, 3 of 3 times: Qt's class does not
-  forbid its copy, and both remove the same object. Looked for in all of
-  Qt's headers (`copy_scan.py` in the same folder): 8 classes have that
-  shape. QBindingStorage, QOpenGLFunctions, QDBusContext and QGestureEvent
-  do not end the program; QFuture and the two touch sequences of QTest were
-  not tried. The cure: the cute class refuses the copy, by hand.
+- P118. Found 2026-12-16, open. Beside its parent a constructor may
+  be handed another QObject, as the model of 'QCompleter(model)': that one is
+  kept until Qt removes it, as before P115. 284 constructors. They are left
+  because the objects made may hand it on, as a QQmlComponent its engine to
+  what it creates, so that nobody can tell from outside for how long it is
+  needed. 'QPropertyAnimation(window, name)' is mended: Qt watches its target
+  and minds the end of it.
+- P117. Found 2026-12-16, open. A child with a parent is kept by cutienator
+  until Qt removes it. Where the child holds its window by a name of Python,
+  or a button has 'lambda: window.close()' connected, the window is held by
+  what only goes with it, and stays. Tried: 'panel.owner = window' and the
+  lambda stay; 'clicked.connect(window.close)' does not, as a method is held
+  weakly (`tmp/keep/eldritch/handed/more_windows.py`). The road: a child held
+  by the cute object of its parent in the place of by the module, so that
+  Python's collector sees the circle. What is in the way: Qt gives a child
+  another parent without a word, as a layout does, and its cute object would
+  go with the old one.
+- P116. Found and struck 2026-12-16, written by hand. A program with a filter
+  of its own on the application, 'app.installEventFilter(Own())', ended in a
+  crash, 3 of 3 times: Qt removes the application after Python is gone, and
+  still asks the filter. As Python ends, after the removals of
+  'CuteMixin._finishDeletes', every function of the program a QObject still
+  there was handed is taken back from C++ ('Ugly.endTaken').
+- P115. Found and struck 2026-12-16, written by hand, in the core. One
+  QObject handed to Qt was kept until Qt removed it, whatever Qt did with it.
+  That held for the window itself: 'QPushButton('x', window)', a layout,
+  'sendEvent', a question to the style, each kept a window in memory for
+  good, as the program let go of it, and so all in it. Now Qt is asked once
+  the call has run ('Ugly.handOver', 'Ugly._settleHanded'):
+  - it has a parent: kept until Qt removes it, as before;
+  - it is the parent, or an ancestor, of the one it was handed to, or of the
+    one made with it: not kept, the program alone holds it;
+  - C++ calls the function const, as 'QStyle::drawControl': read for the call
+    alone, not kept;
+  - a function 'set...', 'add...', 'insert...', 'install...' and the like of
+    a QObject: kept until that one is gone, or 'setModel' puts another in its
+    place, or 'remove...' takes it away;
+  - anything else, where nobody can tell: kept as before.
+  By hand, 41 class files: the functions with no object ('QMessageBox.about
+  (window, ...)', 'sendEvent', 'QTimer.singleShot') lend what they are
+  handed; six const functions that keep it all the same give it away.
+  Tried as a table, each in a program of its own: 224 functions. None ends
+  the program, but for 24 where the program itself removes what is in use, as
+  the scroll bar of a view: so on the code before. Each object goes once what
+  used it is gone, but for the widget a QMdiSubWindow is handed another in
+  the place of, which stays, as before (`probe_all.py` in
+  `tmp/keep/eldritch/handed/`). The table found two faults of Qt's own in
+  QMediaPlayer, where an audio output replaced by another calls the player
+  after its end: 'setAudioOutput' takes the one before away first now, and
+  what 'setAudioBufferOutput' is handed stays.
+  Measured here, one core: a child of a window 0.7 ms (was 1.4), a question
+  to the style 55 us (was 347), with 200 children about.
+- P114. Found and struck 2026-12-16, written by hand. 'QScxmlCompiler(
+  other)', and 'copy.copy' of one, ended the program as the two went, 3 of 3
+  times: Qt's class does not forbid its copy, and both remove the same
+  object. The copy raises TypeError now. Looked for in all of Qt's headers
+  (`tmp/keep/eldritch/device/copy_scan.py`): 8 classes have that shape.
+  QBindingStorage, QOpenGLFunctions, QDBusContext, QGestureEvent and the two
+  touch sequences of QTest do not end the program; a QFuture shares its
+  state by Qt's own count.
 - P113. Found and struck 2026-12-15, written by hand. A QIODevice Python
   made and handed to Qt was never removed, with all it held:
   'pixmap.save(QBuffer(), "PNG")' left the picture in memory for good. 82
@@ -1630,6 +1668,21 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 01:25, on his word to go on: P115, what a QObject
+  handed to Qt is kept alive for, by hand, in the core ('Ugly.handOver' and
+  '_settleHanded') and 42 class files; P114, the copy of a QScxmlCompiler,
+  refused; P116, the crash at the end of a program with a filter on its
+  application. A window with children is removed once the program lets go of
+  it, as in PySide6: one shown and held by nothing goes at once, where its
+  children kept it before. Found and open: P117, P118.
+  `tests/test_ledger_objects_handed_over.py` (23 tests). 43 by_hand lines.
+  Checked on his PC, one core, with the display hidden: keep check "same text
+  True" for the 43 class files; the suite,
+  226 of 226 test files pass (54 skip something), 9m29s;
+  the five example checks. No ritual changed, so no Summon. Not checked:
+  another system than Linux; the dialogs of the system ('QFileDialog.
+  getOpenFileName' and the like), which wait for a person.
 
 - 2026-12-16, at about 00:08, on his word to go on: P113, a QIODevice handed
   to Qt is removed once nothing uses it, by hand: 68 functions, 46 class

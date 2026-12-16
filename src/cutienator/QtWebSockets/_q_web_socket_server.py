@@ -6,7 +6,8 @@ QWebSocketServer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebSockets/qwebsocketserver.h, Qt 6.12.0. Changes made here are lost,
 #  save '_cuteVersionList', 'supportedVersions', written by hand on
-#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-07, and 'handleConnection', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -865,7 +866,7 @@ class QWebSocketServer(QObject):
     #  void QWebSocketServer::handleConnection(QTcpSocket *socket) const
     self.uglySide.call(
         'ritual_ZNK16QWebSocketServer16handleConnectionEP10QTcpSocket',
-        self._addressOf(socket),
+        self._giveAddress(socket),
     )
 
   @overload(QAbstractSocket.SocketError)

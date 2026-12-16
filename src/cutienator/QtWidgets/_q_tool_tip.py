@@ -4,7 +4,9 @@ QToolTip binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtooltip.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtooltip.h, Qt 6.12.0. Changes made here are lost, save
+#  'showText', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -132,7 +134,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN8QToolTip8showTextERK6QPointRK7QStringP7QWidgetRK5QRecti',
-        CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w),
+        CuteMixin._valueOf(pos), text, CuteMixin._lentAddressOf(w),
         CuteMixin._valueOf(rect), msecShowTime,
     )
 

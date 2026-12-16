@@ -6,7 +6,8 @@ QMenu binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost, save
 #  'platformMenu', 'setPlatformMenu' and '__doc__', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-15, and 'menuInAction', 'exec', written by hand on 2026-12-16, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -188,7 +189,7 @@ class QMenu(QWidget):
     #  QMenu *QMenu::menuInAction(const QAction *action)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN5QMenu12menuInActionEPK7QAction',
-        CuteMixin._addressOf(action),
+        CuteMixin._lentAddressOf(action),
     )
     return QMenu._cuteAt(address)
 
@@ -1302,7 +1303,7 @@ class QMenu(QWidget):
     #  QAction *QMenu::exec(const QPoint &pos, QAction *at)
     address = self.uglySide.call(
         'ritual_ZN5QMenu4execERK6QPointP7QAction',
-        self._valueOf(pos), self._addressOf(at),
+        self._valueOf(pos), self._lentAddressOf(at),
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
@@ -1360,7 +1361,7 @@ class QMenu(QWidget):
         'QtWidgets',
         'ritual_ZN5QMenu4execERK5QListIP7QActionERK6QPointS2_P7QWidget',
         CuteMixin._valueOf(actions), CuteMixin._valueOf(pos),
-        CuteMixin._addressOf(at), CuteMixin._addressOf(parent),
+        CuteMixin._lentAddressOf(at), CuteMixin._lentAddressOf(parent),
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)

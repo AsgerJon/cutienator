@@ -5,7 +5,8 @@ QGeoSatelliteInfoSource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qgeosatelliteinfosource.h, Qt 6.12.0. Changes made here are
-#  lost, save 'bindableUpdateInterval', written by hand on 2026-12-04 and
+#  lost, save 'bindableUpdateInterval', written by hand on 2026-12-04, and
+#  'createDefaultSource', 'createSource', written by hand on 2026-12-16, and
 #  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -184,7 +185,7 @@ class QGeoSatelliteInfoSource(QObject):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent),
+        CuteMixin._lentAddressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -229,7 +230,7 @@ class QGeoSatelliteInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource19createDefaultSourceERK4QMapI7Q'
         'String8QVariantEP7QObject',
-        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent),
+        CuteMixin._valueOf(parameters), CuteMixin._lentAddressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -271,7 +272,7 @@ class QGeoSatelliteInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource12createSourceERK7QStringP7QObje'
         'ct',
-        sourceName, CuteMixin._addressOf(parent),
+        sourceName, CuteMixin._lentAddressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -321,7 +322,7 @@ class QGeoSatelliteInfoSource(QObject):
         'ritual_ZN23QGeoSatelliteInfoSource12createSourceERK7QStringRK4QMap'
         'IS0_8QVariantEP7QObject',
         sourceName, CuteMixin._valueOf(parameters),
-        CuteMixin._addressOf(parent),
+        CuteMixin._lentAddressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 

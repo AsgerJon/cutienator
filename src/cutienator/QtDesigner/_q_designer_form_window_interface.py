@@ -7,8 +7,9 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost,
 #  save 'simplifySelection', '__virtual_functions__' (with
 #  'simplifySelection'), '__virtual_left_out__' (without it), written by hand
-#  on 2026-12-12, and 'setContents', written by hand on 2026-12-15, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-12, and 'setContents', written by hand on 2026-12-15, and
+#  'findFormWindow', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -242,7 +243,7 @@ class QDesignerFormWindowInterface(QWidget):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QWidget',
-        CuteMixin._addressOf(w),
+        CuteMixin._lentAddressOf(w),
     )
     return QDesignerFormWindowInterface._cuteAt(address)
 
@@ -277,7 +278,7 @@ class QDesignerFormWindowInterface(QWidget):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QObject',
-        CuteMixin._addressOf(obj),
+        CuteMixin._lentAddressOf(obj),
     )
     return QDesignerFormWindowInterface._cuteAt(address)
 

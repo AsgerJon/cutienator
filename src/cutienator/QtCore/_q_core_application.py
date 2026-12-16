@@ -7,7 +7,9 @@ QCoreApplication binding of the Qt C++
 #  QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost, save
 #  'nativeInterface', 'requestPermission', 'aboutToQuit', written by hand on
 #  2026-12-06, and 'CompiledVersion', written by hand on 2026-12-13, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'sendEvent', 'postEvent', 'sendPostedEvents', 'removePostedEvents',
+#  'removeTranslator', written by hand on 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -636,7 +638,7 @@ class QCoreApplication(QObject):
     #  bool QCoreApplication::sendEvent(QObject *receiver, QEvent *event)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication9sendEventEP7QObjectP6QEvent',
-        CuteMixin._addressOf(receiver), CuteMixin._addressOf(event),
+        CuteMixin._lentAddressOf(receiver), CuteMixin._lentAddressOf(event),
     )
 
   @staticmethod
@@ -677,7 +679,7 @@ class QCoreApplication(QObject):
     #      priority)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication9postEventEP7QObjectP6QEventi',
-        CuteMixin._addressOf(receiver), CuteMixin._addressOf(event),
+        CuteMixin._lentAddressOf(receiver), CuteMixin._addressOf(event),
         priority,
     )
 
@@ -712,7 +714,7 @@ class QCoreApplication(QObject):
     #      event_type)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti',
-        CuteMixin._addressOf(receiver), event_type,
+        CuteMixin._lentAddressOf(receiver), event_type,
     )
 
   @staticmethod
@@ -746,7 +748,7 @@ class QCoreApplication(QObject):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QCoreApplication18removePostedEventsEP7QObjecti',
-        CuteMixin._addressOf(receiver), eventType,
+        CuteMixin._lentAddressOf(receiver), eventType,
     )
 
   @staticmethod
@@ -1011,7 +1013,7 @@ class QCoreApplication(QObject):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QCoreApplication16removeTranslatorEP11QTranslator',
-        CuteMixin._addressOf(messageFile),
+        CuteMixin._lentAddressOf(messageFile),
     )
 
   @staticmethod

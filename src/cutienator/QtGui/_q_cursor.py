@@ -4,7 +4,8 @@ QCursor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qcursor.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'pos', 'setPos', written by
+#  hand on 2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -129,7 +130,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     #  QPoint QCursor::pos(const QScreen *screen)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QCursor3posEPK7QScreen',
-        CuteMixin._addressOf(screen),
+        CuteMixin._lentAddressOf(screen),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
@@ -179,7 +180,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     #  void QCursor::setPos(QScreen *screen, int x, int y)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN7QCursor6setPosEP7QScreenii',
-        CuteMixin._addressOf(screen), x, y,
+        CuteMixin._lentAddressOf(screen), x, y,
     )
 
   @staticmethod
@@ -225,7 +226,7 @@ class QCursor(CuteMixin, metaclass=MetaCute):
     #  void QCursor::setPos(QScreen *screen, const QPoint &p)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN7QCursor6setPosEP7QScreenRK6QPoint',
-        CuteMixin._addressOf(screen), CuteMixin._valueOf(p),
+        CuteMixin._lentAddressOf(screen), CuteMixin._valueOf(p),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

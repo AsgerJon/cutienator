@@ -6,8 +6,9 @@ QScxmlCompiler binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtScxml/qscxmlcompiler.h, Qt 6.12.0. Changes made here are lost, save
 #  'Loader.__doc__', 'Loader.__virtual_functions__', 'Loader.load', written
-#  by hand on 2026-12-12, and '__init__', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
+#  by hand on 2026-12-12, and '__init__', '__copy__', '__deepcopy__', written
+#  by hand on 2026-12-15 and 2026-12-16, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on
 #  2026-12-12: 'Loader.__virtual_left_out__', which held 'load' alone, now
 #  among the virtual functions: the 'QStringList *errors' Qt hands it is a
 #  cute QList[str] standing on Qt's own list.
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QXmlStreamReader
   from . import QScxmlError, QScxmlStateMachine
@@ -52,7 +53,7 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QScxmlCompiler that has a ritual and that Python can
   call so far, 6 names in all: 'fileName', 'setFileName', 'loader',
-  'setLoader', 'compile', 'errors'. It can be made from Python, in 2 ways;
+  'setLoader', 'compile', 'errors'. It can be made from Python, in 1 way;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -71,8 +72,10 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - A function giving a QScxmlCompiler back gives a copy the ritual made for
-    Python, in a new cute QScxmlCompiler.
+  - A QScxmlCompiler cannot be copied: 'copy.copy(x)', 'copy.deepcopy(x)'
+    and 'QScxmlCompiler(x)' raise 'TypeError'. Qt writes no copy constructor
+    for it, and the one C++ writes itself ends the program; see '__copy__'.
+    Written by hand.
   """
 
   #  The classes Qt writes inside QScxmlCompiler, each a class in here as in
@@ -424,17 +427,31 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __copy__(self) -> QScxmlCompiler:
+  def __copy__(self) -> Never:
     """
-    Gives a new QScxmlCompiler made by Qt's copy constructor: a C++
-    QScxmlCompiler of its own, which Python owns, holding what this one
-    holds.
-    """
-    return QScxmlCompiler(self)
+    Refuses to copy a QScxmlCompiler. Written by hand on 2026-12-16 (the
+    ledger's P114). Qt writes no copy constructor for the class, so C++
+    writes one itself, which copies only the address of the data the
+    QScxmlCompiler holds. The copy and the original would then both remove
+    that one piece of data as they go, which ends the program.
 
-  def __deepcopy__(self, memo: dict) -> QScxmlCompiler:
-    """As '__copy__': C++ copies a QScxmlCompiler whole."""
-    return QScxmlCompiler(self)
+    Raises
+    ------
+
+    TypeError
+      Always.
+    """
+    infoSpec = """A QScxmlCompiler cannot be copied: Qt writes no copy
+    constructor for it, and the one C++ writes itself copies only the
+    address of its data, which the copy and the original would both
+    remove as they go: that ends the program. Make a new QScxmlCompiler
+    of a new QXmlStreamReader over the same document."""
+    raise TypeError(' '.join(infoSpec.split()))
+
+  def __deepcopy__(self, memo: dict) -> Never:
+    """As '__copy__': a QScxmlCompiler cannot be copied, and
+    'TypeError' says so."""
+    return self.__copy__()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,23 +484,25 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QScxmlCompiler) -> None:
     """
-    Calls Qt's 'QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)'
-    at once, as C++ does: Qt reads what it is handed as it is now.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler.html#QScxmlCompiler
+    Refuses 'QScxmlCompiler(other)', the copy of a QScxmlCompiler, as
+    '__copy__' does and for its reason: the constructor C++ writes itself,
+    'QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)', which Qt
+    does not write, ends the program when both objects go. Written by hand
+    on 2026-12-16 (the ledger's P114); nothing reaches C++.
 
     Parameters
     ----------
 
     other : QScxmlCompiler
-      Passed on as a value: Qt reads the C++ QScxmlCompiler, which stays
-      Python's own.
+      Not read.
+
+    Raises
+    ------
+
+    TypeError
+      Always.
     """
-    #  QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)
-    self._noteCreation(QScxmlCompiler, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN14QScxmlCompilerC1ERKS_', self._valueOf(other),
-    ))
-    self._getUglySide()
+    other.__copy__()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

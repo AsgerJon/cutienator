@@ -4,7 +4,9 @@ QFontDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qfontdialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qfontdialog.h, Qt 6.12.0. Changes made here are lost, save
+#  'getFont', written by hand on 2026-12-16 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -177,7 +179,7 @@ class QFontDialog(QDialog):
     ok = ctypes.c_bool()
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFontDialog7getFontEPbP7QWidget',
-        ctypes.addressof(ok), CuteMixin._addressOf(parent),
+        ctypes.addressof(ok), CuteMixin._lentAddressOf(parent),
     )
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
@@ -237,7 +239,7 @@ class QFontDialog(QDialog):
         'ritual_ZN11QFontDialog7getFontEPbRK5QFontP7QWidgetRK7QString6QFlag'
         'sINS_16FontDialogOptionEE',
         ctypes.addressof(ok), CuteMixin._valueOf(initial),
-        CuteMixin._addressOf(parent), title, options.value,
+        CuteMixin._lentAddressOf(parent), title, options.value,
     )
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
