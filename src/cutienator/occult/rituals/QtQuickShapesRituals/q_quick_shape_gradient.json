@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_quick_shape_gradient_spread": ["int", "address"],
+    "ritual_cute_quick_shape_gradient_set_spread": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_quick_shape_gradient_spread_changed": ["nothing", "address"]
+  }
+}

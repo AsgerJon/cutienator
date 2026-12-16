@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_quick_shape_conical_gradient_center_x": [
+      "double", "address"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_set_center_x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_center_x_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_center_y": [
+      "double", "address"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_set_center_y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_center_y_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_angle": ["double", "address"],
+    "ritual_cute_quick_shape_conical_gradient_set_angle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_quick_shape_conical_gradient_angle_changed": [
+      "nothing", "address"
+    ]
+  }
+}

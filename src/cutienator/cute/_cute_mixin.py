@@ -2560,7 +2560,9 @@ class CuteMixin(BaseObject):
     QTableView here.
 
     A name a part lists without its class file is no cute class; see
-    '_findBound'.
+    '_findBound'. A name two parts have, as the 'QAreaSeries' of QtCharts
+    and that of QtGraphs, does not settle which class it is; see
+    '_isClassOf'.
     """
     meta = Rituals.callFrom(
         'QtCore', 'ritual_ZNK7QObject10metaObjectEv', address)
@@ -2574,11 +2576,57 @@ class CuteMixin(BaseObject):
         return cls
       for partName in Rituals.getComponents():
         found = CuteMixin._findBound(partName, name)
-        if isinstance(found, type) and issubclass(found, cls):
+        if not isinstance(found, type) or not issubclass(found, cls):
+          continue
+        if CuteMixin._isClassOf(found, meta):
           return found
       meta = Rituals.callFrom(
           'QtCore', 'ritual_ZNK11QMetaObject10superClassEv', meta)
     return cls
+
+  @staticmethod
+  def _isClassOf(found: type, meta: int) -> bool:
+    """
+    Tells whether a cute class found by the name a meta object gives is
+    the class of C++ that meta object is of. Written by hand on
+    2026-12-16.
+
+    It is, for a class whose name no other part of Qt has. Where two parts
+    have one of that name, as QtCharts and QtGraphs both have a
+    'QAreaSeries', each cute class says which part it is of, in its
+    '__qt_part__', and the one whose own meta object this is, is the one:
+    C++ has one meta object for each class. An object QML made of the
+    'AreaSeries' of QtGraphs was taken for the one of QtCharts before, and
+    the next call on it ran a function of another class on it, which ended
+    the program.
+
+    Parameters
+    ----------
+
+    found : type
+      The cute class the name led to.
+
+    meta : int
+      Where the meta object is.
+
+    Returns
+    -------
+
+    bool
+      False as well for a part that is not installed here or has no target
+      file: no object Python meets is of its class.
+    """
+    partName = found.__dict__.get('__qt_part__', None)
+    if partName is None:
+      return True
+    if partName not in Rituals.getInstalledParts():
+      return False
+    qtClass = found.__qt_class__.replace('::', '_')
+    try:
+      own = Rituals.callFrom(partName, 'ritual_method_list_%s' % qtClass)
+    except NotImplementedError:
+      return False
+    return True if own == meta else False
 
   @staticmethod
   def _findBound(partName: str, name: str) -> Any:

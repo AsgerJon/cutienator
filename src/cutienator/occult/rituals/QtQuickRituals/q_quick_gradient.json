@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_quick_gradient_stops": ["address", "address"],
+    "ritual_cute_quick_gradient_drop_stops": ["nothing", "address"],
+    "ritual_cute_quick_gradient_note_stop": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_quick_gradient_orientation": ["int", "address"],
+    "ritual_cute_quick_gradient_set_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_quick_gradient_gradient_stops": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_quick_gradient_updated": ["nothing", "address"],
+    "ritual_cute_quick_gradient_orientation_changed": ["nothing", "address"]
+  }
+}

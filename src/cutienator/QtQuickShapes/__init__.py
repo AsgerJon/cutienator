@@ -1,8 +1,13 @@
 """
-cutienator has no cute class of the part of Qt named QtQuickShapes, and
-no namespace of it, so the package lists nothing. A name asked of it
-raises AttributeError, and 'from cutienator.QtQuickShapes import' of one
-raises ImportError.
+The 'cutienator.QtQuickShapes' package provides the cute classes of the
+part of Qt named QtQuickShapes: the gradients 'QAreaSeries.gradient()' of
+QtGraphs gives. PySide6 has no package of it.
+
+  from cutienator.QtQuickShapes import QQuickShapeGradient
+
+A class is brought in the first time it is asked for, with the files it
+needs and no others. So bringing in the package costs nothing, and a
+program pays for the classes it uses.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -11,17 +16,32 @@ from __future__ import annotations
 import importlib
 from typing import TYPE_CHECKING
 
-__all__ = ()
+__all__ = (
+    'QQuickShapeGradient',
+    'QQuickShapeLinearGradient',
+    'QQuickShapeRadialGradient',
+    'QQuickShapeConicalGradient',
+)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
+
+  from ._q_quick_shape_gradient import QQuickShapeGradient
+  from ._q_quick_shape_linear_gradient import QQuickShapeLinearGradient
+  from ._q_quick_shape_radial_gradient import QQuickShapeRadialGradient
+  from ._q_quick_shape_conical_gradient import QQuickShapeConicalGradient
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
   __qt_space__ = ''
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
-  __class_files__ = {}
+  __class_files__ = {
+      'QQuickShapeGradient': '_q_quick_shape_gradient',
+      'QQuickShapeLinearGradient': '_q_quick_shape_linear_gradient',
+      'QQuickShapeRadialGradient': '_q_quick_shape_radial_gradient',
+      'QQuickShapeConicalGradient': '_q_quick_shape_conical_gradient',
+  }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
   __enumerating_files__ = {}
@@ -43,12 +63,12 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a name of this package the first time it is asked for, as by
-    'from cutienator.QtQuickShapes import QWidget'. Python calls this for a
-    name the package does not hold yet. A class is brought in with its file,
-    which brings in the files that class needs and no others. A namespace is
-    a package of its own. A member of an enumerating class is taken from that
-    class: C++ has it as a name of the package itself. What this gives is
-    kept here for the next time.
+    'from cutienator.QtQuickShapes import QQuickShapeGradient'. Python calls
+    this for a name the package does not hold yet. A class is brought in with
+    its file, which brings in the files that class needs and no others. A
+    namespace is a package of its own. A member of an enumerating class is
+    taken from that class: C++ has it as a name of the package itself. What
+    this gives is kept here for the next time.
 
     Raises
     ------

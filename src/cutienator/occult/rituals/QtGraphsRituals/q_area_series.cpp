@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost, save
+//  the six rituals of 'gradient' and 'selectedGradient', after
+//  ritual_ZN11QAreaSeries18lowerSeriesChangedEv, written by hand on
+//  2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))
 #include <QtGraphs/QtGraphs>
@@ -8,6 +11,9 @@
 #include <QtGui/qcolor.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qhash.h>
+#include <QtCore/qpointer.h>
+#include <QtQuick/qquickitem.h>
 #include <cstring>
 
 //  A QAreaSeries that Python can take functions over in. Every QAreaSeries
@@ -494,6 +500,114 @@ void ritual_ZN11QAreaSeries18upperSeriesChangedEv(QAreaSeries *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QAreaSeries18lowerSeriesChangedEv(QAreaSeries *self) {
   self->lowerSeriesChanged();
+}
+
+//  Written by hand on 2026-12-16, the next six: QQuickShapeGradient is an
+//  eldritch class, which Qt hands out here. Its header, a private one of
+//  QtQuickShapes, is not needed for its address: it is built on QObject
+//  alone, so its address is that of its QObject.
+
+//  Which series had which gradient, of those a program was given or set. A
+//  gradient goes with what it was made in, as with the series QML wrote it
+//  inside of, and Qt does not tell another series that has it: it, and what
+//  draws it, which lets go of one replaced with the next frame alone, go on
+//  reading where it was. So as one goes, while it can still be read, each
+//  series that has it is given none, and its graph lets go of it at once.
+class CuteGradientUsers : public QObject {
+public:
+  QMultiHash<QObject *, QPointer<QAreaSeries>> users;
+
+  void note(QAreaSeries *series, QQuickShapeGradient *gradient) {
+    QObject *held = reinterpret_cast<QObject *>(gradient);
+    if (!held || users.contains(held, QPointer<QAreaSeries>(series)))
+      return;
+    users.insert(held, QPointer<QAreaSeries>(series));
+    connect(
+        held, &QObject::destroyed, this, &CuteGradientUsers::forget,
+        static_cast<Qt::ConnectionType>(
+            Qt::DirectConnection | Qt::UniqueConnection));
+  }
+
+  void forget(QObject *gone) {
+    const QList<QPointer<QAreaSeries>> found = users.values(gone);
+    users.remove(gone);
+    for (const QPointer<QAreaSeries> &series : found) {
+      if (series && reinterpret_cast<QObject *>(series->gradient()) == gone)
+        series->setGradient(nullptr);
+      if (series && reinterpret_cast<QObject *>(
+              series->selectedGradient()) == gone)
+        series->setSelectedGradient(nullptr);
+    }
+    for (const QPointer<QAreaSeries> &series : found) {
+      if (!series)
+        continue;
+      QObject *graph = reinterpret_cast<QObject *>(series->graph());
+      if (QQuickItem *item = qobject_cast<QQuickItem *>(graph))
+        item->ensurePolished();
+    }
+  }
+
+  //  Never removed: Qt may remove a gradient as the program ends.
+  static CuteGradientUsers *all() {
+    static CuteGradientUsers *one = new CuteGradientUsers();
+    return one;
+  }
+};
+
+//  QQuickShapeGradient *QAreaSeries::gradient() const
+extern "C" Q_DECL_EXPORT
+QQuickShapeGradient *ritual_ZNK11QAreaSeries8gradientEv(
+    QAreaSeries *self) {
+  QQuickShapeGradient *given = self->gradient();
+  CuteGradientUsers::all()->note(self, given);
+  return given;
+}
+
+//  void QAreaSeries::setGradient(QQuickShapeGradient *newGradient)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QAreaSeries11setGradientEP19QQuickShapeGradient(
+    QAreaSeries *self,
+    QQuickShapeGradient *newGradient) {
+  CuteGradientUsers::all()->note(self, self->gradient());
+  CuteGradientUsers::all()->note(self, newGradient);
+  self->setGradient(newGradient);
+}
+
+//  QQuickShapeGradient *QAreaSeries::selectedGradient() const
+extern "C" Q_DECL_EXPORT
+QQuickShapeGradient *ritual_ZNK11QAreaSeries16selectedGradientEv(
+    QAreaSeries *self) {
+  QQuickShapeGradient *given = self->selectedGradient();
+  CuteGradientUsers::all()->note(self, given);
+  return given;
+}
+
+//  void QAreaSeries::setSelectedGradient(QQuickShapeGradient
+//      *newSelectedGradient)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QAreaSeries19setSelectedGradientEP19QQuickShapeGradient(
+    QAreaSeries *self,
+    QQuickShapeGradient *newSelectedGradient) {
+  CuteGradientUsers::all()->note(self, self->selectedGradient());
+  CuteGradientUsers::all()->note(self, newSelectedGradient);
+  self->setSelectedGradient(newSelectedGradient);
+}
+
+//  void QAreaSeries::gradientChanged(QQuickShapeGradient *newGradient)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_area_series_gradient_changed(
+    QAreaSeries *self,
+    QQuickShapeGradient *newGradient) {
+  self->gradientChanged(newGradient);
+}
+
+//  void QAreaSeries::selectedGradientChanged(QQuickShapeGradient
+//      *newGradient)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_area_series_selected_gradient_changed(
+    QAreaSeries *self,
+    QQuickShapeGradient *newGradient) {
+  self->selectedGradientChanged(newGradient);
 }
 
 //  void QAreaSeries::clicked(QPoint point)

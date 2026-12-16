@@ -126,11 +126,12 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 98 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 14 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 104 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 13 to write and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
+| P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -143,8 +144,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 27 problems (at about 01:25 on
+In all: 94 gaps in 15 rows, and 28 problems (at about 05:05 on
 2026-12-16
+the gradients of Qt Quick, six classes, written under P95 with the functions
+of QAreaSeries that give and take them, no count changed; P119 found and
+struck with them, an object of QtGraphs handed out as one of QtCharts; P120
+new; at about 01:25 on 2026-12-16
 P114, P115 and P116 struck: a window, and what it was handed to or handed
 over, is removed once nothing uses it; P117 and P118 found with it; at about
 00:08 on 2026-12-16
@@ -847,6 +852,14 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QMediaRecorder; and QMediaEncoderSettings of the same header, which its
   'record' takes and a program can make: it was not among those counted. 14
   are left beside the deferred one.
+  Written 2026-12-16, at about 05:05: QQuickShapeGradient of QtQuickShapes,
+  what a QAreaSeries of QtGraphs is filled with, with 'gradient',
+  'setGradient', 'selectedGradient' and 'setSelectedGradient' of QAreaSeries
+  and its two signals; and what it needs, not among those counted: the two
+  classes it is built of, QQuickGradient and QQuickGradientStop of QtQuick,
+  and the three QML makes, QQuickShapeLinearGradient,
+  QQuickShapeRadialGradient and QQuickShapeConicalGradient. 13 are left
+  beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -860,7 +873,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QPlatformMenuBar (written);
   16 of headers whose names end in '_p.h': QCustomSeriesData and
   QGraphsView of QtGraphs, QQuickShapeGradient ('QAreaSeries::
-  gradient'), QGeoMappingManager of QtLocation, QGraphicsEffectSource
+  gradient', written), QGeoMappingManager of QtLocation,
+  QGraphicsEffectSource
   (written),
   QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder
   (written) and
@@ -889,6 +903,23 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   written): for each, look whether a public function
   of Qt gives or takes its objects; where one does, it is eldritch
   and is written by hand.
+- P120. Found 2026-12-16, open. 'QMetaObject.invokeMethod(item, 'start')'
+  raises TypeException: where a name is given, every form of it asks for ten
+  QGenericArgument as well, which C++ leaves out. A program calls a function
+  it wrote in QML by that. The road: Qt's public function template
+  'invokeMethod(QObject *, const char *, Args &&...)' of 6.5, by hand, as
+  the one taking a function of Python was on 2026-12-08, with each argument
+  copied as 'QVariant.fromValue' makes it.
+- P119. Found and struck 2026-12-16, written by hand, in the core. An object
+  Qt hands out as a QObject is of the cute class its meta object names
+  ('CuteMixin._findRealClass'). 39 names of QtGraphs are names of QtCharts or
+  QtDataVisualization too: an 'AreaSeries' QML made of QtGraphs was handed
+  out as the QAreaSeries of QtCharts, the first of the two, and 'color()' or
+  'upperSeries()' of it ended the program. The class of a name two packages
+  have is now the one whose own meta object it is ('CuteMixin._isClassOf').
+  Tried for 47 of the 78 classes of those names, those a program can make
+  here, with either package asked first: each is of its own package. Those
+  of QtDataVisualization are not built here.
 - P118. Found 2026-12-16, open. Beside its parent a constructor may
   be handed another QObject, as the model of 'QCompleter(model)': that one is
   kept until Qt removes it, as before P115. 284 constructors. They are left
@@ -1668,6 +1699,28 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-16, at about 05:05, on his word to go on: the gradients of Qt
+  Quick, eldritch classes of P95, by hand: QQuickGradientStop (4 functions)
+  and QQuickGradient (4, 2 signals) of QtQuick; QQuickShapeGradient (2, 1
+  signal), QQuickShapeLinearGradient (8, 4 signals),
+  QQuickShapeRadialGradient (12, 6 signals) and
+  QQuickShapeConicalGradient (6, 3 signals) of QtQuickShapes, its first
+  classes; and 4 functions and 2 signals of QAreaSeries. 60 rituals. Qt
+  forgets a gradient two series share, and a stop in two lists, without a
+  word as it goes, which ended the program: C++ is told as it goes now,
+  the series has none then and what draws it lets go at once. P119 found
+  and struck, in the core; P120 found, open.
+  `tests/test_ledger_eldritch_gradient.py` (22 tests) and one more in
+  `tests/test_cute_cute_mixin.py`. 14 by_hand lines.
+  Checked on his PC, one core, with the display hidden: a graph drawn by
+  Qt's renderer for the processor, its colors read from the picture; the
+  Summon of QtQuick, QtQuickShapes and QtGraphs, nothing left out; keep check
+  "same text True" for the 7 class files; the suite,
+  227 of 227 test files pass (54 skip something), 11m19s;
+  the five example checks. Not checked: another system than Linux; a graph
+  drawn by a graphics card. The software OpenGL of the trials ends at an
+  empty GraphsView already, with none of cutienator's classes asked.
 
 - 2026-12-16, at about 01:25, on his word to go on: P115, what a QObject
   handed to Qt is kept alive for, by hand, in the core ('Ugly.handOver' and

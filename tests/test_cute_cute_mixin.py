@@ -1743,6 +1743,24 @@ class TestCuteCuteMixin(BaseTest):
           self._metaChain(*names)
           self.assertIs(_Watched._findRealClass(self._address()), found)
 
+  def test_the_real_class_of_a_name_two_parts_have(self) -> None:
+    """The class whose own meta object it is, and the class it is built on
+    where it is none of them; a name one part alone has settles it."""
+    asked = []
+
+    def isOf(found: type, meta: int) -> bool:
+      asked.append((found, meta))
+      return False
+
+    with mock.patch.object(Rituals, 'getComponents',
+                           return_value=('QtFake',)):
+      self._metaChain('RealWatched')
+      with mock.patch.object(CuteMixin, '_isClassOf', isOf):
+        self.assertIs(_Watched._findRealClass(self._address()), _Watched)
+      meta = self.calls.answers[_META](None)
+      self.assertEqual(asked, [(_RealWatched, meta)])
+      self.assertTrue(CuteMixin._isClassOf(_RealWatched, meta))
+
   def test_the_real_class_past_names_with_no_class_file(self) -> None:
     """A name a part lists whose class file it does not have holds no
     cute class, and the class it is built on is asked; any other file

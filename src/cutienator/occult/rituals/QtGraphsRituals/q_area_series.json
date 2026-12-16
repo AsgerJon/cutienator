@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost."
+    "QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost,",
+    "save the six rituals of 'gradient' and 'selectedGradient', by hand."
   ],
   "parts first": [
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
@@ -64,6 +65,20 @@
     "ritual_ZN11QAreaSeries15selectedChangedEv": ["nothing", "address"],
     "ritual_ZN11QAreaSeries18upperSeriesChangedEv": ["nothing", "address"],
     "ritual_ZN11QAreaSeries18lowerSeriesChangedEv": ["nothing", "address"],
+    "ritual_ZNK11QAreaSeries8gradientEv": ["address", "address"],
+    "ritual_ZN11QAreaSeries11setGradientEP19QQuickShapeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK11QAreaSeries16selectedGradientEv": ["address", "address"],
+    "ritual_ZN11QAreaSeries19setSelectedGradientEP19QQuickShapeGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_area_series_gradient_changed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_area_series_selected_gradient_changed": [
+      "nothing", "address", "address"
+    ],
     "ritual_ZN11QAreaSeries7clickedE6QPoint": [
       "nothing", "address", "address"
     ],
