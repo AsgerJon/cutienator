@@ -21,6 +21,7 @@
       "address", "address", "int", "int"
     ],
     "ritual_ZN13QTextFragmentD1Ev": ["nothing", "address"],
-    "ritual_meta_type_QTextFragment": ["address"]
+    "ritual_meta_type_QTextFragment": ["address"],
+    "ritual_cute_text_fragment_find": ["int", "address", "address", "int"]
   }
 }

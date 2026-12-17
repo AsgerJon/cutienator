@@ -25,6 +25,12 @@
     "ritual_ZN10QTextFrame8iteratormmEi": ["address", "address", "int"],
     "ritual_ZN10QTextFrame8iteratorD1Ev": ["nothing", "address"],
     "ritual_ZN10QTextFrame8iteratorC1ERKS0_": ["address", "address"],
-    "ritual_meta_type_QTextFrame_iterator": ["address"]
+    "ritual_meta_type_QTextFrame_iterator": ["address"],
+    "ritual_cute_text_frame_iterator_place": [
+      "long long", "address", "address"
+    ],
+    "ritual_cute_text_frame_iterator_find": [
+      "int", "address", "address", "int", "int"
+    ]
   }
 }

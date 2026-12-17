@@ -8,8 +8,9 @@ QTextLayout binding of the Qt C++
 #  '__doc__', '__engine_side__', '__block_place__', 'engine', 'lineAt',
 #  'lineForTextPosition', 'createLine', 'endLayout', 'leftCursorPosition',
 #  'rightCursorPosition', '__init__', '_cuteOf', '_getUglySide',
-#  '_requireLaying', '_requireMovable', written by hand on 2026-12-17 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_requireLaying', '_requireMovable', written by hand on 2026-12-17, and
+#  '__own_block__', '_getUglySide', '__init__', '_cuteOf', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import weakref
@@ -496,6 +497,11 @@ class QTextLayout(TextPart, metaclass=MetaCute):
   #  For the layout of a text block: the index of the block in its document,
   #  which it keeps, and the number it had last; see '_cuteOf'.
   __block_place__ = None
+
+  #  The block 'QTextLayout(block)' was made of, as a cute copy: Qt reads the
+  #  text in it, again and again. None for any other. Written by hand on
+  #  2026-12-17.
+  __own_block__ = None
 
   #  Public Variables
 
@@ -1200,7 +1206,7 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     if cuteSide is None or cuteSide.__ugly_side__.getAddress() != address:
       cuteSide = cls._cuteInside(address, document)
       cuteSide.__goes_with__ = (document,)
-      cuteSide.__block_place__ = fragment, block.blockNumber()
+      cuteSide.__block_place__ = fragment, block.__place_found__
       noted[fragment] = cuteSide
     return cuteSide
 
@@ -1230,6 +1236,10 @@ class QTextLayout(TextPart, metaclass=MetaCute):
         raise RuntimeError(' '.join(infoSpec.split()))
       if found != number:
         self.__block_place__ = fragment, found
+    if self.__own_block__ is not None and not self.__own_block__._isThere():
+      infoSpec = """The text of the document was changed, and the block this
+      QTextLayout was made of went with it."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     return ugly
 
   def _requireLaying(self) -> None:
@@ -1363,6 +1373,7 @@ class QTextLayout(TextPart, metaclass=MetaCute):
       own.
     """
     self.__goes_with__ = b._getHolders()
+    self.__own_block__ = QTextBlock(b)
     #  QTextLayout::QTextLayout(const QTextBlock &b)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock', self._valueOf(b),

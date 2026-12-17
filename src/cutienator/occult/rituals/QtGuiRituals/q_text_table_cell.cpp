@@ -159,3 +159,26 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextTableCell() {
   return new QMetaType(QMetaType::fromType<QTextTableCell>());
 }
+
+//  Where in its table a cell is: its row times 2 to the 32, and its column;
+//  or -1 where the table has no such cell any more, and for a cell that is
+//  none. The table must be there. The cell is looked for at 'place', where
+//  it was last, and then everywhere; only compared with, as Qt reads what is
+//  gone without a look. Written by hand on 2026-12-17.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_text_cell_find(
+    const QTextTableCell *self,
+    const QTextTable *table,
+    long long place) {
+  if (!self->isValid())
+    return -1;
+  if (table->cellAt(int(place >> 32), int(place & 0x7fffffff)) == *self)
+    return place;
+  for (int row = 0; row < table->rows(); ++row) {
+    for (int column = 0; column < table->columns(); ++column) {
+      if (table->cellAt(row, column) == *self)
+        return (qint64(row) << 32) | column;
+    }
+  }
+  return -1;
+}

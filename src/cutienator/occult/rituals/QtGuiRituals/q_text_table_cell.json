@@ -30,6 +30,9 @@
     "ritual_ZNK14QTextTableCell5beginEv": ["address", "address"],
     "ritual_ZNK14QTextTableCell3endEv": ["address", "address"],
     "ritual_ZNK14QTextTableCell20tableCellFormatIndexEv": ["int", "address"],
-    "ritual_meta_type_QTextTableCell": ["address"]
+    "ritual_meta_type_QTextTableCell": ["address"],
+    "ritual_cute_text_cell_find": [
+      "long long", "address", "address", "long long"
+    ]
   }
 }

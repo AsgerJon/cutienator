@@ -281,12 +281,24 @@ long long ritual_list_size_QTextBlock(const QList<QTextBlock> *self) {
   return self->size();
 }
 
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_block_find(const QTextBlock *self, int number);
+
 //  const QTextBlock &QList<QTextBlock>::at(qsizetype i) const
+//  Changed by hand on 2026-12-17: a block the document has no more since the
+//  list was made is given as one that is none. Blocks of a list mostly come
+//  one after another, so each is looked for where the last one was.
 extern "C" Q_DECL_EXPORT
 QTextBlock *ritual_list_at_QTextBlock(
     const QList<QTextBlock> *self,
     long long index) {
-  return new QTextBlock(self->at(index));
+  static thread_local int last = 0;
+  const QTextBlock &one = self->at(index);
+  const int found = ritual_cute_text_block_find(&one, last);
+  if (found < 0)
+    return new QTextBlock();
+  last = found;
+  return new QTextBlock(one);
 }
 
 //  QList<QTextBlock>::~QList()
@@ -333,4 +345,46 @@ QMetaType *ritual_list_meta_type_QTextBlock() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QTextBlock() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextBlock>>());
+}
+
+#include <QtGui/qtextdocument.h>
+
+//  Where in its document a block is: its number, or -1 where the document
+//  has no such block any more. It is looked for at 'number', where it was
+//  last, and from there outwards; only compared with, never read, as Qt
+//  reads what is gone without a look. A block that is none stays one.
+//  Written by hand on 2026-12-17.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_block_find(const QTextBlock *self, int number) {
+  const QTextDocument *document = self->document();
+  if (!document || self->fragmentIndex() <= 0)
+    return number < 0 ? 0 : number;
+  QTextBlock below = document->findBlockByNumber(number);
+  QTextBlock above = below.isValid() ? below.previous()
+                                     : document->lastBlock();
+  while (below.isValid() || above.isValid()) {
+    for (const QTextBlock *one : {&below, &above}) {
+      if (one->isValid() && *one == *self)
+        return one->blockNumber();
+    }
+    if (below.isValid())
+      below = below.next();
+    if (above.isValid())
+      above = above.previous();
+  }
+  return -1;
+}
+
+//  Writes where a block ends, as Qt's 'end()' gives it, into memory of
+//  Python: an iterator is four numbers and needs no removal. Says whether
+//  there is a block at all. Written by hand on 2026-12-17.
+static_assert(
+    sizeof(QTextBlock::iterator) <= 32
+    && std::is_trivially_destructible<QTextBlock::iterator>::value);
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_text_block_end_to(
+    const QTextBlock *self,
+    QTextBlock::iterator *where) {
+  new (where) QTextBlock::iterator(self->end());
+  return self->isValid();
 }

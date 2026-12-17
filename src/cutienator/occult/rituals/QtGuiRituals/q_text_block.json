@@ -55,6 +55,8 @@
     ],
     "ritual_meta_type_QTextBlock": ["address"],
     "ritual_list_meta_type_QTextBlock": ["address"],
-    "ritual_list_meta_sequence_QTextBlock": ["address"]
+    "ritual_list_meta_sequence_QTextBlock": ["address"],
+    "ritual_cute_text_block_find": ["int", "address", "int"],
+    "ritual_cute_text_block_end_to": ["bool", "address", "address"]
   }
 }

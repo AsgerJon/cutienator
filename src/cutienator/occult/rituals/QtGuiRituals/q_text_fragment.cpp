@@ -118,3 +118,52 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextFragment() {
   return new QMetaType(QMetaType::fromType<QTextFragment>());
 }
+
+#include <QtGui/qtextdocument.h>
+
+//  Whether a block still has both places a fragment lies between, the one
+//  before the other. Qt's '--' goes from piece to piece, also where two have
+//  one format, which its '++' steps over. Written by hand on 2026-12-17.
+static bool cuteLiesIn(
+    const QTextBlock &block,
+    const QTextBlock::iterator &begins,
+    const QTextBlock::iterator &next) {
+  QTextBlock::iterator one = block.end();
+  const QTextBlock::iterator first = block.begin();
+  bool seen = one == next;
+  while (one != first) {
+    --one;
+    if (one == begins)
+      return seen;
+    if (one == next)
+      seen = true;
+  }
+  return false;
+}
+
+//  Where in a document the block is that has a fragment: its number, or -1
+//  where Qt has removed the piece the fragment begins with, or the one it
+//  ends before. 'ends' is what 'ritual_cute_text_iterator_ends_to' wrote.
+//  The block is looked for at 'number', where it was last, and from there
+//  outwards; the fragment itself is not read.
+//  Written by hand on 2026-12-17.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_fragment_find(
+    const QTextDocument *document,
+    const QTextBlock::iterator *ends,
+    int number) {
+  QTextBlock below = document->findBlockByNumber(number);
+  QTextBlock above = below.isValid() ? below.previous()
+                                     : document->lastBlock();
+  while (below.isValid() || above.isValid()) {
+    for (const QTextBlock *one : {&below, &above}) {
+      if (one->isValid() && cuteLiesIn(*one, ends[0], ends[1]))
+        return one->blockNumber();
+    }
+    if (below.isValid())
+      below = below.next();
+    if (above.isValid())
+      above = above.previous();
+  }
+  return -1;
+}

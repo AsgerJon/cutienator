@@ -5,8 +5,9 @@ QTextTableCell binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtexttable.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
-#  'begin', 'end', '__init__', written by hand on 2026-12-17 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'begin', 'end', '__init__', written by hand on 2026-12-17, and 'isValid',
+#  '__eq__', '__ne__', '_findPlace', '_sayGone', '__doc__', written by hand
+#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,6 +21,8 @@ from . import QTextFrame
 from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
   from . import QTextCharFormat, QTextCursor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -76,6 +79,10 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
   - It goes with its document, which it holds; see 'TextPart'. Where Qt
     removes the table or the document, each use raises 'RuntimeError', and
     nothing reaches C++. Written by hand on 2026-12-17.
+  - Where its row or column is removed, 'isValid()' says False, and every
+    other use but '==' and a copy raises 'RuntimeError'; so for a cell that
+    is none, as 'table.cellAt(9, 9)' gives it of a smaller table, where Qt
+    ends the program. A cell that only moved goes on.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,12 +170,15 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
 
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QTextTableCell::isValid() const'.
+    Calls Qt's 'bool QTextTableCell::isValid() const', once the cell was
+    found in its table; False where its row or column was removed, which Qt
+    alone does not notice.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttablecell.html#isValid
     """
     #  bool QTextTableCell::isValid() const
-    return self.uglySide.call('ritual_ZNK14QTextTableCell7isValidEv')
+    return self._isThere() and self._getBareSide().call(
+        'ritual_ZNK14QTextTableCell7isValidEv')
 
   def firstCursorPosition(self) -> QTextCursor:
     """
@@ -243,7 +253,8 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
     """
     #  QTextFrame::iterator QTextTableCell::begin() const
     address = self.uglySide.call('ritual_ZNK14QTextTableCell5beginEv')
-    return QTextFrame.iterator._cutePart(address, *self.__goes_with__)
+    return QTextFrame.iterator._cuteIn(
+        address, *self.__goes_with__, cell=self)
 
   def end(self) -> QTextFrame.iterator:
     """
@@ -260,7 +271,8 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
     """
     #  QTextFrame::iterator QTextTableCell::end() const
     address = self.uglySide.call('ritual_ZNK14QTextTableCell3endEv')
-    return QTextFrame.iterator._cutePart(address, *self.__goes_with__)
+    return QTextFrame.iterator._cuteIn(
+        address, *self.__goes_with__, cell=self)
 
   def tableCellFormatIndex(self) -> int:
     """
@@ -307,6 +319,27 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _findPlace(self, ugly: Any) -> bool:
+    """
+    Looks for the cell in its table, as 'TextPart._findPlace'. A cell that is
+    none, as 'table.cellAt(9, 9)' gives it of a smaller table, is nowhere: Qt
+    ends the program where it is asked anything but 'isValid()'. Written by
+    hand on 2026-12-17.
+    """
+    if self.__goes_with__:
+      table = self.__goes_with__[-1].__ugly_side__.getAddress()
+      return self._notePlace(ugly.call(
+          'ritual_cute_text_cell_find', table, self.__place_found__ or 0))
+    return False
+
+  def _sayGone(self) -> str:
+    """Gives the words for a cell that is none, else those of 'TextPart'.
+    Written by hand on 2026-12-17."""
+    if self._getBareSide().call('ritual_ZNK14QTextTableCell7isValidEv'):
+      return super()._sayGone()
+    return ("This 'QTextTableCell' is none, as 'isValid()' says: the table "
+            "has no cell where it was asked for one.")
+
   def __copy__(self) -> QTextTableCell:
     """
     Gives a new QTextTableCell made by Qt's copy constructor: a C++
@@ -335,9 +368,7 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTextTableCell::operator==(const QTextTableCell &other) const
-    return self.uglySide.call(
-        'ritual_ZNK14QTextTableCelleqERKS_', self._valueOf(other),
-    )
+    return self._compareBare('ritual_ZNK14QTextTableCelleqERKS_', other)
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -364,9 +395,7 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTextTableCell::operator!=(const QTextTableCell &other) const
-    return self.uglySide.call(
-        'ritual_ZNK14QTextTableCellneERKS_', self._valueOf(other),
-    )
+    return self._compareBare('ritual_ZNK14QTextTableCellneERKS_', other)
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -409,12 +438,13 @@ class QTextTableCell(TextPart, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextTableCell, which stays
       Python's own.
     """
-    self.__goes_with__ = o.__goes_with__
+    self._copyPlace(o)
     #  QTextTableCell::QTextTableCell(const QTextTableCell &o)
     self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QTextTableCellC1ERKS_', self._valueOf(o),
+        'QtGui', 'ritual_ZN14QTextTableCellC1ERKS_',
+        o._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    self._getBareSide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

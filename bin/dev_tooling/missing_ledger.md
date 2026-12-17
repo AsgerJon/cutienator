@@ -147,7 +147,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 32 problems (at about 21:58 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 23:17 on
+2026-12-17
+P178 struck, what is held while a text is changed; P179 found and struck
+beside it; the table has a row for each of the 31 again; at about
+21:58 on
 2026-12-17
 QVulkanFunctions and QVulkanDeviceFunctions of QtGui written under P95, with
 'QVulkanInstance.functions' and 'deviceFunctions', no count changed; at about
@@ -1148,15 +1152,34 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
-- P178. Found 2026-12-17, open, older: a QTextBlock, a QTextFragment or an
-  iterator of a block held while the text of its document is replaced stands
-  for nothing any more, and nobody notices. Of a text of 3000 lines the last
-  block was held, 'document.clear()' called, and 'block.text()' ended the
-  program, 3 of 3 times; so in C++. With a short text it answers with what
-  came to its place. The road for a block: it is looked for in its document
-  by 'fragmentIndex()' before each use, as the layout of a block is since
-  P177, which costs about 8 us more for each question to a block, half as
-  much again. A fragment has no such number in Qt's public API.
+- P179. Found and struck 2026-12-17, by hand, older, as in C++:
+  'fragment.glyphRuns()' of a text 'setPlainText' or 'setHtml' gave and
+  nothing has laid out yet ended the program, 3 of 3 times: Qt reads the
+  layout of the block without a look. 'glyphRuns' has that layout made first,
+  and gives an empty list then.
+- P178. Found and struck 2026-12-17, by hand, older: a QTextBlock, a
+  QTextFragment, the iterators of a block and of a frame, a QTextTableCell, a
+  layout made by 'QTextLayout(block)' and the list 'blockList()' gives, held
+  while the text of their document is changed, stood for numbers Qt had given
+  back. A table of 72 cases, each held object against each change, ended the
+  program 12 times and never ended 4 times (the length of a fragment that was
+  taken out); a block that was removed answered with the text of the one
+  before it, a fragment with letters out of memory that is gone. Each is
+  looked for in its document now before each use, through Qt's public
+  functions alone: it is compared with what the document has, and not read
+  before it is found. 'isValid()' says False for one that went, every other
+  use but '==' and a copy raises RuntimeError, and one that only moved goes
+  on. 'document.revision()' does not do for it: within 'beginEditBlock' and
+  'endEditBlock' it stands still. Cured with it: a cell that is none, as
+  'table.cellAt(9, 9)' gives it, 'fragment()' of an iterator at the end of
+  its block, and 'QTextCursor(block)' with a block that went, which ended the
+  program. As in C++, a block held while the whole text is replaced may stand
+  for one of the new text: Qt gives its number to a new one. A question costs
+  about 2 us more; going through 20000 blocks takes no longer than before,
+  one paragraph of 10000 fragments 3 s where it took 1. 621 random runs of 60
+  edits each over held objects: 614 end well, and the other 7 go wrong in C++
+  too, at the same edit and with nothing held, Qt's own with tables changed
+  and undone within an edit.
 - P177. Found and struck 2026-12-17, by hand, older: a text block, its
   fragments and iterator, the iterator of a QTextFrame and a cell of a
   QTextTable are bare pointers into their document, and held nothing.
@@ -2582,6 +2605,12 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 23:17: P178 and P179, by hand: '_text_part.py', QTextBlock,
+  QTextFragment, QTextFrame, QTextTable, QTextTableCell, QTextLayout and
+  QTextBlockGroup of QtGui, and five ritual files. Summon of QtGui: OK, 8 new
+  names, none lost. One new test file, 28 tests, of which 19 fail on the code
+  before. The whole suite: 268 of 268 test files pass (55 of them skip
+  something), in 14m40s; the five example checks exit 0.
 - 2026-12-17, 21:58: QVulkanFunctions and QVulkanDeviceFunctions of QtGui, by
   hand: class files, ritual files and sigil files, the new file
   '_vulkan_calls.py', and 'functions', 'deviceFunctions',

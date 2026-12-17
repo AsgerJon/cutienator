@@ -10,8 +10,12 @@ QTextBlock binding of the Qt C++
 #  and 'Iterator', written by hand on 2026-12-17, and '__doc__',
 #  'iterator.fragment', 'iterator.__init__', 'layout', 'begin', 'end',
 #  'next', 'previous', '__init__', '_cuteOwning', '_getHolders',
-#  '_standAlone', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_standAlone', written by hand on 2026-12-17, and '__doc__',
+#  'iterator.fragment', 'iterator._findPlace', 'iterator._sayGone',
+#  'iterator._fragmentOf', 'iterator.__eq__', '__eq__', 'iterator.__ne__',
+#  '__ne__', 'isValid', 'begin', 'end', 'next', 'previous', '_findPlace',
+#  '_iteratorAt', '_standAlone', '__init__', written by hand on 2026-12-17,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -97,8 +101,12 @@ class QTextBlock(TextPart, metaclass=MetaCute):
   - It goes with its document, which it holds; see 'TextPart'. Where Qt
     removes the document all the same, each use raises 'RuntimeError', and
     nothing reaches C++. Written by hand on 2026-12-17.
-  - A block that is taken out of its document is not noticed, as in C++:
-    let go of a block where the text around it is changed.
+  - A block a change of the text took out of its document is noticed:
+    'isValid()' says False then, and every other use but '==' and a copy
+    raises 'RuntimeError', where Qt would read memory that is gone. A block
+    that only moved goes on. Where the whole text is replaced, a block held
+    may stand for one of the new text, as in C++: Qt gives its number to a
+    new one.
   """
 
   #  The classes Qt writes inside QTextBlock, each a class in here as in C++.
@@ -155,6 +163,10 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       'operator++()', and raises 'StopIteration' at the end of the block;
       'QTextBlock.__reversed__' steps back by Qt's 'operator--()'. Python
       has no operator of its own for either step.
+    - Where a change of the text has taken out the piece it stands at, or
+      joined it with the one before, each use but '==' and a copy raises
+      'RuntimeError'; see 'TextPart'. 'for fragment in block' steps on
+      before the body of the loop runs, and may change each fragment there.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,13 +211,20 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       QTextFragment
         A new cute QTextFragment around the copy Qt gave back. Python owns
         it.
+
+      Raises
+      ------
+
+      RuntimeError
+        The iterator stands at the end of its block: Qt would read on into
+        the next ones there, or nowhere.
       """
       #  QTextFragment QTextBlock::iterator::fragment() const
-      address = self.uglySide.call(
-          'ritual_ZNK10QTextBlock8iterator8fragmentEv',
-      )
-      from . import QTextFragment
-      return QTextFragment._cutePart(address, *self.__goes_with__)
+      ugly = self.uglySide
+      if ugly.call('ritual_ZNK10QTextBlock8iterator5atEndEv'):
+        raise RuntimeError("The iterator stands at the end of its block, "
+                           "where there is no fragment.")
+      return self._fragmentOf(ugly)
 
     def atEnd(self) -> bool:
       """
@@ -276,12 +295,58 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       StopIteration
         The iterator stands at the end of its block.
       """
-      if self.atEnd():
+      ugly = self.uglySide
+      if ugly.call('ritual_ZNK10QTextBlock8iterator5atEndEv'):
         raise StopIteration
-      fragment = self.fragment()
+      fragment = self._fragmentOf(ugly)
       #  iterator &QTextBlock::iterator::operator++(), which gives the
       #  address of this very iterator back.
-      self.uglySide.call('ritual_ZN10QTextBlock8iteratorppEv')
+      ugly.call('ritual_ZN10QTextBlock8iteratorppEv')
+      return fragment
+
+    def _findPlace(self, ugly: Any) -> bool:
+      """
+      Looks for the piece of text the iterator stands at, and for the end of
+      its block, as 'TextPart._findPlace'. Written by hand on 2026-12-17.
+      """
+      ends = self.__place_ends__
+      if ends is None:
+        return True
+      return self._notePlace(ugly.call(
+          'ritual_cute_text_iterator_find', ends[0], ends[1],
+          self.__place_found__,
+      ))
+
+    def _sayGone(self) -> str:
+      """Gives the words of 'TextPart', and what to do. Written by hand on
+      2026-12-17."""
+      return ("%s Step it on before the text is changed, as 'for fragment "
+              "in block' does." % super()._sayGone())
+
+    def _fragmentOf(self, ugly: Any) -> QTextFragment:
+      """
+      Gives the fragment the iterator stands at, which is there, and notes
+      between which two places of the text it lies: Qt's QTextFragment tells
+      neither. Written by hand on 2026-12-17.
+
+      Parameters
+      ----------
+
+      ugly : Any
+        The Ugly of the iterator, looked for already.
+
+      Returns
+      -------
+
+      QTextFragment
+        A new cute QTextFragment around the copy Qt gave back.
+      """
+      address = ugly.call('ritual_ZNK10QTextBlock8iterator8fragmentEv')
+      from . import QTextFragment
+      fragment = QTextFragment._cutePart(address, *self.__goes_with__)
+      ends = fragment.__place_ends__ = fragment._createEnds()
+      ugly.call('ritual_cute_text_iterator_ends_to', ends[1])
+      fragment.__place_found__ = self.__place_found__
       return fragment
 
     @overload(THIS)
@@ -301,9 +366,8 @@ class QTextBlock(TextPart, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool QTextBlock::iterator::operator==(const iterator &o) const
-      return self.uglySide.call(
-          'ritual_ZNK10QTextBlock8iteratoreqERKS0_', self._valueOf(o),
-      )
+      return self._compareBare(
+          'ritual_ZNK10QTextBlock8iteratoreqERKS0_', o)
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -331,9 +395,8 @@ class QTextBlock(TextPart, metaclass=MetaCute):
         stays Python's own.
       """
       #  bool QTextBlock::iterator::operator!=(const iterator &o) const
-      return self.uglySide.call(
-          'ritual_ZNK10QTextBlock8iteratorneERKS0_', self._valueOf(o),
-      )
+      return self._compareBare(
+          'ritual_ZNK10QTextBlock8iteratorneERKS0_', o)
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -378,13 +441,13 @@ class QTextBlock(TextPart, metaclass=MetaCute):
         Passed on as a value: Qt reads the C++ QTextBlock::iterator, which
         stays Python's own.
       """
-      self.__goes_with__ = other.__goes_with__
+      self._copyPlace(other)
       #  QTextBlock::iterator::iterator(const QTextBlock::iterator &other)
       self._noteCreation(QTextBlock.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextBlock8iteratorC1ERKS0_',
-          self._valueOf(other),
+          other._getBareSide().getAddress(),
       ))
-      self._getUglySide()
+      self._getBareSide()
 
   #  Qt's other name for it: 'typedef iterator Iterator;'.
   Iterator = iterator
@@ -439,12 +502,15 @@ class QTextBlock(TextPart, metaclass=MetaCute):
 
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QTextBlock::isValid() const'.
+    Calls Qt's 'bool QTextBlock::isValid() const', once the block was found
+    in its document; False where a change of the text took it out, which Qt
+    alone does not notice.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextblock.html#isValid
     """
     #  bool QTextBlock::isValid() const
-    return self.uglySide.call('ritual_ZNK10QTextBlock7isValidEv')
+    return self._isThere() and self._getBareSide().call(
+        'ritual_ZNK10QTextBlock7isValidEv')
 
   def position(self) -> int:
     """
@@ -729,7 +795,7 @@ class QTextBlock(TextPart, metaclass=MetaCute):
     """
     #  iterator QTextBlock::begin() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock5beginEv')
-    return QTextBlock.iterator._cutePart(address, *self._getHolders())
+    return self._iteratorAt(address)
 
   def end(self) -> iterator:
     """
@@ -746,7 +812,7 @@ class QTextBlock(TextPart, metaclass=MetaCute):
     """
     #  iterator QTextBlock::end() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock3endEv')
-    return QTextBlock.iterator._cutePart(address, *self._getHolders())
+    return self._iteratorAt(address)
 
   def next(self) -> QTextBlock:
     """
@@ -762,7 +828,10 @@ class QTextBlock(TextPart, metaclass=MetaCute):
     """
     #  QTextBlock QTextBlock::next() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock4nextEv')
-    return QTextBlock._cutePart(address, *self._getHolders())
+    other = QTextBlock._cutePart(address, *self._getHolders())
+    if self.__place_found__ is not None:
+      other.__place_found__ = max(self.__place_found__ + 1, 0)
+    return other
 
   def previous(self) -> QTextBlock:
     """
@@ -778,7 +847,10 @@ class QTextBlock(TextPart, metaclass=MetaCute):
     """
     #  QTextBlock QTextBlock::previous() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock8previousEv')
-    return QTextBlock._cutePart(address, *self._getHolders())
+    other = QTextBlock._cutePart(address, *self._getHolders())
+    if self.__place_found__ is not None:
+      other.__place_found__ = max(self.__place_found__ - 1, 0)
+    return other
 
   def fragmentIndex(self) -> int:
     """
@@ -914,16 +986,57 @@ class QTextBlock(TextPart, metaclass=MetaCute):
     """
     Gives what the block goes with: its document, or nothing for one of no
     document. Qt is asked where nobody noted it, as for a block Qt lends a
-    function of Python for a call. Written by hand on 2026-12-17.
+    function of Python for a call, and where in it the block is: from then on
+    it is looked for before each use. Written by hand on 2026-12-17.
     """
     if not self.__goes_with__:
+      ugly = self._getBareSide()
       #  const QTextDocument *QTextBlock::document() const
-      address = self._getUglySide().call(
-          'ritual_ZNK10QTextBlock8documentEv')
+      address = ugly.call('ritual_ZNK10QTextBlock8documentEv')
       if address is not None:
         from . import QTextDocument
         self.__goes_with__ = (QTextDocument._cuteAt(address),)
+        if self.__place_found__ is None:
+          #  int QTextBlock::blockNumber() const, which is -1 for none.
+          self.__place_found__ = max(
+              ugly.call('ritual_ZNK10QTextBlock11blockNumberEv'), 0)
     return self.__goes_with__
+
+  def _findPlace(self, ugly: Any) -> bool:
+    """
+    Looks for the block in its document, as 'TextPart._findPlace'. Written by
+    hand on 2026-12-17.
+    """
+    number = self.__place_found__
+    if number is None:
+      return True
+    return self._notePlace(ugly.call('ritual_cute_text_block_find', number))
+
+  def _iteratorAt(self, address: int) -> iterator:
+    """
+    Gives the cute iterator around one Qt has just given of this block, and
+    notes where the block ends, which no iterator of Qt tells. Written by
+    hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    address : int
+      What the ritual gave back: where the copy is.
+
+    Returns
+    -------
+
+    iterator
+      The cute object, which goes with the document of the block.
+    """
+    out = QTextBlock.iterator._cutePart(address, *self._getHolders())
+    if out.__goes_with__:
+      ends = out._createEnds()
+      if self._getBareSide().call('ritual_cute_text_block_end_to', ends[1]):
+        out.__place_ends__ = ends
+        out.__place_found__ = self.__place_found__
+    return out
 
   def _standAlone(self, name: str) -> None:
     """
@@ -937,8 +1050,18 @@ class QTextBlock(TextPart, metaclass=MetaCute):
     name : str
       The name of the function Qt called, for the message.
     """
+    #  Looked for from the first block on: the text may have been changed
+    #  within the call, and 'blockNumber' reads a block without a look.
+    self.__place_found__ = self.__place_found__ or 0
     self._getHolders()
-    super()._standAlone(name)
+    if self._isThere():
+      super()._standAlone(name)
+      return
+    #  It went within the call. A copy of it reads nothing of the text, and
+    #  'isValid()' says of that what there is to say.
+    ugly = QTextBlock(self)._getBareSide()
+    ugly.setCuteSide(self)
+    self.__ugly_side__ = ugly
 
   def __copy__(self) -> QTextBlock:
     """
@@ -1013,9 +1136,7 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       own.
     """
     #  bool QTextBlock::operator==(const QTextBlock &o) const
-    return self.uglySide.call(
-        'ritual_ZNK10QTextBlockeqERKS_', self._valueOf(o),
-    )
+    return self._compareBare('ritual_ZNK10QTextBlockeqERKS_', o)
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1041,9 +1162,7 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       own.
     """
     #  bool QTextBlock::operator!=(const QTextBlock &o) const
-    return self.uglySide.call(
-        'ritual_ZNK10QTextBlockneERKS_', self._valueOf(o),
-    )
+    return self._compareBare('ritual_ZNK10QTextBlockneERKS_', o)
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1114,12 +1233,14 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
     """
-    self.__goes_with__ = o._getHolders()
+    o._getHolders()
+    self._copyPlace(o)
     #  QTextBlock::QTextBlock(const QTextBlock &o)
     self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QTextBlockC1ERKS_', self._valueOf(o),
+        'QtGui', 'ritual_ZN10QTextBlockC1ERKS_',
+        o._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    self._getBareSide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

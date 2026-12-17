@@ -4,7 +4,9 @@ QTextBlockGroup binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
+#  'blockList', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -208,12 +210,19 @@ class QTextBlockGroup(QTextObject):
     -------
 
     QList[QTextBlock]
-      A new cute list around the copy Qt gave back. Python owns it.
+      A new cute list around the copy Qt gave back. Python owns it. It holds
+      the document; a block a change of the text has taken out since is given
+      as one that is none, of which 'isValid()' is False.
     """
     #  QList<QTextBlock> QTextBlockGroup::blockList() const
     address = self.uglySide.call('ritual_ZNK15QTextBlockGroup9blockListEv')
     from . import QTextBlock
-    return QList[QTextBlock]._cuteOwning(address)
+    out = QList[QTextBlock]._cuteOwning(address)
+    #  The list goes with the document its blocks point into; see 'TextPart'.
+    document = out.__goes_with_document__ = self.document()
+    if document is not None:
+      out.uglySide.readFrom(document.uglySide)
+    return out
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

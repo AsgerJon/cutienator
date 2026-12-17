@@ -121,3 +121,69 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextFrame_iterator() {
   return new QMetaType(QMetaType::fromType<QTextFrame::iterator>());
 }
+
+#include <QtGui/qtextdocument.h>
+#include <QtGui/qtexttable.h>
+
+//  The index of the block the iterator of a frame ends before, or that of a
+//  cell where one is given; 0 where it ends with the text.
+//  Written by hand on 2026-12-17.
+static int cuteEndOf(
+    const QTextFrame::iterator *self,
+    const QTextTableCell *cell) {
+  const QTextFrame::iterator end = cell ? cell->end()
+                                        : self->parentFrame()->end();
+  return end.currentBlock().fragmentIndex();
+}
+
+//  Two numbers of an iterator just made, in one: the index of the block it
+//  ends before, times 2 to the 32, and the number of the block it stands at,
+//  0 where it stands at none. Written by hand on 2026-12-17.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_text_frame_iterator_place(
+    const QTextFrame::iterator *self,
+    const QTextTableCell *cell) {
+  const int number = qMax(0, self->currentBlock().blockNumber());
+  return (qint64(cuteEndOf(self, cell)) << 32) | number;
+}
+
+//  Where in the document the iterator of a frame stands: the number of its
+//  block; 'number' where it stands at a frame inside, or at the end; or -1
+//  where Qt has removed what it stands at, or the block it ends before,
+//  whose index 'end' is. The frame and the cell must be there. The iterator
+//  is only compared with. Written by hand on 2026-12-17.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_frame_iterator_find(
+    const QTextFrame::iterator *self,
+    const QTextTableCell *cell,
+    int end,
+    int number) {
+  const QTextFrame *frame = self->parentFrame();
+  if (cuteEndOf(self, cell) != end)
+    return -1;
+  if (self->currentFrame())
+    return frame->childFrames().contains(self->currentFrame()) ? number : -1;
+  const QTextBlock block = self->currentBlock();
+  if (block.fragmentIndex() == end)
+    return number;
+  const QTextDocument *document = frame->document();
+  QTextBlock below = document->findBlockByNumber(number);
+  QTextBlock above = below.isValid() ? below.previous()
+                                     : document->lastBlock();
+  while (below.isValid() || above.isValid()) {
+    for (const QTextBlock *one : {&below, &above}) {
+      if (!one->isValid() || *one != block)
+        continue;
+      const int place = one->position();
+      const int first = cell ? cell->firstPosition()
+                             : frame->firstPosition();
+      const int last = cell ? cell->lastPosition() : frame->lastPosition();
+      return first <= place && place <= last ? one->blockNumber() : -1;
+    }
+    if (below.isValid())
+      below = below.next();
+    if (above.isValid())
+      above = above.previous();
+  }
+  return -1;
+}

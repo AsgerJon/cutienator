@@ -5,8 +5,9 @@ QTextFragment binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', '__init__', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__doc__', '__init__', written by hand on 2026-12-17, and '__doc__',
+#  'isValid', '__eq__', '__ne__', '_findPlace', 'glyphRuns', written by hand
+#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,6 +21,8 @@ from ..QtCore import QList
 from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
   from . import QGlyphRun, QTextCharFormat
 
 
@@ -69,6 +72,10 @@ class QTextFragment(TextPart, metaclass=MetaCute):
   - It goes with its document, which it holds; see 'TextPart'. Where Qt
     removes the document all the same, each use raises 'RuntimeError', and
     nothing reaches C++. Written by hand on 2026-12-17.
+  - Where a change of the text has taken it out, or joined it with the one
+    before it, or the one after it with it, 'isValid()' says False, and every
+    other use but '==' and a copy raises 'RuntimeError', where Qt would read
+    memory that is gone, or never end. One that only moved goes on.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,12 +109,15 @@ class QTextFragment(TextPart, metaclass=MetaCute):
 
   def isValid(self) -> bool:
     """
-    Calls Qt's 'bool QTextFragment::isValid() const'.
+    Calls Qt's 'bool QTextFragment::isValid() const', once the fragment was
+    found in its document; False where a change of the text took it out, or
+    joined it with the one before it, which Qt alone does not notice.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextfragment.html#isValid
     """
     #  bool QTextFragment::isValid() const
-    return self.uglySide.call('ritual_ZNK13QTextFragment7isValidEv')
+    return self._isThere() and self._getBareSide().call(
+        'ritual_ZNK13QTextFragment7isValidEv')
 
   def position(self) -> int:
     """
@@ -212,6 +222,11 @@ class QTextFragment(TextPart, metaclass=MetaCute):
     QList[QGlyphRun]
       A new cute list around the copy Qt gave back. Python owns it.
     """
+    if self.__goes_with__:
+      #  Qt reads the layout of the block without a look, and makes it only
+      #  as somebody asks for it: without this the program ended where the
+      #  text was never laid out.
+      self.__goes_with__[0].findBlock(self.position()).layout()
     #  QList<QGlyphRun> QTextFragment::glyphRuns(int from, int length) const
     address = self.uglySide.call(
         'ritual_ZNK13QTextFragment9glyphRunsEii', from_, length,
@@ -230,6 +245,19 @@ class QTextFragment(TextPart, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _findPlace(self, ugly: Any) -> bool:
+    """
+    Looks for both places the fragment lies between in its document, as
+    'TextPart._findPlace'. Written by hand on 2026-12-17.
+    """
+    ends = self.__place_ends__
+    if ends is None:
+      return True
+    return self._notePlace(Rituals.callFrom(
+        'QtGui', 'ritual_cute_text_fragment_find', ends[0], ends[1],
+        self.__place_found__,
+    ))
 
   def __copy__(self) -> QTextFragment:
     """
@@ -258,9 +286,7 @@ class QTextFragment(TextPart, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTextFragment::operator==(const QTextFragment &o) const
-    return self.uglySide.call(
-        'ritual_ZNK13QTextFragmenteqERKS_', self._valueOf(o),
-    )
+    return self._compareBare('ritual_ZNK13QTextFragmenteqERKS_', o)
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -287,9 +313,7 @@ class QTextFragment(TextPart, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTextFragment::operator!=(const QTextFragment &o) const
-    return self.uglySide.call(
-        'ritual_ZNK13QTextFragmentneERKS_', self._valueOf(o),
-    )
+    return self._compareBare('ritual_ZNK13QTextFragmentneERKS_', o)
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -360,12 +384,13 @@ class QTextFragment(TextPart, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextFragment, which stays
       Python's own.
     """
-    self.__goes_with__ = o.__goes_with__
+    self._copyPlace(o)
     #  QTextFragment::QTextFragment(const QTextFragment &o)
     self._noteCreation(QTextFragment, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QTextFragmentC1ERKS_', self._valueOf(o),
+        'QtGui', 'ritual_ZN13QTextFragmentC1ERKS_',
+        o._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    self._getBareSide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

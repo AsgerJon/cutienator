@@ -8,8 +8,10 @@ QTextFrame binding of the Qt C++
 #  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__', '__iter__',
 #  '__reversed__', '__doc__', written by hand on 2026-12-12, and 'Iterator',
 #  written by hand on 2026-12-17, and 'begin', 'end', 'iterator.__init__',
-#  written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-17, and 'iterator.__end_index__',
+#  'iterator.__of_cell__', 'iterator._cuteIn', 'iterator._cellAddress',
+#  'iterator._findPlace', 'iterator.__eq__', 'iterator.__ne__', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,11 +26,11 @@ from . import QTextObject
 from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, List, Optional, Union
+  from typing import Any, Iterator, List, Optional, Union
 
   from ..QtCore import QMetaObject
   from . import QTextBlock, QTextCursor, QTextDocument, QTextFrameFormat
-  from . import QTextFrameLayoutData
+  from . import QTextFrameLayoutData, QTextTableCell
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -148,6 +150,10 @@ class QTextFrame(QTextObject):
       Qt's 'operator++()', and raises 'StopIteration' at the end of the
       frame; 'QTextFrame.__reversed__' steps back by Qt's 'operator--()'.
       Python has no operator of its own for either step.
+    - Where a change of the text has taken out the block or the frame it
+      stands at, each use but '==' and a copy raises 'RuntimeError'; see
+      'TextPart'. 'for block in frame' steps on before the body of the loop
+      runs, and may change the text of each block there.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +176,13 @@ class QTextFrame(QTextObject):
     #  Fallback Variables
 
     #  Private Variables
+    #  The index of the block the iterator ends before, as Qt counts; None
+    #  for one of no frame, which is not looked for. Written by hand on
+    #  2026-12-17.
+    __end_index__ = None
+
+    #  The cute cell the iterator goes through, None for that of a frame.
+    __of_cell__ = None
 
     #  Public Variables
 
@@ -313,15 +326,79 @@ class QTextFrame(QTextObject):
       StopIteration
         The iterator stands at the end of its frame.
       """
-      if self.atEnd():
+      ugly = self.uglySide
+      if ugly.call('ritual_ZNK10QTextFrame8iterator5atEndEv'):
         raise StopIteration
-      child = self.currentFrame()
-      if child is None:
-        child = self.currentBlock()
+      address = ugly.call('ritual_ZNK10QTextFrame8iterator12currentFrameEv')
+      if address is None:
+        from . import QTextBlock
+        child = QTextBlock._cuteOwning(ugly.call(
+            'ritual_ZNK10QTextFrame8iterator12currentBlockEv'))
+      else:
+        child = QTextFrame._cuteAt(address)
       #  iterator &QTextFrame::iterator::operator++(), which gives the
       #  address of this very iterator back.
-      self.uglySide.call('ritual_ZN10QTextFrame8iteratorppEv')
+      ugly.call('ritual_ZN10QTextFrame8iteratorppEv')
       return child
+
+    @classmethod
+    def _cuteIn(
+        cls,
+        address: int,
+        *holders: Any,
+        cell: Optional[QTextTableCell] = None,
+    ) -> iterator:
+      """
+      Gives the cute iterator around one Qt has just given of a frame or a
+      cell, as '_cutePart', and notes where it stands and ends, which no
+      iterator of Qt tells. Written by hand on 2026-12-17.
+
+      Parameters
+      ----------
+
+      address : int
+        What the ritual gave back: where the copy is.
+
+      *holders : Any
+        The cute document, and the cute frame or table.
+
+      cell : Optional[QTextTableCell]
+        The cell it goes through, or None for a whole frame.
+
+      Returns
+      -------
+
+      iterator
+        The cute object, which holds them all.
+      """
+      out = cls._cutePart(address, *holders)
+      out.__of_cell__ = cell
+      place = out._getBareSide().call(
+          'ritual_cute_text_frame_iterator_place', out._cellAddress())
+      out.__end_index__ = place >> 32
+      out.__place_found__ = place & 0xffffffff
+      return out
+
+    def _cellAddress(self) -> Optional[int]:
+      """Where the C++ cell is the iterator goes through, None for that of
+      a frame. Written by hand on 2026-12-17."""
+      if self.__of_cell__ is None:
+        return None
+      return self.__of_cell__._getBareSide().getAddress()
+
+    def _findPlace(self, ugly: Any) -> bool:
+      """
+      Looks for what the iterator stands at, and for the block it ends
+      before, as 'TextPart._findPlace'. Written by hand on 2026-12-17.
+      """
+      if self.__end_index__ is None:
+        return True
+      if self.__of_cell__ is not None and not self.__of_cell__._isThere():
+        return False
+      return self._notePlace(ugly.call(
+          'ritual_cute_text_frame_iterator_find', self._cellAddress(),
+          self.__end_index__, self.__place_found__,
+      ))
 
     @overload(THIS)
     def __eq__(self, o: QTextFrame.iterator) -> bool:
@@ -340,9 +417,8 @@ class QTextFrame(QTextObject):
         stays Python's own.
       """
       #  bool QTextFrame::iterator::operator==(const iterator &o) const
-      return self.uglySide.call(
-          'ritual_ZNK10QTextFrame8iteratoreqERKS0_', self._valueOf(o),
-      )
+      return self._compareBare(
+          'ritual_ZNK10QTextFrame8iteratoreqERKS0_', o)
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -370,9 +446,8 @@ class QTextFrame(QTextObject):
         stays Python's own.
       """
       #  bool QTextFrame::iterator::operator!=(const iterator &o) const
-      return self.uglySide.call(
-          'ritual_ZNK10QTextFrame8iteratorneERKS0_', self._valueOf(o),
-      )
+      return self._compareBare(
+          'ritual_ZNK10QTextFrame8iteratorneERKS0_', o)
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -417,13 +492,15 @@ class QTextFrame(QTextObject):
         Passed on as a value: Qt reads the C++ QTextFrame::iterator, which
         stays Python's own.
       """
-      self.__goes_with__ = other.__goes_with__
+      self._copyPlace(other)
+      self.__end_index__ = other.__end_index__
+      self.__of_cell__ = other.__of_cell__
       #  QTextFrame::iterator::iterator(const QTextFrame::iterator &other)
       self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextFrame8iteratorC1ERKS0_',
-          self._valueOf(other),
+          other._getBareSide().getAddress(),
       ))
-      self._getUglySide()
+      self._getBareSide()
 
   #  Qt's other name for it: 'typedef iterator Iterator;'.
   Iterator = iterator
@@ -678,7 +755,7 @@ class QTextFrame(QTextObject):
     """
     #  iterator QTextFrame::begin() const
     address = self.uglySide.call('ritual_ZNK10QTextFrame5beginEv')
-    return QTextFrame.iterator._cutePart(address, self.document(), self)
+    return QTextFrame.iterator._cuteIn(address, self.document(), self)
 
   def end(self) -> iterator:
     """
@@ -695,7 +772,7 @@ class QTextFrame(QTextObject):
     """
     #  iterator QTextFrame::end() const
     address = self.uglySide.call('ritual_ZNK10QTextFrame3endEv')
-    return QTextFrame.iterator._cutePart(address, self.document(), self)
+    return QTextFrame.iterator._cuteIn(address, self.document(), self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

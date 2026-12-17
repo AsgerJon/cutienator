@@ -105,3 +105,68 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextBlock_iterator() {
   return new QMetaType(QMetaType::fromType<QTextBlock::iterator>());
 }
+
+#include <QtGui/qtextdocument.h>
+
+//  Whether a block still has the piece of text an iterator stands at, and
+//  ends where it did. Qt's '--' goes from piece to piece, also where two
+//  have one format, which its '++' steps over.
+//  Written by hand on 2026-12-17.
+static bool cuteStandsIn(
+    const QTextBlock &block,
+    const QTextBlock::iterator &at,
+    const QTextBlock::iterator &end) {
+  QTextBlock::iterator one = block.end();
+  if (one != end)
+    return false;
+  const QTextBlock::iterator first = block.begin();
+  while (one != at) {
+    if (one == first)
+      return false;
+    --one;
+  }
+  return true;
+}
+
+//  Where in a document the block is whose pieces an iterator goes through:
+//  its number, or -1 where Qt has removed the piece the iterator stands at
+//  or the one it ends before. The block is looked for at 'number', where it
+//  was last, and from there outwards; the iterator is only compared with.
+//  Written by hand on 2026-12-17.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_iterator_find(
+    const QTextBlock::iterator *self,
+    const QTextDocument *document,
+    const QTextBlock::iterator *end,
+    int number) {
+  QTextBlock below = document->findBlockByNumber(number);
+  QTextBlock above = below.isValid() ? below.previous()
+                                     : document->lastBlock();
+  while (below.isValid() || above.isValid()) {
+    for (const QTextBlock *one : {&below, &above}) {
+      if (one->isValid() && cuteStandsIn(*one, *self, *end))
+        return one->blockNumber();
+    }
+    if (below.isValid())
+      below = below.next();
+    if (above.isValid())
+      above = above.previous();
+  }
+  return -1;
+}
+
+//  Writes between which two places the fragment lies an iterator stands at,
+//  as two iterators one behind the other, into memory of Python: where it
+//  begins, and where the next one does. A QTextFragment has both and tells
+//  neither. Written by hand on 2026-12-17.
+static_assert(
+    sizeof(QTextBlock::iterator) <= 32
+    && std::is_trivially_destructible<QTextBlock::iterator>::value);
+extern "C" Q_DECL_EXPORT
+void ritual_cute_text_iterator_ends_to(
+    const QTextBlock::iterator *self,
+    QTextBlock::iterator *where) {
+  QTextBlock::iterator *next = new (where + 1) QTextBlock::iterator(*self);
+  new (where) QTextBlock::iterator(*self);
+  ++*next;
+}

@@ -5,8 +5,8 @@ QTextTable binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtexttable.h, Qt 6.12.0. Changes made here are lost, save 'cellAt',
-#  written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-17, and 'cellAt', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -218,7 +218,10 @@ class QTextTable(QTextFrame):
         'ritual_ZNK10QTextTable6cellAtEii', row, col,
     )
     from . import QTextTableCell
-    return QTextTableCell._cutePart(address, self.document(), self)
+    cell = QTextTableCell._cutePart(address, self.document(), self)
+    #  Where the cell is looked for first; see 'TextPart'.
+    cell.__place_found__ = (max(row, 0) << 32) | max(col, 0)
+    return cell
 
   @overload(int)
   def cellAt(self, position: int) -> QTextTableCell:
