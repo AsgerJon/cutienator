@@ -4,7 +4,8 @@ QBitmap binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbitmap.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'swap', written by hand on
+#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -440,8 +441,17 @@ class QBitmap(QPixmap):
     other : QBitmap
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on one of the two. C++ ends the program at the
+      painter's next line once the other one is gone.
     """
     #  void QBitmap::swap(QBitmap &other)
+    self._refusePainted('swap')
+    other._refusePainted('swap')
     self.uglySide.call('ritual_ZN7QBitmap4swapERS_', self._addressOf(other))
 
   def clear(self) -> None:

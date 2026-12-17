@@ -5,7 +5,8 @@ QDir binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdir.h,
 #  Qt 6.12.0. Changes made here are lost, save 'count', written by hand on
-#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and '__getitem__', '__iter__', written by hand on 2026-12-17,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,7 +20,7 @@ from ..occult import Rituals
 from . import QFileDevice, QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, Optional
 
   from . import QChar, QFileInfo
 
@@ -1363,9 +1364,23 @@ class QDir(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ ends the program. A negative one is
+      counted from the end, as in a list of Python.
     """
     #  QString QDir::operator[](qsizetype a0) const
+    a0 = self._placeFromEnd(a0, self.count())
     return self.uglySide.call('ritual_ZNK4QDirixEx', a0)
+
+  def __iter__(self) -> Iterator[str]:
+    """Gives each name in the folder, as 'entryList()' has them. Written by
+    hand: Python asks '[]' for 0, 1, 2 and on where there is no '__iter__',
+    and C++ ends the program past the last."""
+    return iter([*self.entryList()])
 
   @overload(THIS)
   def __eq__(self, rhs: QDir) -> bool:

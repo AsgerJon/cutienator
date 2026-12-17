@@ -5,8 +5,9 @@ QImageReader binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qimagereader.h, Qt 6.12.0. Changes made here are lost, save
-#  'imageFormat', 'setDevice', '__init__', written by hand on 2026-12-15 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'imageFormat', 'setDevice', '__init__', written by hand on 2026-12-15, and
+#  'read', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1187,8 +1188,17 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     image : Optional[QImage]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on the image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImageReader::read(QImage *image)
+    if image is not None:
+      image._refusePainted('read')
     return self.uglySide.call(
         'ritual_ZN12QImageReader4readEP6QImage', self._addressOf(image),
     )

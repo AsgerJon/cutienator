@@ -4,7 +4,9 @@ QPaintDevice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpaintdevice.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpaintdevice.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refusePainted', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -247,6 +249,32 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     return self._callAs(
         'QPaintDevice', 'ritual_ZNK12QPaintDevice14paintingActiveEv',
     )
+
+  def _refusePainted(self, name: str) -> None:
+    """
+    Refuses a call that puts another picture in the place of this one while a
+    QPainter is at work on it: the painter holds the memory of the picture
+    that was there, and C++ ends the program at its next line. Written by
+    hand, for 'load', 'swap' and their likes of QImage, QPixmap and QPicture.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function called.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture.
+    """
+    if self.paintingActive():
+      infoSpec = """'%s' would put something else in the place of what a
+      QPainter is painting on in this '%s', and the painter would go on in
+      memory that is gone: call 'end()' of the painter first."""
+      info = infoSpec % (name, type(self).__name__)
+      raise RuntimeError(' '.join(info.split()))
 
   @AbstractCute
   def paintEngine(self) -> Optional[QPaintEngine]:

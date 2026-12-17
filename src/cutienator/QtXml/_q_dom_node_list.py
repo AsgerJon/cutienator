@@ -10,7 +10,8 @@ QDomNodeList binding of the Qt C++
 #  messages of 'crbegin', 'crend', 'rbegin' and 'rend' written anew by hand
 #  on 2026-12-12; 'begin', 'cbegin', 'cend', 'constBegin', 'constEnd' and
 #  'end' again on 2026-12-13), and 'const_iterator', written by hand on
-#  2026-12-13, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-13, and '__len__', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -638,6 +639,10 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     """
     for index in range(self.size() - 1, -1, -1):
       yield self.at(index)
+
+  def __len__(self) -> int:
+    """Gives how many nodes it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(THIS)
   def __eq__(self, rhs: QDomNodeList) -> bool:

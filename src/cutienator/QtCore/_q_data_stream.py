@@ -515,7 +515,7 @@ class QDataStream(QIODeviceBase):
     UnicodeDecodeError
       The text read as a str is not UTF-8: 'readBytes' gives its bytes.
     """
-    from ..cute import CuteFlags, CuteNum, CuteNumber
+    from ..cute import CuteFlags, CuteNum, CuteNumber, Signal
     from ..cute._signal import ENUMS
     #  QDataStream &QDataStream::operator>>(quint16 &i)
     #  and the forms for the other numbers
@@ -561,7 +561,8 @@ class QDataStream(QIODeviceBase):
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
     if issubclass(cls, CuteNum):
       #  QDataStream &operator>>(QDataStream &s, T &t) for an enum 'T'
-      place = ENUMS[metaType.sizeOf()]()
+      place = Signal._enumNumber(
+          metaType.sizeOf(), metaType.flags().value)()
       self._loadInto(metaType, ctypes.addressof(place))
       return cls(place.value)
     made = cls()

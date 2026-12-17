@@ -4,18 +4,18 @@ QCborMap binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcbormap.h, Qt 6.12.0. Changes made here are lost, save
-#  '__iter__', 'asKeyValueRange', 'begin', 'cbegin', 'cend',
-#  'constBegin', 'constEnd', 'constFind', 'constKeyValueBegin',
-#  'constKeyValueEnd', 'end', 'erase', 'find', 'insert',
-#  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 (the
-#  key-value ones again on 2026-12-12, and what each iterator holds),
-#  'key_value_iterator', 'const_key_value_iterator', 'Iterator.keyRef',
-#  'Iterator.value', 'Iterator.__add__', 'Iterator.__sub__',
-#  'Iterator.__init__', 'ConstIterator.keyRef', 'ConstIterator.value',
-#  'ConstIterator.__add__', 'ConstIterator.__sub__',
-#  'ConstIterator.__init__', written by hand on 2026-12-12, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  QtCore/qcbormap.h, Qt 6.12.0. Changes made here are lost, save '__iter__',
+#  'asKeyValueRange', 'begin', 'cbegin', 'cend', 'constBegin', 'constEnd',
+#  'constFind', 'constKeyValueBegin', 'constKeyValueEnd', 'end', 'erase',
+#  'find', 'insert', 'keyValueBegin', 'keyValueEnd', written by hand on
+#  2026-12-05 (the key-value ones again on 2026-12-12, and what each iterator
+#  holds), 'key_value_iterator', 'const_key_value_iterator',
+#  'Iterator.keyRef', 'Iterator.value', 'Iterator.__add__',
+#  'Iterator.__sub__', 'Iterator.__init__', 'ConstIterator.keyRef',
+#  'ConstIterator.value', 'ConstIterator.__add__', 'ConstIterator.__sub__',
+#  'ConstIterator.__init__', written by hand on 2026-12-12, and '__len__',
+#  '__reversed__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -33,7 +33,7 @@ NoneType = type(None)
 from . import QHash, QList, QMap, QMultiHash, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterable, Iterator, List, Never, Optional, Tuple
+  from typing import Any, Iterable, Iterator, List, Never, Optional, Tuple
 
   from . import QCborValue, QCborValueConstRef, QCborValueRef, QJsonObject
   from . import QLatin1String, QVariant
@@ -2616,6 +2616,15 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     )
     from . import QCborValue
     return QCborValue._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many keys it holds, as 'size()'. Written by hand."""
+    return self.size()
+
+  def __reversed__(self) -> Iterator[Any]:
+    """Gives the keys, from the last to the first, as of a dict of Python.
+    Written by hand: else Python asks '[]' for numbers."""
+    return reversed([*self.keys()])
 
   @overload(THIS)
   def __eq__(self, rhs: QCborMap) -> bool:

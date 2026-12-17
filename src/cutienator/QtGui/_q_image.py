@@ -8,7 +8,11 @@ QImage binding of the Qt C++
 #  2026-11-28, 'data_ptr', '__doc__', written by hand on 2026-12-12, and
 #  '__init__', '_cutePixels', '_cutePixelsEnd', '_cuteOver' and
 #  'paintEngine', written by hand on 2026-12-15, and 'save', 'load', written
-#  by hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-15, and 'load', 'loadFromData', 'swap', 'convertTo',
+#  'convertToFormat_inplace', 'convertToColorSpace', 'applyColorTransform',
+#  'invertPixels', '_refuseRecolored', '__moving_formats__',
+#  '__inverting_formats__', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -26,7 +30,7 @@ from ..QtCore import Qt, QList, QStringList, QHash, QMap
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice, QPoint, QRect
   from ..QtCore import QSize, QSizeF
@@ -421,6 +425,20 @@ class QImage(QPaintDevice):
   #  Qt's '~QImage()'. Naming it makes this a value class: Python owns every
   #  C++ QImage behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN6QImageD1Ev'
+
+  #  The formats in which Qt inverts the pixels by way of another format, and
+  #  those in which it changes the colors so: the picture then lies elsewhere
+  #  in memory, where a QPainter at work on it would not follow. Tried for
+  #  each of the 36 formats on 2026-12-17.
+  __inverting_formats__ = (
+      'Format_ARGB8565_Premultiplied', 'Format_ARGB6666_Premultiplied',
+      'Format_ARGB8555_Premultiplied', 'Format_ARGB4444_Premultiplied',
+      'Format_Alpha8')
+  __moving_formats__ = (
+      *__inverting_formats__,
+      'Format_RGB16', 'Format_RGB666', 'Format_RGB555', 'Format_RGB888',
+      'Format_RGB444', 'Format_BGR888', 'Format_RGBX16FPx4',
+      'Format_RGBA16FPx4', 'Format_RGBA16FPx4_Premultiplied')
 
   #  Fallback Variables
 
@@ -2749,8 +2767,17 @@ class QImage(QPaintDevice):
     other : QImage
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on one of the two. C++ ends the program at the
+      painter's next line once the other one is gone.
     """
     #  void QImage::swap(QImage &other)
+    self._refusePainted('swap')
+    other._refusePainted('swap')
     self.uglySide.call('ritual_ZN6QImage4swapERS_', self._addressOf(other))
 
   def detach(self) -> None:
@@ -2802,8 +2829,17 @@ class QImage(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture and the format is another one,
+      in which C++ ends the program or the painter goes on in wrong colors.
     """
     #  void QImage::convertTo(Format f, Qt::ImageConversionFlags flags)
+    if f is not self.format():
+      self._refusePainted('convertTo')
     self.uglySide.call(
         'ritual_ZN6QImage9convertToENS_6FormatE6QFlagsIN2Qt19ImageConversio'
         'nFlagEE',
@@ -2933,8 +2969,18 @@ class QImage(QPaintDevice):
     mode : InvertMode
       Passed on as its number. May be left out, as in Qt: it is then
       InvertMode.InvertRgb.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image, and Qt inverts the pixels of its
+      format by way of another one; see '__inverting_formats__'. C++ ends the
+      program at the painter's next line then.
     """
     #  void QImage::invertPixels(InvertMode a0)
+    if self.format().name in self.__inverting_formats__:
+      self._refusePainted('invertPixels')
     self.uglySide.call(
         'ritual_ZN6QImage12invertPixelsENS_10InvertModeE', mode.value,
     )
@@ -2953,8 +2999,18 @@ class QImage(QPaintDevice):
     colorSpace : QColorSpace
       Passed on as a value: Qt reads the C++ QColorSpace, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image, and Qt changes the colors of its
+      format by way of another one; see '__moving_formats__'. C++ ends the
+      program at the painter's next line then.
     """
     #  void QImage::convertToColorSpace(const QColorSpace &colorSpace)
+    self._refuseRecolored(
+        'convertToColorSpace', self.convertedToColorSpace, colorSpace)
     self.uglySide.call(
         'ritual_ZN6QImage19convertToColorSpaceERK11QColorSpace',
         self._valueOf(colorSpace),
@@ -2987,9 +3043,17 @@ class QImage(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  void QImage::convertToColorSpace(const QColorSpace &colorSpace,
     #      QImage::Format format, Qt::ImageConversionFlags flags)
+    self._refusePainted('convertToColorSpace')
     self.uglySide.call(
         'ritual_ZN6QImage19convertToColorSpaceERK11QColorSpaceNS_6FormatE6Q'
         'FlagsIN2Qt19ImageConversionFlagEE',
@@ -3010,8 +3074,18 @@ class QImage(QPaintDevice):
     transform : QColorTransform
       Passed on as a value: Qt reads the C++ QColorTransform, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image, and Qt changes the colors of its
+      format by way of another one; see '__moving_formats__'. C++ ends the
+      program at the painter's next line then.
     """
     #  void QImage::applyColorTransform(const QColorTransform &transform)
+    self._refuseRecolored(
+        'applyColorTransform', self.colorTransformed, transform)
     self.uglySide.call(
         'ritual_ZN6QImage19applyColorTransformERK15QColorTransform',
         self._valueOf(transform),
@@ -3044,14 +3118,59 @@ class QImage(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  void QImage::applyColorTransform(const QColorTransform &transform,
     #      QImage::Format format, Qt::ImageConversionFlags flags)
+    self._refusePainted('applyColorTransform')
     self.uglySide.call(
         'ritual_ZN6QImage19applyColorTransformERK15QColorTransformNS_6Forma'
         'tE6QFlagsIN2Qt19ImageConversionFlagEE',
         self._valueOf(transform), format.value, flags.value,
     )
+
+  def _refuseRecolored(self, name: str, change: Any, how: Any) -> None:
+    """
+    Refuses a change of the colors where a QPainter is at work on this image
+    and Qt does not make the change in the memory that is there: in one of
+    '__moving_formats__', or where the colors asked for need another format,
+    as a gray QColorSpace for an image with colors. Written by hand, for
+    'convertToColorSpace' and 'applyColorTransform'.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function called.
+
+    change : Any
+      The function giving a changed copy.
+
+    how : Any
+      What that one is handed.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is so.
+    """
+    if not self.paintingActive():
+      return
+    changed = change(how)
+    if changed.isNull():
+      #  Qt changes nothing.
+      return
+    form = self.format()
+    if form.name in self.__moving_formats__ or (
+        changed.format() is not form):
+      self._refusePainted(name)
 
   @overload(QIODevice, str)
   @overload(QIODevice, NoneType)
@@ -3072,8 +3191,16 @@ class QImage(QPaintDevice):
 
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImage::load(QIODevice *device, const char *format)
+    self._refusePainted('load')
     return self.uglySide.call(
         'ritual_ZN6QImage4loadEP9QIODevicePKc',
         self._lentAddressOf(device), self._bytesOf(format),
@@ -3098,8 +3225,16 @@ class QImage(QPaintDevice):
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImage::load(const QString &fileName, const char *format)
+    self._refusePainted('load')
     return self.uglySide.call(
         'ritual_ZN6QImage4loadERK7QStringPKc',
         fileName, self._bytesOf(format),
@@ -3129,8 +3264,16 @@ class QImage(QPaintDevice):
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImage::loadFromData(QByteArrayView data, const char *format)
+    self._refusePainted('loadFromData')
     return self.uglySide.call(
         'ritual_ZN6QImage12loadFromDataE14QByteArrayViewPKc',
         self._valueOf(data), self._bytesOf(format),
@@ -3160,8 +3303,16 @@ class QImage(QPaintDevice):
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImage::loadFromData(const QByteArray &data, const char *format)
+    self._refusePainted('loadFromData')
     return self.uglySide.call(
         'ritual_ZN6QImage12loadFromDataERK10QByteArrayPKc',
         self._valueOf(data), self._bytesOf(format),
@@ -3198,9 +3349,17 @@ class QImage(QPaintDevice):
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImage::loadFromData(const uchar *buf, int len, const char
     #      *format)
+    self._refusePainted('loadFromData')
     buf = self._memoryOf(buf, ctypes.c_ubyte, False)
     return self.uglySide.call(
         'ritual_ZN6QImage12loadFromDataEPKhiPKc',
@@ -3259,9 +3418,18 @@ class QImage(QPaintDevice):
 
     flags : Qt.ImageConversionFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture and the format is another one,
+      in which C++ ends the program or the painter goes on in wrong colors.
     """
     #  bool QImage::convertToFormat_inplace(Format format,
     #      Qt::ImageConversionFlags flags)
+    if format is not self.format():
+      self._refusePainted('convertToFormat_inplace')
     return self.uglySide.call(
         'ritual_ZN6QImage23convertToFormat_inplaceENS_6FormatE6QFlagsIN2Qt1'
         '9ImageConversionFlagEE',

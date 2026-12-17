@@ -270,7 +270,8 @@ class DBusTypes:
     """Gives the plain QVariant the writer of 'cute_d_bus_value' reads
     a value of Python from: a struct and a list as a QVariantList, a
     dict as a QVariantMap, its keys text, an object path or signature
-    as its text, any other value as 'CuteValue.toVariant' makes it."""
+    as its text, a member of an enumerating class as its number, any other
+    value as 'CuteValue.toVariant' makes it."""
     from ..QtCore import QList, QMap
     if DBusTypes._isAny(hint):
       from ._d_bus_typed import DBusTyped
@@ -278,7 +279,7 @@ class DBusTypes:
         #  The value inside the variant, written as its hint names.
         return CuteValue.toVariant(QDBusVariant(DBusTypes.marshal(
             value.getValue(), value.getHint())))
-      return CuteValue.toVariant(value)
+      return CuteValue.toVariant(CuteValue.plainOf(value))
     if hint is QDBusUnixFileDescriptor and not isinstance(
         value, QDBusUnixFileDescriptor):
       #  A file of Python by the number of its descriptor.
@@ -304,7 +305,7 @@ class DBusTypes:
       return CuteValue.toVariant(QMap[str, QVariant](
           {str(key): DBusTypes._plainOf(each, element)
            for key, each in value.items()}))
-    return CuteValue.toVariant(value)
+    return CuteValue.toVariant(CuteValue.plainOf(value))
 
   @staticmethod
   def plain(value: Any, hint: Any) -> Any:

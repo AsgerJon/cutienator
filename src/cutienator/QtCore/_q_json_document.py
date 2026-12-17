@@ -4,7 +4,9 @@ QJsonDocument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qjsondocument.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qjsondocument.h, Qt 6.12.0. Changes made here are lost, save
+#  '__iter__', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Iterator, Optional
 
   from . import QByteArray, QDebug, QJsonArray, QJsonObject, QJsonParseError
   from . import QJsonValue, QLatin1String, QVariant
@@ -463,6 +465,27 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK13QJsonDocumentixEx', i)
     from . import QJsonValue
     return QJsonValue._cuteOwning(address)
+
+  def __iter__(self) -> Iterator[Any]:
+    """
+    Gives the values of the array this one holds, or the keys of the object,
+    as a loop over a QJsonArray or a QJsonObject gives them. Written by hand:
+    Python asks '[]' for 0, 1, 2 and on where there is no '__iter__', and Qt
+    gives an undefined value for each place past the last, without end.
+
+    Raises
+    ------
+
+    TypeError
+      It holds no array and no object.
+    """
+    if self.isArray():
+      return iter(self.array())
+    if self.isObject():
+      return iter(self.object())
+    infoSpec = """This '%s' holds no array and no object, so there is nothing
+    to go over."""
+    raise TypeError(' '.join((infoSpec % type(self).__name__).split()))
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:

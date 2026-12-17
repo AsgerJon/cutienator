@@ -11,7 +11,8 @@ QDebug binding of the Qt C++
 #  2026-12-15 and again on 2026-12-16, with its forms taking a number, and
 #  'maybeQuote', '__doc__', written by hand on 2026-12-12, and 'swap' and
 #  '__init__', its forms taking a QDebug and a QIODevice, on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', 'toString', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -594,8 +595,9 @@ class QDebug(QIODeviceBase):
     Puts into the QDebug what its other forms do not name, as
     Qt's operator for the type of it writes it:
 
-    - A value of a class of Qt, as 'debug << QPoint(1, 2)', a QObject, a
-      list and a dict: see 'QDebug.toString'.
+    - A value of a class of Qt, as 'debug << QPoint(1, 2)', a member of an
+      enumerating class, as 'debug << Qt.Key.Key_A', a QObject, a list and a
+      dict: see 'QDebug.toString'.
     - Qt's functions of a QTextStream, as 'debug << Qt.hex << 255': Qt's
       'QDebug &QDebug::operator<<(QTextStreamFunction f)'.
     - bytes and a bytearray are a QByteArray.
@@ -665,9 +667,10 @@ class QDebug(QIODeviceBase):
     The type of each element is that of the element, as C++ takes it,
     found as for 'toString': a bool, an int ('int', or 'qlonglong' where
     it does not fit in one), a float, a str, bytes, one of cutienator's
-    sized numbers, a value of a class of Qt, a QObject ('QObject *'), a
-    QVariant, a list or a dict. A tuple among the elements is taken as a
-    list is, a 'QVariantList', and not as a std::tuple again.
+    sized numbers, a value of a class of Qt, a member of an enumerating
+    class, a QObject ('QObject *'), a QVariant, a list or a dict. A tuple
+    among the elements is taken as a list is, a 'QVariantList', and not as a
+    std::tuple again.
 
     Parameters
     ----------
@@ -685,9 +688,9 @@ class QDebug(QIODeviceBase):
     ------
 
     TypeError
-      An element is of a type Qt has no QMetaType of, as None or a member
-      of an enum, or of one with no operator writing it to a QDebug, where
-      C++ does not compile. Nothing is written then.
+      An element is of a type Qt has no QMetaType of, as None, or of one
+      with no operator writing it to a QDebug, where C++ does not compile.
+      Nothing is written then.
 
     OverflowError
       An element is an int that no 'qlonglong' holds, or holds one in a
@@ -1139,6 +1142,10 @@ class QDebug(QIODeviceBase):
     - A list or a tuple (of text alone as a 'QStringList') and a dict
       with text keys: 'QVariantList' and 'QVariantMap'.
     - A QVariant: 'QVariant', as 'QVariant(int, 5)'.
+    - A member of an enumerating class of Qt: as C++ names it, 'Qt::Key_A',
+      and 'QFlags<Qt::AlignmentFlag>(AlignLeft|AlignTop)' for one of flags;
+      its number where Qt's meta-types do not know the class, as that of
+      'QDir.Filter'. In a list or a dict it is its number.
 
     Parameters
     ----------
@@ -1156,9 +1163,8 @@ class QDebug(QIODeviceBase):
     ------
 
     TypeError
-      Qt has no QMetaType of the type of the value, as of None or of a
-      member of an enum, or the type has no operator writing it to a
-      QDebug, where C++ does not compile.
+      Qt has no QMetaType of the type of the value, as of None, or the type
+      has no operator writing it to a QDebug, where C++ does not compile.
 
     OverflowError
       The value is an int that no 'qlonglong' holds, or holds one in a

@@ -8,7 +8,8 @@ QStringRef binding of the Qt C++
 #  '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
 #  2026-12-05 (the docstrings and messages of the last four written anew by
 #  hand on 2026-12-12), and '__init__', 'appendTo', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-15, and 'at', '__getitem__', '__len__', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1475,8 +1476,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  const QChar QStringRef::at(int i) const
+    i = self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK10QStringRef2atEi', i)
     from ..QtCore import QChar
     return QChar._cuteOwning(address)
@@ -2236,11 +2244,23 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  QChar QStringRef::operator[](int i) const
+    i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZNK10QStringRefixEi', i)
     from ..QtCore import QChar
     return QChar._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many letters it views, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(str)
   @overload(NoneType)

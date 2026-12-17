@@ -4,7 +4,9 @@ QBoxSet binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qboxset.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qboxset.h, Qt 6.12.0. Changes made here are lost, save
+#  '__getitem__', '__iter__', written by hand on 2026-12-17 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QPen
@@ -397,9 +399,24 @@ class QBoxSet(QObject):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++, and 'at', give 0.0. A negative one
+      is counted from the end, as in a list of Python.
     """
     #  qreal QBoxSet::operator[](const int index) const
+    index = self._placeFromEnd(index, self.count())
     return self.uglySide.call('ritual_ZNK7QBoxSetixEi', index)
+
+  def __iter__(self) -> Iterator[float]:
+    """Gives each value, from the first to the last. Written by hand: Python
+    asks '[]' for 0, 1, 2 and on where there is no '__iter__', and C++ never
+    says that there are no more."""
+    for index in range(self.count()):
+      yield self[index]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

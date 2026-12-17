@@ -4,7 +4,9 @@ QVector2D binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qvectornd.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qvectornd.h, Qt 6.12.0. Changes made here are lost, save
+#  '__getitem__', '__iter__', '__len__', written by hand on 2026-12-17 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,6 +19,8 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Iterator
+
   from ..QtCore import QPoint, QPointF
   from . import QVector3D, QVector4D
 else:
@@ -372,9 +376,28 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  float QVector2D::operator[](int i) const
+    i = self._placeFromEnd(i, 2)
     return self.uglySide.call('ritual_ZNK9QVector2DixEi', i)
+
+  def __iter__(self) -> Iterator[float]:
+    """Gives x and y, from the first to the last. Written by hand: Python
+    asks '[]' for 0, 1, 2 and on where there is no '__iter__', and C++ never
+    says that there are no more."""
+    for index in range(2):
+      yield self[index]
+
+  def __len__(self) -> int:
+    """Gives how many numbers it has. Written by hand."""
+    return 2
 
   @overload(THIS)
   def __iadd__(self, vector: QVector2D) -> QVector2D:

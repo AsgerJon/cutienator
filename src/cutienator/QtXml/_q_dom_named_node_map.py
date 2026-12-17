@@ -4,7 +4,8 @@ QDomNamedNodeMap binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save '__iter__', '__len__', written by
+#  hand on 2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,6 +17,8 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Iterator
+
   from . import QDomNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -321,6 +324,16 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QDomNamedNodeMap:
     """As '__copy__': C++ copies a QDomNamedNodeMap whole."""
     return QDomNamedNodeMap(self)
+
+  def __iter__(self) -> Iterator[QDomNode]:
+    """Gives each node, as 'item' gives it, in no order that Qt promises.
+    Written by hand."""
+    for index in range(self.size()):
+      yield self.item(index)
+
+  def __len__(self) -> int:
+    """Gives how many nodes it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(THIS)
   def __eq__(self, other: QDomNamedNodeMap) -> bool:

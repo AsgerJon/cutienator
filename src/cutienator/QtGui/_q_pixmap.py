@@ -7,8 +7,9 @@ QPixmap binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save '__bool__', written by hand on
 #  2026-12-07, '__doc__', written by hand on 2026-12-12, and 'handle',
 #  '__init__', 'paintEngine' and 'data_ptr', written by hand on 2026-12-15,
-#  and 'save', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  and 'save', written by hand on 2026-12-15, and 'load', 'loadFromData',
+#  'convertFromImage', 'swap', 'fromImageInPlace', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -286,9 +287,18 @@ class QPixmap(QPaintDevice):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on the image, whose picture the pixmap takes
+      over. C++ ends the program at the painter's next line once the pixmap
+      is gone.
     """
     #  QPixmap QPixmap::fromImageInPlace(QImage &image,
     #      Qt::ImageConversionFlags flags)
+    image._refusePainted('fromImageInPlace')
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageCon'
@@ -1288,8 +1298,17 @@ class QPixmap(QPaintDevice):
     other : QPixmap
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on one of the two. C++ ends the program at the
+      painter's next line once the other one is gone.
     """
     #  void QPixmap::swap(QPixmap &other)
+    self._refusePainted('swap')
+    other._refusePainted('swap')
     self.uglySide.call('ritual_ZN7QPixmap4swapERS_', self._addressOf(other))
 
   @overload()
@@ -1346,9 +1365,17 @@ class QPixmap(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this pixmap. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QPixmap::load(const QString &fileName, const char *format,
     #      Qt::ImageConversionFlags flags)
+    self._refusePainted('load')
     return self.uglySide.call(
         'ritual_ZN7QPixmap4loadERK7QStringPKc6QFlagsIN2Qt19ImageConversionF'
         'lagEE',
@@ -1386,9 +1413,17 @@ class QPixmap(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this pixmap. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QPixmap::loadFromData(const QByteArray &data, const char *format,
     #      Qt::ImageConversionFlags flags)
+    self._refusePainted('loadFromData')
     return self.uglySide.call(
         'ritual_ZN7QPixmap12loadFromDataERK10QByteArrayPKc6QFlagsIN2Qt19Ima'
         'geConversionFlagEE',
@@ -1433,9 +1468,17 @@ class QPixmap(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this pixmap. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QPixmap::loadFromData(const uchar *buf, uint len, const char
     #      *format, Qt::ImageConversionFlags flags)
+    self._refusePainted('loadFromData')
     buf = self._memoryOf(buf, ctypes.c_ubyte, False)
     return self.uglySide.call(
         'ritual_ZN7QPixmap12loadFromDataEPKhjPKc6QFlagsIN2Qt19ImageConversi'
@@ -1466,9 +1509,17 @@ class QPixmap(QPaintDevice):
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ImageConversionFlags.AutoColor.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this pixmap. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QPixmap::convertFromImage(const QImage &img,
     #      Qt::ImageConversionFlags flags)
+    self._refusePainted('convertFromImage')
     return self.uglySide.call(
         'ritual_ZN7QPixmap16convertFromImageERK6QImage6QFlagsIN2Qt19ImageCo'
         'nversionFlagEE',

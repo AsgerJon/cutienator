@@ -12,7 +12,9 @@ QVariant binding of the Qt C++
 #  'Private.get', 'Private.__doc__', and the docstring of the stub
 #  'Private.hasAlwaysBeenAbleToUseInternalSpace', written by hand on
 #  2026-12-12, and '__init__', '__doc__', written by hand on 2026-12-16, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'fromValue', '__cast_as__', 'value', 'emplace', '_placeOf',
+#  '_findInPlace', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3284,8 +3286,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       A whole number is too large for C++'s 'int' or for the sized number
       named. The box keeps what it held.
     """
-    from ..cute import CuteFlags, CuteJoin, CuteNumber
-    from ..cute._signal import ENUMS, SIZED
+    from ..cute import CuteFlags, CuteJoin, CuteNumber, Signal
+    from ..cute._signal import SIZED
     from . import QMetaType, QObject
     if not args or not isinstance(args[-1], type):
       infoSpec = """Qt's 'QVariant::emplace' is told the class of the new
@@ -3366,14 +3368,22 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     self.swap(made)
     if cls in (str, bytes, list, dict):
       return self.value(cls)
-    place = self.data()
     if issubclass(cls, QObject):
-      return ctypes.c_void_p.from_address(place)
+      return self._placeOf(ctypes.c_void_p)
     if issubclass(cls, CuteNumber):
-      return SIZED[cls.__qt_type__].from_address(place)
+      return self._placeOf(SIZED[cls.__qt_type__])
     if issubclass(cls, (CuteNum, CuteFlags)):
-      return ENUMS[metaType.sizeOf()].from_address(place)
+      return self._placeOf(Signal._enumNumber(
+          metaType.sizeOf(), metaType.flags().value))
     return self._findInPlace(cls)
+
+  def _placeOf(self, kind: Any) -> Any:
+    """Gives the 'ctypes' number lying in the box, which holds the box: in
+    'QVariant().emplace(5, int).value' nothing else does. Written by hand,
+    for 'emplace' and '_findInPlace'."""
+    number = kind.from_address(self.data())
+    number.__kept_box__ = self
+    return number
 
   @staticmethod
   def fromStdVariant(value: Any) -> QVariant:
@@ -3439,6 +3449,11 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       does not fit in one; a float as 'double'.
     - bytes, a list (of text alone as a 'QStringList'), a dict with text
       keys: as Qt has them.
+    - A member of an enumerating class of Qt: of its type, as 'Qt::Key',
+      which 'value()' gives as the member; where Qt's meta-types do not know
+      the class, as that of 'QDir.Filter', its number, an 'int'. In a list
+      or a dict it is its number, as C++ puts it into a QVariantList, and
+      'QVariant(member)' is an 'int' as in C++.
     - A QVariant: itself.
 
     Parameters
@@ -3512,7 +3527,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         infoSpec = """The QVariant holds a '%s', not the address of a
         QObject."""
         raise TypeError(' '.join((infoSpec % self.typeName()).split()))
-      return ctypes.c_void_p.from_address(self.data())
+      return self._placeOf(ctypes.c_void_p)
     if cls in (str, bytes, list, dict):
       infoSpec = """Python has no '%s' in place: 'value(%s)' gives a
       copy."""
@@ -3524,7 +3539,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (self.typeName(), wanted.name())
       raise TypeError(' '.join(info.split()))
     if cls in self.__number_places__:
-      return self.__number_places__[cls].from_address(self.data())
+      return self._placeOf(self.__number_places__[cls])
     return cls._cuteInside(self.data(), self)
 
   def value(self, cls: Optional[type] = None) -> Any:
@@ -3544,10 +3559,14 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     - bool, int, float, str, bytes, list, dict for what Python has as its
       own (a number, text, a QByteArray, a QStringList, lists and maps of
       QVariant), as asked for with one of these types.
+    - One of cutienator's sized numbers, as 'value(quint8)'; C++ cuts off
+      what does not fit, Python raises OverflowError.
     - A copy, of its cute class, of a value of a class of Qt, as a QColor;
       Python owns the copy.
     - The cute object of a QObject the box holds the address of, or None
       for no object.
+    - The member, for a value of an enumerating class of Qt, as
+      'label.property('alignment').value()' gives one of Qt.AlignmentFlag.
     - None, with no class, for a box that holds nothing.
 
     Parameters
@@ -3571,7 +3590,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       give an empty one), the box holds nothing and a class is asked for,
       or Python cannot take a value of that type yet.
     """
-    from ..cute import CuteFlags, CuteNum, CuteValue, Signal
+    from ..cute import CuteFlags, CuteNum, CuteNumber, CuteValue, Signal
     from . import QObject
     typeId = self.typeId()
     if cls is None:
@@ -3588,8 +3607,19 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if cls in self.__python_types__:
       box = self._findConverted(self.__python_types__[cls])
       return CuteValue.fromVariant(box)
+    if isinstance(cls, type) and issubclass(cls, CuteNumber) and (
+        cls.__qt_type__ is not None):
+      number = CuteValue.fromVariant(self)
+      return cls(number if type(number) is int else self.value(int))
     if isinstance(cls, type) and issubclass(cls, (CuteNum, CuteFlags)):
+      own = CuteValue.fromVariant(self)
+      if type(own) is cls:
+        #  A member, one Qt gave no name too, as a QEvent.Type of a program.
+        return own
       number = self.value(int)
+      if issubclass(cls, CuteFlags):
+        #  Any bits are a value of flags, as a combination of some.
+        return cls(number)
       cast = cls.__cast_as__(number)
       if cast is NotImplemented:
         infoSpec = """The QVariant holds %d, which no '%s' is."""
@@ -3702,9 +3732,12 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     'fromValue' of it; NotImplemented where Qt has no QVariant of it.
     Written by hand: so a QColor, a str or a number is taken wherever a
     QVariant is, and a Python function standing in for one of Qt giving a
-    QVariant may give the value itself.
+    QVariant may give the value itself. A member of an enumerating class is
+    left to the form taking a number, as C++ has it: a QSettings written by
+    one program is then read by any other.
     """
-    if isinstance(value, (CuteNum, type(None))):
+    from ..cute import CuteFlags
+    if isinstance(value, (CuteNum, CuteFlags, type(None))):
       return NotImplemented
     try:
       return cls.fromValue(value)

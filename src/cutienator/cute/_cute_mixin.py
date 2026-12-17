@@ -313,6 +313,40 @@ class CuteMixin(BaseObject):
     made = (ctypes.c_char * view.nbytes).from_buffer(view)
     return ctypes.addressof(made), made
 
+  def _placeAt(self, place: int, size: int) -> int:
+    """
+    Gives a place in this object as it is, where there is one: for a function
+    of Qt that reads or writes what stands at a place without looking, as
+    'QString::at'.
+
+    Parameters
+    ----------
+
+    place : int
+      The place, 0 for the first.
+
+    size : int
+      How many places there are.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place.
+    """
+    if not 0 <= place < size:
+      infoSpec = """This '%s' holds %d and has no place %d."""
+      raise IndexError(infoSpec % (type(self).__name__, size, place))
+    return place
+
+  def _placeFromEnd(self, place: int, size: int) -> int:
+    """Gives a place in this object counted from its start, for '[]': a
+    negative one is counted from the end, as in a list of Python, -1 for the
+    last. See '_placeAt'."""
+    if -size <= place < 0:
+      return place + size
+    return self._placeAt(place, size)
+
   @staticmethod
   def _madeMemoryOf(creationCall: Callable) -> Tuple[Any, ...]:
     """

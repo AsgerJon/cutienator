@@ -5,8 +5,9 @@ QKeySequence binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qkeysequence.h, Qt 6.12.0. Changes made here are lost, save
-#  'data_ptr', '__doc__', written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'data_ptr', '__doc__', written by hand on 2026-12-12, and '__getitem__',
+#  '__iter__', '__len__', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Iterator, Never, Optional
 
   from ..QtCore import QDataStream, QKeyCombination
 else:
@@ -523,11 +524,30 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     QKeyCombination
       A new cute QKeyCombination around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  QKeyCombination QKeySequence::operator[](uint i) const
+    i = self._placeFromEnd(i, self.count())
     address = self.uglySide.call('ritual_ZNK12QKeySequenceixEj', i)
     from ..QtCore import QKeyCombination
     return QKeyCombination._cuteOwning(address)
+
+  def __iter__(self) -> Iterator[QKeyCombination]:
+    """Gives each QKeyCombination, from the first to the last. Written by
+    hand: Python asks '[]' for 0, 1, 2 and on where there is no '__iter__',
+    and C++ never says that there are no more."""
+    for index in range(self.count()):
+      yield self[index]
+
+  def __len__(self) -> int:
+    """Gives how many keys it has, as 'count()'. Written by hand."""
+    return self.count()
 
   @overload(THIS)
   def __eq__(self, other: QKeySequence) -> bool:

@@ -5,8 +5,9 @@ QModelRoleDataSpan binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'dataForRole', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'dataForRole', written by hand on 2026-12-07, and '__getitem__',
+#  '__iter__', '__len__', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Iterator, Optional
 
   from . import QModelRoleData, QVariant
 else:
@@ -321,11 +322,30 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     Optional[QModelRoleData]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  QModelRoleData &QModelRoleDataSpan::operator[](qsizetype index) const
+    index = self._placeFromEnd(index, self.size())
     address = self.uglySide.call('ritual_ZNK18QModelRoleDataSpanixEx', index)
     from . import QModelRoleData
     return QModelRoleData._cuteAt(address)
+
+  def __iter__(self) -> Iterator[QModelRoleData]:
+    """Gives each QModelRoleData, from the first to the last. Written by
+    hand: Python asks '[]' for 0, 1, 2 and on where there is no '__iter__',
+    and C++ never says that there are no more."""
+    for index in range(self.size()):
+      yield self[index]
+
+  def __len__(self) -> int:
+    """Gives how many it spans, as 'size()'. Written by hand."""
+    return self.size()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

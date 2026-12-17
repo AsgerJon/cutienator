@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import ctypes
+import sys
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
@@ -11,7 +12,7 @@ from worktoy.waitaminute import TypeException
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Optional, Tuple
+  from typing import Any, Callable, Dict, Optional, Tuple
 
   Kind = Tuple[str, Any, Callable[[Any], Any], Callable[[Any], Any]]
 
@@ -23,6 +24,8 @@ FLOATING = (6, 38)
 BOOL, QSTRING, QSTRINGLIST, QBYTEARRAY = 1, 10, 11, 12
 QVARIANTMAP, QVARIANTLIST, QLONGLONG = 8, 9, 4
 QVARIANTHASH, QOBJECTSTAR = 28, 39
+#  QMetaType::User: every enumerating class of Qt has a number from here on.
+USER = 0x10000
 #  The names of the types QtDBus wraps a value in, which are made plain
 #  before Python reads them.
 WRAPPED = ('QDBusArgument', 'QDBusVariant', 'QDBusObjectPath',
@@ -43,6 +46,11 @@ class CuteValue:
     value QtDBus packed or wrapped, as a dict or a struct D-Bus carried,
     is made plain first.
   - 'toVariant' makes a QVariant of a value of Python.
+  - A member of an enumerating class goes in as its own type of Qt, as
+    'Qt::Key', and comes out as the member. In a list or a dict it goes as
+    its number, as C++ puts it into a QVariantList: the types of Qt's
+    enumerating classes have no name a QSettings or a QDataStream could
+    read them back by in another program, and D-Bus carries none.
   - 'findKind' says how a type of Python a signal or slot names, as
     'bytes', 'List[str]' or 'dict', is handed to Qt: the type of Qt, as
     'QStringList', and how a value is turned each way.
@@ -57,6 +65,10 @@ class CuteValue:
   held by its address and reaches the slot as itself; an object of a
   class of Python alone is refused there, as Qt has no QVariant of it.
   """
+
+  #  The enumerating class of each type of Qt asked for so far, by the number
+  #  QMetaType gives the type.
+  __member_classes__: Dict[int, type] = dict()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,7 +110,7 @@ class CuteValue:
       return ('QVariantList', kind,
               lambda value: (*(CuteValue.fromVariant(each)
                                for each in value),),
-              lambda value: kind([CuteValue.toVariant(each)
+              lambda value: kind([CuteValue._insideOf(each)
                                   for each in value]))
     if origin is bytes:
       return ('QByteArray', QByteArray, bytes, QByteArray)
@@ -115,7 +127,7 @@ class CuteValue:
       return ('QVariantList', kind,
               lambda value: [CuteValue.fromVariant(each)
                              for each in value],
-              lambda value: kind([CuteValue.toVariant(each)
+              lambda value: kind([CuteValue._insideOf(each)
                                   for each in value]))
     if origin is dict:
       kind = QMap[str, QVariant]
@@ -123,7 +135,7 @@ class CuteValue:
               lambda value: {key: CuteValue.fromVariant(value[key])
                              for key in value.keys()},
               lambda value: kind({CuteValue._keyOf(key):
-                                  CuteValue.toVariant(each)
+                                  CuteValue._insideOf(each)
                                   for key, each in value.items()}))
     return None
 
@@ -176,6 +188,9 @@ class CuteValue:
     - A 'QObject *' gives the cute object of the QObject, the one the
       program made where there is one, or None for no object, as
       'QVariant.value' gives it. The box never kept the object alive.
+    - A value of an enumerating class of Qt gives the member, as
+      'Qt.Key.Key_A' for a 'Qt::Key', or its number where no package in use
+      has the class.
     """
     from ..QtCore import QObject, QVariant
     if not isinstance(variant, QVariant):
@@ -210,7 +225,47 @@ class CuteValue:
       #  With the class named: 'value()' with none asks this function
       #  first, which would never end.
       return variant.value(QObject)
+    if typeId >= USER:
+      return CuteValue._memberIn(variant, typeId)
     return variant
+
+  @staticmethod
+  def _memberIn(variant: Any, typeId: int) -> Any:
+    """Gives the member a QVariant of an enumerating class of Qt holds, or
+    its number where the class is not found; the QVariant itself where it
+    holds no such value."""
+    from ._signal import ENUMERATION, Signal
+    flags, name = Signal._askMetaType(typeId)
+    if not flags & ENUMERATION:
+      return variant
+    kind = Signal._enumNumber(variant.metaType().sizeOf(), flags)
+    number = kind.from_address(variant.constData()).value
+    cls = CuteValue._memberClassOf(typeId, name)
+    return number if cls is None else cls(number)
+
+  @staticmethod
+  def _memberClassOf(typeId: int, name: str) -> Optional[type]:
+    """Gives the enumerating class of a type of Qt by its name, as
+    'Qt::Key' or 'QFlags<Qt::AlignmentFlag>', looked for in each package of
+    cutienator in use; None where none has it."""
+    from . import CuteFlags, CuteNum
+    known = CuteValue.__member_classes__.get(typeId, None)
+    if known is not None:
+      return known
+    if name.startswith('QFlags<'):
+      name = name[len('QFlags<'):].rstrip('> ')
+    for moduleName in sorted(sys.modules):
+      if not moduleName.startswith('cutienator.Qt') or (
+          moduleName.count('.') != 1):
+        continue
+      found = sys.modules[moduleName]
+      for word in name.split('::'):
+        found = getattr(found, word, None)
+      if isinstance(found, type) and issubclass(
+          found, (CuteNum, CuteFlags)):
+        CuteValue.__member_classes__[typeId] = found
+        return found
+    return None
 
   @staticmethod
   def toVariant(value: Any) -> Any:
@@ -219,7 +274,9 @@ class CuteValue:
     'qlonglong'), float, str, bytes, a list (of text alone as a
     'QStringList'), a dict with text keys, a QVariant as it is, a
     QObject by its address (as 'QObject *', as 'QVariant.fromValue'
-    holds one), or a copy of a value of a class of Qt.
+    holds one), a member of an enumerating class of Qt as its own type (as
+    'Qt::Key'; as its number, an 'int', where Qt's meta-types do not know
+    the class), or a copy of a value of a class of Qt.
 
     Raises
     ------
@@ -235,6 +292,7 @@ class CuteValue:
     from ..QtCore import QByteArray, QObject, QStringList, QVariant
     if isinstance(value, QVariant):
       return value
+    from . import CuteFlags, CuteNum
     from ._cute_mixin import CuteMixin
     from ._cute_number import CuteNumber
     if isinstance(value, bool):
@@ -262,6 +320,8 @@ class CuteValue:
       return CuteValue._variantOfKind(list, value)
     if isinstance(value, dict):
       return CuteValue._variantOfKind(dict, value)
+    if isinstance(value, (CuteNum, CuteFlags)):
+      return CuteValue._variantOfMember(value)
     if isinstance(value, QObject):
       #  A QObject is never copied: the box holds its address, as
       #  'QObject *', and does not keep it alive.
@@ -295,6 +355,51 @@ class CuteValue:
     infoSpec = """Qt has no QVariant of %r, a '%s'."""
     info = infoSpec % (value, type(value).__name__)
     raise TypeError(' '.join(info.split()))
+
+  @staticmethod
+  def plainOf(value: Any) -> Any:
+    """Gives the number of a member of an enumerating class, and any other
+    value as it is: what D-Bus, a list and a dict carry of it."""
+    from . import CuteFlags, CuteNum
+    if isinstance(value, (CuteNum, CuteFlags)):
+      return value.value
+    return value
+
+  @staticmethod
+  def _insideOf(value: Any) -> Any:
+    """Gives the QVariant a list or a dict holds of a value: a member as its
+    number, an 'int' as 'QVariant(member)' has it, any other value as
+    'toVariant' makes it."""
+    from ..QtCore import QVariant
+    from . import quint64
+    plain = CuteValue.plainOf(value)
+    if plain is value:
+      return CuteValue.toVariant(value)
+    if -2 ** 31 <= plain < 2 ** 31:
+      return QVariant(plain)
+    return CuteValue.toVariant(quint64(plain) if plain >> 63 > 0 else plain)
+
+  @staticmethod
+  def _variantOfMember(value: Any) -> Any:
+    """Gives a new QVariant of a member of an enumerating class: of its type
+    of Qt, or of its number where Qt's meta-types do not know it."""
+    from ..QtCore import QMetaType, QVariant
+    from ._signal import ENUMS
+    cls = type(value)
+    try:
+      metaType = QMetaType.fromType(cls)
+    except (TypeError, NotImplementedError):
+      #  Qt marks the enumerating class with no macro of its own, as that of
+      #  'QDir::Filter'.
+      return CuteValue._insideOf(value)
+    typeId = metaType.id()
+    if not typeId:
+      return CuteValue._insideOf(value)
+    CuteValue.__member_classes__[typeId] = cls
+    number = ENUMS[metaType.sizeOf()](value.value)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', typeId, ctypes.addressof(number))
+    return QVariant._cuteOwning(address)
 
   @staticmethod
   def _variantOfSized(value: Any) -> Any:

@@ -5,8 +5,8 @@ QCborValueRef binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save 'tag',
-#  written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and '__iter__', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,7 +22,7 @@ from . import QCborSimpleType, QCborValue, QCborValueConstRef
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Iterator, Optional
 
   from . import QByteArray, QCborArray, QCborMap, QCborStreamWriter
   from . import QDateTime, QJsonValue, QLatin1String, QRegularExpression
@@ -969,6 +969,27 @@ class QCborValueRef(QCborValueConstRef):
         'ritual_ZN13QCborValueRefixERK7QString', key,
     )
     return QCborValueRef._cuteOwning(address)
+
+  def __iter__(self) -> Iterator[Any]:
+    """
+    Gives the values of the array this one holds, or the keys of the map, as
+    a loop over a QCborArray or a QCborMap gives them. Written by hand:
+    Python asks '[]' for 0, 1, 2 and on where there is no '__iter__', and Qt
+    gives an undefined value for each place past the last, without end.
+
+    Raises
+    ------
+
+    TypeError
+      It holds no array and no map.
+    """
+    if self.isArray():
+      return iter(self.toArray())
+    if self.isMap():
+      return iter(self.toMap())
+    infoSpec = """This '%s' holds no array and no map, so there is nothing
+    to go over."""
+    raise TypeError(' '.join((infoSpec % type(self).__name__).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

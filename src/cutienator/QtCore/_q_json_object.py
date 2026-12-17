@@ -7,7 +7,8 @@ QJsonObject binding of the Qt C++
 #  QtCore/qjsonobject.h, Qt 6.12.0. Changes made here are lost, save
 #  '__iter__', 'asKeyValueRange', 'constKeyValueBegin', 'constKeyValueEnd',
 #  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 (the
-#  docstrings of the last five again on 2026-12-12) and kept by hand; see
+#  docstrings of the last five again on 2026-12-12), and '__len__',
+#  '__reversed__', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1986,6 +1987,15 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     )
     from . import QJsonValue
     return QJsonValue._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many keys it holds, as 'size()'. Written by hand."""
+    return self.size()
+
+  def __reversed__(self) -> Iterator[Any]:
+    """Gives the keys, from the last to the first, as of a dict of Python.
+    Written by hand: else Python asks '[]' for numbers."""
+    return reversed([*self.keys()])
 
   @overload(THIS)
   def __eq__(self, rhs: QJsonObject) -> bool:

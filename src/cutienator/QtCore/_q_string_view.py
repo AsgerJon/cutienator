@@ -11,7 +11,8 @@ QStringView binding of the Qt C++
 #  2026-12-06, and '__init__', '__str__', '__implicit_from__', written by
 #  hand on 2026-12-07, and '__copy__', '__deepcopy__', written by hand on
 #  2026-12-14, and '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-#  '__ge__', '_compareText', written by hand on 2026-12-17, and kept by hand;
+#  '__ge__', '_compareText', written by hand on 2026-12-17, and 'at',
+#  '__getitem__', '__len__', written by hand on 2026-12-17, and kept by hand;
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -341,8 +342,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  QChar QStringView::at(qsizetype n) const
+    n = self._placeAt(n, self.size())
     address = self.uglySide.call('ritual_ZNK11QStringView2atEx', n)
     from . import QChar
     return QChar._cuteOwning(address)
@@ -2371,11 +2379,23 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  QChar QStringView::operator[](qsizetype n) const
+    n = self._placeFromEnd(n, self.size())
     address = self.uglySide.call('ritual_ZNK11QStringViewixEx', n)
     from . import QChar
     return QChar._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many letters it views, as 'size()'. Written by hand."""
+    return self.size()
 
   def __copy__(self) -> QStringView:
     """

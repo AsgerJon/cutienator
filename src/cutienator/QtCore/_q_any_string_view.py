@@ -11,8 +11,8 @@ QAnyStringView binding of the Qt C++
 #  2026-12-08), and '__init__' (its form taking a text changed by hand on
 #  2026-12-14), '__implicit_from__', written by hand on 2026-12-07, and
 #  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-#  '_compareText', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_compareText', written by hand on 2026-12-17, and '__len__', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -649,6 +649,10 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     return self._compareText(other, {
         'QAnyStringView': 'ritual_ZgeRK14QAnyStringViewS1_',
     })
+
+  def __len__(self) -> int:
+    """Gives how many letters it views, as 'size()'. Written by hand."""
+    return self.size()
 
   def _compareText(self, other: object, rituals: Dict[str, str]) -> Any:
     """Compares the text with another, of which a QAnyStringView is made, or

@@ -4,10 +4,10 @@ QCborArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborarray.h, Qt 6.12.0. Changes made here are lost, save
-#  'begin', 'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase',
-#  'insert', written by hand on 2026-12-05 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtCore/qcborarray.h, Qt 6.12.0. Changes made here are lost, save 'begin',
+#  'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase', 'insert',
+#  written by hand on 2026-12-05, and '__getitem__', '__len__', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1668,11 +1668,24 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++, and 'at', give a QCborValue that is
+      undefined. A negative one is counted from the end, as in a list of
+      Python.
     """
     #  const QCborValue QCborArray::operator[](qsizetype i) const
+    i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZNK10QCborArrayixEx', i)
     from . import QCborValue
     return QCborValue._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many values it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(QCborValue)
   def __add__(self, v: QCborValue) -> QCborArray:

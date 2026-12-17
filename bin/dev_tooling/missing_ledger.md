@@ -131,10 +131,9 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P144 | fault | A picture replaced while a QPainter is at work on it, as by 'image.loadFromData(data)', ends the program at the painter's next line, as in C++ | functions of QImage and QPixmap, not counted | by hand; see the entry |
-| P142 | note | An array of D-Bus begun with 'QMetaType.fromType(int)' holds numbers of four bytes, and 'argument << 1' writes one of eight, which ends the program in the library of D-Bus | 1 | by hand; see the entry |
-| P145 | gap | 'len(x)' of a QByteArray and a QString is refused; 'size()' gives it | 2 classes | by hand; see the entry |
-| P139 | gap | A member of an enumerating class put into a QDebug: refused, where C++ writes 'Qt::AlignLeft' | 1 form | by hand; see the entry |
+| P150 | fault | Functions with a place or a count Qt reads without looking: 'text.first(99)', 'QString().front()', 'QBitArray.fill(True, 0, 99)' | 13 of 35 calls tried | by hand; see the entry |
+| P151 | gap | Classes Qt builds on a QList have nothing of the list: no 'append', 'len' or loop for a QPolygon | 6 classes | by hand; see the entry |
+| P152 | gap | A list, a set or a map made of another, as 'QList[int](other)', and a piece of one, as 'data[1:3]' | 2 forms | by hand; see the entry |
 | P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
@@ -150,7 +149,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 34 problems (at about 01:09 on
+In all: 94 gaps in 15 rows, and 33 problems (at about 02:14 on
+2026-12-17
+P139, P142, P144 and P145 struck, pictures replaced while painted on, members
+of enumerating classes as values of any type, 'len' and what D-Bus takes into
+an array; P147, P148 and P149 found and struck beside them; P150, P151 and
+P152 new; at about 01:09 on
 2026-12-17
 P143 and P146 struck, the comparison of texts, lists, sets and maps, and a
 letter that was read as many; at about 00:47 on
@@ -1005,10 +1009,61 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
-- P139. Found 2026-12-16, open, older: 'QDebug << Qt.AlignLeft' raises
-  TypeError, where C++ writes 'Qt::AlignLeft' by the QMetaEnum of the class;
-  'QDebug.toString' does too. A value of a class of Qt, a QObject, a list and
-  a dict go in since P133.
+- P152. Found 2026-12-17, open, older: 'QList[int](other)' of a list of Qt
+  raises DispatchException, where C++ has the copy constructor; so do
+  'QSet[int](other)', 'QVariantMap(other)' and a list made of a 'range'. A
+  piece, as 'data[1:3]', is refused by every class; 'sliced' gives it.
+- P151. Found 2026-12-17, open, older (looked past with P86): Qt builds
+  QPolygon, QPolygonF, QItemSelection, QXmlStreamAttributes, QNdefMessage and
+  QMqttUserProperties on a QList, and the cute classes are built on none:
+  'polygon.append(point)', 'len(polygon)', 'polygon[0]' and a loop are
+  refused. A program hands 'QList[QPoint]([...])' to the constructor, and
+  reads a point by 'point(0)'.
+- P150. Found 2026-12-17, open, older: beside '[]' and 'at' (P149) other
+  functions take a place or a count Qt reads without looking. Of 35 calls
+  tried with one that is not there
+  (`tmp/keep/eldritch/painted/near_table.py`) 6 ended the program
+  ('QString().front()' and 'back()', 'QByteArray().front()',
+  'QAnyStringView().front()', 'removeAt' and 'takeAt' of a QCborArray) and 7
+  gave memory that is not the object's ('first', 'last' and 'sliced' of
+  QString, QByteArray and QByteArrayView); 'QBitArray.fill(True, 0, 10 ** 6)'
+  writes past the end without a word.
+- P149. Found and struck 2026-12-17, by hand, older: '[]' by a number in 19
+  classes went to Qt as it was. 'text[-1]' and 'text[99]' of a QString, a
+  QByteArray and their views, a QBitArray, a QVector3D, a QKeySequence and
+  their like gave memory that is not the object's, and 'QJsonArray[10 ** 6]'
+  ended the program; so did a loop over a QDir. 'for bit in QBitArray(2)',
+  and the same over a QVector3D, a QKeySequence, a QBarSet, a QJsonValue and
+  others, never ended: Python asks '[]' for 0, 1, 2 and on until IndexError
+  where there is no '__iter__'. Now each counts a negative place from the end
+  and raises IndexError, as QList does, and has a loop of its own; 'at' of
+  the texts and 'at', 'testBit', 'setBit', 'clearBit' and 'toggleBit' of a
+  QBitArray raise it too, where they read and wrote past the end. 'at' of
+  JSON, CBOR and the sets of bars gives what Qt says for such a place. A loop
+  over the bytes of a QByteArray reads them at once: 10 microseconds for each
+  before, 0.04 now.
+- P148. Found and struck 2026-12-17, by hand, older: a member of an
+  enumerating class whose numbers have no sign was read as a negative one by
+  a stream (P138) and a signal: 'QCborStreamReader.Type.Array' (128) came
+  back as -128, 'QStyle.ComplexControl.CC_CustomBase' too. 12 classes of the
+  386 Qt's meta-types know have such members. 'Signal._enumNumber' says how
+  the number is read, everywhere.
+- P147. Found and struck 2026-12-17, by hand, older: a member was refused
+  wherever a value of any type goes: 'QVariant.fromValue(Qt.Key. Key_A)',
+  'signal.emit(Qt.Key.Key_A)' of a 'Signal(object)', and one in a list or a
+  dict ('QVariant([Qt.Key.Key_A])', 'item.setData([...])'). Alone it goes as
+  its own type of Qt and arrives as the member; in a list or a dict it is its
+  number, as C++ has it: a QSettings loses a value of the type 'Qt::Key' in
+  another program. 'QVariant(member)' is an 'int', as before.
+  'label.property('alignment').value()' gives the member, where it gave the
+  number; 'variant.value(Qt.AlignmentFlag)' takes a combination, which was
+  refused; 'value(quint8)' works; and 'QVariant().emplace(5, int).value',
+  which read memory that was gone, holds the box.
+- P139. Found 2026-12-16, struck 2026-12-17, by hand, older: 'QDebug <<
+  Qt.AlignLeft' raised TypeError, where C++ writes 'QFlags<Qt::
+  AlignmentFlag>(AlignLeft)' by the QMetaEnum of the class; 'QDebug.toString'
+  did too. A member of a class Qt's meta-types do not know, as of
+  'QDir.Filter', is written as its number.
 - P146. Found and struck 2026-12-17, by hand, older: 'QString(QChar('a'))'
   went to 'QString(const QChar *unicode, qsizetype size)' with a size of -1,
   which reads on until it meets a zero: the letter came back with what lay
@@ -1017,15 +1072,25 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QCollator, QRawFont, QTextEncoder and QTextCodec, refuse a count above 1
   for a QChar a program made ('QChar._oneAt'); one Qt gave, as
   'text.constData()', stands in an array of Qt's and is taken with any.
-- P145. Found 2026-12-17, open, older: 'len(x)' of a QByteArray and of a
-  QString raises TypeError. Both have 'size()', and a QList, a QSet and a map
-  have 'len'.
-- P144. Found 2026-12-17, open, older: 'image.loadFromData(data)' while a
-  QPainter is at work on the image gives True, and the painter's next line
-  ends the program, as it would in C++. 'stream >> image' raises RuntimeError
-  there since P138, by 'paintingActive'. To be looked at: every function that
-  puts another picture in the place of the one there, as 'load',
-  'loadFromData' and 'swap' of QImage and QPixmap.
+- P145. Found and struck 2026-12-17, by hand, older: 'len(x)' of a QByteArray
+  and of a QString raised TypeError. 20 classes that hold elements have it
+  now: the texts and bytes and their views, QBitArray, the arrays and maps of
+  JSON and CBOR, QModelRoleDataSpan, QKeySequence, the three vectors,
+  QIPv6Address and the two lists of nodes of XML. An empty one is false in
+  'if x:', as in Python; it was true. What is a QObject or a QDir has none,
+  and stays true.
+- P144. Found and struck 2026-12-17, by hand, older:
+  'image.loadFromData(data)' while a QPainter is at work on the image gave
+  True, and the painter's next line ended the program, as in C++. Every
+  function changing a QImage, a QPixmap, a QBitmap or a QPicture was tried
+  under a painter, those of QImage for each of its 36 formats
+  (`tmp/keep/eldritch/painted/table.py`, `formats.py`): 65 of 245 calls ended
+  the program. 21 functions raise RuntimeError now where they would: 'load',
+  'loadFromData', 'swap' (of both), 'convertTo' another format and its like,
+  'convertFromImage', 'fromImageInPlace', 'QImageReader.read(image)',
+  'QImageIOHandler.allocateImage', and 'load', 'setData', 'swap' and 'detach'
+  of a QPicture. What Qt changes where it lies, as 'mirror' and 'fill', is
+  not refused.
 - P143. Found and struck 2026-12-17, by hand, older than the ledger: two
   objects C++ calls equal were not equal, without a word. 'QString('a') ==
   QString('a')' and 'QString('a') == 'a'' were False, and so were two equal
@@ -1043,13 +1108,13 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   LEFT: QAtomicInt, QHashSeed and QOperatingSystemVersionBase, which C++
   compares by turning them into a number; an item of a list, table, tree or
   standard model has no '==' in C++, and is equal to itself alone.
-- P142. Found 2026-12-17, open: in an array of D-Bus begun with
-  'QMetaType.fromType(int)', Qt's 'int' of four bytes, 'argument << 1' writes
-  an int of Python as eight, as P136 has it everywhere for D-Bus, and the
-  library of D-Bus ends the program. 'argument << qint32(1)' fits, and an
-  array begun with 'QMetaType.fromName(b'qlonglong')' takes an int. A program
-  hands a list to D-Bus by its hint, 'list[qint32]', and meets no
-  QDBusArgument.
+- P142. Found and struck 2026-12-17, by hand: anything but the very type an
+  array or a map of D-Bus was begun for ended the program in the library of
+  D-Bus, 25 of 43 cases tried (`tmp/keep/eldritch/painted/bus_write.py`), a
+  plain 1 into an array of 'int' too. A QDBusArgument keeps what each array,
+  map and structure was begun for: a plain int takes that size, anything else
+  that does not fit raises TypeError, and so does an entry of a map ended too
+  early or given too much.
 - P141. Found and struck 2026-12-17, by hand, older: 24 functions of 14 class
   files raised NameError at the first use, as they read a name nothing
   brought in: 'CuteMixin' in '==' of QMetaSequence, QMetaAssociation,
@@ -2131,6 +2196,16 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 02:14: P139, P142, P144, P145 and, found beside them, P147,
+  P148, P149, all by hand: 47 files of 'src', no ritual file, so no Summon.
+  Four new test files, 39 tests, of which 36 fail on the code before; two
+  older tests held the refusal of a member in a QDebug and were changed.
+  Checked on his PC, one core, with the display hidden: the tables named in
+  the entries before and after; every member of the enumerating classes of 12
+  packages, 8655 of them, there and back; the suite, 249 of 249 test files
+  pass (55 skip something), 11m50s; the five example checks. Not checked:
+  another system than Linux. P150, P151 and P152 are new, what was seen
+  beside it.
 - 2026-12-17, at about 01:09, on his word to go on: P143, the comparison of
   texts, lists, sets and maps and of nine classes more; P146, a letter read
   as many; see their entries. `tests/test_ledger_p143_equal.py` (9 tests). No

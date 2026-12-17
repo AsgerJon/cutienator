@@ -5,7 +5,8 @@ QImageIOHandler binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qimageiohandler.h, Qt 6.12.0. Changes made here are lost, save
-#  'setDevice', written by hand on 2026-12-15 and kept by hand; see
+#  'setDevice', written by hand on 2026-12-15, and 'allocateImage', 'read',
+#  written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -158,9 +159,19 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     image : Optional[QImage]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on the image, which has another size or format:
+      C++ ends the program at the painter's next line then.
     """
     #  bool QImageIOHandler::allocateImage(QSize size, QImage::Format format,
     #      QImage *image)
+    if image is not None and (
+        image.size() != size or image.format() is not format):
+      image._refusePainted('allocateImage')
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QImageIOHandler13allocateImageE5QSizeN6QImage6FormatEPS'
@@ -607,6 +618,10 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     NotImplementedError
       Called on an object of a class of a program built on QImageIOHandler,
       as 'super().read(image)': Qt has no 'read' of its own to run.
+
+    RuntimeError
+      A QPainter is at work on the image. C++ ends the program at the
+      painter's next line then.
     """
     #  bool QImageIOHandler::read(QImage *image)
     if self.uglySide.isOurs():
@@ -614,6 +629,8 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
       an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    if image is not None:
+      image._refusePainted('read')
     return self.uglySide.call(
         'ritual_ZN15QImageIOHandler4readEP6QImage', self._addressOf(image),
     )

@@ -67,6 +67,14 @@ ENUMS = {
     4: ctypes.c_int,
     8: ctypes.c_longlong,
 }
+#  The same for an enum whose numbers have no sign, as the one byte of
+#  'QCborStreamReader::Type', whose 'Array' is 128.
+UNSIGNED_ENUMS = {
+    1: ctypes.c_ubyte,
+    2: ctypes.c_ushort,
+    4: ctypes.c_uint,
+    8: ctypes.c_ulonglong,
+}
 #  QMetaType's number of QString, of QObject *, and of void *.
 QSTRING = 10
 QOBJECT_STAR = 39
@@ -75,6 +83,8 @@ VOID_STAR = 31
 USER_TYPE = 0x10000
 #  The flags of QMetaType::TypeFlag telling an enum and a QObject *.
 ENUMERATION = 0x10
+#  QMetaType::IsUnsignedEnumeration: the numbers of the enum have no sign.
+UNSIGNED_ENUMERATION = 0x100
 POINTER_TO_QOBJECT = 0x8
 #  QMetaType::IsPointer: a pointer to an object of a class that is no
 #  QObject, as 'QListWidgetItem *'.
@@ -1097,6 +1107,26 @@ class Signal(Object):
     return found
 
   @staticmethod
+  def _enumNumber(size: int, flags: int) -> Any:
+    """
+    Gives the type of 'ctypes' the number of a member of an enumerating class
+    of Qt is read as: by the bytes it has and whether they hold a sign. None
+    for a size no enum has.
+
+    Parameters
+    ----------
+
+    size : int
+      What 'QMetaType.sizeOf' gives.
+
+    flags : int
+      The number of what 'QMetaType.flags' gives.
+    """
+    if flags & UNSIGNED_ENUMERATION:
+      return UNSIGNED_ENUMS.get(size, None)
+    return ENUMS.get(size, None)
+
+  @staticmethod
   def _typeFitsMeta(given: Any, typeId: int) -> bool:
     """
     Tells whether a type of Python a form of a signal names may be the
@@ -1278,7 +1308,7 @@ class Signal(Object):
         given, (CuteNum, CuteFlags, CuteNumber)):
       number = NUMBERS.get(typeId, None)
       if number is None:
-        number = ENUMS.get(QMetaType(typeId).sizeOf(), None)
+        number = Signal._enumNumber(QMetaType(typeId).sizeOf(), flags)
       if number is None:
         infoSpec = """A signal hands over a number of QMetaType %d, of a
         size Python does not read."""

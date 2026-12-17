@@ -133,10 +133,10 @@ class TestFunctionTemplatesRestJsonDebug(BaseTest):
   def test_tuple_refused(self) -> None:
     """An element Qt cannot write is refused before C++, and nothing is
     written."""
-    from cutienator.QtCore import QByteArray, QDebug, Qt
+    from cutienator.QtCore import QByteArray, QDebug
     buffer = QByteArray()
     debug = QDebug(buffer)
-    for t in ((1, None), (object(),), (1, Qt.AlignmentFlag.AlignLeft)):
+    for t in ((1, None), (object(),)):
       with self.assertRaises(TypeError):
         debug << t
     for t in ((2 ** 70,), (1, [2 ** 70]), ({'k': 2 ** 64},)):

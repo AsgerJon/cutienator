@@ -7,8 +7,8 @@ QCborValue binding of the Qt C++
 #  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', '_cuteTagNumber', 'tag', '__implicit_from__', written by hand
 #  on 2026-12-07 (the first, its form taking an int, again on 2026-12-16),
-#  and '__doc__', written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  and '__doc__', written by hand on 2026-12-16, and '__iter__', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,7 +25,7 @@ from ..occult import Rituals
 from . import QCborKnownTags, QCborSimpleType, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Iterator, Never, Optional
 
   from . import QByteArray, QCborArray, QCborMap, QCborParserError
   from . import QCborStreamReader, QCborStreamWriter, QDateTime, QJsonValue
@@ -1357,6 +1357,27 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  const QCborValue QCborValue::operator[](qint64 key) const
     address = self.uglySide.call('ritual_ZNK10QCborValueixEx', key)
     return QCborValue._cuteOwning(address)
+
+  def __iter__(self) -> Iterator[Any]:
+    """
+    Gives the values of the array this one holds, or the keys of the map, as
+    a loop over a QCborArray or a QCborMap gives them. Written by hand:
+    Python asks '[]' for 0, 1, 2 and on where there is no '__iter__', and Qt
+    gives an undefined value for each place past the last, without end.
+
+    Raises
+    ------
+
+    TypeError
+      It holds no array and no map.
+    """
+    if self.isArray():
+      return iter(self.toArray())
+    if self.isMap():
+      return iter(self.toMap())
+    infoSpec = """This '%s' holds no array and no map, so there is nothing
+    to go over."""
+    raise TypeError(' '.join((infoSpec % type(self).__name__).split()))
 
   @overload(THIS)
   def __eq__(self, rhs: QCborValue) -> bool:

@@ -8,7 +8,8 @@ QPicture binding of the Qt C++
 #  '__doc__', written by hand on 2026-12-12, 'data', written by hand on
 #  2026-12-14, and 'paintEngine', written by hand on 2026-12-15, and 'load',
 #  'save', written by hand on 2026-12-15, and '__rlshift__', written by hand
-#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-17, and 'load', 'setData', 'swap', 'detach', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -290,8 +291,16 @@ class QPicture(QPaintDevice):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture. C++ takes no data then, or ends
+      the program at the painter's next line.
     """
     #  void QPicture::setData(const char *data, uint size)
+    self._refusePainted('setData')
     ritual = 'ritual_ZN8QPicture7setDataEPKcj'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QPicture7setDataEPKcj'
@@ -471,8 +480,16 @@ class QPicture(QPaintDevice):
     dev : Optional[QIODevice]
       Passed on as the address of its C++ object, which Qt reads for the call
       alone: it stays Python's own. None is passed on as no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture. C++ loads nothing then, or ends
+      the program at the painter's next line.
     """
     #  bool QPicture::load(QIODevice *dev)
+    self._refusePainted('load')
     return self.uglySide.call(
         'ritual_ZN8QPicture4loadEP9QIODevice', self._lentAddressOf(dev),
     )
@@ -489,8 +506,16 @@ class QPicture(QPaintDevice):
 
     fileName : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture. C++ loads nothing then, or ends
+      the program at the painter's next line.
     """
     #  bool QPicture::load(const QString &fileName)
+    self._refusePainted('load')
     return self.uglySide.call('ritual_ZN8QPicture4loadERK7QString', fileName)
 
   @overload(QIODevice)
@@ -542,8 +567,17 @@ class QPicture(QPaintDevice):
     other : QPicture
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on one of the two. C++ ends the program at the
+      painter's next line once the other one is gone.
     """
     #  void QPicture::swap(QPicture &other)
+    self._refusePainted('swap')
+    other._refusePainted('swap')
     self.uglySide.call('ritual_ZN8QPicture4swapERS_', self._addressOf(other))
 
   def detach(self) -> None:
@@ -551,8 +585,18 @@ class QPicture(QPaintDevice):
     Calls Qt's 'void QPicture::detach()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpicture.html#detach
+
+    Raises
+    ------
+
+    RuntimeError
+      A QPainter is at work on this picture, which shares what is recorded
+      with a copy made meanwhile. The painter would go on in that of the
+      copy, and C++ ends the program at its next line once the copy is gone.
     """
     #  void QPicture::detach()
+    if not self.isDetached():
+      self._refusePainted('detach')
     self.uglySide.call('ritual_ZN8QPicture6detachEv')
 
   @staticmethod

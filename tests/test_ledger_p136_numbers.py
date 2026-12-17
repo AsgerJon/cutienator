@@ -356,6 +356,5 @@ class TestLedgerP136Numbers(BaseTest):
     self.assertEqual(
         self._debug({'a': 1}), 'QMap(("a", QVariant(qlonglong, 1)))')
     self.assertRegex(self._debug(QObject()), r'^QObject\(0x[0-9a-f]+\)$')
-    for value in (Qt.AlignLeft, object()):
-      with self.assertRaises(TypeError):
-        self._debug(value)
+    with self.assertRaises(TypeError):
+      self._debug(object())

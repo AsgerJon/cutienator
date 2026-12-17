@@ -6,7 +6,9 @@ QBitArray binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromBits', 'bits', and the docstring of the stub 'data_ptr', written by
-#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-12, and 'at', 'testBit', 'setBit', 'clearBit',
+#  'toggleBit', '__getitem__', '__iter__', '__len__', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -22,7 +24,7 @@ from ..occult import Rituals
 from . import QList, QSysInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
   from . import QBitRef, QDataStream
 else:
@@ -273,8 +275,15 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  bool QBitArray::testBit(qsizetype i) const
+    self._placeAt(i, self.size())
     return self.uglySide.call('ritual_ZNK9QBitArray7testBitEx', i)
 
   @overload(int)
@@ -289,8 +298,15 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  bool QBitArray::at(qsizetype i) const
+    self._placeAt(i, self.size())
     return self.uglySide.call('ritual_ZNK9QBitArray2atEx', i)
 
   def bits(self) -> Optional[bytes]:
@@ -366,8 +382,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ writes into memory that is not its
+      own.
     """
     #  void QBitArray::setBit(qsizetype i)
+    self._placeAt(i, self.size())
     self.uglySide.call('ritual_ZN9QBitArray6setBitEx', i)
 
   @overload(int, bool)
@@ -385,8 +409,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     val : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ writes into memory that is not its
+      own.
     """
     #  void QBitArray::setBit(qsizetype i, bool val)
+    self._placeAt(i, self.size())
     self.uglySide.call('ritual_ZN9QBitArray6setBitExb', i, val)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,11 +626,30 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     QBitRef
       A new cute QBitRef around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  QBitRef QBitArray::operator[](qsizetype i)
+    i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZN9QBitArrayixEx', i)
     from . import QBitRef
     return QBitRef._cuteOwning(address)
+
+  def __iter__(self) -> Iterator[bool]:
+    """Gives each bit as a bool, from the first to the last. Written by hand:
+    Python asks '[]' for 0, 1, 2 and on where there is no '__iter__', and C++
+    never says that there are no more."""
+    for index in range(self.size()):
+      yield self.at(index)
+
+  def __len__(self) -> int:
+    """Gives how many bits it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(THIS)
   def __iand__(self, other: QBitArray) -> QBitArray:
@@ -885,8 +936,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ writes into memory that is not its
+      own.
     """
     #  void QBitArray::clearBit(qsizetype i)
+    self._placeAt(i, self.size())
     self.uglySide.call('ritual_ZN9QBitArray8clearBitEx', i)
 
   @overload(int)
@@ -901,8 +960,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ writes into memory that is not its
+      own.
     """
     #  bool QBitArray::toggleBit(qsizetype i)
+    self._placeAt(i, self.size())
     return self.uglySide.call('ritual_ZN9QBitArray9toggleBitEx', i)
 
   @overload(bool)

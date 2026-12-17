@@ -18,7 +18,9 @@ QByteArray binding of the Qt C++
 #  again on 2026-12-16), and 'FromBase64Result._setDecoded', '__add__',
 #  '__radd__' and '__doc__', written by hand on 2026-12-15, and '__eq__',
 #  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'at', '__getitem__', '__len__', '__iter__',
+#  '__reversed__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1552,8 +1554,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  char QByteArray::at(qsizetype i) const
+    i = self._placeAt(i, self.size())
     letter = self.uglySide.call('ritual_ZNK10QByteArray2atEx', i)
     return letter.decode('latin-1')
 
@@ -3151,10 +3160,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
     count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
-    iterators have no cute class: this stands in for them.
+    iterators have no cute class: this stands in for them. The bytes are read
+    at once, as the loop begins. Written by hand.
     """
-    for index in range(self.size()):
-      yield self.at(index)
+    return iter(bytes(self).decode('latin-1'))
 
   def __reversed__(self) -> Iterator[str]:
     """
@@ -3162,8 +3171,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     first. Qt goes through them backwards by 'rbegin()' and 'rend()', and
     so does 'for byte in x.rbegin()'; this is Python's word for it.
     """
-    for index in range(self.size() - 1, -1, -1):
-      yield self.at(index)
+    return reversed(bytes(self).decode('latin-1'))
 
   @overload(int)
   def __getitem__(self, i: int) -> str:
@@ -3183,10 +3191,22 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  char QByteArray::operator[](qsizetype i) const
+    i = self._placeFromEnd(i, self.size())
     letter = self.uglySide.call('ritual_ZNK10QByteArrayixEx', i)
     return letter.decode('latin-1')
+
+  def __len__(self) -> int:
+    """Gives how many bytes it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(str)
   @overload(THIS)

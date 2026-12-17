@@ -22,8 +22,9 @@ QString binding of the Qt C++
 #  by hand on 2026-12-15, and '__doc__', written by hand on 2026-12-16, and
 #  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
 #  '_compareText', 'fromRawData', 'setRawData', 'setUnicode', 'insert',
-#  'append', 'prepend', 'replace', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'append', 'prepend', 'replace', written by hand on 2026-12-17, and 'at',
+#  '__getitem__', '__len__', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1500,8 +1501,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  const QChar QString::at(qsizetype i) const
+    i = self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK7QString2atEx', i)
     return QChar._cuteOwning(address)
 
@@ -4369,10 +4377,22 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  const QChar QString::operator[](qsizetype i) const
+    i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZNK7QStringixEx', i)
     return QChar._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many letters it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(str)
   @overload(THIS)

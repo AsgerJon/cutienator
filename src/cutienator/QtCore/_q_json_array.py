@@ -4,7 +4,9 @@ QJsonArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qjsonarray.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qjsonarray.h, Qt 6.12.0. Changes made here are lost, save
+#  '__getitem__', '__len__', written by hand on 2026-12-17 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1630,11 +1632,24 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
 
     QJsonValueRef
       A new cute QJsonValueRef around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ may end the program; 'at' gives a
+      QJsonValue that is undefined. A negative one is counted from the end,
+      as in a list of Python.
     """
     #  QJsonValueRef QJsonArray::operator[](qsizetype i)
+    i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZN10QJsonArrayixEx', i)
     from . import QJsonValueRef
     return QJsonValueRef._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many values it holds, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(QJsonValue)
   def __add__(self, v: QJsonValue) -> QJsonArray:

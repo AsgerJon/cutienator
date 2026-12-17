@@ -4,13 +4,14 @@ QLatin1String binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlatin1stringview.h, Qt 6.12.0. Changes made here are lost,
-#  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05 (the docstrings of the last four again on
-#  2026-12-12), '_findTokenNeedle', 'arg', 'tokenize', written by hand
-#  on 2026-12-06, and '__init__', '_latin1Of', 'constBegin', 'constData',
-#  'constEnd', 'data', 'latin1', written by hand on 2026-12-14 ('__init__'
-#  again on 2026-12-15), and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtCore/qlatin1stringview.h, Qt 6.12.0. Changes made here are lost, save
+#  '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
+#  2026-12-05 (the docstrings of the last four again on 2026-12-12),
+#  '_findTokenNeedle', 'arg', 'tokenize', written by hand on 2026-12-06, and
+#  '__init__', '_latin1Of', 'constBegin', 'constData', 'constEnd', 'data',
+#  'latin1', written by hand on 2026-12-14 ('__init__' again on 2026-12-15),
+#  and 'at', '__getitem__', '__len__', written by hand on 2026-12-17, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -544,8 +545,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1Char
       A new cute QLatin1Char around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  QLatin1Char QLatin1String::at(qsizetype i) const
+    i = self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String2atEx', i)
     from . import QLatin1Char
     return QLatin1Char._cuteOwning(address)
@@ -1980,11 +1988,23 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1Char
       A new cute QLatin1Char around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  QLatin1Char QLatin1String::operator[](qsizetype i) const
+    i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1StringixEx', i)
     from . import QLatin1Char
     return QLatin1Char._cuteOwning(address)
+
+  def __len__(self) -> int:
+    """Gives how many letters it views, as 'size()'. Written by hand."""
+    return self.size()
 
   @overload(THIS)
   def __eq__(self, rhs: QLatin1String) -> bool:

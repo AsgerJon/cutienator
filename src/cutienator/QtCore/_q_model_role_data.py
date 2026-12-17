@@ -278,8 +278,8 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
 
     TypeError
       Qt has no QVariant of such a value: its type has no QMetaType, as
-      that of None or of a member of an enum, or Qt cannot copy a value
-      of its class, where C++ does not compile.
+      that of None, or Qt cannot copy a value of its class, where C++ does
+      not compile.
 
     OverflowError
       The value is an int that no 'qlonglong' holds, or holds one in a

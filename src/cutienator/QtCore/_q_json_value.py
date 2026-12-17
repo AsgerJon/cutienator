@@ -7,7 +7,8 @@ QJsonValue binding of the Qt C++
 #  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', '__implicit_from__', written by hand on 2026-12-07 (the first,
 #  its form taking an int, again on 2026-12-16), and '__doc__', written by
-#  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-16, and '__iter__', written by hand on 2026-12-17, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from . import QJsonDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Iterator, Optional
 
   from . import QByteArray, QByteArrayView, QDataStream, QDebug, QJsonArray
   from . import QJsonObject, QJsonParseError, QLatin1String, QVariant
@@ -695,6 +696,27 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     #  const QJsonValue QJsonValue::operator[](qsizetype i) const
     address = self.uglySide.call('ritual_ZNK10QJsonValueixEx', i)
     return QJsonValue._cuteOwning(address)
+
+  def __iter__(self) -> Iterator[Any]:
+    """
+    Gives the values of the array this one holds, or the keys of the object,
+    as a loop over a QJsonArray or a QJsonObject gives them. Written by hand:
+    Python asks '[]' for 0, 1, 2 and on where there is no '__iter__', and Qt
+    gives an undefined value for each place past the last, without end.
+
+    Raises
+    ------
+
+    TypeError
+      It holds no array and no object.
+    """
+    if self.isArray():
+      return iter(self.toArray())
+    if self.isObject():
+      return iter(self.toObject())
+    infoSpec = """This '%s' holds no array and no object, so there is nothing
+    to go over."""
+    raise TypeError(' '.join((infoSpec % type(self).__name__).split()))
 
   @overload(THIS)
   def __eq__(self, rhs: QJsonValue) -> bool:

@@ -9,8 +9,11 @@ QDBusArgument binding of the Qt C++
 #  '_getReadings', '_readBy', '_signatureHere', '_refuseReading', '__init__',
 #  'swap', 'beginStructure', 'endStructure', 'beginArray', 'endArray',
 #  'beginMap', 'endMap', 'beginMapEntry', 'endMapEntry', '_beginPart',
-#  '_endPart', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_endPart', written by hand on 2026-12-17, and '__lshift__',
+#  '_writtenHere', '_fitWritten', '_beginWritten', '_lettersOf', '_partsOf',
+#  '__init__', 'swap', '_beginPart', '_endPart', '_beginNext', 'beginArray',
+#  'beginMap', '_beginMapOf', 'appendVariant', written by hand on 2026-12-17,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -133,6 +136,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  How many structures, arrays, maps and entries of one are begun and not
   #  ended in an argument being read; see '_beginPart'.
   __read_inside__ = 0
+  #  What is begun and not ended in an argument being written, the outermost
+  #  first: None where nothing says what goes in, the letters of D-Bus each
+  #  element of an array has, or a tuple of what is still to come in an entry
+  #  of a map and in a structure; see '_fitWritten'.
+  __written_inside__ = ()
 
   #  Public Variables
 
@@ -236,7 +244,9 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Another size is said by the number, as 'argument << quint32(5)' for a
     'uint32' ('u'), with the sized numbers of 'cutienator.cute': quint8
     ('y'), qint16 ('n'), quint16 ('q'), qint32 ('i'), quint32 ('u'), qint64
-    ('x') and quint64 ('t'). Written by hand on 2026-12-16.
+    ('x') and quint64 ('t'). In an array or a map begun for numbers of
+    another size, or for a 'double', an int takes that one. Written by hand
+    on 2026-12-16 and 2026-12-17.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
 
@@ -257,20 +267,35 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     ------
 
     OverflowError
-      An int of Python is out of that range.
+      An int of Python is out of that range, or of that of the numbers the
+      array or the map was begun for.
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(qlonglong arg)
     #  and the forms for the other sizes
     from ..cute import CuteNumber
-    ritual = CuteNumber.chooseForm(arg, {
-        'uchar': 'ritual_ZN13QDBusArgumentlsEh',
-        'short': 'ritual_ZN13QDBusArgumentlsEs',
-        'ushort': 'ritual_ZN13QDBusArgumentlsEt',
-        'int': 'ritual_ZN13QDBusArgumentlsEi',
-        'uint': 'ritual_ZN13QDBusArgumentlsEj',
-        'qlonglong': 'ritual_ZN13QDBusArgumentlsEx',
-        'qulonglong': 'ritual_ZN13QDBusArgumentlsEy',
+    from ..cute import qint16, qint32, quint8, quint16, quint32, quint64
+    here = self._writtenHere()
+    if here == 'd' and not isinstance(arg, CuteNumber):
+      return self << float(arg)
+    sized = {'y': quint8, 'n': qint16, 'q': quint16, 'i': qint32,
+             'u': quint32, 't': quint64}.get(here or '', None)
+    if sized is not None and not isinstance(arg, CuteNumber):
+      #  A plain int takes the size of what the array or map was begun for.
+      arg = sized(arg)
+    letter, ritual = CuteNumber.chooseForm(arg, {
+        'uchar': ('y', 'ritual_ZN13QDBusArgumentlsEh'),
+        'short': ('n', 'ritual_ZN13QDBusArgumentlsEs'),
+        'ushort': ('q', 'ritual_ZN13QDBusArgumentlsEt'),
+        'int': ('i', 'ritual_ZN13QDBusArgumentlsEi'),
+        'uint': ('u', 'ritual_ZN13QDBusArgumentlsEj'),
+        'qlonglong': ('x', 'ritual_ZN13QDBusArgumentlsEx'),
+        'qulonglong': ('t', 'ritual_ZN13QDBusArgumentlsEy'),
     }, plain='qlonglong')
+    self._fitWritten(letter)
     address = self.uglySide.call(ritual, arg)
     return QDBusArgument._cuteAt(address)
 
@@ -293,8 +318,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(bool arg)
+    self._fitWritten('b')
     address = self.uglySide.call('ritual_ZN13QDBusArgumentlsEb', arg)
     return QDBusArgument._cuteAt(address)
 
@@ -317,8 +350,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(double arg)
+    self._fitWritten('d')
     address = self.uglySide.call('ritual_ZN13QDBusArgumentlsEd', arg)
     return QDBusArgument._cuteAt(address)
 
@@ -342,8 +383,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QString &arg)
+    self._fitWritten('s')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK7QString', arg,
     )
@@ -370,8 +419,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QDBusVariant &arg)
+    self._fitWritten('v')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK12QDBusVariant', self._valueOf(arg),
     )
@@ -398,8 +455,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QDBusObjectPath &arg)
+    self._fitWritten('o')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK15QDBusObjectPath', self._valueOf(arg),
     )
@@ -426,8 +491,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QDBusSignature &arg)
+    self._fitWritten('g')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK14QDBusSignature', self._valueOf(arg),
     )
@@ -457,9 +530,17 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QDBusUnixFileDescriptor
     #      &arg)
+    self._fitWritten('h')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK23QDBusUnixFileDescriptor',
         self._valueOf(arg),
@@ -488,8 +569,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QStringList &arg)
+    self._fitWritten('as')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK5QListI7QStringE', self._valueOf(arg),
     )
@@ -516,8 +605,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Optional[QDBusArgument]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  QDBusArgument &QDBusArgument::operator<<(const QByteArray &arg)
+    self._fitWritten('ay')
     address = self.uglySide.call(
         'ritual_ZN13QDBusArgumentlsERK10QByteArray', self._valueOf(arg),
     )
@@ -703,6 +800,77 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
       return ''
     return self.currentSignature()
 
+  def _writtenHere(self) -> Optional[str]:
+    """Gives the letters of D-Bus of what has to be written next: '' where
+    nothing more fits, None where anything does. Written by hand, for '<<'
+    and the functions beginning something."""
+    if not self.__written_inside__:
+      return None
+    wanted = self.__written_inside__[-1]
+    if isinstance(wanted, tuple):
+      return wanted[0] if wanted else ''
+    return wanted
+
+  def _fitWritten(self, letters: Optional[str]) -> None:
+    """
+    Checks what is about to be written against what the array, the entry of a
+    map or the structure it goes into was begun for, and counts it. C++ does
+    not, and the library of D-Bus ends the program at such a value. Written
+    by hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    letters : Optional[str]
+      What is written, in the letters of D-Bus, as 'i'; None for something
+      nothing says the letters of.
+
+    Raises
+    ------
+
+    TypeError
+      Something else has to come, or nothing more.
+    """
+    here = self._writtenHere()
+    if here is None:
+      return
+    if letters is not None and letters != here:
+      if not here:
+        infoSpec = """Nothing more goes into this entry of a map, or this
+        structure, of D-Bus, and '%s' was handed: 'beginMapEntry()' begins
+        the next entry."""
+        raise TypeError(' '.join((infoSpec % letters).split()))
+      infoSpec = """What is written next here has to be '%s' in the letters
+      of D-Bus, as the array or the map was begun for it, and not '%s'."""
+      raise TypeError(' '.join((infoSpec % (here, letters)).split()))
+    if isinstance(self.__written_inside__[-1], tuple):
+      self.__written_inside__ = (
+          *self.__written_inside__[:-1], self.__written_inside__[-1][1:])
+
+  def _beginWritten(self, inside: Any) -> None:
+    """Notes that something is begun and what goes into it; see
+    '__written_inside__'. Written by hand."""
+    self.__written_inside__ = (*self.__written_inside__, inside)
+
+  @staticmethod
+  def _lettersOf(metaType: QMetaType) -> Optional[str]:
+    """Gives the letters of D-Bus of a type of Qt, or None for one D-Bus
+    knows nothing of. Written by hand."""
+    from . import QDBusMetaType
+    return QDBusMetaType.typeToSignature(metaType) or None
+
+  @staticmethod
+  def _partsOf(letters: str) -> Tuple[str, ...]:
+    """Gives the letters of each thing in a row of them, as 'i', 'as' and
+    '(ii)' of 'ias(ii)'. Written by hand."""
+    parts, start, depth = [], 0, 0
+    for place, letter in enumerate(letters):
+      depth += (letter in '({') - (letter in ')}')
+      if not depth and letter != 'a':
+        parts.append(letters[start:place + 1])
+        start = place + 1
+    return (*parts,)
+
   @staticmethod
   def _refuseReading(cls: type, here: str) -> Never:
     """Says that a value of a class cannot be read where the argument stands.
@@ -753,6 +921,7 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     ))
     self._getUglySide()
     self.__read_inside__ = other.__read_inside__
+    self.__written_inside__ = other.__written_inside__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -795,6 +964,9 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     inside = self.__read_inside__
     self.__read_inside__ = other.__read_inside__
     other.__read_inside__ = inside
+    written = self.__written_inside__
+    self.__written_inside__ = other.__written_inside__
+    other.__written_inside__ = written
 
   def _beginPart(self, first: str, reading: str, writing: str) -> None:
     """
@@ -825,6 +997,7 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     """
     here = self._signatureHere()
     if not here and not self.__read_inside__:
+      self._beginNext(first)
       self.uglySide.call(writing)
       return
     if not here.startswith(first):
@@ -834,6 +1007,22 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(reading)
     self.__read_inside__ += 1
 
+  def _beginNext(self, first: str) -> None:
+    """Checks that a structure ('(') or an entry of a map ('{') may be begun
+    in an argument being written, and notes what goes into it. Written by
+    hand, for '_beginPart'."""
+    here = self._writtenHere()
+    if here is None or first not in ('(', '{'):
+      self._beginWritten(None)
+      return
+    if not here.startswith(first):
+      infoSpec = """What is written next here has to be '%s' in the letters
+      of D-Bus, as the array or the map was begun for it, and nothing that
+      begins with '%s'."""
+      raise TypeError(' '.join((infoSpec % (here, first)).split()))
+    self._fitWritten(here)
+    self._beginWritten(self._partsOf(here[1:-1]))
+
   def _endPart(self, reading: str, writing: str) -> None:
     """Ends what '_beginPart' began, by Qt's form for an argument being read
     where that one was. What is left unread in it is passed over. Written by
@@ -842,6 +1031,12 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(reading)
       self.__read_inside__ -= 1
       return
+    left = self.__written_inside__[-1] if self.__written_inside__ else None
+    if isinstance(left, tuple) and left:
+      infoSpec = """This entry of a map, or this structure, of D-Bus still
+      wants '%s' before it is ended."""
+      raise TypeError(' '.join((infoSpec % ''.join(left)).split()))
+    self.__written_inside__ = self.__written_inside__[:-1]
     self.uglySide.call(writing)
 
   def beginStructure(self) -> None:
@@ -883,8 +1078,19 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
 
     elementMetaTypeId : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure this one goes into is of another
+      type; see '_fitWritten'.
     """
     #  void QDBusArgument::beginArray(int elementMetaTypeId)
+    from ..QtCore import QMetaType
+    inside = self._lettersOf(QMetaType(elementMetaTypeId))
+    self._fitWritten(inside and 'a' + inside)
+    self._beginWritten(inside)
     self.uglySide.call(
         'ritual_ZN13QDBusArgument10beginArrayEi', elementMetaTypeId,
     )
@@ -902,8 +1108,18 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     elementMetaType : QMetaType
       Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
       own.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure this one goes into is of another
+      type; see '_fitWritten'.
     """
     #  void QDBusArgument::beginArray(QMetaType elementMetaType)
+    inside = self._lettersOf(elementMetaType)
+    self._fitWritten(inside and 'a' + inside)
+    self._beginWritten(inside)
     self.uglySide.call(
         'ritual_ZN13QDBusArgument10beginArrayE9QMetaType',
         self._valueOf(elementMetaType),
@@ -951,8 +1167,17 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
 
     valueMetaTypeId : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure this one goes into is of another
+      type; see '_fitWritten'.
     """
     #  void QDBusArgument::beginMap(int keyMetaTypeId, int valueMetaTypeId)
+    from ..QtCore import QMetaType
+    self._beginMapOf(QMetaType(keyMetaTypeId), QMetaType(valueMetaTypeId))
     self.uglySide.call(
         'ritual_ZN13QDBusArgument8beginMapEii',
         keyMetaTypeId, valueMetaTypeId,
@@ -980,9 +1205,17 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     valueMetaType : QMetaType
       Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
       own.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure this one goes into is of another
+      type; see '_fitWritten'.
     """
     #  void QDBusArgument::beginMap(QMetaType keyMetaType, QMetaType
     #      valueMetaType)
+    self._beginMapOf(keyMetaType, valueMetaType)
     self.uglySide.call(
         'ritual_ZN13QDBusArgument8beginMapE9QMetaTypeS0_',
         self._valueOf(keyMetaType), self._valueOf(valueMetaType),
@@ -1000,6 +1233,18 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
         'a{', 'ritual_ZNK13QDBusArgument8beginMapEv',
         'ritual_ZNK13QDBusArgument8beginMapEv',
     )
+
+  def _beginMapOf(self, key: QMetaType, value: QMetaType) -> None:
+    """Checks that a map of two types may be begun, and notes what goes into
+    it: entries. Written by hand, for 'beginMap'."""
+    letters = (self._lettersOf(key), self._lettersOf(value))
+    if None in letters:
+      self._fitWritten(None)
+      self._beginWritten(None)
+      return
+    entry = '{%s%s}' % letters
+    self._fitWritten('a' + entry)
+    self._beginWritten(entry)
 
   def endMap(self) -> None:
     """
@@ -1053,8 +1298,16 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     v : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    TypeError
+      The array, the map or the structure written into is of another type;
+      see '_fitWritten'.
     """
     #  void QDBusArgument::appendVariant(const QVariant &v)
+    self._fitWritten(self._lettersOf(v.metaType()))
     self.uglySide.call(
         'ritual_ZN13QDBusArgument13appendVariantERK8QVariant',
         self._valueOf(v),

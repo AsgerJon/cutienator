@@ -4,7 +4,9 @@ QIPv6Address binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost, save
+#  '__getitem__', '__iter__', '__len__', written by hand on 2026-12-17 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,6 +16,9 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Iterator
 
 
 class QIPv6Address(CuteMixin, metaclass=MetaCute):
@@ -122,9 +127,28 @@ class QIPv6Address(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own. A
+      negative one is counted from the end, as in a list of Python.
     """
     #  quint8 QIPv6Address::operator[](int index) const
+    index = self._placeFromEnd(index, 16)
     return self.uglySide.call('ritual_ZNK12QIPv6AddressixEi', index)
+
+  def __iter__(self) -> Iterator[int]:
+    """Gives each of its 16 bytes, from the first to the last. Written by
+    hand: Python asks '[]' for 0, 1, 2 and on where there is no '__iter__',
+    and C++ never says that there are no more."""
+    for index in range(16):
+      yield self[index]
+
+  def __len__(self) -> int:
+    """Gives how many bytes it has. Written by hand."""
+    return 16
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
