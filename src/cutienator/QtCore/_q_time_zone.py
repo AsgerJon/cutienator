@@ -7,8 +7,9 @@ QTimeZone binding of the Qt C++
 #  QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost, save
 #  '_createOffsetDataList', 'transitions', written by hand on 2026-12-07, and
 #  'availableTimeZoneIds', 'windowsIdToDefaultIanaId', 'windowsIdToIanaIds',
-#  '__init__', 'territory', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__init__', 'territory', written by hand on 2026-12-17, and
+#  'MinUtcOffsetSecs', 'MaxUtcOffsetSecs', written by hand on 2026-12-17, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -431,6 +432,11 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       at='ritual_list_at_QTimeZone__OffsetData',
       drop='ritual_list_drop_QTimeZone__OffsetData',
   )
+
+  #  How far from UTC a time zone may lie, in seconds: 'static constexpr int
+  #  MinUtcOffsetSecs' and 'MaxUtcOffsetSecs'.
+  MinUtcOffsetSecs = -16 * 3600
+  MaxUtcOffsetSecs = 16 * 3600
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

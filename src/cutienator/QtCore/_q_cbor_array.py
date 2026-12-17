@@ -8,8 +8,9 @@ QCborArray binding of the Qt C++
 #  'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase', 'insert',
 #  written by hand on 2026-12-05, and '__getitem__', '__len__', written by
 #  hand on 2026-12-17, and 'removeAt', 'takeAt', 'removeFirst', 'removeLast',
-#  'takeFirst', 'takeLast', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'takeFirst', 'takeLast', written by hand on 2026-12-17, and
+#  'const_iterator', 'iterator', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -676,6 +677,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       ))
       self._getUglySide()
 
+  #  Qt's other name for it: 'typedef ConstIterator const_iterator;'.
+  const_iterator = ConstIterator
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1238,6 +1242,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
           self._valueOf(a0),
       ))
       self._getUglySide()
+
+  #  Qt's other name for it: 'typedef Iterator iterator;'.
+  iterator = Iterator
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

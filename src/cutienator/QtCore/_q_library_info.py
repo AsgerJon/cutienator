@@ -4,7 +4,9 @@ QLibraryInfo binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlibraryinfo.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlibraryinfo.h, Qt 6.12.0. Changes made here are lost, save
+#  'LibraryLocation', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -90,6 +92,9 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     ExamplesPath = Kee[int](11)
     TestsPath = Kee[int](12)
     SettingsPath = Kee[int](100)
+
+  #  Qt's other name for it: 'using LibraryLocation = LibraryPath;'.
+  LibraryLocation = LibraryPath
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

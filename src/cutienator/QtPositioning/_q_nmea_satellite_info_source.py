@@ -8,10 +8,10 @@ QNmeaSatelliteInfoSource binding of the Qt C++
 #  lost, save 'parseSatelliteInfoFromNmea', written by hand on 2026-12-12,
 #  and '__doc__', '__virtual_functions__' (with the two functions Qt calls
 #  that the class declares), written by hand on 2026-12-14, and 'setDevice',
-#  written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-14:
-#  '__virtual_left_out__', whose two functions are among the virtual
-#  functions now.
+#  written by hand on 2026-12-15, and 'SimulationUpdateInterval', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Taken out by hand on 2026-12-14: '__virtual_left_out__', whose two
+#  functions are among the virtual functions now.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -134,6 +134,10 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
 
     RealTimeMode = Kee[int](1)
     SimulationMode = Kee[int](2)
+
+  #  The parameter saying how often a file played back is read: 'static
+  #  QString SimulationUpdateInterval'.
+  SimulationUpdateInterval = 'nmea.satellite_info_simulation_interval'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

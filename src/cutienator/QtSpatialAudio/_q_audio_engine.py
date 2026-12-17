@@ -4,7 +4,9 @@ QAudioEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSpatialAudio/qaudioengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtSpatialAudio/qaudioengine.h, Qt 6.12.0. Changes made here are lost, save
+#  'DistanceScaleCentimeter', 'DistanceScaleMeter', written by hand on
+#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -96,6 +98,12 @@ class QAudioEngine(QObject):
     Surround = Kee[int](0)
     Stereo = Kee[int](1)
     Headphone = Kee[int](2)
+
+  #  What 'setDistanceScale' takes where a program counts in centimeters or
+  #  in meters: 'static constexpr float DistanceScaleCentimeter' and
+  #  'DistanceScaleMeter'.
+  DistanceScaleCentimeter = 1.0
+  DistanceScaleMeter = 100.0
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

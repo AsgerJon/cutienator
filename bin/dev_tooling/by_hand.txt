@@ -3193,3 +3193,71 @@ QtCore QObject _q_object EDITED __getattr__, __setattr__, __made_by_qml__ by han
 QtCore QMetaMethod _q_meta_method EDITED fromSignal by hand on 2026-12-17 (the ledger's P167): a signal written in QML is found in the meta-object of its object
 QtCore QVariant _q_variant EDITED value by hand on 2026-12-17 (the ledger's P167): a list of one type with no class named, as a 'list<int>' of QML, is its cute QList
 QtCore - cute_named_calls EDITED ritual_cute_meta_object_beyond added by hand on 2026-12-17 (the ledger's P167)
+QtCore QCborArray _q_cbor_array EDITED const_iterator, iterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QCborMap _q_cbor_map EDITED const_iterator, iterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QDir _q_dir EDITED __init__, setPath, addSearchPath, filesystemPath, filesystemAbsolutePath, filesystemCanonicalPath by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text; a path Qt gives is a 'pathlib.Path', None for an empty one
+QtCore QFile _q_file EDITED __init__, setFileName, exists, remove, moveToTrash, rename, link, copy, permissions, setPermissions, filesystemFileName, filesystemSymLinkTarget by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text; a path Qt gives is a 'pathlib.Path', None for an empty one
+QtCore QFileInfo _q_file_info EDITED __init__, setFile, filesystemFilePath, filesystemAbsoluteFilePath, filesystemCanonicalFilePath, filesystemPath, filesystemAbsolutePath, filesystemCanonicalPath, filesystemSymLinkTarget, filesystemReadSymLink, filesystemJunctionTarget by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text; a path Qt gives is a 'pathlib.Path', None for an empty one
+QtCore QFuture _q_future EDITED ConstIterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QJsonArray _q_json_array EDITED ConstIterator, Iterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QJsonObject _q_json_object EDITED ConstIterator, Iterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QJsonValue _q_json_value EDITED JsonFormat by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QLibraryInfo _q_library_info EDITED LibraryLocation by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QLineF _q_line_f EDITED IntersectType by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QLocale _q_locale EDITED Territory by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QSaveFile _q_save_file EDITED __init__, setFileName, filesystemFileName by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text; a path Qt gives is a 'pathlib.Path', None for an empty one
+QtCore QTemporaryFile _q_temporary_file EDITED __init__, setFileTemplate, rename, renameOverwrite, createNativeFile by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text
+QtCore QUrl _q_url EDITED fromLocalFile by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text
+QtCore5Compat QTextCodec _q_text_codec EDITED ConversionFlags, ConverterState, ConvertInvalidToNull, DefaultConversion, IgnoreHeader by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtGui QImage _q_image EDITED __init__ by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text
+QtGui QPixmap _q_pixmap EDITED __init__ by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text
+QtGui QTextBlock _q_text_block EDITED Iterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtGui QTextFrame _q_text_frame EDITED Iterator by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtGui QTouchEvent _q_touch_event EDITED TouchPoint by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtNetwork QDtls _q_dtls EDITED GeneratorParameters by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtNetwork QHostAddress _q_host_address EDITED NetworkLayerProtocol, IPv4Protocol, IPv6Protocol, AnyIPProtocol, UnknownNetworkLayerProtocol by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtQml QQmlApplicationEngine _q_qml_application_engine EDITED load by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text
+QtQml QQmlEngine _q_qml_engine EDITED addImportPath, addPluginPath by hand on 2026-12-17 (the ledger's P165): a 'pathlib.Path', or whatever 'os.PathLike' stands for, is taken in the place of a text
+QtWidgets QMessageBox _q_message_box EDITED Button by hand on 2026-12-17 (the ledger's P166): the second name Qt gives a class by 'using' or 'typedef'
+QtCore QDeadlineTimer _q_deadline_timer EDITED Forever by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore QLocale _q_locale EDITED DefaultTwoDigitBaseYear by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore QMessageLogContext _q_message_log_context EDITED CurrentVersion by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore QOperatingSystemVersion _q_operating_system_version EDITED the versions, in a loop below the class, by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore QOperatingSystemVersionUnexported _q_operating_system_version_unexported EDITED the versions, in a loop below the class, by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore QPluginMetaData _q_plugin_meta_data EDITED CurrentMetaDataVersion by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore QTimeZone _q_time_zone EDITED MinUtcOffsetSecs, MaxUtcOffsetSecs by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtCore5Compat QXmlInputSource _q_xml_input_source EDITED EndOfData, EndOfDocument by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtGui QVulkanWindow _q_vulkan_window EDITED MAX_CONCURRENT_FRAME_COUNT by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtLocation QPlaceAttribute _q_place_attribute EDITED OpeningHours, Payment, Provider by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtLocation QPlaceContactDetail _q_place_contact_detail EDITED Phone, Email, Website, Fax by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtLocation QPlaceIcon _q_place_icon EDITED SingleUrl by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtLocation QPlaceMatchRequest _q_place_match_request EDITED AlternativeId by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtMultimedia QAudioFormat _q_audio_format EDITED NChannelPositions by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtNetwork QNetworkRequest _q_network_request EDITED DefaultTransferTimeout by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtNetwork QSslConfiguration _q_ssl_configuration EDITED ALPNProtocolHTTP2, NextProtocolHttp1_1 by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtPositioning QNmeaSatelliteInfoSource _q_nmea_satellite_info_source EDITED SimulationUpdateInterval by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QAccelerometer _q_accelerometer EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QAmbientLightSensor _q_ambient_light_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QAmbientTemperatureSensor _q_ambient_temperature_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QCompass _q_compass EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QGyroscope _q_gyroscope EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QHumiditySensor _q_humidity_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QIRProximitySensor _q_i_r_proximity_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QLidSensor _q_lid_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QLightSensor _q_light_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QMagnetometer _q_magnetometer EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QOrientationSensor _q_orientation_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QPressureSensor _q_pressure_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QProximitySensor _q_proximity_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QRotationSensor _q_rotation_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QTapSensor _q_tap_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSensors QTiltSensor _q_tilt_sensor EDITED sensorType by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSerialBus QModbusPdu _q_modbus_pdu EDITED ExceptionByte by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSpatialAudio QAudioEngine _q_audio_engine EDITED DistanceScaleCentimeter, DistanceScaleMeter by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSql QSqlDatabase _q_sql_database EDITED defaultConnection by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtSql QSqlDatabaseDefaultConnectionName _q_sql_database_default_connection_name EDITED defaultConnection by hand on 2026-12-17 (the ledger's P170): the constants Qt declares in the class
+QtGui QColorConstants __init__ EDITED written by hand on 2026-12-17, whole (the ledger's P170): the package of a namespace, each color a new QColor as it is asked for
+QtGui QColorConstants::Svg __init__ EDITED written by hand on 2026-12-17, whole (the ledger's P170): the package of a namespace, each color a new QColor as it is asked for
+QtGui - __init__ EDITED the namespace 'QColorConstants' by hand on 2026-12-17 (the ledger's P170)
+QtCore Qt __init__ EDITED 'Uninitialized' by hand on 2026-12-17 (the ledger's P170)
+QtSql QSqlDatabase _q_sql_database EDITED addDatabase, cloneDatabase, _wantApplication by hand on 2026-12-17 (the ledger's P171): refused while there is no application

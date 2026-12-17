@@ -5,9 +5,10 @@ QTextBlock binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
-#  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__',
-#  '__iter__', '__reversed__', '__contains__', '__doc__', written by hand
-#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__', '__iter__',
+#  '__reversed__', '__contains__', '__doc__', written by hand on 2026-12-12,
+#  and 'Iterator', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -374,6 +375,9 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
           self._valueOf(other),
       ))
       self._getUglySide()
+
+  #  Qt's other name for it: 'typedef iterator Iterator;'.
+  Iterator = iterator
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

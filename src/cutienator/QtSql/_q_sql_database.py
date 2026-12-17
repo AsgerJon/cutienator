@@ -5,8 +5,9 @@ QSqlDatabase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqldatabase.h, Qt 6.12.0. Changes made here are lost, save
-#  'addDatabase', 'database', 'contains', written by hand on 2026-12-17 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'addDatabase', 'database', 'contains', written by hand on 2026-12-17, and
+#  'defaultConnection', 'cloneDatabase', '_wantApplication', written by hand
+#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -94,6 +95,10 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     Python, in a new cute QSqlDatabase.
   """
 
+  #  The name a connection has where a program gives it none: 'static const
+  #  char *defaultConnection'.
+  defaultConnection = 'qt_sql_default_connection'
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,9 +132,17 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
 
     QSqlDatabase
       A new cute QSqlDatabase around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QCoreApplication: Qt makes no driver then, and the program
+      would end as the object goes.
     """
     #  QSqlDatabase QSqlDatabase::addDatabase(const QString &type, const
     #      QString &connectionName)
+    QSqlDatabase._wantApplication('addDatabase')
     address = Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase11addDatabaseERK7QStringS2_',
         type, connectionName,
@@ -203,9 +216,17 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
 
     QSqlDatabase
       A new cute QSqlDatabase around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QCoreApplication: Qt makes no driver then, and the program
+      would end as the object goes.
     """
     #  QSqlDatabase QSqlDatabase::cloneDatabase(const QSqlDatabase &other,
     #      const QString &connectionName)
+    QSqlDatabase._wantApplication('cloneDatabase')
     address = Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase13cloneDatabaseERKS_RK7QString',
         CuteMixin._valueOf(other), connectionName,
@@ -1015,6 +1036,31 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _wantApplication(name: str) -> None:
+    """
+    Refuses a call of the function 'name' while there is no application. Qt's
+    own function warns, makes a QSqlDatabase with no driver, and reads the
+    driver as that object goes, which ends the program. Written by hand.
+
+    Parameters
+    ----------
+
+    name : str
+      The function the program called, for the words of the error.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QCoreApplication.
+    """
+    from ..QtCore import QCoreApplication
+    if QCoreApplication.instance() is None:
+      infoSpec = """'QSqlDatabase.%s' needs a QCoreApplication: make one
+      first, or a QApplication."""
+      raise RuntimeError(' '.join((infoSpec % name).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

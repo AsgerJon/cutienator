@@ -365,3 +365,50 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  The versions Qt names in this class: the older ones as 'static const
+#  QOperatingSystemVersion Windows10', the newer ones as objects of the class
+#  it is built on, 'static constexpr QOperatingSystemVersionBase Windows11',
+#  whose 'type' is a member of that class's 'OSType'. Written by hand on
+#  2026-12-17; the C++ object of each is made at its first use.
+for _maker, _rows in (
+    (QOperatingSystemVersion, (
+        ('Windows7', 'Windows', 6, 1), ('Windows8', 'Windows', 6, 2),
+        ('Windows8_1', 'Windows', 6, 3), ('Windows10', 'Windows', 10),
+        ('OSXMavericks', 'MacOS', 10, 9), ('OSXYosemite', 'MacOS', 10, 10),
+        ('OSXElCapitan', 'MacOS', 10, 11), ('MacOSSierra', 'MacOS', 10, 12),
+        ('MacOSHighSierra', 'MacOS', 10, 13),
+        ('MacOSMojave', 'MacOS', 10, 14), ('MacOSCatalina', 'MacOS', 10, 15),
+        ('MacOSBigSur', 'MacOS', 11), ('MacOSMonterey', 'MacOS', 12),
+        ('AndroidJellyBean', 'Android', 4, 1),
+        ('AndroidJellyBean_MR1', 'Android', 4, 2),
+        ('AndroidJellyBean_MR2', 'Android', 4, 3),
+        ('AndroidKitKat', 'Android', 4, 4),
+        ('AndroidLollipop', 'Android', 5, 0),
+        ('AndroidLollipop_MR1', 'Android', 5, 1),
+        ('AndroidMarshmallow', 'Android', 6, 0),
+        ('AndroidNougat', 'Android', 7, 0),
+        ('AndroidNougat_MR1', 'Android', 7, 1),
+        ('AndroidOreo', 'Android', 8, 0),
+        ('AndroidOreo_MR1', 'Android', 8, 1),
+        ('AndroidPie', 'Android', 9, 0), ('Android10', 'Android', 10, 0),
+        ('Android11', 'Android', 11, 0))),
+    (QOperatingSystemVersionBase, (
+        ('Windows10_1809', 'Windows', 10, 0, 17763),
+        ('Windows10_1903', 'Windows', 10, 0, 18362),
+        ('Windows10_1909', 'Windows', 10, 0, 18363),
+        ('Windows10_2004', 'Windows', 10, 0, 19041),
+        ('Windows10_20H2', 'Windows', 10, 0, 19042),
+        ('Windows10_21H1', 'Windows', 10, 0, 19043),
+        ('Windows10_21H2', 'Windows', 10, 0, 19044),
+        ('Windows10_22H2', 'Windows', 10, 0, 19045),
+        ('Windows11', 'Windows', 10, 0, 22000),
+        ('Windows11_21H2', 'Windows', 10, 0, 22000),
+        ('Windows11_22H2', 'Windows', 10, 0, 22621),
+        ('Android12', 'Android', 12, 0), ('Android12L', 'Android', 12, 0),
+        ('Android13', 'Android', 13, 0), ('MacOSVentura', 'MacOS', 13)))):
+  for _name, _system, *_numbers in _rows:
+    setattr(QOperatingSystemVersion, _name, _maker(
+        _maker.OSType(_system), *_numbers))
+del _maker, _rows, _name, _system, _numbers

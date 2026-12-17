@@ -522,6 +522,9 @@ class QFuture(CuteMixin, metaclass=MetaCute):
         yield walker[0]
         walker += 1
 
+  #  Qt's other name for it: 'typedef const_iterator ConstIterator;'.
+  ConstIterator = const_iterator
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

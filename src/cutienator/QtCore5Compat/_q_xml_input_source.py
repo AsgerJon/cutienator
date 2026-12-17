@@ -6,8 +6,8 @@ QXmlInputSource binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
 #  '__copy__', '__deepcopy__', '__init__', written by hand on 2026-12-13 (the
-#  last again on 2026-12-15) and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  last again on 2026-12-15), and 'EndOfData', 'EndOfDocument', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,6 +80,11 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     constructor for it, and the one C++ writes itself ends the program; see
     '__copy__'. Written by hand.
   """
+
+  #  What 'next' gives where the data end for now, and where the document
+  #  does: 'static const char16_t EndOfData' and 'EndOfDocument'.
+  EndOfData = '\ufffe'
+  EndOfDocument = '\uffff'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

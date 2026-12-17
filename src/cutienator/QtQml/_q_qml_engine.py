@@ -6,10 +6,12 @@ QQmlEngine binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlengine.h, Qt 6.12.0. Changes made here are lost, save
 #  'singletonInstance', written by hand on 2026-12-06, and
-#  'contextForObject', written by hand on 2026-12-16, and kept by hand; see
+#  'contextForObject', written by hand on 2026-12-16, and 'addImportPath',
+#  'addPluginPath', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +22,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QJSEngine, QQmlAbstractUrlInterceptor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple, Union
 
   from ..QtCore import QEvent, QMetaObject, QMetaProperty, QUrl
   from . import QQmlContext, QQmlError, QQmlImageProviderBase
@@ -862,7 +864,8 @@ class QQmlEngine(QJSEngine):
     self.uglySide.call('ritual_ZN10QQmlEngine15clearSingletonsEv')
 
   @overload(str)
-  def addImportPath(self, dir: str) -> None:
+  @overload(os.PathLike)
+  def addImportPath(self, dir: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QQmlEngine::addImportPath(const QString &dir)'.
 
@@ -871,16 +874,20 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    dir : str
-      Passed on as it is: a QString is made of it for the call.
+    dir : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well.
     """
     #  void QQmlEngine::addImportPath(const QString &dir)
+    dir = os.fsdecode(dir)
     self.uglySide.call(
         'ritual_ZN10QQmlEngine13addImportPathERK7QString', dir,
     )
 
   @overload(str)
-  def addPluginPath(self, dir: str) -> None:
+  @overload(os.PathLike)
+  def addPluginPath(self, dir: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QQmlEngine::addPluginPath(const QString &dir)'.
 
@@ -889,10 +896,13 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    dir : str
-      Passed on as it is: a QString is made of it for the call.
+    dir : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well.
     """
     #  void QQmlEngine::addPluginPath(const QString &dir)
+    dir = os.fsdecode(dir)
     self.uglySide.call(
         'ritual_ZN10QQmlEngine13addPluginPathERK7QString', dir,
     )

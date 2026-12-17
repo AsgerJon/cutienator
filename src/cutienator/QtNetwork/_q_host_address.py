@@ -6,6 +6,8 @@ QHostAddress binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost, save
 #  'parseSubnet', written by hand on 2026-12-06, and 'isInSubnet', written by
+#  hand on 2026-12-17, and 'NetworkLayerProtocol', 'IPv4Protocol',
+#  'IPv6Protocol', 'AnyIPProtocol', 'UnknownNetworkLayerProtocol', written by
 #  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -131,6 +133,16 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     Any = Kee[int](4)
     AnyIPv6 = Kee[int](5)
     AnyIPv4 = Kee[int](6)
+
+  #  The enum of QAbstractSocket is a name of this class too: 'using
+  #  NetworkLayerProtocol = QAbstractSocket::NetworkLayerProtocol;', and
+  #  Qt writes each of its names out.
+  NetworkLayerProtocol = QAbstractSocket.NetworkLayerProtocol
+  IPv4Protocol = QAbstractSocket.IPv4Protocol
+  IPv6Protocol = QAbstractSocket.IPv6Protocol
+  AnyIPProtocol = QAbstractSocket.AnyIPProtocol
+  UnknownNetworkLayerProtocol = (
+      QAbstractSocket.UnknownNetworkLayerProtocol)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

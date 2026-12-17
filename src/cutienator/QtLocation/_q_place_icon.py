@@ -4,7 +4,9 @@ QPlaceIcon binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtLocation/qplaceicon.h, Qt 6.12.0. Changes made here are lost.
+#  QtLocation/qplaceicon.h, Qt 6.12.0. Changes made here are lost, save
+#  'SingleUrl', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -82,6 +84,10 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
   - A function giving a QPlaceIcon back gives a copy the ritual made for
     Python, in a new cute QPlaceIcon.
   """
+
+  #  The parameter holding the address of an icon there is one of: 'static
+  #  const QString SingleUrl'.
+  SingleUrl = 'singleUrl'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

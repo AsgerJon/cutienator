@@ -4,7 +4,9 @@ QSslConfiguration binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qsslconfiguration.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qsslconfiguration.h, Qt 6.12.0. Changes made here are lost, save
+#  'ALPNProtocolHTTP2', 'NextProtocolHttp1_1', written by hand on 2026-12-17
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -117,6 +119,12 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     NextProtocolNegotiationNone = Kee[int](0)
     NextProtocolNegotiationNegotiated = Kee[int](1)
     NextProtocolNegotiationUnsupported = Kee[int](2)
+
+  #  The names of HTTP 2 and HTTP 1.1 as 'setAllowedNextProtocols' takes
+  #  them: 'static const char ALPNProtocolHTTP2[]' and
+  #  'NextProtocolHttp1_1[]'.
+  ALPNProtocolHTTP2 = b'h2'
+  NextProtocolHttp1_1 = b'http/1.1'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

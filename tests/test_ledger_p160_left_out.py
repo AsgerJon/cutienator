@@ -17,6 +17,7 @@ import sys
 import tempfile
 import threading
 import time
+from pathlib import Path
 from typing import TYPE_CHECKING
 from unittest import SkipTest, mock
 
@@ -211,7 +212,8 @@ class TestLedgerP160LeftOut(BaseTest):
     """Something of a type to hand over."""
     if kind is type(None):
       return None
-    for plain, value in ((str, 'a'), (bool, True), (int, 1), (float, 1.)):
+    for plain, value in ((str, 'a'), (bool, True), (int, 1), (float, 1.),
+                         (os.PathLike, Path('a'))):
       if kind is plain:
         return value
     if issubclass(kind, CuteNum):

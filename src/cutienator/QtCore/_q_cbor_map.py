@@ -14,7 +14,8 @@ QCborMap binding of the Qt C++
 #  'Iterator.__sub__', 'Iterator.__init__', 'ConstIterator.keyRef',
 #  'ConstIterator.value', 'ConstIterator.__add__', 'ConstIterator.__sub__',
 #  'ConstIterator.__init__', written by hand on 2026-12-12, and '__len__',
-#  '__reversed__', written by hand on 2026-12-17, and kept by hand; see
+#  '__reversed__', written by hand on 2026-12-17, and 'const_iterator',
+#  'iterator', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -763,6 +764,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  The copy stands in the QCborMap the one copied stands in.
       self._standOn(*(a0.__stands_on__ or ()))
 
+  #  Qt's other name for it: 'typedef ConstIterator const_iterator;'.
+  const_iterator = ConstIterator
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1352,6 +1356,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       ))
       #  The copy stands in the QCborMap the one copied stands in.
       self._standOn(*(a0.__stands_on__ or ()))
+
+  #  Qt's other name for it: 'typedef Iterator iterator;'.
+  iterator = Iterator
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

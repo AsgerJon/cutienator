@@ -6,8 +6,10 @@ QTextCodec binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore5Compat/qtextcodec.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromUnicode', 'convertFromUnicode', written by hand on 2026-12-17, and
-#  'makeDecoder', 'makeEncoder', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'makeDecoder', 'makeEncoder', written by hand on 2026-12-17, and
+#  'ConversionFlags', 'ConverterState', 'ConvertInvalidToNull',
+#  'DefaultConversion', 'IgnoreHeader', written by hand on 2026-12-17, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -88,6 +90,17 @@ class QTextCodec(QStringConverterBase):
     as a memoryview for the call alone; a number Qt takes back through its
     address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
+
+  #  Qt's names here for two classes of QStringConverterBase: 'using
+  #  ConversionFlags = QStringConverterBase::Flags;' and 'using
+  #  ConverterState = QStringConverterBase::State;'.
+  ConversionFlags = QStringConverterBase.Flags
+  ConverterState = QStringConverterBase.State
+
+  #  Three flags by the names they had in Qt 5, as Qt writes them out.
+  ConvertInvalidToNull = QStringConverterBase.Flag.ConvertInvalidToNull
+  DefaultConversion = QStringConverterBase.Flag.WriteBom
+  IgnoreHeader = QStringConverterBase.Flag.ConvertInitialBom
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

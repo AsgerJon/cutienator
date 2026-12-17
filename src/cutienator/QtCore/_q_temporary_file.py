@@ -4,9 +4,13 @@ QTemporaryFile binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtemporaryfile.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtemporaryfile.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'setFileTemplate', 'rename', 'renameOverwrite',
+#  'createNativeFile', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +20,7 @@ from ..occult import Rituals
 from . import QFile, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Union
 
   from . import QMetaObject
 
@@ -122,7 +126,10 @@ class QTemporaryFile(QFile):
 
   @staticmethod
   @overload(str)
-  def createNativeFile(fileName: str) -> Optional[QTemporaryFile]:
+  @overload(os.PathLike)
+  def createNativeFile(
+      fileName: Union[str, os.PathLike],
+  ) -> Optional[QTemporaryFile]:
     """
     Calls Qt's 'QTemporaryFile *QTemporaryFile::createNativeFile(const
     QString &fileName)'.
@@ -133,8 +140,10 @@ class QTemporaryFile(QFile):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     Returns
     -------
@@ -145,6 +154,7 @@ class QTemporaryFile(QFile):
     """
     #  QTemporaryFile *QTemporaryFile::createNativeFile(const QString
     #      &fileName)
+    fileName = os.fsdecode(fileName)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFile16createNativeFileERK7QString',
         fileName,
@@ -288,7 +298,8 @@ class QTemporaryFile(QFile):
     self.uglySide.call('ritual_ZN14QTemporaryFile13setAutoRemoveEb', b)
 
   @overload(str)
-  def setFileTemplate(self, name: str) -> None:
+  @overload(os.PathLike)
+  def setFileTemplate(self, name: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QTemporaryFile::setFileTemplate(const QString &name)'.
 
@@ -298,10 +309,13 @@ class QTemporaryFile(QFile):
     Parameters
     ----------
 
-    name : str
-      Passed on as it is: a QString is made of it for the call.
+    name : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QTemporaryFile::setFileTemplate(const QString &name)
+    name = os.fsdecode(name)
     self.uglySide.call(
         'ritual_ZN14QTemporaryFile15setFileTemplateERK7QString', name,
     )
@@ -332,7 +346,8 @@ class QTemporaryFile(QFile):
     ))
 
   @overload(str)
-  def __init__(self, templateName: str) -> None:
+  @overload(os.PathLike)
+  def __init__(self, templateName: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'QTemporaryFile::QTemporaryFile(const QString &templateName)'
     at once: Qt watches the object from then on.
@@ -342,10 +357,13 @@ class QTemporaryFile(QFile):
     Parameters
     ----------
 
-    templateName : str
-      Passed on as it is: a QString is made of it for the call.
+    templateName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  QTemporaryFile::QTemporaryFile(const QString &templateName)
+    templateName = os.fsdecode(templateName)
     self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QString', templateName,
     ))
@@ -374,7 +392,13 @@ class QTemporaryFile(QFile):
 
   @overload(str, QObject)
   @overload(str, NoneType)
-  def __init__(self, templateName: str, parent: Optional[QObject]) -> None:
+  @overload(os.PathLike, QObject)
+  @overload(os.PathLike, NoneType)
+  def __init__(
+      self,
+      templateName: Union[str, os.PathLike],
+      parent: Optional[QObject],
+  ) -> None:
     """
     Calls Qt's 'QTemporaryFile::QTemporaryFile(const QString &templateName,
     QObject *parent)' at once: Qt watches the object from then on.
@@ -384,8 +408,10 @@ class QTemporaryFile(QFile):
     Parameters
     ----------
 
-    templateName : str
-      Passed on as it is: a QString is made of it for the call.
+    templateName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -393,6 +419,7 @@ class QTemporaryFile(QFile):
     """
     #  QTemporaryFile::QTemporaryFile(const QString &templateName, QObject
     #      *parent)
+    templateName = os.fsdecode(templateName)
     self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QStringP7QObject',
         templateName, self._addressOf(parent),
@@ -452,7 +479,8 @@ class QTemporaryFile(QFile):
     return self.uglySide.call(ritual, flags.value)
 
   @overload(str)
-  def rename(self, newName: str) -> bool:
+  @overload(os.PathLike)
+  def rename(self, newName: Union[str, os.PathLike]) -> bool:
     """
     Calls Qt's 'bool QTemporaryFile::rename(const QString &newName)'.
 
@@ -461,16 +489,20 @@ class QTemporaryFile(QFile):
     Parameters
     ----------
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QTemporaryFile::rename(const QString &newName)
+    newName = os.fsdecode(newName)
     return self.uglySide.call(
         'ritual_ZN14QTemporaryFile6renameERK7QString', newName,
     )
 
   @overload(str)
-  def renameOverwrite(self, newName: str) -> bool:
+  @overload(os.PathLike)
+  def renameOverwrite(self, newName: Union[str, os.PathLike]) -> bool:
     """
     Calls Qt's 'bool QTemporaryFile::renameOverwrite(const QString
     &newName)'.
@@ -481,10 +513,13 @@ class QTemporaryFile(QFile):
     Parameters
     ----------
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QTemporaryFile::renameOverwrite(const QString &newName)
+    newName = os.fsdecode(newName)
     return self.uglySide.call(
         'ritual_ZN14QTemporaryFile15renameOverwriteERK7QString', newName,
     )

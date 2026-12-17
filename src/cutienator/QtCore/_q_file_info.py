@@ -5,11 +5,16 @@ QFileInfo binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qfileinfo.h, Qt 6.12.0. Changes made here are lost, save
-#  'permissions', 'fileTime', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'permissions', 'fileTime', written by hand on 2026-12-17, and '__init__',
+#  'setFile', 'filesystemFilePath', 'filesystemAbsoluteFilePath',
+#  'filesystemCanonicalFilePath', 'filesystemPath', 'filesystemAbsolutePath',
+#  'filesystemCanonicalPath', 'filesystemSymLinkTarget',
+#  'filesystemReadSymLink', 'filesystemJunctionTarget', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -20,6 +25,9 @@ from ..occult import Rituals
 from . import QFileDevice, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from pathlib import Path
+  from typing import Optional, Union
+
   from . import QDateTime, QDir, QTimeZone
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -204,7 +212,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  QString QFileInfo::canonicalFilePath() const
     return self.uglySide.call('ritual_ZNK9QFileInfo17canonicalFilePathEv')
 
-  def filesystemFilePath(self) -> str:
+  def filesystemFilePath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemFilePath() const'.
 
@@ -213,15 +221,16 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemFilePath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo18filesystemFilePathB5cxx11Ev',
-    )
+    ))
 
-  def filesystemAbsoluteFilePath(self) -> str:
+  def filesystemAbsoluteFilePath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemAbsoluteFilePath()
     const'.
@@ -232,15 +241,16 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemAbsoluteFilePath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo26filesystemAbsoluteFilePathB5cxx11Ev',
-    )
+    ))
 
-  def filesystemCanonicalFilePath(self) -> str:
+  def filesystemCanonicalFilePath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path
     QFileInfo::filesystemCanonicalFilePath() const'.
@@ -251,13 +261,14 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemCanonicalFilePath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo27filesystemCanonicalFilePathB5cxx11Ev',
-    )
+    ))
 
   def fileName(self) -> str:
     """
@@ -394,7 +405,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  QString QFileInfo::canonicalPath() const
     return self.uglySide.call('ritual_ZNK9QFileInfo13canonicalPathEv')
 
-  def filesystemPath(self) -> str:
+  def filesystemPath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemPath() const'.
 
@@ -403,15 +414,16 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemPath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo14filesystemPathB5cxx11Ev',
-    )
+    ))
 
-  def filesystemAbsolutePath(self) -> str:
+  def filesystemAbsolutePath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemAbsolutePath()
     const'.
@@ -422,15 +434,16 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemAbsolutePath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo22filesystemAbsolutePathB5cxx11Ev',
-    )
+    ))
 
-  def filesystemCanonicalPath(self) -> str:
+  def filesystemCanonicalPath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemCanonicalPath()
     const'.
@@ -441,13 +454,14 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemCanonicalPath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo23filesystemCanonicalPathB5cxx11Ev',
-    )
+    ))
 
   def dir(self) -> QDir:
     """
@@ -681,7 +695,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  QString QFileInfo::junctionTarget() const
     return self.uglySide.call('ritual_ZNK9QFileInfo14junctionTargetEv')
 
-  def filesystemSymLinkTarget(self) -> str:
+  def filesystemSymLinkTarget(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemSymLinkTarget()
     const'.
@@ -692,15 +706,16 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemSymLinkTarget() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo23filesystemSymLinkTargetB5cxx11Ev',
-    )
+    ))
 
-  def filesystemReadSymLink(self) -> str:
+  def filesystemReadSymLink(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemReadSymLink()
     const'.
@@ -711,15 +726,16 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemReadSymLink() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo21filesystemReadSymLinkB5cxx11Ev',
-    )
+    ))
 
-  def filesystemJunctionTarget(self) -> str:
+  def filesystemJunctionTarget(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFileInfo::filesystemJunctionTarget()
     const'.
@@ -730,13 +746,14 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFileInfo::filesystemJunctionTarget() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QFileInfo24filesystemJunctionTargetB5cxx11Ev',
-    )
+    ))
 
   def owner(self) -> str:
     """
@@ -1095,7 +1112,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFile(self, file: str) -> None:
+  @overload(os.PathLike)
+  def setFile(self, file: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QFileInfo::setFile(const QString &file)'.
 
@@ -1104,10 +1122,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    file : str
-      Passed on as it is: a QString is made of it for the call.
+    file : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QFileInfo::setFile(const QString &file)
+    file = os.fsdecode(file)
     self.uglySide.call('ritual_ZN9QFileInfo7setFileERK7QString', file)
 
   @overload(QFileDevice)
@@ -1130,7 +1151,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QDir, str)
-  def setFile(self, dir: QDir, file: str) -> None:
+  @overload(QDir, os.PathLike)
+  def setFile(self, dir: QDir, file: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QFileInfo::setFile(const QDir &dir, const QString
     &file)'.
@@ -1143,10 +1165,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     dir : QDir
       Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
 
-    file : str
-      Passed on as it is: a QString is made of it for the call.
+    file : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QFileInfo::setFile(const QDir &dir, const QString &file)
+    file = os.fsdecode(file)
     self.uglySide.call(
         'ritual_ZN9QFileInfo7setFileERK4QDirRK7QString',
         self._valueOf(dir), file,
@@ -1263,7 +1288,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(str)
-  def __init__(self, file: str) -> None:
+  @overload(os.PathLike)
+  def __init__(self, file: Union[str, os.PathLike]) -> None:
     """
     Notes what was given, for Qt's 'QFileInfo::QFileInfo(const QString
     &file)', which is called at the first use.
@@ -1273,10 +1299,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    file : str
-      Passed on as it is: a QString is made of it for the call.
+    file : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  QFileInfo::QFileInfo(const QString &file)
+    file = os.fsdecode(file)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1ERK7QString', file,
     ))
@@ -1304,7 +1333,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(QDir, str)
-  def __init__(self, dir: QDir, file: str) -> None:
+  @overload(QDir, os.PathLike)
+  def __init__(self, dir: QDir, file: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'QFileInfo::QFileInfo(const QDir &dir, const QString &file)'
     at once, as C++ does: Qt reads what it is handed as it is now.
@@ -1317,10 +1347,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     dir : QDir
       Passed on as a value: Qt reads the C++ QDir, which stays Python's own.
 
-    file : str
-      Passed on as it is: a QString is made of it for the call.
+    file : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  QFileInfo::QFileInfo(const QDir &dir, const QString &file)
+    file = os.fsdecode(file)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1ERK4QDirRK7QString',
         self._valueOf(dir), file,

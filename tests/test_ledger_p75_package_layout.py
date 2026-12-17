@@ -34,6 +34,8 @@ TABLES = (
     '__all__', '__class_files__', '__enumerating_files__',
     '__member_classes__', '__space_packages__', '__also_in__',
     '__late_names__', '__qt_space__')
+#  A table only the package of a namespace with constants binds.
+CONSTANTS = '__constant_values__'
 
 
 def _readTables(path: str) -> Dict[str, Any]:
@@ -44,7 +46,7 @@ def _readTables(path: str) -> Dict[str, Any]:
   for node in ast.walk(ast.parse(text, path)):
     if isinstance(node, ast.Assign) and len(node.targets) == 1:
       name = getattr(node.targets[0], 'id', None)
-      if name in TABLES:
+      if name in TABLES or name == CONSTANTS:
         found[name] = ast.literal_eval(node.value)
   return found
 
@@ -91,8 +93,8 @@ class TestLedgerP75PackageLayout(unittest.TestCase):
 
   def test_every_package_says_what_it_holds(self) -> None:
     """Every package binds every table, and its '__all__' is its
-    classes, its enumerating classes, their members and the namespaces
-    inside it, each once."""
+    classes, its enumerating classes, their members, its constants (the
+    colors of QColorConstants) and the namespaces inside it, each once."""
     for partName, pieces, here in _findPackages():
       tables = _readTables(os.path.join(here, '__init__.py'))
       with self.subTest(package='.'.join((partName, *pieces))):
@@ -100,7 +102,9 @@ class TestLedgerP75PackageLayout(unittest.TestCase):
           self.assertIn(name, tables)
         expected = [
             *tables['__class_files__'], *tables['__enumerating_files__'],
-            *tables['__member_classes__'], *tables['__space_packages__']]
+            *tables['__member_classes__'],
+            *tables.get(CONSTANTS, ()),
+            *tables['__space_packages__']]
         self.assertEqual([*tables['__all__']], expected)
         self.assertEqual(len(set(expected)), len(expected))
         for member, owner in tables['__member_classes__'].items():

@@ -31,9 +31,8 @@ class ShortNameMeta:
   Terms
   -----
 
-  - The owner is the class whose body binds the enum class, as
-    'Type = Type' in the body of 'QEvent', or as the class 'Qt' binds
-    every enum of the namespace 'Qt'.
+  - The owner is the class whose body writes the enum class, as 'QEvent'
+    writes 'class Type(CuteNum)'.
   - A scoped enum is one C++ declares as 'enum class'. C++ keeps its
     names inside the enum, and so does Python: 'Qt.TimerId.Invalid' is
     not 'Qt.Invalid'.
@@ -80,8 +79,9 @@ class ShortNameMeta:
 
   Python tells every value of a class body the class it was bound in,
   through '__set_name__' of the class of that value. For an enum class
-  that is its metaclass, and so this method. It binds each name of the
-  enum on the owner, to the very member or value the enum has there.
+  that is its metaclass, and so this method. Where that class is the
+  owner, it binds each name of the enum on it, to the very member or
+  value the enum has there.
 
   What to expect
   --------------
@@ -89,6 +89,10 @@ class ShortNameMeta:
   - An owner may bind one enum class at two names, as Qt names the
     combinations of a flags enum apart: 'Alignment = AlignmentFlag'.
     Its names are bound once.
+  - A class that binds an enum class written elsewhere gets that one
+    name and no other, as from 'using' in C++: after 'Policy =
+    QSizePolicy.Policy' in the body of 'Panel' there is no
+    'Panel.Fixed', and 'Panel' may have a 'Fixed' of its own.
   - A name the body of the owner binds to something else is refused
     with 'TypeError' as the owner is made. Before Python 3.12 that
     reaches the class statement inside a 'RuntimeError'. C++ has no
@@ -183,6 +187,21 @@ class ShortNameMeta:
       return cls.__qualname__
     return '%s.%s' % (space.replace('::', '.'), cls.__name__)
 
+  def isWrittenIn(cls, owner: type) -> bool:
+    """
+    Says whether the body of a class is where the enum class is written,
+    and not only bound to a name, as by 'Policy = QSizePolicy.Policy'.
+
+    Parameters
+    ----------
+
+    owner : type
+      The class whose body binds the enum class.
+    """
+    if cls.__module__ != owner.__module__:
+      return False
+    return cls.__qualname__ == '%s.%s' % (owner.__qualname__, cls.__name__)
+
   def getShortNames(cls) -> Dict[str, Any]:
     """
     Gives each name Qt wrote in the enum with what the enum has at it,
@@ -197,8 +216,10 @@ class ShortNameMeta:
 
   def __set_name__(cls, owner: type, name: str) -> None:
     """
-    Binds the names of the enum on the class whose body binds the
-    enum. Python calls this as that class is made. You never call it.
+    Binds the names of the enum on the class whose body writes the
+    enum. Python calls this as a class is made whose body binds the
+    enum, whether it is that one or another; see 'isWrittenIn'. You
+    never call it.
 
     Parameters
     ----------
@@ -215,7 +236,7 @@ class ShortNameMeta:
     TypeError
       The owner holds something else at a name of the enum.
     """
-    if cls.isScoped():
+    if cls.isScoped() or not cls.isWrittenIn(owner):
       return
     for shortName, value in cls.getShortNames().items():
       try:

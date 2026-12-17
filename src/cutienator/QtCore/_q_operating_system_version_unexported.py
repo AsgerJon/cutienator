@@ -201,3 +201,19 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  The versions Qt names in this class, as 'static constexpr
+#  QOperatingSystemVersionBase MacOSSequoia'. Written by hand on 2026-12-17;
+#  the C++ object of each is made at its first use.
+for _name, _system, *_numbers in (
+    ('MacOSSonoma', 'MacOS', 14), ('MacOSSequoia', 'MacOS', 15),
+    ('MacOSTahoe', 'MacOS', 26), ('MacOSGoldenGate', 'MacOS', 27),
+    ('Android14', 'Android', 14, 0),
+    ('Windows11_23H2', 'Windows', 10, 0, 22631),
+    ('Windows11_24H2', 'Windows', 10, 0, 26100),
+    ('Windows11_25H2', 'Windows', 10, 0, 26200)):
+  _version = QOperatingSystemVersionBase(
+      QOperatingSystemVersionBase.OSType(_system), *_numbers)
+  setattr(QOperatingSystemVersionUnexported, _name, _version)
+del _name, _system, _numbers, _version

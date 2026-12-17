@@ -13,6 +13,7 @@ QPixmap binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..QtCore import QList, Qt
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Union
 
   from ..QtCore import QByteArray, QIODevice, QRect, QSize, QSizeF
   from . import QBitmap, QColor, QImage, QImageReader, QPaintEngine, QRegion
@@ -1163,9 +1164,14 @@ class QPixmap(QPaintDevice):
   @overload(str, NoneType)
   @overload(str, str, Qt.ImageConversionFlags)
   @overload(str, NoneType, Qt.ImageConversionFlags)
+  @overload(os.PathLike)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, NoneType)
+  @overload(os.PathLike, str, Qt.ImageConversionFlags)
+  @overload(os.PathLike, NoneType, Qt.ImageConversionFlags)
   def __init__(
       self,
-      fileName: str,
+      fileName: Union[str, os.PathLike],
       format: Optional[str] = None,
       flags: Qt.ImageConversionFlags = Qt.ImageConversionFlags.AutoColor,
   ) -> None:
@@ -1179,8 +1185,10 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well.
 
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
@@ -1192,6 +1200,7 @@ class QPixmap(QPaintDevice):
     """
     #  QPixmap::QPixmap(const QString &fileName, const char *format,
     #      Qt::ImageConversionFlags flags)
+    fileName = os.fsdecode(fileName)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QPixmapC1ERK7QStringPKc6QFlagsIN2Qt19ImageConversionFlag'

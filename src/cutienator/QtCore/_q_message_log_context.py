@@ -4,7 +4,9 @@ QMessageLogContext binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlogging.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlogging.h, Qt 6.12.0. Changes made here are lost, save
+#  'CurrentVersion', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -55,6 +57,10 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMessageLogContext.
   """
+
+  #  The shape of what Qt hands a message handler: 'static constexpr int
+  #  CurrentVersion'.
+  CurrentVersion = 2
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

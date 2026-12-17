@@ -13,8 +13,9 @@ QVulkanWindow binding of the Qt C++
 #  'msaaColorImageView', 'physicalDevice', 'sampleCountFlagBits',
 #  'setEnabledFeaturesModifier', 'setPreferredColorFormats',
 #  'setQueueCreateInfoModifier', 'supportedDeviceExtensions',
-#  'swapChainImage', 'swapChainImageView', written by hand on 2026-12-06
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'swapChainImage', 'swapChainImageView', written by hand on 2026-12-06, and
+#  'MAX_CONCURRENT_FRAME_COUNT', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -160,6 +161,10 @@ class QVulkanWindow(QWindow):
     PersistentResources = 0x1
 
   Flags = Flag
+
+  #  How many frames a window may have at work at once, at most: 'static
+  #  const int MAX_CONCURRENT_FRAME_COUNT'.
+  MAX_CONCURRENT_FRAME_COUNT = 3
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

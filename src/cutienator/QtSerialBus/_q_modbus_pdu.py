@@ -6,7 +6,8 @@ QModbusPdu binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost, save
 #  'decodeData', 'encodeData', written by hand on 2026-12-06 and again on
-#  2026-12-08, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-08, and 'ExceptionByte', written by hand on 2026-12-17, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -137,6 +138,10 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     ReadFifoQueue = Kee[int](24)
     EncapsulatedInterfaceTransport = Kee[int](43)
     UndefinedFunctionCode = Kee[int](256)
+
+  #  The bit that makes the code of a function the answer of one that failed:
+  #  'static const quint8 ExceptionByte'.
+  ExceptionByte = 0x80
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

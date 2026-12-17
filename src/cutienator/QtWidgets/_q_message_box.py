@@ -7,7 +7,8 @@ QMessageBox binding of the Qt C++
 #  QtWidgets/qmessagebox.h, Qt 6.12.0. Changes made here are lost, save
 #  'information', 'question', 'warning', 'critical', 'about', 'aboutQt',
 #  written by hand on 2026-12-16, and 'open', written by hand on 2026-12-17,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'Button', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -202,6 +203,9 @@ class QMessageBox(QDialog):
     Escape = 0x200
     FlagMask = 0x300
     ButtonMask = -769
+
+  #  Qt's other name for it: 'typedef StandardButton Button;'.
+  Button = StandardButton
 
   StandardButtons = StandardButton
 

@@ -4,7 +4,9 @@ QSqlDatabaseDefaultConnectionName binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqldatabase.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqldatabase.h, Qt 6.12.0. Changes made here are lost, save
+#  'defaultConnection', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -57,6 +59,10 @@ class QSqlDatabaseDefaultConnectionName(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     QSqlDatabaseDefaultConnectionName.
   """
+
+  #  The name a connection has where a program gives it none: 'static
+  #  constexpr const char defaultConnection[]'.
+  defaultConnection = 'qt_sql_default_connection'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

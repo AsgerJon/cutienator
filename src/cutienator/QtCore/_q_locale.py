@@ -10,7 +10,9 @@ QLocale binding of the Qt C++
 #  2026-12-07, and 'toString', written by hand on 2026-12-12 (its forms
 #  taking an int again on 2026-12-16), and 'toCurrencyString', written by
 #  hand on 2026-12-16, and '__eq__', '__ne__', '__doc__', written by hand on
-#  2026-12-13, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-13, and 'Territory', written by hand on 2026-12-17, and
+#  'DefaultTwoDigitBaseYear', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -502,6 +504,10 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     WallisAndFutunaIslands = Kee[int](256)
     LastTerritory = Kee[int](261)
     LastCountry = Kee[int](261)
+
+  #  Qt's other name for it, the one its pages use: 'using Territory =
+  #  Country;'.
+  Territory = Country
 
   class CurrencySymbolFormat(CuteNum):
     """
@@ -1151,6 +1157,10 @@ class QLocale(CuteMixin, metaclass=MetaCute):
       at='ritual_list_at_QLocale__Country',
       drop='ritual_list_drop_QLocale__Country',
   )
+
+  #  The first year of the hundred a year of two digits is read in, where a
+  #  program names none: 'static constexpr int DefaultTwoDigitBaseYear'.
+  DefaultTwoDigitBaseYear = 1900
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

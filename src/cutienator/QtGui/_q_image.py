@@ -16,6 +16,7 @@ QImage binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -30,7 +31,7 @@ from ..QtCore import Qt, QList, QStringList, QHash, QMap
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Never, Optional, Union
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice, QPoint, QRect
   from ..QtCore import QSize, QSizeF
@@ -2437,7 +2438,14 @@ class QImage(QPaintDevice):
   @overload(str)
   @overload(str, str)
   @overload(str, NoneType)
-  def __init__(self, fileName: str, format: Optional[str] = None) -> None:
+  @overload(os.PathLike)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, NoneType)
+  def __init__(
+      self,
+      fileName: Union[str, os.PathLike],
+      format: Optional[str] = None,
+  ) -> None:
     """
     Notes what was given, for Qt's 'QImage::QImage(const QString &fileName,
     const char *format)', which is called at the first use.
@@ -2447,14 +2455,17 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well.
 
     format : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
     """
     #  QImage::QImage(const QString &fileName, const char *format)
+    fileName = os.fsdecode(fileName)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImageC1ERK7QStringPKc',
         fileName, self._bytesOf(format),

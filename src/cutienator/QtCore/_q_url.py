@@ -6,11 +6,13 @@ QUrl binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qurl.h,
 #  Qt 6.12.0. Changes made here are lost, save '_formattingOf', 'url',
 #  'toString', 'toDisplayString', 'adjusted', 'toEncoded', 'matches',
-#  'toStringList', written by hand on 2026-12-01, and 'data_ptr', written
-#  by hand on 2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'toStringList', written by hand on 2026-12-01, and 'data_ptr', written by
+#  hand on 2026-12-12, and 'fromLocalFile', written by hand on 2026-12-17,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +25,7 @@ from ..occult import Rituals
 from . import QHash, QList, QMultiMap, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Union
 
   from . import QByteArray, QByteArrayView, QUrlQuery
 else:
@@ -274,7 +276,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def fromLocalFile(localfile: str) -> QUrl:
+  @overload(os.PathLike)
+  def fromLocalFile(localfile: Union[str, os.PathLike]) -> QUrl:
     """
     Calls Qt's 'QUrl QUrl::fromLocalFile(const QString &localfile)'.
 
@@ -283,8 +286,10 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    localfile : str
-      Passed on as it is: a QString is made of it for the call.
+    localfile : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well.
 
     Returns
     -------
@@ -293,6 +298,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QUrl::fromLocalFile(const QString &localfile)
+    localfile = os.fsdecode(localfile)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN4QUrl13fromLocalFileERK7QString', localfile,
     )

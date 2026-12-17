@@ -4,7 +4,9 @@ QDeadlineTimer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qdeadlinetimer.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qdeadlinetimer.h, Qt 6.12.0. Changes made here are lost, save
+#  'Forever', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,6 +78,11 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     """
 
     Forever = Kee[int](0)
+
+  #  What makes a timer that never ends,
+  #  'QDeadlineTimer(QDeadlineTimer.Forever)': 'static constexpr
+  #  ForeverConstant Forever'.
+  Forever = ForeverConstant.Forever
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

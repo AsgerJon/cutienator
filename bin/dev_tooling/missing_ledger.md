@@ -116,8 +116,7 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P165 | gap | A 'pathlib.Path' is refused where Qt takes a 'std::filesystem::path': 'QFile(path)', 'QDir(path)', 'QFileInfo(path)' | the classes of files | by hand; see the entry |
-| P166 | gap | Another name a class of Qt gives one of its classes by 'using', as 'QLocale.Territory' for 'QLocale.Country' | some 15 of 131 of use to a program | by hand; see the entry |
+| P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
@@ -147,7 +146,14 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 09:12 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 10:43 on
+2026-12-17
+P170 struck, the constants Qt declares in its classes and the colors of
+QColorConstants; P171 found and struck beside it; P172 new; at about 10:14 on
+2026-12-17
+P165 struck, a path of Python where Qt takes one of C++; P166 struck, the
+second names of classes; P169 found and struck beside them; P170 new; at
+about 09:12 on
 2026-12-17
 P167 struck on his word, what QML wrote into an object is on the Python
 object; P168 found and struck beside it; at about 08:29 on
@@ -1056,18 +1062,68 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
-- P166. Found 2026-12-17, open, older: a class of Qt gives one of its
-  classes, or one of another, a second name by 'using', and the cute class
-  has it under the first alone: 'QLocale.Territory' (it is
-  'QLocale.Country'), the name Qt's own pages use, 'QMessageBox.Button',
-  'QHostAddress.NetworkLayerProtocol', 'QTouchEvent.TouchPoint',
-  'QTextCodec.ConversionFlags'. 131 such names by
-  `tmp/keep/eldritch/left_out/aliases.py`, the most of them C++'s own
-  ('value_type', 'const_iterator').
-- P165. Found 2026-12-17, open, older: 'QFile(Path("a"))' raises
-  DispatchException, and so do QDir, QFileInfo, QSaveFile, 'QFile.copy' and
-  the others where Qt 6 takes a 'std::filesystem::path': Python's own class
-  of a path is the like of it. A str goes everywhere.
+- P172. Found 2026-12-17, open, older: the namespace QtTaskTree has 13
+  constants, as 'sequential', 'parallel', 'stopOnError',
+  'finishAllAndSuccess', 'nullItem' and 'successItem', and the function
+  'workflowPolicy', and cutienator has none of them. 'ParallelLimit(1)'
+  stands for 'sequential' and 'ParallelLimit(0)' for 'parallel'; for a policy
+  nothing does. Not begun: his PC has no QtTaskTree, so nothing of it could
+  be tried.
+- P171. Found and struck 2026-12-17, by hand, older:
+  'QSqlDatabase.addDatabase("QSQLITE")' with no QCoreApplication ended the
+  program as the result went, and a few lines of C++ do the same: Qt warns,
+  leaves the driver out and reads it in the destructor. It raises
+  RuntimeError now and says what is missing, and so does 'cloneDatabase'
+  given a QSqlDatabase, which takes the same road in Qt's source.
+- P170. Found and struck 2026-12-17, by hand, older: constants Qt declares
+  were missing. Of classes, the 50 versions of QOperatingSystemVersion, which
+  a program compares 'current()' with, 'sensorType' of 16 classes of
+  QtSensors, and 28 of 19 more classes, as 'QDeadlineTimer.Forever',
+  'QTimeZone.MinUtcOffsetSecs' and 'QPlaceContactDetail.Phone'. Of
+  namespaces, 'Qt.Uninitialized' and the whole of QColorConstants, a package
+  with the 20 colors and 'Svg' inside it with 147: each time one is asked for
+  it is a new QColor, so 'setAlpha' on it changes no other, as with C++'s
+  copies. 241 of the 262 were compared with what a program in C++ prints; the
+  21 others, those of QtSensors among them, which his PC has not, were read
+  in Qt's headers and source. Left out on purpose: the three of
+  QLowEnergyCharacteristic (Bluetooth, deferred),
+  'QJsonDocument.BinaryFormatTag' (of Qt 5), 'QLinkedListData.shared_null',
+  'qfloat16.IsNative', 'QAnyStringView.detects_US_ASCII_at_compile_time',
+  'RGB_MASK', those of a plugin's file format (QPluginMetaData), and the 64
+  kinds of warning of QtQmlCompiler, as 'qmlComma', of use inside a plugin of
+  'qmllint' alone, which is C++. Listed by
+  `tmp/keep/eldritch/constants/constants.py HEADERS` and `spaces.py HEADERS`.
+- P169. Found and struck 2026-12-17, by hand, older: a class of a program
+  that names an enumerating class of Qt in its body, 'Policy =
+  QSizePolicy.Policy', was handed every member of it as a name of its own,
+  and raised TypeError where it had one of those names itself ("already holds
+  something else at 'Fixed'"). The class the enumerating class is written in
+  gets the names now, and no other, as 'using' of C++ has it
+  ('ShortNameMeta.isWrittenIn'); no class of cutienator changed by it, 2273
+  looked at.
+- P166. Found and struck 2026-12-17, by hand, older: a class of Qt gives one
+  of its classes, or one of another, a second name by 'using', and the cute
+  class had it under the first alone. 'QLocale.Territory', the name Qt's own
+  pages use, 'QMessageBox.Button', 'QHostAddress.NetworkLayerProtocol' with
+  its four members, 'QTouchEvent.TouchPoint', 'QTextCodec.ConversionFlags'
+  and 16 more are there, each the very class. 131 such names by
+  `tmp/keep/eldritch/left_out/aliases.py`; left out are those only C++ has a
+  use for ('value_type', 'size_type', 'difference_type') and
+  'QHttpServerResponse.StatusCode', HTTP, deferred.
+- P165. Found and struck 2026-12-17, by hand, older: 'QFile(Path("a"))' was
+  refused, and so were QDir, QFileInfo, QSaveFile and QTemporaryFile. Every
+  form of theirs that takes a 'std::filesystem::path' in Qt takes an
+  'os.PathLike' now, a 'pathlib.Path' or an entry of 'os.scandir', and of two
+  names each may be a path or a str. The text goes to the ritual that was
+  there. So it is where Qt has text alone and PySide6 takes a path:
+  'QUrl.fromLocalFile', 'QImage(path)', 'QPixmap(path)',
+  'QQmlApplicationEngine.load', 'QQmlEngine.addImportPath' and
+  'addPluginPath'. The fifteen functions giving a path
+  ('QFileInfo.filesystemFilePath') gave a str; they give a 'pathlib.Path',
+  and None for Qt's empty path, as Python has none. A path is no text
+  elsewhere: some 150 functions take the name of a file as a str alone, as Qt
+  does ('QIcon', 'QImage.save'); listed by
+  `tmp/keep/eldritch/paths/count_names.py`.
 - P164. Found and struck 2026-12-17, by hand, older: a ritual gives or takes
   by its address what Qt names by another name ('QFile::Permissions',
   'QLocale::Territory'), and five functions took the address for the number
@@ -2379,6 +2435,18 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 10:43: P170 and P171, by hand: 37 class files, the packages
+  'QtGui/QColorConstants' and 'QtGui/QColorConstants/Svg'. No ritual file
+  changed, so no Summon. One new test file, 13 tests; the test of the layout
+  of packages knows a table of constants. The suite: 262 of 262 test files
+  pass (55 skip something), 14m11s; the five example checks.
+- 2026-12-17, 10:14: P165, P166 and P169, by hand: 26 class files,
+  'CuteMixin._pathOf', 'ShortNameMeta.isWrittenIn'. No ritual file changed,
+  so no Summon. Two new test files, 19 tests, and one test more in an older
+  one. The suite: 260 of 261 test files pass (55 skip something), in 14m12s;
+  the one was an older test that makes a value for each class of a signature
+  and could make no 'os.PathLike', mended and passing by itself after; the
+  five example checks.
 - 2026-12-17, 09:12: P167 and P168, by hand: 'NamedCall.findOn' and 'setOn',
   'Signal.foundOn', 'QObject.__getattr__' and '__setattr__', one new ritual.
   Summoned here, one core: QtCore, one new name, none fewer. A new test file,

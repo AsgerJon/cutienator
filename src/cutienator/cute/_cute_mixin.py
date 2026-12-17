@@ -12,6 +12,7 @@ import gc
 import importlib
 import threading
 import weakref
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from worktoy.desc import Field
@@ -219,6 +220,16 @@ class CuteMixin(BaseObject):
     if text is None:
       return None
     return text.encode()
+
+  @staticmethod
+  def _pathOf(text: str) -> Optional[Path]:
+    """
+    Gives the path of Python for what Qt gives as a
+    'std::filesystem::path', of which a ritual hands on the text. An empty
+    path of C++ names nothing, and Python has none: 'Path("")' is the folder
+    the program runs in. So None stands for it.
+    """
+    return Path(text) if text else None
 
   @staticmethod
   def _memoryOf(

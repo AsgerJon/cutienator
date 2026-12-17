@@ -8,7 +8,8 @@ QJsonValue binding of the Qt C++
 #  '__init__', '__implicit_from__', written by hand on 2026-12-07 (the first,
 #  its form taking an int, again on 2026-12-16), and '__doc__', written by
 #  hand on 2026-12-16, and '__iter__', written by hand on 2026-12-17, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'JsonFormat', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -123,6 +124,10 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     Array = Kee[int](4)
     Object = Kee[int](5)
     Undefined = Kee[int](128)
+
+  #  The enum of QJsonDocument is a name of this class too: 'using
+  #  JsonFormat = QJsonDocument::JsonFormat;'.
+  JsonFormat = QJsonDocument.JsonFormat
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

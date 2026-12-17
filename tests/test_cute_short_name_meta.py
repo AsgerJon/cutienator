@@ -100,6 +100,29 @@ class TestCuteShortNameMeta(BaseTest):
       with self.subTest(word=word):
         self.assertIn(word, said)
 
+  def test_an_enum_of_another_class_gives_no_names(self) -> None:
+    """A class that binds an enum written elsewhere gets that name alone,
+    as from 'using' in C++, and may hold the names of it itself."""
+
+    class QHolder:
+
+      class Direction(CuteNum):
+        Forward = Kee[int](0)
+        Back = Kee[int](1)
+
+      Way = Direction
+
+    class Panel:
+      Direction = QHolder.Direction
+      Back = 'my own'
+
+    self.assertIs(QHolder.Back, QHolder.Way.Back)
+    self.assertIs(Panel.Direction, QHolder.Direction)
+    self.assertEqual(Panel.Back, 'my own')
+    self.assertFalse(hasattr(Panel, 'Forward'))
+    self.assertTrue(QHolder.Direction.isWrittenIn(QHolder))
+    self.assertFalse(QHolder.Direction.isWrittenIn(Panel))
+
   def test_an_enum_of_a_namespace_says_its_namespace(self) -> None:
     """An enum of a namespace has a file of its own, so its class
     statement says the namespace, and 'getQtName' gives the name Qt has

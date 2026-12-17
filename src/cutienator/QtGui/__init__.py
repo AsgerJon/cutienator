@@ -332,6 +332,7 @@ __all__ = (
     'qAccessibleEventString',
     'qAccessibleLocalizedActionDescription',
     'qt_set_sequence_auto_mnemonic',
+    'QColorConstants',
     'QNativeInterface',
     'QTest',
 )
@@ -671,6 +672,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
       qAccessibleLocalizedActionDescription)
   from ._qt_set_sequence_auto_mnemonic import (
       qt_set_sequence_auto_mnemonic)
+  from . import QColorConstants
   from . import QNativeInterface
   from . import QTest
 else:
@@ -1012,6 +1014,7 @@ else:
   __member_classes__ = {}
   #  The namespaces right inside this package, each a package of its own.
   __space_packages__ = (
+      'QColorConstants',
       'QNativeInterface',
       'QTest',
   )

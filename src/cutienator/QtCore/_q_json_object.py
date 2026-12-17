@@ -8,7 +8,8 @@ QJsonObject binding of the Qt C++
 #  '__iter__', 'asKeyValueRange', 'constKeyValueBegin', 'constKeyValueEnd',
 #  'keyValueBegin', 'keyValueEnd', written by hand on 2026-12-05 (the
 #  docstrings of the last five again on 2026-12-12), and '__len__',
-#  '__reversed__', written by hand on 2026-12-17, and kept by hand; see
+#  '__reversed__', written by hand on 2026-12-17, and 'ConstIterator',
+#  'Iterator', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -828,6 +829,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
           ))
       self._getUglySide()
 
+  #  Qt's other name for it: 'typedef const_iterator ConstIterator;'.
+  ConstIterator = const_iterator
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1475,6 +1479,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
           self._valueOf(other),
       ))
       self._getUglySide()
+
+  #  Qt's other name for it: 'typedef iterator Iterator;'.
+  Iterator = iterator
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

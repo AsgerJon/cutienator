@@ -1353,6 +1353,7 @@ __all__ = (
     'BypassGraphicsProxyWidget',
     'NoDropShadowWindowHint',
     'WindowFullscreenButtonHint',
+    'Uninitialized',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -2700,6 +2701,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   BypassGraphicsProxyWidget = WindowType.BypassGraphicsProxyWidget
   NoDropShadowWindowHint = WindowType.NoDropShadowWindowHint
   WindowFullscreenButtonHint = WindowType.WindowFullscreenButtonHint
+  Uninitialized = Initialization.Uninitialized
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -4049,6 +4051,7 @@ else:
       'BypassGraphicsProxyWidget': 'WindowType',
       'NoDropShadowWindowHint': 'WindowType',
       'WindowFullscreenButtonHint': 'WindowType',
+      'Uninitialized': 'Initialization',
   }
   #  The namespaces right inside this package, each a package of its own.
   __space_packages__ = ()

@@ -6,11 +6,14 @@ QDir binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdir.h,
 #  Qt 6.12.0. Changes made here are lost, save 'count', written by hand on
 #  2026-12-17, and '__getitem__', '__iter__', written by hand on 2026-12-17,
-#  and 'mkdir', 'mkpath', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  and 'mkdir', 'mkpath', written by hand on 2026-12-17, and '__init__',
+#  'setPath', 'addSearchPath', 'filesystemPath', 'filesystemAbsolutePath',
+#  'filesystemCanonicalPath', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +24,8 @@ from ..occult import Rituals
 from . import QFileDevice, QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Optional
+  from pathlib import Path
+  from typing import Iterator, Optional, Union
 
   from . import QChar, QFileInfo
 
@@ -174,7 +178,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str, str)
-  def addSearchPath(prefix: str, path: str) -> None:
+  @overload(str, os.PathLike)
+  def addSearchPath(prefix: str, path: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QDir::addSearchPath(const QString &prefix, const QString
     &path)'.
@@ -187,10 +192,13 @@ class QDir(CuteMixin, metaclass=MetaCute):
     prefix : str
       Passed on as it is: a QString is made of it for the call.
 
-    path : str
-      Passed on as it is: a QString is made of it for the call.
+    path : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QDir::addSearchPath(const QString &prefix, const QString &path)
+    path = os.fsdecode(path)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDir13addSearchPathERK7QStringS2_',
         prefix, path,
@@ -693,7 +701,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  QString QDir::canonicalPath() const
     return self.uglySide.call('ritual_ZNK4QDir13canonicalPathEv')
 
-  def filesystemPath(self) -> str:
+  def filesystemPath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QDir::filesystemPath() const'.
 
@@ -702,13 +710,16 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QDir::filesystemPath() const
-    return self.uglySide.call('ritual_ZNK4QDir14filesystemPathB5cxx11Ev')
+    return self._pathOf(self.uglySide.call(
+        'ritual_ZNK4QDir14filesystemPathB5cxx11Ev',
+    ))
 
-  def filesystemAbsolutePath(self) -> str:
+  def filesystemAbsolutePath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QDir::filesystemAbsolutePath() const'.
 
@@ -717,15 +728,16 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QDir::filesystemAbsolutePath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK4QDir22filesystemAbsolutePathB5cxx11Ev',
-    )
+    ))
 
-  def filesystemCanonicalPath(self) -> str:
+  def filesystemCanonicalPath(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QDir::filesystemCanonicalPath() const'.
 
@@ -734,13 +746,14 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QDir::filesystemCanonicalPath() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK4QDir23filesystemCanonicalPathB5cxx11Ev',
-    )
+    ))
 
   def dirName(self) -> str:
     """
@@ -1260,7 +1273,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setPath(self, path: str) -> None:
+  @overload(os.PathLike)
+  def setPath(self, path: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QDir::setPath(const QString &path)'.
 
@@ -1269,10 +1283,13 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    path : str
-      Passed on as it is: a QString is made of it for the call.
+    path : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QDir::setPath(const QString &path)
+    path = os.fsdecode(path)
     self.uglySide.call('ritual_ZN4QDir7setPathERK7QString', path)
 
   @overload(QStringList)
@@ -1469,7 +1486,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(str)
-  def __init__(self, path: Optional[str] = None) -> None:
+  @overload(os.PathLike)
+  def __init__(self, path: Optional[Union[str, os.PathLike]] = None) -> None:
     """
     Notes what was given, for Qt's 'QDir::QDir(const QString &path)', which
     is called at the first use.
@@ -1479,12 +1497,16 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    path : Optional[str]
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then None, passed on as a null QString, as Qt's
-      'QString()' is, which Qt may tell from an empty one.
+    path : Optional[Union[str, os.PathLike]]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'. May be left out, as in Qt:
+      it is then None, passed on as a null QString, as Qt's 'QString()' is,
+      which Qt may tell from an empty one.
     """
     #  QDir::QDir(const QString &path)
+    if path is not None:
+      path = os.fsdecode(path)
     self._noteCreation(QDir, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDirC1ERK7QString', path,
     ))
@@ -1492,9 +1514,12 @@ class QDir(CuteMixin, metaclass=MetaCute):
   @overload(str, str)
   @overload(str, str, SortFlags)
   @overload(str, str, SortFlags, Filters)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, str, SortFlags)
+  @overload(os.PathLike, str, SortFlags, Filters)
   def __init__(
       self,
-      path: str,
+      path: Union[str, os.PathLike],
       nameFilter: str,
       sort: SortFlags = SortFlags.Name | SortFlags.IgnoreCase,
       filter: Filters = Filters.AllEntries,
@@ -1509,8 +1534,10 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    path : str
-      Passed on as it is: a QString is made of it for the call.
+    path : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     nameFilter : str
       Passed on as it is: a QString is made of it for the call.
@@ -1525,6 +1552,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QDir::QDir(const QString &path, const QString &nameFilter, SortFlags
     #      sort, Filters filter)
+    path = os.fsdecode(path)
     self._noteCreation(QDir, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QDirC1ERK7QStringS2_6QFlagsINS_8SortFlagEES3_INS_6Filter'

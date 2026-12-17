@@ -4,7 +4,9 @@ QTiltSensor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSensors/qtiltsensor.h, Qt 6.12.0. Changes made here are lost.
+#  QtSensors/qtiltsensor.h, Qt 6.12.0. Changes made here are lost, save
+#  'sensorType', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -72,6 +74,11 @@ class QTiltSensor(QSensor):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
+
+  #  The name of this kind of sensor, as 'QSensor.type' gives it and
+  #  'QSensor.defaultSensorForType' takes it: 'static char const * const
+  #  sensorType'.
+  sensorType = b'QTiltSensor'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

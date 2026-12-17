@@ -5,10 +5,14 @@ QFile binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qfile.h,
 #  Qt 6.12.0. Changes made here are lost, save 'copy', written by hand on
-#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and '__init__', 'setFileName', 'exists', 'remove',
+#  'moveToTrash', 'rename', 'link', 'permissions', 'setPermissions',
+#  'filesystemFileName', 'filesystemSymLinkTarget', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +22,8 @@ from ..occult import Rituals
 from . import QFileDevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from pathlib import Path
+  from typing import Optional, Union
 
   from . import QByteArray, QMetaObject, QString
 else:
@@ -286,7 +291,7 @@ class QFile(QFileDevice):
       ritual = 'ritual_own_ZNK5QFile8fileNameEv'
     return self.uglySide.call(ritual)
 
-  def filesystemFileName(self) -> str:
+  def filesystemFileName(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFile::filesystemFileName() const'.
 
@@ -295,13 +300,14 @@ class QFile(QFileDevice):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFile::filesystemFileName() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK5QFile18filesystemFileNameB5cxx11Ev',
-    )
+    ))
 
   @overload()
   def exists(self) -> bool:
@@ -315,7 +321,8 @@ class QFile(QFileDevice):
 
   @staticmethod
   @overload(str)
-  def exists(fileName: str) -> bool:
+  @overload(os.PathLike)
+  def exists(fileName: Union[str, os.PathLike]) -> bool:
     """
     Calls Qt's 'bool QFile::exists(const QString &fileName)'.
 
@@ -324,15 +331,19 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QFile::exists(const QString &fileName)
+    fileName = os.fsdecode(fileName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile6existsERK7QString', fileName,
     )
 
   @overload(str)
+  @overload(os.PathLike)
   def exists(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through
@@ -392,7 +403,8 @@ class QFile(QFileDevice):
     """
     return QFile.symLinkTarget(*args, **kwargs)
 
-  def filesystemSymLinkTarget(self) -> str:
+  @overload()
+  def filesystemSymLinkTarget(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QFile::filesystemSymLinkTarget()
     const'.
@@ -402,13 +414,62 @@ class QFile(QFileDevice):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QFile::filesystemSymLinkTarget() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK5QFile23filesystemSymLinkTargetB5cxx11Ev',
-    )
+    ))
+
+  @staticmethod
+  @overload(str)
+  @overload(os.PathLike)
+  def filesystemSymLinkTarget(
+      fileName: Union[str, os.PathLike],
+  ) -> Optional[Path]:
+    """
+    Does what Qt's 'static std::filesystem::path
+    QFile::filesystemSymLinkTarget(const std::filesystem::path &fileName)'
+    does: asks for the target as a text and makes a path of it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#filesystemSymLinkTarget
+
+    Parameters
+    ----------
+
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
+
+    Returns
+    -------
+
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
+    """
+    #  std::filesystem::path QFile::filesystemSymLinkTarget(
+    #      const std::filesystem::path &fileName)
+    return CuteMixin._pathOf(QFile.symLinkTarget(os.fsdecode(fileName)))
+
+  @overload(str)
+  @overload(os.PathLike)
+  def filesystemSymLinkTarget(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[Path]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.filesystemSymLinkTarget(...)',
+    which does what Qt's 'static std::filesystem::path
+    QFile::filesystemSymLinkTarget(const std::filesystem::path &fileName)'
+    does.
+    """
+    return QFile.filesystemSymLinkTarget(*args, **kwargs)
 
   def size(self) -> int:
     """
@@ -443,7 +504,10 @@ class QFile(QFileDevice):
 
   @staticmethod
   @overload(str)
-  def permissions(filename: str) -> QFileDevice.Permissions:
+  @overload(os.PathLike)
+  def permissions(
+      filename: Union[str, os.PathLike],
+  ) -> QFileDevice.Permissions:
     """
     Calls Qt's 'Permissions QFile::permissions(const QString &filename)'.
 
@@ -452,8 +516,10 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    filename : str
-      Passed on as it is: a QString is made of it for the call.
+    filename : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     Returns
     -------
@@ -462,11 +528,13 @@ class QFile(QFileDevice):
       The value standing for the combination Qt gave back.
     """
     #  Permissions QFile::permissions(const QString &filename)
+    filename = os.fsdecode(filename)
     return QFileDevice.Permissions(Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile11permissionsERK7QString', filename,
     ))
 
   @overload(str)
+  @overload(os.PathLike)
   def permissions(
       self,
       *args: object,
@@ -484,7 +552,8 @@ class QFile(QFileDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFileName(self, name: str) -> None:
+  @overload(os.PathLike)
+  def setFileName(self, name: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QFile::setFileName(const QString &name)'.
 
@@ -493,10 +562,13 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    name : str
-      Passed on as it is: a QString is made of it for the call.
+    name : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QFile::setFileName(const QString &name)
+    name = os.fsdecode(name)
     self.uglySide.call('ritual_ZN5QFile11setFileNameERK7QString', name)
 
   @overload(QFileDevice.Permissions)
@@ -524,8 +596,9 @@ class QFile(QFileDevice):
 
   @staticmethod
   @overload(str, QFileDevice.Permissions)
+  @overload(os.PathLike, QFileDevice.Permissions)
   def setPermissions(
-      filename: str,
+      filename: Union[str, os.PathLike],
       permissionSpec: QFileDevice.Permissions,
   ) -> bool:
     """
@@ -537,14 +610,17 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    filename : str
-      Passed on as it is: a QString is made of it for the call.
+    filename : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     permissionSpec : QFileDevice.Permissions
       Passed on as its number.
     """
     #  bool QFile::setPermissions(const QString &filename, Permissions
     #      permissionSpec)
+    filename = os.fsdecode(filename)
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN5QFile14setPermissionsERK7QString6QFlagsIN11QFileDevice10'
@@ -553,6 +629,7 @@ class QFile(QFileDevice):
     )
 
   @overload(str, QFileDevice.Permissions)
+  @overload(os.PathLike, QFileDevice.Permissions)
   def setPermissions(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through
@@ -587,7 +664,8 @@ class QFile(QFileDevice):
     ))
 
   @overload(str)
-  def __init__(self, name: str) -> None:
+  @overload(os.PathLike)
+  def __init__(self, name: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'QFile::QFile(const QString &name)' at once: Qt watches the
     object from then on.
@@ -597,10 +675,13 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    name : str
-      Passed on as it is: a QString is made of it for the call.
+    name : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  QFile::QFile(const QString &name)
+    name = os.fsdecode(name)
     self._noteCreation(QFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFileC1ERK7QString', name,
     ))
@@ -628,7 +709,13 @@ class QFile(QFileDevice):
 
   @overload(str, QObject)
   @overload(str, NoneType)
-  def __init__(self, name: str, parent: Optional[QObject]) -> None:
+  @overload(os.PathLike, QObject)
+  @overload(os.PathLike, NoneType)
+  def __init__(
+      self,
+      name: Union[str, os.PathLike],
+      parent: Optional[QObject],
+  ) -> None:
     """
     Calls Qt's 'QFile::QFile(const QString &name, QObject *parent)' at once:
     Qt watches the object from then on.
@@ -638,14 +725,17 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    name : str
-      Passed on as it is: a QString is made of it for the call.
+    name : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QFile::QFile(const QString &name, QObject *parent)
+    name = os.fsdecode(name)
     self._noteCreation(QFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFileC1ERK7QStringP7QObject',
         name, self._addressOf(parent),
@@ -683,7 +773,8 @@ class QFile(QFileDevice):
 
   @staticmethod
   @overload(str)
-  def remove(fileName: str) -> bool:
+  @overload(os.PathLike)
+  def remove(fileName: Union[str, os.PathLike]) -> bool:
     """
     Calls Qt's 'bool QFile::remove(const QString &fileName)'.
 
@@ -692,15 +783,19 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QFile::remove(const QString &fileName)
+    fileName = os.fsdecode(fileName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile6removeERK7QString', fileName,
     )
 
   @overload(str)
+  @overload(os.PathLike)
   def remove(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through
@@ -723,8 +818,11 @@ class QFile(QFileDevice):
   @overload(str)
   @overload(str, QString)
   @overload(str, NoneType)
+  @overload(os.PathLike)
+  @overload(os.PathLike, QString)
+  @overload(os.PathLike, NoneType)
   def moveToTrash(
-      fileName: str,
+      fileName: Union[str, os.PathLike],
       pathInTrash: Optional[QString] = None,
   ) -> bool:
     """
@@ -736,14 +834,17 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     pathInTrash : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
     #  bool QFile::moveToTrash(const QString &fileName, QString *pathInTrash)
+    fileName = os.fsdecode(fileName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile11moveToTrashERK7QStringPS0_',
         fileName, CuteMixin._addressOf(pathInTrash),
@@ -752,6 +853,9 @@ class QFile(QFileDevice):
   @overload(str)
   @overload(str, QString)
   @overload(str, NoneType)
+  @overload(os.PathLike)
+  @overload(os.PathLike, QString)
+  @overload(os.PathLike, NoneType)
   def moveToTrash(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through
@@ -762,7 +866,8 @@ class QFile(QFileDevice):
     return QFile.moveToTrash(*args, **kwargs)
 
   @overload(str)
-  def rename(self, newName: str) -> bool:
+  @overload(os.PathLike)
+  def rename(self, newName: Union[str, os.PathLike]) -> bool:
     """
     Calls Qt's 'bool QFile::rename(const QString &newName)'.
 
@@ -771,15 +876,24 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QFile::rename(const QString &newName)
+    newName = os.fsdecode(newName)
     return self.uglySide.call('ritual_ZN5QFile6renameERK7QString', newName)
 
   @staticmethod
   @overload(str, str)
-  def rename(oldName: str, newName: str) -> bool:
+  @overload(str, os.PathLike)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, os.PathLike)
+  def rename(
+      oldName: Union[str, os.PathLike],
+      newName: Union[str, os.PathLike],
+  ) -> bool:
     """
     Calls Qt's 'bool QFile::rename(const QString &oldName, const QString
     &newName)'.
@@ -789,18 +903,27 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    oldName : str
-      Passed on as it is: a QString is made of it for the call.
+    oldName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QFile::rename(const QString &oldName, const QString &newName)
+    oldName = os.fsdecode(oldName)
+    newName = os.fsdecode(newName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile6renameERK7QStringS2_', oldName, newName,
     )
 
   @overload(str, str)
+  @overload(str, os.PathLike)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, os.PathLike)
   def rename(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through
@@ -811,7 +934,8 @@ class QFile(QFileDevice):
     return QFile.rename(*args, **kwargs)
 
   @overload(str)
-  def link(self, newName: str) -> bool:
+  @overload(os.PathLike)
+  def link(self, newName: Union[str, os.PathLike]) -> bool:
     """
     Calls Qt's 'bool QFile::link(const QString &newName)'.
 
@@ -820,15 +944,24 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QFile::link(const QString &newName)
+    newName = os.fsdecode(newName)
     return self.uglySide.call('ritual_ZN5QFile4linkERK7QString', newName)
 
   @staticmethod
   @overload(str, str)
-  def link(fileName: str, newName: str) -> bool:
+  @overload(str, os.PathLike)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, os.PathLike)
+  def link(
+      fileName: Union[str, os.PathLike],
+      newName: Union[str, os.PathLike],
+  ) -> bool:
     """
     Calls Qt's 'bool QFile::link(const QString &fileName, const QString
     &newName)'.
@@ -838,18 +971,27 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  bool QFile::link(const QString &fileName, const QString &newName)
+    fileName = os.fsdecode(fileName)
+    newName = os.fsdecode(newName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile4linkERK7QStringS2_', fileName, newName,
     )
 
   @overload(str, str)
+  @overload(str, os.PathLike)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, os.PathLike)
   def link(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through
@@ -862,9 +1004,12 @@ class QFile(QFileDevice):
   @overload(str)
   @overload(str, QFileDevice.Permissions)
   @overload(str, NoneType)
+  @overload(os.PathLike)
+  @overload(os.PathLike, QFileDevice.Permissions)
+  @overload(os.PathLike, NoneType)
   def copy(
       self,
-      newName: str,
+      newName: Union[str, os.PathLike],
       perm: Optional[QFileDevice.Permissions] = None,
   ) -> bool:
     """
@@ -876,8 +1021,10 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     perm : Optional[QFileDevice.Permissions]
       Passed on as its number. None is passed on as no value. May be left
@@ -885,6 +1032,7 @@ class QFile(QFileDevice):
     """
     #  bool QFile::copy(const QString &newName,
     #      std::optional<QFileDevice::Permissions> perm)
+    newName = os.fsdecode(newName)
     perm = self._memoryOf(
         None if perm is None else [perm.value], ctypes.c_longlong)
     return self.uglySide.call(
@@ -897,9 +1045,18 @@ class QFile(QFileDevice):
   @overload(str, str)
   @overload(str, str, QFileDevice.Permissions)
   @overload(str, str, NoneType)
+  @overload(str, os.PathLike)
+  @overload(str, os.PathLike, QFileDevice.Permissions)
+  @overload(str, os.PathLike, NoneType)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, str, QFileDevice.Permissions)
+  @overload(os.PathLike, str, NoneType)
+  @overload(os.PathLike, os.PathLike)
+  @overload(os.PathLike, os.PathLike, QFileDevice.Permissions)
+  @overload(os.PathLike, os.PathLike, NoneType)
   def copy(
-      fileName: str,
-      newName: str,
+      fileName: Union[str, os.PathLike],
+      newName: Union[str, os.PathLike],
       perm: Optional[QFileDevice.Permissions] = None,
   ) -> bool:
     """
@@ -911,11 +1068,15 @@ class QFile(QFileDevice):
     Parameters
     ----------
 
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
+    fileName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
-    newName : str
-      Passed on as it is: a QString is made of it for the call.
+    newName : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     perm : Optional[QFileDevice.Permissions]
       Passed on as its number. None is passed on as no value. May be left
@@ -923,6 +1084,8 @@ class QFile(QFileDevice):
     """
     #  bool QFile::copy(const QString &fileName, const QString &newName,
     #      std::optional<QFileDevice::Permissions> perm)
+    fileName = os.fsdecode(fileName)
+    newName = os.fsdecode(newName)
     perm = CuteMixin._memoryOf(
         None if perm is None else [perm.value], ctypes.c_longlong)
     return Rituals.callFrom(
@@ -935,6 +1098,15 @@ class QFile(QFileDevice):
   @overload(str, str)
   @overload(str, str, QFileDevice.Permissions)
   @overload(str, str, NoneType)
+  @overload(str, os.PathLike)
+  @overload(str, os.PathLike, QFileDevice.Permissions)
+  @overload(str, os.PathLike, NoneType)
+  @overload(os.PathLike, str)
+  @overload(os.PathLike, str, QFileDevice.Permissions)
+  @overload(os.PathLike, str, NoneType)
+  @overload(os.PathLike, os.PathLike)
+  @overload(os.PathLike, os.PathLike, QFileDevice.Permissions)
+  @overload(os.PathLike, os.PathLike, NoneType)
   def copy(self, *args: object, **kwargs: object) -> bool:
     """
     Qt lets a static function be called through an object as well as through

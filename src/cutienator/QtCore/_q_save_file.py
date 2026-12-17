@@ -4,9 +4,12 @@ QSaveFile binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsavefile.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsavefile.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'setFileName', 'filesystemFileName', written by hand on
+#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +19,8 @@ from ..occult import Rituals
 from . import QFileDevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from pathlib import Path
+  from typing import Optional, Union
 
   from . import QMetaObject
 
@@ -189,7 +193,7 @@ class QSaveFile(QFileDevice):
     #  bool QSaveFile::directWriteFallback() const
     return self.uglySide.call('ritual_ZNK9QSaveFile19directWriteFallbackEv')
 
-  def filesystemFileName(self) -> str:
+  def filesystemFileName(self) -> Optional[Path]:
     """
     Calls Qt's 'std::filesystem::path QSaveFile::filesystemFileName() const'.
 
@@ -198,20 +202,22 @@ class QSaveFile(QFileDevice):
     Returns
     -------
 
-    str
-      The path Qt gave back, as its text.
+    Optional[Path]
+      The path Qt gave back. None where it is empty: 'Path()' is the folder
+      a program runs in.
     """
     #  std::filesystem::path QSaveFile::filesystemFileName() const
-    return self.uglySide.call(
+    return self._pathOf(self.uglySide.call(
         'ritual_ZNK9QSaveFile18filesystemFileNameB5cxx11Ev',
-    )
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFileName(self, name: str) -> None:
+  @overload(os.PathLike)
+  def setFileName(self, name: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QSaveFile::setFileName(const QString &name)'.
 
@@ -220,10 +226,13 @@ class QSaveFile(QFileDevice):
     Parameters
     ----------
 
-    name : str
-      Passed on as it is: a QString is made of it for the call.
+    name : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
     """
     #  void QSaveFile::setFileName(const QString &name)
+    name = os.fsdecode(name)
     self.uglySide.call('ritual_ZN9QSaveFile11setFileNameERK7QString', name)
 
   @overload(bool)
@@ -282,7 +291,14 @@ class QSaveFile(QFileDevice):
   @overload(str)
   @overload(str, QObject)
   @overload(str, NoneType)
-  def __init__(self, name: str, parent: Optional[QObject] = None) -> None:
+  @overload(os.PathLike)
+  @overload(os.PathLike, QObject)
+  @overload(os.PathLike, NoneType)
+  def __init__(
+      self,
+      name: Union[str, os.PathLike],
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
     Calls Qt's 'QSaveFile::QSaveFile(const QString &name, QObject *parent)'
     at once: Qt watches the object from then on.
@@ -292,14 +308,17 @@ class QSaveFile(QFileDevice):
     Parameters
     ----------
 
-    name : str
-      Passed on as it is: a QString is made of it for the call.
+    name : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well, as Qt takes a 'std::filesystem::path'.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
     #  QSaveFile::QSaveFile(const QString &name, QObject *parent)
+    name = os.fsdecode(name)
     self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSaveFileC1ERK7QStringP7QObject',
         name, self._addressOf(parent),

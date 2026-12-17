@@ -4,9 +4,12 @@ QQmlApplicationEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlapplicationengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlapplicationengine.h, Qt 6.12.0. Changes made here are lost, save
+#  'load', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +20,7 @@ from ..QtCore import QList, QMap, QObject, QStringList
 from . import QQmlEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Union
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
 else:
@@ -433,7 +436,8 @@ class QQmlApplicationEngine(QQmlEngine):
     )
 
   @overload(str)
-  def load(self, filePath: str) -> None:
+  @overload(os.PathLike)
+  def load(self, filePath: Union[str, os.PathLike]) -> None:
     """
     Calls Qt's 'void QQmlApplicationEngine::load(const QString &filePath)'.
 
@@ -442,10 +446,13 @@ class QQmlApplicationEngine(QQmlEngine):
     Parameters
     ----------
 
-    filePath : str
-      Passed on as it is: a QString is made of it for the call.
+    filePath : Union[str, os.PathLike]
+      Passed on as its text: a QString is made of it for the call. A
+      'pathlib.Path', or whatever else 'os.PathLike' stands for, is taken as
+      well.
     """
     #  void QQmlApplicationEngine::load(const QString &filePath)
+    filePath = os.fsdecode(filePath)
     self.uglySide.call(
         'ritual_ZN21QQmlApplicationEngine4loadERK7QString', filePath,
     )

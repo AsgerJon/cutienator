@@ -5,8 +5,9 @@ QJsonArray binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qjsonarray.h, Qt 6.12.0. Changes made here are lost, save
-#  '__getitem__', '__len__', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__getitem__', '__len__', written by hand on 2026-12-17, and
+#  'ConstIterator', 'Iterator', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -678,6 +679,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       ))
       self._getUglySide()
 
+  #  Qt's other name for it: 'typedef const_iterator ConstIterator;'.
+  ConstIterator = const_iterator
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1273,6 +1277,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
           self._valueOf(other),
       ))
       self._getUglySide()
+
+  #  Qt's other name for it: 'typedef iterator Iterator;'.
+  Iterator = iterator
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
