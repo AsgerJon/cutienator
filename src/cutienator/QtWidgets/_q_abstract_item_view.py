@@ -4,7 +4,9 @@ QAbstractItemView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qabstractitemview.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qabstractitemview.h, Qt 6.12.0. Changes made here are lost, save
+#  'scrollTo', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -2548,6 +2550,37 @@ class QAbstractItemView(QAbstractScrollArea):
         'ntE',
         self._valueOf(index), hint.value,
     )
+
+  @overload(QModelIndex)
+  def scrollTo(
+      self,
+      index: QModelIndex,
+      hint: ScrollHint = ScrollHint.EnsureVisible,
+  ) -> None:
+    """
+    Calls 'scrollTo' with 'hint' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    hint : ScrollHint
+      Passed on as its number. May be left out, as in Qt: it is then
+      'EnsureVisible'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'scrollTo':
+      Qt's QAbstractItemView has none of its own to run.
+    """
+    self._callFilled(QAbstractItemView, 'scrollTo', index, hint)
 
   @overload(QModelIndex)
   def openPersistentEditor(self, index: QModelIndex) -> None:

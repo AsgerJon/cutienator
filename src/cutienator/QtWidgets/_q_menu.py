@@ -7,9 +7,11 @@ QMenu binding of the Qt C++
 #  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost, save
 #  'platformMenu', 'setPlatformMenu' and '__doc__', written by hand on
 #  2026-12-15, and 'menuInAction', 'exec', written by hand on 2026-12-16, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'addAction', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +23,7 @@ from ..QtCore import QList, QObject
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect, QSize, QTimerEvent
   from ..QtGui import QAction, QActionEvent, QEnterEvent, QHideEvent, QIcon
@@ -864,6 +866,74 @@ class QMenu(QWidget):
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @overload(str, Callable, QKeySequence)
+  @overload(str, QObject, Callable, QKeySequence)
+  def addAction(self, text: str, *args: Any) -> Optional[QAction]:
+    """
+    Adds an action with a function and then its keys, as Qt's template
+    'QAction *QMenu::addAction(text, functor, shortcut)' does, which Qt
+    has deprecated since 6.4 for 'addAction(text, shortcut, functor)':
+    this is that one. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenu-obsolete.html#addAction
+
+    Parameters
+    ----------
+
+    text : str
+      The text of the action.
+
+    args : Any
+      The function, or an object the connection goes with and the function;
+      then the keys.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The new action.
+    """
+    *called, shortcut = args
+    return QMenu.addAction(self, text, shortcut, *called)
+
+  @overload(QIcon, str, Callable, QKeySequence)
+  @overload(QIcon, str, QObject, Callable, QKeySequence)
+  def addAction(
+      self,
+      icon: QIcon,
+      text: str,
+      *args: Any,
+  ) -> Optional[QAction]:
+    """
+    Adds an action with a function and then its keys, as Qt's template
+    'QAction *QMenu::addAction(icon, text, functor, shortcut)' does, which Qt
+    has deprecated since 6.4 for 'addAction(icon, text, shortcut, functor)':
+    this is that one. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenu-obsolete.html#addAction
+
+    Parameters
+    ----------
+
+    icon : QIcon
+      The picture of the action.
+
+    text : str
+      The text of the action.
+
+    args : Any
+      The function, or an object the connection goes with and the function;
+      then the keys.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The new action.
+    """
+    *called, shortcut = args
+    return QMenu.addAction(self, icon, text, shortcut, *called)
 
   @overload(THIS)
   @overload(NoneType)

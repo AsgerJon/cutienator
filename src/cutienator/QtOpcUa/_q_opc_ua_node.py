@@ -6,7 +6,8 @@ QOpcUaNode binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuanode.h, Qt 6.12.0. Changes made here are lost, save
 #  '_createAttributeMap', '_makeTypedVariantPairs', 'callMethod',
-#  'writeAttributes', written by hand on 2026-12-07 and kept by hand; see
+#  'writeAttributes', written by hand on 2026-12-07, and 'readAttributes',
+#  written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -551,8 +552,12 @@ class QOpcUaNode(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QOpcUa.NodeAttributes)
-  def readAttributes(self, attributes: QOpcUa.NodeAttributes) -> bool:
+  def readAttributes(
+      self,
+      attributes: Optional[QOpcUa.NodeAttributes] = None,
+  ) -> bool:
     """
     Calls Qt's 'bool QOpcUaNode::readAttributes(QOpcUa::NodeAttributes
     attributes)'.
@@ -562,10 +567,13 @@ class QOpcUaNode(QObject):
     Parameters
     ----------
 
-    attributes : QOpcUa.NodeAttributes
-      Passed on as its number.
+    attributes : Optional[QOpcUa.NodeAttributes]
+      Passed on as its number. May be left out, as in Qt: they are then those
+      'mandatoryBaseAttributes' gives.
     """
     #  bool QOpcUaNode::readAttributes(QOpcUa::NodeAttributes attributes)
+    if attributes is None:
+      attributes = self.mandatoryBaseAttributes()
     return self.uglySide.call(
         'ritual_ZN10QOpcUaNode14readAttributesE6QFlagsIN6QOpcUa13NodeAttrib'
         'uteEE',

@@ -4,7 +4,9 @@ QSystemSemaphore binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsystemsemaphore.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsystemsemaphore.h, Qt 6.12.0. Changes made here are lost, save
+#  'legacyNativeKey', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -216,8 +218,12 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     return QNativeIpcKey._cuteOwning(address)
 
   @staticmethod
+  @overload(str)
   @overload(str, QNativeIpcKey.Type)
-  def legacyNativeKey(key: str, type: QNativeIpcKey.Type) -> QNativeIpcKey:
+  def legacyNativeKey(
+      key: str,
+      type: Optional[QNativeIpcKey.Type] = None,
+  ) -> QNativeIpcKey:
     """
     Calls Qt's 'QNativeIpcKey QSystemSemaphore::legacyNativeKey(const QString
     &key, QNativeIpcKey::Type type)'.
@@ -231,8 +237,9 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     key : str
       Passed on as it is: a QString is made of it for the call.
 
-    type : QNativeIpcKey.Type
-      Passed on as its number.
+    type : Optional[QNativeIpcKey.Type]
+      Passed on as its number. May be left out, as in Qt: it is then the one
+      'QNativeIpcKey.legacyDefaultTypeForOs' gives.
 
     Returns
     -------
@@ -242,6 +249,8 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKey QSystemSemaphore::legacyNativeKey(const QString &key,
     #      QNativeIpcKey::Type type)
+    if type is None:
+      type = QNativeIpcKey.legacyDefaultTypeForOs()
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QSystemSemaphore15legacyNativeKeyERK7QStringN13QNativeI'

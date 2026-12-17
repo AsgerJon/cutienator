@@ -5,8 +5,8 @@ QGraphicsItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
-#  'ItemType', written by hand on 2026-12-13 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'ItemType', written by hand on 2026-12-13, and 'paint', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4929,6 +4929,45 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
+
+  @overload(QPainter, QStyleOptionGraphicsItem)
+  @overload(QPainter, NoneType)
+  @overload(NoneType, QStyleOptionGraphicsItem)
+  @overload(NoneType, NoneType)
+  def paint(
+      self,
+      painter: Optional[QPainter],
+      option: Optional[QStyleOptionGraphicsItem],
+      widget: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Calls 'paint' with 'widget' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    option : Optional[QStyleOptionGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'paint': Qt's
+      QGraphicsItem has none of its own to run.
+    """
+    self._callFilled(QGraphicsItem, 'paint', painter, option, widget)
 
   @overload()
   @overload(QRectF)

@@ -158,6 +158,14 @@
     ],
     "ritual_drop_QScxmlStateMachine__QBindable_QScxmlTableData": [
       "nothing", "address"
+    ],
+    "ritual_cute_scxml_connect_to_state": [
+      "address", "address", "text", "address", "address", "address",
+      "address", "int"
+    ],
+    "ritual_cute_scxml_connect_to_event": [
+      "address", "address", "text", "address", "address", "address",
+      "address", "int"
     ]
   }
 }

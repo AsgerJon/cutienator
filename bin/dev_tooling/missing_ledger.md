@@ -116,7 +116,8 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P160 | gap | A function whose left-out argument is made by another function in Qt's header takes it written out alone: 'QSqlDatabase.addDatabase('QSQLITE')' | not counted | by hand, after a look at every class; see the entry |
+| P165 | gap | A 'pathlib.Path' is refused where Qt takes a 'std::filesystem::path': 'QFile(path)', 'QDir(path)', 'QFileInfo(path)' | the classes of files | by hand; see the entry |
+| P166 | gap | Another name a class of Qt gives one of its classes by 'using', as 'QLocale.Territory' for 'QLocale.Country' | some 15 of 131 of use to a program | by hand; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
@@ -147,7 +148,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 06:12 on
+In all: 94 gaps in 15 rows, and 32 problems (at about 07:34 on
+2026-12-17
+P160 struck, 71 functions whose last arguments had to be written out; P162,
+P163 and P164 found and struck beside it, forms no count had shown, as
+'menu.addAction(text, function)', a driver that is None, and five functions
+that took an address for a number; P165 and P166 new; at about 06:12 on
 2026-12-17
 P7 struck on his word, signals that lend a function an object of Qt's own;
 P159 found and struck beside it, eighteen signals that were gone, those of a
@@ -1045,12 +1051,60 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
-- P160. Found 2026-12-17, open, older: 'QSqlDatabase.addDatabase
-  ('QSQLITE')', the first line of most programs with QtSql, is refused: the
-  name of the connection has to be handed over, for Qt's header makes it by a
-  function, 'defaultConnectionName()'. 'QSqlDatabase.database()' and
-  'contains()' to be looked at with it, and every class for the like: a
-  left-out argument is an '@overload' of its own (his rule).
+- P166. Found 2026-12-17, open, older: a class of Qt gives one of its
+  classes, or one of another, a second name by 'using', and the cute class
+  has it under the first alone: 'QLocale.Territory' (it is
+  'QLocale.Country'), the name Qt's own pages use, 'QMessageBox.Button',
+  'QHostAddress.NetworkLayerProtocol', 'QTouchEvent.TouchPoint',
+  'QTextCodec.ConversionFlags'. 131 such names by
+  `tmp/keep/eldritch/left_out/aliases.py`, the most of them C++'s own
+  ('value_type', 'const_iterator').
+- P165. Found 2026-12-17, open, older: 'QFile(Path("a"))' raises
+  DispatchException, and so do QDir, QFileInfo, QSaveFile, 'QFile.copy' and
+  the others where Qt 6 takes a 'std::filesystem::path': Python's own class
+  of a path is the like of it. A str goes everywhere.
+- P164. Found and struck 2026-12-17, by hand, older: a ritual gives or takes
+  by its address what Qt names by another name ('QFile::Permissions',
+  'QLocale::Territory'), and five functions took the address for the number
+  or handed the number over as the address. 'QFileInfo.permissions()',
+  'QFileSystemModel.permissions(index)' and 'QTimeZone.territory()' gave a
+  number that was none of theirs, another each time;
+  'QFileInfo.fileTime(...)', both forms, ended the program, three of three.
+  Every one of the 55,671 calls of a ritual in the class files was laid
+  beside its sigil (`tmp/keep/eldritch/left_out/address_given.py`,
+  `address_enum.py`): no other is so.
+- P163. Found and struck 2026-12-17, by hand, older:
+  'QSqlDatabase.addDatabase(None, "x")' ended the program, as Qt reads the
+  driver without looking: None is refused now.
+- P162. Found and struck 2026-12-17, by hand, older: a form of a function was
+  missing where the class had another form of the same name, and nothing
+  counted it: the counts here are of names, and the class file said it in its
+  docstring alone, or gave a number ("3 a template"). 'menu.addAction("Open",
+  self.open)' was refused, the most ordinary line there is, and
+  'QThreadPool.start(function)', 'QShortcut(keys, window, function)',
+  'QHostInfo.lookupHost(name, function)';
+  'QTimeZone.availableTimeZoneIds(QLocale.Country.Denmark)' took the member
+  for 58 seconds and gave the wrong zones. Written: 26 functions of 15
+  classes, on four new rituals and those that were there. How it was found,
+  and what finds the next: `tmp/keep/eldritch/left_out/every_form.py` reads
+  each of some 47,900 functions of Qt's public headers whose name a cute
+  class has, templates among them, and looks for a form with the same names
+  of arguments. 1268 had none before this; the rest of them is C++'s own way
+  to say what another form takes (a pointer and a length, 'bool *ok', a value
+  moved in), HTTP, deferred, and P120, P165. Not written, of little use: a
+  uniform of a matrix of another size than 3x3 and 4x4, whose classes
+  cutienator has not, the two of QColorTransform for colors of 16 and 32
+  bits, 'QIODevice.readLineInto' a piece of memory.
+- P160. Found and struck 2026-12-17, by hand, older: an argument Qt's header
+  fills in by a function or a name had to be written out:
+  'QSqlDatabase.addDatabase("QSQLITE")', 'model.rowCount()' of a model of
+  Qt's own, 'QDir().mkdir("a")', 'file.copy("b")', 'server.listen()'. Of 2820
+  functions with such arguments, counted in Qt's headers by
+  `tmp/keep/eldritch/left_out/exact.py`, 71 lacked a shorter call, in 37
+  class files. Each has an '@overload' for it now (his rule); an abstract
+  method has it in a function beside it, as a class of a program writes the
+  longest one alone, and what the program wrote answers
+  ('CuteMixin._callFilled').
 - P159. Found and struck 2026-12-17, by hand, older: eighteen signals Qt
   alone sends in C++ ('QPrivateSignal') had no place in their cute classes
   since 2026-12-08, as their rituals went out; the cure of 2026-12-13 reached
@@ -2288,6 +2342,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 07:34: P160, P162, P163 and P164, all by hand: 54 class files,
+  'cute/_cute_mixin.py' and three ritual files. Summoned here, one core:
+  QtCore, QtNetwork, QtScxml, four new names, none fewer. Two new test files,
+  28 tests. The suite, 257 of 257 test files pass (55 skip something),
+  15m28s; the five example checks. P165 and P166 are new. Two helpers of
+  QtWebEngineCore and QtTaskTree, '_keepForQt', are in 'CuteMixin' as well
+  now and could go out there.
 - 2026-12-17, 06:12: P7, on his word, and P159, all by hand: 'cute/
   _signal.py', 'cute/_cute_mixin.py' and four class files; no ritual is new,
   so no Summon. Two new test files, 21 tests, and one older test changed.

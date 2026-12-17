@@ -4,7 +4,9 @@ QSqlDriver binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqldriver.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqldriver.h, Qt 6.12.0. Changes made here are lost, save 'open',
+#  written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1197,6 +1199,61 @@ class QSqlDriver(QObject):
         'ritual_ZN10QSqlDriver4openERK7QStringS2_S2_S2_iS2_',
         db, user, password, host, port, connOpts,
     )
+
+  @overload(str)
+  @overload(str, str)
+  @overload(str, str, str)
+  @overload(str, str, str, str)
+  @overload(str, str, str, str, int)
+  def open(
+      self,
+      db: str,
+      user: str = '',
+      password: str = '',
+      host: str = '',
+      port: int = -1,
+      connOpts: str = '',
+  ) -> bool:
+    """
+    Calls 'open' with what stands after 'db' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    db : str
+      Passed on as it is: a QString is made of it for the call.
+
+    user : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then an empty text.
+
+    password : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then an empty text.
+
+    host : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then an empty text.
+
+    port : int
+      Passed on as it is. May be left out, as in Qt: it is then -1, for the
+      port of its own the driver takes.
+
+    connOpts : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then an empty text.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'open': Qt's
+      QSqlDriver has none of its own to run.
+    """
+    return self._callFilled(
+        QSqlDriver, 'open', db, user, password, host, port, connOpts)
 
   @overload(str)
   def subscribeToNotification(self, name: str) -> bool:

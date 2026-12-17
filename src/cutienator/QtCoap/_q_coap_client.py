@@ -4,7 +4,9 @@ QCoapClient binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCoap/qcoapclient.h, Qt 6.12.0. Changes made here are lost.
+#  QtCoap/qcoapclient.h, Qt 6.12.0. Changes made here are lost, save
+#  'discover', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -939,12 +941,15 @@ class QCoapClient(QObject):
     #  void QCoapClient::disconnect()
     self.uglySide.call('ritual_ZN11QCoapClient10disconnectEv')
 
+  @overload()
+  @overload(QtCoap.MulticastGroup)
+  @overload(QtCoap.MulticastGroup, int)
   @overload(QtCoap.MulticastGroup, int, str)
   def discover(
       self,
-      group: QtCoap.MulticastGroup,
-      port: int,
-      discoveryPath: str,
+      group: QtCoap.MulticastGroup = QtCoap.MulticastGroup.AllCoapNodesIPv4,
+      port: int = 5683,
+      discoveryPath: str = '/.well-known/core',
   ) -> Optional[QCoapResourceDiscoveryReply]:
     """
     Calls Qt's 'QCoapResourceDiscoveryReply
@@ -957,13 +962,16 @@ class QCoapClient(QObject):
     ----------
 
     group : QtCoap.MulticastGroup
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      'AllCoapNodesIPv4'.
 
     port : int
-      Passed on as it is.
+      Passed on as it is. May be left out, as in Qt: it is then 5683, Qt's
+      'QtCoap::DefaultPort'.
 
     discoveryPath : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then '/.well-known/core'.
 
     Returns
     -------
@@ -983,11 +991,12 @@ class QCoapClient(QObject):
     from . import QCoapResourceDiscoveryReply
     return QCoapResourceDiscoveryReply._cuteAt(address)
 
+  @overload(QUrl)
   @overload(QUrl, str)
   def discover(
       self,
       baseUrl: QUrl,
-      discoveryPath: str,
+      discoveryPath: str = '/.well-known/core',
   ) -> Optional[QCoapResourceDiscoveryReply]:
     """
     Calls Qt's 'QCoapResourceDiscoveryReply *QCoapClient::discover(const QUrl
@@ -1002,7 +1011,8 @@ class QCoapClient(QObject):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     discoveryPath : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then '/.well-known/core'.
 
     Returns
     -------

@@ -7,6 +7,7 @@
 //  and _plus, for QVersionNumber.const_reverse_iterator; and after them
 //  ritual_cute_version_number_iterator_at, _minus, _equal, _step and
 //  _plus, for QVersionNumber.const_iterator.
+//  Edited by hand on 2026-12-17: ritual_cute_version_number_of_list.
 #include <QtCore/qversionnumber.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qanystringview.h>
@@ -590,4 +591,12 @@ QMetaType *ritual_map_meta_type_QMap_QString_QVersionNumber() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QMap_QString_QVersionNumber() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QString, QVersionNumber>>());
+}
+
+//  QVersionNumber::QVersionNumber(const QList<int> &seg), for
+//  'QVersionNumber([6, 12, 0, 1])'; by hand on 2026-12-17 (the ledger's
+//  P162)
+extern "C" Q_DECL_EXPORT
+QVersionNumber *ritual_cute_version_number_of_list(const QList<int> *seg) {
+  return new QVersionNumber(*seg);
 }

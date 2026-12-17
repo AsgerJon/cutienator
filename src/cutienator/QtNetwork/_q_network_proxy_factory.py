@@ -4,7 +4,9 @@ QNetworkProxyFactory binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qnetworkproxy.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qnetworkproxy.h, Qt 6.12.0. Changes made here are lost, save
+#  'queryProxy', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -348,3 +350,39 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     )
     from . import QNetworkProxy
     return QList[QNetworkProxy]._cuteOwning(address)
+
+  @overload()
+  def queryProxy(
+      self,
+      query: Optional[QNetworkProxyQuery] = None,
+  ) -> QList[QNetworkProxy]:
+    """
+    Calls 'queryProxy' with 'query' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    query : Optional[QNetworkProxyQuery]
+      Passed on as a value: Qt reads the C++ QNetworkProxyQuery, which stays
+      Python's own. May be left out, as in Qt: a new 'QNetworkProxyQuery()'
+      is then passed on.
+
+    Returns
+    -------
+
+    QList[QNetworkProxy]
+      A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'queryProxy':
+      Qt's QNetworkProxyFactory has none of its own to run.
+    """
+    if query is None:
+      from . import QNetworkProxyQuery
+      query = QNetworkProxyQuery()
+    return self._callFilled(QNetworkProxyFactory, 'queryProxy', query)

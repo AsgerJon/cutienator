@@ -4,7 +4,12 @@ QStyle binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qstyle.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qstyle.h, Qt 6.12.0. Changes made here are lost, save
+#  'drawPrimitive', 'drawControl', 'drawComplexControl', 'subElementRect',
+#  'hitTestComplexControl', 'subControlRect', 'pixelMetric',
+#  'sizeFromContents', 'styleHint', 'standardPixmap', 'standardIcon',
+#  'layoutSpacing', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1504,6 +1509,49 @@ class QStyle(QObject):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
+  @overload(SubElement, QStyleOption)
+  @overload(SubElement, NoneType)
+  def subElementRect(
+      self,
+      subElement: SubElement,
+      option: Optional[QStyleOption],
+      widget: Optional[QWidget] = None,
+  ) -> QRect:
+    """
+    Calls 'subElementRect' with 'widget' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    subElement : SubElement
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'subElementRect': Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'subElementRect', subElement, option, widget)
+
   @overload(ComplexControl, QStyleOptionComplex, QPoint, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, QPoint, NoneType)
   @overload(ComplexControl, NoneType, QPoint, QWidget)
@@ -1575,6 +1623,56 @@ class QStyle(QObject):
         self._addressOf(widget),
     ))
 
+  @overload(ComplexControl, QStyleOptionComplex, QPoint)
+  @overload(ComplexControl, NoneType, QPoint)
+  def hitTestComplexControl(
+      self,
+      cc: ComplexControl,
+      opt: Optional[QStyleOptionComplex],
+      pt: QPoint,
+      widget: Optional[QWidget] = None,
+  ) -> SubControl:
+    """
+    Calls 'hitTestComplexControl' with 'widget' left out, as Qt's header lets
+    a program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    cc : ComplexControl
+      Passed on as its number.
+
+    opt : Optional[QStyleOptionComplex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    pt : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    SubControl
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'SubControl(number)'
+      gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'hitTestComplexControl': Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'hitTestComplexControl', cc, opt, pt, widget)
+
   @overload(ComplexControl, QStyleOptionComplex, SubControl, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, SubControl, NoneType)
   @overload(ComplexControl, NoneType, SubControl, QWidget)
@@ -1644,6 +1742,52 @@ class QStyle(QObject):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
+  @overload(ComplexControl, QStyleOptionComplex, SubControl)
+  @overload(ComplexControl, NoneType, SubControl)
+  def subControlRect(
+      self,
+      cc: ComplexControl,
+      opt: Optional[QStyleOptionComplex],
+      sc: SubControl,
+      widget: Optional[QWidget] = None,
+  ) -> QRect:
+    """
+    Calls 'subControlRect' with 'widget' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    cc : ComplexControl
+      Passed on as its number.
+
+    opt : Optional[QStyleOptionComplex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sc : SubControl
+      Passed on as its number.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'subControlRect': Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(QStyle, 'subControlRect', cc, opt, sc, widget)
+
   @overload(PixelMetric, QStyleOption, QWidget)
   @overload(PixelMetric, QStyleOption, NoneType)
   @overload(PixelMetric, NoneType, QWidget)
@@ -1699,6 +1843,43 @@ class QStyle(QObject):
         '7QWidget',
         metric.value, self._addressOf(option), self._addressOf(widget),
     )
+
+  @overload(PixelMetric)
+  @overload(PixelMetric, QStyleOption)
+  @overload(PixelMetric, NoneType)
+  def pixelMetric(
+      self,
+      metric: PixelMetric,
+      option: Optional[QStyleOption] = None,
+      widget: Optional[QWidget] = None,
+  ) -> int:
+    """
+    Calls 'pixelMetric' with 'option' and 'widget' left out, as Qt's header
+    lets a program do. In a class of a program it calls what the class wrote:
+    a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    metric : PixelMetric
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'pixelMetric':
+      Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(QStyle, 'pixelMetric', metric, option, widget)
 
   @overload(ContentsType, QStyleOption, QSize, QWidget)
   @overload(ContentsType, QStyleOption, QSize, NoneType)
@@ -1769,6 +1950,53 @@ class QStyle(QObject):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
+  @overload(ContentsType, QStyleOption, QSize)
+  @overload(ContentsType, NoneType, QSize)
+  def sizeFromContents(
+      self,
+      ct: ContentsType,
+      opt: Optional[QStyleOption],
+      contentsSize: QSize,
+      w: Optional[QWidget] = None,
+  ) -> QSize:
+    """
+    Calls 'sizeFromContents' with 'w' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    ct : ContentsType
+      Passed on as its number.
+
+    opt : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    contentsSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'sizeFromContents': Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'sizeFromContents', ct, opt, contentsSize, w)
+
   @overload(StyleHint, QStyleOption, QWidget, QStyleHintReturn)
   @overload(StyleHint, QStyleOption, QWidget, NoneType)
   @overload(StyleHint, QStyleOption, NoneType, QStyleHintReturn)
@@ -1835,6 +2063,53 @@ class QStyle(QObject):
         self._addressOf(returnData),
     )
 
+  @overload(StyleHint)
+  @overload(StyleHint, QStyleOption)
+  @overload(StyleHint, NoneType)
+  @overload(StyleHint, QStyleOption, QWidget)
+  @overload(StyleHint, QStyleOption, NoneType)
+  @overload(StyleHint, NoneType, QWidget)
+  @overload(StyleHint, NoneType, NoneType)
+  def styleHint(
+      self,
+      stylehint: StyleHint,
+      opt: Optional[QStyleOption] = None,
+      widget: Optional[QWidget] = None,
+      returnData: Optional[QStyleHintReturn] = None,
+  ) -> int:
+    """
+    Calls 'styleHint' with what stands after 'stylehint' left out, as Qt's
+    header lets a program do. In a class of a program it calls what the class
+    wrote: a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    stylehint : StyleHint
+      Passed on as its number.
+
+    opt : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    returnData : Optional[QStyleHintReturn]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'styleHint':
+      Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'styleHint', stylehint, opt, widget, returnData)
+
   @overload(StandardPixmap, QStyleOption, QWidget)
   @overload(StandardPixmap, QStyleOption, NoneType)
   @overload(StandardPixmap, NoneType, QWidget)
@@ -1899,6 +2174,50 @@ class QStyle(QObject):
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
+  @overload(StandardPixmap)
+  @overload(StandardPixmap, QStyleOption)
+  @overload(StandardPixmap, NoneType)
+  def standardPixmap(
+      self,
+      standardPixmap: StandardPixmap,
+      opt: Optional[QStyleOption] = None,
+      widget: Optional[QWidget] = None,
+  ) -> QPixmap:
+    """
+    Calls 'standardPixmap' with 'opt' and 'widget' left out, as Qt's header
+    lets a program do. In a class of a program it calls what the class wrote:
+    a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    standardPixmap : StandardPixmap
+      Passed on as its number.
+
+    opt : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QPixmap
+      A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'standardPixmap': Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'standardPixmap', standardPixmap, opt, widget)
+
   @overload(StandardPixmap, QStyleOption, QWidget)
   @overload(StandardPixmap, QStyleOption, NoneType)
   @overload(StandardPixmap, NoneType, QWidget)
@@ -1961,6 +2280,50 @@ class QStyle(QObject):
         standardIcon.value, self._addressOf(option), self._addressOf(widget),
     )
     return QIcon._cuteOwning(address)
+
+  @overload(StandardPixmap)
+  @overload(StandardPixmap, QStyleOption)
+  @overload(StandardPixmap, NoneType)
+  def standardIcon(
+      self,
+      standardIcon: StandardPixmap,
+      option: Optional[QStyleOption] = None,
+      widget: Optional[QWidget] = None,
+  ) -> QIcon:
+    """
+    Calls 'standardIcon' with 'option' and 'widget' left out, as Qt's header
+    lets a program do. In a class of a program it calls what the class wrote:
+    a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    standardIcon : StandardPixmap
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QIcon
+      A new cute QIcon around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'standardIcon':
+      Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'standardIcon', standardIcon, option, widget)
 
   @overload(QIcon.Mode, QPixmap, QStyleOption)
   @overload(QIcon.Mode, QPixmap, NoneType)
@@ -2102,6 +2465,59 @@ class QStyle(QObject):
         control1.value, control2.value, orientation.value,
         self._addressOf(option), self._addressOf(widget),
     )
+
+  @overload(QSizePolicy.ControlType, QSizePolicy.ControlType, Qt.Orientation)
+  @overload(
+      QSizePolicy.ControlType, QSizePolicy.ControlType, Qt.Orientation,
+      QStyleOption,
+  )
+  @overload(
+      QSizePolicy.ControlType, QSizePolicy.ControlType, Qt.Orientation,
+      NoneType,
+  )
+  def layoutSpacing(
+      self,
+      control1: QSizePolicy.ControlType,
+      control2: QSizePolicy.ControlType,
+      orientation: Qt.Orientation,
+      option: Optional[QStyleOption] = None,
+      widget: Optional[QWidget] = None,
+  ) -> int:
+    """
+    Calls 'layoutSpacing' with 'option' and 'widget' left out, as Qt's header
+    lets a program do. In a class of a program it calls what the class wrote:
+    a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    control1 : QSizePolicy.ControlType
+      Passed on as its number.
+
+    control2 : QSizePolicy.ControlType
+      Passed on as its number.
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'layoutSpacing': Qt's QStyle has none of its own to run.
+    """
+    return self._callFilled(
+        QStyle, 'layoutSpacing', control1, control2, orientation, option,
+        widget)
 
   @overload(
       QSizePolicy.ControlTypes, QSizePolicy.ControlTypes, Qt.Orientation,
@@ -2519,6 +2935,49 @@ class QStyle(QObject):
         self._addressOf(w),
     )
 
+  @overload(PrimitiveElement, QStyleOption, QPainter)
+  @overload(PrimitiveElement, QStyleOption, NoneType)
+  @overload(PrimitiveElement, NoneType, QPainter)
+  @overload(PrimitiveElement, NoneType, NoneType)
+  def drawPrimitive(
+      self,
+      pe: PrimitiveElement,
+      opt: Optional[QStyleOption],
+      p: Optional[QPainter],
+      w: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Calls 'drawPrimitive' with 'w' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    pe : PrimitiveElement
+      Passed on as its number.
+
+    opt : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'drawPrimitive': Qt's QStyle has none of its own to run.
+    """
+    self._callFilled(QStyle, 'drawPrimitive', pe, opt, p, w)
+
   @overload(ControlElement, QStyleOption, QPainter, QWidget)
   @overload(ControlElement, QStyleOption, QPainter, NoneType)
   @overload(ControlElement, QStyleOption, NoneType, QWidget)
@@ -2584,6 +3043,49 @@ class QStyle(QObject):
         element.value, self._addressOf(opt), self._addressOf(p),
         self._addressOf(w),
     )
+
+  @overload(ControlElement, QStyleOption, QPainter)
+  @overload(ControlElement, QStyleOption, NoneType)
+  @overload(ControlElement, NoneType, QPainter)
+  @overload(ControlElement, NoneType, NoneType)
+  def drawControl(
+      self,
+      element: ControlElement,
+      opt: Optional[QStyleOption],
+      p: Optional[QPainter],
+      w: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Calls 'drawControl' with 'w' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    element : ControlElement
+      Passed on as its number.
+
+    opt : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'drawControl':
+      Qt's QStyle has none of its own to run.
+    """
+    self._callFilled(QStyle, 'drawControl', element, opt, p, w)
 
   @overload(ComplexControl, QStyleOptionComplex, QPainter, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, QPainter, NoneType)
@@ -2651,3 +3153,46 @@ class QStyle(QObject):
         cc.value, self._addressOf(opt), self._addressOf(p),
         self._addressOf(widget),
     )
+
+  @overload(ComplexControl, QStyleOptionComplex, QPainter)
+  @overload(ComplexControl, QStyleOptionComplex, NoneType)
+  @overload(ComplexControl, NoneType, QPainter)
+  @overload(ComplexControl, NoneType, NoneType)
+  def drawComplexControl(
+      self,
+      cc: ComplexControl,
+      opt: Optional[QStyleOptionComplex],
+      p: Optional[QPainter],
+      widget: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Calls 'drawComplexControl' with 'widget' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    cc : ComplexControl
+      Passed on as its number.
+
+    opt : Optional[QStyleOptionComplex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'drawComplexControl': Qt's QStyle has none of its own to run.
+    """
+    self._callFilled(QStyle, 'drawComplexControl', cc, opt, p, widget)

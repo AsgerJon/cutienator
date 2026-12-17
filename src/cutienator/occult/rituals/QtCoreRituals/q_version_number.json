@@ -127,6 +127,7 @@
     ],
     "ritual_cute_version_number_iterator_plus": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_cute_version_number_of_list": ["address", "address"]
   }
 }

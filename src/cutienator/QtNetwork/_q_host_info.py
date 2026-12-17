@@ -4,9 +4,13 @@ QHostInfo binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhostinfo.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhostinfo.h, Qt 6.12.0. Changes made here are lost, save
+#  'lookupHost', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -138,6 +142,77 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QHostInfo10lookupHostERK7QStringPK7QObjectPKc',
         name, CuteMixin._addressOf(receiver), CuteMixin._bytesOf(member),
     )
+
+  @staticmethod
+  @overload(str, Callable)
+  def lookupHost(name: str, functor: Callable) -> int:
+    """
+    Looks up a host and has a function called with what was found, as Qt's
+    template 'int QHostInfo::lookupHost(const QString &name, Functor
+    functor)' does. Written by hand, as Qt's own line: the form taking an
+    object, with none; see there.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#lookupHost-2
+    """
+    return QHostInfo.lookupHost(name, None, functor)
+
+  @staticmethod
+  @overload(str, QObject, Callable)
+  @overload(str, NoneType, Callable)
+  def lookupHost(
+      name: str,
+      context: Optional[QObject],
+      functor: Callable,
+  ) -> int:
+    """
+    Looks up a host and has a function called with what was found in the
+    context of an object, as Qt's template 'int QHostInfo::lookupHost(const
+    QString &name, const QObject *context, Functor functor)' does. Written by
+    hand: a ritual written by hand runs Qt's template with a functor of C++
+    that calls the function of Python.
+
+    Qt calls the function once, from a loop of events: in the thread of the
+    object, and not at all where Qt has removed the object by then; without
+    an object, in the thread this is called in. Python holds the function
+    until Qt lets go of it. What it raises is raised where Python was, by
+    'Rituals.keepException'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#lookupHost-1
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the host, or its address as a text.
+
+    context : Optional[QObject]
+      The object the function goes with, or None.
+
+    functor : Callable
+      The function, called with a QHostInfo of Python's own, or with nothing
+      where it takes nothing.
+
+    Returns
+    -------
+
+    int
+      The number of the search, which 'abortHostLookup' takes.
+    """
+    from ..cute import Signal
+    count = Signal._countTaken(functor, 1)
+
+    def found(address: int) -> None:
+      """Hands the function a copy of what Qt found."""
+      copy = Rituals.callFrom(
+          'QtNetwork', 'ritual_ZN9QHostInfoC1ERKS_', address)
+      info = QHostInfo._cuteOwning(copy)
+      functor(*(info,)[:count])
+
+    return CuteMixin._keepForQt(
+        found, None, (None, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtNetwork', 'ritual_cute_host_info_lookup', name,
+            CuteMixin._lentAddressOf(context), call, drop, key))
 
   @staticmethod
   @overload(int)

@@ -8,6 +8,7 @@ QGeoPositionInfoSource binding of the Qt C++
 #  lost, save 'bindablePreferredPositioningMethods',
 #  'bindableUpdateInterval', written by hand on 2026-12-04, and
 #  'createDefaultSource', 'createSource', written by hand on 2026-12-16, and
+#  'requestUpdate', 'lastKnownPosition', written by hand on 2026-12-17, and
 #  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -582,6 +583,41 @@ class QGeoPositionInfoSource(QObject):
     from . import QGeoPositionInfo
     return QGeoPositionInfo._cuteOwning(address)
 
+  @overload()
+  def lastKnownPosition(
+      self,
+      fromSatellitePositioningMethodsOnly: bool = False,
+  ) -> QGeoPositionInfo:
+    """
+    Calls 'lastKnownPosition' with 'fromSatellitePositioningMethodsOnly' left
+    out, as Qt's header lets a program do. In a class of a program it calls
+    what the class wrote: a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    fromSatellitePositioningMethodsOnly : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Returns
+    -------
+
+    QGeoPositionInfo
+      A new cute QGeoPositionInfo around the copy Qt gave back. Python owns
+      it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'lastKnownPosition': Qt's QGeoPositionInfoSource has none of its own to
+      run.
+    """
+    return self._callFilled(
+        QGeoPositionInfoSource, 'lastKnownPosition',
+        fromSatellitePositioningMethodsOnly)
+
   @AbstractCute
   def supportedPositioningMethods(self) -> PositioningMethods:
     """
@@ -969,6 +1005,29 @@ class QGeoPositionInfoSource(QObject):
     self.uglySide.call(
         'ritual_ZN22QGeoPositionInfoSource13requestUpdateEi', timeout,
     )
+
+  @overload()
+  def requestUpdate(self, timeout: int = 0) -> None:
+    """
+    Calls 'requestUpdate' with 'timeout' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    timeout : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'requestUpdate': Qt's QGeoPositionInfoSource has none of its own to
+      run.
+    """
+    self._callFilled(QGeoPositionInfoSource, 'requestUpdate', timeout)
 
   @overload(QGeoPositionInfo)
   def positionUpdated(self, update: QGeoPositionInfo) -> None:

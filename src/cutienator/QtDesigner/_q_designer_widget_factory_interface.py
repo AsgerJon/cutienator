@@ -4,7 +4,9 @@ QDesignerWidgetFactoryInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractwidgetfactory.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractwidgetfactory.h, Qt 6.12.0. Changes made here are lost,
+#  save 'createWidget', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -449,6 +451,44 @@ class QDesignerWidgetFactoryInterface(QObject):
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
+
+  @overload(str)
+  def createWidget(
+      self,
+      name: str,
+      parentWidget: Optional[QWidget] = None,
+  ) -> Optional[QWidget]:
+    """
+    Calls 'createWidget' with 'parentWidget' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    parentWidget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QWidget]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'createWidget':
+      Qt's QDesignerWidgetFactoryInterface has none of its own to run.
+    """
+    return self._callFilled(
+        QDesignerWidgetFactoryInterface, 'createWidget', name, parentWidget)
 
   @overload(QWidget, QLayout, int)
   @overload(QWidget, NoneType, int)

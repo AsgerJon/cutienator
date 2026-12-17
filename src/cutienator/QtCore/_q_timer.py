@@ -3,12 +3,13 @@ QTimer binding of the Qt C++
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtimer.h, Qt 6.12.0. Changes made here are lost, save
-#  'callOnTimeout', 'singleShot', 'timeout', written by hand on 2026-12-03
-#  (and 2026-12-08) and kept by hand, and 'bindableActive',
-#  'bindableInterval', 'bindableSingleShot', 'bindableTimerType', written by
-#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Written by dev_tooling.ClassGenerator from the records of QtCore/qtimer.h,
+#  Qt 6.12.0. Changes made here are lost, save 'callOnTimeout', 'singleShot',
+#  'timeout', written by hand on 2026-12-03 (and 2026-12-08) and kept by
+#  hand, and 'bindableActive', 'bindableInterval', 'bindableSingleShot',
+#  'bindableTimerType', written by hand on 2026-12-04, and 'callOnTimeout',
+#  written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -16,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, Signal, WAIT
+from ..cute import CuteJoin, CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QObject
 
@@ -655,6 +656,47 @@ class QTimer(QObject):
     from . import QBindable
     return QBindable(self, 'timerType')
 
+  @overload(QObject, Callable)
+  @overload(QObject, Callable, Qt.ConnectionType)
+  @overload(QObject, Callable, CuteJoin)
+  def callOnTimeout(
+      self,
+      context: QObject,
+      slot: Callable,
+      connectionType: Any = Qt.ConnectionType.AutoConnection,
+  ) -> Any:
+    """
+    Connects a function to 'timeout' in the context of an object, as Qt's
+    'QMetaObject::Connection QTimer::callOnTimeout(const QObject *context,
+    Functor slot, Qt::ConnectionType connectionType)' does. Written by hand,
+    as the one of QChronoTimer; see 'CuteMixin._connectIn'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#callOnTimeout-1
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object the connection goes with: Qt calls the function in its
+      thread, and no more once it has removed it.
+
+    slot : Callable
+      The function, called at each timeout.
+
+    connectionType : Union[Qt.ConnectionType, CuteJoin]
+      How Qt calls the function. May be left out, as in Qt: it is then
+      Qt.ConnectionType.AutoConnection.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      The connection Qt made.
+    """
+    return self._connectIn(self.timeout, context, slot, connectionType)
+
+  @overload(object)
+  @overload(object, object)
   def callOnTimeout(self, slot: Any, type_: Any = None) -> Any:
     """
     Connects a function to 'timeout', as Qt's template 'QMetaObject::

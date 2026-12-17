@@ -325,6 +325,49 @@ class QImageIOPlugin(QObject):
       handler._holdDevice(device)
     return handler
 
+  @overload(QIODevice)
+  @overload(NoneType)
+  def create(
+      self,
+      device: Optional[QIODevice],
+      format: Optional[QByteArray] = None,
+  ) -> Optional[QImageIOHandler]:
+    """
+    Calls 'create' with 'format' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    device : Optional[QIODevice]
+      Passed on as the address of its C++ object, which the handler goes on
+      reading: it stays Python's own, and the handler holds it until it is
+      handed another one, or goes. None is passed on as no object.
+
+    format : Optional[QByteArray]
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+
+    Returns
+    -------
+
+    Optional[QImageIOHandler]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'create': Qt's
+      QImageIOPlugin has none of its own to run.
+    """
+    if format is None:
+      from ..QtCore import QByteArray
+      format = QByteArray()
+    return self._callFilled(QImageIOPlugin, 'create', device, format)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

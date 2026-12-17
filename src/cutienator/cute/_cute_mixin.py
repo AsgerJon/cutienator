@@ -377,6 +377,260 @@ class CuteMixin(BaseObject):
       raise IndexError(
           infoSpec % (type(self).__name__, size, count, place))
 
+  def _callFilled(self, owner: type, name: str, *args) -> Any:
+    """
+    Calls an abstract method of Qt for its shorter form, the one that
+    takes what Qt's header fills in as left out: 'model.rowCount()' is
+    'model.rowCount(QModelIndex())'.
+
+    The object is asked by the name, so what a class of a program wrote
+    answers, as it does Qt. A class that wrote it as a plain function
+    hides the shorter form: 'super().rowCount()' alone leads here then,
+    and asking the object again would lead back without an end. There is
+    nothing of Qt's to run in that case, as the longest form of the
+    class declaring the method says.
+
+    Parameters
+    ----------
+
+    owner : type
+      The cute class that declares the method.
+
+    name : str
+      The name of the method.
+
+    args : Any
+      Every argument, Qt's own values in the place of those left out.
+
+    Returns
+    -------
+
+    Any
+      What the method gives.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Reached by 'super()' from a class of a program that wrote the
+      method.
+    """
+    for cls in type(self).__mro__:
+      if name not in cls.__dict__:
+        continue
+      if isinstance(cls.__dict__[name], Dispatcher):
+        return getattr(self, name)(*args)
+      break
+    return getattr(owner, name)(self, *args)
+
+  @staticmethod
+  def _connectIn(
+      signal: Any,
+      context: Any,
+      slot: Any,
+      type_: Any = None,
+  ) -> Any:
+    """
+    Connects a function to the signal of an object in the context of
+    another one, as Qt's templates taking a 'const QObject *context' do:
+    Qt calls the function in the thread of the context, and ends the
+    connection when it removes the context or the sender. The rest is as
+    'signal.connect(slot, type_)' has it, whose steps these are.
+
+    A function of the class of the context, read through the class as
+    C++ writes '&Receiver::slot', is called on the context: with
+    'Receiver.slot' it is 'receiver.slot'.
+
+    Parameters
+    ----------
+
+    signal : Signal
+      The signal read through its object, as 'button.clicked'.
+
+    context : QObject
+      The object the connection goes with.
+
+    slot : Callable
+      The function. Python holds it as 'connect' does.
+
+    type_ : Union[Qt.ConnectionType, CuteJoin]
+      How Qt calls the function; Qt.ConnectionType.AutoConnection when
+      left out.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      The connection Qt made, of the first form connected now; an empty
+      one, false, when 'UniqueConnection' found the function connected
+      to every form already, as Qt gives.
+
+    Raises
+    ------
+
+    TypeException
+      'type_' is a join of members of another class, or by '&' or '^';
+      see 'Signal._readConnectionType'. Nothing is connected then.
+
+    ValueError
+      'type_' joins two ways of calling. Nothing is connected then.
+
+    RuntimeError
+      Qt refused the connection. Nothing is connected then.
+    """
+    from ..QtCore import QObject, Qt
+    if type_ is None:
+      type_ = Qt.ConnectionType.AutoConnection
+    name = getattr(slot, '__name__', None)
+    if isinstance(name, str) and getattr(
+        type(context), name, None) is slot:
+      slot = getattr(context, name)
+    sender = signal._getTiedObject()
+    signal._readConnectionType(type_)
+    methods = signal._chooseMethods(
+        signal._findMethods(sender), slot, sender)
+    made = []  # type: List[Any]
+    try:
+      for method in methods:
+        made.append(
+            signal._connectMethod(sender, method, slot, context, type_))
+    except BaseException:
+      #  A form refused after another was connected: none stays.
+      for connection in made:
+        QObject.disconnect(connection)
+      raise
+    #  With 'UniqueConnection', a form connected already gives an empty
+    #  connection: the one of a form connected now is given.
+    for connection in made:
+      if connection:
+        return connection
+    return made[0]
+
+  @staticmethod
+  def _keepForQt(
+      function: Callable,
+      failing: Any,
+      shape: Tuple[Any, ...],
+      run: Callable,
+  ) -> Any:
+    """
+    Hands Qt a function of Python to keep, through a ritual written by
+    hand that 'run' calls, and gives what 'run' gives.
+
+    'run' is called with three numbers, which it hands its ritual: the
+    address of a function of C that calls 'function', the address of one
+    that lets go of it, and a key. The ritual puts them into a functor of
+    C++, which Qt keeps and copies as it sees fit. Qt calling a copy calls
+    'function' with what the functor hands over after the key. When the
+    last copy goes, 'function' is let go: Python holds it exactly as long
+    as Qt may call it. What it raises is kept by 'Rituals.keepException',
+    which raises it where Python was, and Qt is told 'failing'. While an
+    exception is kept that is still to be raised, 'function' is not
+    called, and Qt is told 'failing' at once.
+
+    Parameters
+    ----------
+
+    function : Callable
+      What Qt is to call, with the numbers and addresses the functor
+      hands over, which it turns into what the function of the program
+      takes.
+
+    failing : Any
+      What Qt is told where the function raised: False, or None for a
+      functor giving nothing.
+
+    shape : Tuple[Any, ...]
+      The types of C of the function, as ctypes names them: what it gives,
+      None for nothing, then what the functor hands it after the key.
+
+    run : Callable
+      Calls the ritual with the three numbers.
+
+    Raises
+    ------
+
+    NotImplementedError
+      This machine has no such ritual. Nothing is kept then.
+    """
+    import itertools
+    state = globals().get('__kept_for_qt__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  each function by its key, with what Qt is told where it raises;
+      #  the function of Python every functor calls; the function of C
+      #  every functor lets go by; a function of C around the first for
+      #  each shape; and the next key.
+      waiting = dict()
+
+      def call(key: int, *handed: Any) -> Any:
+        """Calls the function kept under a key, for Qt."""
+        kept, told = waiting[key]
+        if Rituals.hasKeptException():
+          return told
+        try:
+          return kept(*handed)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+          return told
+
+      def drop(key: int) -> None:
+        """Lets go of the function kept under a key, for Qt."""
+        waiting.pop(key, None)
+
+      state = (
+          waiting, call, ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          dict(), itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__kept_for_qt__', state)
+    waiting, call, drop, shapes, keys = state
+    if shape not in shapes:
+      shapes.setdefault(shape, ctypes.CFUNCTYPE(
+          shape[0], ctypes.c_void_p, *shape[1:])(call))
+    key = next(keys)
+    waiting[key] = (function, failing)
+    try:
+      return run(
+          ctypes.cast(shapes[shape], ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it. Such a
+      #  ritual calls no function of Python while it runs, so nothing else
+      #  raises this. Anything else raised once the ritual ran leaves the
+      #  function kept: Qt holds the functor.
+      waiting.pop(key, None)
+      raise
+
+  @staticmethod
+  def _takeNumber(address: int, shape: Any, part: str, drop: str) -> int:
+    """
+    Gives the number a ritual left in memory of C++ made for Python, and
+    has the memory removed: what Qt names by another name, as the
+    'QFile::Permissions' of 'QFileInfo::permissions', comes by its
+    address and not as the number it is.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the number is, as the ritual gave it.
+
+    shape : Any
+      The type of C it has, as 'ctypes.c_int'.
+
+    part : str
+      The part of Qt whose ritual removes it.
+
+    drop : str
+      The name of that ritual.
+    """
+    try:
+      return shape.from_address(address).value
+    finally:
+      Rituals.callFrom(part, drop, address)
+
   @staticmethod
   def _madeMemoryOf(creationCall: Callable) -> Tuple[Any, ...]:
     """

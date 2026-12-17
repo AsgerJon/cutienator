@@ -5,8 +5,8 @@ QHostAddress binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost, save
-#  'parseSubnet', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'parseSubnet', written by hand on 2026-12-06, and 'isInSubnet', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -69,9 +69,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHostAddress &QHostAddress::operator=(SpecialAddress address)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'bool QHostAddress::isInSubnet(const std::pair<QHostAddress, int>
-    &subnet) const': names 'std::pair<QHostAddress, int>', which has no cute
-    class yet.
   - Qt's 'bool operator==(QHostAddress::SpecialAddress lhs, const
     QHostAddress &rhs)': takes in Python what 'bool
     QHostAddress::operator==(SpecialAddress address) const' takes.
@@ -319,6 +316,28 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QHostAddress10isInSubnetERKS_i',
         self._valueOf(subnet), netmask,
     )
+
+  @overload(tuple)
+  def isInSubnet(self, subnet: Tuple[QHostAddress, int]) -> bool:
+    """
+    Says whether the address is in a subnet, as Qt's 'bool
+    QHostAddress::isInSubnet(const std::pair<QHostAddress, int> &subnet)
+    const': a std::pair is a tuple here, and 'parseSubnet' gives one:
+    'address.isInSubnet(QHostAddress.parseSubnet("10.0.0.0/8"))'. Written by
+    hand, as Qt's own line.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#isInSubnet-1
+
+    Parameters
+    ----------
+
+    subnet : Tuple[QHostAddress, int]
+      The address of the subnet and the number of its bits.
+    """
+    #  bool QHostAddress::isInSubnet(const std::pair<QHostAddress, int>
+    #      &subnet) const
+    address, netmask = subnet
+    return QHostAddress.isInSubnet(self, address, netmask)
 
   def isLoopback(self) -> bool:
     """

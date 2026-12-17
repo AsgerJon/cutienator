@@ -8,7 +8,8 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  save 'simplifySelection', '__virtual_functions__' (with
 #  'simplifySelection'), '__virtual_left_out__' (without it), written by hand
 #  on 2026-12-12, and 'setContents', written by hand on 2026-12-15, and
-#  'findFormWindow', written by hand on 2026-12-16, and kept by hand; see
+#  'findFormWindow', written by hand on 2026-12-16, and 'clearSelection',
+#  'selectWidget', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1661,6 +1662,39 @@ class QDesignerFormWindowInterface(QWidget):
         self._lentAddressOf(dev), self._addressOf(errorMessage),
     )
 
+  @overload(QIODevice)
+  @overload(NoneType)
+  def setContents(
+      self,
+      dev: Optional[QIODevice],
+      errorMessage: Optional[QString] = None,
+  ) -> bool:
+    """
+    Calls 'setContents' with 'errorMessage' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    dev : Optional[QIODevice]
+      Passed on as the address of its C++ object, which Qt reads for the call
+      alone: it stays Python's own. None is passed on as no object.
+
+    errorMessage : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'setContents':
+      Qt's QDesignerFormWindowInterface has none of its own to run.
+    """
+    return self._callFilled(
+        QDesignerFormWindowInterface, 'setContents', dev, errorMessage)
+
   @overload(str)
   @AbstractCute
   def setContents(self, contents: str) -> bool:
@@ -2916,6 +2950,31 @@ class QDesignerFormWindowInterface(QWidget):
         changePropertyDisplay,
     )
 
+  @overload()
+  def clearSelection(self, changePropertyDisplay: bool = True) -> None:
+    """
+    Calls 'clearSelection' with 'changePropertyDisplay' left out, as Qt's
+    header lets a program do. In a class of a program it calls what the class
+    wrote: a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    changePropertyDisplay : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'clearSelection': Qt's QDesignerFormWindowInterface has none of its own
+      to run.
+    """
+    self._callFilled(
+        QDesignerFormWindowInterface, 'clearSelection',
+        changePropertyDisplay)
+
   @overload(QWidget, bool)
   @overload(NoneType, bool)
   @AbstractCute
@@ -2961,6 +3020,33 @@ class QDesignerFormWindowInterface(QWidget):
         'ritual_ZN28QDesignerFormWindowInterface12selectWidgetEP7QWidgetb',
         self._addressOf(w), select,
     )
+
+  @overload(QWidget)
+  @overload(NoneType)
+  def selectWidget(self, w: Optional[QWidget], select: bool = True) -> None:
+    """
+    Calls 'selectWidget' with 'select' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    select : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'selectWidget':
+      Qt's QDesignerFormWindowInterface has none of its own to run.
+    """
+    self._callFilled(QDesignerFormWindowInterface, 'selectWidget', w, select)
 
   @AbstractCute
   def editWidgets(self) -> None:

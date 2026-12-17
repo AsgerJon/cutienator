@@ -7,24 +7,26 @@ QWidget binding of the Qt C++
 #  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'setParent', 'render', written by hand on 2026-12-12, and
 #  '__virtual_turns__', '_paintToTheEnd', written by hand on 2026-12-15, and
-#  'setTabOrder', written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setTabOrder', written by hand on 2026-12-16, and 'addAction',
+#  '_triggering', 'setTabOrder', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, WAIT
+from ..cute import CuteJoin, CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtGui import QPaintDevice, QPalette
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Any, List, Optional, Tuple
 
   from ..QtCore import QByteArray, QEvent, QLocale, QMargins, QMetaObject
   from ..QtCore import QPoint, QPointF, QRect, QSize, QVariant
@@ -177,8 +179,6 @@ class QWidget(QObject, QPaintDevice):
     one of Qt's own inner workings.
   - Qt's 'QWidget::~QWidget()': the destructor: Python never removes a C++
     QWidget.
-  - Qt's 'void QWidget::setTabOrder(std::initializer_list<QWidget *>
-    widgets)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -298,6 +298,38 @@ class QWidget(QObject, QPaintDevice):
         'QtWidgets', 'ritual_ZN7QWidget11setTabOrderEPS_S0_',
         CuteMixin._lentAddressOf(first), CuteMixin._lentAddressOf(second),
     )
+
+  @staticmethod
+  @overload(list)
+  def setTabOrder(widgets: List[QWidget]) -> None:
+    """
+    Has the Tab key go through a list of widgets in its order, as Qt's 'void
+    QWidget::setTabOrder(std::initializer_list<QWidget *> widgets)' does:
+    'QWidget.setTabOrder([name, street, town])'. Written by hand, as Qt's own
+    lines: each two after another are handed to the form taking two.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#setTabOrder-1
+
+    Parameters
+    ----------
+
+    widgets : List[QWidget]
+      The widgets.
+
+    Raises
+    ------
+
+    TypeException
+      The list holds something else. Nothing is changed then.
+    """
+    #  inline void QWidget::setTabOrder(std::initializer_list<QWidget *>
+    #      widgets)
+    from worktoy.waitaminute import TypeException
+    for index, widget in enumerate(widgets):
+      if not isinstance(widget, QWidget):
+        raise TypeException('widgets[%d]' % index, widget, QWidget)
+    for first, second in zip(widgets, widgets[1:]):
+      QWidget.setTabOrder(first, second)
 
   @staticmethod
   def mouseGrabber() -> Optional[QWidget]:
@@ -5500,6 +5532,204 @@ class QWidget(QObject, QPaintDevice):
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @overload(str, Callable)
+  @overload(str, QObject, Callable)
+  @overload(str, QObject, Callable, Qt.ConnectionType)
+  @overload(str, QObject, Callable, CuteJoin)
+  def addAction(self, text: str, *args: Any) -> Optional[QAction]:
+    """
+    Adds an action and has its signal 'triggered' call a function, as Qt's
+    template 'QAction *QWidget::addAction(text, Args &&...args)' does:
+    'window.addAction(text, function)', also with a QObject in front of the
+    function; see '_triggering'. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#addAction
+
+    Parameters
+    ----------
+
+    text : str
+      The text of the action.
+
+    args : Any
+      The function; or an object the connection goes with, the function and,
+      if wanted, how Qt calls it.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The new action.
+    """
+    action = QWidget.addAction(self, text)
+    return self._triggering(action, *args)
+
+  @overload(QIcon, str, Callable)
+  @overload(QIcon, str, QObject, Callable)
+  @overload(QIcon, str, QObject, Callable, Qt.ConnectionType)
+  @overload(QIcon, str, QObject, Callable, CuteJoin)
+  def addAction(
+      self,
+      icon: QIcon,
+      text: str,
+      *args: Any,
+  ) -> Optional[QAction]:
+    """
+    Adds an action and has its signal 'triggered' call a function, as Qt's
+    template 'QAction *QWidget::addAction(icon, text, Args &&...args)' does:
+    'window.addAction(icon, text, function)', also with a QObject in front of
+    the function; see '_triggering'. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#addAction
+
+    Parameters
+    ----------
+
+    icon : QIcon
+      The picture of the action.
+
+    text : str
+      The text of the action.
+
+    args : Any
+      The function; or an object the connection goes with, the function and,
+      if wanted, how Qt calls it.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The new action.
+    """
+    action = QWidget.addAction(self, icon, text)
+    return self._triggering(action, *args)
+
+  @overload(str, QKeySequence, Callable)
+  @overload(str, QKeySequence, QObject, Callable)
+  @overload(str, QKeySequence, QObject, Callable, Qt.ConnectionType)
+  @overload(str, QKeySequence, QObject, Callable, CuteJoin)
+  def addAction(
+      self,
+      text: str,
+      shortcut: QKeySequence,
+      *args: Any,
+  ) -> Optional[QAction]:
+    """
+    Adds an action and has its signal 'triggered' call a function, as Qt's
+    template 'QAction *QWidget::addAction(text, shortcut, Args &&...args)'
+    does: 'window.addAction(text, shortcut, function)', also with a QObject
+    in front of the function; see '_triggering'. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#addAction
+
+    Parameters
+    ----------
+
+    text : str
+      The text of the action.
+
+    shortcut : QKeySequence
+      The keys of the action.
+
+    args : Any
+      The function; or an object the connection goes with, the function and,
+      if wanted, how Qt calls it.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The new action.
+    """
+    action = QWidget.addAction(self, text, shortcut)
+    return self._triggering(action, *args)
+
+  @overload(QIcon, str, QKeySequence, Callable)
+  @overload(QIcon, str, QKeySequence, QObject, Callable)
+  @overload(QIcon, str, QKeySequence, QObject, Callable, Qt.ConnectionType)
+  @overload(QIcon, str, QKeySequence, QObject, Callable, CuteJoin)
+  def addAction(
+      self,
+      icon: QIcon,
+      text: str,
+      shortcut: QKeySequence,
+      *args: Any,
+  ) -> Optional[QAction]:
+    """
+    Adds an action and has its signal 'triggered' call a function, as Qt's
+    template 'QAction *QWidget::addAction(icon, text, shortcut, Args
+    &&...args)' does: 'window.addAction(icon, text, shortcut, function)',
+    also with a QObject in front of the function; see '_triggering'. Written
+    by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#addAction
+
+    Parameters
+    ----------
+
+    icon : QIcon
+      The picture of the action.
+
+    text : str
+      The text of the action.
+
+    shortcut : QKeySequence
+      The keys of the action.
+
+    args : Any
+      The function; or an object the connection goes with, the function and,
+      if wanted, how Qt calls it.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The new action.
+    """
+    action = QWidget.addAction(self, icon, text, shortcut)
+    return self._triggering(action, *args)
+
+  def _triggering(self, action: QAction, *args) -> QAction:
+    """
+    Connects 'triggered' of an action this widget was just given, as Qt's
+    templates of 'addAction' do: 'connect(action, &QAction::triggered,
+    args...)'. The function is called as 'action.triggered.connect' has it
+    called. Written by hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    action : QAction
+      The action.
+
+    args : Any
+      The function; or a QObject, the function and, if wanted, a
+      'Qt.ConnectionType': the function is then called in the thread of that
+      object, and no more once Qt has removed it.
+
+    Returns
+    -------
+
+    QAction
+      The action.
+
+    Raises
+    ------
+
+    TypeError
+      The function cannot be connected. The action is taken out again.
+    """
+    try:
+      if len(args) == 1:
+        action.triggered.connect(*args)
+      else:
+        self._connectIn(action.triggered, *args)
+    except BaseException:
+      self.removeAction(action)
+      action.deleteLater()
+      raise
+    return action
 
   @overload(QList[QAction])
   def addActions(self, actions: QList[QAction]) -> None:

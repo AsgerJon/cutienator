@@ -4,9 +4,12 @@ QFileInfo binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfileinfo.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qfileinfo.h, Qt 6.12.0. Changes made here are lost, save
+#  'permissions', 'fileTime', written by hand on 2026-12-17 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -817,8 +820,10 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  QFile::Permissions QFileInfo::permissions() const
-    return QFileDevice.Permissions(self.uglySide.call(
-        'ritual_ZNK9QFileInfo11permissionsEv',
+    address = self.uglySide.call('ritual_ZNK9QFileInfo11permissionsEv')
+    return QFileDevice.Permissions(self._takeNumber(
+        address, ctypes.c_int, 'QtCore',
+        'ritual_drop_QFileInfo__QFile_Permissions',
     ))
 
   def size(self) -> int:
@@ -1035,8 +1040,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       A new cute QDateTime around the copy Qt gave back. Python owns it.
     """
     #  QDateTime QFileInfo::fileTime(QFile::FileTime time) const
+    held = self._memoryOf([time.value], ctypes.c_int)
     address = self.uglySide.call(
-        'ritual_ZNK9QFileInfo8fileTimeEN11QFileDevice8FileTimeE', time.value,
+        'ritual_ZNK9QFileInfo8fileTimeEN11QFileDevice8FileTimeE', held[0],
     )
     from . import QDateTime
     return QDateTime._cuteOwning(address)
@@ -1067,9 +1073,10 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime QFileInfo::fileTime(QFile::FileTime time, const QTimeZone
     #      &tz) const
+    held = self._memoryOf([time.value], ctypes.c_int)
     address = self.uglySide.call(
         'ritual_ZNK9QFileInfo8fileTimeEN11QFileDevice8FileTimeERK9QTimeZone',
-        time.value, self._valueOf(tz),
+        held[0], self._valueOf(tz),
     )
     from . import QDateTime
     return QDateTime._cuteOwning(address)

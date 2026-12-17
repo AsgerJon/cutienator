@@ -4,7 +4,9 @@ QQuick3DGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick3D/qquick3dgeometry.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick3D/qquick3dgeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  'addAttribute', 'addTargetAttribute', written by hand on 2026-12-17 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -67,14 +69,6 @@ class QQuick3DGeometry(QQuick3DObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DGeometry::~QQuick3DGeometry()': the destructor: Python
     never removes a C++ QQuick3DGeometry.
-  - Qt's 'void QQuick3DGeometry::addAttribute(Attribute::Semantic semantic,
-    int offset, Attribute::ComponentType componentType)': names the enum
-    'QQuick3DGeometry::Attribute::Semantic', whose class cannot be named
-    here.
-  - Qt's 'void QQuick3DGeometry::addTargetAttribute(quint32 targetId,
-    Attribute::Semantic semantic, int offset, int stride)': names the enum
-    'QQuick3DGeometry::Attribute::Semantic', whose class cannot be named
-    here.
   - Qt's 'QSSGRenderGraphObject
     *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)': not a
     gap: names 'QSSGRenderGraphObject', which Qt keeps out of its public API,
@@ -1332,6 +1326,41 @@ class QQuick3DGeometry(QQuick3DObject):
         self._valueOf(att),
     )
 
+  @overload(Attribute.Semantic, int, Attribute.ComponentType)
+  def addAttribute(
+      self,
+      semantic: Attribute.Semantic,
+      offset: int,
+      componentType: Attribute.ComponentType,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DGeometry::addAttribute(Attribute::Semantic
+    semantic, int offset, Attribute::ComponentType componentType)'. Written
+    by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dgeometry.html#addAttribute-1
+
+    Parameters
+    ----------
+
+    semantic : Attribute.Semantic
+      What the numbers are, as 'PositionSemantic'.
+
+    offset : int
+      Where they begin in each vertex, in bytes.
+
+    componentType : Attribute.ComponentType
+      The type of each number.
+    """
+    #  void QQuick3DGeometry::addAttribute(Attribute::Semantic semantic, int
+    #      offset, Attribute::ComponentType componentType)
+    self.uglySide.call(
+        'ritual_ZN16QQuick3DGeometry12addAttributeENS_9Attribute8SemanticEi'
+        'NS0_13ComponentTypeE',
+        semantic.value, offset, componentType.value,
+    )
+
   @overload(int, int, QVector3D, QVector3D)
   @overload(int, int, QVector3D, QVector3D, str)
   def addSubset(
@@ -1400,6 +1429,46 @@ class QQuick3DGeometry(QQuick3DObject):
         'ritual_ZN16QQuick3DGeometry18addTargetAttributeERKNS_15TargetAttri'
         'buteE',
         self._valueOf(att),
+    )
+
+  @overload(int, Attribute.Semantic, int)
+  @overload(int, Attribute.Semantic, int, int)
+  def addTargetAttribute(
+      self,
+      targetId: int,
+      semantic: Attribute.Semantic,
+      offset: int,
+      stride: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DGeometry::addTargetAttribute(quint32 targetId,
+    Attribute::Semantic semantic, int offset, int stride)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dgeometry.html#addTargetAttribute
+
+    Parameters
+    ----------
+
+    targetId : int
+      The number of the morph target.
+
+    semantic : Attribute.Semantic
+      What the numbers are, as 'PositionSemantic'.
+
+    offset : int
+      Where they begin, in bytes.
+
+    stride : int
+      How far it is from one to the next, in bytes. May be left out, as in
+      Qt: it is then 0.
+    """
+    #  void QQuick3DGeometry::addTargetAttribute(quint32 targetId,
+    #      Attribute::Semantic semantic, int offset, int stride)
+    self.uglySide.call(
+        'ritual_ZN16QQuick3DGeometry18addTargetAttributeEjNS_9Attribute8Sem'
+        'anticEii',
+        targetId, semantic.value, offset, stride,
     )
 
   def clear(self) -> None:

@@ -5,10 +5,11 @@ QShortcut binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qshortcut.h, Qt 6.12.0. Changes made here are lost, save
-#  'parentWidget', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'parentWidget', written by hand on 2026-12-06, and '__init__', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from ..QtCore import Qt, QList, QObject
 from . import QKeySequence
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -587,6 +588,92 @@ class QShortcut(QObject):
         key.value, self._addressOf(parent), self._bytesOf(member),
         self._bytesOf(ambiguousMember), context.value,
     ))
+
+  @overload(QKeySequence, QObject, Callable)
+  @overload(QKeySequence, QObject, Callable, Qt.ShortcutContext)
+  @overload(QKeySequence, QObject, QObject, Callable)
+  @overload(QKeySequence, QObject, QObject, Callable, Qt.ShortcutContext)
+  @overload(QKeySequence, QObject, QObject, Callable, Callable)
+  @overload(
+      QKeySequence, QObject, QObject, Callable, Callable, Qt.ShortcutContext,
+  )
+  @overload(QKeySequence, QObject, QObject, Callable, QObject, Callable)
+  @overload(
+      QKeySequence, QObject, QObject, Callable, QObject, Callable,
+      Qt.ShortcutContext,
+  )
+  @overload(QKeySequence.StandardKey, QObject, Callable)
+  @overload(QKeySequence.StandardKey, QObject, Callable, Qt.ShortcutContext)
+  @overload(QKeySequence.StandardKey, QObject, QObject, Callable)
+  @overload(
+      QKeySequence.StandardKey, QObject, QObject, Callable,
+      Qt.ShortcutContext,
+  )
+  @overload(QKeySequence.StandardKey, QObject, QObject, Callable, Callable)
+  @overload(
+      QKeySequence.StandardKey, QObject, QObject, Callable, Callable,
+      Qt.ShortcutContext,
+  )
+  @overload(
+      QKeySequence.StandardKey, QObject, QObject, Callable, QObject,
+      Callable,
+  )
+  @overload(
+      QKeySequence.StandardKey, QObject, QObject, Callable, QObject,
+      Callable, Qt.ShortcutContext,
+  )
+  def __init__(self, key: Any, parent: QObject, *args: Any) -> None:
+    """
+    Makes the shortcut and has it call a function, as Qt's templates do:
+    'QShortcut(key, parent, function)', 'QShortcut(key, parent, object,
+    function)', 'QShortcut(key, parent, object, function, other)' and
+    'QShortcut(key, parent, object, function, object2, other)', each also
+    with a 'Qt.ShortcutContext' at the end. Written by hand, as Qt's own
+    lines: the first function is connected to 'activated', the second to
+    'activatedAmbiguously'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcut.html#QShortcut-3
+
+    Parameters
+    ----------
+
+    key : Union[QKeySequence, QKeySequence.StandardKey]
+      The keys. For a 'StandardKey' they are all those the system has for it,
+      as in Qt.
+
+    parent : QObject
+      The window, widget or other object the shortcut belongs to.
+
+    args : Any
+      The functions, called with nothing. With a QObject in front of one, it
+      is called in the thread of that object, and no more once Qt has removed
+      it; the second function goes with the object of the first where it has
+      none of its own. Then, if wanted, where the shortcut is heard: it is
+      'Qt.ShortcutContext.WindowShortcut' where left out.
+
+    Raises
+    ------
+
+    TypeError
+      A function cannot be connected. The C++ QShortcut is removed then.
+    """
+    where = Qt.ShortcutContext.WindowShortcut
+    if isinstance(args[-1], Qt.ShortcutContext):
+      *args, where = args
+    QShortcut.__init__(self, key, parent, None, None, where)
+    signals = [self.activatedAmbiguously, self.activated]
+    context = None
+    try:
+      for each in args:
+        if isinstance(each, QObject):
+          context = each
+        elif context is None:
+          signals.pop().connect(each)
+        else:
+          self._connectIn(signals.pop(), context, each)
+    except BaseException:
+      self.deleteLater()
+      raise
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

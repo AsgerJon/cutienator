@@ -4,7 +4,9 @@ QWaitCondition binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qwaitcondition.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qwaitcondition.h, Qt 6.12.0. Changes made here are lost, save
+#  'wait', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -154,12 +156,14 @@ class QWaitCondition(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QMutex)
+  @overload(NoneType)
   @overload(QMutex, QDeadlineTimer)
   @overload(NoneType, QDeadlineTimer)
   def wait(
       self,
       lockedMutex: Optional[QMutex],
-      deadline: QDeadlineTimer,
+      deadline: Optional[QDeadlineTimer] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QWaitCondition::wait(QMutex *lockedMutex, QDeadlineTimer
@@ -174,12 +178,16 @@ class QWaitCondition(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    deadline : QDeadlineTimer
+    deadline : Optional[QDeadlineTimer]
       Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: it then waits for as long as
+      it takes.
     """
     #  bool QWaitCondition::wait(QMutex *lockedMutex, QDeadlineTimer
     #      deadline)
+    if deadline is None:
+      from . import QDeadlineTimer
+      deadline = QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever)
     return self.uglySide.call(
         'ritual_ZN14QWaitCondition4waitEP6QMutex14QDeadlineTimer',
         self._addressOf(lockedMutex), self._valueOf(deadline),
@@ -210,11 +218,12 @@ class QWaitCondition(CuteMixin, metaclass=MetaCute):
         self._addressOf(lockedMutex), time,
     )
 
+  @overload(QReadWriteLock)
   @overload(QReadWriteLock, QDeadlineTimer)
   def wait(
       self,
       lockedReadWriteLock: Optional[QReadWriteLock],
-      deadline: QDeadlineTimer,
+      deadline: Optional[QDeadlineTimer] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QWaitCondition::wait(QReadWriteLock
@@ -229,12 +238,16 @@ class QWaitCondition(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    deadline : QDeadlineTimer
+    deadline : Optional[QDeadlineTimer]
       Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: it then waits for as long as
+      it takes.
     """
     #  bool QWaitCondition::wait(QReadWriteLock *lockedReadWriteLock,
     #      QDeadlineTimer deadline)
+    if deadline is None:
+      from . import QDeadlineTimer
+      deadline = QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever)
     return self.uglySide.call(
         'ritual_ZN14QWaitCondition4waitEP14QReadWriteLock14QDeadlineTimer',
         self._addressOf(lockedReadWriteLock), self._valueOf(deadline),

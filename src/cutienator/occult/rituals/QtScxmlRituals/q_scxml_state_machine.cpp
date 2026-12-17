@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtScxml/qscxmlstatemachine.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-17: ritual_cute_scxml_connect_to_state,
+//  ritual_cute_scxml_connect_to_event.
 #include <QtScxml/qscxmlstatemachine.h>
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlerror.h>
@@ -20,6 +22,8 @@
 #include <QtCore/QList>
 #include <QtScxml/QScxmlInvokableService>
 #include <QtScxml/QScxmlTableData>
+#include <QtScxml/qscxmlevent.h>
+#include <memory>
 
 //  A QScxmlStateMachine that Python can take functions over in. Every QScxmlStateMachine
 //  Python makes is one. Each function below asks the Python
@@ -756,4 +760,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QScxmlStateMachine__QBindable_QScxmlTableData(
     QBindable<QScxmlTableData *> *self) {
   delete self;
+}
+
+//  Qt's template 'QMetaObject::Connection
+//  QScxmlStateMachine::connectToState(const QString &scxmlStateName, const
+//  QObject *context, Functor &&functor, Qt::ConnectionType type)' with a
+//  functor calling 'call' with 'key' and whether the state is entered; by
+//  hand on 2026-12-17 (the ledger's P162). 'drop' is called with 'key' when
+//  the last copy of the functor goes.
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_cute_scxml_connect_to_state(
+    QScxmlStateMachine *self,
+    const QString *scxmlStateName,
+    const QObject *context,
+    void (*call)(void *, bool),
+    void (*drop)(void *),
+    void *key,
+    Qt::ConnectionType type) {
+  std::shared_ptr<void> held(key, drop);
+  return new QMetaObject::Connection(self->connectToState(
+      *scxmlStateName, context,
+      [call, held](bool entering) { call(held.get(), entering); }, type));
+}
+
+//  Qt's template 'QMetaObject::Connection
+//  QScxmlStateMachine::connectToEvent(const QString &scxmlEventSpec, const
+//  QObject *context, Functor &&functor, Qt::ConnectionType type)', as the
+//  one above, its functor handed the event; by hand on 2026-12-17
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_cute_scxml_connect_to_event(
+    QScxmlStateMachine *self,
+    const QString *scxmlEventSpec,
+    const QObject *context,
+    void (*call)(void *, const QScxmlEvent *),
+    void (*drop)(void *),
+    void *key,
+    Qt::ConnectionType type) {
+  std::shared_ptr<void> held(key, drop);
+  return new QMetaObject::Connection(self->connectToEvent(
+      *scxmlEventSpec, context,
+      [call, held](const QScxmlEvent &event) { call(held.get(), &event); },
+      type));
 }

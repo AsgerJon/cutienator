@@ -7,7 +7,8 @@ QGeoSatelliteInfoSource binding of the Qt C++
 #  QtPositioning/qgeosatelliteinfosource.h, Qt 6.12.0. Changes made here are
 #  lost, save 'bindableUpdateInterval', written by hand on 2026-12-04, and
 #  'createDefaultSource', 'createSource', written by hand on 2026-12-16, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'requestUpdate', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -787,6 +788,29 @@ class QGeoSatelliteInfoSource(QObject):
     self.uglySide.call(
         'ritual_ZN23QGeoSatelliteInfoSource13requestUpdateEi', timeout,
     )
+
+  @overload()
+  def requestUpdate(self, timeout: int = 0) -> None:
+    """
+    Calls 'requestUpdate' with 'timeout' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    timeout : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'requestUpdate': Qt's QGeoSatelliteInfoSource has none of its own to
+      run.
+    """
+    self._callFilled(QGeoSatelliteInfoSource, 'requestUpdate', timeout)
 
   @overload(QList[QGeoSatelliteInfo])
   def satellitesInViewUpdated(

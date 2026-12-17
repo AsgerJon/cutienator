@@ -5,7 +5,8 @@ QDesignerFormWindowManagerInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformwindowmanager.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'createFormWindow', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1254,6 +1255,48 @@ class QDesignerFormWindowManagerInterface(QObject):
     )
     from . import QDesignerFormWindowInterface
     return QDesignerFormWindowInterface._cuteAt(address)
+
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  def createFormWindow(
+      self,
+      parentWidget: Optional[QWidget] = None,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Calls 'createFormWindow' with 'parentWidget' and 'flags' left out, as
+    Qt's header lets a program do. In a class of a program it calls what the
+    class wrote: a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    parentWidget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then empty.
+
+    Returns
+    -------
+
+    Optional[QDesignerFormWindowInterface]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'createFormWindow': Qt's QDesignerFormWindowManagerInterface has none
+      of its own to run.
+    """
+    return self._callFilled(
+        QDesignerFormWindowManagerInterface, 'createFormWindow',
+        parentWidget, flags)
 
   @overload(QList[QDesignerDnDItemInterface])
   @AbstractCute

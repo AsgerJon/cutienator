@@ -25,6 +25,7 @@ QString binding of the Qt C++
 #  'append', 'prepend', 'replace', written by hand on 2026-12-17, and 'at',
 #  '__getitem__', '__len__', written by hand on 2026-12-17, and 'front',
 #  'back', 'first', 'last', 'sliced', 'slice', 'chopped', '__getitem__',
+#  written by hand on 2026-12-17, and 'leftJustified', 'rightJustified',
 #  written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
@@ -2612,12 +2613,13 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  bool QString::isLower() const
     return self.uglySide.call('ritual_ZNK7QString7isLowerEv')
 
+  @overload(int)
   @overload(int, QChar)
   @overload(int, QChar, bool)
   def leftJustified(
       self,
       width: int,
-      fill: QChar,
+      fill: Optional[QChar] = None,
       trunc: bool = False,
   ) -> str:
     """
@@ -2632,8 +2634,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     width : int
       Passed on as it is.
 
-    fill : QChar
+    fill : Optional[QChar]
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+      May be left out, as in Qt: a new 'QChar(' ')' is then passed on.
 
     trunc : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
@@ -2646,17 +2649,21 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::leftJustified(qsizetype width, QChar fill, bool
     #      trunc) const
+    if fill is None:
+      from . import QChar
+      fill = QChar(' ')
     return self.uglySide.call(
         'ritual_ZNK7QString13leftJustifiedEx5QCharb',
         width, self._valueOf(fill), trunc,
     )
 
+  @overload(int)
   @overload(int, QChar)
   @overload(int, QChar, bool)
   def rightJustified(
       self,
       width: int,
-      fill: QChar,
+      fill: Optional[QChar] = None,
       trunc: bool = False,
   ) -> str:
     """
@@ -2671,8 +2678,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     width : int
       Passed on as it is.
 
-    fill : QChar
+    fill : Optional[QChar]
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+      May be left out, as in Qt: a new 'QChar(' ')' is then passed on.
 
     trunc : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
@@ -2685,6 +2693,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::rightJustified(qsizetype width, QChar fill, bool
     #      trunc) const
+    if fill is None:
+      from . import QChar
+      fill = QChar(' ')
     return self.uglySide.call(
         'ritual_ZNK7QString14rightJustifiedEx5QCharb',
         width, self._valueOf(fill), trunc,

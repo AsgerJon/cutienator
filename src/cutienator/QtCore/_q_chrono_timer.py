@@ -7,7 +7,8 @@ QChronoTimer binding of the Qt C++
 #  QtCore/qchronotimer.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableActive', 'bindableInterval', 'bindableSingleShot',
 #  'bindableTimerType', 'timeout', written by hand on 2026-12-04, and
-#  'callOnTimeout', written by hand on 2026-12-06 and kept by hand; see
+#  'callOnTimeout', written by hand on 2026-12-06, and 'callOnTimeout',
+#  written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -606,28 +607,4 @@ class QChronoTimer(QObject):
     RuntimeError
       Qt refused the connection. Nothing is connected then.
     """
-    name = getattr(slot, '__name__', None)
-    if isinstance(name, str) and getattr(type(context), name, None) is slot:
-      #  The function the class of the context holds under that name:
-      #  read through the context, a method of it.
-      slot = getattr(context, name)
-    signal = self.timeout
-    #  Refused before anything is connected, as 'Signal.connect' does.
-    signal._readConnectionType(connectionType)
-    methods = signal._chooseMethods(signal._findMethods(self), slot, self)
-    made = []  # type: List[QMetaObject.Connection]
-    try:
-      for method in methods:
-        made.append(signal._connectMethod(
-            self, method, slot, context, connectionType))
-    except BaseException:
-      #  A form refused after another was connected: none stays.
-      for connection in made:
-        QObject.disconnect(connection)
-      raise
-    #  With 'UniqueConnection', a form connected already gives an empty
-    #  connection: the one of a form connected now is given.
-    for connection in made:
-      if connection:
-        return connection
-    return made[0]
+    return self._connectIn(self.timeout, context, slot, connectionType)

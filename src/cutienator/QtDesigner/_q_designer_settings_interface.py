@@ -4,7 +4,9 @@ QDesignerSettingsInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractsettings.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractsettings.h, Qt 6.12.0. Changes made here are lost, save
+#  'value', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -229,6 +231,46 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(str)
+  def value(
+      self,
+      key: str,
+      defaultValue: Optional[QVariant] = None,
+  ) -> QVariant:
+    """
+    Calls 'value' with 'defaultValue' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    defaultValue : Optional[QVariant]
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own. May be left out, as in Qt: a new 'QVariant()' is then passed on.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'value': Qt's
+      QDesignerSettingsInterface has none of its own to run.
+    """
+    if defaultValue is None:
+      from ..QtCore import QVariant
+      defaultValue = QVariant()
+    return self._callFilled(
+        QDesignerSettingsInterface, 'value', key, defaultValue)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

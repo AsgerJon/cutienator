@@ -4,7 +4,9 @@ QOperatingSystemVersion binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qoperatingsystemversion.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qoperatingsystemversion.h, Qt 6.12.0. Changes made here are lost,
+#  save 'isAnyOfType', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,10 +14,14 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
 from . import QOperatingSystemVersionBase, QOperatingSystemVersionUnexported
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Iterable
 
 
 class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
@@ -35,15 +41,12 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
   -----------
 
   Every function of Qt's QOperatingSystemVersion that has a ritual and that
-  Python can call so far, 3 names in all: 'current', 'currentType', 'type'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'current', 'currentType', 'type',
+  'isAnyOfType'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    QOperatingSystemVersion::isAnyOfType(std::initializer_list<OSType> types)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QOperatingSystemVersion::~QOperatingSystemVersion()': the
     destructor: Python removes its C++ QOperatingSystemVersion by it, and has
     no other use for it.
@@ -181,6 +184,47 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
     return QOperatingSystemVersion.OSType(self.uglySide.call(
         'ritual_ZNK23QOperatingSystemVersion4typeEv',
     ))
+
+  @overload(object)
+  def isAnyOfType(self, types: Iterable[OSType]) -> bool:
+    """
+    Says whether the type of this version is any of 'types', as Qt's 'bool
+    QOperatingSystemVersion::isAnyOfType(std::initializer_list<OSType> types)
+    const': 'QOperatingSystemVersion.current().isAnyOfType([
+    QOperatingSystemVersion.OSType.Windows])'. Written by hand, as Qt's own
+    lines. The form QOperatingSystemVersionBase has takes members of its own
+    'OSType' alone.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoperatingsystemversion.html#isAnyOfType
+
+    Parameters
+    ----------
+
+    types : Iterable[OSType]
+      A list or any other iterable of Python, holding members of 'OSType'.
+
+    Returns
+    -------
+
+    bool
+      True if the type of this version is among 'types'.
+
+    Raises
+    ------
+
+    TypeException
+      'types' holds something that is no member of 'OSType'.
+    """
+    #  bool QOperatingSystemVersion::isAnyOfType(
+    #      std::initializer_list<OSType> types) const
+    OSType = QOperatingSystemVersion.OSType
+    held = [*types]
+    for index, each in enumerate(held):
+      if not isinstance(each, OSType):
+        raise TypeException('types[%d]' % index, each, OSType)
+    own = self.type()
+    return True if any(each == own for each in held) else False
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

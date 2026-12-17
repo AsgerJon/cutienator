@@ -4,9 +4,12 @@ QThreadPool binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qthreadpool.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qthreadpool.h, Qt 6.12.0. Changes made here are lost, save
+#  'waitForDone', 'start', 'tryStart', 'startOnReservedThread', written by
+#  hand on 2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -472,6 +475,30 @@ class QThreadPool(QObject):
         self._addressOf(runnable), priority,
     )
 
+  @overload(Callable)
+  @overload(Callable, int)
+  def start(self, functionToRun: Callable, priority: int = 0) -> None:
+    """
+    Has a thread of the pool call a function, as Qt's template 'void
+    QThreadPool::start(Callable &&functionToRun, int priority)' does:
+    'pool.start(function)'. Written by hand, as Qt's own line: the function
+    is run by 'QRunnable.create(functionToRun)', which says the rest.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthreadpool.html#start-1
+
+    Parameters
+    ----------
+
+    functionToRun : Callable
+      The function, called with nothing.
+
+    priority : int
+      Where the function stands among those waiting for a thread: the highest
+      goes first. May be left out, as in Qt: it is then 0.
+    """
+    from . import QRunnable
+    QThreadPool.start(self, QRunnable.create(functionToRun), priority)
+
   @overload(QRunnable)
   @overload(NoneType)
   def tryStart(self, runnable: Optional[QRunnable]) -> bool:
@@ -492,6 +519,38 @@ class QThreadPool(QObject):
         'ritual_ZN11QThreadPool8tryStartEP9QRunnable',
         self._addressOf(runnable),
     )
+
+  @overload(Callable)
+  def tryStart(self, functionToRun: Callable) -> bool:
+    """
+    Has a thread of the pool call a function if one is free, as Qt's template
+    'bool QThreadPool::tryStart(Callable &&functionToRun)' does. Written by
+    hand, as Qt's own lines, by 'QRunnable.create(functionToRun)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthreadpool.html#tryStart-1
+
+    Parameters
+    ----------
+
+    functionToRun : Callable
+      The function, called with nothing.
+
+    Returns
+    -------
+
+    bool
+      False where no thread is free: the function is then never called, and
+      let go at once.
+    """
+    from . import QRunnable
+    runnable = QRunnable.create(functionToRun)
+    address = runnable.uglySide.getAddress()
+    if self.uglySide.call(
+        'ritual_ZN11QThreadPool8tryStartEP9QRunnable', address):
+      return True
+    #  'delete runnable;' of Qt's template: the pool did not take it.
+    Rituals.callFrom('QtCore', 'ritual_ZN9QRunnableD1Ev', address)
+    return False
 
   @overload(QRunnable)
   @overload(NoneType)
@@ -515,6 +574,26 @@ class QThreadPool(QObject):
         'ritual_ZN11QThreadPool21startOnReservedThreadEP9QRunnable',
         self._addressOf(runnable),
     )
+
+  @overload(Callable)
+  def startOnReservedThread(self, functionToRun: Callable) -> None:
+    """
+    Has a thread 'reserveThread' set apart call a function, as Qt's template
+    'void QThreadPool::startOnReservedThread(Callable &&functionToRun)' does.
+    Written by hand, as Qt's own line, by 'QRunnable.create(functionToRun)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qthreadpool.html#startOnReservedThread-1
+
+    Parameters
+    ----------
+
+    functionToRun : Callable
+      The function, called with nothing.
+    """
+    from . import QRunnable
+    runnable = QRunnable.create(functionToRun)
+    QThreadPool.startOnReservedThread(self, runnable)
 
   def reserveThread(self) -> None:
     """
@@ -550,8 +629,9 @@ class QThreadPool(QObject):
     #  bool QThreadPool::waitForDone(int msecs)
     return self.uglySide.call('ritual_ZN11QThreadPool11waitForDoneEi', msecs)
 
+  @overload()
   @overload(QDeadlineTimer)
-  def waitForDone(self, deadline: QDeadlineTimer) -> bool:
+  def waitForDone(self, deadline: Optional[QDeadlineTimer] = None) -> bool:
     """
     Calls Qt's 'bool QThreadPool::waitForDone(QDeadlineTimer deadline)'.
 
@@ -560,11 +640,15 @@ class QThreadPool(QObject):
     Parameters
     ----------
 
-    deadline : QDeadlineTimer
+    deadline : Optional[QDeadlineTimer]
       Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: it then waits for as long as
+      it takes.
     """
     #  bool QThreadPool::waitForDone(QDeadlineTimer deadline)
+    if deadline is None:
+      from . import QDeadlineTimer
+      deadline = QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever)
     return self.uglySide.call(
         'ritual_ZN11QThreadPool11waitForDoneE14QDeadlineTimer',
         self._valueOf(deadline),

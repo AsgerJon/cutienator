@@ -4,7 +4,9 @@ QIconEnginePlugin binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qiconengineplugin.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qiconengineplugin.h, Qt 6.12.0. Changes made here are lost, save
+#  'create', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -287,3 +289,33 @@ class QIconEnginePlugin(QObject):
     )
     from . import QIconEngine
     return QIconEngine._cuteAt(address)
+
+  @overload()
+  def create(self, filename: str = '') -> Optional[QIconEngine]:
+    """
+    Calls 'create' with 'filename' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    filename : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then an empty text.
+
+    Returns
+    -------
+
+    Optional[QIconEngine]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'create': Qt's
+      QIconEnginePlugin has none of its own to run.
+    """
+    return self._callFilled(QIconEnginePlugin, 'create', filename)

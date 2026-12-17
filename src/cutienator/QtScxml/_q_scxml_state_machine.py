@@ -9,10 +9,12 @@ QScxmlStateMachine binding of the Qt C++
 #  'bindableInvokedServices', 'bindableLoader', 'bindableTableData', written
 #  by hand on 2026-12-04, and '_checkStateFunction', 'onEntry', 'onExit',
 #  written by hand on 2026-12-06, and 'fromData', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-15, and 'connectToState', 'connectToEvent', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +25,7 @@ from ..QtCore import Qt, QList, QMap, QMetaObject, QObject, QStringList
 from . import QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QBindable, QIODevice, QVariant
   from . import QScxmlDataModel, QScxmlError, QScxmlEvent
@@ -90,9 +92,9 @@ class QScxmlStateMachine(QObject):
   ------------------
 
   10 of the 70 functions Qt declares: 8 a template; 2 not a gap. Of the 8
-  templates, the 4 of 'onEntry' and 'onExit' are written by hand in Python;
-  the 4 taking a functor, of 'connectToState' and 'connectToEvent', are not
-  written.
+  templates, the 4 of 'onEntry' and 'onExit' are written by hand in Python,
+  and the 4 taking a functor, of 'connectToState' and 'connectToEvent', on
+  two rituals written by hand.
 
   What to expect
   --------------
@@ -119,9 +121,8 @@ class QScxmlStateMachine(QObject):
     function of Python taking a bool. They are called as in C++:
     'onEntry(functor)', 'onEntry(receiver, "method")', and
     'onEntry(receiver, QTimer.stop)' for C++'s 'onEntry(receiver,
-    &QTimer::stop)'. The form of 'connectToState' taking a functor is a
-    template not written yet, so the function given is called by Python
-    alone so far.
+    &QTimer::stop)'. 'connectToState' takes the function they give:
+    'machine.connectToState("red", QScxmlStateMachine.onEntry(function))'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -838,6 +839,65 @@ class QScxmlStateMachine(QObject):
     )
     return QMetaObject.Connection._cuteOwning(address)
 
+  @overload(str, Callable)
+  @overload(str, Callable, Qt.ConnectionType)
+  @overload(str, QObject, Callable)
+  @overload(str, QObject, Callable, Qt.ConnectionType)
+  def connectToState(
+      self,
+      scxmlStateName: str,
+      *args: Any,
+  ) -> QMetaObject.Connection:
+    """
+    Has a function called each time the machine enters or leaves a state, as
+    Qt's template 'QMetaObject::Connection
+    QScxmlStateMachine::connectToState(const QString &scxmlStateName, [const
+    QObject *context,] Functor functor, Qt::ConnectionType type)' does.
+    Written by hand: a ritual written by hand runs it with a functor of C++
+    that calls the function of Python, which Python holds until the
+    connection ends.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachine.html#connectToState-1
+
+    Parameters
+    ----------
+
+    scxmlStateName : str
+      The name of the state.
+
+    args : Any
+      If wanted, the object the connection goes with, which is this machine
+      where left out: Qt calls the function in its thread, and no more once
+      it has removed it. The function, called with True as the state is
+      entered and False as it is left; 'onEntry' and 'onExit' make one for
+      either. Then, if wanted, how Qt calls it.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it.
+    """
+    from ..cute import Signal
+    kind = Qt.ConnectionType.AutoConnection
+    if isinstance(args[-1], Qt.ConnectionType):
+      *args, kind = args
+    context, functor = args if len(args) == 2 else (self, *args)
+    count = Signal._countTaken(functor, 1)
+
+    def called(entering: bool) -> None:
+      """Hands the function what Qt hands the functor."""
+      functor(*(entering,)[:count])
+
+    address = self._keepForQt(
+        called, None, (None, ctypes.c_bool),
+        lambda call, drop, key: self.uglySide.call(
+            'ritual_cute_scxml_connect_to_state', scxmlStateName,
+            self._lentAddressOf(context), call, drop, key, kind.value))
+    return QMetaObject.Connection._cuteOwning(address)
+
   @overload(str, QObject, str)
   @overload(str, QObject, NoneType)
   @overload(str, NoneType, str)
@@ -894,6 +954,67 @@ class QScxmlStateMachine(QObject):
         scxmlEventSpec, self._addressOf(receiver), self._bytesOf(method),
         type.value,
     )
+    return QMetaObject.Connection._cuteOwning(address)
+
+  @overload(str, Callable)
+  @overload(str, Callable, Qt.ConnectionType)
+  @overload(str, QObject, Callable)
+  @overload(str, QObject, Callable, Qt.ConnectionType)
+  def connectToEvent(
+      self,
+      scxmlEventSpec: str,
+      *args: Any,
+  ) -> QMetaObject.Connection:
+    """
+    Has a function called with each event of the machine of a name, as Qt's
+    template 'QMetaObject::Connection
+    QScxmlStateMachine::connectToEvent(const QString &scxmlEventSpec, [const
+    QObject *context,] Functor functor, Qt::ConnectionType type)' does.
+    Written by hand: a ritual written by hand runs it with a functor of C++
+    that calls the function of Python, which Python holds until the
+    connection ends.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachine.html#connectToEvent-1
+
+    Parameters
+    ----------
+
+    scxmlEventSpec : str
+      What the name of the event begins with, or '*' for each.
+
+    args : Any
+      If wanted, the object the connection goes with, which is this machine
+      where left out: Qt calls the function in its thread, and no more once
+      it has removed it. The function, called with a QScxmlEvent of Python's
+      own. Then, if wanted, how Qt calls it.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it.
+    """
+    from ..cute import Signal
+    kind = Qt.ConnectionType.AutoConnection
+    if isinstance(args[-1], Qt.ConnectionType):
+      *args, kind = args
+    context, functor = args if len(args) == 2 else (self, *args)
+    count = Signal._countTaken(functor, 1)
+
+    def called(address: int) -> None:
+      """Hands the function what Qt hands the functor."""
+      from . import QScxmlEvent
+      event = QScxmlEvent._cuteOwning(Rituals.callFrom(
+          'QtScxml', 'ritual_ZN11QScxmlEventC1ERKS_', address))
+      functor(*(event,)[:count])
+
+    address = self._keepForQt(
+        called, None, (None, ctypes.c_void_p),
+        lambda call, drop, key: self.uglySide.call(
+            'ritual_cute_scxml_connect_to_event', scxmlEventSpec,
+            self._lentAddressOf(context), call, drop, key, kind.value))
     return QMetaObject.Connection._cuteOwning(address)
 
   @overload(QScxmlEvent)

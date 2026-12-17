@@ -5,8 +5,9 @@ QTcpServer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qtcpserver.h, Qt 6.12.0. Changes made here are lost, save
-#  'pendingConnectionAvailable', written by hand on 2026-12-17 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'pendingConnectionAvailable', written by hand on 2026-12-17, and 'listen',
+#  written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -474,9 +475,14 @@ class QTcpServer(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QHostAddress)
   @overload(QHostAddress, int)
-  def listen(self, address: QHostAddress, port: int = 0) -> bool:
+  def listen(
+      self,
+      address: Optional[QHostAddress] = None,
+      port: int = 0,
+  ) -> bool:
     """
     Calls Qt's 'bool QTcpServer::listen(const QHostAddress &address, quint16
     port)'.
@@ -486,14 +492,18 @@ class QTcpServer(QObject):
     Parameters
     ----------
 
-    address : QHostAddress
+    address : Optional[QHostAddress]
       Passed on as a value: Qt reads the C++ QHostAddress, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: a new
+      'QHostAddress(QHostAddress.SpecialAddress.Any)' is then passed on.
 
     port : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  bool QTcpServer::listen(const QHostAddress &address, quint16 port)
+    if address is None:
+      from . import QHostAddress
+      address = QHostAddress(QHostAddress.SpecialAddress.Any)
     return self.uglySide.call(
         'ritual_ZN10QTcpServer6listenERK12QHostAddresst',
         self._valueOf(address), port,

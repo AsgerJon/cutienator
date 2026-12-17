@@ -6,8 +6,9 @@ QOAuth1 binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetworkAuth/qoauth1.h, Qt 6.12.0. Changes made here are lost, save
 #  '_readTextPair', 'clientCredentials', 'requestTokenCredentials',
-#  'tokenCredentials', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'tokenCredentials', written by hand on 2026-12-06, and
+#  'setClientCredentials', 'setTokenCredentials', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -72,12 +73,6 @@ class QOAuth1(QAbstractOAuth):
     workings.
   - Qt's 'int QOAuth1::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'void QOAuth1::setClientCredentials(const std::pair<QString,
-    QString> &clientCredentials)': names 'std::pair<QString, QString>', which
-    has no cute class yet.
-  - Qt's 'void QOAuth1::setTokenCredentials(const std::pair<QString, QString>
-    &tokenCredentials)': names 'std::pair<QString, QString>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -409,6 +404,28 @@ class QOAuth1(QAbstractOAuth):
         clientIdentifier, clientSharedSecret,
     )
 
+  @overload(tuple)
+  def setClientCredentials(self, clientCredentials: Tuple[str, str]) -> None:
+    """
+    Sets the client identifier and the client shared secret, as Qt's 'void
+    QOAuth1::setClientCredentials(const std::pair<QString, QString>
+    &clientCredentials)' does: a std::pair is a tuple here, and
+    'clientCredentials' gives one. Written by hand, as Qt's own line.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1.html#setClientCredentials-1
+
+    Parameters
+    ----------
+
+    clientCredentials : Tuple[str, str]
+      The two texts.
+    """
+    #  void QOAuth1::setClientCredentials(const std::pair<QString, QString>
+    #      &clientCredentials)
+    identifier, sharedSecret = clientCredentials
+    QOAuth1.setClientCredentials(self, identifier, sharedSecret)
+
   @overload(str)
   def setTokenSecret(self, tokenSecret: str) -> None:
     """
@@ -450,6 +467,28 @@ class QOAuth1(QAbstractOAuth):
         'ritual_ZN7QOAuth119setTokenCredentialsERK7QStringS2_',
         token, tokenSecret,
     )
+
+  @overload(tuple)
+  def setTokenCredentials(self, tokenCredentials: Tuple[str, str]) -> None:
+    """
+    Sets the token and the token secret, as Qt's 'void
+    QOAuth1::setTokenCredentials(const std::pair<QString, QString>
+    &tokenCredentials)' does: a std::pair is a tuple here, and
+    'tokenCredentials' gives one. Written by hand, as Qt's own line.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1.html#setTokenCredentials-1
+
+    Parameters
+    ----------
+
+    tokenCredentials : Tuple[str, str]
+      The two texts.
+    """
+    #  void QOAuth1::setTokenCredentials(const std::pair<QString, QString>
+    #      &tokenCredentials)
+    token, tokenSecret = tokenCredentials
+    QOAuth1.setTokenCredentials(self, token, tokenSecret)
 
   @overload(QUrl)
   def setTemporaryCredentialsUrl(self, url: QUrl) -> None:

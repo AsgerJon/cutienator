@@ -4,7 +4,9 @@ QMqttClient binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMqtt/qmqttclient.h, Qt 6.12.0. Changes made here are lost.
+#  QtMqtt/qmqttclient.h, Qt 6.12.0. Changes made here are lost, save
+#  'messageReceived', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1348,11 +1350,12 @@ class QMqttClient(QObject):
     #  void QMqttClient::disconnected()
     self.uglySide.call('ritual_ZN11QMqttClient12disconnectedEv')
 
+  @overload(QByteArray)
   @overload(QByteArray, QMqttTopicName)
   def messageReceived(
       self,
       message: QByteArray,
-      topic: QMqttTopicName,
+      topic: Optional[QMqttTopicName] = None,
   ) -> None:
     """
     Calls Qt's 'void QMqttClient::messageReceived(const QByteArray &message,
@@ -1367,12 +1370,16 @@ class QMqttClient(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    topic : QMqttTopicName
+    topic : Optional[QMqttTopicName]
       Passed on as a value: Qt reads the C++ QMqttTopicName, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: a new 'QMqttTopicName()' is
+      then passed on.
     """
     #  void QMqttClient::messageReceived(const QByteArray &message, const
     #      QMqttTopicName &topic)
+    if topic is None:
+      from . import QMqttTopicName
+      topic = QMqttTopicName()
     self.uglySide.call(
         'ritual_ZN11QMqttClient15messageReceivedERK10QByteArrayRK14QMqttTop'
         'icName',

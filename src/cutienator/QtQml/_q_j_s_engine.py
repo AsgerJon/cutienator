@@ -10,8 +10,8 @@ QJSEngine binding of the Qt C++
 #  'coerceValue', 'fromManagedValue', 'fromPrimitiveValue',
 #  'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
 #  'toScriptValue', written by hand on 2026-12-06, and 'objectOwnership',
-#  written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-16, and 'installExtensions', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -723,11 +723,12 @@ class QJSEngine(QObject):
     #  void QJSEngine::collectGarbage()
     self.uglySide.call('ritual_ZN9QJSEngine14collectGarbageEv')
 
+  @overload(Extensions)
   @overload(Extensions, QJSValue)
   def installExtensions(
       self,
       extensions: Extensions,
-      object: QJSValue,
+      object: Optional[QJSValue] = None,
   ) -> None:
     """
     Calls Qt's 'void QJSEngine::installExtensions(Extensions extensions,
@@ -741,12 +742,15 @@ class QJSEngine(QObject):
     extensions : Extensions
       Passed on as its number.
 
-    object : QJSValue
+    object : Optional[QJSValue]
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
-      own.
+      own. May be left out, as in Qt: a new 'QJSValue()' is then passed on.
     """
     #  void QJSEngine::installExtensions(Extensions extensions, const
     #      QJSValue &object)
+    if object is None:
+      from . import QJSValue
+      object = QJSValue()
     self.uglySide.call(
         'ritual_ZN9QJSEngine17installExtensionsE6QFlagsINS_9ExtensionEERK8Q'
         'JSValue',

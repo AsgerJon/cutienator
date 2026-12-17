@@ -4,7 +4,9 @@ QSqlDatabase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqldatabase.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqldatabase.h, Qt 6.12.0. Changes made here are lost, save
+#  'addDatabase', 'database', 'contains', written by hand on 2026-12-17 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -97,8 +99,12 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(str)
   @overload(str, str)
-  def addDatabase(type: str, connectionName: str) -> QSqlDatabase:
+  def addDatabase(
+      type: str,
+      connectionName: str = 'qt_sql_default_connection',
+  ) -> QSqlDatabase:
     """
     Calls Qt's 'QSqlDatabase QSqlDatabase::addDatabase(const QString &type,
     const QString &connectionName)'.
@@ -112,7 +118,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
       Passed on as it is: a QString is made of it for the call.
 
     connectionName : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then the name of the default connection, which
+      'defaultConnectionName' gives.
 
     Returns
     -------
@@ -129,11 +137,11 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
+  @overload(QSqlDriver)
   @overload(QSqlDriver, str)
-  @overload(NoneType, str)
   def addDatabase(
-      driver: Optional[QSqlDriver],
-      connectionName: str,
+      driver: QSqlDriver,
+      connectionName: str = 'qt_sql_default_connection',
   ) -> QSqlDatabase:
     """
     Calls Qt's 'QSqlDatabase QSqlDatabase::addDatabase(QSqlDriver *driver,
@@ -144,12 +152,14 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     Parameters
     ----------
 
-    driver : Optional[QSqlDriver]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    driver : QSqlDriver
+      Passed on as the address of its C++ object. None is refused: Qt reads
+      the driver without looking.
 
     connectionName : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then the name of the default connection, which
+      'defaultConnectionName' gives.
 
     Returns
     -------
@@ -235,9 +245,13 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
+  @overload()
   @overload(str)
   @overload(str, bool)
-  def database(connectionName: str, open: bool = True) -> QSqlDatabase:
+  def database(
+      connectionName: str = 'qt_sql_default_connection',
+      open: bool = True,
+  ) -> QSqlDatabase:
     """
     Calls Qt's 'QSqlDatabase QSqlDatabase::database(const QString
     &connectionName, bool open)'.
@@ -248,7 +262,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     ----------
 
     connectionName : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then the name of the default connection, which
+      'defaultConnectionName' gives.
 
     open : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
@@ -289,8 +305,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     )
 
   @staticmethod
+  @overload()
   @overload(str)
-  def contains(connectionName: str) -> bool:
+  def contains(connectionName: str = 'qt_sql_default_connection') -> bool:
     """
     Calls Qt's 'bool QSqlDatabase::contains(const QString &connectionName)'.
 
@@ -300,7 +317,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     ----------
 
     connectionName : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then the name of the default connection, which
+      'defaultConnectionName' gives.
     """
     #  bool QSqlDatabase::contains(const QString &connectionName)
     return Rituals.callFrom(

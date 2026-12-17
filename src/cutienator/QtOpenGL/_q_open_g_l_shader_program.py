@@ -6,8 +6,9 @@ QOpenGLShaderProgram binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglshaderprogram.h, Qt 6.12.0. Changes made here are lost,
 #  save 'setAttributeArray', written by hand on 2026-12-15, and
-#  'hasOpenGLShaderPrograms', written by hand on 2026-12-16, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'hasOpenGLShaderPrograms', written by hand on 2026-12-16, and
+#  'setUniformValue', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,7 +26,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject, QPoint, QPointF, QSize
   from ..QtCore import QSizeF
-  from ..QtGui import QColor, QMatrix4x4, QOpenGLContext, QTransform
+  from ..QtGui import QColor, QMatrix3x3, QMatrix4x4, QOpenGLContext
+  from ..QtGui import QTransform
   from ..QtGui import QVector2D, QVector3D, QVector4D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -33,6 +35,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
+  QMatrix3x3 = WAIT['QMatrix3x3']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QOpenGLContext = WAIT['QOpenGLContext']
   QPoint = WAIT['QPoint']
@@ -116,8 +119,6 @@ class QOpenGLShaderProgram(QObject):
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
     QMatrix3x2 &value)': names 'QMatrix3x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix3x3 &value)': names 'QMatrix3x3', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
     QMatrix3x4 &value)': names 'QMatrix3x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
     QMatrix4x2 &value)': names 'QMatrix4x2', which has no cute class yet.
@@ -135,8 +136,6 @@ class QOpenGLShaderProgram(QObject):
     QMatrix2x4 &value)': names 'QMatrix2x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
     QMatrix3x2 &value)': names 'QMatrix3x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix3x3 &value)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
     QMatrix3x4 &value)': names 'QMatrix3x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
@@ -2579,6 +2578,71 @@ class QOpenGLShaderProgram(QObject):
     #      QTransform &value)
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcRK10QTransform',
+        self._bytesOf(name), self._valueOf(value),
+    )
+
+  @overload(int, QMatrix3x3)
+  def setUniformValue(
+      self,
+      location: int,
+      value: QMatrix3x3,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(int location,
+    const QMatrix3x3 &value)', as with what 'QMatrix4x4.normalMatrix' gives.
+    Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    value : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays Python's
+      own.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(int location, const
+    #      QMatrix3x3 &value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEiRK14QGenericMatri'
+        'xILi3ELi3EfE',
+        location, self._valueOf(value),
+    )
+
+  @overload(str, QMatrix3x3)
+  @overload(NoneType, QMatrix3x3)
+  def setUniformValue(
+      self,
+      name: Optional[str],
+      value: QMatrix3x3,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name,
+    const QMatrix3x3 &value)', as with what 'QMatrix4x4.normalMatrix' gives.
+    Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text.
+
+    value : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays Python's
+      own.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(const char *name, const
+    #      QMatrix3x3 &value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcRK14QGenericMat'
+        'rixILi3ELi3EfE',
         self._bytesOf(name), self._valueOf(value),
     )
 

@@ -1,10 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNetwork/qhostinfo.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-17: ritual_cute_host_info_lookup.
 #include <QtNetwork/qhostinfo.h>
 #include <QtCore/qstring.h>
 #include <QtNetwork/qhostaddress.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetatype.h>
+#include <memory>
 
 //  QHostInfo::QHostInfo(int lookupId)
 extern "C" Q_DECL_EXPORT
@@ -168,4 +170,22 @@ QMetaType *ritual_meta_type_QHostInfo() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QHostInfo() {
   return &QHostInfo::staticMetaObject;
+}
+
+//  Qt's template 'int QHostInfo::lookupHost(const QString &name, const
+//  QObject *context, Functor &&functor)' with a functor calling 'call' with
+//  'key' and what was found; by hand on 2026-12-17 (the ledger's P162), for
+//  'QHostInfo.lookupHost'. 'drop' is called with 'key' when the last copy of
+//  the functor goes: the shared pointer counts the copies.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_host_info_lookup(
+    const QString *name,
+    const QObject *context,
+    void (*call)(void *, const QHostInfo *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return QHostInfo::lookupHost(
+      *name, context,
+      [call, held](const QHostInfo &found) { call(held.get(), &found); });
 }

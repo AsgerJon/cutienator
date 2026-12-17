@@ -672,6 +672,48 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     from ..QtWidgets import QDialog
     return QDialog._cuteAt(address)
 
+  @overload(QDesignerFormEditorInterface)
+  @overload(NoneType)
+  def createPromotionDialog(
+      self,
+      formEditor: Optional[QDesignerFormEditorInterface],
+      parentWidget: Optional[QWidget] = None,
+  ) -> Optional[QDialog]:
+    """
+    Calls 'createPromotionDialog' with 'parentWidget' left out, as Qt's
+    header lets a program do. In a class of a program it calls what the class
+    wrote: a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    formEditor : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parentWidget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QDialog]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'createPromotionDialog': Qt's QDesignerLanguageExtension has none of
+      its own to run.
+    """
+    return self._callFilled(
+        QDesignerLanguageExtension, 'createPromotionDialog', formEditor,
+        parentWidget)
+
   @overload(QDesignerFormEditorInterface, str, QString, QWidget)
   @overload(QDesignerFormEditorInterface, str, QString, NoneType)
   @overload(QDesignerFormEditorInterface, str, NoneType, QWidget)
@@ -756,3 +798,57 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     )
     from ..QtWidgets import QDialog
     return QDialog._cuteAt(address)
+
+  @overload(QDesignerFormEditorInterface, str, QString)
+  @overload(QDesignerFormEditorInterface, str, NoneType)
+  @overload(NoneType, str, QString)
+  @overload(NoneType, str, NoneType)
+  def createPromotionDialog(
+      self,
+      formEditor: Optional[QDesignerFormEditorInterface],
+      promotableWidgetClassName: str,
+      promoteToClassName: Optional[QString],
+      parentWidget: Optional[QWidget] = None,
+  ) -> Optional[QDialog]:
+    """
+    Calls 'createPromotionDialog' with 'parentWidget' left out, as Qt's
+    header lets a program do. In a class of a program it calls what the class
+    wrote: a class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    formEditor : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    promotableWidgetClassName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    promoteToClassName : Optional[QString]
+      Passed on as the address of its C++ object, which the dialog writes
+      into when it is accepted: it is never removed by Python. None is
+      passed on as no object.
+
+    parentWidget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QDialog]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'createPromotionDialog': Qt's QDesignerLanguageExtension has none of
+      its own to run.
+    """
+    return self._callFilled(
+        QDesignerLanguageExtension, 'createPromotionDialog', formEditor,
+        promotableWidgetClassName, promoteToClassName, parentWidget)

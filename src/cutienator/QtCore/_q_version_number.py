@@ -6,10 +6,11 @@ QVersionNumber binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost, save
 #  'begin', 'end', 'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin',
-#  'crend', 'rbegin', 'rend', '__iter__', '__reversed__', written by hand
-#  on 2026-12-05 (all ten iterator ones again on 2026-12-12), and
-#  'const_iterator', 'const_reverse_iterator', written by hand on
-#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'crend', 'rbegin', 'rend', '__iter__', '__reversed__', written by hand on
+#  2026-12-05 (all ten iterator ones again on 2026-12-12), and
+#  'const_iterator', 'const_reverse_iterator', written by hand on 2026-12-12,
+#  and '__init__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -55,10 +56,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVersionNumber::QVersionNumber(std::initializer_list<int> args)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QVersionNumber::QVersionNumber(QSpan<const int> args)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QVersionNumber &version)':
     an operator between other classes, written inside this one.
   - Qt's 'QVersionNumber::~QVersionNumber()': the destructor: Python removes
@@ -1597,6 +1594,28 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  QVersionNumber::QVersionNumber(const QVersionNumber &other)
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other),
+    ))
+    self._getUglySide()
+
+  @overload(QList[int])
+  def __init__(self, segments: QList[int]) -> None:
+    """
+    Notes what was given, for Qt's 'QVersionNumber::QVersionNumber(const
+    QList<int> &seg)': 'QVersionNumber([6, 12, 0, 1])', for a version of any
+    number of parts. Written by hand, on a ritual written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#QVersionNumber
+
+    Parameters
+    ----------
+
+    segments : QList[int]
+      The parts, from the major one on; a list of Python is taken too.
+    """
+    #  QVersionNumber::QVersionNumber(const QList<int> &seg)
+    self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_cute_version_number_of_list',
+        self._valueOf(segments),
     ))
     self._getUglySide()
 

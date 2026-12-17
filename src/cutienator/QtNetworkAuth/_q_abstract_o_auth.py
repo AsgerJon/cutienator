@@ -6,9 +6,10 @@ QAbstractOAuth binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are lost,
 #  save '_createModifyParametersCall', '_modifyParametersState',
-#  'modifyParametersFunction', 'setModifyParametersFunction', written by
-#  hand on 2026-12-06, and 'requestFailed', written by hand on 2026-12-12,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'modifyParametersFunction', 'setModifyParametersFunction', written by hand
+#  on 2026-12-06, and 'requestFailed', written by hand on 2026-12-12, and
+#  'head', 'get', 'post', 'put', 'deleteResource', 'prepareRequest', written
+#  by hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -867,6 +868,46 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
+  def head(
+      self,
+      url: QUrl,
+      parameters: Optional[QMap[str, QVariant]] = None,
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls 'head' with 'parameters' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[QMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: there are then none.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'head': Qt's
+      QAbstractOAuth has none of its own to run.
+    """
+    if parameters is None:
+      parameters = QMap[str, QVariant]()
+    return self._callFilled(QAbstractOAuth, 'head', url, parameters)
+
   @overload(QUrl, QMap[str, QVariant])
   @AbstractCute
   def get(
@@ -922,6 +963,46 @@ class QAbstractOAuth(QObject):
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
+
+  @overload(QUrl)
+  def get(
+      self,
+      url: QUrl,
+      parameters: Optional[QMap[str, QVariant]] = None,
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls 'get' with 'parameters' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[QMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: there are then none.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'get': Qt's
+      QAbstractOAuth has none of its own to run.
+    """
+    if parameters is None:
+      parameters = QMap[str, QVariant]()
+    return self._callFilled(QAbstractOAuth, 'get', url, parameters)
 
   @overload(QUrl, QMap[str, QVariant])
   @AbstractCute
@@ -979,6 +1060,46 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
+  def post(
+      self,
+      url: QUrl,
+      parameters: Optional[QMap[str, QVariant]] = None,
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls 'post' with 'parameters' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[QMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: there are then none.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'post': Qt's
+      QAbstractOAuth has none of its own to run.
+    """
+    if parameters is None:
+      parameters = QMap[str, QVariant]()
+    return self._callFilled(QAbstractOAuth, 'post', url, parameters)
+
   @overload(QUrl, QMap[str, QVariant])
   @AbstractCute
   def put(
@@ -1034,6 +1155,46 @@ class QAbstractOAuth(QObject):
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
+
+  @overload(QUrl)
+  def put(
+      self,
+      url: QUrl,
+      parameters: Optional[QMap[str, QVariant]] = None,
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls 'put' with 'parameters' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[QMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: there are then none.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'put': Qt's
+      QAbstractOAuth has none of its own to run.
+    """
+    if parameters is None:
+      parameters = QMap[str, QVariant]()
+    return self._callFilled(QAbstractOAuth, 'put', url, parameters)
 
   @overload(QUrl, QMap[str, QVariant])
   @AbstractCute
@@ -1093,6 +1254,47 @@ class QAbstractOAuth(QObject):
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
 
+  @overload(QUrl)
+  def deleteResource(
+      self,
+      url: QUrl,
+      parameters: Optional[QMap[str, QVariant]] = None,
+  ) -> Optional[QNetworkReply]:
+    """
+    Calls 'deleteResource' with 'parameters' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[QMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: there are then none.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'deleteResource': Qt's QAbstractOAuth has none of its own to run.
+    """
+    if parameters is None:
+      parameters = QMap[str, QVariant]()
+    return self._callFilled(
+        QAbstractOAuth, 'deleteResource', url, parameters)
+
   @overload(QNetworkRequest, QByteArray, QByteArray)
   @overload(NoneType, QByteArray, QByteArray)
   @AbstractCute
@@ -1147,6 +1349,46 @@ class QAbstractOAuth(QObject):
         'yteArrayS4_',
         self._addressOf(request), self._valueOf(verb), self._valueOf(body),
     )
+
+  @overload(QNetworkRequest, QByteArray)
+  @overload(NoneType, QByteArray)
+  def prepareRequest(
+      self,
+      request: Optional[QNetworkRequest],
+      verb: QByteArray,
+      body: Optional[QByteArray] = None,
+  ) -> None:
+    """
+    Calls 'prepareRequest' with 'body' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    request : Optional[QNetworkRequest]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    verb : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    body : Optional[QByteArray]
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'prepareRequest': Qt's QAbstractOAuth has none of its own to run.
+    """
+    if body is None:
+      from ..QtCore import QByteArray
+      body = QByteArray()
+    self._callFilled(QAbstractOAuth, 'prepareRequest', request, verb, body)
 
   @AbstractCute
   def grant(self) -> None:

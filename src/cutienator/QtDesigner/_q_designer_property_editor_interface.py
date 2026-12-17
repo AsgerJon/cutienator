@@ -5,7 +5,8 @@ QDesignerPropertyEditorInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractpropertyeditor.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setPropertyValue', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -467,6 +468,43 @@ class QDesignerPropertyEditorInterface(QWidget):
         'StringRK8QVariantb',
         name, self._valueOf(value), changed,
     )
+
+  @overload(str, QVariant)
+  def setPropertyValue(
+      self,
+      name: str,
+      value: QVariant,
+      changed: bool = True,
+  ) -> None:
+    """
+    Calls 'setPropertyValue' with 'changed' left out, as Qt's header lets a
+    program do. In a class of a program it calls what the class wrote: a
+    class writes the longest form alone.
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    changed : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes
+      'setPropertyValue': Qt's QDesignerPropertyEditorInterface has none of
+      its own to run.
+    """
+    self._callFilled(
+        QDesignerPropertyEditorInterface, 'setPropertyValue', name, value,
+        changed)
 
   @overload(bool)
   @AbstractCute

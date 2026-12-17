@@ -5,7 +5,8 @@ QDesignerFormWindowCursorInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformwindowcursor.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setPosition', 'movePosition', written by hand on 2026-12-17
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -618,6 +619,37 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
         pos, mode.value,
     )
 
+  @overload(int)
+  def setPosition(
+      self,
+      pos: int,
+      mode: MoveMode = MoveMode.MoveAnchor,
+  ) -> None:
+    """
+    Calls 'setPosition' with 'mode' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    mode : MoveMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      'MoveAnchor'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'setPosition':
+      Qt's QDesignerFormWindowCursorInterface has none of its own to run.
+    """
+    self._callFilled(
+        QDesignerFormWindowCursorInterface, 'setPosition', pos, mode)
+
   @overload(str, QVariant)
   @AbstractCute
   def setProperty(self, name: str, value: QVariant) -> None:
@@ -815,6 +847,37 @@ class QDesignerFormWindowCursorInterface(CuteMixin, metaclass=MetaCute):
         'oveOperationENS_8MoveModeE',
         op.value, mode.value,
     )
+
+  @overload(MoveOperation)
+  def movePosition(
+      self,
+      op: MoveOperation,
+      mode: MoveMode = MoveMode.MoveAnchor,
+  ) -> bool:
+    """
+    Calls 'movePosition' with 'mode' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    op : MoveOperation
+      Passed on as its number.
+
+    mode : MoveMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      'MoveAnchor'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'movePosition':
+      Qt's QDesignerFormWindowCursorInterface has none of its own to run.
+    """
+    return self._callFilled(
+        QDesignerFormWindowCursorInterface, 'movePosition', op, mode)
 
   @overload(QWidget, str)
   @overload(NoneType, str)

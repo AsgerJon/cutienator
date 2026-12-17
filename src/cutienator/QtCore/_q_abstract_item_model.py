@@ -10,8 +10,9 @@ QAbstractItemModel binding of the Qt C++
 #  'columnsAboutToBeInserted', 'columnsInserted', 'columnsAboutToBeRemoved',
 #  'columnsRemoved', 'modelAboutToBeReset', 'modelReset',
 #  'rowsAboutToBeMoved', 'rowsMoved', 'columnsAboutToBeMoved',
-#  'columnsMoved', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'columnsMoved', written by hand on 2026-12-17, and 'index', 'rowCount',
+#  'columnCount', 'data', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -716,6 +717,50 @@ class QAbstractItemModel(QObject):
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
 
+  @overload(int, int)
+  def index(
+      self,
+      row: int,
+      column: int,
+      parent: Optional[QModelIndex] = None,
+  ) -> QModelIndex:
+    """
+    Calls 'index' with 'parent' left out, as Qt's header lets a program do.
+    In a class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    parent : Optional[QModelIndex]
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
+      passed on.
+
+    Returns
+    -------
+
+    QModelIndex
+      A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'index': Qt's
+      QAbstractItemModel has none of its own to run.
+    """
+    if parent is None:
+      from . import QModelIndex
+      parent = QModelIndex()
+    return self._callFilled(QAbstractItemModel, 'index', row, column, parent)
+
   @overload(QModelIndex)
   @AbstractCute
   def parent(self, child: QModelIndex) -> QModelIndex:
@@ -847,6 +892,33 @@ class QAbstractItemModel(QObject):
         self._valueOf(parent),
     )
 
+  @overload()
+  def rowCount(self, parent: Optional[QModelIndex] = None) -> int:
+    """
+    Calls 'rowCount' with 'parent' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    parent : Optional[QModelIndex]
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
+      passed on.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'rowCount':
+      Qt's QAbstractItemModel has none of its own to run.
+    """
+    if parent is None:
+      from . import QModelIndex
+      parent = QModelIndex()
+    return self._callFilled(QAbstractItemModel, 'rowCount', parent)
+
   @overload(QModelIndex)
   @AbstractCute
   def columnCount(self, parent: QModelIndex) -> int:
@@ -885,6 +957,33 @@ class QAbstractItemModel(QObject):
         'ritual_ZNK18QAbstractItemModel11columnCountERK11QModelIndex',
         self._valueOf(parent),
     )
+
+  @overload()
+  def columnCount(self, parent: Optional[QModelIndex] = None) -> int:
+    """
+    Calls 'columnCount' with 'parent' left out, as Qt's header lets a program
+    do. In a class of a program it calls what the class wrote: a class writes
+    the longest form alone.
+
+    Parameters
+    ----------
+
+    parent : Optional[QModelIndex]
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
+      passed on.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'columnCount':
+      Qt's QAbstractItemModel has none of its own to run.
+    """
+    if parent is None:
+      from . import QModelIndex
+      parent = QModelIndex()
+    return self._callFilled(QAbstractItemModel, 'columnCount', parent)
 
   @overload()
   @overload(QModelIndex)
@@ -964,6 +1063,39 @@ class QAbstractItemModel(QObject):
     )
     from . import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(QModelIndex)
+  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+    """
+    Calls 'data' with 'role' left out, as Qt's header lets a program do. In a
+    class of a program it calls what the class wrote: a class writes the
+    longest form alone.
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : int
+      Passed on as it is. May be left out, as in Qt: it is then 0, the number
+      of 'Qt.ItemDataRole.DisplayRole'.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called by 'super()' in a class of a program that writes 'data': Qt's
+      QAbstractItemModel has none of its own to run.
+    """
+    return self._callFilled(QAbstractItemModel, 'data', index, role)
 
   @overload(int, Qt.Orientation)
   @overload(int, Qt.Orientation, int)

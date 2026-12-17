@@ -6,7 +6,8 @@ QDir binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdir.h,
 #  Qt 6.12.0. Changes made here are lost, save 'count', written by hand on
 #  2026-12-17, and '__getitem__', '__iter__', written by hand on 2026-12-17,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'mkdir', 'mkpath', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1094,12 +1095,13 @@ class QDir(CuteMixin, metaclass=MetaCute):
     from . import QFileInfo
     return QList[QFileInfo]._cuteOwning(address)
 
+  @overload(str)
   @overload(str, QFileDevice.Permissions)
   @overload(str, NoneType)
   def mkdir(
       self,
       dirName: str,
-      p: Optional[QFileDevice.Permissions],
+      p: Optional[QFileDevice.Permissions] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QDir::mkdir(const QString &dirName,
@@ -1114,7 +1116,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     p : Optional[QFileDevice.Permissions]
-      Passed on as its number. None is passed on as no value.
+      Passed on as its number. None is passed on as no value. May be left
+      out, as in Qt: it is then None.
     """
     #  bool QDir::mkdir(const QString &dirName,
     #      std::optional<QFile::Permissions> p) const
@@ -1141,12 +1144,13 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  bool QDir::rmdir(const QString &dirName) const
     return self.uglySide.call('ritual_ZNK4QDir5rmdirERK7QString', dirName)
 
+  @overload(str)
   @overload(str, QFileDevice.Permissions)
   @overload(str, NoneType)
   def mkpath(
       self,
       dirPath: str,
-      p: Optional[QFileDevice.Permissions],
+      p: Optional[QFileDevice.Permissions] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QDir::mkpath(const QString &dirPath,
@@ -1161,7 +1165,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     p : Optional[QFileDevice.Permissions]
-      Passed on as its number. None is passed on as no value.
+      Passed on as its number. None is passed on as no value. May be left
+      out, as in Qt: it is then None.
     """
     #  bool QDir::mkpath(const QString &dirPath,
     #      std::optional<QFile::Permissions> p) const

@@ -7,10 +7,13 @@ QXYSeries binding of the Qt C++
 #  QtCharts/qxyseries.h, Qt 6.12.0. Changes made here are lost, save
 #  'bestFitLineEquation', written by hand on 2026-12-06, and
 #  '_cutePointsConfigurationHash', 'pointsConfiguration',
-#  'pointsConfigurationChanged', 'setPointsConfiguration', written by hand
-#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'pointsConfigurationChanged', 'setPointsConfiguration', written by hand on
+#  2026-12-07, and 'setPointConfiguration', 'clearPointConfiguration',
+#  'clearPointsConfiguration', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -93,14 +96,6 @@ class QXYSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QXYSeries::~QXYSeries()': the destructor: Python never removes a
     C++ QXYSeries.
-  - Qt's 'void QXYSeries::clearPointConfiguration(const int index, const
-    PointConfiguration key)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QXYSeries::clearPointsConfiguration(const PointConfiguration
-    key)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
-    PointConfiguration key, const QVariant &value)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1002,6 +997,44 @@ class QXYSeries(QAbstractSeries):
         index, self._valueOf(configuration),
     )
 
+  @overload(int, PointConfiguration, QVariant)
+  def setPointConfiguration(
+      self,
+      index: int,
+      key: PointConfiguration,
+      value: QVariant,
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeries::setPointConfiguration(const int index, const
+    PointConfiguration key, const QVariant &value)':
+    'series.setPointConfiguration(0, QXYSeries.PointConfiguration.Color,
+    QColor("red"))'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#setPointConfiguration-1
+
+    Parameters
+    ----------
+
+    index : int
+      The place of the point in the series.
+
+    key : PointConfiguration
+      Passed on as its number.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QXYSeries::setPointConfiguration(const int index, const
+    #      PointConfiguration key, const QVariant &value)
+    held = self._memoryOf([key.value], ctypes.c_int)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries21setPointConfigurationEiNS_18PointConfiguratio'
+        'nERK8QVariant',
+        index, held[0], self._valueOf(value),
+    )
+
   @staticmethod
   def _cutePointsConfigurationHash(configurationClass: type) -> type:
     """
@@ -1563,6 +1596,38 @@ class QXYSeries(QAbstractSeries):
         'ritual_ZN9QXYSeries23clearPointConfigurationEi', index,
     )
 
+  @overload(int, PointConfiguration)
+  def clearPointConfiguration(
+      self,
+      index: int,
+      key: PointConfiguration,
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeries::clearPointConfiguration(const int index,
+    const PointConfiguration key)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#clearPointConfiguration-1
+
+    Parameters
+    ----------
+
+    index : int
+      The place of the point in the series.
+
+    key : PointConfiguration
+      Passed on as its number.
+    """
+    #  void QXYSeries::clearPointConfiguration(const int index, const
+    #      PointConfiguration key)
+    held = self._memoryOf([key.value], ctypes.c_int)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries23clearPointConfigurationEiNS_18PointConfigurat'
+        'ionE',
+        index, held[0],
+    )
+
+  @overload()
   def clearPointsConfiguration(self) -> None:
     """
     Calls Qt's 'void QXYSeries::clearPointsConfiguration()'.
@@ -1572,6 +1637,30 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::clearPointsConfiguration()
     self.uglySide.call('ritual_ZN9QXYSeries24clearPointsConfigurationEv')
+
+  @overload(PointConfiguration)
+  def clearPointsConfiguration(self, key: PointConfiguration) -> None:
+    """
+    Calls Qt's 'void QXYSeries::clearPointsConfiguration(const
+    PointConfiguration key)': takes one setting off every point. Written by
+    hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#clearPointsConfiguration-1
+
+    Parameters
+    ----------
+
+    key : PointConfiguration
+      Passed on as its number.
+    """
+    #  void QXYSeries::clearPointsConfiguration(const PointConfiguration key)
+    held = self._memoryOf([key.value], ctypes.c_int)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries24clearPointsConfigurationENS_18PointConfigurat'
+        'ionE',
+        held[0],
+    )
 
   @overload(QList[float], float, float)
   def sizeBy(

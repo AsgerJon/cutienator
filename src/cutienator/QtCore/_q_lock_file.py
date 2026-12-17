@@ -4,7 +4,9 @@ QLockFile binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlockfile.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlockfile.h, Qt 6.12.0. Changes made here are lost, save 'tryLock',
+#  written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -318,8 +320,9 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     #  bool QLockFile::lock()
     return self.uglySide.call('ritual_ZN9QLockFile4lockEv')
 
+  @overload()
   @overload(int)
-  def tryLock(self, timeout: int) -> bool:
+  def tryLock(self, timeout: int = 0) -> bool:
     """
     Calls Qt's 'bool QLockFile::tryLock(int timeout)'.
 
@@ -329,7 +332,8 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     ----------
 
     timeout : int
-      Passed on as it is.
+      Passed on as it is. May be left out, as in Qt: it is then 0: it does
+      not wait.
     """
     #  bool QLockFile::tryLock(int timeout)
     return self.uglySide.call('ritual_ZN9QLockFile7tryLockEi', timeout)

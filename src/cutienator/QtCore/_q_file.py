@@ -4,7 +4,8 @@ QFile binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qfile.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'copy', written by hand on
+#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -858,12 +859,13 @@ class QFile(QFileDevice):
     """
     return QFile.link(*args, **kwargs)
 
+  @overload(str)
   @overload(str, QFileDevice.Permissions)
   @overload(str, NoneType)
   def copy(
       self,
       newName: str,
-      perm: Optional[QFileDevice.Permissions],
+      perm: Optional[QFileDevice.Permissions] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QFile::copy(const QString &newName,
@@ -878,7 +880,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
 
     perm : Optional[QFileDevice.Permissions]
-      Passed on as its number. None is passed on as no value.
+      Passed on as its number. None is passed on as no value. May be left
+      out, as in Qt: it is then None.
     """
     #  bool QFile::copy(const QString &newName,
     #      std::optional<QFileDevice::Permissions> perm)
@@ -891,12 +894,13 @@ class QFile(QFileDevice):
     )
 
   @staticmethod
+  @overload(str, str)
   @overload(str, str, QFileDevice.Permissions)
   @overload(str, str, NoneType)
   def copy(
       fileName: str,
       newName: str,
-      perm: Optional[QFileDevice.Permissions],
+      perm: Optional[QFileDevice.Permissions] = None,
   ) -> bool:
     """
     Calls Qt's 'bool QFile::copy(const QString &fileName, const QString
@@ -914,7 +918,8 @@ class QFile(QFileDevice):
       Passed on as it is: a QString is made of it for the call.
 
     perm : Optional[QFileDevice.Permissions]
-      Passed on as its number. None is passed on as no value.
+      Passed on as its number. None is passed on as no value. May be left
+      out, as in Qt: it is then None.
     """
     #  bool QFile::copy(const QString &fileName, const QString &newName,
     #      std::optional<QFileDevice::Permissions> perm)
@@ -927,6 +932,7 @@ class QFile(QFileDevice):
         fileName, newName, perm[0],
     )
 
+  @overload(str, str)
   @overload(str, str, QFileDevice.Permissions)
   @overload(str, str, NoneType)
   def copy(self, *args: object, **kwargs: object) -> bool:

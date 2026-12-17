@@ -5,10 +5,13 @@ QTimeZone binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost, save
-#  '_createOffsetDataList', 'transitions', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_createOffsetDataList', 'transitions', written by hand on 2026-12-07, and
+#  'availableTimeZoneIds', 'windowsIdToDefaultIanaId', 'windowsIdToIanaIds',
+#  '__init__', 'territory', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -64,10 +67,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTimeZone::QTimeZone(const QByteArray &zoneId, int offsetSeconds,
-    const QString &name, const QString &abbreviation, QLocale::Territory
-    territory, const QString &comment)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QTimeZone::QTimeZone(QTimeZone &&other)': takes a type Python has
     no way to hand over yet.
   - Qt's 'QTimeZone::~QTimeZone()': the destructor: Python removes its C++
@@ -76,15 +75,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTimeZone &QTimeZone::operator=(QTimeZone &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QList<QByteArray>
-    QTimeZone::availableTimeZoneIds(QLocale::Territory territory)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QByteArray QTimeZone::windowsIdToDefaultIanaId(const QByteArray
-    &windowsId, QLocale::Territory territory)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QList<QByteArray> QTimeZone::windowsIdToIanaIds(const QByteArray
-    &windowsId, QLocale::Territory territory)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QTimeZone::QTimeZone(QTimeZonePrivate &dd)': names
     'QTimeZonePrivate', which has no cute class yet.
 
@@ -679,6 +669,41 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     return QList[QByteArray]._cuteOwning(address)
 
   @staticmethod
+  @overload(QLocale.Country)
+  def availableTimeZoneIds(territory: QLocale.Country) -> QList[QByteArray]:
+    """
+    Calls Qt's 'QList<QByteArray>
+    QTimeZone::availableTimeZoneIds(QLocale::Territory territory)': the time
+    zones of a country. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtimezone.html#availableTimeZoneIds-1
+
+    Parameters
+    ----------
+
+    territory : QLocale.Country
+      Passed on as its number: Qt's 'QLocale::Territory' is 'QLocale.Country'
+      here, as 'QLocale.Country.Denmark'.
+
+    Returns
+    -------
+
+    QList[QByteArray]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QByteArray> QTimeZone::availableTimeZoneIds(QLocale::Territory
+    #      territory)
+    held = CuteMixin._memoryOf([territory.value], ctypes.c_ushort)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QTimeZone20availableTimeZoneIdsEN7QLocale7CountryE',
+        held[0],
+    )
+    from . import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
+
+  @staticmethod
   @overload(QByteArray)
   def ianaIdToWindowsId(ianaId: QByteArray) -> QByteArray:
     """
@@ -742,6 +767,49 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
+  @overload(QByteArray, QLocale.Country)
+  def windowsIdToDefaultIanaId(
+      windowsId: QByteArray,
+      territory: QLocale.Country,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QTimeZone::windowsIdToDefaultIanaId(const
+    QByteArray &windowsId, QLocale::Territory territory)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtimezone.html#windowsIdToDefaultIanaId-1
+
+    Parameters
+    ----------
+
+    windowsId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    territory : QLocale.Country
+      Passed on as its number: Qt's 'QLocale::Territory' is 'QLocale.Country'
+      here, as 'QLocale.Country.Denmark'.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QByteArray QTimeZone::windowsIdToDefaultIanaId(const
+    #      QByteArray &windowsId, QLocale::Territory territory)
+    held = CuteMixin._memoryOf([territory.value], ctypes.c_ushort)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QTimeZone24windowsIdToDefaultIanaIdERK10QByteArray'
+        'N7QLocale7CountryE',
+        CuteMixin._valueOf(windowsId), held[0],
+    )
+    from . import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @staticmethod
   @overload(QByteArray)
   def windowsIdToIanaIds(windowsId: QByteArray) -> QList[QByteArray]:
     """
@@ -768,6 +836,48 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QTimeZone18windowsIdToIanaIdsERK10QByteArray',
         CuteMixin._valueOf(windowsId),
+    )
+    from . import QByteArray
+    return QList[QByteArray]._cuteOwning(address)
+
+  @staticmethod
+  @overload(QByteArray, QLocale.Country)
+  def windowsIdToIanaIds(
+      windowsId: QByteArray,
+      territory: QLocale.Country,
+  ) -> QList[QByteArray]:
+    """
+    Calls Qt's 'QList<QByteArray> QTimeZone::windowsIdToIanaIds(const
+    QByteArray &windowsId, QLocale::Territory territory)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtimezone.html#windowsIdToIanaIds-1
+
+    Parameters
+    ----------
+
+    windowsId : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    territory : QLocale.Country
+      Passed on as its number: Qt's 'QLocale::Territory' is 'QLocale.Country'
+      here, as 'QLocale.Country.Denmark'.
+
+    Returns
+    -------
+
+    QList[QByteArray]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QByteArray> QTimeZone::windowsIdToIanaIds(const
+    #      QByteArray &windowsId, QLocale::Territory territory)
+    held = CuteMixin._memoryOf([territory.value], ctypes.c_ushort)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QTimeZone18windowsIdToIanaIdsERK10QByteArray'
+        'N7QLocale7CountryE',
+        CuteMixin._valueOf(windowsId), held[0],
     )
     from . import QByteArray
     return QList[QByteArray]._cuteOwning(address)
@@ -909,8 +1019,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       gives.
     """
     #  QLocale::Territory QTimeZone::territory() const
-    return QLocale.Country(self.uglySide.call(
-        'ritual_ZNK9QTimeZone9territoryEv',
+    address = self.uglySide.call('ritual_ZNK9QTimeZone9territoryEv')
+    return QLocale.Country(self._takeNumber(
+        address, ctypes.c_ushort, 'QtCore',
+        'ritual_drop_QTimeZone__QLocale_Territory',
     ))
 
   def country(self) -> QLocale.Country:
@@ -1543,6 +1655,63 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     #  QTimeZone::QTimeZone(const QTimeZone &other)
     self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QTimeZoneC1ERKS_', self._valueOf(other),
+    ))
+    self._getUglySide()
+
+  @overload(QByteArray, int, str, str)
+  @overload(QByteArray, int, str, str, QLocale.Country)
+  @overload(QByteArray, int, str, str, QLocale.Country, str)
+  def __init__(
+      self,
+      zoneId: QByteArray,
+      offsetSeconds: int,
+      name: str,
+      abbreviation: str,
+      territory: QLocale.Country = QLocale.Country.AnyTerritory,
+      comment: str = '',
+  ) -> None:
+    """
+    Makes a time zone of the program's own, by Qt's
+    'QTimeZone::QTimeZone(const QByteArray &zoneId, int offsetSeconds, const
+    QString &name, const QString &abbreviation, QLocale::Territory territory,
+    const QString &comment)'. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#QTimeZone-6
+
+    Parameters
+    ----------
+
+    zoneId : QByteArray
+      The name of the zone, one no zone of the system has: with one that is
+      taken the zone is not valid, as in Qt.
+
+    offsetSeconds : int
+      How far its clock is ahead of UTC.
+
+    name : str
+      The name it is shown by.
+
+    abbreviation : str
+      Its short name.
+
+    territory : QLocale.Country
+      Passed on as its number: Qt's 'QLocale::Territory' is 'QLocale.Country'
+      here, as 'QLocale.Country.Denmark'. May be
+      left out, as in Qt: it is then 'AnyTerritory'.
+
+    comment : str
+      Words on the zone. May be left out, as in Qt: it is then an empty text.
+    """
+    #  QTimeZone::QTimeZone(const QByteArray &zoneId, int offsetSeconds,
+    #      const QString &name, const QString &abbreviation,
+    #      QLocale::Territory territory, const QString &comment)
+    held = self._memoryOf([territory.value], ctypes.c_ushort)
+    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QTimeZoneC1ERK10QByteArrayiRK7QStringS5_N7QLocale7Countr'
+        'yES5_',
+        self._valueOf(zoneId), offsetSeconds, name, abbreviation, held[0],
+        comment,
     ))
     self._getUglySide()
 
