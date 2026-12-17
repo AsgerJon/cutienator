@@ -1,0 +1,57 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QShaderBaker, a class a program makes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_shader_baker_new": ["address"],
+    "ritual_cute_shader_baker_drop": ["nothing", "address"],
+    "ritual_cute_shader_baker_set_source_file_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_shader_baker_set_source_file_name_of": [
+      "nothing", "address", "text", "int"
+    ],
+    "ritual_cute_shader_baker_set_source_device": [
+      "nothing", "address", "address", "int", "text"
+    ],
+    "ritual_cute_shader_baker_set_source_string": [
+      "nothing", "address", "address", "int", "text"
+    ],
+    "ritual_cute_shader_baker_set_generated_shaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_baker_set_generated_shader_variants": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_baker_set_preamble": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_shader_baker_set_batchable_location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_baker_set_per_target": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_shader_baker_set_break_on_error": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_shader_baker_set_tessellation_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_baker_set_tessellation_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_baker_set_multi_view_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_baker_set_spirv_options": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_baker_set_glsl_options": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_shader_baker_bake": ["address", "address"],
+    "ritual_cute_shader_baker_error_message": ["text", "address"]
+  }
+}

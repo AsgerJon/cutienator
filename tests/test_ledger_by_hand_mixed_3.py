@@ -1,8 +1,7 @@
 """
 TestLedgerByHandMixed3 tests the items of the ledger written by hand on
 2026-12-07 for the group "mixed-3": the constructor of
-QQmlTypeNotAvailable, which Qt's library keeps to itself,
-QShaderBaker.setGeneratedShaders, which takes a list of std::pair, and
+QQmlTypeNotAvailable, which Qt's library keeps to itself, and
 QWebSocketServer.supportedVersions, which gives a list of an enum of the
 namespace QWebSocketProtocol. They run against the real target files.
 Where a check stands on a ritual written by hand on 2026-12-07, which the
@@ -20,15 +19,6 @@ from worktoy.work_test import BaseTest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable
-
-#  A fragment shader glslang takes, for QShaderBaker to bake.
-FRAGMENT = b"""#version 440
-layout(location = 0) out vec4 fragColor;
-void main()
-{
-    fragColor = vec4(1.0, 0.5, 0.25, 1.0);
-}
-"""
 
 
 def _app() -> Any:
@@ -79,19 +69,6 @@ class TestLedgerByHandMixed3(BaseTest):
       QQmlTypeNotAvailable(QObject())
     with self.assertRaises(TypeError):
       QQmlTypeNotAvailable(None)
-
-  #  QShaderBaker
-
-  def _baker(self) -> Any:
-    """A baker of the fragment shader, in the standard variant alone: with
-    no variant Qt makes no shader at all."""
-    from cutienator.QtCore import QByteArray
-    from cutienator.QtGui import QShader
-    from cutienator.QtShaderTools import QShaderBaker
-    baker = QShaderBaker()
-    baker.setSourceString(QByteArray(FRAGMENT), QShader.Stage.FragmentStage)
-    baker.setGeneratedShaderVariants([QShader.Variant.StandardShader])
-    return baker
 
   #  QWebSocketServer
 

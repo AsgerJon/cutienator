@@ -1,27 +1,38 @@
 """
-cutienator has no cute class of the part of Qt named QtShaderTools, and
-no namespace of it, so the package lists nothing. A name asked of it
-raises AttributeError, and 'from cutienator.QtShaderTools import' of one
-raises ImportError.
+The 'cutienator.QtShaderTools' package provides the cute class of the part of
+Qt named QtShaderTools, under the name PySide6 would have for it.
+
+  from cutienator.QtShaderTools import QShaderBaker
+
+The class is brought in the first time it is asked for, with the files it
+needs and no others.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
+#  'QShaderBaker' written into it by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import importlib
 from typing import TYPE_CHECKING
 
-__all__ = ()
+__all__ = (
+    'QShaderBaker',
+)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
+
+  from ._q_shader_baker import QShaderBaker
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
   __qt_space__ = ''
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
-  __class_files__ = {}
+  __class_files__ = {
+      'QShaderBaker': '_q_shader_baker',
+  }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
   __enumerating_files__ = {}
@@ -43,9 +54,9 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a name of this package the first time it is asked for, as by
-    'from cutienator.QtShaderTools import QWidget'. Python calls this for a
-    name the package does not hold yet. A class is brought in with its file,
-    which brings in the files that class needs and no others. A namespace is
+    'from cutienator.QtShaderTools import QShaderBaker'. Python calls this
+    for a name the package does not hold yet. A class is brought in with its
+    file, which brings in the files that class needs. A namespace is
     a package of its own. A member of an enumerating class is taken from that
     class: C++ has it as a name of the package itself. What this gives is
     kept here for the next time.

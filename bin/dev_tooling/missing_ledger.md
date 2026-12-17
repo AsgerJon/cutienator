@@ -146,7 +146,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 10:43 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 11:10 on
+2026-12-17
+QShaderBaker of QtShaderTools written beside P95, no count changed; at about
+10:43 on
 2026-12-17
 P170 struck, the constants Qt declares in its classes and the colors of
 QColorConstants; P171 found and struck beside it; P172 new; at about 10:14 on
@@ -1030,12 +1033,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QOpcUaClientImpl, QOpcUaNodeImpl, QOpcUaHistoryReadResponseImpl,
   QOpcUaX509ExtensionData, QRemoteObjectPendingCallData. Deferred with
   gRPC: QQmlGrpcMetadata.
-  Besides these, not there yet, known so far:
-  QShaderBaker of QtShaderTools ('rhi/qshaderbaker.h', found
-  2026-12-14 searching Qt's headers for QShaderVersion and
-  QShaderDescription: a class a program makes, which bakes a QShader
-  of a shader's source while the program runs; the cute package
-  QtShaderTools holds no class). And the
+  Written 2026-12-17, at about 11:10: QShaderBaker of QtShaderTools
+  ('rhi/qshaderbaker.h', found 2026-12-14), a class a program makes, which
+  bakes a QShader of a shader's source while the program runs. Every function
+  of it: 19 rituals. A triangle drawn with two shaders it baked is the very
+  picture drawn with those of the tool 'qsb'. Refused, where Qt goes on
+  without looking: None for a device, which ended the program, and the four
+  languages Qt's baker does not write, as 'DxbcShader'. Qt's documentation
+  says an error shows the name of the source; no error of Qt 6.12.0 does, in
+  C++ neither.
+  Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
   QSSGRenderGraphObject, QGeoMappingManagerEngine,
@@ -2435,6 +2442,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 11:10: QShaderBaker, by hand: its class file, ritual file and
+  sigil file, and the package QtShaderTools, which held no class. Summon of
+  QtShaderTools: OK, 19 rituals; the 79 older ones that went were of ritual
+  files taken out on 2026-12-08, and nothing named them. One new test file,
+  22 tests; a helper left over since then out of an older one. The suite: 263
+  of 263 test files pass (55 skip something), 12m29s; the five example
+  checks.
 - 2026-12-17, 10:43: P170 and P171, by hand: 37 class files, the packages
   'QtGui/QColorConstants' and 'QtGui/QColorConstants/Svg'. No ritual file
   changed, so no Summon. One new test file, 13 tests; the test of the layout
