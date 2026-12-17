@@ -9,8 +9,10 @@ QAnyStringView binding of the Qt C++
 #  2026-12-07), '_findLetterRow', 'arg', 'fromArray', 'visit', written by
 #  hand on 2026-12-06, '_fromCharInternal' (named fromCharInternal until
 #  2026-12-08), and '__init__' (its form taking a text changed by hand on
-#  2026-12-14), '__implicit_from__', written by hand on 2026-12-07 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-14), '__implicit_from__', written by hand on 2026-12-07, and
+#  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+#  '_compareText', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -27,7 +29,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Never, Optional, Tuple, Union
+  from typing import Any, Callable, Dict, Never, Optional, Tuple, Union
 
   from . import QByteArray, QChar, QLatin1Char, QLatin1String
 else:
@@ -53,11 +55,12 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAnyStringView that has a ritual and that Python can
-  call so far, 24 names in all: 'mid', 'left', 'right', 'sliced', 'first',
+  call so far, 30 names in all: 'mid', 'left', 'right', 'sliced', 'first',
   'last', 'chopped', 'slice', 'truncate', 'chop', 'toString', 'size', 'data',
   'compare', 'equal', 'front', 'back', 'empty', 'size_bytes', 'max_size',
-  'isNull', 'isEmpty', 'length', 'arg'. It can be made from Python, in 5
-  ways; see '__init__'.
+  'isNull', 'isEmpty', 'length', 'arg', '__eq__', '__ne__', '__lt__',
+  '__gt__', '__le__', '__ge__'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,18 +69,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     what 'QAnyStringView::QAnyStringView()' takes.
   - Qt's 'QAnyStringView::QAnyStringView(QStringView v)': takes in Python
     what 'QAnyStringView::QAnyStringView(const QString &str)' takes.
-  - Qt's 'bool operator==(const QAnyStringView &lhs, const QAnyStringView
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QAnyStringView &lhs, const QAnyStringView
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QAnyStringView &lhs, const QAnyStringView
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QAnyStringView &lhs, const QAnyStringView
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QAnyStringView &lhs, const QAnyStringView
-    &rhs)': an operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QAnyStringView &lhs, const QAnyStringView
-    &rhs)': an operator between other classes, written inside this one.
   - Qt's 'QDebug operator<<(QDebug d, QAnyStringView s)': an operator between
     other classes, written inside this one.
   - Qt's 'q_no_char8_t::QUtf8StringView QAnyStringView::asUtf8StringView()
@@ -561,6 +552,126 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether the text is the same as another, letter by letter: Qt's
+    'bool operator==(const QAnyStringView &lhs, const QAnyStringView &rhs)',
+    and its forms for the other texts. Written by hand on 2026-12-17.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#operator==
+
+    Parameters
+    ----------
+
+    other : object
+      A QAnyStringView, or what one is made of: a str, a QString, a
+      QStringView, a QLatin1String, a QChar, a QByteArray, a QByteArrayView
+      or bytes, whose bytes are read as UTF-8.
+
+    Returns
+    -------
+
+    Any
+      True or False; NotImplemented for anything that is no text, as a
+      number or None, which Python takes for another thing than this.
+    """
+    #  bool operator==(const QAnyStringView &lhs, const QAnyStringView &rhs)
+    return self._compareText(other, {
+        'QAnyStringView': 'ritual_ZeqRK14QAnyStringViewS1_',
+    })
+
+  def __ne__(self, other: object) -> Any:
+    """
+    Says whether the text is another than the one given: Qt's 'bool
+    operator!=(const QAnyStringView &lhs, const QAnyStringView &rhs)'.
+    Written by hand on 2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#operator!=
+    """
+    #  bool operator!=(const QAnyStringView &lhs, const QAnyStringView &rhs)
+    return self._compareText(other, {
+        'QAnyStringView': 'ritual_ZneRK14QAnyStringViewS1_',
+    })
+
+  def __lt__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator<(const QAnyStringView &lhs, const
+    QAnyStringView &rhs)'. 'localeAwareCompare' sorts as people do. Written
+    by hand on 2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#operator<
+    """
+    #  bool operator<(const QAnyStringView &lhs, const QAnyStringView &rhs)
+    return self._compareText(other, {
+        'QAnyStringView': 'ritual_ZltRK14QAnyStringViewS1_',
+    })
+
+  def __gt__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator>(const QAnyStringView &lhs, const
+    QAnyStringView &rhs)'. 'localeAwareCompare' sorts as people do. Written
+    by hand on 2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#operator>
+    """
+    #  bool operator>(const QAnyStringView &lhs, const QAnyStringView &rhs)
+    return self._compareText(other, {
+        'QAnyStringView': 'ritual_ZgtRK14QAnyStringViewS1_',
+    })
+
+  def __le__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator<=(const QAnyStringView &lhs, const
+    QAnyStringView &rhs)'. 'localeAwareCompare' sorts as people do. Written
+    by hand on 2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#operator<=
+    """
+    #  bool operator<=(const QAnyStringView &lhs, const QAnyStringView &rhs)
+    return self._compareText(other, {
+        'QAnyStringView': 'ritual_ZleRK14QAnyStringViewS1_',
+    })
+
+  def __ge__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator>=(const QAnyStringView &lhs, const
+    QAnyStringView &rhs)'. 'localeAwareCompare' sorts as people do. Written
+    by hand on 2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#operator>=
+    """
+    #  bool operator>=(const QAnyStringView &lhs, const QAnyStringView &rhs)
+    return self._compareText(other, {
+        'QAnyStringView': 'ritual_ZgeRK14QAnyStringViewS1_',
+    })
+
+  def _compareText(self, other: object, rituals: Dict[str, str]) -> Any:
+    """Compares the text with another, of which a QAnyStringView is made, or
+    gives NotImplemented for what is no text. Written by hand on
+    2026-12-17."""
+    from . import QByteArray, QByteArrayView, QChar, QLatin1String, QString
+    from . import QStringView
+    if isinstance(other, (bytes, bytearray)):
+      other = QByteArray(bytes(other))
+    elif isinstance(other, QChar):
+      other = QString(other)
+    elif isinstance(other, QByteArrayView):
+      other = other.toByteArray()
+    if isinstance(other, (QByteArray, QLatin1String)):
+      other = QAnyStringView(other)
+    if isinstance(other, QAnyStringView):
+      other = other.toString()
+    elif not isinstance(other, (str, QString, QStringView)):
+      return NotImplemented
+    #  This ritual takes a QAnyStringView as a text of Python.
+    return Rituals.callFrom(
+        'QtCore', rituals['QAnyStringView'], self.toString(), str(other),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

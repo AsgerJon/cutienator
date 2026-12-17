@@ -51,6 +51,7 @@ NUMBERS = {
 #  The type of C a sized whole number is handed over as, by the name
 #  Qt's meta-types give it; see 'CuteNumber'.
 SIZED = {
+    'signed char': ctypes.c_byte,
     'uchar': ctypes.c_ubyte,
     'short': ctypes.c_short,
     'ushort': ctypes.c_ushort,

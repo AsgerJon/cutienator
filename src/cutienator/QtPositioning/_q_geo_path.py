@@ -4,7 +4,9 @@ QGeoPath binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPositioning/qgeopath.h, Qt 6.12.0. Changes made here are lost.
+#  QtPositioning/qgeopath.h, Qt 6.12.0. Changes made here are lost, save
+#  '__rlshift__', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -398,7 +400,7 @@ class QGeoPath(QGeoShape):
     #  QDataStream &operator<<(QDataStream &stream, const QGeoPath &path)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZlsR11QDataStreamRK8QGeoPath',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+        self._addressOf(stream), self._valueOf(self),
     )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)

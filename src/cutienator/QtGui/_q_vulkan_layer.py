@@ -6,7 +6,8 @@ QVulkanLayer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost, save
 #  '_setName' and '_setDescription', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__eq__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,6 +19,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
 
 
 class QVulkanLayer(CuteMixin, metaclass=MetaCute):
@@ -219,6 +224,21 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QVulkanLayer:
     """As '__copy__': C++ copies a QVulkanLayer whole."""
     return QVulkanLayer(self)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two objects have the same 'name', 'version' and
+    'specVersion': Qt's 'bool operator==(const QVulkanLayer &lhs, const
+    QVulkanLayer &rhs)'. NotImplemented for another class. Written by hand on
+    2026-12-17.
+    """
+    if not isinstance(other, QVulkanLayer):
+      return NotImplemented
+    # bool operator==(const QVulkanLayer &lhs, const QVulkanLayer &rhs)
+    return (self.name == other.name and self.version == other.version
+            and self.specVersion == other.specVersion)
+
+  __hash__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

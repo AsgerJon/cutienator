@@ -20,7 +20,10 @@ QString binding of the Qt C++
 #  2026-12-14, these two and the forms of 'arg' for a number with a fraction
 #  and for text on 2026-12-16, and '__add__', '__radd__', '__iadd__', written
 #  by hand on 2026-12-15, and '__doc__', written by hand on 2026-12-16, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+#  '_compareText', 'fromRawData', 'setRawData', 'setUnicode', 'insert',
+#  'append', 'prepend', 'replace', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -35,7 +38,7 @@ from ..occult import Rituals
 from . import Qt, QChar, QList, QStringList, QArrayData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Iterator, Never, Optional, Tuple, Union
+  from typing import Any, Dict, Iterator, Never, Optional, Tuple, Union
 
   from . import QByteArray, QByteArrayView, QLatin1String, QRegularExpression
   from . import QRegularExpressionMatch
@@ -67,7 +70,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 126 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  so far, 132 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
   'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
   'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
   'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
@@ -89,8 +92,9 @@ class QString(CuteMixin, metaclass=MetaCute):
   'isRightToLeft', 'isValidUtf16', 'arg', 'removeIf', 'tokenize', 'asprintf',
   'fromStdString', 'fromStdU16String', 'fromStdU32String', 'fromStdWString',
   'toStdString', 'toStdU16String', 'toStdU32String', 'toStdWString',
-  '__str__', 'rbegin', 'rend', 'crbegin', 'crend'. It can be made from
-  Python, in 7 ways; see '__init__'.
+  '__str__', 'rbegin', 'rend', 'crbegin', 'crend', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 7
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -205,42 +209,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     'QString QString::number(qlonglong a0, int base)' takes.
   - Qt's 'QString QString::number(ulong a0, int base)': takes in Python what
     'QString QString::number(qlonglong a0, int base)' takes.
-  - Qt's 'bool operator==(const QString &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QString &lhs, const QLatin1StringView &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const QLatin1StringView &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const QLatin1StringView &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const QLatin1StringView &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const QLatin1StringView &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const QLatin1StringView &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QLatin1StringView &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QLatin1StringView &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QLatin1StringView &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QLatin1StringView &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QLatin1StringView &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QLatin1StringView &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
   - Qt's 'bool operator==(const QString &lhs, const std::nullptr_t &rhs)': an
     operator Python has no name for.
   - Qt's 'bool operator!=(const QString &lhs, const std::nullptr_t &rhs)': an
@@ -265,132 +233,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'bool operator>=(const std::nullptr_t &lhs, const QString &rhs)': an
     operator Python has no name for.
-  - Qt's 'bool operator==(const QString &lhs, const char16_t *const &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const char16_t *const &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const char16_t *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const char16_t *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const char16_t *const &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const char16_t *const &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const char16_t *const &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const char16_t *const &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const char16_t *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const char16_t *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const char16_t *const &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const char16_t *const &lhs, const QString &rhs)':
-    an operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QString &lhs, const QChar &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const QChar &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const QChar &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const QChar &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const QChar &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const QChar &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator==(const QChar &lhs, const QString &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QChar &lhs, const QString &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator<(const QChar &lhs, const QString &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator>(const QChar &lhs, const QString &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QChar &lhs, const QString &rhs)': an operator
-    between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QChar &lhs, const QString &rhs)': an operator
-    between other classes, written inside this one.
   - Qt's 'QString::QString(const char *ch)': takes in Python what
     'QString::QString(const QChar *unicode, qsizetype size)' takes.
   - Qt's 'QString &QString::operator=(const char *ch)': assignment: Python
     binds a name and has no operator for it.
   - Qt's 'QString &QString::operator=(const QByteArray &a)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'bool operator==(const QString &lhs, const QByteArrayView &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const QByteArrayView &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const QByteArrayView &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const QByteArrayView &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const QByteArrayView &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const QByteArrayView &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QByteArrayView &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QByteArrayView &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QByteArrayView &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QByteArrayView &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QByteArrayView &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QByteArrayView &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QString &lhs, const QByteArray &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const QByteArray &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const QByteArray &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const QByteArray &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const QByteArray &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const QByteArray &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QByteArray &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QByteArray &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QByteArray &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QByteArray &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QByteArray &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QByteArray &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const QString &lhs, const char *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const QString &lhs, const char *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const QString &lhs, const char *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const QString &lhs, const char *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const QString &lhs, const char *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const QString &lhs, const char *const &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator==(const char *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator!=(const char *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<(const char *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>(const char *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator<=(const char *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
-  - Qt's 'bool operator>=(const char *const &lhs, const QString &rhs)': an
-    operator between other classes, written inside this one.
   - Qt's 'const_iterator QString::begin() const': takes in Python what
     'iterator QString::begin()' takes.
   - Qt's 'const_iterator QString::end() const': takes in Python what
@@ -1263,9 +1111,10 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromRawData(const QChar *a0, qsizetype size)
+    from . import QChar as letters
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString11fromRawDataEPK5QCharx',
-        CuteMixin._addressOf(a0), size,
+        letters._oneAt(a0, size), size,
     )
 
   @staticmethod
@@ -3830,9 +3679,12 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::setRawData(const QChar *unicode, qsizetype size)
+    #  Qt goes on reading the letter where it is.
+    from . import QChar as letters
+    letters._oneAt(unicode, size)
     address = self.uglySide.call(
         'ritual_ZN7QString10setRawDataEPK5QCharx',
-        self._addressOf(unicode), size,
+        self._keptAddressOf(unicode), size,
     )
     return Rituals.takeText(address)
 
@@ -3862,9 +3714,10 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::setUnicode(const QChar *unicode, qsizetype size)
+    from . import QChar as letters
     address = self.uglySide.call(
         'ritual_ZN7QString10setUnicodeEPK5QCharx',
-        self._addressOf(unicode), size,
+        letters._oneAt(unicode, size), size,
     )
     return Rituals.takeText(address)
 
@@ -4275,6 +4128,147 @@ class QString(CuteMixin, metaclass=MetaCute):
     finally:
       Rituals.callFrom('QtCore', 'ritual_drop_QString__%s' % stem, string)
 
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether the text is the same as another, letter by letter: Qt's
+    'bool operator==(const QString &lhs, const QString &rhs)', and its forms
+    for the other texts. Written by hand on 2026-12-17.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator==
+
+    Parameters
+    ----------
+
+    other : object
+      A QString, a str, a QStringView, a QAnyStringView, a QLatin1String or a
+      QChar; a QByteArray, a QByteArrayView or bytes, whose bytes are read as
+      UTF-8.
+
+    Returns
+    -------
+
+    Any
+      True or False; NotImplemented for anything that is no text, as a
+      number or None, which Python takes for another thing than this.
+    """
+    #  bool operator==(const QString &lhs, const QString &rhs)
+    return self._compareText(other, {
+        'QString': 'ritual_ZeqRK7QStringS1_',
+        'QLatin1String': 'ritual_ZeqRK7QStringRK13QLatin1String',
+        'QChar': 'ritual_ZeqRK7QStringRK5QChar',
+        'QByteArray': 'ritual_ZeqRK7QStringRK10QByteArray',
+        'QByteArrayView': 'ritual_ZeqRK7QStringRK14QByteArrayView',
+    })
+
+  def __ne__(self, other: object) -> Any:
+    """
+    Says whether the text is another than the one given: Qt's 'bool
+    operator!=(const QString &lhs, const QString &rhs)'. Written by hand on
+    2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator!=
+    """
+    #  bool operator!=(const QString &lhs, const QString &rhs)
+    return self._compareText(other, {
+        'QString': 'ritual_ZneRK7QStringS1_',
+        'QLatin1String': 'ritual_ZneRK7QStringRK13QLatin1String',
+        'QChar': 'ritual_ZneRK7QStringRK5QChar',
+        'QByteArray': 'ritual_ZneRK7QStringRK10QByteArray',
+        'QByteArrayView': 'ritual_ZneRK7QStringRK14QByteArrayView',
+    })
+
+  def __lt__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator<(const QString &lhs, const QString
+    &rhs)'. 'localeAwareCompare' sorts as people do. Written by hand on
+    2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator<
+    """
+    #  bool operator<(const QString &lhs, const QString &rhs)
+    return self._compareText(other, {
+        'QString': 'ritual_ZltRK7QStringS1_',
+        'QLatin1String': 'ritual_ZltRK7QStringRK13QLatin1String',
+        'QChar': 'ritual_ZltRK7QStringRK5QChar',
+        'QByteArray': 'ritual_ZltRK7QStringRK10QByteArray',
+        'QByteArrayView': 'ritual_ZltRK7QStringRK14QByteArrayView',
+    })
+
+  def __gt__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator>(const QString &lhs, const QString
+    &rhs)'. 'localeAwareCompare' sorts as people do. Written by hand on
+    2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator>
+    """
+    #  bool operator>(const QString &lhs, const QString &rhs)
+    return self._compareText(other, {
+        'QString': 'ritual_ZgtRK7QStringS1_',
+        'QLatin1String': 'ritual_ZgtRK7QStringRK13QLatin1String',
+        'QChar': 'ritual_ZgtRK7QStringRK5QChar',
+        'QByteArray': 'ritual_ZgtRK7QStringRK10QByteArray',
+        'QByteArrayView': 'ritual_ZgtRK7QStringRK14QByteArrayView',
+    })
+
+  def __le__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator<=(const QString &lhs, const QString
+    &rhs)'. 'localeAwareCompare' sorts as people do. Written by hand on
+    2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator<=
+    """
+    #  bool operator<=(const QString &lhs, const QString &rhs)
+    return self._compareText(other, {
+        'QString': 'ritual_ZleRK7QStringS1_',
+        'QLatin1String': 'ritual_ZleRK7QStringRK13QLatin1String',
+        'QChar': 'ritual_ZleRK7QStringRK5QChar',
+        'QByteArray': 'ritual_ZleRK7QStringRK10QByteArray',
+        'QByteArrayView': 'ritual_ZleRK7QStringRK14QByteArrayView',
+    })
+
+  def __ge__(self, other: object) -> Any:
+    """
+    Compares the text with another by the numbers of their letters, as C++
+    sorts them: Qt's 'bool operator>=(const QString &lhs, const QString
+    &rhs)'. 'localeAwareCompare' sorts as people do. Written by hand on
+    2026-12-17; see '__eq__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#operator>=
+    """
+    #  bool operator>=(const QString &lhs, const QString &rhs)
+    return self._compareText(other, {
+        'QString': 'ritual_ZgeRK7QStringS1_',
+        'QLatin1String': 'ritual_ZgeRK7QStringRK13QLatin1String',
+        'QChar': 'ritual_ZgeRK7QStringRK5QChar',
+        'QByteArray': 'ritual_ZgeRK7QStringRK10QByteArray',
+        'QByteArrayView': 'ritual_ZgeRK7QStringRK14QByteArrayView',
+    })
+
+  def _compareText(self, other: object, rituals: Dict[str, str]) -> Any:
+    """Compares the text with another by the ritual for its class, or gives
+    NotImplemented where there is none: a QStringView and a QAnyStringView
+    compare themselves with a QString. Written by hand on 2026-12-17."""
+    from . import QByteArray, QByteArrayView, QChar, QLatin1String
+    if isinstance(other, (str, QString)):
+      #  These rituals take a QString as a text of Python.
+      return Rituals.callFrom(
+          'QtCore', rituals['QString'], str(self), str(other),
+      )
+    if isinstance(other, (bytes, bytearray)):
+      other = QByteArray(bytes(other))
+    for cls in (QLatin1String, QChar, QByteArray, QByteArrayView):
+      if isinstance(other, cls):
+        return Rituals.callFrom(
+            'QtCore', rituals[cls.__name__], str(self),
+            self._valueOf(other),
+        )
+    return NotImplemented
+
   def __str__(self) -> str:
     """
     Gives the text as a str of Python, as 'str(QString("abc"))' gives
@@ -4598,6 +4592,26 @@ class QString(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QChar)
+  def __init__(self, ch: QChar) -> None:
+    """
+    Calls Qt's 'QString::QString(QChar ch)' at once, as C++ does: a text of
+    one letter. Written by hand on 2026-12-17: the letter went to the form
+    below, which read on past it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#QString
+
+    Parameters
+    ----------
+
+    ch : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+    """
+    #  QString::QString(QChar ch)
+    self._noteCreation(QString, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QStringC1E5QChar', self._valueOf(ch),
+    ))
+    self._getUglySide()
+
   @overload(NoneType)
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -4619,9 +4633,10 @@ class QString(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  QString::QString(const QChar *unicode, qsizetype size)
+    from . import QChar as letters
     self._noteCreation(QString, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QStringC1EPK5QCharx',
-        self._addressOf(unicode), size,
+        letters._oneAt(unicode, size), size,
     ))
     self._getUglySide()
 
@@ -5058,8 +5073,10 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::insert(qsizetype i, const QChar *uc, qsizetype len)
+    from . import QChar as letters
     address = self.uglySide.call(
-        'ritual_ZN7QString6insertExPK5QCharx', i, self._addressOf(uc), len,
+        'ritual_ZN7QString6insertExPK5QCharx', i, letters._oneAt(uc, len),
+        len,
     )
     return Rituals.takeText(address)
 
@@ -5225,8 +5242,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::append(const QChar *uc, qsizetype len)
+    from . import QChar as letters
     address = self.uglySide.call(
-        'ritual_ZN7QString6appendEPK5QCharx', self._addressOf(uc), len,
+        'ritual_ZN7QString6appendEPK5QCharx', letters._oneAt(uc, len), len,
     )
     return Rituals.takeText(address)
 
@@ -5380,8 +5398,9 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back, read from its own QString.
     """
     #  QString &QString::prepend(const QChar *uc, qsizetype len)
+    from . import QChar as letters
     address = self.uglySide.call(
-        'ritual_ZN7QString7prependEPK5QCharx', self._addressOf(uc), len,
+        'ritual_ZN7QString7prependEPK5QCharx', letters._oneAt(uc, len), len,
     )
     return Rituals.takeText(address)
 
@@ -5885,9 +5904,10 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString &QString::replace(qsizetype i, qsizetype len, const QChar *s,
     #      qsizetype slen)
+    from . import QChar as letters
     address = self.uglySide.call(
         'ritual_ZN7QString7replaceExxPK5QCharx',
-        i, len, self._addressOf(s), slen,
+        i, len, letters._oneAt(s, slen), slen,
     )
     return Rituals.takeText(address)
 
@@ -6016,9 +6036,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString &QString::replace(const QChar *before, qsizetype blen, const
     #      QChar *after, qsizetype alen, Qt::CaseSensitivity cs)
+    from . import QChar as letters
     address = self.uglySide.call(
         'ritual_ZN7QString7replaceEPK5QCharxS2_xN2Qt15CaseSensitivityE',
-        self._addressOf(before), blen, self._addressOf(after), alen,
+        letters._oneAt(before, blen), blen,
+        letters._oneAt(after, alen), alen,
         cs.value,
     )
     return Rituals.takeText(address)

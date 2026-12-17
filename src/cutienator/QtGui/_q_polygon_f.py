@@ -4,7 +4,9 @@ QPolygonF binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpolygon.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpolygon.h, Qt 6.12.0. Changes made here are lost, save '__eq__',
+#  written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,6 +19,8 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
   from ..QtCore import QPointF, QRectF
   from . import QPolygon
 else:
@@ -41,10 +45,10 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPolygonF that has a ritual and that Python can call
-  so far, 11 names in all: 'swap', 'translate', 'translated', 'toPolygon',
+  so far, 12 names in all: 'swap', 'translate', 'translated', 'toPolygon',
   'isClosed', 'boundingRect', 'containsPoint', 'united', 'intersected',
-  'subtracted', 'intersects'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  'subtracted', 'intersects', '__eq__'. It can be made from Python, in 5
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -341,6 +345,22 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QPolygonF:
     """As '__copy__': C++ copies a QPolygonF whole."""
     return QPolygonF(self)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two objects have the same points in the same order: Qt's
+    'bool QList<QPointF>::operator==(const QList<QPointF> &other) const'.
+    NotImplemented for another class. Written by hand on 2026-12-17.
+    """
+    if not isinstance(other, QPolygonF):
+      return NotImplemented
+    # bool QList<QPointF>::operator==(const QList<QPointF> &other) const
+    from ..QtCore import QMetaType
+    return QMetaType.fromType(QPolygonF).equals(
+        self._valueOf(self), self._valueOf(other),
+    )
+
+  __hash__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

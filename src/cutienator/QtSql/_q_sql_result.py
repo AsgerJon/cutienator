@@ -4,7 +4,9 @@ QSqlResult binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqlresult.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqlresult.h, Qt 6.12.0. Changes made here are lost, save
+#  'boundValues', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -549,8 +551,12 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     #  int QSqlResult::boundValueCount() const
     return self.uglySide.call('ritual_ZNK10QSqlResult15boundValueCountEv')
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def boundValues(self, a0: Qt.Disambiguated_t) -> QList[QVariant]:
+  def boundValues(
+      self,
+      a0: Optional[Qt.Disambiguated_t] = None,
+  ) -> QList[QVariant]:
     """
     Calls Qt's 'QVariantList QSqlResult::boundValues(Qt::Disambiguated_t a0)
     const'.
@@ -560,9 +566,9 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
 
     Returns
     -------
@@ -570,6 +576,9 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     QList[QVariant]
       A new cute list around the copy Qt gave back. Python owns it.
     """
+    if a0 is None:
+      from ..QtCore import Qt
+      a0 = Qt.Disambiguated_t()
     #  QVariantList QSqlResult::boundValues(Qt::Disambiguated_t a0) const
     address = self.uglySide.call(
         'ritual_ZNK10QSqlResult11boundValuesEN2Qt15Disambiguated_tE',

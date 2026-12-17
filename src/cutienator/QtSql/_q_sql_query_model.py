@@ -5,8 +5,8 @@ QSqlQueryModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqlquerymodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'data', written by hand on 2026-12-07, and 'query', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -435,8 +435,9 @@ class QSqlQueryModel(QAbstractTableModel):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def query(self, a0: Qt.Disambiguated_t) -> QSqlQuery:
+  def query(self, a0: Optional[Qt.Disambiguated_t] = None) -> QSqlQuery:
     """
     Calls Qt's 'const QSqlQuery &QSqlQueryModel::query(Qt::Disambiguated_t
     a0) const'.
@@ -446,9 +447,9 @@ class QSqlQueryModel(QAbstractTableModel):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
 
     Returns
     -------
@@ -456,6 +457,9 @@ class QSqlQueryModel(QAbstractTableModel):
     QSqlQuery
       A new cute QSqlQuery around the copy Qt gave back. Python owns it.
     """
+    if a0 is None:
+      from ..QtCore import Qt
+      a0 = Qt.Disambiguated_t()
     #  const QSqlQuery &QSqlQueryModel::query(Qt::Disambiguated_t a0) const
     address = self.uglySide.call(
         'ritual_ZNK14QSqlQueryModel5queryEN2Qt15Disambiguated_tE',

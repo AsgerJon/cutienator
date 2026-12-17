@@ -4,7 +4,9 @@ QXmlStreamAttributes binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qxmlstream.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qxmlstream.h, Qt 6.12.0. Changes made here are lost, save '__eq__',
+#  written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,6 +16,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
 
 
 class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,8 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStreamAttributes that has a ritual and that
-  Python can call so far, 3 names in all: 'value', 'append', 'hasAttribute'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'value', 'append', 'hasAttribute',
+  '__eq__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -210,6 +216,24 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QXmlStreamAttributes:
     """As '__copy__': C++ copies a QXmlStreamAttributes whole."""
     return QXmlStreamAttributes(self)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two objects have equal attributes in the same order: Qt's
+    'bool QList<QXmlStreamAttribute>::operator==(const
+    QList<QXmlStreamAttribute> &other) const'. NotImplemented for another
+    class. Written by hand on 2026-12-17.
+    """
+    if not isinstance(other, QXmlStreamAttributes):
+      return NotImplemented
+    # bool QList<QXmlStreamAttribute>::operator==(const
+    #      QList<QXmlStreamAttribute> &other) const
+    from . import QMetaType
+    return QMetaType.fromType(QXmlStreamAttributes).equals(
+        self._valueOf(self), self._valueOf(other),
+    )
+
+  __hash__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

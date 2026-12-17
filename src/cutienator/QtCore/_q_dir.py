@@ -4,7 +4,8 @@ QDir binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdir.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'count', written by hand on
+#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -874,8 +875,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  SortFlags QDir::sorting() const
     return QDir.SortFlags(self.uglySide.call('ritual_ZNK4QDir7sortingEv'))
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def count(self, a0: Qt.Disambiguated_t) -> int:
+  def count(self, a0: Optional[Qt.Disambiguated_t] = None) -> int:
     """
     Calls Qt's 'qsizetype QDir::count(Qt::Disambiguated_t a0) const'.
 
@@ -884,10 +886,13 @@ class QDir(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
     """
+    if a0 is None:
+      from . import Qt
+      a0 = Qt.Disambiguated_t()
     #  qsizetype QDir::count(Qt::Disambiguated_t a0) const
     return self.uglySide.call(
         'ritual_ZNK4QDir5countEN2Qt15Disambiguated_tE', self._valueOf(a0),

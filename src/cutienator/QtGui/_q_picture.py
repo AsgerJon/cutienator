@@ -7,8 +7,8 @@ QPicture binding of the Qt C++
 #  QtGui/qpicture.h, Qt 6.12.0. Changes made here are lost, save 'data_ptr',
 #  '__doc__', written by hand on 2026-12-12, 'data', written by hand on
 #  2026-12-14, and 'paintEngine', written by hand on 2026-12-15, and 'load',
-#  'save', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'save', written by hand on 2026-12-15, and '__rlshift__', written by hand
+#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -358,7 +358,7 @@ class QPicture(QPaintDevice):
     #  QDataStream &operator<<(QDataStream &in, const QPicture &p)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK8QPicture',
-        CuteMixin._addressOf(in_), CuteMixin._valueOf(self),
+        self._addressOf(in_), self._valueOf(self),
     )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)

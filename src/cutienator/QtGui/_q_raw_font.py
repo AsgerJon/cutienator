@@ -4,7 +4,9 @@ QRawFont binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qrawfont.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qrawfont.h, Qt 6.12.0. Changes made here are lost, save
+#  'glyphIndexesForChars', written by hand on 2026-12-17 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -484,9 +486,10 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     #      quint32 *glyphIndexes, int *numGlyphs) const
     glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, True)
     numGlyphs = ctypes.c_int()
+    from ..QtCore import QChar as letters
     given = self.uglySide.call(
         'ritual_ZNK8QRawFont20glyphIndexesForCharsEPK5QChariPjPi',
-        self._addressOf(chars), numChars, glyphIndexes[0],
+        letters._oneAt(chars, numChars), numChars, glyphIndexes[0],
         ctypes.addressof(numGlyphs),
     )
     return given, numGlyphs.value

@@ -4,7 +4,10 @@ QRangeModelDetails::ConnectionStorage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qrangemodel_impl.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qrangemodel_impl.h, Qt 6.12.0. Changes made here are lost, save
+#  '_getContext', '_getConnections', '_setContext', '_setConnections',
+#  written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -413,7 +416,8 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_get_18QRangeModelDetails17ConnectionStorage7context',
     )
-    return QRangeModelDetails.AutoConnectContext._cuteAt(address)
+    from . import AutoConnectContext
+    return AutoConnectContext._cuteAt(address)
 
   @connections.GET
   def _getConnections(self) -> QSet[Connection]:
@@ -430,7 +434,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_get_18QRangeModelDetails17ConnectionStorage11connections',
     )
-    return QSet[QRangeModelDetails.ConnectionStorage.Connection]._cuteInside(address, self)
+    return QSet[ConnectionStorage.Connection]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,9 +450,9 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     QRangeModelDetails::ConnectionStorage::context'. Anything but what the
     member holds is refused with 'TypeException'.
     """
-    if not isinstance(value, (QRangeModelDetails.AutoConnectContext, NoneType)):
-      raise TypeException(
-          'context', value, QRangeModelDetails.AutoConnectContext, NoneType)
+    from . import AutoConnectContext
+    if not isinstance(value, (AutoConnectContext, NoneType)):
+      raise TypeException('context', value, AutoConnectContext, NoneType)
     #  writes the data member AutoConnectContext *
     #      QRangeModelDetails::ConnectionStorage::context
     self.uglySide.call(
@@ -464,11 +468,11 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     QRangeModelDetails::ConnectionStorage::connections'. Anything but what
     the member holds is refused with 'TypeException'.
     """
+    connections = QSet[ConnectionStorage.Connection]
     if isinstance(value, (list, tuple)):
-      value = QSet[QRangeModelDetails.ConnectionStorage.Connection](value)
-    if not isinstance(value, QSet[QRangeModelDetails.ConnectionStorage.Connection]):
-      raise TypeException(
-          'connections', value, QSet[QRangeModelDetails.ConnectionStorage.Connection])
+      value = connections(value)
+    if not isinstance(value, connections):
+      raise TypeException('connections', value, connections)
     #  writes the data member QSet<Connection>
     #      QRangeModelDetails::ConnectionStorage::connections
     self.uglySide.call(

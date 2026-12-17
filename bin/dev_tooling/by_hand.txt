@@ -2916,3 +2916,47 @@ QtMultimedia QAudio __init__ EDITED 'convertVolume' by hand on 2026-12-16 (the l
 QtWebEngineCore QWebEngineGlobalSettings __init__ EDITED 'setDnsMode' by hand on 2026-12-16 (the ledger's P133)
 QtCore5Compat QBinaryJson __init__ EDITED its four functions by hand on 2026-12-16 (the ledger's P133)
 QtQml - __init__ EDITED 'qmlInfo', 'qmlWarning' and 'qmlDebug' by hand on 2026-12-16 (the ledger's P133)
+QtCore QDataStream _q_data_stream EDITED __rshift__ (a type after '>>' gives a new value, an object is filled), __lshift__ (bytes as a QByteArray; any class of Qt with an operator for a QDataStream, by QMetaType::save; a member), _findStreamed, _loadInto and the docstring, by hand on 2026-12-17 (the ledger's P138)
+QtCore QTextStream _q_text_stream EDITED __rshift__ (a type after '>>' gives a new value; a QString and a qfloat16 filled; a number is no address; memory too small for a word refused) and the docstring, by hand on 2026-12-17 (the ledger's P138)
+QtDBus QDBusArgument _q_d_bus_argument EDITED __rshift__ (a type after '>>' gives a new value; the argument comes back, not a copy), _getReadings, _readBy, _signatureHere, _refuseReading; beginStructure, endStructure, beginArray, endArray, beginMap, endMap, beginMapEntry, endMapEntry, _beginPart, _endPart and the class variable __read_inside__ (Qt's 'const' forms for an argument being read), __init__ and swap (which hand it on) and the docstring, by hand on 2026-12-17 (the ledger's P138)
+QtBluetooth QBluetoothUuid _q_bluetooth_uuid EDITED __eq__, __ne__ and __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtCore QJsonValueRef _q_json_value_ref EDITED __eq__ and __ne__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtCore QMetaAssociation _q_meta_association EDITED __eq__ and __ne__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtCore QMetaSequence _q_meta_sequence EDITED __eq__ and __ne__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtGui QPicture _q_picture EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtGui QTextBlockFormat _q_text_block_format EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtGui QTextCharFormat _q_text_char_format EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtGui QTextFrameFormat _q_text_frame_format EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtGui QTextTableCellFormat _q_text_table_cell_format EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtPositioning QGeoCircle _q_geo_circle EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtPositioning QGeoPath _q_geo_path EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtPositioning QGeoPolygon _q_geo_polygon EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtPositioning QGeoRectangle _q_geo_rectangle EDITED __rlshift__, by hand on 2026-12-17 (the ledger's P141): they read 'CuteMixin', which nothing brought in, and raised NameError; 'self' now
+QtCore QRangeModelDetails::ConnectionStorage _connection_storage EDITED _getContext, _getConnections, _setContext and _setConnections, by hand on 2026-12-17 (the ledger's P141): they read 'QRangeModelDetails', which nothing brought in, and raised NameError
+QtCore QDir _q_dir EDITED count, by hand on 2026-12-17 (the ledger's P140): called without the tag 'Qt::Disambiguated_t' C++ fills in by itself
+QtCore QMetaType _q_meta_type EDITED isRegistered and isValid, by hand on 2026-12-17 (the ledger's P140): called without the tag 'Qt::Disambiguated_t' C++ fills in by itself
+QtCore QUuid _q_uuid EDITED isNull, variant and version, by hand on 2026-12-17 (the ledger's P140): called without the tag 'Qt::Disambiguated_t' C++ fills in by itself
+QtSql QSqlResult _q_sql_result EDITED boundValues, by hand on 2026-12-17 (the ledger's P140): called without the tag 'Qt::Disambiguated_t' C++ fills in by itself
+QtSql QSqlQueryModel _q_sql_query_model EDITED query, by hand on 2026-12-17 (the ledger's P140): called without the tag 'Qt::Disambiguated_t' C++ fills in by itself
+QtCore QString _q_string EDITED __eq__, __ne__, __lt__, __gt__, __le__, __ge__ and _compareText, by hand on 2026-12-17 (the ledger's P143): Qt's comparison of two texts, with every class of a text; two equal ones were told apart
+QtCore QString _q_string EDITED fromRawData, setRawData, setUnicode, insert, append, prepend, replace and __init__, by hand on 2026-12-17 (the ledger's P146): a QChar and a count above 1 is refused, by QChar._oneAt; QString(QChar) is a form of its own
+QtCore QStringView _q_string_view EDITED __eq__, __ne__, __lt__, __gt__, __le__, __ge__ and _compareText, by hand on 2026-12-17 (the ledger's P143): Qt's comparison of two texts, with every class of a text; two equal ones were told apart
+QtCore QAnyStringView _q_any_string_view EDITED __eq__, __ne__, __lt__, __gt__, __le__, __ge__ and _compareText, by hand on 2026-12-17 (the ledger's P143): Qt's comparison of two texts, with every class of a text; two equal ones were told apart
+QtCore QByteArray _q_byte_array EDITED __eq__, __ne__, __lt__, __gt__, __le__, __ge__ with a str, by hand on 2026-12-17 (the ledger's P143): one longer than a letter raised ValueError
+QtCore QByteArrayView _q_byte_array_view EDITED __eq__, __ne__, __lt__, __gt__, __le__, __ge__ with a str, by hand on 2026-12-17 (the ledger's P143): one longer than a letter raised ValueError
+QtCore QLatin1Char _q_latin1_char EDITED __eq__, __ne__, __lt__, __gt__, __le__, __ge__ with a str, by hand on 2026-12-17 (the ledger's P143): one that is no letter is unequal, where it raised ValueError
+QtCore QChar _q_char EDITED _oneAt, by hand on 2026-12-17 (the ledger's P146)
+QtCore QStringMatcher _q_string_matcher EDITED indexIn and __init__, by hand on 2026-12-17 (the ledger's P146): a QChar and a count above 1 is refused, by QChar._oneAt
+QtCore QCollator _q_collator EDITED compare, its form for letters, by hand on 2026-12-17 (the ledger's P146): a QChar and a count above 1 is refused, by QChar._oneAt
+QtGui QRawFont _q_raw_font EDITED glyphIndexesForChars, by hand on 2026-12-17 (the ledger's P146): a QChar and a count above 1 is refused, by QChar._oneAt
+QtCore5Compat QTextEncoder _q_text_encoder EDITED fromUnicode, by hand on 2026-12-17 (the ledger's P146): a QChar and a count above 1 is refused, by QChar._oneAt
+QtCore5Compat QTextCodec _q_text_codec EDITED fromUnicode and convertFromUnicode, by hand on 2026-12-17 (the ledger's P146): a QChar and a count above 1 is refused, by QChar._oneAt
+QtCore QXmlStreamAttributes _q_xml_stream_attributes EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): Qt's, by QMetaType::equals
+QtGui QPolygon _q_polygon EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): Qt's, by QMetaType::equals
+QtGui QPolygonF _q_polygon_f EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): Qt's, by QMetaType::equals
+QtGui QRgba64 _q_rgba64 EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): by the number, as C++ does
+QtGui QVulkanLayer _q_vulkan_layer EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): by name, version and specVersion, as Qt does
+QtGui QVulkanExtension _q_vulkan_extension EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): by name and version, as Qt does
+QtDBus QDBusObjectPath _q_d_bus_object_path EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): by the path, as Qt does; with __lt__
+QtDBus QDBusSignature _q_d_bus_signature EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): by the signature, as Qt does; with __lt__
+QtDBus QDBusVariant _q_d_bus_variant EDITED __eq__ and __hash__, by hand on 2026-12-17 (the ledger's P143): by the value, as Qt does

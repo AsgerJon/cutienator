@@ -4,7 +4,9 @@ QBluetoothUuid binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtBluetooth/qbluetoothuuid.h, Qt 6.12.0. Changes made here are lost.
+#  QtBluetooth/qbluetoothuuid.h, Qt 6.12.0. Changes made here are lost, save
+#  '__eq__', '__ne__', '__rlshift__', written by hand on 2026-12-17 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -626,7 +628,7 @@ class QBluetoothUuid(QUuid):
     #  bool operator==(const QBluetoothUuid &a, const QBluetoothUuid &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK14QBluetoothUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+        self._valueOf(self), self._valueOf(b),
     )
 
   @overload.fallback
@@ -656,7 +658,7 @@ class QBluetoothUuid(QUuid):
     #  bool operator!=(const QBluetoothUuid &a, const QBluetoothUuid &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK14QBluetoothUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+        self._valueOf(self), self._valueOf(b),
     )
 
   @overload.fallback
@@ -691,7 +693,7 @@ class QBluetoothUuid(QUuid):
     #  QDebug operator<<(QDebug debug, const QBluetoothUuid &uuid)
     address = Rituals.callFrom(
         'QtBluetooth', 'ritual_Zls6QDebugRK14QBluetoothUuid',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+        self._valueOf(debug), self._valueOf(self),
     )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)

@@ -4,11 +4,11 @@ QChar binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qchar.h,
-#  Qt 6.12.0. Changes made here are lost, save 'fromUcs4', written by hand
-#  on 2026-12-06, and '__init__', its forms taking a letter, a number, a
-#  special character and a QLatin1Char, '_isOneLetter', '__cast_as__' and
-#  '__doc__', written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  Qt 6.12.0. Changes made here are lost, save 'fromUcs4', written by hand on
+#  2026-12-06, and '__init__', its forms taking a letter, a number, a special
+#  character and a QLatin1Char, '_isOneLetter', '__cast_as__' and '__doc__',
+#  written by hand on 2026-12-16, and '_oneAt', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -2474,6 +2474,34 @@ class QChar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _oneAt(letter: Optional[QChar], count: int) -> Optional[int]:
+    """
+    Gives the address of a letter for a function of Qt that reads as many
+    letters from there on as it is told, as 'QString::append(const QChar *,
+    qsizetype)'. C++ hands it an array of them; a QChar a program made is
+    one. A QChar Qt gave by its address, as 'QString.constData()', stands in
+    an array of Qt's, and the count is the program's to know, as in C++. None
+    is no letter, and no address. Written by hand on 2026-12-17: a count
+    above 1 read what lies after the letter in memory.
+
+    Raises
+    ------
+
+    ValueError
+      The count is more than there are, or below 0, which has Qt read until
+      it meets a zero. A text is handed over as a str.
+    """
+    if letter is None:
+      if count <= 0:
+        return None
+    elif count in (0, 1) or not letter.uglySide.isOwned():
+      return letter._valueOf(letter)
+    infoSpec = """%s where Qt reads %d letters: hand a text over as a str,
+    which says by itself how many there are."""
+    given = 'One QChar is given' if letter is not None else 'None is given'
+    raise ValueError(' '.join((infoSpec % (given, count)).split()))
 
   @staticmethod
   @overload(int)

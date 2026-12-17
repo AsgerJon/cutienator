@@ -3118,6 +3118,25 @@ class CuteMixin(BaseObject):
       type.__setattr__(cls, '__lent_by_address__', known)
     return known
 
+  def _equalInQt(self, other: Any) -> Optional[bool]:
+    """
+    Says whether this object equals another of the same class by the
+    'operator==' of the class in C++, which Qt's meta-types know
+    ('QMetaType::equals'): for a class whose operator has no ritual of its
+    own, as a list, which is one for each thing a list can hold. None where
+    the two are of different classes, or Qt knows no such operator.
+    """
+    if type(self) is not type(other):
+      return None
+    from ..QtCore import QMetaType
+    try:
+      metaType = QMetaType.fromType(type(self))
+    except (TypeError, NotImplementedError):
+      return None
+    if not metaType.isEqualityComparable():
+      return None
+    return metaType.equals(self._valueOf(self), self._valueOf(other))
+
   @classmethod
   def _standsForOne(cls, qtClasses: Tuple[str, ...]) -> bool:
     """Says whether this class, or one it is built on, stands for one

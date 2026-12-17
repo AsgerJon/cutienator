@@ -5,7 +5,8 @@ QMetaAssociation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost, save
-#  'fromContainer', written by hand on 2026-12-06 and kept by hand; see
+#  'fromContainer', written by hand on 2026-12-06, and '__eq__', '__ne__',
+#  written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -531,7 +532,7 @@ class QMetaAssociation(QMetaContainer):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK16QMetaAssociationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._valueOf(self), self._valueOf(rhs),
     )
 
   @overload.fallback
@@ -562,7 +563,7 @@ class QMetaAssociation(QMetaContainer):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK16QMetaAssociationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._valueOf(self), self._valueOf(rhs),
     )
 
   @overload.fallback

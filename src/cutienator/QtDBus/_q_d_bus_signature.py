@@ -4,7 +4,9 @@ QDBusSignature binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusextratypes.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusextratypes.h, Qt 6.12.0. Changes made here are lost, save
+#  '__eq__', '__lt__', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QLatin1String
 else:
@@ -43,8 +45,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusSignature that has a ritual and that Python can
-  call so far, 3 names in all: 'swap', 'setSignature', 'signature'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  call so far, 5 names in all: 'swap', 'setSignature', 'signature', '__eq__',
+  '__lt__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,6 +164,30 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QDBusSignature:
     """As '__copy__': C++ copies a QDBusSignature whole."""
     return QDBusSignature(self)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two objects have the same signature: Qt's 'bool
+    operator==(const QDBusSignature &lhs, const QDBusSignature &rhs)'.
+    NotImplemented for another class. Written by hand on 2026-12-17.
+    """
+    if not isinstance(other, QDBusSignature):
+      return NotImplemented
+    # bool operator==(const QDBusSignature &lhs, const QDBusSignature &rhs)
+    return self.signature() == other.signature()
+
+  __hash__ = None
+
+  def __lt__(self, other: object) -> Any:
+    """
+    Says whether the signature comes before the other's, letter by letter:
+    Qt's 'bool operator<(const QDBusSignature &lhs, const QDBusSignature
+    &rhs)'. NotImplemented for another class. Written by hand on 2026-12-17.
+    """
+    if not isinstance(other, QDBusSignature):
+      return NotImplemented
+    # bool operator<(const QDBusSignature &lhs, const QDBusSignature &rhs)
+    return self.signature() < other.signature()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

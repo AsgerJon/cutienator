@@ -5,8 +5,8 @@ QRgba64 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qrgba64.h,
 #  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
-#  written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and '__eq__', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,6 +19,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
 
 
 class QRgba64(CuteMixin, metaclass=MetaCute):
@@ -34,11 +38,12 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRgba64 that has a ritual and that Python can call
-  so far, 23 names in all: 'fromRgba64', 'fromRgba', 'fromArgb32',
+  so far, 24 names in all: 'fromRgba64', 'fromRgba', 'fromArgb32',
   'isOpaque', 'isTransparent', 'red', 'green', 'blue', 'alpha', 'setRed',
   'setGreen', 'setBlue', 'setAlpha', 'red8', 'green8', 'blue8', 'alpha8',
   'toArgb32', 'toRgb16', 'premultiplied', 'unpremultiplied', '__int__',
-  '__index__'. It can be made from Python, in 3 ways; see '__init__'.
+  '__index__', '__eq__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -473,6 +478,18 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     """
     #  quint64 QRgba64::operator unsigned long long() const
     return self.uglySide.call('ritual_ZNK7QRgba64cvyEv')
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two objects have the same color: C++ compares the numbers
+    Qt's 'quint64 QRgba64::operator quint64() const' gives. NotImplemented
+    for another class. Written by hand on 2026-12-17.
+    """
+    if not isinstance(other, QRgba64):
+      return NotImplemented
+    return int(self) == int(other)
+
+  __hash__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

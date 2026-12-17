@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import BytesLike, CuteMixin, CuteSpace, MetaCute
-from ..cute import ShortNameMeta
+from ..cute import BytesLike, CuteMixin, CuteNumber, CuteSpace
+from ..cute import MetaCute, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -134,7 +134,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
   }
   #  The class of Python that stands for one type of number: 'int' for
   #  Qt's 'int', 'float' for its 'qreal'.
-  __python_numbers__ = {int: 'int', float: 'qreal'}
+  __python_numbers__ = {int: 'int', float: 'qreal', bool: 'bool'}
   #  The roles of the rituals of a set.
   __set_roles__ = ('make', 'add', 'size', 'at', 'drop')
 
@@ -257,6 +257,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     infoSpec = """Qt has no set of '%s' that cutienator knows."""
     if element is str:
       return cls._getTextSpecialization()
+    element = CuteNumber.nameOf(element)
     if isinstance(element, str):
       if element not in cls.__number_names__:
         raise TypeError(infoSpec % element)
@@ -317,6 +318,27 @@ class QSet(CuteMixin, metaclass=MetaCute):
   def __contains__(self, element: Any) -> bool:
     """Says whether an element equal to the one given is in the set."""
     return any(held == element for held in self)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two sets hold equal elements, as Qt's 'bool
+    QSet::operator==(const QSet &other) const'; a set or frozenset of Python
+    is compared so too. NotImplemented for anything that is no set. As a set
+    of Python, it has no hash: it can change.
+    """
+    if self is other:
+      return True
+    if not isinstance(other, (QSet, set, frozenset)):
+      return NotImplemented
+    if len(self) != len(other):
+      return False
+    told = self._equalInQt(other)
+    if told is not None:
+      return told
+    given = [*other]
+    return all(any(mine == one for one in given) for mine in self)
+
+  __hash__ = None
 
   def __str__(self) -> str:
     """Shows the set as it is made: its specialization and its elements."""

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from . import BytesLike, CuteMixin, CuteSpace, MetaCute
+from . import BytesLike, CuteMixin, CuteNumber, CuteSpace, MetaCute
 from . import ShortNameMeta
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -366,7 +366,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     infoSpec = """Qt has no '%s[%s]' that cutienator knows."""
     if not isinstance(pair, tuple) or len(pair) != 2:
       raise TypeError(infoSpec % (cls.__name__, pair))
-    key, value = pair
+    key, value = (CuteNumber.nameOf(side) for side in pair)
     late = any(
         MetaCute.findPlaceholderName(side) is not None for side in pair)
     keyName = cls._findSideName(key)
@@ -448,6 +448,51 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   def __iter__(self) -> Iterator:
     """Gives the keys, in the order Qt keeps them."""
     yield from self.keys()
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two maps hold equal keys with equal values, as Qt's 'bool
+    QMap::operator==(const QMap &lhs, const QMap &rhs)'; a dict of Python is
+    compared so too. The values of a key that is there more than once are the
+    same ones in a QMultiHash, and in the same order in a QMultiMap.
+    NotImplemented for anything that is no map. As a dict of Python, it has
+    no hash: it can change.
+    """
+    if self is other:
+      return True
+    if not isinstance(other, (CuteMap, dict)):
+      return NotImplemented
+    if len(self) != len(other):
+      return False
+    told = self._equalInQt(other)
+    if told is not None:
+      return told
+    if self._holdsOnce() and (
+        isinstance(other, dict) or other._holdsOnce()):
+      try:
+        return all(key in other and other[key] == value
+                   for key, value in self.items())
+      except TypeError:
+        #  A key that has no hash is in no dict of Python.
+        return False
+    given = [*other.items()]
+    if self._getRoot().__map_pattern__ == 'QMultiMap':
+      return [*self.items()] == given
+    for mine in self.items():
+      for place, pair in enumerate(given):
+        if mine[0] == pair[0] and mine[1] == pair[1]:
+          del given[place]
+          break
+      else:
+        return False
+    return True
+
+  __hash__ = None
+
+  def _holdsOnce(self) -> bool:
+    """Says whether a key is in the map once at most: in all but a QMultiMap
+    and a QMultiHash."""
+    return not self._getRoot().__map_pattern__.startswith('QMulti')
 
   def __str__(self) -> str:
     """Shows the map as it is made: its specialization, its keys and

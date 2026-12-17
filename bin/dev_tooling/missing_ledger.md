@@ -131,7 +131,9 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P138 | gap | 'stream >> x': a number or a text read out of a QDataStream or a QTextStream, and a QString or a QChar written into a QDataStream | 2 classes | a design, shown to him first; see the entry |
+| P144 | fault | A picture replaced while a QPainter is at work on it, as by 'image.loadFromData(data)', ends the program at the painter's next line, as in C++ | functions of QImage and QPixmap, not counted | by hand; see the entry |
+| P142 | note | An array of D-Bus begun with 'QMetaType.fromType(int)' holds numbers of four bytes, and 'argument << 1' writes one of eight, which ends the program in the library of D-Bus | 1 | by hand; see the entry |
+| P145 | gap | 'len(x)' of a QByteArray and a QString is refused; 'size()' gives it | 2 classes | by hand; see the entry |
 | P139 | gap | A member of an enumerating class put into a QDebug: refused, where C++ writes 'Qt::AlignLeft' | 1 form | by hand; see the entry |
 | P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
@@ -148,7 +150,14 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 32 problems (at about 23:26 on
+In all: 94 gaps in 15 rows, and 34 problems (at about 01:09 on
+2026-12-17
+P143 and P146 struck, the comparison of texts, lists, sets and maps, and a
+letter that was read as many; at about 00:47 on
+2026-12-17
+P138 struck, values read out of a stream by their type; P140 and P141 found
+and struck, functions that asked for a tag and functions that read a name
+nothing gave them; P142 to P146 new, found beside it; at about 23:26 on
 2026-12-16
 the 35 functions of Qt's namespaces of P133 written, QtTest left; P136 and
 P137 found and struck, numbers that reached Qt as others and letters that
@@ -1000,17 +1009,78 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   TypeError, where C++ writes 'Qt::AlignLeft' by the QMetaEnum of the class;
   'QDebug.toString' does too. A value of a class of Qt, a QObject, a list and
   a dict go in since P133.
-- P138. Found 2026-12-16, open, older than the ledger: a program cannot read
-  a number out of a QDataStream. C++ writes 'stream >> x', which fills a
-  variable of its own type; a number of Python cannot be filled, and those 14
-  operators of QDataStream and 13 of QTextStream stand in the class files as
-  "an operator taking a number, text or list to change". PySide6 has
-  functions of its own for a QDataStream, as 'readInt32()' and
-  'writeInt32(5)', which Qt has not. What is needed is a way to say the type,
-  as 'QDBusArgument.asVariant' and 'readBytes(cls)' have one. And a QString
-  and a QChar are refused by a QDataStream ('QDataStream &operator<<(
-  QDataStream &, const QString &)'); a str goes in as C's text, its bytes
-  with their length and a zero at the end (2026-12-12).
+- P146. Found and struck 2026-12-17, by hand, older: 'QString(QChar('a'))'
+  went to 'QString(const QChar *unicode, qsizetype size)' with a size of -1,
+  which reads on until it meets a zero: the letter came back with what lay
+  after it in memory. It has Qt's 'QString(QChar ch)' now. The 14 other
+  functions with a 'const QChar *' and a count, of QString, QStringMatcher,
+  QCollator, QRawFont, QTextEncoder and QTextCodec, refuse a count above 1
+  for a QChar a program made ('QChar._oneAt'); one Qt gave, as
+  'text.constData()', stands in an array of Qt's and is taken with any.
+- P145. Found 2026-12-17, open, older: 'len(x)' of a QByteArray and of a
+  QString raises TypeError. Both have 'size()', and a QList, a QSet and a map
+  have 'len'.
+- P144. Found 2026-12-17, open, older: 'image.loadFromData(data)' while a
+  QPainter is at work on the image gives True, and the painter's next line
+  ends the program, as it would in C++. 'stream >> image' raises RuntimeError
+  there since P138, by 'paintingActive'. To be looked at: every function that
+  puts another picture in the place of the one there, as 'load',
+  'loadFromData' and 'swap' of QImage and QPixmap.
+- P143. Found and struck 2026-12-17, by hand, older than the ledger: two
+  objects C++ calls equal were not equal, without a word. 'QString('a') ==
+  QString('a')' and 'QString('a') == 'a'' were False, and so were two equal
+  lists. Of the 220 classes of Qt with an operator '==' or '<' that can be
+  made here with nothing, 187 answered as Qt does and 33 did not
+  (`tmp/keep/eldritch/stream/equal_table.py`). Now: QString, QStringView and
+  QAnyStringView compare with every class of a text, a str and bytes; a list,
+  a set and a map with another and with Python's ('QMetaType::equals' where
+  Qt knows the operator, else element by element); QPolygon, QPolygonF,
+  QXmlStreamAttributes, QRgba64, QVulkanLayer, QVulkanExtension,
+  QDBusObjectPath, QDBusSignature and QDBusVariant. As Python has it for what
+  can change, none of them has a hash: 'str(text)' is the key of a dict. A
+  QByteArray, a QByteArrayView and a QLatin1Char raised ValueError in '=='
+  with a str of more than one letter; the first two compare its bytes now.
+  LEFT: QAtomicInt, QHashSeed and QOperatingSystemVersionBase, which C++
+  compares by turning them into a number; an item of a list, table, tree or
+  standard model has no '==' in C++, and is equal to itself alone.
+- P142. Found 2026-12-17, open: in an array of D-Bus begun with
+  'QMetaType.fromType(int)', Qt's 'int' of four bytes, 'argument << 1' writes
+  an int of Python as eight, as P136 has it everywhere for D-Bus, and the
+  library of D-Bus ends the program. 'argument << qint32(1)' fits, and an
+  array begun with 'QMetaType.fromName(b'qlonglong')' takes an int. A program
+  hands a list to D-Bus by its hint, 'list[qint32]', and meets no
+  QDBusArgument.
+- P141. Found and struck 2026-12-17, by hand, older: 24 functions of 14 class
+  files raised NameError at the first use, as they read a name nothing
+  brought in: 'CuteMixin' in '==' of QMetaSequence, QMetaAssociation,
+  QJsonValueRef and QBluetoothUuid and in '<<' of QPicture, four text formats
+  and four shapes of QtPositioning, and 'QRangeModelDetails' in the two
+  members of its ConnectionStorage. Found by reading every class file with
+  Python's 'symtable'; a test does it from now on.
+- P140. Found and struck 2026-12-17, by hand, older: eight functions asked
+  for a tag C++ fills in by itself, 'Qt::Disambiguated_t':
+  'QUuid().isNull()', 'version()' and 'variant()', 'QDir.count()',
+  'QMetaType.isValid()' and 'isRegistered()', 'QSqlQueryModel.query()' and
+  'QSqlResult.boundValues()' were refused.
+- P138. Found 2026-12-16, older than the ledger, struck 2026-12-17, by hand:
+  a program could not read out of a QDataStream what it wrote. C++ fills a
+  variable, 'quint16 x; stream >> x;', and a number of Python cannot be
+  filled, so its type is named: 'number = stream >> quint16' (his word of
+  2026-12-17: parity of what can be done, not PySide6's names). One rule for
+  QDataStream, QTextStream and QDBusArgument: a type after '>>' gives a new
+  value, an object is filled and the stream comes back. For a QDataStream:
+  the sized numbers, int, bool, float, str, bytes, the members of enumerating
+  classes Qt's meta-types know, and the 94 classes with an operator, by
+  'QMetaType::load'; before it none could be read. '<<' takes all of them
+  too, by 'QMetaType::save'; 68 of the 94 were refused. WHAT IS WRITTEN
+  OTHERWISE NOW: 'stream << b'ab'' writes a QByteArray, where it wrote C's
+  text, with a zero after it, up to the first zero in it. A QTextStream reads
+  a number into memory no more: 'stream >> 5' wrote to the address 5. A
+  QDBusArgument being read enters arrays, maps and structures ('beginArray'
+  and the others called Qt's forms for one being written), checks what stands
+  there, and comes back itself in place of a copy. With it 'qint8', the one
+  size 'cutienator.cute' had not, and 'QList[quint16]', where the name
+  ''quint16'' alone was taken.
 - P137. Found and struck 2026-12-16, by hand, older: a QChar could be made of
   its two bytes alone. 'QChar('a')', 'QChar(0x61)', 'QChar(QChar.
   SpecialCharacter.Nbsp)' and 'QChar(QLatin1Char(b'a'))' are Qt's other
@@ -2060,6 +2130,29 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-17, at about 01:09, on his word to go on: P143, the comparison of
+  texts, lists, sets and maps and of nine classes more; P146, a letter read
+  as many; see their entries. `tests/test_ledger_p143_equal.py` (9 tests). No
+  ritual written, so no Summon. Checked on his PC, one core, with the display
+  hidden: the table of 220 classes before and after; every list, set and map
+  cutienator has, 161 of them, two made alike; every class of a text against
+  every other; the suite, 245 of 245 test files pass (55 skip something),
+  12m07s; the five example checks. Not checked: another system than Linux.
+
+- 2026-12-17, at about 00:47, on his word to go on: P138, reading out of a
+  stream by a type, in QDataStream, QTextStream and QDBusArgument; P140, the
+  tag of eight functions; P141, the missing names of 24; see their entries.
+  `tests/test_ledger_p138_streams.py` (18 tests). No ritual written, so no
+  Summon. Checked on his PC, one core, with the display hidden: the 94
+  classes with an operator for a QDataStream, each written and read back
+  before and after, as a table; 60 readings of a QTextStream and as many of a
+  QDataStream, right and wrong; a device of Python that raises; a picture
+  being painted on; 2000 turns with no more memory; a QDBusArgument over a
+  connection of two ends inside one program, on a socket in a folder of its
+  own, no bus of his PC asked; the suite, 244 of 244 test files pass (55 skip
+  something), 8m56s; the five example checks. Not checked: another system
+  than Linux.
 
 - 2026-12-16, at about 23:26, on his word to go on: P133, the 35 functions of
   Qt's namespaces and six more, in 23 rituals; P136, numbers that reached Qt

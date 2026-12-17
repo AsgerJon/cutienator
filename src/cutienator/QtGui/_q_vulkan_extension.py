@@ -5,8 +5,8 @@ QVulkanExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost, save
-#  '_setName', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_setName', written by hand on 2026-12-15, and '__eq__', written by hand
+#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,6 +18,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
 
 
 class QVulkanExtension(CuteMixin, metaclass=MetaCute):
@@ -165,6 +169,20 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QVulkanExtension:
     """As '__copy__': C++ copies a QVulkanExtension whole."""
     return QVulkanExtension(self)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two objects have the same 'name' and 'version': Qt's 'bool
+    operator==(const QVulkanExtension &lhs, const QVulkanExtension &rhs)'.
+    NotImplemented for another class. Written by hand on 2026-12-17.
+    """
+    if not isinstance(other, QVulkanExtension):
+      return NotImplemented
+    # bool operator==(const QVulkanExtension &lhs, const QVulkanExtension
+    #      &rhs)
+    return self.name == other.name and self.version == other.version
+
+  __hash__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,7 +4,9 @@ QTextEncoder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qtextcodec.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qtextcodec.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromUnicode', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -263,9 +265,10 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QTextEncoder::fromUnicode(const QChar *uc, int len)
+    from ..QtCore import QChar as letters
     address = self.uglySide.call(
         'ritual_ZN12QTextEncoder11fromUnicodeEPK5QChari',
-        self._addressOf(uc), len,
+        letters._oneAt(uc, len), len,
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)

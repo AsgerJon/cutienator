@@ -5,8 +5,12 @@ QDBusArgument binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDBus/qdbusargument.h, Qt 6.12.0. Changes made here are lost, save
-#  '__lshift__', '__doc__', written by hand on 2026-12-16 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', '__doc__', written by hand on 2026-12-16, and '__rshift__',
+#  '_getReadings', '_readBy', '_signatureHere', '_refuseReading', '__init__',
+#  'swap', 'beginStructure', 'endStructure', 'beginArray', 'endArray',
+#  'beginMap', 'endMap', 'beginMapEntry', 'endMapEntry', '_beginPart',
+#  '_endPart', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Dict, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaType, QVariant
   from . import QDBusObjectPath, QDBusSignature, QDBusUnixFileDescriptor
@@ -68,40 +72,6 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusArgument::~QDBusArgument()': the destructor: Python removes
     its C++ QDBusArgument by it, and has no other use for it.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uchar &arg) const':
-    an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(bool &arg) const':
-    an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(short &arg) const':
-    an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(ushort &arg) const':
-    an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(int &arg) const': an
-    operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uint &arg) const':
-    an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(qlonglong &arg)
-    const': an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(qulonglong &arg)
-    const': an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(double &arg) const':
-    an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QString &arg)
-    const': an operator taking a number, text or list to change.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QStringList &arg)
-    const': an operator taking a number, text or list to change.
-  - Qt's 'void QDBusArgument::beginStructure() const': takes in Python what
-    'void QDBusArgument::beginStructure()' takes.
-  - Qt's 'void QDBusArgument::endStructure() const': takes in Python what
-    'void QDBusArgument::endStructure()' takes.
-  - Qt's 'void QDBusArgument::endArray() const': takes in Python what 'void
-    QDBusArgument::endArray()' takes.
-  - Qt's 'void QDBusArgument::endMap() const': takes in Python what 'void
-    QDBusArgument::endMap()' takes.
-  - Qt's 'void QDBusArgument::beginMapEntry() const': takes in Python what
-    'void QDBusArgument::beginMapEntry()' takes.
-  - Qt's 'void QDBusArgument::endMapEntry() const': takes in Python what
-    'void QDBusArgument::endMapEntry()' takes.
 
   What has no ritual
   ------------------
@@ -160,6 +130,9 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  How many structures, arrays, maps and entries of one are begun and not
+  #  ended in an argument being read; see '_beginPart'.
+  __read_inside__ = 0
 
   #  Public Variables
 
@@ -559,147 +532,127 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
-  @overload(QDBusVariant)
-  def __rshift__(self, arg: QDBusVariant) -> QDBusArgument:
+  @overload(type)
+  def __rshift__(self, cls: type) -> Any:
     """
-    Calls Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusVariant
-    &arg) const'.
+    Reads a new value of a type and gives it, as 'number = argument >> int'.
+    C++ fills a variable, 'int x; argument >> x;', and picks by its type
+    which of Qt's 'operator>>' reads; a number of Python cannot be filled, so
+    its type is named. Written by hand on 2026-12-17.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
 
     Parameters
     ----------
 
-    arg : QDBusVariant
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+    cls : type
+      int or a sized number of 'cutienator.cute', as quint16, for a whole
+      number of any size; bool; float; str for a text, an object path or a
+      signature; bytes for an array of bytes; or QString, QByteArray,
+      QStringList, QDBusVariant, QDBusObjectPath, QDBusSignature and
+      QDBusUnixFileDescriptor, of which a new object comes back.
 
     Returns
     -------
 
-    QDBusArgument
-      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
-    """
-    #  const QDBusArgument &QDBusArgument::operator>>(QDBusVariant &arg)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK13QDBusArgumentrsER12QDBusVariant', self._addressOf(arg),
-    )
-    return QDBusArgument._cuteOwning(address)
+    Any
+      The value.
 
-  @overload(QDBusObjectPath)
-  def __rshift__(self, arg: QDBusObjectPath) -> QDBusArgument:
+    Raises
+    ------
+
+    TypeError
+      What stands there is not of the type, as 'currentSignature' tells, or
+      nothing is left to read; C++ gives any number then. Nothing is read.
+
+    OverflowError
+      The number read does not fit the sized number named.
     """
-    Calls Qt's 'const QDBusArgument
-    &QDBusArgument::operator>>(QDBusObjectPath &arg) const'.
+    from ..cute import CuteNumber
+    here = self._signatureHere()
+    name = {
+        'y': 'uchar', 'n': 'short', 'q': 'ushort', 'i': 'int', 'u': 'uint',
+        'x': 'qlonglong', 't': 'qulonglong', 'b': 'bool', 'd': 'double',
+    }.get(here, None)
+    if name is not None:
+      #  const QDBusArgument &QDBusArgument::operator>>(uint &arg) const
+      #  and the forms for the other numbers
+      number = CuteNumber.readForm(cls, {name: {
+          'uchar': 'ritual_ZNK13QDBusArgumentrsERh',
+          'short': 'ritual_ZNK13QDBusArgumentrsERs',
+          'ushort': 'ritual_ZNK13QDBusArgumentrsERt',
+          'int': 'ritual_ZNK13QDBusArgumentrsERi',
+          'uint': 'ritual_ZNK13QDBusArgumentrsERj',
+          'qlonglong': 'ritual_ZNK13QDBusArgumentrsERx',
+          'qulonglong': 'ritual_ZNK13QDBusArgumentrsERy',
+          'bool': 'ritual_ZNK13QDBusArgumentrsERb',
+          'double': 'ritual_ZNK13QDBusArgumentrsERd',
+      }[name]}, '' if name in ('bool', 'double') else name, self._readBy)
+      if number is not NotImplemented:
+        return number
+    from ..QtCore import QByteArray, QString
+    if issubclass(cls, str) and here in ('s', 'o', 'g'):
+      text = QString()
+      self >> text
+      return cls(text)
+    if issubclass(cls, bytes) and here == 'ay':
+      array = QByteArray()
+      self >> array
+      return cls(bytes(array))
+    for known, (signatures, _) in self._getReadings().items():
+      if issubclass(cls, known) and here in signatures:
+        made = cls()
+        self >> made
+        return made
+    self._refuseReading(cls, here)
+
+  @overload(object)
+  def __rshift__(self, target: object) -> QDBusArgument:
+    """
+    Fills an object with what is read, and gives the argument back, as C++'s
+    'argument >> path': Qt's 'const QDBusArgument &QDBusArgument::operator>>(
+    QDBusObjectPath &arg) const' and its likes. A type in its place gives a
+    new value, as 'path = argument >> QDBusObjectPath'; see the other form.
+    Written by hand on 2026-12-17; before it a copy of the argument came
+    back, and the second of 'argument >> first >> second' was read from it
+    alone.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
 
     Parameters
     ----------
 
-    arg : QDBusObjectPath
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+    target : object
+      A QString, QByteArray, QStringList, QDBusVariant, QDBusObjectPath,
+      QDBusSignature or QDBusUnixFileDescriptor. The change is seen in it.
 
     Returns
     -------
 
     QDBusArgument
-      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
+      This argument.
+
+    Raises
+    ------
+
+    TypeError
+      What stands there does not go into the object, nothing is left to read,
+      or the object is a value of Python, as a number, which cannot be
+      filled.
     """
-    #  const QDBusArgument &QDBusArgument::operator>>(QDBusObjectPath &arg)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK13QDBusArgumentrsER15QDBusObjectPath',
-        self._addressOf(arg),
-    )
-    return QDBusArgument._cuteOwning(address)
-
-  @overload(QDBusSignature)
-  def __rshift__(self, arg: QDBusSignature) -> QDBusArgument:
-    """
-    Calls Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusSignature
-    &arg) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
-
-    Parameters
-    ----------
-
-    arg : QDBusSignature
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    QDBusArgument
-      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
-    """
-    #  const QDBusArgument &QDBusArgument::operator>>(QDBusSignature &arg)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK13QDBusArgumentrsER14QDBusSignature',
-        self._addressOf(arg),
-    )
-    return QDBusArgument._cuteOwning(address)
-
-  @overload(QDBusUnixFileDescriptor)
-  def __rshift__(self, arg: QDBusUnixFileDescriptor) -> QDBusArgument:
-    """
-    Calls Qt's 'const QDBusArgument
-    &QDBusArgument::operator>>(QDBusUnixFileDescriptor &arg) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
-
-    Parameters
-    ----------
-
-    arg : QDBusUnixFileDescriptor
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    QDBusArgument
-      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
-    """
-    #  const QDBusArgument &QDBusArgument::operator>>(QDBusUnixFileDescriptor
-    #      &arg) const
-    address = self.uglySide.call(
-        'ritual_ZNK13QDBusArgumentrsER23QDBusUnixFileDescriptor',
-        self._addressOf(arg),
-    )
-    return QDBusArgument._cuteOwning(address)
-
-  @overload(QByteArray)
-  def __rshift__(self, arg: QByteArray) -> QDBusArgument:
-    """
-    Calls Qt's 'const QDBusArgument &QDBusArgument::operator>>(QByteArray
-    &arg) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
-
-    Parameters
-    ----------
-
-    arg : QByteArray
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    QDBusArgument
-      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
-    """
-    #  const QDBusArgument &QDBusArgument::operator>>(QByteArray &arg) const
-    address = self.uglySide.call(
-        'ritual_ZNK13QDBusArgumentrsER10QByteArray', self._addressOf(arg),
-    )
-    return QDBusArgument._cuteOwning(address)
+    here = self._signatureHere()
+    for known, (signatures, ritual) in self._getReadings().items():
+      if not isinstance(target, known):
+        continue
+      if here not in signatures:
+        self._refuseReading(type(target), here)
+      self._readBy(ritual, self._valueOf(target))
+      return self
+    infoSpec = """A QDBusArgument cannot fill a '%s': name the type for a new
+    value, as 'number = argument >> int', or give one of %s."""
+    names = ', '.join(known.__name__ for known in self._getReadings())
+    info = infoSpec % (type(target).__name__, names)
+    raise TypeError(' '.join(info.split()))
 
   @overload.fallback
   def __rshift__(self, *args: object) -> object:
@@ -709,6 +662,58 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  @staticmethod
+  def _getReadings() -> Dict[type, Tuple[Tuple[str, ...], str]]:
+    """Gives each class an argument is read into, with the signatures that go
+    into it and the ritual that reads it. Written by hand, for '>>'."""
+    from ..QtCore import QByteArray, QString, QStringList
+    from . import QDBusObjectPath, QDBusSignature, QDBusUnixFileDescriptor
+    from . import QDBusVariant
+    texts = ('s', 'o', 'g')
+    return {
+        QString: (texts, 'ritual_ZNK13QDBusArgumentrsER7QString'),
+        QDBusObjectPath: (
+            texts, 'ritual_ZNK13QDBusArgumentrsER15QDBusObjectPath'),
+        QDBusSignature: (
+            texts, 'ritual_ZNK13QDBusArgumentrsER14QDBusSignature'),
+        QDBusVariant: (
+            ('v',), 'ritual_ZNK13QDBusArgumentrsER12QDBusVariant'),
+        QDBusUnixFileDescriptor: (
+            ('h',),
+            'ritual_ZNK13QDBusArgumentrsER23QDBusUnixFileDescriptor'),
+        QByteArray: (
+            ('ay',), 'ritual_ZNK13QDBusArgumentrsER10QByteArray'),
+        QStringList: (
+            ('as',), 'ritual_ZNK13QDBusArgumentrsER5QListI7QStringE'),
+    }
+
+  def _readBy(self, ritual: str, address: int) -> None:
+    """Has Qt read a value to an address. Each of these rituals gives a copy
+    of the argument, which is removed at once: while there are two, Qt reads
+    on in a new one that does not know what it is inside of, and the end of
+    an array would be the end of all. Written by hand, for '>>'."""
+    copied = self.uglySide.call(ritual, address)
+    Rituals.callFrom('QtDBus', QDBusArgument.__delete_ritual__, copied)
+
+  def _signatureHere(self) -> str:
+    """Gives the signature of what is read next, or '' where nothing is left
+    or the argument is one being written. Written by hand, for '>>'."""
+    if self.currentType() is QDBusArgument.ElementType.UnknownType:
+      return ''
+    return self.currentSignature()
+
+  @staticmethod
+  def _refuseReading(cls: type, here: str) -> Never:
+    """Says that a value of a class cannot be read where the argument stands.
+    Written by hand, for '>>'."""
+    if not here:
+      infoSpec = """Nothing is left to read in this QDBusArgument as a '%s',
+      or it is one being written."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    infoSpec = """What is read next in this QDBusArgument is '%s' in the
+    letters of D-Bus, which is no '%s'."""
+    raise TypeError(' '.join((infoSpec % (here, cls.__name__)).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -747,6 +752,7 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
         'QtDBus', 'ritual_ZN13QDBusArgumentC1ERKS_', self._valueOf(other),
     ))
     self._getUglySide()
+    self.__read_inside__ = other.__read_inside__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -786,15 +792,71 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN13QDBusArgument4swapERS_', self._addressOf(other),
     )
+    inside = self.__read_inside__
+    self.__read_inside__ = other.__read_inside__
+    other.__read_inside__ = inside
+
+  def _beginPart(self, first: str, reading: str, writing: str) -> None:
+    """
+    Begins a structure, an array, a map or an entry of one: by Qt's form for
+    an argument being read, 'beginStructure() const' and its likes, where
+    something is there to read, and by its form for one being written
+    otherwise. C++ picks by the 'const' of the argument, which Python has
+    not. Written by hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    first : str
+      What the signature of such a thing begins with, as '(' .
+
+    reading : str
+      The name of the ritual for an argument being read.
+
+    writing : str
+      The name of the ritual for one being written.
+
+    Raises
+    ------
+
+    TypeError
+      The argument is being read, and no such thing stands there, which would
+      end the program in the library of D-Bus.
+    """
+    here = self._signatureHere()
+    if not here and not self.__read_inside__:
+      self.uglySide.call(writing)
+      return
+    if not here.startswith(first):
+      infoSpec = """What is read next in this QDBusArgument is '%s' in the
+      letters of D-Bus, which does not begin with '%s'."""
+      raise TypeError(' '.join((infoSpec % (here, first)).split()))
+    self.uglySide.call(reading)
+    self.__read_inside__ += 1
+
+  def _endPart(self, reading: str, writing: str) -> None:
+    """Ends what '_beginPart' began, by Qt's form for an argument being read
+    where that one was. What is left unread in it is passed over. Written by
+    hand on 2026-12-17."""
+    if self.__read_inside__:
+      self.uglySide.call(reading)
+      self.__read_inside__ -= 1
+      return
+    self.uglySide.call(writing)
 
   def beginStructure(self) -> None:
     """
-    Calls Qt's 'void QDBusArgument::beginStructure()'.
+    Calls Qt's 'void QDBusArgument::beginStructure()', or its 'const' form
+    for an argument being read; see '_beginPart'.
 
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#beginStructure
     """
     #  void QDBusArgument::beginStructure()
-    self.uglySide.call('ritual_ZN13QDBusArgument14beginStructureEv')
+    #  void QDBusArgument::beginStructure() const
+    self._beginPart(
+        '(', 'ritual_ZNK13QDBusArgument14beginStructureEv',
+        'ritual_ZN13QDBusArgument14beginStructureEv',
+    )
 
   def endStructure(self) -> None:
     """
@@ -803,7 +865,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#endStructure
     """
     #  void QDBusArgument::endStructure()
-    self.uglySide.call('ritual_ZN13QDBusArgument12endStructureEv')
+    #  void QDBusArgument::endStructure() const
+    self._endPart(
+        'ritual_ZNK13QDBusArgument12endStructureEv',
+        'ritual_ZN13QDBusArgument12endStructureEv',
+    )
 
   @overload(int)
   def beginArray(self, elementMetaTypeId: int) -> None:
@@ -851,7 +917,10 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#beginArray
     """
     #  void QDBusArgument::beginArray() const
-    self.uglySide.call('ritual_ZNK13QDBusArgument10beginArrayEv')
+    self._beginPart(
+        'a', 'ritual_ZNK13QDBusArgument10beginArrayEv',
+        'ritual_ZNK13QDBusArgument10beginArrayEv',
+    )
 
   def endArray(self) -> None:
     """
@@ -860,7 +929,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#endArray
     """
     #  void QDBusArgument::endArray()
-    self.uglySide.call('ritual_ZN13QDBusArgument8endArrayEv')
+    #  void QDBusArgument::endArray() const
+    self._endPart(
+        'ritual_ZNK13QDBusArgument8endArrayEv',
+        'ritual_ZN13QDBusArgument8endArrayEv',
+    )
 
   @overload(int, int)
   def beginMap(self, keyMetaTypeId: int, valueMetaTypeId: int) -> None:
@@ -923,7 +996,10 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#beginMap
     """
     #  void QDBusArgument::beginMap() const
-    self.uglySide.call('ritual_ZNK13QDBusArgument8beginMapEv')
+    self._beginPart(
+        'a{', 'ritual_ZNK13QDBusArgument8beginMapEv',
+        'ritual_ZNK13QDBusArgument8beginMapEv',
+    )
 
   def endMap(self) -> None:
     """
@@ -932,7 +1008,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#endMap
     """
     #  void QDBusArgument::endMap()
-    self.uglySide.call('ritual_ZN13QDBusArgument6endMapEv')
+    #  void QDBusArgument::endMap() const
+    self._endPart(
+        'ritual_ZNK13QDBusArgument6endMapEv',
+        'ritual_ZN13QDBusArgument6endMapEv',
+    )
 
   def beginMapEntry(self) -> None:
     """
@@ -941,7 +1021,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#beginMapEntry
     """
     #  void QDBusArgument::beginMapEntry()
-    self.uglySide.call('ritual_ZN13QDBusArgument13beginMapEntryEv')
+    #  void QDBusArgument::beginMapEntry() const
+    self._beginPart(
+        '{', 'ritual_ZNK13QDBusArgument13beginMapEntryEv',
+        'ritual_ZN13QDBusArgument13beginMapEntryEv',
+    )
 
   def endMapEntry(self) -> None:
     """
@@ -950,7 +1034,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#endMapEntry
     """
     #  void QDBusArgument::endMapEntry()
-    self.uglySide.call('ritual_ZN13QDBusArgument11endMapEntryEv')
+    #  void QDBusArgument::endMapEntry() const
+    self._endPart(
+        'ritual_ZNK13QDBusArgument11endMapEntryEv',
+        'ritual_ZN13QDBusArgument11endMapEntryEv',
+    )
 
   @overload(QVariant)
   def appendVariant(self, v: QVariant) -> None:

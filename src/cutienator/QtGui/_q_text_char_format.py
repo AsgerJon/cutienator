@@ -6,8 +6,9 @@ QTextCharFormat binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save
 #  '_cuteTagMap', '_cuteTagMapOf', 'fontFeatures', 'fontVariableAxes',
-#  'setFontFeatures', 'setFontVariableAxes', written by hand on 2026-12-07
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setFontFeatures', 'setFontVariableAxes', written by hand on 2026-12-07,
+#  and '__rlshift__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1399,7 +1400,7 @@ class QTextCharFormat(QTextFormat):
     #  QDataStream &operator<<(QDataStream &a0, const QTextCharFormat &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK15QTextCharFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+        self._addressOf(a0), self._valueOf(self),
     )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)

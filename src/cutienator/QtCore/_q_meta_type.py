@@ -7,13 +7,13 @@ QMetaType binding of the Qt C++
 #  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromType', '_findCuteHolder', 'registerConverter', '_convertForQt',
 #  'registerMutableView', '_findPlace', '_viewForQt',
-#  'unregisterConverterFunction', 'unregisterMutableViewFunction', written
-#  by hand on 2026-12-06, 'registerNormalizedTypedef', written
-#  by hand on 2026-12-07 and again on 2026-12-15,
-#  and 'registerConverterFunction',
+#  'unregisterConverterFunction', 'unregisterMutableViewFunction', written by
+#  hand on 2026-12-06, 'registerNormalizedTypedef', written by hand on
+#  2026-12-07 and again on 2026-12-15, and 'registerConverterFunction',
 #  '_convertFunctionForQt', 'registerMutableViewFunction',
 #  '_viewFunctionForQt', '_heldFunctionFor', written by hand on 2026-12-12,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'isRegistered', 'isValid', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import builtins
@@ -686,8 +686,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaType12isRegisteredEi', type,
     )
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def isRegistered(self, type: Qt.Disambiguated_t) -> bool:
+  def isRegistered(self, type: Optional[Qt.Disambiguated_t] = None) -> bool:
     """
     Calls Qt's 'bool QMetaType::isRegistered(Qt::Disambiguated_t a0) const'.
 
@@ -696,10 +697,13 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    type : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    type : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
     """
+    if type is None:
+      from . import Qt
+      type = Qt.Disambiguated_t()
     #  bool QMetaType::isRegistered(Qt::Disambiguated_t a0) const
     return self.uglySide.call(
         'ritual_ZNK9QMetaType12isRegisteredEN2Qt15Disambiguated_tE',
@@ -1144,8 +1148,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def isValid(self, a0: Qt.Disambiguated_t) -> bool:
+  def isValid(self, a0: Optional[Qt.Disambiguated_t] = None) -> bool:
     """
     Calls Qt's 'bool QMetaType::isValid(Qt::Disambiguated_t a0) const'.
 
@@ -1154,10 +1159,13 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
     """
+    if a0 is None:
+      from . import Qt
+      a0 = Qt.Disambiguated_t()
     #  bool QMetaType::isValid(Qt::Disambiguated_t a0) const
     return self.uglySide.call(
         'ritual_ZNK9QMetaType7isValidEN2Qt15Disambiguated_tE',

@@ -6,8 +6,9 @@ QUuid binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/quuid.h,
 #  Qt 6.12.0. Changes made here are lost, save 'Id128Bytes.__doc__', the
 #  docstring of the class Id128Bytes, written by hand on 2026-12-07, and
-#  'fromUInt128', 'toUInt128', written by hand on 2026-12-12, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'fromUInt128', 'toUInt128', written by hand on 2026-12-12, and 'isNull',
+#  'variant', 'version', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from . import QSet, QSysInfo, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QByteArray, QByteArrayView
 else:
@@ -635,8 +636,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def isNull(self, a0: Qt.Disambiguated_t) -> bool:
+  def isNull(self, a0: Optional[Qt.Disambiguated_t] = None) -> bool:
     """
     Calls Qt's 'bool QUuid::isNull(Qt::Disambiguated_t a0) const'.
 
@@ -645,17 +647,21 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
     """
+    if a0 is None:
+      from . import Qt
+      a0 = Qt.Disambiguated_t()
     #  bool QUuid::isNull(Qt::Disambiguated_t a0) const
     return self.uglySide.call(
         'ritual_ZNK5QUuid6isNullEN2Qt15Disambiguated_tE', self._valueOf(a0),
     )
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def variant(self, a0: Qt.Disambiguated_t) -> Variant:
+  def variant(self, a0: Optional[Qt.Disambiguated_t] = None) -> Variant:
     """
     Calls Qt's 'Variant QUuid::variant(Qt::Disambiguated_t a0) const'.
 
@@ -664,9 +670,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
 
     Returns
     -------
@@ -675,13 +681,17 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Variant(number)' gives.
     """
+    if a0 is None:
+      from . import Qt
+      a0 = Qt.Disambiguated_t()
     #  Variant QUuid::variant(Qt::Disambiguated_t a0) const
     return QUuid.Variant(self.uglySide.call(
         'ritual_ZNK5QUuid7variantEN2Qt15Disambiguated_tE', self._valueOf(a0),
     ))
 
+  @overload()
   @overload(WAIT['Qt.Disambiguated_t'])
-  def version(self, a0: Qt.Disambiguated_t) -> Version:
+  def version(self, a0: Optional[Qt.Disambiguated_t] = None) -> Version:
     """
     Calls Qt's 'Version QUuid::version(Qt::Disambiguated_t a0) const'.
 
@@ -690,9 +700,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
-      Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
-      Python's own.
+    a0 : Optional[Qt.Disambiguated_t]
+      The tag by which Qt tells two functions of one name apart in C++. It
+      says nothing, and is left out, as in C++.
 
     Returns
     -------
@@ -701,6 +711,9 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Version(number)' gives.
     """
+    if a0 is None:
+      from . import Qt
+      a0 = Qt.Disambiguated_t()
     #  Version QUuid::version(Qt::Disambiguated_t a0) const
     return QUuid.Version(self.uglySide.call(
         'ritual_ZNK5QUuid7versionEN2Qt15Disambiguated_tE', self._valueOf(a0),

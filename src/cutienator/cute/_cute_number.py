@@ -3,11 +3,12 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ctypes
 import operator
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Optional
+  from typing import Any, Callable, Dict, Optional
 
 
 class CuteNumber(int):
@@ -22,11 +23,12 @@ class CuteNumber(int):
 
   A plain int of Python is handed as a 'qlonglong', 64 bits with a sign.
 
-  The sizes, in 'cutienator.cute': quint8 (D-Bus 'y'), qint16 ('n'),
-  quint16 ('q'), qint32 ('i'), quint32 ('u'), qint64 ('x') and quint64
-  ('t'). Each is an int: 'quint32(5) + 1' is 6, a plain int. Made of a
-  number its size cannot hold, as 'quint32(-1)', it raises
-  OverflowError; a plain int is taken where one is named, when it fits.
+  The sizes, in 'cutienator.cute': qint8 (which D-Bus has not), quint8
+  (D-Bus 'y'), qint16 ('n'), quint16 ('q'), qint32 ('i'), quint32 ('u'),
+  qint64 ('x') and quint64 ('t'). Each is an int: 'quint32(5) + 1' is 6, a
+  plain int. Made of a number its size cannot hold, as 'quint32(-1)', it
+  raises OverflowError; a plain int is taken where one is named, when it
+  fits.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -35,7 +37,8 @@ class CuteNumber(int):
 
   #  Class Variables
   #  The name Qt's meta-types give the type of C++, as 'uint', the
-  #  letter D-Bus writes it by, as 'u', and the least and most it holds.
+  #  letter D-Bus writes it by, as 'u', or None where D-Bus has no such
+  #  number, and the least and most it holds.
   __qt_type__ = None
   __dbus_letter__ = None
   __least__ = None
@@ -175,11 +178,88 @@ class CuteNumber(int):
     raise OverflowError(info)
 
   @classmethod
-  def makeSized(cls, name: str, qtType: str, letter: str,
+  def readForm(
+      cls,
+      wanted: type,
+      forms: Dict[str, str],
+      plain: str,
+      read: Callable[[str, int], Any],
+  ) -> Any:
+    """
+    Gives the number Qt reads where C++ has it fill a variable, as 'quint16
+    x; stream >> x;'. The other way of 'chooseForm': C++ picks the form by
+    the type of the variable, and a number of Python cannot be filled, so
+    the type is named: 'x = stream >> quint16'.
+
+    Parameters
+    ----------
+
+    wanted : type
+      A sized number, as 'quint16', which has Qt's form for its size; int,
+      whose form 'plain' names; float, C++'s 'double'; bool; or a class of
+      a program built on one of these. Where Qt has no form for a size the
+      number is read by the 'plain' one, and has to fit.
+
+    forms : Dict[str, str]
+      The name of the ritual of each form, by the name Qt's meta-types
+      give its type, as {'ushort': 'ritual_...ERt'}.
+
+    plain : str
+      The type an int of Python is read as, as 'int'.
+
+    read : Callable[[str, int], Any]
+      Calls a ritual with the address of the number it fills.
+
+    Returns
+    -------
+
+    Any
+      The number, of the type 'wanted'. NotImplemented where that is no
+      type of a number, or one Qt has no form for.
+
+    Raises
+    ------
+
+    OverflowError
+      The number read does not fit the size named.
+    """
+    from ._signal import SIZED
+    if issubclass(wanted, bool):
+      name = 'bool'
+    elif issubclass(wanted, CuteNumber):
+      if wanted.__qt_type__ is None:
+        return NotImplemented
+      name = wanted.__qt_type__ if wanted.__qt_type__ in forms else plain
+    elif issubclass(wanted, int):
+      name = plain
+    elif issubclass(wanted, float):
+      name = 'double'
+    else:
+      return NotImplemented
+    if name not in forms:
+      return NotImplemented
+    types = {**SIZED, 'bool': ctypes.c_bool, 'double': ctypes.c_double}
+    place = types[name]()
+    read(forms[name], ctypes.addressof(place))
+    if wanted in (bool, int, float):
+      return place.value
+    return wanted(place.value)
+
+  @staticmethod
+  def nameOf(element: Any) -> Any:
+    """Gives the name of a sized number, as 'quint32' of the class
+    quint32, by which a list, a set and a map keep the numbers they hold;
+    anything else as it is."""
+    if isinstance(element, type) and issubclass(element, CuteNumber):
+      return element.__name__
+    return element
+
+  @classmethod
+  def makeSized(cls, name: str, qtType: str, letter: Optional[str],
                 bits: int, signed: bool) -> type:
     """Gives the class of one size, as 'quint32': its name, the name
-    Qt's meta-types give the type of C++, the letter of D-Bus, and its
-    bits, with a sign or without."""
+    Qt's meta-types give the type of C++, the letter of D-Bus, None where
+    it has none, and its bits, with a sign or without."""
     least = -(1 << (bits - 1)) if signed else 0
     most = (1 << (bits - 1)) - 1 if signed else (1 << bits) - 1
     made = type(cls)(name, (cls,), {
@@ -188,10 +268,10 @@ class CuteNumber(int):
         '__least__': least,
         '__most__': most,
         '__module__': 'cutienator.cute',
-        '__doc__': """A whole number of %d bits %s, Qt's '%s', D-Bus
-        '%s'; see 'CuteNumber'.""" % (
+        '__doc__': """A whole number of %d bits %s, Qt's '%s'%s; see
+        'CuteNumber'.""" % (
             bits, 'with a sign' if signed else 'without a sign', name,
-            letter),
+            '' if letter is None else ", D-Bus '%s'" % letter),
     })
     cls.__sized_classes__[qtType] = made
     return made

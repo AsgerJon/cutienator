@@ -4,7 +4,9 @@ QCollator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcollator.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcollator.h, Qt 6.12.0. Changes made here are lost, save 'compare',
+#  written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -281,9 +283,10 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  int QCollator::compare(const QChar *s1, qsizetype len1, const QChar
     #      *s2, qsizetype len2) const
+    from . import QChar as letters
     return self.uglySide.call(
         'ritual_ZNK9QCollator7compareEPK5QCharxS2_x',
-        self._addressOf(s1), len1, self._addressOf(s2), len2,
+        letters._oneAt(s1, len1), len1, letters._oneAt(s2, len2), len2,
     )
 
   @overload(str)

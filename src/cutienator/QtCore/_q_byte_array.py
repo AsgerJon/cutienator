@@ -16,8 +16,9 @@ QByteArray binding of the Qt C++
 #  'prepend', 'push_back', 'push_front', 'rightJustified', 'setNum', 'toHex',
 #  'toPercentEncoding', written by hand on 2026-12-14 (number and setNum
 #  again on 2026-12-16), and 'FromBase64Result._setDecoded', '__add__',
-#  '__radd__' and '__doc__', written by hand on 2026-12-15, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__radd__' and '__doc__', written by hand on 2026-12-15, and '__eq__',
+#  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3377,7 +3378,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __eq__(self, rhs: str) -> bool:
     """
-    Calls Qt's 'bool operator==(const QByteArray &lhs, const char &rhs)'.
+    Compares the bytes with those of a text, as Qt's 'bool operator==(const
+    QByteArray &lhs, const char *const &rhs)'. Written by hand on 2026-12-17:
+    a str of one letter alone was taken, any other raised ValueError.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator==
 
@@ -3385,15 +3388,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     rhs : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Compared by its bytes in UTF-8, a zero among them too.
     """
-    #  bool operator==(const QByteArray &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    other = QByteArray(rhs.encode('utf-8', 'surrogatepass'))
+    # bool operator==(const QByteArray &lhs, const QByteArray &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+        'QtCore', 'ritual_ZeqRK10QByteArrayS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(other),
     )
 
   @overload(QChar)
@@ -3467,7 +3468,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __ne__(self, rhs: str) -> bool:
     """
-    Calls Qt's 'bool operator!=(const QByteArray &lhs, const char &rhs)'.
+    Compares the bytes with those of a text, as Qt's 'bool operator!=(const
+    QByteArray &lhs, const char *const &rhs)'. Written by hand on 2026-12-17:
+    a str of one letter alone was taken, any other raised ValueError.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator!=
 
@@ -3475,15 +3478,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     rhs : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Compared by its bytes in UTF-8, a zero among them too.
     """
-    #  bool operator!=(const QByteArray &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    other = QByteArray(rhs.encode('utf-8', 'surrogatepass'))
+    # bool operator!=(const QByteArray &lhs, const QByteArray &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+        'QtCore', 'ritual_ZneRK10QByteArrayS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(other),
     )
 
   @overload(QChar)
@@ -3557,7 +3558,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __lt__(self, rhs: str) -> bool:
     """
-    Calls Qt's 'bool operator<(const QByteArray &lhs, const char &rhs)'.
+    Compares the bytes with those of a text, as Qt's 'bool operator<(const
+    QByteArray &lhs, const char *const &rhs)'. Written by hand on 2026-12-17:
+    a str of one letter alone was taken, any other raised ValueError.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator<
 
@@ -3565,15 +3568,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     rhs : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Compared by its bytes in UTF-8, a zero among them too.
     """
-    #  bool operator<(const QByteArray &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    other = QByteArray(rhs.encode('utf-8', 'surrogatepass'))
+    # bool operator<(const QByteArray &lhs, const QByteArray &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+        'QtCore', 'ritual_ZltRK10QByteArrayS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(other),
     )
 
   @overload(QChar)
@@ -3647,7 +3648,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __gt__(self, rhs: str) -> bool:
     """
-    Calls Qt's 'bool operator>(const QByteArray &lhs, const char &rhs)'.
+    Compares the bytes with those of a text, as Qt's 'bool operator>(const
+    QByteArray &lhs, const char *const &rhs)'. Written by hand on 2026-12-17:
+    a str of one letter alone was taken, any other raised ValueError.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator>
 
@@ -3655,15 +3658,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     rhs : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Compared by its bytes in UTF-8, a zero among them too.
     """
-    #  bool operator>(const QByteArray &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    other = QByteArray(rhs.encode('utf-8', 'surrogatepass'))
+    # bool operator>(const QByteArray &lhs, const QByteArray &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+        'QtCore', 'ritual_ZgtRK10QByteArrayS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(other),
     )
 
   @overload(QChar)
@@ -3737,7 +3738,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __le__(self, rhs: str) -> bool:
     """
-    Calls Qt's 'bool operator<=(const QByteArray &lhs, const char &rhs)'.
+    Compares the bytes with those of a text, as Qt's 'bool operator<=(const
+    QByteArray &lhs, const char *const &rhs)'. Written by hand on 2026-12-17:
+    a str of one letter alone was taken, any other raised ValueError.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator<=
 
@@ -3745,15 +3748,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     rhs : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Compared by its bytes in UTF-8, a zero among them too.
     """
-    #  bool operator<=(const QByteArray &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    other = QByteArray(rhs.encode('utf-8', 'surrogatepass'))
+    # bool operator<=(const QByteArray &lhs, const QByteArray &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+        'QtCore', 'ritual_ZleRK10QByteArrayS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(other),
     )
 
   @overload(QChar)
@@ -3827,7 +3828,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __ge__(self, rhs: str) -> bool:
     """
-    Calls Qt's 'bool operator>=(const QByteArray &lhs, const char &rhs)'.
+    Compares the bytes with those of a text, as Qt's 'bool operator>=(const
+    QByteArray &lhs, const char *const &rhs)'. Written by hand on 2026-12-17:
+    a str of one letter alone was taken, any other raised ValueError.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator>=
 
@@ -3835,15 +3838,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     ----------
 
     rhs : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      Compared by its bytes in UTF-8, a zero among them too.
     """
-    #  bool operator>=(const QByteArray &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    other = QByteArray(rhs.encode('utf-8', 'surrogatepass'))
+    # bool operator>=(const QByteArray &lhs, const QByteArray &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK10QByteArrayRKc',
-        CuteMixin._valueOf(self), rhs.encode('latin-1'),
+        'QtCore', 'ritual_ZgeRK10QByteArrayS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(other),
     )
 
   @overload(QChar)

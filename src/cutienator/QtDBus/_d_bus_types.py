@@ -83,6 +83,10 @@ class DBusTypes:
     if DBusTypes._isAny(hint):
       return 'v'
     if isinstance(hint, type) and issubclass(hint, CuteNumber):
+      if hint.__dbus_letter__ is None:
+        infoSpec = """D-Bus has no number of the size of '%s': its one of a
+        byte is 'quint8', without a sign."""
+        raise TypeError(' '.join((infoSpec % hint.__name__).split()))
       return hint.__dbus_letter__
     if hint in PLAIN_LETTERS:
       return PLAIN_LETTERS[hint]

@@ -22,7 +22,7 @@ from ._cute_num import CuteNum
 from ._cute_load_hook import CuteLoadHook
 from ._cute_number import CuteNumber
 from ._sized_numbers import (
-    quint8, qint16, quint16, qint32, quint32, qint64, quint64)
+    qint8, quint8, qint16, quint16, qint32, quint32, qint64, quint64)
 from ._slot import Slot
 from ._property import Property
 from ._cute_value import CuteValue
@@ -58,6 +58,7 @@ __all__ = (
     'CuteNum',
     'CuteLoadHook',
     'CuteNumber',
+    'qint8',
     'quint8',
     'qint16',
     'quint16',

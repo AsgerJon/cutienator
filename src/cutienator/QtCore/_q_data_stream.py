@@ -6,9 +6,10 @@ QDataStream binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost, save
 #  'readBytes', written by hand on 2026-12-06, and '__lshift__', '__doc__',
-#  written by hand on 2026-12-12 (the first, its forms taking a number and a
-#  bool, again on 2026-12-16), and 'setDevice', '__init__', written by hand
-#  on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12 (the first again on 2026-12-16 and
+#  2026-12-17), 'setDevice', '__init__', written by hand on 2026-12-15, and
+#  '__rshift__', '_findStreamed', '_loadInto', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,9 +26,9 @@ from ..occult import Rituals
 from . import QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
-  from . import QByteArray, QIODevice
+  from . import QByteArray, QIODevice, QMetaType
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,14 +53,30 @@ class QDataStream(QIODeviceBase):
   -----------
 
   Every function of Qt's QDataStream that has a ritual and that Python can
-  call so far, 24 names in all: 'device', 'setDevice', 'atEnd', 'status',
+  call so far, 25 names in all: 'device', 'setDevice', 'atEnd', 'status',
   'setStatus', 'resetStatus', 'floatingPointPrecision',
   'setFloatingPointPrecision', 'byteOrder', 'setByteOrder', 'version',
-  'setVersion', '__lshift__', '__bool__', 'readBytes', 'readRawData',
-  'writeBytes', 'writeRawData', 'skipRawData', 'startTransaction',
-  'commitTransaction', 'rollbackTransaction', 'abortTransaction',
-  'isDeviceTransactionStarted'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  'setVersion', '__rshift__', '__lshift__', '__bool__', 'readBytes',
+  'readRawData', 'writeBytes', 'writeRawData', 'skipRawData',
+  'startTransaction', 'commitTransaction', 'rollbackTransaction',
+  'abortTransaction', 'isDeviceTransactionStarted'. It can be made from
+  Python, in 4 ways; see '__init__'.
+
+  Writing and reading values
+  --------------------------
+
+  'stream << value' writes, and 'value = stream >> type' reads what it
+  wrote:
+
+    stream << quint16(5) << 'text' << b'bytes' << QPoint(1, 2)
+    number = stream >> quint16
+    text = stream >> str
+    data = stream >> bytes
+    point = stream >> QPoint
+
+  An object after '>>' is filled, as in C++, and the stream comes back:
+  'stream >> point'. What the stream holds is not told by its bytes: a
+  program reads the types it wrote, in their order.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,40 +85,18 @@ class QDataStream(QIODeviceBase):
     a C++ QDataStream.
   - Qt's 'QDataStream &QDataStream::operator>>(char &i)': names 'char', which
     has no cute class yet.
-  - Qt's 'QDataStream &QDataStream::operator>>(qint8 &i)': an operator taking
-    a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(quint8 &i)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(qint16 &i)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(quint16 &i)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(qint32 &i)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(quint32 &i)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(qint64 &i)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(quint64 &i)': an operator
-    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(std::nullptr_t &ptr)': names
     'std::nullptr_t', which has no cute class yet.
-  - Qt's 'QDataStream &QDataStream::operator>>(bool &i)': an operator taking
-    a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(float &f)': an operator taking
-    a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(double &f)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(char16_t &c)': an operator
-    taking a number, text or list to change.
-  - Qt's 'QDataStream &QDataStream::operator>>(char32_t &c)': an operator
-    taking a number, text or list to change.
+  - Qt's 'QDataStream &QDataStream::operator>>(float &f)': takes in Python
+    what 'QDataStream &QDataStream::operator>>(double &f)' takes.
+  - Qt's 'QDataStream &QDataStream::operator>>(char16_t &c)': takes in Python
+    what 'QDataStream &QDataStream::operator>>(quint16 &i)' takes.
+  - Qt's 'QDataStream &QDataStream::operator>>(char32_t &c)': takes in Python
+    what 'QDataStream &QDataStream::operator>>(quint32 &i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(char i)': takes in Python
     what 'QDataStream &QDataStream::operator<<(const char *str)' takes
     (written by hand on 2026-12-12: a str is text, written as Qt writes
     one, its bytes in UTF-8 and the length before them).
-  - Qt's 'QDataStream &QDataStream::operator<<(qint8 i)': one byte is written
-    by 'quint8', as 'stream << quint8(-5 % 256)' for -5.
   - Qt's 'QDataStream &QDataStream::operator<<(std::nullptr_t a0)': an
     operator Python has no name for.
   - Qt's 'QDataStream &QDataStream::operator<<(float f)': takes in Python
@@ -110,14 +105,6 @@ class QDataStream(QIODeviceBase):
     what 'QDataStream &QDataStream::operator<<(quint16 i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(char32_t c)': takes in Python
     what 'QDataStream &QDataStream::operator<<(quint32 i)' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &out, const QString &str)': an
-    operator between other classes, written inside this one.
-  - Qt's 'QDataStream &operator>>(QDataStream &in, QString &str)': an
-    operator between other classes, written inside this one.
-  - Qt's 'QDataStream &operator<<(QDataStream &out, const QByteArray &ba)':
-    an operator between other classes, written inside this one.
-  - Qt's 'QDataStream &operator>>(QDataStream &in, QByteArray &ba)': an
-    operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
@@ -479,6 +466,184 @@ class QDataStream(QIODeviceBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(type)
+  def __rshift__(self, cls: type) -> Any:
+    """
+    Reads a new value of a type and gives it: the other way of '<<', as
+    'number = stream >> quint16' for 'stream << quint16(5)'. C++ fills a
+    variable, 'quint16 x; stream >> x;', and picks by its type which of Qt's
+    'operator>>' reads; a number of Python cannot be filled, so its type is
+    named. Written by hand on 2026-12-17.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator>>
+
+    Parameters
+    ----------
+
+    cls : type
+      What '<<' has written:
+
+      - a sized number of 'cutienator.cute': qint8, quint8, qint16, quint16,
+        qint32, quint32, qint64 or quint64;
+      - int, the four bytes of C++'s 'int'; bool, one byte; float, the eight
+        bytes of a 'double', or four where 'setFloatingPointPrecision' was
+        handed 'SinglePrecision';
+      - str, the text 'stream << 'abc'' writes, with its length before it;
+      - bytes, what 'stream << b'abc'' writes, a QByteArray of Qt;
+      - an enumerating class of Qt, as Qt.ItemFlag;
+      - a class of Qt with an operator for a QDataStream, as QPoint, QString,
+        QVariant or QList[int]: a new object comes back.
+
+      A class of a program built on one of these gives an object of its own.
+
+    Returns
+    -------
+
+    Any
+      The value. Where the stream ends before it, or its 'status' was not Ok
+      already, it is what C++ leaves in the variable: 0, or an object as its
+      class makes it with nothing; a str is None then, and where None was
+      written. 'status' tells: ReadPastEnd, or ReadCorruptData.
+
+    Raises
+    ------
+
+    TypeError
+      Qt reads no value of the type from a QDataStream, or its meta-types do
+      not know the enumerating class, and so not how many bytes it has.
+
+    UnicodeDecodeError
+      The text read as a str is not UTF-8: 'readBytes' gives its bytes.
+    """
+    from ..cute import CuteFlags, CuteNum, CuteNumber
+    from ..cute._signal import ENUMS
+    #  QDataStream &QDataStream::operator>>(quint16 &i)
+    #  and the forms for the other numbers
+    number = CuteNumber.readForm(cls, {
+        'signed char': 'ritual_ZN11QDataStreamrsERa',
+        'uchar': 'ritual_ZN11QDataStreamrsERh',
+        'short': 'ritual_ZN11QDataStreamrsERs',
+        'ushort': 'ritual_ZN11QDataStreamrsERt',
+        'int': 'ritual_ZN11QDataStreamrsERi',
+        'uint': 'ritual_ZN11QDataStreamrsERj',
+        'qlonglong': 'ritual_ZN11QDataStreamrsERx',
+        'qulonglong': 'ritual_ZN11QDataStreamrsERy',
+        'bool': 'ritual_ZN11QDataStreamrsERb',
+        'double': 'ritual_ZN11QDataStreamrsERd',
+    }, 'int', self.uglySide.call)
+    if number is not NotImplemented:
+      return number
+    if issubclass(cls, str):
+      #  QDataStream &QDataStream::operator>>(char *&s), which is
+      #  'readBytes': the bytes of the text and the zero ending it.
+      data = self.readBytes()[1]
+      return None if data is None else cls(data.partition(b'\0')[0], 'utf-8')
+    if issubclass(cls, bytes):
+      from . import QByteArray
+      array = QByteArray()
+      self >> array
+      return cls(bytes(array))
+    if issubclass(cls, CuteFlags):
+      #  QDataStream &operator>>(QDataStream &s, QFlags<Enum> &e)
+      wide = cls.__flag_bits__ == 64
+      place = ENUMS[8 if wide else 4]()
+      self.uglySide.call(
+          'ritual_ZN11QDataStreamrsERx' if wide else
+          'ritual_ZN11QDataStreamrsERi', ctypes.addressof(place),
+      )
+      return cls(place.value)
+    metaType = self._findStreamed(cls)
+    if metaType is None:
+      infoSpec = """A QDataStream reads no '%s': what follows '>>' is the
+      type of a number (int, float, bool, or a sized one, as quint16), str,
+      bytes, an enumerating class Qt's meta-types know, or a class of Qt with
+      an operator for a QDataStream, as QPoint."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if issubclass(cls, CuteNum):
+      #  QDataStream &operator>>(QDataStream &s, T &t) for an enum 'T'
+      place = ENUMS[metaType.sizeOf()]()
+      self._loadInto(metaType, ctypes.addressof(place))
+      return cls(place.value)
+    made = cls()
+    self._loadInto(metaType, self._valueOf(made))
+    return made
+
+  @overload(object)
+  def __rshift__(self, target: object) -> QDataStream:
+    """
+    Fills an object of a class of Qt with what is read, and gives the stream
+    back, as C++'s 'stream >> point': Qt's 'QDataStream &operator>>(
+    QDataStream &, QPoint &)' and its likes. A type in its place gives a new
+    value, as 'point = stream >> QPoint'; see the other form. Written by
+    hand on 2026-12-17.
+
+    Qt's own words: https://doc.qt.io/qt-6/datastreamformat.html
+
+    Parameters
+    ----------
+
+    target : object
+      An object of a class of Qt with an operator for a QDataStream, as a
+      QPoint, a QString or a QList[int]. The change is seen in the object.
+
+    Returns
+    -------
+
+    QDataStream
+      This stream.
+
+    Raises
+    ------
+
+    TypeError
+      The object is a value of Python, as a number or a str, which cannot be
+      filled, or of a class Qt reads from no QDataStream.
+
+    RuntimeError
+      The object is a picture a QPainter is at work on. C++ ends the program
+      at the painter's next line then.
+    """
+    metaType = self._findStreamed(type(target))
+    if metaType is None or not isinstance(target, CuteMixin):
+      infoSpec = """A QDataStream cannot fill a '%s': name the type for a new
+      value, as 'number = stream >> quint16', or give an object of a class of
+      Qt with an operator for a QDataStream, as a QPoint."""
+      raise TypeError(' '.join((infoSpec % type(target).__name__).split()))
+    painted = getattr(target, 'paintingActive', None)
+    if painted is not None and painted():
+      infoSpec = """A QPainter is at work on this '%s', which would go on in
+      memory that is gone once another picture is read into it: end the
+      painter first, or read a new one, as 'stream >> %s'."""
+      name = type(target).__name__
+      raise RuntimeError(' '.join((infoSpec % (name, name)).split()))
+    self._loadInto(metaType, self._valueOf(target))
+    return self
+
+  @overload(bytes)
+  def __lshift__(self, data: bytes) -> QDataStream:
+    """
+    Writes bytes as Qt writes a QByteArray, by 'QDataStream &operator<<(
+    QDataStream &out, const QByteArray &ba)': how many there are, then the
+    bytes, a zero among them too. 'stream >> bytes' reads them. Written by
+    hand on 2026-12-17; they went as C's text, up to the first zero.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#operator-lt-lt
+
+    Parameters
+    ----------
+
+    data : bytes
+      The bytes. A bytearray is taken as well.
+
+    Returns
+    -------
+
+    QDataStream
+      This stream.
+    """
+    from . import QByteArray
+    return self << QByteArray(data)
+
   @overload(str)
   def __lshift__(self, str: str) -> Optional[QDataStream]:
     """
@@ -515,8 +680,8 @@ class QDataStream(QIODeviceBase):
     Calls Qt's 'QDataStream &QDataStream::operator<<(qint32 i)', which writes
     four bytes, as C++'s 'stream << 5' does. Another size is said by the
     number, as 'stream << quint8(5)' for one byte, with the sized numbers of
-    'cutienator.cute': quint8, qint16, quint16, qint32, quint32, qint64 and
-    quint64. Written by hand on 2026-12-16.
+    'cutienator.cute': qint8, quint8, qint16, quint16, qint32, quint32,
+    qint64 and quint64. Written by hand on 2026-12-16.
 
     Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#operator<<
 
@@ -544,6 +709,7 @@ class QDataStream(QIODeviceBase):
     #  and the forms for the other sizes
     from ..cute import CuteNumber
     ritual = CuteNumber.chooseForm(i, {
+        'signed char': 'ritual_ZN11QDataStreamlsEa',
         'uchar': 'ritual_ZN11QDataStreamlsEh',
         'short': 'ritual_ZN11QDataStreamlsEs',
         'ushort': 'ritual_ZN11QDataStreamlsEt',
@@ -636,11 +802,87 @@ class QDataStream(QIODeviceBase):
   @overload.fallback
   def __lshift__(self, *args: object) -> object:
     """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
+    Writes an object of a class of Qt with an operator for a QDataStream, as
+    'stream << QPoint(1, 2)', and a member of an enumerating class: by Qt's
+    'QDataStream &operator<<(QDataStream &, const QPoint &)' and its likes,
+    which 'QMetaType::save' calls. Written by hand on 2026-12-17; before it
+    an object was taken only where its class had a form for it, as QDate.
+
+    Qt's own words: https://doc.qt.io/qt-6/datastreamformat.html
+
+    Parameters
+    ----------
+
+    *args : object
+      The value.
+
+    Returns
+    -------
+
+    object
+      This stream; or NotImplemented for a value of another class, which
+      tells Python to ask the other side of the operator.
     """
-    return NotImplemented
+    if len(args) != 1:
+      return NotImplemented
+    value, cls = args[0], type(args[0])
+    from ..cute import CuteFlags, CuteNum
+    from ..cute._signal import ENUMS
+    if issubclass(cls, CuteFlags):
+      #  QDataStream &operator<<(QDataStream &s, QFlags<Enum> e)
+      wide = cls.__flag_bits__ == 64
+      place = ENUMS[8 if wide else 4](value.value)
+      self.uglySide.call(
+          'ritual_ZN11QDataStreamlsEx' if wide else
+          'ritual_ZN11QDataStreamlsEi', place.value,
+      )
+      return self
+    metaType = self._findStreamed(cls)
+    if metaType is None:
+      return NotImplemented
+    if issubclass(cls, CuteNum):
+      place = ENUMS[metaType.sizeOf()](value.value)
+      address = ctypes.addressof(place)
+    else:
+      address = self._valueOf(value)
+    #  bool QMetaType::save(QDataStream &stream, const void *data) const
+    metaType.uglySide.call(
+        'ritual_ZNK9QMetaType4saveER11QDataStreamPKv',
+        self._lentAddressOf(self), address,
+    )
+    return self
+
+  @staticmethod
+  def _findStreamed(cls: type) -> Optional[QMetaType]:
+    """Gives the QMetaType of a class whose values Qt writes into a
+    QDataStream and reads from one, or None for any other. One found is
+    kept, as a class has the same one for as long as the program runs.
+    Written by hand, for '<<' and '>>'."""
+    from ..cute import CuteNum
+    from . import QMetaType
+    if not issubclass(cls, (CuteMixin, CuteNum)):
+      return None
+    known = cls.__dict__.get('__streamed_type__', None)
+    if known is not None:
+      return known
+    try:
+      metaType = QMetaType.fromType(cls)
+    except (TypeError, NotImplementedError):
+      #  No class of Qt, or one its meta-types do not know.
+      return None
+    if not metaType.hasRegisteredDataStreamOperators():
+      return None
+    type.__setattr__(cls, '__streamed_type__', metaType)
+    return metaType
+
+  def _loadInto(self, metaType: QMetaType, address: int) -> None:
+    """Has Qt read a value of a type into the C++ object at an address.
+    Written by hand, for '>>'."""
+    #  bool QMetaType::load(QDataStream &stream, void *data) const
+    metaType.uglySide.call(
+        'ritual_ZNK9QMetaType4loadER11QDataStreamPv',
+        self._lentAddressOf(self), address,
+    )
 
   def __bool__(self) -> bool:
     """

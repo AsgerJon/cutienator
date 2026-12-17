@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import BytesLike, CuteMixin, CuteSpace, MetaCute
-from ..cute import ShortNameMeta
+from ..cute import BytesLike, CuteMixin, CuteNumber, CuteSpace
+from ..cute import MetaCute, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -173,8 +173,8 @@ class QList(CuteMixin, metaclass=MetaCute):
       'bool': ('bool', "QList['bool']", (bool,)),
   }
   #  The class of Python that stands for one type of number: 'int' for
-  #  Qt's 'int', 'float' for its 'qreal'.
-  __python_numbers__ = {int: 'int', float: 'qreal'}
+  #  Qt's 'int', 'float' for its 'qreal', 'bool' for 'bool'.
+  __python_numbers__ = {int: 'int', float: 'qreal', bool: 'bool'}
 
   #  Fallback Variables
 
@@ -321,9 +321,10 @@ class QList(CuteMixin, metaclass=MetaCute):
     ----------
 
     element : Any
-      What the lists hold: a cute class or enum, 'str' for text, 'int'
-      or 'float' for Qt's 'int' or 'qreal', or the name Qt writes any
-      other number by, as 'quint32'. Or the placeholder a 'WAIT' gives
+      What the lists hold: a cute class or enum, 'str' for text, 'int',
+      'float' or 'bool' for Qt's 'int', 'qreal' or 'bool', a sized number of
+      'cutienator.cute', as quint32, or the name Qt writes a number by, as
+      'qsizetype'. Or the placeholder a 'WAIT' gives
       for a class that is not brought in yet: the specialization is then
       given by the name alone, and completed later. Or the class of a
       specialization of a list, for a list of lists, as
@@ -340,6 +341,7 @@ class QList(CuteMixin, metaclass=MetaCute):
       infoSpec = """'%s' is one specialization of a list already."""
       raise TypeError(infoSpec % cls.__name__)
     infoSpec = """Qt has no list of '%s' that cutienator knows."""
+    element = CuteNumber.nameOf(element)
     if isinstance(element, str):
       if element not in cls.__number_names__:
         raise TypeError(infoSpec % element)
@@ -410,6 +412,55 @@ class QList(CuteMixin, metaclass=MetaCute):
     """Gives the elements, the first first."""
     for index in range(self.size()):
       yield self.at(index)
+
+  def __eq__(self, other: object) -> Any:
+    """
+    Says whether two lists hold equal elements in the same places, as Qt's
+    'bool QList::operator==(const QList &other) const'; a list of Python is
+    compared so too: 'QList[int]([1, 2]) == [1, 2]'. NotImplemented for
+    anything that is no list. As a list of Python, it has no hash: it can
+    change.
+    """
+    if self is other:
+      return True
+    if not isinstance(other, (QList, list)):
+      return NotImplemented
+    if len(self) != len(other):
+      return False
+    told = self._equalInQt(other)
+    if told is not None:
+      return told
+    return all(mine == given for mine, given in zip(self, other))
+
+  __hash__ = None
+
+  def __lt__(self, other: object) -> Any:
+    """Says whether the list comes before another: the first elements that
+    are not equal tell, as in Qt's 'bool QList::operator<(const QList &other)
+    const' and for a list of Python, which is compared so too."""
+    if not isinstance(other, (QList, list)):
+      return NotImplemented
+    return [*self] < [*other]
+
+  def __gt__(self, other: object) -> Any:
+    """Says whether the list comes after another; see '__lt__'."""
+    if not isinstance(other, (QList, list)):
+      return NotImplemented
+    return [*self] > [*other]
+
+  def __le__(self, other: object) -> Any:
+    """Says whether the list comes before another or equals it; see
+    '__lt__'."""
+    if not isinstance(other, (QList, list)):
+      return NotImplemented
+    return [*self] <= [*other]
+
+  def __ge__(self, other: object) -> Any:
+    """Says whether the list comes after another or equals it; see
+    '__lt__'."""
+    if not isinstance(other, (QList, list)):
+      return NotImplemented
+    return [*self] >= [*other]
 
   def __str__(self) -> str:
     """Shows the list as it is made: its specialization and its elements."""

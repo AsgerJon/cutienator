@@ -4,7 +4,9 @@ QTextCodec binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qtextcodec.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qtextcodec.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromUnicode', 'convertFromUnicode', written by hand on 2026-12-17 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -679,10 +681,11 @@ class QTextCodec(QStringConverterBase):
     """
     #  QByteArray QTextCodec::fromUnicode(const QChar *in, int length,
     #      ConverterState *state) const
+    from ..QtCore import QChar as letters
     address = self.uglySide.call(
         'ritual_ZNK10QTextCodec11fromUnicodeEPK5QChariPN20QStringConverterB'
         'ase5StateE',
-        self._addressOf(in_), length, state,
+        letters._oneAt(in_, length), length, state,
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
@@ -938,10 +941,11 @@ class QTextCodec(QStringConverterBase):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    from ..QtCore import QChar as letters
     address = self.uglySide.call(
         'ritual_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringCon'
         'verterBase5StateE',
-        self._addressOf(in_), length, state,
+        letters._oneAt(in_, length), length, state,
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)

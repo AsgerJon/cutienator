@@ -5,8 +5,9 @@ QJsonValueRef binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', the class docstring, written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__doc__', the class docstring, written by hand on 2026-12-07, and
+#  '__eq__', '__ne__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -506,7 +507,7 @@ class QJsonValueRef(QJsonValueConstRef):
     #  bool operator==(const QJsonValueRef &lhs, const QJsonValueRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK13QJsonValueRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._valueOf(self), self._valueOf(rhs),
     )
 
   @overload(QJsonValueConstRef)
@@ -528,7 +529,7 @@ class QJsonValueRef(QJsonValueConstRef):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK13QJsonValueRefRK18QJsonValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._valueOf(self), self._valueOf(rhs),
     )
 
   @overload.fallback
@@ -558,7 +559,7 @@ class QJsonValueRef(QJsonValueConstRef):
     #  bool operator!=(const QJsonValueRef &lhs, const QJsonValueRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK13QJsonValueRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._valueOf(self), self._valueOf(rhs),
     )
 
   @overload(QJsonValueConstRef)
@@ -580,7 +581,7 @@ class QJsonValueRef(QJsonValueConstRef):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK13QJsonValueRefRK18QJsonValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._valueOf(self), self._valueOf(rhs),
     )
 
   @overload.fallback

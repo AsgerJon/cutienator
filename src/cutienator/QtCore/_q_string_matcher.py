@@ -4,7 +4,9 @@ QStringMatcher binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringmatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstringmatcher.h, Qt 6.12.0. Changes made here are lost, save
+#  'indexIn', '__init__', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -167,9 +169,10 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QStringMatcher::indexIn(const QChar *str, qsizetype length,
     #      qsizetype from) const
+    from . import QChar as letters
     return self.uglySide.call(
         'ritual_ZNK14QStringMatcher7indexInEPK5QCharxx',
-        self._addressOf(str), length, from_,
+        letters._oneAt(str, length), length, from_,
     )
 
   def pattern(self) -> str:
@@ -368,10 +371,16 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QStringMatcher::QStringMatcher(const QChar *uc, qsizetype len,
     #      Qt::CaseSensitivity cs)
+    from . import QChar as letters
+    address = letters._oneAt(uc, len)
+    if address is not None and uc.uglySide.isOwned():
+      #  Qt goes on reading the letter where it is, a copy of the matcher
+      #  too: it is given a letter nobody removes.
+      address = self._giveAddress(letters(uc))
     self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStringMatcherC1EPK5QCharxN2Qt15CaseSensitivityE',
-        self._addressOf(uc), len, cs.value,
+        address, len, cs.value,
     ))
     self._getUglySide()
 

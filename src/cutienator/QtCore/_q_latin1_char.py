@@ -5,8 +5,9 @@ QLatin1Char binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qchar.h,
 #  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
-#  written by hand on 2026-12-07 and on 2026-12-08 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07 and on 2026-12-08, and '__eq__', '__ne__',
+#  '__lt__', '__gt__', '__le__', '__ge__', written by hand on 2026-12-17, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -217,11 +218,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. NotImplemented comes back for any other text.
     """
     #  bool operator==(const QLatin1Char &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    if len(rhs) != 1 or ord(rhs) > 255:
+      return NotImplemented
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -269,11 +270,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. NotImplemented comes back for any other text.
     """
     #  bool operator!=(const QLatin1Char &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    if len(rhs) != 1 or ord(rhs) > 255:
+      return NotImplemented
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -321,11 +322,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. NotImplemented comes back for any other text.
     """
     #  bool operator<(const QLatin1Char &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    if len(rhs) != 1 or ord(rhs) > 255:
+      return NotImplemented
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -373,11 +374,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. NotImplemented comes back for any other text.
     """
     #  bool operator>(const QLatin1Char &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    if len(rhs) != 1 or ord(rhs) > 255:
+      return NotImplemented
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -425,11 +426,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. NotImplemented comes back for any other text.
     """
     #  bool operator<=(const QLatin1Char &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    if len(rhs) != 1 or ord(rhs) > 255:
+      return NotImplemented
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
@@ -477,11 +478,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
     rhs : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+      for it. NotImplemented comes back for any other text.
     """
     #  bool operator>=(const QLatin1Char &lhs, const char &rhs)
-    if len(rhs) != 1:
-      raise ValueError("'rhs' takes a 'str' of one letter.")
+    if len(rhs) != 1 or ord(rhs) > 255:
+      return NotImplemented
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK11QLatin1CharRKc',
         CuteMixin._valueOf(self), rhs.encode('latin-1'),
