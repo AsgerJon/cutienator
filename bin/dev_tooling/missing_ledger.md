@@ -116,7 +116,8 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P7  | fault     | Signals that cannot be connected (argument Python cannot take) |  10 | hand work in Signal |
+| P160 | gap | A function whose left-out argument is made by another function in Qt's header takes it written out alone: 'QSqlDatabase.addDatabase('QSQLITE')' | not counted | by hand, after a look at every class; see the entry |
+| P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
@@ -146,7 +147,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 05:20 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 06:12 on
+2026-12-17
+P7 struck on his word, signals that lend a function an object of Qt's own;
+P159 found and struck beside it, eighteen signals that were gone, those of a
+model's rows among them; P160 and P161 new; at about 05:20 on
 2026-12-17
 the 11 classes the web view of Qt Quick hands out written under P95, so that
 a program answers what a page asks, no count changed; P157 and P158 found and
@@ -450,18 +455,23 @@ calls). Neither has a name from him yet.
   QThreads, had Qt end the program when the second was removed
   ("free(): double free"), in a program of C++ alone as well; both are
   now refused in Python outside the thread of the QThread.
-- P7. Ten signals cannot be connected: Signal cannot hand Python a
-  'QList<uchar>' (QCustom3DVolume.textureDataChanged, in two parts), a 'const
-  QPointerEvent' (QPointingDevice.grabChanged), a 'QSqlRecord'
-  (QSqlTableModel.beforeInsert, beforeUpdate, primeInsert), a
-  'QSessionManager' (QGuiApplication.commitDataRequest, saveStateRequest), a
-  'QWebEngineNavigationRequest' (QWebEnginePage.navigationRequested) or a
-  'QWebEngineNewWindowRequest' (QWebEnginePage.newWindowRequested). The last
-  seven hand over an object of Qt's own by a plain reference, for the
-  function connected to change or to answer. Counted anew on 2026-12-17, it
-  was six: 'primeInsert', 'newWindowRequested' and the two of QSessionManager
-  were left out. The web view of Qt Quick has both web signals, by address,
-  and they work there.
+- P7. Struck 2026-12-17, his word "Yes, change it please": a signal hands a
+  function what Qt passes for it to change or to answer. The 'QSqlRecord &'
+  of 'QSqlTableModel. beforeInsert', 'beforeUpdate' and 'primeInsert', the
+  request of 'QWebEnginePage.newWindowRequested' and 'navigationRequested',
+  the QSessionManager of 'QGuiApplication.commitDataRequest' and
+  'saveStateRequest', the event of 'QPointingDevice.grabChanged', the address
+  of 'QCustom3DVolume.textureDataChanged' in two parts, and, found beside
+  them, the authenticators of 'QAbstractSocket.proxyAuthenticationRequired'
+  and 'QWebSocketServer.originAuthenticationRequired': twelve signals. It was
+  worse than refused: where a program had brought in the class of the
+  request, 'connect' went through and the first new window ended the program
+  (139). By the rule of P102: what is kept of a value is the program's own
+  copy after the call, an event is over, a QObject raises RuntimeError once
+  Qt has removed it ('Signal._makeLender', '_callLent',
+  'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
+  ValueError: Qt warned and never called the function. Connecting an ordinary
+  signal takes a twentieth longer, sending one the same.
 - P8. The test of every class calls no function that takes arguments:
   25,348 functions are reached by no test but the 433 classes the
   tests written by hand use. Not a fault, the edge of what is tested.
@@ -1030,6 +1040,28 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
+- P161. Found 2026-12-17, open, older: a signal a class of a program declares
+  with an event, 'pressed = Signal(QKeyEvent)', raises TypeException as it is
+  sent: Qt copies no event for a signal. What it should do is to be shown to
+  him first: hand the event over by its address for the call alone, as Qt's
+  own 'grabChanged'.
+- P160. Found 2026-12-17, open, older: 'QSqlDatabase.addDatabase
+  ('QSQLITE')', the first line of most programs with QtSql, is refused: the
+  name of the connection has to be handed over, for Qt's header makes it by a
+  function, 'defaultConnectionName()'. 'QSqlDatabase.database()' and
+  'contains()' to be looked at with it, and every class for the like: a
+  left-out argument is an '@overload' of its own (his rule).
+- P159. Found and struck 2026-12-17, by hand, older: eighteen signals Qt
+  alone sends in C++ ('QPrivateSignal') had no place in their cute classes
+  since 2026-12-08, as their rituals went out; the cure of 2026-12-13 reached
+  the 33 that still had a function. 'model.rowsInserted', 'modelReset' and
+  the twelve others of QAbstractItemModel, and so of every model,
+  'QFileSystemWatcher.fileChanged' and 'directoryChanged',
+  'QSocketNotifier.activated' and 'QTcpServer.pendingConnectionAvailable'
+  raised AttributeError. They emit by 'Signal.emitThroughMeta' now. Qt was
+  asked for each of its 2199 signals here
+  (`tmp/keep/eldritch/reference/missing.py`), and a test asks it: one is left
+  out, 'QAbstractHttpServer.newWebSocketConnection', as HTTP is deferred.
 - P158. Found and struck 2026-12-17, by hand, older, the like of P112:
   'deleteLater()' on the QWebEngineHistory of a page or a view, and on the
   QWebEngineCookieStore, the QWebEngineClientHints and the
@@ -2256,6 +2288,16 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 06:12: P7, on his word, and P159, all by hand: 'cute/
+  _signal.py', 'cute/_cute_mixin.py' and four class files; no ritual is new,
+  so no Summon. Two new test files, 21 tests, and one older test changed.
+  Checked on his PC, one core, with the display hidden: the signals on real
+  web pages, a table in memory, a proxy and a web socket server of the
+  trial's own and a real mouse grab; the two of QGuiApplication were
+  connected alone, as no session ends here, and those of QtDataVisualization,
+  which his PC has not, were not tried; the suite, 255 of 255 test files pass
+  (55 skip something), 14m36s; the five example checks. Not checked: another
+  system than Linux. P160 and P161 are new.
 - 2026-12-17, 05:20: the 11 classes the web view of Qt Quick hands out (P95),
   P157 and P158, all by hand: 12 new class files and 12 new ritual files with
   140 rituals, and 21 files of 'src' changed. Summoned here, one core:

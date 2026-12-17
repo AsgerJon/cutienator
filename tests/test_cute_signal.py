@@ -462,7 +462,7 @@ class TestCuteSignal(BaseTest):
     connection, do nothing."""
     Signal._callSlot(-1, 0)
     links = Signal.__dict__['__signal_links__']
-    links[-2] = [lambda: None, (), 0, None]
+    links[-2] = [lambda: None, (), 0, None, {}]
     Signal._callSlot(-2, 0)
     Signal._dropLink(-2)
     self.assertNotIn(-2, links)

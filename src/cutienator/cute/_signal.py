@@ -29,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   Form = Tuple[type, ...]
   Reader = Callable[[int, int], Any]
+  Lender = Callable[[int, List[Any]], Any]
 
 #  The numbers QMetaType gives the types a signal hands over as numbers,
 #  each with the type of C it is read as.
@@ -92,6 +93,9 @@ IS_POINTER = 0x800
 #  The bit of Qt.ConnectionType.UniqueConnection, which Qt refuses for
 #  a functor: Python sees to it itself; see '_connectMethod'.
 UNIQUE_CONNECTION = 0x80
+#  The number of Qt.ConnectionType.QueuedConnection, for which Qt copies what
+#  a signal hands over; see '_connectMethod'.
+QUEUED_CONNECTION = 2
 #  The least and most whole number each type of C++ a signal of a
 #  program hands a number as holds: 'qlonglong' for an int, 'int' for an
 #  enum or flags of Qt, whose bits are taken with a sign or without.
@@ -164,6 +168,29 @@ class Signal(Object):
   is its member; a number no member has raises ValueError where Python
   was; a call 'setTimerType(99)' is refused too.
 
+  What a function is handed
+  ------------------------
+
+  A value is a copy, which is the program's own. A QObject is the cute
+  object standing for it. A few signals of Qt hand over an object for the
+  function to change or to answer, as a 'QSqlRecord &' or a 'QAuthenticator
+  *', and the function gets Qt's own:
+
+    def fill(record: QSqlRecord) -> None:
+      record.setValue('who', 'me')
+      record.setGenerated('who', True)
+
+    model.beforeInsert.connect(fill)
+    page.newWindowRequested.connect(lambda asked: asked.openIn(other))
+
+  Qt lends it for that call. Where the program keeps it, a value is the
+  program's own copy from then on, as the 'QSqlRecord', and a QObject raises
+  'RuntimeError' once Qt has removed it, as the request of a web page does.
+  So does an event, as that of 'QPointingDevice.grabChanged'. Nothing of that
+  can wait for Qt's loop: 'connect' raises 'ValueError' with
+  'Qt.ConnectionType.QueuedConnection', and Qt calls no method of an object
+  that lives in another thread.
+
   Overloads
   ---------
 
@@ -212,6 +239,80 @@ class Signal(Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _makeLender(
+      given: Any,
+      method: Any,
+      index: int,
+      typeId: int,
+  ) -> Optional[Lender]:
+    """
+    Gives the function giving an argument Qt lends a connected function for
+    the call, or None for any other, which '_makeReader' reads:
+
+    - one Qt passes by a plain reference, see '_findUntyped'. A QObject is
+      the cute object standing for it, and Qt tells when it is gone. A value
+      is C++'s own for the call, and the program's own copy after it.
+    - one of '__lent_by_signals__', which Qt hands by its address for the
+      call alone, as the 'QAuthenticator *' a name and a password are put
+      into: a value, as above.
+    - an event Qt hands by its address, as the 'const QPointerEvent *' of
+      'QPointingDevice.grabChanged'. Nobody copies one: it is C++'s own for
+      the call, and nobody's after it.
+
+    Parameters
+    ----------
+
+    given : Any
+      The type of Python the form of the signal names there.
+
+    method : Any
+      The QMetaMethod of the signal.
+
+    index : int
+      The place of the argument.
+
+    typeId : int
+      What 'method.parameterType(index)' gives.
+
+    Returns
+    -------
+
+    Optional[Lender]
+      It takes the address Qt hands over at the place and the list
+      'CuteMixin._settleSides' reads; see 'CuteMixin._cuteOfLent'.
+    """
+    from ..QtCore import QObject
+    from ._cute_mixin import CuteMixin
+    untyped = Signal._findUntyped(method, index, typeId)
+    if untyped is None:
+      flags = Signal._askMetaType(typeId)[0]
+      if not flags & IS_POINTER or flags & POINTER_TO_QOBJECT:
+        return None
+    if given is type(None):
+      given = Signal._findArgumentType(method, index)
+    qtClass = getattr(given, '__qt_class__', None)
+    if qtClass is None:
+      if untyped is None:
+        return None
+      infoSpec = """A signal cannot hand Python a '%s' as the '%s' it is
+      yet."""
+      info = infoSpec % (getattr(given, '__name__', given), untyped)
+      raise TypeError(' '.join(info.split()))
+    how = 'address'
+    if not issubclass(given, QObject):
+      if qtClass in Signal.__lent_by_signals__:
+        how = 'value'
+      elif untyped is not None and untyped.endswith('&'):
+        how = 'value'
+      elif not CuteMixin._isEventClass(given) and untyped is None:
+        return None
+    if untyped is not None and untyped.endswith('&'):
+      return lambda place, lentSides: CuteMixin._cuteOfLent(
+          how, given, place, lentSides)
+    return lambda place, lentSides: CuteMixin._cuteOfLent(
+        how, given, ctypes.c_void_p.from_address(place).value, lentSides)
 
   @staticmethod
   def _argumentAt(args: int, index: int) -> int:
@@ -641,6 +742,11 @@ class Signal(Object):
   #  over, by its number; see '_askMetaType'.
   __known_types__ = dict()  # type: Dict[int, Tuple[int, str]]
   __record_places__ = dict()  # type: Dict[int, Tuple[int, str]]
+  #  The classes of Qt whose objects a signal hands by their address for the
+  #  call alone, for the function to put its answer into; see '_makeLender'.
+  __lent_by_signals__ = (
+      'QAuthenticator', 'QSslPreSharedKeyAuthenticator',
+      'QWebSocketCorsAuthenticator')
   __next_keys__ = itertools.count(1)
   #  The two functions of C every connection calls, made at the first.
   __call_function__ = None
@@ -784,18 +890,66 @@ class Signal(Object):
       link = cls.__signal_links__.get(key, None)
       if link is None:
         return
-      slot, readers, count, connection = link
+      slot, readers, count, connection, lenders = link
       function = slot()
       if function is None:
         if connection is not None:
           from ..QtCore import QObject
           QObject.disconnect(connection)
         return
+      if lenders:
+        cls._callLent(function, readers[:count], args, lenders)
+        return
       values = [read(args, index + 1)
                 for index, read in enumerate(readers[:count])]
       function(*values)
     except BaseException as exception:
       Rituals.keepException(exception)
+
+  @classmethod
+  def _callLent(
+      cls,
+      function: Callable,
+      readers: Tuple[Optional[Reader], ...],
+      args: int,
+      lenders: Dict[Any, Any],
+  ) -> None:
+    """
+    Calls a function with arguments of which Qt lends some for this call:
+    see '_makeLender'. What the program keeps of them is settled as the
+    function has returned or raised, before C++ goes on; see
+    'CuteMixin._settleSides'.
+
+    Parameters
+    ----------
+
+    function : Callable
+      The function of the connection.
+
+    readers : Tuple[Optional[Reader], ...]
+      What reads each argument the function takes, None for one Qt lends.
+
+    args : int
+      The address of the array of addresses Qt hands over.
+
+    lenders : Dict[Any, Any]
+      What gives each argument Qt lends, by its place, and the name of the
+      signal under None.
+    """
+    from ._cute_mixin import CuteMixin
+    lentSides = []  # type: List[Any]
+
+    def run() -> None:
+      """Holds the arguments no longer than the call."""
+      function(*(
+          lenders[index](cls._argumentAt(args, index + 1), lentSides)
+          if read is None else read(args, index + 1)
+          for index, read in enumerate(readers)))
+
+    try:
+      run()
+    finally:
+      CuteMixin._settleSides(lenders[None], lentSides)
 
   @classmethod
   def _dropLink(cls, key: int) -> None:
@@ -1017,10 +1171,11 @@ class Signal(Object):
                for sig in BytesLike.getWrittenSigs(emitting)]
     else:
       forms = []
-    taking = [(*(self._findFormType(
-        each, owner, method.parameterType(index))
+    taking = [(*(self._findTaken(each, owner, method, index)
                  for index, each in enumerate(form)),)
               for form in forms if len(form) == count]
+    #  A form naming no object ('None') says the least of what is handed.
+    taking.sort(key=lambda form: sum(each is type(None) for each in form))
     if len(taking) > 1:
       fitting = [form for form in taking if all(
           self._typeFitsMeta(given, method.parameterType(index))
@@ -1029,8 +1184,99 @@ class Signal(Object):
         return fitting
     if taking:
       return taking
-    return [(*(self._findPythonType(method.parameterType(index))
+    return [(*(self._findArgumentType(method, index)
                for index in range(count)),)]
+
+  @staticmethod
+  def _findUntyped(method: Any, index: int, typeId: int) -> Optional[str]:
+    """
+    Gives how C++ writes an argument of a signal Qt has no meta-type of,
+    whose number is 0: a plain reference, for the function connected to
+    change or to answer, as the 'QSqlRecord&' of
+    'QSqlTableModel.beforeInsert', or the address of an object of a class
+    Qt's header only names, as the 'QAuthenticator*' of
+    'QAbstractSocket.proxyAuthenticationRequired'. None for every other
+    argument.
+
+    Parameters
+    ----------
+
+    method : Any
+      The QMetaMethod of the signal.
+
+    index : int
+      The place of the argument.
+
+    typeId : int
+      What 'method.parameterType(index)' gives.
+    """
+    if typeId:
+      return None
+    name = method.parameterTypeName(index).data().decode()
+    if name.startswith('const '):
+      name = name[len('const '):]
+    name = name.replace(' ', '')
+    if name[-1:] not in ('&', '*') or name[-2:] in ('&&', '**', '*&'):
+      return None
+    return name
+
+  @staticmethod
+  def _findArgumentType(method: Any, index: int) -> type:
+    """Gives the type of Python an argument of a method is handed as, by what
+    Qt says of it alone: the class it names where it has no meta-type, see
+    '_findUntyped', else that of its meta-type, see '_findPythonType'."""
+    typeId = method.parameterType(index)
+    untyped = Signal._findUntyped(method, index, typeId)
+    if untyped is None:
+      return Signal._findPythonType(typeId)
+    found = Signal._findNamedClass(untyped[:-1])
+    if found is not None:
+      return found
+    infoSpec = """A signal cannot hand Python a '%s' yet."""
+    raise TypeError(infoSpec % untyped)
+
+  @staticmethod
+  def _findTaken(each: Any, owner: type, method: Any, index: int) -> Any:
+    """
+    Gives the type a form of an emitting function names at one place, see
+    '_findFormType', where Qt hands a plain reference too: a class the form
+    still waits for is the one the method names there.
+
+    Parameters
+    ----------
+
+    each : Any
+      What the form names at the place.
+
+    owner : type
+      The class of the signal.
+
+    method : Any
+      The QMetaMethod of the signal.
+
+    index : int
+      The place.
+    """
+    typeId = method.parameterType(index)
+    if Signal._findUntyped(method, index, typeId) is None:
+      return Signal._findFormType(each, owner, typeId)
+    from ._meta_cute import MetaCute
+    if MetaCute.findPlaceholderName(each) is None:
+      return owner if each is THIS else each
+    return Signal._findArgumentType(method, index)
+
+  @staticmethod
+  def _findNamedClass(name: str) -> Optional[type]:
+    """Gives the cute class of a name of C++, of the parts of Qt imported so
+    far, or None. A cute class is made when it is first asked for: each part
+    is asked for it."""
+    for moduleName in sorted(sys.modules):
+      if moduleName.startswith('cutienator.Qt') and (
+          moduleName.count('.') == 1):
+        found = getattr(sys.modules[moduleName], name, None)
+        if isinstance(found, type):
+          return found
+    return None
 
   @staticmethod
   def _findFormType(each: Any, owner: type, typeId: int) -> Any:
@@ -1160,13 +1406,17 @@ class Signal(Object):
     return issubclass(given, found) or issubclass(found, given)
 
   @staticmethod
-  def _nameFitsMeta(name: str, typeId: int) -> bool:
+  def _nameFitsMeta(name: str, method: Any, index: int) -> bool:
     """Tells whether the name of a type of C++, as 'QString' or 'const
-    QString &', is that of a meta-type."""
+    QString &', is that of an argument of a method."""
     plain = name.replace(' ', '')
     if plain.startswith('const'):
       plain = plain[len('const'):]
     plain = plain.rstrip('&')
+    typeId = method.parameterType(index)
+    untyped = Signal._findUntyped(method, index, typeId)
+    if untyped is not None:
+      return plain == untyped.rstrip('&')
     return plain == Signal._askMetaType(typeId)[1].replace(' ', '')
 
   def _findFormMethods(
@@ -1187,7 +1437,7 @@ class Signal(Object):
     for method in methods:
       if method.parameterCount() != len(form):
         continue
-      if all(self._nameFitsMeta(given, method.parameterType(index))
+      if all(self._nameFitsMeta(given, method, index)
              if isinstance(given, str)
              else self._typeFitsMeta(given, method.parameterType(index))
              for index, given in enumerate(form)):
@@ -1229,14 +1479,11 @@ class Signal(Object):
       return tuple
     if flags & IS_POINTER:
       name = name.rstrip('*').strip()
-    #  A cute class is made when it is first asked for: each part of Qt
-    #  imported so far is asked for it.
-    for moduleName in sorted(sys.modules):
-      if moduleName.startswith('cutienator.Qt') and (
-          moduleName.count('.') == 1):
-        found = getattr(sys.modules[moduleName], name, None)
-        if isinstance(found, type):
-          return found
+      if name.startswith('const '):
+        name = name[len('const '):]
+    found = Signal._findNamedClass(name)
+    if found is not None:
+      return found
     infoSpec = """A signal cannot hand Python a '%s' yet (QMetaType
     %d)."""
     raise TypeError(' '.join((infoSpec % (name, typeId)).split()))
@@ -1250,7 +1497,9 @@ class Signal(Object):
     hands it over: the cute object standing for it, or None, never a
     new one; see '_findStanding'. A 'void *', and a pointer a form names
     'object' for, as 'QWaylandDestroyListener.fired', is handed as its
-    address, an int, 0 for none: no value is there to copy. An empty
+    address, an int, 0 for none: no value is there to copy. So is a pointer
+    to what no cute class stands for, where the form names an 'int', as the
+    'QList<uchar> *' of 'QCustom3DVolume.textureDataChanged'. An empty
     QVariant a form names 'object' for, as 'emit(None)' of
     'Signal(object)' hands over, is None. QtRemoteObjects' pair
     QRemoteObjectSourceLocation is a tuple (name, info); see
@@ -1276,7 +1525,8 @@ class Signal(Object):
         flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR):
       #  A form naming 'object' for a QObject handed by its address.
       kind, given = None, QObject
-    if typeId == VOID_STAR or (kind is not None and flags & IS_POINTER):
+    if typeId == VOID_STAR or (
+        (kind is not None or given is int) and flags & IS_POINTER):
       def readAddress(args: int, i: int) -> int:
         return ctypes.c_void_p.from_address(at(args, i)).value or 0
 
@@ -1473,7 +1723,9 @@ class Signal(Object):
       Python cannot take yet. Nothing is connected then.
 
     ValueError
-      'type_' joins two ways of calling; see '_readConnectionType'.
+      'type_' joins two ways of calling; see '_readConnectionType'. Or it is
+      'QueuedConnection', and the signal lends what it hands over for the
+      call alone; see '_makeLender'.
 
     RuntimeError
       Qt refused the connection. Nothing is connected then.
@@ -1543,7 +1795,7 @@ class Signal(Object):
     types = self._findTypes(method, sender)
     #  A form taking 'None' in the place of no object is chosen by the
     #  type the meta-type says, as '_makeReader' reads it.
-    named = (*(Signal._findPythonType(method.parameterType(index))
+    named = (*(Signal._findArgumentType(method, index)
                if given is type(None) else given
                for index, given in enumerate(types)),)
     form = self._chooseForm(slot, named)
@@ -1559,8 +1811,21 @@ class Signal(Object):
                  for given, taken in itertools.zip_longest(
                      types, form[:len(types)])),)
     dying = self.isDeclaredByQt() and self.getFieldName() == 'destroyed'
-    readers = (*(self._makeReader(
-        given, method.parameterType(index), dying)
+    lenders = dict()  # type: Dict[Any, Any]
+    typeIds = [method.parameterType(index) for index in range(len(types))]
+    for index, given in enumerate(types):
+      lender = self._makeLender(given, method, index, typeIds[index])
+      if lender is not None:
+        lenders[index] = lender
+        lenders[None] = self.getFieldName()
+    if lenders and typeValue == QUEUED_CONNECTION:
+      infoSpec = """'%s' lends its function an object of Qt's own for the
+      call alone, which Qt does not keep for a 'QueuedConnection': the
+      function would never be called."""
+      info = infoSpec % self.getFieldName()
+      raise ValueError(' '.join(info.split()))
+    readers = (*(None if index in lenders else self._makeReader(
+        given, typeIds[index], dying)
                  for index, given in enumerate(types)),)
     #  A whole number read as a member of an enum: one no member has is
     #  refused, never made a member of it.
@@ -1570,7 +1835,7 @@ class Signal(Object):
                  for first, given, read in zip(handed, types, readers)),)
     key = next(Signal.__next_keys__)
     link = [self._holdReceiverSlot(slot, senderAddress), readers, count,
-            None]
+            None, lenders]
     Signal.__signal_links__[key] = link
     call, drop = self._getCallFunctions()
     address = Rituals.callFrom(

@@ -4,14 +4,16 @@ QFileSystemWatcher binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfilesystemwatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qfilesystemwatcher.h, Qt 6.12.0. Changes made here are lost, save
+#  'fileChanged', 'directoryChanged', written by hand on 2026-12-17 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, Signal
 from ..occult import Rituals
 from . import QObject, QStringList
 
@@ -397,3 +399,44 @@ class QFileSystemWatcher(QObject):
         self._valueOf(files),
     )
     return QStringList._cuteOwning(address)
+
+  @overload(str)
+  def fileChanged(self, path: str) -> None:
+    """
+    Qt's 'void QFileSystemWatcher::fileChanged(const QString &path,
+    QPrivateSignal)': the signal sent as a file that is watched is written,
+    renamed or removed. An eldritch signal: C++ lets the class alone emit it,
+    so emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemwatcher.html#fileChanged
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    Signal.emitThroughMeta(self, 'fileChanged', path)
+
+  @overload(str)
+  def directoryChanged(self, path: str) -> None:
+    """
+    Qt's 'void QFileSystemWatcher::directoryChanged(const QString &path,
+    QPrivateSignal)': the signal sent as something comes into a folder that
+    is watched or goes out of it, or the folder itself is removed. An
+    eldritch signal: C++ lets the class alone emit it, so emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemwatcher.html#directoryChanged
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    Signal.emitThroughMeta(self, 'directoryChanged', path)

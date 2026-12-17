@@ -561,6 +561,39 @@ class CuteMixin(BaseObject):
       wanted = CuteMixin._findNamed(where)
     if how in ('enum', 'flags'):
       return wanted(handed)
+    return CuteMixin._cuteOfLent(how, wanted, handed, lentSides)
+
+  @staticmethod
+  def _cuteOfLent(
+      how: str,
+      wanted: type,
+      handed: Any,
+      lentSides: Optional[List[Any]] = None,
+  ) -> Any:
+    """
+    Gives the cute object standing for a C++ object Qt hands a function of
+    Python, and notes one that lives for the call alone; see
+    '_cuteOfHanded', which tells what comes back. A signal hands over what
+    Qt passes by a plain reference this way too, as the 'QSqlRecord &' of
+    'QSqlTableModel.beforeInsert'; see 'Signal._makeLender'.
+
+    Parameters
+    ----------
+
+    how : str
+      'address' for an object handed by its address, of which an event alone
+      lives for the call; anything else for a value, a list or a map, which
+      does.
+
+    wanted : type
+      The cute class C++ says the object is of.
+
+    handed : Any
+      The address of the C++ object, None for no address.
+
+    lentSides : Optional[List[Any]]
+      As for '_cuteOfHanded'.
+    """
     before = None
     if lentSides is not None:
       before = Ugly.sideAt(handed)

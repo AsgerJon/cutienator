@@ -5,7 +5,12 @@ QAbstractItemModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'parent', written by hand on 2026-12-17 and kept by hand; see
+#  'parent', written by hand on 2026-12-17, and 'rowsAboutToBeInserted',
+#  'rowsInserted', 'rowsAboutToBeRemoved', 'rowsRemoved',
+#  'columnsAboutToBeInserted', 'columnsInserted', 'columnsAboutToBeRemoved',
+#  'columnsRemoved', 'modelAboutToBeReset', 'modelReset',
+#  'rowsAboutToBeMoved', 'rowsMoved', 'columnsAboutToBeMoved',
+#  'columnsMoved', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -14,7 +19,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
@@ -2492,6 +2497,455 @@ class QAbstractItemModel(QObject):
         'PersistentModelIndexENS_16LayoutChangeHintE',
         self._valueOf(parents), hint.value,
     )
+
+  @overload(QModelIndex, int, int)
+  def rowsAboutToBeInserted(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::rowsAboutToBeInserted(const QModelIndex
+    &parent, int first, int last, QPrivateSignal)': the signal sent before
+    new rows come in under 'parent', to stand from 'first' to 'last'. An
+    eldritch signal: C++ lets the class alone emit it, so emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#rowsAboutToBeInserted
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'rowsAboutToBeInserted', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def rowsInserted(self, parent: QModelIndex, first: int, last: int) -> None:
+    """
+    Qt's 'void QAbstractItemModel::rowsInserted(const QModelIndex &parent,
+    int first, int last, QPrivateSignal)': the signal sent as new rows have
+    come in under 'parent', and stand from 'first' to 'last'. An eldritch
+    signal: C++ lets the class alone emit it, so emitting it from Python goes
+    through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#rowsInserted
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(self, 'rowsInserted', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def rowsAboutToBeRemoved(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::rowsAboutToBeRemoved(const QModelIndex
+    &parent, int first, int last, QPrivateSignal)': the signal sent before
+    the rows from 'first' to 'last' under 'parent' go; they are still there.
+    An eldritch signal: C++ lets the class alone emit it, so emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#rowsAboutToBeRemoved
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(self, 'rowsAboutToBeRemoved', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def rowsRemoved(self, parent: QModelIndex, first: int, last: int) -> None:
+    """
+    Qt's 'void QAbstractItemModel::rowsRemoved(const QModelIndex &parent, int
+    first, int last, QPrivateSignal)': the signal sent as the rows that stood
+    from 'first' to 'last' under 'parent' are gone. An eldritch signal: C++
+    lets the class alone emit it, so emitting it from Python goes through
+    Qt's meta-object, see 'Signal.emitThroughMeta'. A program connects to it
+    as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#rowsRemoved
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(self, 'rowsRemoved', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def columnsAboutToBeInserted(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::columnsAboutToBeInserted(const QModelIndex
+    &parent, int first, int last, QPrivateSignal)': the signal sent before
+    new columns come in under 'parent', to stand from 'first' to 'last'. An
+    eldritch signal: C++ lets the class alone emit it, so emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#columnsAboutToBeInserted
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'columnsAboutToBeInserted', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def columnsInserted(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::columnsInserted(const QModelIndex &parent,
+    int first, int last, QPrivateSignal)': the signal sent as new columns
+    have come in under 'parent', and stand from 'first' to 'last'. An
+    eldritch signal: C++ lets the class alone emit it, so emitting it from
+    Python goes through Qt's meta-object, see 'Signal.emitThroughMeta'. A
+    program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#columnsInserted
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(self, 'columnsInserted', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def columnsAboutToBeRemoved(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::columnsAboutToBeRemoved(const QModelIndex
+    &parent, int first, int last, QPrivateSignal)': the signal sent before
+    the columns from 'first' to 'last' under 'parent' go; they are still
+    there. An eldritch signal: C++ lets the class alone emit it, so emitting
+    it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#columnsAboutToBeRemoved
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'columnsAboutToBeRemoved', parent, first, last)
+
+  @overload(QModelIndex, int, int)
+  def columnsRemoved(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::columnsRemoved(const QModelIndex &parent,
+    int first, int last, QPrivateSignal)': the signal sent as the columns
+    that stood from 'first' to 'last' under 'parent' are gone. An eldritch
+    signal: C++ lets the class alone emit it, so emitting it from Python goes
+    through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#columnsRemoved
+
+    Parameters
+    ----------
+
+    parent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    first : int
+      Passed on as it is.
+
+    last : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(self, 'columnsRemoved', parent, first, last)
+
+  def modelAboutToBeReset(self) -> None:
+    """
+    Qt's 'void QAbstractItemModel::modelAboutToBeReset(QPrivateSignal)': the
+    signal sent by 'beginResetModel', before all the model holds becomes
+    something else. An eldritch signal: C++ lets the class alone emit it, so
+    emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#modelAboutToBeReset
+    """
+    Signal.emitThroughMeta(self, 'modelAboutToBeReset')
+
+  def modelReset(self) -> None:
+    """
+    Qt's 'void QAbstractItemModel::modelReset(QPrivateSignal)': the signal
+    sent by 'endResetModel', as all the model holds has become something
+    else. An eldritch signal: C++ lets the class alone emit it, so emitting
+    it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#modelReset
+    """
+    Signal.emitThroughMeta(self, 'modelReset')
+
+  @overload(QModelIndex, int, int, QModelIndex, int)
+  def rowsAboutToBeMoved(
+      self,
+      sourceParent: QModelIndex,
+      sourceStart: int,
+      sourceEnd: int,
+      destinationParent: QModelIndex,
+      destinationRow: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::rowsAboutToBeMoved(const QModelIndex
+    &sourceParent, int sourceStart, int sourceEnd, const QModelIndex
+    &destinationParent, int destinationRow, QPrivateSignal)': the signal sent
+    before the rows from 'sourceStart' to 'sourceEnd' under 'sourceParent' go
+    to stand before 'destinationRow' under 'destinationParent'. An eldritch
+    signal: C++ lets the class alone emit it, so emitting it from Python goes
+    through Qt's meta-object, see 'Signal.emitThroughMeta'. A program
+    connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#rowsAboutToBeMoved
+
+    Parameters
+    ----------
+
+    sourceParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    sourceStart : int
+      Passed on as it is.
+
+    sourceEnd : int
+      Passed on as it is.
+
+    destinationParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    destinationRow : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'rowsAboutToBeMoved', sourceParent, sourceStart, sourceEnd,
+        destinationParent, destinationRow)
+
+  @overload(QModelIndex, int, int, QModelIndex, int)
+  def rowsMoved(
+      self,
+      sourceParent: QModelIndex,
+      sourceStart: int,
+      sourceEnd: int,
+      destinationParent: QModelIndex,
+      destinationRow: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::rowsMoved(const QModelIndex &sourceParent,
+    int sourceStart, int sourceEnd, const QModelIndex &destinationParent, int
+    destinationRow, QPrivateSignal)': the signal sent as the rows that stood
+    from 'sourceStart' to 'sourceEnd' under 'sourceParent' have gone to
+    'destinationRow' under 'destinationParent'. An eldritch signal: C++ lets
+    the class alone emit it, so emitting it from Python goes through Qt's
+    meta-object, see 'Signal.emitThroughMeta'. A program connects to it as to
+    any signal.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#rowsMoved
+
+    Parameters
+    ----------
+
+    sourceParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    sourceStart : int
+      Passed on as it is.
+
+    sourceEnd : int
+      Passed on as it is.
+
+    destinationParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    destinationRow : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'rowsMoved', sourceParent, sourceStart, sourceEnd,
+        destinationParent, destinationRow)
+
+  @overload(QModelIndex, int, int, QModelIndex, int)
+  def columnsAboutToBeMoved(
+      self,
+      sourceParent: QModelIndex,
+      sourceStart: int,
+      sourceEnd: int,
+      destinationParent: QModelIndex,
+      destinationColumn: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::columnsAboutToBeMoved(const QModelIndex
+    &sourceParent, int sourceStart, int sourceEnd, const QModelIndex
+    &destinationParent, int destinationColumn, QPrivateSignal)': the signal
+    sent before the columns from 'sourceStart' to 'sourceEnd' under
+    'sourceParent' go to stand before 'destinationColumn' under
+    'destinationParent'. An eldritch signal: C++ lets the class alone emit
+    it, so emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#columnsAboutToBeMoved
+
+    Parameters
+    ----------
+
+    sourceParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    sourceStart : int
+      Passed on as it is.
+
+    sourceEnd : int
+      Passed on as it is.
+
+    destinationParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    destinationColumn : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'columnsAboutToBeMoved', sourceParent, sourceStart, sourceEnd,
+        destinationParent, destinationColumn)
+
+  @overload(QModelIndex, int, int, QModelIndex, int)
+  def columnsMoved(
+      self,
+      sourceParent: QModelIndex,
+      sourceStart: int,
+      sourceEnd: int,
+      destinationParent: QModelIndex,
+      destinationColumn: int,
+  ) -> None:
+    """
+    Qt's 'void QAbstractItemModel::columnsMoved(const QModelIndex
+    &sourceParent, int sourceStart, int sourceEnd, const QModelIndex
+    &destinationParent, int destinationColumn, QPrivateSignal)': the signal
+    sent as the columns that stood from 'sourceStart' to 'sourceEnd' under
+    'sourceParent' have gone to 'destinationColumn' under
+    'destinationParent'. An eldritch signal: C++ lets the class alone emit
+    it, so emitting it from Python goes through Qt's meta-object, see
+    'Signal.emitThroughMeta'. A program connects to it as to any signal.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#columnsMoved
+
+    Parameters
+    ----------
+
+    sourceParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    sourceStart : int
+      Passed on as it is.
+
+    sourceEnd : int
+      Passed on as it is.
+
+    destinationParent : QModelIndex
+      Passed on as a value: Qt hands a copy on.
+
+    destinationColumn : int
+      Passed on as it is.
+    """
+    Signal.emitThroughMeta(
+        self, 'columnsMoved', sourceParent, sourceStart, sourceEnd,
+        destinationParent, destinationColumn)
 
   def submit(self) -> bool:
     """
