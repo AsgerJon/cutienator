@@ -1,0 +1,90 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QVulkanFunctions; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_vkEnumeratePhysicalDevices": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetDeviceProcAddr": [
+      "address", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceProperties": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceQueueFamilyProperties": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceMemoryProperties": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceFeatures": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceFormatProperties": [
+      "nothing", "address", "unsigned long long", "int", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceImageFormatProperties": [
+      "int", "address", "unsigned long long", "int", "int", "int",
+      "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCreateDevice": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkEnumerateInstanceLayerProperties": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_cute_vkEnumerateInstanceExtensionProperties": [
+      "int", "address", "address", "address", "address"
+    ],
+    "ritual_cute_vkEnumerateDeviceLayerProperties": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkEnumerateDeviceExtensionProperties": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceSparseImageFormatProperties": [
+      "nothing", "address", "unsigned long long", "int", "int", "int",
+      "unsigned int", "int", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceFeatures2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceProperties2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceFormatProperties2": [
+      "nothing", "address", "unsigned long long", "int", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceImageFormatProperties2": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceQueueFamilyProperties2": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceMemoryProperties2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceSparseImageFormatProperties2": [
+      "nothing", "address", "unsigned long long", "address", "address",
+      "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceExternalBufferProperties": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceExternalSemaphoreProperties": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceExternalFenceProperties": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkEnumeratePhysicalDeviceGroups": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetPhysicalDeviceToolProperties": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vulkan_size_of": ["long long", "chars"]
+  }
+}

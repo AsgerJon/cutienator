@@ -128,13 +128,13 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 136 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 4 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 1 to write, and 2 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P156 | note | An iterator of C++ at the end of a QCborArray, handed to 'extract' or 'erase', ends the program, as in C++ | 2 functions tried | by hand; see the entry |
-| P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
+| P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
@@ -147,7 +147,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 32 problems (at about 21:11 on
+In all: 94 gaps in 15 rows, and 32 problems (at about 21:58 on
+2026-12-17
+QVulkanFunctions and QVulkanDeviceFunctions of QtGui written under P95, with
+'QVulkanInstance.functions' and 'deviceFunctions', no count changed; at about
+21:11 on
 2026-12-17
 QTextEngine of QtGui written under P95 with 'QTextLayout.engine', no gap
 changed; P176 and P177 found and struck beside it, P178 new; at about
@@ -1042,7 +1046,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QWaylandIntegration;
   2 Qt writes as it is built: QVulkanFunctions and
   QVulkanDeviceFunctions, which 'QVulkanInstance.functions' and
-  'deviceFunctions' give as an address.
+  'deviceFunctions' give (both written).
   Looked at and no class a program meets: QBindingStatusAccessToken,
   QFileDialogArgs, QGenericRunnable, QQmlCustomParser,
   QOpcUaClientImpl, QOpcUaNodeImpl, QOpcUaHistoryReadResponseImpl,
@@ -1097,6 +1101,26 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   text has not, a line there is none of or that has no width yet. 4 are left
   beside the deferred one: QVulkanFunctions, QVulkanDeviceFunctions, and two
   that need a package cutienator has not, QTestTable and QWaylandIntegration.
+  Written 2026-12-17, at about 21:58: QVulkanFunctions and
+  QVulkanDeviceFunctions of QtGui, which 'QVulkanInstance.functions' and
+  'deviceFunctions(device)' give, where they gave an address: the 230
+  functions of Vulkan itself, 26 and 204, from version 1.0 to 1.4. All of
+  them, a ritual each, laid out from Qt's header; a ritual more says how
+  large a struct is. A handle is its number; a single handle or number that
+  Vulkan gives through an address comes back beside the result; a struct is
+  memory of the program, as a structure of 'ctypes', as cutienator has no
+  class for one. Neither Qt nor Vulkan looks at what it is handed, so what
+  Vulkan's own list ('vk.xml') calls wanted is looked at first: a handle of
+  0, None or a memory that is too short raise ValueError, and a function the
+  driver has not raises NotImplementedError; tried without the checks, no
+  struct, a handle of 0 and a function of a later version ended the program.
+  An object ends with 'destroy', 'create', 'resetDeviceFunctions' and
+  'vkDestroyDevice'. As in C++, the functions of the device of a QRhi that is
+  gone end the program where they were used before. Tried by Vulkan on the
+  processor: bytes copied from one buffer into another, and a triangle drawn
+  in a QVulkanWindow. 2 are left beside the deferred one, and both need a
+  package cutienator has not: QTestTable and QWaylandIntegration. QTestTable
+  was deferred the same evening, with its package, by his word (P133).
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -1524,7 +1548,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   namespace. A QTextStream, a QDebug and a QQmlInfo take Qt's functions
   ('stream << Qt.hex << 255 << Qt.endl'), and the two last a value of a class
   of Qt, as 'debug << QPoint(1, 2)'. 'QtAudio' is there as the newer name of
-  'QAudio'. Open: the package QtTest. Found 2026-12-16, older than the
+  'QAudio'. The package QtTest, and QTestTable of P95 with it, is deferred
+  by his word of 2026-12-17: some testing was written in worQt before, and
+  he is not ready to abandon that yet. Found 2026-12-16, older than the
   ledger: P125 took the
   functions of no class of five packages and, of the namespaces, those of
   'Qt' alone. Found by what the Qt libraries of his PC export in a namespace
@@ -2556,6 +2582,16 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 21:58: QVulkanFunctions and QVulkanDeviceFunctions of QtGui, by
+  hand: class files, ritual files and sigil files, the new file
+  '_vulkan_calls.py', and 'functions', 'deviceFunctions',
+  'resetDeviceFunctions', 'create' and 'destroy' of QVulkanInstance. Summon
+  of QtGui: OK, 231 new names, none lost. One new test file, 17 tests. The
+  suite: 266 of 267 test files passed in 15m51s (55 skip something); the one
+  that did not, 'test_ledger_p75_package_layout', found the two names in
+  another order in '__all__' than in the table of class files; put right, it
+  passes, with the 34 other test files that read such lists. The five example
+  checks exit 0.
 - 2026-12-17, 21:11: QTextEngine of QtGui, by hand: class file, ritual file
   and sigil file, and 'QTextLayout.engine'; P176 and P177, for which
   QTextLayout, QTextLine, QTextBlock, QTextFragment, QTextFrame, QTextTable,

@@ -1,0 +1,727 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QVulkanDeviceFunctions; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_vkDestroyDevice": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetDeviceQueue": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkQueueSubmit": [
+      "int", "address", "unsigned long long", "unsigned int", "address",
+      "unsigned long long"
+    ],
+    "ritual_cute_vkQueueWaitIdle": ["int", "address", "unsigned long long"],
+    "ritual_cute_vkDeviceWaitIdle": ["int", "address", "unsigned long long"],
+    "ritual_cute_vkAllocateMemory": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkFreeMemory": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkMapMemory": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkUnmapMemory": [
+      "nothing", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkFlushMappedMemoryRanges": [
+      "int", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkInvalidateMappedMemoryRanges": [
+      "int", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkGetDeviceMemoryCommitment": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetBufferMemoryRequirements": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkBindBufferMemory": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkGetImageMemoryRequirements": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkBindImageMemory": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkGetImageSparseMemoryRequirements": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address", "address"
+    ],
+    "ritual_cute_vkQueueBindSparse": [
+      "int", "address", "unsigned long long", "unsigned int", "address",
+      "unsigned long long"
+    ],
+    "ritual_cute_vkCreateFence": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyFence": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkResetFences": [
+      "int", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkGetFenceStatus": [
+      "int", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkWaitForFences": [
+      "int", "address", "unsigned long long", "unsigned int", "address",
+      "bool", "unsigned long long"
+    ],
+    "ritual_cute_vkCreateSemaphore": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroySemaphore": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateEvent": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyEvent": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetEventStatus": [
+      "int", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkSetEvent": [
+      "int", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkResetEvent": [
+      "int", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkCreateQueryPool": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyQueryPool": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetQueryPoolResults": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int", "size_t", "address",
+      "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCreateBuffer": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyBuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateBufferView": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyBufferView": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateImage": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetImageSubresourceLayout": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address", "address"
+    ],
+    "ritual_cute_vkCreateImageView": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyImageView": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateShaderModule": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyShaderModule": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreatePipelineCache": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyPipelineCache": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetPipelineCacheData": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "address", "address"
+    ],
+    "ritual_cute_vkMergePipelineCaches": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkCreateGraphicsPipelines": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "address", "address", "address"
+    ],
+    "ritual_cute_vkCreateComputePipelines": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyPipeline": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreatePipelineLayout": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyPipelineLayout": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateSampler": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroySampler": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateDescriptorSetLayout": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyDescriptorSetLayout": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateDescriptorPool": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyDescriptorPool": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkResetDescriptorPool": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_vkAllocateDescriptorSets": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkFreeDescriptorSets": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkUpdateDescriptorSets": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkCreateFramebuffer": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyFramebuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateRenderPass": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyRenderPass": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetRenderAreaGranularity": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCreateCommandPool": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyCommandPool": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkResetCommandPool": [
+      "int", "address", "unsigned long long", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_vkAllocateCommandBuffers": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkFreeCommandBuffers": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkBeginCommandBuffer": [
+      "int", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkEndCommandBuffer": [
+      "int", "address", "unsigned long long"
+    ],
+    "ritual_cute_vkResetCommandBuffer": [
+      "int", "address", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdBindPipeline": [
+      "nothing", "address", "unsigned long long", "int", "unsigned long long"
+    ],
+    "ritual_cute_vkCmdSetViewport": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdSetScissor": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdSetLineWidth": [
+      "nothing", "address", "unsigned long long", "float"
+    ],
+    "ritual_cute_vkCmdSetDepthBias": [
+      "nothing", "address", "unsigned long long", "float", "float", "float"
+    ],
+    "ritual_cute_vkCmdSetBlendConstants": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdSetDepthBounds": [
+      "nothing", "address", "unsigned long long", "float", "float"
+    ],
+    "ritual_cute_vkCmdSetStencilCompareMask": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCmdSetStencilWriteMask": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCmdSetStencilReference": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCmdBindDescriptorSets": [
+      "nothing", "address", "unsigned long long", "int",
+      "unsigned long long", "unsigned int", "unsigned int", "address",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdBindIndexBuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "int"
+    ],
+    "ritual_cute_vkCmdBindVertexBuffers": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "address", "address"
+    ],
+    "ritual_cute_vkCmdDraw": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDrawIndexed": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "unsigned int", "int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDrawIndirect": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDrawIndexedIndirect": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDispatch": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDispatchIndirect": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long"
+    ],
+    "ritual_cute_vkCmdCopyBuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdCopyImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "int", "unsigned long long", "int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdBlitImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "int", "unsigned long long", "int", "unsigned int", "address", "int"
+    ],
+    "ritual_cute_vkCmdCopyBufferToImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdCopyImageToBuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "int", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdUpdateBuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdFillBuffer": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdClearColorImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "int", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdClearDepthStencilImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "int", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdClearAttachments": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address",
+      "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdResolveImage": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "int", "unsigned long long", "int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdSetEvent": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCmdResetEvent": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCmdWaitEvents": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address",
+      "unsigned int", "unsigned int", "unsigned int", "address",
+      "unsigned int", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdPipelineBarrier": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "unsigned int", "unsigned int", "address",
+      "unsigned int", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdBeginQuery": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdEndQuery": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCmdResetQueryPool": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdWriteTimestamp": [
+      "nothing", "address", "unsigned long long", "int",
+      "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdCopyQueryPoolResults": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int", "unsigned long long",
+      "unsigned long long", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdPushConstants": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdBeginRenderPass": [
+      "nothing", "address", "unsigned long long", "address", "int"
+    ],
+    "ritual_cute_vkCmdNextSubpass": [
+      "nothing", "address", "unsigned long long", "int"
+    ],
+    "ritual_cute_vkCmdEndRenderPass": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_vkCmdExecuteCommands": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkTrimCommandPool": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_vkGetDeviceGroupPeerMemoryFeatures": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkBindBufferMemory2": [
+      "int", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkBindImageMemory2": [
+      "int", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdSetDeviceMask": [
+      "nothing", "address", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDispatchBase": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "unsigned int", "unsigned int", "unsigned int",
+      "unsigned int"
+    ],
+    "ritual_cute_vkCreateDescriptorUpdateTemplate": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyDescriptorUpdateTemplate": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkUpdateDescriptorSetWithTemplate": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetBufferMemoryRequirements2": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetImageMemoryRequirements2": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetImageSparseMemoryRequirements2": [
+      "nothing", "address", "unsigned long long", "address", "address",
+      "address"
+    ],
+    "ritual_cute_vkCreateSamplerYcbcrConversion": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroySamplerYcbcrConversion": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkGetDeviceQueue2": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetDescriptorSetLayoutSupport": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkResetQueryPool": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCreateRenderPass2": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkCmdBeginRenderPass2": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkCmdNextSubpass2": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkCmdEndRenderPass2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetSemaphoreCounterValue": [
+      "int", "address", "unsigned long long", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkWaitSemaphores": [
+      "int", "address", "unsigned long long", "address", "unsigned long long"
+    ],
+    "ritual_cute_vkSignalSemaphore": [
+      "int", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdDrawIndirectCount": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkCmdDrawIndexedIndirectCount": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long", "unsigned long long",
+      "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_vkGetBufferOpaqueCaptureAddress": [
+      "unsigned long long", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetBufferDeviceAddress": [
+      "unsigned long long", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetDeviceMemoryOpaqueCaptureAddress": [
+      "unsigned long long", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkGetDeviceBufferMemoryRequirements": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetDeviceImageMemoryRequirements": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkGetDeviceImageSparseMemoryRequirements": [
+      "nothing", "address", "unsigned long long", "address", "address",
+      "address"
+    ],
+    "ritual_cute_vkCmdSetCullMode": [
+      "nothing", "address", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdSetFrontFace": [
+      "nothing", "address", "unsigned long long", "int"
+    ],
+    "ritual_cute_vkCmdSetPrimitiveTopology": [
+      "nothing", "address", "unsigned long long", "int"
+    ],
+    "ritual_cute_vkCmdSetViewportWithCount": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdSetScissorWithCount": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdBindVertexBuffers2": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned int", "address", "address", "address", "address"
+    ],
+    "ritual_cute_vkCmdSetDepthTestEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCmdSetDepthWriteEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCmdSetDepthCompareOp": [
+      "nothing", "address", "unsigned long long", "int"
+    ],
+    "ritual_cute_vkCmdSetDepthBoundsTestEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCmdSetStencilTestEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCmdSetStencilOp": [
+      "nothing", "address", "unsigned long long", "unsigned int", "int",
+      "int", "int", "int"
+    ],
+    "ritual_cute_vkCmdSetRasterizerDiscardEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCmdSetDepthBiasEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCmdSetPrimitiveRestartEnable": [
+      "nothing", "address", "unsigned long long", "bool"
+    ],
+    "ritual_cute_vkCreatePrivateDataSlot": [
+      "int", "address", "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_cute_vkDestroyPrivateDataSlot": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkSetPrivateData": [
+      "int", "address", "unsigned long long", "int", "unsigned long long",
+      "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_vkGetPrivateData": [
+      "nothing", "address", "unsigned long long", "int",
+      "unsigned long long", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdCopyBuffer2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdCopyImage2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdBlitImage2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdCopyBufferToImage2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdCopyImageToBuffer2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdResolveImage2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdSetEvent2": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_vkCmdResetEvent2": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long"
+    ],
+    "ritual_cute_vkCmdWaitEvents2": [
+      "nothing", "address", "unsigned long long", "unsigned int", "address",
+      "address"
+    ],
+    "ritual_cute_vkCmdPipelineBarrier2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkQueueSubmit2": [
+      "int", "address", "unsigned long long", "unsigned int", "address",
+      "unsigned long long"
+    ],
+    "ritual_cute_vkCmdWriteTimestamp2": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_vkCmdBeginRendering": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdEndRendering": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_vkGetRenderingAreaGranularity": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkCmdPushDescriptorSet": [
+      "nothing", "address", "unsigned long long", "int",
+      "unsigned long long", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdPushDescriptorSetWithTemplate": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkCmdSetLineStipple": [
+      "nothing", "address", "unsigned long long", "unsigned int",
+      "unsigned short"
+    ],
+    "ritual_cute_vkCmdBindIndexBuffer2": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "unsigned long long", "unsigned long long", "int"
+    ],
+    "ritual_cute_vkCopyMemoryToImage": [
+      "int", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCopyImageToMemory": [
+      "int", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCopyImageToImage": [
+      "int", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkTransitionImageLayout": [
+      "int", "address", "unsigned long long", "unsigned int", "address"
+    ],
+    "ritual_cute_vkGetImageSubresourceLayout2": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address", "address"
+    ],
+    "ritual_cute_vkGetDeviceImageSubresourceLayout": [
+      "nothing", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkMapMemory2": [
+      "int", "address", "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_vkUnmapMemory2": [
+      "int", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdBindDescriptorSets2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdPushConstants2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdPushDescriptorSet2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdPushDescriptorSetWithTemplate2": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdSetRenderingAttachmentLocations": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_vkCmdSetRenderingInputAttachmentIndices": [
+      "nothing", "address", "unsigned long long", "address"
+    ]
+  }
+}

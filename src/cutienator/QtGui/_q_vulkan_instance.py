@@ -11,9 +11,13 @@ QVulkanInstance binding of the Qt C++
 #  'supportsPresent', 'presentAboutToBeQueued', 'presentQueued',
 #  'installDebugOutputFilter', 'removeDebugOutputFilter', '_checkPresent',
 #  '_countOf', '_cuteFilters', '_sevenOf' and '__doc__', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-15, and '__doc__', 'functions', 'create', 'destroy',
+#  'resetDeviceFunctions', '__function_sides__', '_cuteFunctions',
+#  '_endFunctions', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,10 +27,11 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Callable, Never, Optional
+  from typing import Any, Callable, Never, Optional
 
   from ..QtCore import QByteArray, QVersionNumber
-  from . import QPlatformVulkanInstance, QWindow
+  from . import QPlatformVulkanInstance, QVulkanDeviceFunctions
+  from . import QVulkanFunctions, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -92,12 +97,17 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     'QVulkanInstance(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken for a handle of Vulkan in 'setVkInstance',
-    'deviceFunctions' and 'resetDeviceFunctions' and for the name in
-    'getInstanceProcAddr', and is passed on as nothing. None is refused for a
-    window, which Qt reads without a check on some systems.
+  - None is taken for a handle of Vulkan in 'setVkInstance' and
+    'resetDeviceFunctions' and for the name in 'getInstanceProcAddr', and is
+    passed on as nothing. None is refused for a window, which Qt reads
+    without a check on some systems, and for the device in 'deviceFunctions':
+    nearly all of the functions Qt gives then are missing.
   - Before 'create', 'functions' gives None, 'supportsPresent' False, and
     'deviceFunctions' raises RuntimeError.
+  - 'functions' and 'deviceFunctions' give the functions of Vulkan itself, as
+    'instance.deviceFunctions(device).vkDeviceWaitIdle(device)'. Each object
+    holds this one, and raises RuntimeError once 'destroy', 'create' or
+    'resetDeviceFunctions' had Qt remove what it stood for.
   - 'installDebugOutputFilter' takes a function of Python, which is asked
     about each warning and error of Vulkan, and keeps it from being written
     by giving True:
@@ -185,6 +195,10 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   #  The cute object 'handle' gave last, held weakly; see
   #  'QPlatformVulkanInstance._cuteOf'.
   __platform_side__ = None  # type: Optional[object]
+  #  The cute objects standing for the functions Qt has for this instance, by
+  #  the number of the device, 0 for those of the instance, each held weakly;
+  #  see '_cuteFunctions'.
+  __function_sides__ = None  # type: Optional[dict]
 
   #  Public Variables
 
@@ -310,21 +324,26 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     from . import QPlatformVulkanInstance
     return QPlatformVulkanInstance._cuteOf(address, self)
 
-  def functions(self) -> Optional[int]:
+  def functions(self) -> Optional[QVulkanFunctions]:
     """
-    Calls Qt's 'QVulkanFunctions *QVulkanInstance::functions() const'.
+    Calls Qt's 'QVulkanFunctions *QVulkanInstance::functions() const': the
+    functions of Vulkan that ask this instance and its graphics cards.
+    Written by hand on 2026-12-17.
 
     Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#functions
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'QVulkanFunctions *', as a number; None
-      when Qt gave back no address.
+    Optional[QVulkanFunctions]
+      The cute object standing for what Qt has, which holds this
+      QVulkanInstance. None before 'create' has succeeded, and after
+      'destroy'.
     """
     #  QVulkanFunctions *QVulkanInstance::functions() const
-    return self.uglySide.call('ritual_ZNK15QVulkanInstance9functionsEv')
+    address = self.uglySide.call('ritual_ZNK15QVulkanInstance9functionsEv')
+    from . import QVulkanFunctions
+    return self._cuteFunctions(QVulkanFunctions, address, 0)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,6 +555,81 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     info = infoSpec % (' or '.join(str(count) for count in counts), filter)
     raise TypeError(' '.join(info.split()))
 
+  def _cuteFunctions(
+      self,
+      cls: Any,
+      address: Optional[int],
+      device: int,
+  ) -> Any:
+    """
+    Gives the cute object standing for the functions Qt has for this instance
+    or for one device. It is found by the device, and never by its address
+    alone: Qt says nothing when it removes one, as with the device of a
+    QRhi, and may have another at the same address soon after. Written by
+    hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    cls : Any
+      QVulkanFunctions or QVulkanDeviceFunctions.
+
+    address : Optional[int]
+      What Qt gave back: an address, or None.
+
+    device : int
+      The device, as its number; 0 for the functions of the instance.
+
+    Returns
+    -------
+
+    Any
+      The cute object, or None.
+    """
+    if address is None:
+      return None
+    noted = self.__function_sides__
+    if noted is None:
+      noted = self.__function_sides__ = dict()
+    for key, reference in [*noted.items()]:
+      cuteSide = reference()
+      if cuteSide is None:
+        del noted[key]
+      elif cuteSide.__ugly_side__.getAddress() == address:
+        if key == device:
+          return cuteSide
+        #  Two things cannot be at one address: the older one is gone.
+        self._endFunctions(key)
+    self._endFunctions(device)
+    cuteSide = cls._cuteInside(address, self)
+    if device:
+      cuteSide.__vulkan_device__ = device
+    noted[device] = weakref.ref(cuteSide)
+    return cuteSide
+
+  def _endFunctions(self, device: Optional[int] = None) -> None:
+    """
+    Has the cute objects standing for functions Qt removes refuse every later
+    use. Written by hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    device : Optional[int]
+      The device whose functions are removed, 0 for those of the instance;
+      None for all of them.
+    """
+    noted = self.__function_sides__
+    if not noted:
+      return
+    for key in [*noted] if device is None else [device]:
+      reference = noted.pop(key, None)
+      cuteSide = None if reference is None else reference()
+      if cuteSide is not None:
+        cuteSide.__ugly_side__.setEmptied(
+            "Qt has removed these functions of Vulkan, with the instance or "
+            "the device they were for")
+
   @classmethod
   def _cuteFilters(cls) -> tuple:
     """
@@ -628,6 +722,7 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#create
     """
     #  bool QVulkanInstance::create()
+    self._endFunctions()
     return self.uglySide.call('ritual_ZN15QVulkanInstance6createEv')
 
   def destroy(self) -> None:
@@ -637,14 +732,19 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#destroy
     """
     #  void QVulkanInstance::destroy()
+    self._endFunctions()
     self.uglySide.call('ritual_ZN15QVulkanInstance7destroyEv')
 
   @overload(int)
   @overload(NoneType)
-  def deviceFunctions(self, device: Optional[int]) -> Optional[int]:
+  def deviceFunctions(
+      self,
+      device: Optional[int],
+  ) -> QVulkanDeviceFunctions:
     """
     Calls Qt's 'QVulkanDeviceFunctions
-    *QVulkanInstance::deviceFunctions(VkDevice device)'.
+    *QVulkanInstance::deviceFunctions(VkDevice device)': the functions of
+    Vulkan that work on a device, as those that draw.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvulkaninstance.html#deviceFunctions
@@ -653,16 +753,16 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     ----------
 
     device : Optional[int]
-      The address of a 'struct VkDevice_T', which no cute class stands for,
-      as a number: an int, passed on as it is. None is passed on as no
-      address.
+      The handle of a VkDevice, as its number, such as
+      'rhi.nativeHandles().dev' or 'window.device()'. Vulkan reads what
+      stands there: a number that is no device ends the program, as in C++.
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'QVulkanDeviceFunctions *', as a number;
-      None when Qt gave back no address.
+    QVulkanDeviceFunctions
+      The cute object standing for what Qt keeps for that device, which holds
+      this QVulkanInstance.
 
     Raises
     ------
@@ -670,6 +770,10 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     RuntimeError
       There is no VkInstance yet, or no more: Qt would look the functions up
       through nothing.
+
+    ValueError
+      'device' is 0 or None: nearly all of the functions Qt gives then are
+      missing, and a call of one that is ends the program.
     """
     #  QVulkanDeviceFunctions *QVulkanInstance::deviceFunctions(VkDevice
     #      device)
@@ -677,9 +781,14 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
       raise RuntimeError(
           "'deviceFunctions' of a QVulkanInstance finds nothing before "
           "'create' has succeeded.")
-    return self.uglySide.call(
+    if not device:
+      raise ValueError("'deviceFunctions' of a QVulkanInstance is for one "
+                       "device, and %r stands for none." % device)
+    address = self.uglySide.call(
         'ritual_ZN15QVulkanInstance15deviceFunctionsEP10VkDevice_T', device,
     )
+    from . import QVulkanDeviceFunctions
+    return self._cuteFunctions(QVulkanDeviceFunctions, address, device)
 
   @overload(int)
   @overload(NoneType)
@@ -703,6 +812,8 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QVulkanInstance20resetDeviceFunctionsEP10VkDevice_T',
         device,
     )
+    if device:
+      self._endFunctions(device)
 
   @overload(int, int, QWindow)
   def supportsPresent(

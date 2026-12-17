@@ -264,6 +264,8 @@ __all__ = (
     'QWindow',
     'QIcon',
     'QIconEngine',
+    'QVulkanFunctions',
+    'QVulkanDeviceFunctions',
     'QVulkanInstance',
     'QFileSystemModel',
     'QSyntaxHighlighter',
@@ -597,6 +599,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_window import QWindow
   from ._q_icon import QIcon
   from ._q_icon_engine import QIconEngine
+  from ._q_vulkan_functions import QVulkanFunctions
+  from ._q_vulkan_device_functions import QVulkanDeviceFunctions
   from ._q_vulkan_instance import QVulkanInstance
   from ._q_file_system_model import QFileSystemModel
   from ._q_syntax_highlighter import QSyntaxHighlighter
@@ -936,6 +940,8 @@ else:
       'QWindow': '_q_window',
       'QIcon': '_q_icon',
       'QIconEngine': '_q_icon_engine',
+      'QVulkanFunctions': '_q_vulkan_functions',
+      'QVulkanDeviceFunctions': '_q_vulkan_device_functions',
       'QVulkanInstance': '_q_vulkan_instance',
       'QFileSystemModel': '_q_file_system_model',
       'QSyntaxHighlighter': '_q_syntax_highlighter',
