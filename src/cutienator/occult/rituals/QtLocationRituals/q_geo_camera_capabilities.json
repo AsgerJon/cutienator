@@ -1,0 +1,85 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QGeoCameraCapabilities; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_geo_camera_capabilities_new": ["address"],
+    "ritual_cute_geo_camera_capabilities_copy": ["address", "address"],
+    "ritual_cute_geo_camera_capabilities_drop": ["nothing", "address"],
+    "ritual_cute_geo_camera_capabilities_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_tile_size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_geo_camera_capabilities_tile_size": ["int", "address"],
+    "ritual_cute_geo_camera_capabilities_set_minimum_zoom_level": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_capabilities_minimum_zoom_level": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_minimum_zoom_level_at256": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_maximum_zoom_level": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_capabilities_maximum_zoom_level": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_maximum_zoom_level_at256": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_supports_bearing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_geo_camera_capabilities_supports_bearing": [
+      "bool", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_supports_rolling": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_geo_camera_capabilities_supports_rolling": [
+      "bool", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_supports_tilting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_geo_camera_capabilities_supports_tilting": [
+      "bool", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_minimum_tilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_capabilities_minimum_tilt": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_maximum_tilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_capabilities_maximum_tilt": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_minimum_field_of_view": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_capabilities_minimum_field_of_view": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_maximum_field_of_view": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_capabilities_maximum_field_of_view": [
+      "double", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_set_overzoom_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_geo_camera_capabilities_overzoom_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_geo_camera_capabilities_is_valid": ["bool", "address"]
+  }
+}

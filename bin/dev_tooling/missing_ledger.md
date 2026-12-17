@@ -116,6 +116,7 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
+| P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
@@ -127,7 +128,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 122 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 7 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 128 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 6 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
@@ -146,7 +147,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 11:10 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 19:08 on
+2026-12-17
+six classes of the maps of QtLocation written under P95 with
+'QGeoServiceProvider.mappingManager', no gap changed, P173 new; at about
+11:10 on
 2026-12-17
 QShaderBaker of QtShaderTools written beside P95, no count changed; at about
 10:43 on
@@ -1014,7 +1019,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QPlatformMenuBar (written);
   16 of headers whose names end in '_p.h': QCustomSeriesData and
   QGraphsView of QtGraphs (both written), QQuickShapeGradient ('QAreaSeries::
-  gradient', written), QGeoMappingManager of QtLocation,
+  gradient', written), QGeoMappingManager of QtLocation
+  (written),
   QGraphicsEffectSource
   (written),
   QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder
@@ -1042,6 +1048,18 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   languages Qt's baker does not write, as 'DxbcShader'. Qt's documentation
   says an error shows the name of the source; no error of Qt 6.12.0 does, in
   C++ neither.
+  Written 2026-12-17, at about 19:08: QGeoMappingManager of QtLocation, with
+  'QGeoServiceProvider.mappingManager', and what it hands out and speaks of:
+  QGeoMap and QGeoProjection, eldritch, and QGeoMapType,
+  QGeoCameraCapabilities and QGeoCameraData, which a program makes. 129
+  rituals. Tried on Qt's plugin 'itemsoverlay' alone, as 'osm' asks a server
+  of the network. Refused, as each ended the program: a QGeoMapType with a
+  number below 0, given to a map of C++ or of QML, and a type given to a map
+  whose service is gone. Left out: 'addMapItem', 'removeMapItem' and
+  'clearMapItems' of QGeoMap, for a plugin that draws the items by itself,
+  which neither of the two Qt installs does. A QPointF stands for Qt's
+  private class QDoubleVector2D, as in the 'Map' of QML, and a tuple of three
+  floats for QDoubleVector3D. 6 are left beside the deferred one.
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -1069,6 +1087,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P173. Found 2026-12-17, open, older: 'QGeoServiceProvider("osm",
+  {"osm.useragent": "me"})' is refused, as each value of a map of QVariant
+  has to be a QVariant: '{"osm.useragent": QVariant("me")}' is taken. The
+  same holds for 123 functions of 74 class files that take a map or a list of
+  QVariant, as 'setItemData', 'createWithInitialProperties' and
+  'QJsonObject.fromVariantMap'. It follows his ruling of 2026-11-22, a list
+  and a map check every element, whose example was '{1: QVariant("a")}'. A
+  function that takes ONE QVariant takes a plain value. What it would take:
+  'CuteContainer' makes a QVariant of a plain value where the element is a
+  QVariant, and refuses as today everywhere else.
 - P172. Found 2026-12-17, open, older: the namespace QtTaskTree has 13
   constants, as 'sequential', 'parallel', 'stopOnError',
   'finishAllAndSuccess', 'nullItem' and 'successItem', and the function
@@ -2442,6 +2470,12 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 19:08: the maps of QtLocation, by hand: the class files, ritual
+  files and sigil files of QGeoMappingManager, QGeoMap, QGeoProjection,
+  QGeoMapType, QGeoCameraCapabilities and QGeoCameraData, and
+  'mappingManager' of QGeoServiceProvider. Summon of QtLocation: OK, 129 new
+  names, none lost. One new test file, 29 tests. The suite: 264 of 264 test
+  files pass (55 skip something), 14m25s; the five example checks.
 - 2026-12-17, 11:10: QShaderBaker, by hand: its class file, ritual file and
   sigil file, and the package QtShaderTools, which held no class. Summon of
   QtShaderTools: OK, 19 rituals; the 79 older ones that went were of ritual

@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtLocation/qgeoserviceprovider.h, Qt 6.12.0. Changes made here are lost.
+//  QtLocation/qgeoserviceprovider.h, Qt 6.12.0. Edited by hand on
+//  2026-12-17: ritual_cute_geo_service_provider_mapping_manager added at the
+//  end, for QGeoServiceProvider.mappingManager, which gives a
+//  QGeoMappingManager, an eldritch class. Kept as it is when RitualGenerator
+//  writes the file again.
 #include <QtLocation/qgeoserviceprovider.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -474,4 +478,12 @@ bool ritual_take_QGeoServiceProvider(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QGeoServiceProvider() {
   return &QGeoServiceProvider::staticMetaObject;
+}
+
+//  QGeoMappingManager *QGeoServiceProvider::mappingManager() const
+//  Written by hand on 2026-12-17: QGeoMappingManager is an eldritch class.
+extern "C" Q_DECL_EXPORT
+QGeoMappingManager *ritual_cute_geo_service_provider_mapping_manager(
+    const QGeoServiceProvider *self) {
+  return self->mappingManager();
 }

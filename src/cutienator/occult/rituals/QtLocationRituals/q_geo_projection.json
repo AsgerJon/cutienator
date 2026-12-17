@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QGeoProjection; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_geo_projection_camera_data": ["address", "address"],
+    "ritual_cute_geo_projection_minimum_zoom": ["double", "address"],
+    "ritual_cute_geo_projection_maximum_center_latitude_at_zoom": [
+      "double", "address", "address"
+    ],
+    "ritual_cute_geo_projection_minimum_center_latitude_at_zoom": [
+      "double", "address", "address"
+    ],
+    "ritual_cute_geo_projection_item_position_to_coordinate": [
+      "address", "address", "address", "bool"
+    ],
+    "ritual_cute_geo_projection_coordinate_to_item_position": [
+      "address", "address", "address", "bool"
+    ],
+    "ritual_cute_geo_projection_projection_group": ["int", "address"],
+    "ritual_cute_geo_projection_datum": ["int", "address"],
+    "ritual_cute_geo_projection_projection_type": ["int", "address"],
+    "ritual_cute_geo_projection_anchor_coordinate_to_point": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_geo_projection_visible_region": ["address", "address"],
+    "ritual_cute_geo_projection_projection_transformation": [
+      "address", "address"
+    ],
+    "ritual_cute_geo_projection_projection_transformation_centered": [
+      "address", "address"
+    ],
+    "ritual_cute_geo_projection_qsg_transform": ["address", "address"],
+    "ritual_cute_geo_projection_item_to_window_transform": [
+      "address", "address"
+    ],
+    "ritual_cute_geo_projection_center_mercator": [
+      "nothing", "address", "address"
+    ]
+  }
+}

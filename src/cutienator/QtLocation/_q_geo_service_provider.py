@@ -4,7 +4,9 @@ QGeoServiceProvider binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtLocation/qgeoserviceprovider.h, Qt 6.12.0. Changes made here are lost.
+#  QtLocation/qgeoserviceprovider.h, Qt 6.12.0. Changes made here are lost,
+#  save 'mappingManager', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QLocale, QMetaObject, QVariant
   from ..QtQml import QQmlEngine
-  from . import QGeoCodingManager, QGeoRoutingManager, QPlaceManager
+  from . import QGeoCodingManager, QGeoMappingManager, QGeoRoutingManager
+  from . import QPlaceManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -57,6 +60,9 @@ class QGeoServiceProvider(QObject):
   'navigationErrorString', 'setParameters', 'setLocale',
   'setAllowExperimental', 'setQmlEngine'. It can be made from Python, in 1
   way; see '__init__'.
+
+  Written by hand on 2026-12-17, beside those: 'mappingManager', which gives
+  the maps the service offers, a QGeoMappingManager, an eldritch class.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -449,6 +455,29 @@ class QGeoServiceProvider(QObject):
     )
     from . import QGeoRoutingManager
     return QGeoRoutingManager._cuteAt(address)
+
+  def mappingManager(self) -> Optional[QGeoMappingManager]:
+    """
+    Calls Qt's 'QGeoMappingManager *QGeoServiceProvider::mappingManager()
+    const': the maps the service offers. Written by hand on 2026-12-17:
+    QGeoMappingManager is an eldritch class, which Qt hands out here.
+
+    Qt's own words: none. Qt declares the function in its public header
+    and keeps it out of its documentation.
+
+    Returns
+    -------
+
+    Optional[QGeoMappingManager]
+      The cute object standing for what Qt gave back, which goes with this
+      one; see there. None where the service has no maps: 'mappingError' and
+      'mappingErrorString' then say why.
+    """
+    #  QGeoMappingManager *QGeoServiceProvider::mappingManager() const
+    address = self.uglySide.call(
+        'ritual_cute_geo_service_provider_mapping_manager')
+    from . import QGeoMappingManager
+    return QGeoMappingManager._cuteAt(address)
 
   def placeManager(self) -> Optional[QPlaceManager]:
     """

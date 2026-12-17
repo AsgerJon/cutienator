@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QGeoMapType; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_geo_map_type_new": ["address"],
+    "ritual_cute_geo_map_type_copy": ["address", "address"],
+    "ritual_cute_geo_map_type_drop": ["nothing", "address"],
+    "ritual_cute_geo_map_type_equal": ["bool", "address", "address"],
+    "ritual_cute_geo_map_type_style": ["int", "address"],
+    "ritual_cute_geo_map_type_name": ["text", "address"],
+    "ritual_cute_geo_map_type_description": ["text", "address"],
+    "ritual_cute_geo_map_type_mobile": ["bool", "address"],
+    "ritual_cute_geo_map_type_night": ["bool", "address"],
+    "ritual_cute_geo_map_type_map_id": ["int", "address"],
+    "ritual_cute_geo_map_type_plugin_name": ["address", "address"],
+    "ritual_cute_geo_map_type_camera_capabilities": ["address", "address"],
+    "ritual_cute_geo_map_type_metadata": ["address", "address"],
+    "ritual_cute_geo_map_type_new_of": [
+      "address", "int", "text", "text", "bool", "bool", "int", "address",
+      "address", "address"
+    ],
+    "ritual_cute_geo_map_type_list_make": ["address"],
+    "ritual_cute_geo_map_type_list_meta_type": ["address"],
+    "ritual_cute_geo_map_type_list_meta_sequence": ["address"],
+    "ritual_cute_geo_map_type_list_add": ["nothing", "address", "address"],
+    "ritual_cute_geo_map_type_list_size": ["long long", "address"],
+    "ritual_cute_geo_map_type_list_at": ["address", "address", "long long"],
+    "ritual_cute_geo_map_type_list_drop": ["nothing", "address"]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QGeoMap; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_geo_map_set_viewport_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_viewport_size": ["address", "address"],
+    "ritual_cute_geo_map_viewport_width": ["int", "address"],
+    "ritual_cute_geo_map_viewport_height": ["int", "address"],
+    "ritual_cute_geo_map_camera_data": ["address", "address"],
+    "ritual_cute_geo_map_camera_capabilities": ["address", "address"],
+    "ritual_cute_geo_map_capabilities": ["int", "address"],
+    "ritual_cute_geo_map_set_active_map_type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_active_map_type": ["address", "address"],
+    "ritual_cute_geo_map_minimum_zoom": ["double", "address"],
+    "ritual_cute_geo_map_maximum_center_latitude_at_zoom": [
+      "double", "address", "address"
+    ],
+    "ritual_cute_geo_map_minimum_center_latitude_at_zoom": [
+      "double", "address", "address"
+    ],
+    "ritual_cute_geo_map_map_width": ["double", "address"],
+    "ritual_cute_geo_map_map_height": ["double", "address"],
+    "ritual_cute_geo_map_prefetch_data": ["nothing", "address"],
+    "ritual_cute_geo_map_clear_data": ["nothing", "address"],
+    "ritual_cute_geo_map_supported_map_item_types": ["int", "address"],
+    "ritual_cute_geo_map_copyrights_style_sheet": ["text", "address"],
+    "ritual_cute_geo_map_set_accepted_gestures": [
+      "nothing", "address", "bool", "bool", "bool", "bool", "bool"
+    ],
+    "ritual_cute_geo_map_handle_event": ["bool", "address", "address"],
+    "ritual_cute_geo_map_set_bearing": [
+      "bool", "address", "double", "address"
+    ],
+    "ritual_cute_geo_map_visible_region": ["address", "address"],
+    "ritual_cute_geo_map_anchor_coordinate_to_point": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_geo_map_fit_viewport_to_geo_rectangle": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_geo_map_set_copyright_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_geo_map_set_item_to_window_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_set_visible_area": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_visible_area": ["address", "address"],
+    "ritual_cute_geo_map_camera_data_changed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_sg_node_changed": ["nothing", "address"],
+    "ritual_cute_geo_map_active_map_type_changed": ["nothing", "address"],
+    "ritual_cute_geo_map_camera_capabilities_changed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_copyrights_image_changed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_map_copyrights_changed": ["nothing", "address", "text"],
+    "ritual_cute_geo_map_copyrights_style_sheet_changed": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_geo_map_visible_area_changed": ["nothing", "address"],
+    "ritual_cute_geo_map_geo_projection": ["address", "address"]
+  }
+}

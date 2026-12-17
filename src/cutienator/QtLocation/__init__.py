@@ -52,6 +52,12 @@ __all__ = (
     'QGeoRoutingManager',
     'QGeoServiceProvider',
     'QGeoServiceProviderFactory',
+    'QGeoCameraCapabilities',
+    'QGeoCameraData',
+    'QGeoMapType',
+    'QGeoMappingManager',
+    'QGeoMap',
+    'QGeoProjection',
     'QLocation',
 )
 
@@ -94,6 +100,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_geo_routing_manager import QGeoRoutingManager
   from ._q_geo_service_provider import QGeoServiceProvider
   from ._q_geo_service_provider_factory import QGeoServiceProviderFactory
+  from ._q_geo_camera_capabilities import QGeoCameraCapabilities
+  from ._q_geo_camera_data import QGeoCameraData
+  from ._q_geo_map_type import QGeoMapType
+  from ._q_geo_mapping_manager import QGeoMappingManager
+  from ._q_geo_map import QGeoMap
+  from ._q_geo_projection import QGeoProjection
   from . import QLocation
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
@@ -138,6 +150,12 @@ else:
       'QGeoRoutingManager': '_q_geo_routing_manager',
       'QGeoServiceProvider': '_q_geo_service_provider',
       'QGeoServiceProviderFactory': '_q_geo_service_provider_factory',
+      'QGeoCameraCapabilities': '_q_geo_camera_capabilities',
+      'QGeoCameraData': '_q_geo_camera_data',
+      'QGeoMapType': '_q_geo_map_type',
+      'QGeoMappingManager': '_q_geo_mapping_manager',
+      'QGeoMap': '_q_geo_map',
+      'QGeoProjection': '_q_geo_projection',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

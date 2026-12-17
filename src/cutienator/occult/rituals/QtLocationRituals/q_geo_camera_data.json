@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QGeoCameraData; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_geo_camera_data_new": ["address"],
+    "ritual_cute_geo_camera_data_copy": ["address", "address"],
+    "ritual_cute_geo_camera_data_drop": ["nothing", "address"],
+    "ritual_cute_geo_camera_data_equal": ["bool", "address", "address"],
+    "ritual_cute_geo_camera_data_set_center": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_camera_data_center": ["address", "address"],
+    "ritual_cute_geo_camera_data_set_bearing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_data_bearing": ["double", "address"],
+    "ritual_cute_geo_camera_data_set_tilt": ["nothing", "address", "double"],
+    "ritual_cute_geo_camera_data_tilt": ["double", "address"],
+    "ritual_cute_geo_camera_data_set_roll": ["nothing", "address", "double"],
+    "ritual_cute_geo_camera_data_roll": ["double", "address"],
+    "ritual_cute_geo_camera_data_set_field_of_view": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_data_field_of_view": ["double", "address"],
+    "ritual_cute_geo_camera_data_set_zoom_level": [
+      "nothing", "address", "double"
+    ],
+    "ritual_cute_geo_camera_data_zoom_level": ["double", "address"]
+  }
+}

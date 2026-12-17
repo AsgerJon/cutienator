@@ -1,0 +1,25 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QGeoMappingManager; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_geo_mapping_manager_manager_name": ["text", "address"],
+    "ritual_cute_geo_mapping_manager_manager_version": ["int", "address"],
+    "ritual_cute_geo_mapping_manager_create_map": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_geo_mapping_manager_supported_map_types": [
+      "address", "address"
+    ],
+    "ritual_cute_geo_mapping_manager_is_initialized": ["bool", "address"],
+    "ritual_cute_geo_mapping_manager_set_locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_geo_mapping_manager_locale": ["address", "address"],
+    "ritual_cute_geo_mapping_manager_initialized": ["nothing", "address"],
+    "ritual_cute_geo_mapping_manager_supported_map_types_changed": [
+      "nothing", "address"
+    ]
+  }
+}
