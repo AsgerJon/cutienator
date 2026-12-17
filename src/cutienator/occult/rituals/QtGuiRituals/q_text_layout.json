@@ -94,6 +94,10 @@
     "ritual_drop_QTextLayout__QList_QTextLayout_FormatRange": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QTextLayout": ["address"]
+    "ritual_meta_type_QTextLayout": ["address"],
+    "ritual_cute_text_layout_engine": ["address", "address"],
+    "ritual_cute_text_layout_find": [
+      "int", "address", "address", "int", "int"
+    ]
   }
 }

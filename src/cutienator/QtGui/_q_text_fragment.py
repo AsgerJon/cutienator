@@ -4,7 +4,9 @@ QTextFragment binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', '__init__', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,15 +14,16 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
+from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QGlyphRun, QTextCharFormat
 
 
-class QTextFragment(CuteMixin, metaclass=MetaCute):
+class QTextFragment(TextPart, metaclass=MetaCute):
   """
   The cute side of Qt's QTextFragment: a plain Python object standing in
   front of one C++ QTextFragment.
@@ -63,6 +66,9 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextFragment back gives a copy the ritual made for
     Python, in a new cute QTextFragment.
+  - It goes with its document, which it holds; see 'TextPart'. Where Qt
+    removes the document all the same, each use raises 'RuntimeError', and
+    nothing reaches C++. Written by hand on 2026-12-17.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,6 +360,7 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextFragment, which stays
       Python's own.
     """
+    self.__goes_with__ = o.__goes_with__
     #  QTextFragment::QTextFragment(const QTextFragment &o)
     self._noteCreation(QTextFragment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QTextFragmentC1ERKS_', self._valueOf(o),

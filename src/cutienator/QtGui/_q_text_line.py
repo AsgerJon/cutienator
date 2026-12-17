@@ -4,7 +4,14 @@ QTextLine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  '__text_layout__', 'rect', 'x', 'y', 'width', 'ascent', 'descent',
+#  'height', 'leading', 'leadingIncluded', 'naturalTextWidth',
+#  'horizontalAdvance', 'naturalTextRect', 'cursorToX', 'xToCursor',
+#  'position', 'textStart', 'textLength', 'glyphRuns', 'setLeadingIncluded',
+#  'setLineWidth', 'setNumColumns', 'setPosition', 'draw', '__init__',
+#  '_cuteOf', '_requireLine', written by hand on 2026-12-17 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -23,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QPointF, QRectF
-  from . import QGlyphRun, QPainter
+  from . import QGlyphRun, QPainter, QTextLayout
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -119,6 +126,8 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute layout the line is of, which the line holds; see '_cuteOf'.
+  __text_layout__ = None
 
   #  Public Variables
 
@@ -148,8 +157,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  QRectF QTextLine::rect() const
+    self._requireLine()
     address = self.uglySide.call('ritual_ZNK9QTextLine4rectEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -159,8 +175,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::x() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#x
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::x() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine1xEv')
 
   def y(self) -> float:
@@ -168,8 +191,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::y() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#y
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::y() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine1yEv')
 
   def width(self) -> float:
@@ -177,8 +207,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::width() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#width
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::width() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine5widthEv')
 
   def ascent(self) -> float:
@@ -186,8 +223,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::ascent() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#ascent
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::ascent() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine6ascentEv')
 
   def descent(self) -> float:
@@ -195,8 +239,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::descent() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#descent
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::descent() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine7descentEv')
 
   def height(self) -> float:
@@ -204,8 +255,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::height() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#height
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::height() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine6heightEv')
 
   def leading(self) -> float:
@@ -213,8 +271,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::leading() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#leading
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::leading() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine7leadingEv')
 
   def leadingIncluded(self) -> bool:
@@ -222,8 +287,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'bool QTextLine::leadingIncluded() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#leadingIncluded
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  bool QTextLine::leadingIncluded() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine15leadingIncludedEv')
 
   def naturalTextWidth(self) -> float:
@@ -231,8 +303,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::naturalTextWidth() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#naturalTextWidth
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::naturalTextWidth() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine16naturalTextWidthEv')
 
   def horizontalAdvance(self) -> float:
@@ -240,8 +319,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'qreal QTextLine::horizontalAdvance() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#horizontalAdvance
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::horizontalAdvance() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine17horizontalAdvanceEv')
 
   def naturalTextRect(self) -> QRectF:
@@ -255,8 +341,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  QRectF QTextLine::naturalTextRect() const
+    self._requireLine()
     address = self.uglySide.call('ritual_ZNK9QTextLine15naturalTextRectEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -281,8 +374,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     Tuple[float, int]
       What Qt gave back. Then what Qt left in 'cursorPos'.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::cursorToX(int *cursorPos, Edge edge) const
+    self._requireLine()
     cursorPos = ctypes.c_int()
     given = self.uglySide.call(
         'ritual_ZNK9QTextLine9cursorToXEPiNS_4EdgeE',
@@ -307,8 +407,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     edge : Edge
       Passed on as its number. May be left out, as in Qt: it is then
       Edge.Leading.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  qreal QTextLine::cursorToX(int cursorPos, Edge edge) const
+    self._requireLine()
     return self.uglySide.call(
         'ritual_ZNK9QTextLine9cursorToXEiNS_4EdgeE', cursorPos, edge.value,
     )
@@ -334,8 +441,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     cpos : CursorPosition
       Passed on as its number. May be left out, as in Qt: it is then
       CursorPosition.CursorBetweenCharacters.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  int QTextLine::xToCursor(qreal x, CursorPosition a1) const
+    self._requireLine()
     return self.uglySide.call(
         'ritual_ZNK9QTextLine9xToCursorEdNS_14CursorPositionE',
         x, cpos.value,
@@ -352,8 +466,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  QPointF QTextLine::position() const
+    self._requireLine()
     address = self.uglySide.call('ritual_ZNK9QTextLine8positionEv')
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -363,8 +484,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'int QTextLine::textStart() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#textStart
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  int QTextLine::textStart() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine9textStartEv')
 
   def textLength(self) -> int:
@@ -372,8 +500,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'int QTextLine::textLength() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextline.html#textLength
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  int QTextLine::textLength() const
+    self._requireLine()
     return self.uglySide.call('ritual_ZNK9QTextLine10textLengthEv')
 
   def lineNumber(self) -> int:
@@ -415,9 +550,16 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     QList[QGlyphRun]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  QList<QGlyphRun> QTextLine::glyphRuns(int from, int length,
     #      QTextLayout::GlyphRunRetrievalFlags flags) const
+    self._requireLine()
     address = self.uglySide.call(
         'ritual_ZNK9QTextLine9glyphRunsEii6QFlagsIN11QTextLayout21GlyphRunR'
         'etrievalFlagEE',
@@ -450,8 +592,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     QList[QGlyphRun]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  QList<QGlyphRun> QTextLine::glyphRuns(int from, int length) const
+    self._requireLine()
     address = self.uglySide.call(
         'ritual_ZNK9QTextLine9glyphRunsEii', from_, length,
     )
@@ -474,8 +623,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     included : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  void QTextLine::setLeadingIncluded(bool included)
+    self._requireLine()
     self.uglySide.call('ritual_ZN9QTextLine18setLeadingIncludedEb', included)
 
   @overload(float)
@@ -490,8 +646,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     width : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  void QTextLine::setLineWidth(qreal width)
+    self._requireLine()
     self.uglySide.call('ritual_ZN9QTextLine12setLineWidthEd', width)
 
   @overload(int)
@@ -506,8 +669,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     columns : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  void QTextLine::setNumColumns(int columns)
+    self._requireLine()
     self.uglySide.call('ritual_ZN9QTextLine13setNumColumnsEi', columns)
 
   @overload(int, float)
@@ -526,8 +696,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
 
     alignmentWidth : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  void QTextLine::setNumColumns(int columns, qreal alignmentWidth)
+    self._requireLine()
     self.uglySide.call(
         'ritual_ZN9QTextLine13setNumColumnsEid', columns, alignmentWidth,
     )
@@ -545,8 +722,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  void QTextLine::setPosition(const QPointF &pos)
+    self._requireLine()
     self.uglySide.call(
         'ritual_ZN9QTextLine11setPositionERK7QPointF', self._valueOf(pos),
     )
@@ -558,6 +742,59 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteOf(cls, address: int, layout: QTextLayout) -> QTextLine:
+    """
+    Gives the new cute object standing for a line of a layout. Written by
+    hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    address : int
+      What the function of the layout gave back: a copy made for Python.
+
+    layout : QTextLayout
+      The layout asked, which the line holds: in C++ a line is a number and
+      the address of its layout, and reads the layout whenever it is asked.
+
+    Returns
+    -------
+
+    QTextLine
+      The cute object. Python owns the copy.
+    """
+    cuteSide = cls._cuteOwning(address)
+    cuteSide.__text_layout__ = layout
+    return cuteSide
+
+  def _requireLine(self) -> None:
+    """
+    Looks whether the line is there, before a function of Qt that reads it
+    without a look and would end the program. Written by hand on 2026-12-17.
+
+    Raises
+    ------
+
+    RuntimeError
+      The object stands for no line, as 'isValid()' says: one made by
+      'QTextLine()', what 'createLine()' gives after the last line, and what
+      'lineAt' gives for a number there is none of. Or its layout has no such
+      line any more, as after 'clearLayout' or another text. Or Qt has
+      removed the layout, with its block of text.
+    """
+    layout = self.__text_layout__
+    state = 1
+    if layout is not None:
+      state = self.__ugly_side__.call(
+          'ritual_cute_text_line_state', layout._getUglySide().getAddress())
+    if state == 1:
+      raise RuntimeError("This QTextLine stands for no line: 'isValid()' is "
+                         "False.")
+    if state == 2:
+      infoSpec = "The QTextLayout has no line %d: it has %d."
+      raise RuntimeError(infoSpec % (self.lineNumber(), layout.lineCount()))
 
   def __copy__(self) -> QTextLine:
     """
@@ -602,6 +839,7 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextLine, which stays Python's
       own.
     """
+    self.__text_layout__ = other.__text_layout__
     #  QTextLine::QTextLine(const QTextLine &other)
     self._noteCreation(QTextLine, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QTextLineC1ERKS_', self._valueOf(other),
@@ -647,8 +885,15 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     position : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
     """
     #  void QTextLine::draw(QPainter *painter, const QPointF &position) const
+    self._requireLine()
     self.uglySide.call(
         'ritual_ZNK9QTextLine4drawEP8QPainterRK7QPointF',
         self._addressOf(painter), self._valueOf(position),

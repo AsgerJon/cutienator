@@ -1,0 +1,109 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QTextEngine; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_text_engine_is_right_to_left": ["bool", "address"],
+    "ritual_cute_text_engine_validate": ["nothing", "address"],
+    "ritual_cute_text_engine_itemize": ["nothing", "address"],
+    "ritual_cute_text_engine_invalidate": ["nothing", "address"],
+    "ritual_cute_text_engine_clear_line_data": ["nothing", "address"],
+    "ritual_cute_text_engine_free_memory": ["nothing", "address"],
+    "ritual_cute_text_engine_width": ["double", "address", "int", "int"],
+    "ritual_cute_text_engine_font": ["address", "address"],
+    "ritual_cute_text_engine_find_item": ["int", "address", "int", "int"],
+    "ritual_cute_text_engine_set_preedit_area": [
+      "nothing", "address", "int", "text"
+    ],
+    "ritual_cute_text_engine_preedit_area_position": ["int", "address"],
+    "ritual_cute_text_engine_preedit_area_text": ["text", "address"],
+    "ritual_cute_text_engine_has_formats": ["bool", "address"],
+    "ritual_cute_text_engine_formats": ["address", "address"],
+    "ritual_cute_text_engine_set_formats": ["nothing", "address", "address"],
+    "ritual_cute_text_engine_visual_cursor_movement": ["bool", "address"],
+    "ritual_cute_text_engine_previous_logical_position": [
+      "int", "address", "int"
+    ],
+    "ritual_cute_text_engine_next_logical_position": [
+      "int", "address", "int"
+    ],
+    "ritual_cute_text_engine_line_number_for_text_position": [
+      "int", "address", "int"
+    ],
+    "ritual_cute_text_engine_position_after_visual_movement": [
+      "int", "address", "int", "int"
+    ],
+    "ritual_cute_text_engine_elided_text": [
+      "text", "address", "int", "double", "int", "int", "int"
+    ],
+    "ritual_cute_text_engine_enable_delay_decorations": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_text_engine_add_underline": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_text_engine_add_strike_out": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_text_engine_add_overline": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_text_engine_draw_decorations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_text_engine_clear_decorations": ["nothing", "address"],
+    "ritual_cute_text_engine_adjust_underlines": ["nothing", "address"],
+    "ritual_cute_text_engine_get_text": ["text", "address"],
+    "ritual_cute_text_engine_get_raw_font": ["address", "address"],
+    "ritual_cute_text_engine_get_block": ["address", "address"],
+    "ritual_cute_text_engine_get_option": ["address", "address"],
+    "ritual_cute_text_engine_get_min_width": ["double", "address"],
+    "ritual_cute_text_engine_get_max_width": ["double", "address"],
+    "ritual_cute_text_engine_get_position": ["address", "address"],
+    "ritual_cute_text_engine_get_use_raw_font": ["bool", "address"],
+    "ritual_cute_text_engine_get_ignore_bidi": ["bool", "address"],
+    "ritual_cute_text_engine_set_ignore_bidi": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_text_engine_get_cache_glyphs": ["bool", "address"],
+    "ritual_cute_text_engine_set_cache_glyphs": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_text_engine_get_force_justification": ["bool", "address"],
+    "ritual_cute_text_engine_set_force_justification": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_text_engine_get_visual_movement": ["bool", "address"],
+    "ritual_cute_text_engine_set_visual_movement": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_text_engine_get_delay_decorations": ["bool", "address"],
+    "ritual_cute_text_engine_set_delay_decorations": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_text_engine_bounding_box": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_text_engine_tight_bounding_box": [
+      "bool", "address", "int", "int", "address"
+    ],
+    "ritual_cute_text_engine_text_length": ["int", "address"],
+    "ritual_cute_text_engine_attributes": [
+      "bool", "address", "address", "int"
+    ],
+    "ritual_cute_text_engine_bidi_reorder": [
+      "nothing", "int", "address", "address"
+    ],
+    "ritual_cute_text_engine_length": ["int", "address", "int"],
+    "ritual_cute_text_engine_calculate_tab_width": [
+      "bool", "address", "int", "double", "address"
+    ],
+    "ritual_cute_text_engine_at_word_separator": ["int", "address", "int"],
+    "ritual_cute_text_engine_line_length": ["int", "address", "int"],
+    "ritual_cute_text_engine_insertion_points_for_line": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_text_engine_state": ["int", "address"]
+  }
+}

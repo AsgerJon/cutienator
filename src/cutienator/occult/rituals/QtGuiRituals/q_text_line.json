@@ -53,6 +53,7 @@
     ],
     "ritual_ZN9QTextLineD1Ev": ["nothing", "address"],
     "ritual_ZN9QTextLineC1ERKS_": ["address", "address"],
-    "ritual_meta_type_QTextLine": ["address"]
+    "ritual_meta_type_QTextLine": ["address"],
+    "ritual_cute_text_line_state": ["int", "address", "address"]
   }
 }

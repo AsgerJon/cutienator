@@ -128,7 +128,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 135 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 5 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 136 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 4 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
@@ -147,7 +147,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 20:04 on
+In all: 94 gaps in 15 rows, and 32 problems (at about 21:11 on
+2026-12-17
+QTextEngine of QtGui written under P95 with 'QTextLayout.engine', no gap
+changed; P176 and P177 found and struck beside it, P178 new; at about
+20:04 on
 2026-12-17
 seven classes behind a QMediaCaptureSession written under P95 with
 'QMediaCaptureSession.platformSession', no count changed; P174 and P175
@@ -1027,7 +1031,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   (written),
   QGraphicsEffectSource
   (written),
-  QTextEngine, QPlatformMediaCaptureSession (written),
+  QTextEngine (written), QPlatformMediaCaptureSession (written),
   QPlatformMediaRecorder
   (written) and
   QPlatformVideoSink (written) of QtMultimedia, QQmlComponentAttached and
@@ -1083,6 +1087,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   types. Refused, as 'QScreenCapture.screen' ended the program after it: a
   window as the source behind a QScreenCapture. 5 are left beside the
   deferred one.
+  Written 2026-12-17, at about 21:11: QTextEngine of QtGui, which
+  'QTextLayout.engine' gives: how wide a piece of a text is and the box
+  around it, where a line may break, a text cut to a width, the places of a
+  cursor in a line as they are seen. 57 rituals. Left out: what takes or
+  gives a QScriptItem, a QScriptLine, a QGlyphLayout or a QFontEngine,
+  structs of Qt's own drawing, of which QTextLine and QGlyphRun say what is
+  in them. Refused, as Qt reads it without a look: a letter or a piece the
+  text has not, a line there is none of or that has no width yet. 4 are left
+  beside the deferred one: QVulkanFunctions, QVulkanDeviceFunctions, and two
+  that need a package cutienator has not, QTestTable and QWaylandIntegration.
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -1110,6 +1124,38 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P178. Found 2026-12-17, open, older: a QTextBlock, a QTextFragment or an
+  iterator of a block held while the text of its document is replaced stands
+  for nothing any more, and nobody notices. Of a text of 3000 lines the last
+  block was held, 'document.clear()' called, and 'block.text()' ended the
+  program, 3 of 3 times; so in C++. With a short text it answers with what
+  came to its place. The road for a block: it is looked for in its document
+  by 'fragmentIndex()' before each use, as the layout of a block is since
+  P177, which costs about 8 us more for each question to a block, half as
+  much again. A fragment has no such number in Qt's public API.
+- P177. Found and struck 2026-12-17, by hand, older: a text block, its
+  fragments and iterator, the iterator of a QTextFrame and a cell of a
+  QTextTable are bare pointers into their document, and held nothing.
+  'QTextDocument('abc').firstBlock()' kept alone ended the program as soon as
+  Qt's loop had removed the document, and a cell did after
+  'document.clear()', each 3 of 3 times. Each holds its document now, by a
+  common base class ('TextPart'), and where Qt removes the document or the
+  table all the same, each use raises RuntimeError. The layout
+  'QTextBlock.layout()' gives is looked for in its document before each use,
+  as Qt removes it with its block and says nothing: 'setPlainText' with the
+  layout of a block held ended the program, 3 of 3 times. Going through 20000
+  blocks takes about a quarter longer (1.0 s before, 1.25 s now, one core).
+- P176. Found and struck 2026-12-17, by hand, older: QTextLayout and
+  QTextLine ended the program, each 3 of 3 times, in eight uses:
+  'createLine()' and 'endLayout()' with no 'beginLayout()', and 'endLayout()'
+  after another text was set in between; a question to a line that is none,
+  as 'QTextLine().width()' or what 'lineAt' gives past the last one; a line
+  whose layout Python had let go of; 'rightCursorPosition' while the last
+  line has no width, in a text of both directions ('leftCursorPosition' too,
+  tried once), and in an empty text with no application. A line holds its
+  layout now, and the others raise RuntimeError, which says what is missing.
+  A line of a layout whose lines were taken away, as by 'clearLayout' or
+  another text, read memory that was given back; it raises too.
 - P175. Found and struck 2026-12-17, by hand, older: a program that ended
   while a QScreenCapture was running ended with a crash, 3 of 3 times on the
   screen of 'offscreen' as Qt's 'grabwindow' takes it: Qt's thread went on
@@ -2510,6 +2556,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 21:11: QTextEngine of QtGui, by hand: class file, ritual file
+  and sigil file, and 'QTextLayout.engine'; P176 and P177, for which
+  QTextLayout, QTextLine, QTextBlock, QTextFragment, QTextFrame, QTextTable,
+  QTextTableCell and QTextDocument were changed by hand, with the new file
+  '_text_part.py'; P178 noted. Summon of QtGui: OK, 60 new names, none lost.
+  One new test file, 31 tests. The whole suite: 266 of 266 test files pass
+  (55 of them skip something), in 14m37s; the five example checks exit 0.
 - 2026-12-17, 20:04: what Qt has behind a QMediaCaptureSession, by hand: the
   class files, ritual files and sigil files of QPlatformMediaCaptureSession,
   QPlatformVideoSource, QPlatformCamera, QPlatformSurfaceCapture,

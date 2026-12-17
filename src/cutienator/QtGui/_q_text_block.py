@@ -7,7 +7,10 @@ QTextBlock binding of the Qt C++
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
 #  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__', '__iter__',
 #  '__reversed__', '__contains__', '__doc__', written by hand on 2026-12-12,
-#  and 'Iterator', written by hand on 2026-12-17, and kept by hand; see
+#  and 'Iterator', written by hand on 2026-12-17, and '__doc__',
+#  'iterator.fragment', 'iterator.__init__', 'layout', 'begin', 'end',
+#  'next', 'previous', '__init__', '_cuteOwning', '_getHolders',
+#  '_standAlone', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,13 +19,14 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 from . import QTextLayout
+from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, List, Optional
+  from typing import Any, Iterator, List, Optional, Tuple
 
   from . import QTextBlockFormat, QTextBlockUserData, QTextCharFormat
   from . import QTextDocument, QTextFragment, QTextList
@@ -37,7 +41,7 @@ else:
 NoneType = type(None)
 
 
-class QTextBlock(CuteMixin, metaclass=MetaCute):
+class QTextBlock(TextPart, metaclass=MetaCute):
   """
   The cute side of Qt's QTextBlock: a plain Python object standing in front
   of one C++ QTextBlock.
@@ -90,11 +94,16 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     by hand; see 'iterator.__next__'.
   - 'position in block' is Qt's 'contains', written by hand as
     '__contains__': whether the block holds the place in the document.
+  - It goes with its document, which it holds; see 'TextPart'. Where Qt
+    removes the document all the same, each use raises 'RuntimeError', and
+    nothing reaches C++. Written by hand on 2026-12-17.
+  - A block that is taken out of its document is not noticed, as in C++:
+    let go of a block where the text around it is changed.
   """
 
   #  The classes Qt writes inside QTextBlock, each a class in here as in C++.
 
-  class iterator(CuteMixin, metaclass=MetaCute):
+  class iterator(TextPart, metaclass=MetaCute):
     """
     The cute side of Qt's QTextBlock::iterator: a plain Python object
     standing in front of one C++ QTextBlock::iterator.
@@ -196,7 +205,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
           'ritual_ZNK10QTextBlock8iterator8fragmentEv',
       )
       from . import QTextFragment
-      return QTextFragment._cuteOwning(address)
+      return QTextFragment._cutePart(address, *self.__goes_with__)
 
     def atEnd(self) -> bool:
       """
@@ -369,6 +378,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
         Passed on as a value: Qt reads the C++ QTextBlock::iterator, which
         stays Python's own.
       """
+      self.__goes_with__ = other.__goes_with__
       #  QTextBlock::iterator::iterator(const QTextBlock::iterator &other)
       self._noteCreation(QTextBlock.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextBlock8iteratorC1ERKS0_',
@@ -480,12 +490,16 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QTextLayout]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for what Qt gave back, the same one as long
+      as a program holds it. None when Qt gave back no object. Qt removes the
+      layout with the block, as when the document gets another text: each use
+      raises 'RuntimeError' then.
     """
     #  QTextLayout *QTextBlock::layout() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock6layoutEv')
-    return QTextLayout._cuteAt(address)
+    if address is None:
+      return None
+    return QTextLayout._cuteOf(address, self)
 
   def blockFormat(self) -> QTextBlockFormat:
     """
@@ -715,7 +729,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     """
     #  iterator QTextBlock::begin() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock5beginEv')
-    return QTextBlock.iterator._cuteOwning(address)
+    return QTextBlock.iterator._cutePart(address, *self._getHolders())
 
   def end(self) -> iterator:
     """
@@ -732,7 +746,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     """
     #  iterator QTextBlock::end() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock3endEv')
-    return QTextBlock.iterator._cuteOwning(address)
+    return QTextBlock.iterator._cutePart(address, *self._getHolders())
 
   def next(self) -> QTextBlock:
     """
@@ -748,7 +762,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBlock QTextBlock::next() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock4nextEv')
-    return QTextBlock._cuteOwning(address)
+    return QTextBlock._cutePart(address, *self._getHolders())
 
   def previous(self) -> QTextBlock:
     """
@@ -764,7 +778,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBlock QTextBlock::previous() const
     address = self.uglySide.call('ritual_ZNK10QTextBlock8previousEv')
-    return QTextBlock._cuteOwning(address)
+    return QTextBlock._cutePart(address, *self._getHolders())
 
   def fragmentIndex(self) -> int:
     """
@@ -871,6 +885,60 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteOwning(cls, address: int) -> QTextBlock:
+    """
+    Gives a new cute object around a copy a ritual has just made for Python,
+    as 'CuteMixin._cuteOwning', which every function giving a block ends
+    with. It holds the document of the block, which Qt tells; see 'TextPart'.
+    Written by hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    address : int
+      What the ritual gave back: where the copy is.
+
+    Returns
+    -------
+
+    QTextBlock
+      The cute object.
+    """
+    cuteSide = super()._cuteOwning(address)
+    cuteSide._getHolders()
+    return cuteSide
+
+  def _getHolders(self) -> Tuple[Any, ...]:
+    """
+    Gives what the block goes with: its document, or nothing for one of no
+    document. Qt is asked where nobody noted it, as for a block Qt lends a
+    function of Python for a call. Written by hand on 2026-12-17.
+    """
+    if not self.__goes_with__:
+      #  const QTextDocument *QTextBlock::document() const
+      address = self._getUglySide().call(
+          'ritual_ZNK10QTextBlock8documentEv')
+      if address is not None:
+        from . import QTextDocument
+        self.__goes_with__ = (QTextDocument._cuteAt(address),)
+    return self.__goes_with__
+
+  def _standAlone(self, name: str) -> None:
+    """
+    Has a block Qt lent for a call, which the program kept, stand for a copy
+    of its own, as 'CuteMixin._standAlone', and hold its document. Written by
+    hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function Qt called, for the message.
+    """
+    self._getHolders()
+    super()._standAlone(name)
 
   def __copy__(self) -> QTextBlock:
     """
@@ -1046,6 +1114,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
     """
+    self.__goes_with__ = o._getHolders()
     #  QTextBlock::QTextBlock(const QTextBlock &o)
     self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QTextBlockC1ERKS_', self._valueOf(o),

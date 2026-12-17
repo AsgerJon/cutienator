@@ -7,8 +7,8 @@ QTextDocument binding of the Qt C++
 #  QtGui/qtextdocument.h, Qt 6.12.0. Changes made here are lost, save
 #  '_cuteHandProvider', '_cuteTakeProvider', 'defaultResourceProvider',
 #  'resourceProvider', 'setDefaultResourceProvider', 'setResourceProvider',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and '__layout_sides__', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -288,6 +288,10 @@ class QTextDocument(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute objects standing for the layouts of its blocks, held weakly,
+  #  each by the index of its block; see 'QTextLayout._cuteOf'. Written by
+  #  hand on 2026-12-17.
+  __layout_sides__ = None
 
   #  Public Variables
 

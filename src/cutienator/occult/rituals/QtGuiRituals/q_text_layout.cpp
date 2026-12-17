@@ -389,3 +389,39 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextLayout() {
   return new QMetaType(QMetaType::fromType<QTextLayout>());
 }
+
+//  QTextEngine *QTextLayout::engine() const
+//  Written by hand on 2026-12-17: QTextEngine is an eldritch class.
+extern "C" Q_DECL_EXPORT
+QTextEngine *ritual_cute_text_layout_engine(const QTextLayout *self) {
+  return self->engine();
+}
+
+#include <QtGui/qtextdocument.h>
+
+//  Where in a document the block is that has a layout: its number, or -1
+//  where the document has no such block any more. The block is the one with
+//  the index 'fragment', which it keeps as others come and go; it is looked
+//  for at 'number', where it was last, and from there outwards.
+//  Written by hand on 2026-12-17: Qt says nothing as it removes a layout.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_layout_find(
+    const QTextLayout *self,
+    const QTextDocument *document,
+    int fragment,
+    int number) {
+  QTextBlock below = document->findBlockByNumber(number);
+  QTextBlock above = below.isValid() ? below.previous()
+                                     : document->lastBlock();
+  while (below.isValid() || above.isValid()) {
+    for (QTextBlock *one : {&below, &above}) {
+      if (one->isValid() && one->fragmentIndex() == fragment)
+        return one->layout() == self ? one->blockNumber() : -1;
+    }
+    if (below.isValid())
+      below = below.next();
+    if (above.isValid())
+      above = above.previous();
+  }
+  return -1;
+}

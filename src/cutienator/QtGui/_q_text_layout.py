@@ -4,9 +4,15 @@ QTextLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', '__engine_side__', '__block_place__', 'engine', 'lineAt',
+#  'lineForTextPosition', 'createLine', 'endLayout', 'leftCursorPosition',
+#  'rightCursorPosition', '__init__', '_cuteOf', '_getUglySide',
+#  '_requireLaying', '_requireMovable', written by hand on 2026-12-17 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,13 +24,14 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QPointF, QRectF
   from . import QFont, QGlyphRun, QPaintDevice, QPainter, QRawFont
-  from . import QTextBlock, QTextLine, QTextOption
+  from . import QTextBlock, QTextEngine, QTextLine, QTextOption
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,7 +50,7 @@ else:
 NoneType = type(None)
 
 
-class QTextLayout(CuteMixin, metaclass=MetaCute):
+class QTextLayout(TextPart, metaclass=MetaCute):
   """
   The cute side of Qt's QTextLayout: a plain Python object standing in front
   of one C++ QTextLayout.
@@ -70,6 +77,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   'boundingRect', 'minimumWidth', 'maximumWidth', 'glyphRuns', 'setFlags'. It
   can be made from Python, in 4 ways; see '__init__'.
 
+  Written by hand on 2026-12-17, beside those: 'engine', which gives what Qt
+  has behind the layout, a QTextEngine, an eldritch class.
+
   What has a ritual and is left out, and why
   ------------------------------------------
 
@@ -95,6 +105,10 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   - Python removes the C++ QTextLayout a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
+  - One of a text block, which 'QTextBlock.layout()' gives, holds its
+    document; see 'TextPart'. Qt removes it with its block, as when the
+    document gets another text: each use raises 'RuntimeError' then, and
+    nothing reaches C++. Written by hand on 2026-12-17.
   """
 
   #  The enums Qt writes inside QTextLayout, each a class in here as in C++,
@@ -476,6 +490,12 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute object standing for the engine, held weakly; see
+  #  'QTextEngine._cuteOf'.
+  __engine_side__ = None
+  #  For the layout of a text block: the index of the block in its document,
+  #  which it keeps, and the number it had last; see '_cuteOf'.
+  __block_place__ = None
 
   #  Public Variables
 
@@ -501,6 +521,28 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QTextLayout4fontEv')
     from . import QFont
     return QFont._cuteOwning(address)
+
+  def engine(self) -> QTextEngine:
+    """
+    Calls Qt's 'QTextEngine *QTextLayout::engine() const': what Qt has behind
+    the layout, which measures a piece of the text and says where a line may
+    break. Written by hand on 2026-12-17: QTextEngine is an eldritch class,
+    which Qt hands out here.
+
+    Qt's own words: none. Qt declares the function in its public header and
+    keeps it out of its documentation.
+
+    Returns
+    -------
+
+    QTextEngine
+      The cute object standing for the engine of the layout, which goes with
+      the layout and holds it.
+    """
+    #  QTextEngine *QTextLayout::engine() const
+    address = self.uglySide.call('ritual_cute_text_layout_engine')
+    from . import QTextEngine
+    return QTextEngine._cuteOf(address, self)
 
   def text(self) -> str:
     """
@@ -636,7 +678,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  QTextLine QTextLayout::lineAt(int i) const
     address = self.uglySide.call('ritual_ZNK11QTextLayout6lineAtEi', i)
     from . import QTextLine
-    return QTextLine._cuteOwning(address)
+    return QTextLine._cuteOf(address, self)
 
   @overload(int)
   def lineForTextPosition(self, pos: int) -> QTextLine:
@@ -663,7 +705,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK11QTextLayout19lineForTextPositionEi', pos,
     )
     from . import QTextLine
-    return QTextLine._cuteOwning(address)
+    return QTextLine._cuteOf(address, self)
 
   @overload(int)
   def isValidCursorPosition(self, pos: int) -> bool:
@@ -758,8 +800,16 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
 
     oldPos : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The last line has no width yet, or the text is empty and there is no
+      QGuiApplication. Qt would end the program.
     """
     #  int QTextLayout::leftCursorPosition(int oldPos) const
+    self._requireMovable()
     return self.uglySide.call(
         'ritual_ZNK11QTextLayout18leftCursorPositionEi', oldPos,
     )
@@ -777,8 +827,16 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
 
     oldPos : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The last line has no width yet, or the text is empty and there is no
+      QGuiApplication. Qt would end the program.
     """
     #  int QTextLayout::rightCursorPosition(int oldPos) const
+    self._requireMovable()
     return self.uglySide.call(
         'ritual_ZNK11QTextLayout19rightCursorPositionEi', oldPos,
     )
@@ -1110,6 +1168,110 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @classmethod
+  def _cuteOf(cls, address: int, block: QTextBlock) -> QTextLayout:
+    """
+    Gives the cute object standing for the layout of a text block. It is
+    found by the document, which notes the one made for each block, and never
+    by its address alone: Qt says nothing when it removes one. Written by
+    hand on 2026-12-17.
+
+    Parameters
+    ----------
+
+    address : int
+      What 'layout' of the block gave back.
+
+    block : QTextBlock
+      The block asked.
+
+    Returns
+    -------
+
+    QTextLayout
+      The cute object, which holds the document.
+    """
+    document, = block._getHolders()
+    noted = document.__layout_sides__
+    if noted is None:
+      noted = document.__layout_sides__ = weakref.WeakValueDictionary()
+    fragment = block.fragmentIndex()
+    cuteSide = noted.get(fragment, None)
+    if cuteSide is None or cuteSide.__ugly_side__.getAddress() != address:
+      cuteSide = cls._cuteInside(address, document)
+      cuteSide.__goes_with__ = (document,)
+      cuteSide.__block_place__ = fragment, block.blockNumber()
+      noted[fragment] = cuteSide
+    return cuteSide
+
+  def _getUglySide(self, **kwargs) -> Any:
+    """
+    Gives the Ugly, as 'TextPart._getUglySide', which every call and every
+    use as an argument asks for. The layout of a text block is looked for in
+    its document first. Written by hand on 2026-12-17.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt has removed the layout with its block, or the whole document.
+    """
+    ugly = super()._getUglySide(**kwargs)
+    if self.__block_place__ is not None:
+      fragment, number = self.__block_place__
+      document, = self.__goes_with__
+      found = ugly.call(
+          'ritual_cute_text_layout_find',
+          document.__ugly_side__.getAddress(), fragment, number,
+      )
+      if found < 0:
+        infoSpec = """Qt has removed this QTextLayout with its block of text:
+        the text of the document was changed."""
+        raise RuntimeError(' '.join(infoSpec.split()))
+      if found != number:
+        self.__block_place__ = fragment, found
+    return ugly
+
+  def _requireLaying(self) -> None:
+    """
+    Looks whether the layout has its text split, before the two functions of
+    Qt that read it without a look and would end the program. Written by hand
+    on 2026-12-17.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has not: 'beginLayout' was not called, or what it began is over.
+    """
+    if not self.engine().uglySide.call('ritual_cute_text_engine_state') & 1:
+      infoSpec = """The QTextLayout is not being laid out: call
+      'beginLayout()' first, and again after 'endLayout()' or a change of the
+      text."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+
+  def _requireMovable(self) -> None:
+    """
+    Looks whether Qt can say what is to the left and right in the text,
+    before the functions of Qt that would end the program where it cannot.
+    Written by hand on 2026-12-17.
+
+    Raises
+    ------
+
+    RuntimeError
+      The last line has no width yet; or the text is empty, so that the
+      keyboard is asked, and there is no QGuiApplication.
+    """
+    state = self.engine().uglySide.call('ritual_cute_text_engine_state')
+    if state & 2:
+      raise RuntimeError("The last line of the QTextLayout has no width "
+                         "yet: 'QTextLine.setLineWidth' gives it one.")
+    if state & 4:
+      raise RuntimeError("The text is empty, and there is no "
+                         "QGuiApplication to ask which way the keyboard "
+                         "writes.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1200,6 +1362,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
     """
+    self.__goes_with__ = b._getHolders()
     #  QTextLayout::QTextLayout(const QTextBlock &b)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock', self._valueOf(b),
@@ -1249,8 +1412,16 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QTextLayout::endLayout()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#endLayout
+
+    Raises
+    ------
+
+    RuntimeError
+      'beginLayout' was not called, or what it began is over, as after
+      'endLayout' or another text. Qt would end the program.
     """
     #  void QTextLayout::endLayout()
+    self._requireLaying()
     self.uglySide.call('ritual_ZN11QTextLayout9endLayoutEv')
 
   def clearLayout(self) -> None:
@@ -1273,11 +1444,19 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
 
     QTextLine
       A new cute QTextLine around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      'beginLayout' was not called, or what it began is over, as after
+      'endLayout' or another text. Qt would end the program.
     """
     #  QTextLine QTextLayout::createLine()
+    self._requireLaying()
     address = self.uglySide.call('ritual_ZN11QTextLayout10createLineEv')
     from . import QTextLine
-    return QTextLine._cuteOwning(address)
+    return QTextLine._cuteOf(address, self)
 
   @overload(QPainter, QPointF)
   @overload(NoneType, QPointF)

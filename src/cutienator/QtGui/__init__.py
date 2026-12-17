@@ -242,6 +242,7 @@ __all__ = (
     'QTextBlock',
     'QTextInlineObject',
     'QTextLayout',
+    'QTextEngine',
     'QTextObject',
     'QTextFrame',
     'QAbstractTextDocumentLayout',
@@ -574,6 +575,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_text_block import QTextBlock
   from ._q_text_inline_object import QTextInlineObject
   from ._q_text_layout import QTextLayout
+  from ._q_text_engine import QTextEngine
   from ._q_text_object import QTextObject
   from ._q_text_frame import QTextFrame
   from ._q_abstract_text_document_layout import QAbstractTextDocumentLayout
@@ -912,6 +914,7 @@ else:
       'QTextBlock': '_q_text_block',
       'QTextInlineObject': '_q_text_inline_object',
       'QTextLayout': '_q_text_layout',
+      'QTextEngine': '_q_text_engine',
       'QTextObject': '_q_text_object',
       'QTextFrame': '_q_text_frame',
       'QAbstractTextDocumentLayout': '_q_abstract_text_document_layout',

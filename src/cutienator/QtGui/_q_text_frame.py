@@ -7,6 +7,7 @@ QTextFrame binding of the Qt C++
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
 #  'iterator.__iter__', 'iterator.__next__', 'iterator.__doc__', '__iter__',
 #  '__reversed__', '__doc__', written by hand on 2026-12-12, and 'Iterator',
+#  written by hand on 2026-12-17, and 'begin', 'end', 'iterator.__init__',
 #  written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
@@ -20,6 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextObject
+from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator, List, Optional, Union
@@ -94,7 +96,7 @@ class QTextFrame(QTextObject):
 
   #  The classes Qt writes inside QTextFrame, each a class in here as in C++.
 
-  class iterator(CuteMixin, metaclass=MetaCute):
+  class iterator(TextPart, metaclass=MetaCute):
     """
     The cute side of Qt's QTextFrame::iterator: a plain Python object
     standing in front of one C++ QTextFrame::iterator.
@@ -415,6 +417,7 @@ class QTextFrame(QTextObject):
         Passed on as a value: Qt reads the C++ QTextFrame::iterator, which
         stays Python's own.
       """
+      self.__goes_with__ = other.__goes_with__
       #  QTextFrame::iterator::iterator(const QTextFrame::iterator &other)
       self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextFrame8iteratorC1ERKS0_',
@@ -675,7 +678,7 @@ class QTextFrame(QTextObject):
     """
     #  iterator QTextFrame::begin() const
     address = self.uglySide.call('ritual_ZNK10QTextFrame5beginEv')
-    return QTextFrame.iterator._cuteOwning(address)
+    return QTextFrame.iterator._cutePart(address, self.document(), self)
 
   def end(self) -> iterator:
     """
@@ -692,7 +695,7 @@ class QTextFrame(QTextObject):
     """
     #  iterator QTextFrame::end() const
     address = self.uglySide.call('ritual_ZNK10QTextFrame3endEv')
-    return QTextFrame.iterator._cuteOwning(address)
+    return QTextFrame.iterator._cutePart(address, self.document(), self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

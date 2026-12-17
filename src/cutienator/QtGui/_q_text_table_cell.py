@@ -4,7 +4,9 @@ QTextTableCell binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtexttable.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtexttable.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
+#  'begin', 'end', '__init__', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,9 +14,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import MetaCute, WAIT
 from ..occult import Rituals
 from . import QTextFrame
+from ._text_part import TextPart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QTextCharFormat, QTextCursor
@@ -25,7 +28,7 @@ else:
   QTextCharFormat = WAIT['QTextCharFormat']
 
 
-class QTextTableCell(CuteMixin, metaclass=MetaCute):
+class QTextTableCell(TextPart, metaclass=MetaCute):
   """
   The cute side of Qt's QTextTableCell: a plain Python object standing in
   front of one C++ QTextTableCell.
@@ -70,6 +73,9 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextTableCell back gives a copy the ritual made for
     Python, in a new cute QTextTableCell.
+  - It goes with its document, which it holds; see 'TextPart'. Where Qt
+    removes the table or the document, each use raises 'RuntimeError', and
+    nothing reaches C++. Written by hand on 2026-12-17.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,7 +243,7 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFrame::iterator QTextTableCell::begin() const
     address = self.uglySide.call('ritual_ZNK14QTextTableCell5beginEv')
-    return QTextFrame.iterator._cuteOwning(address)
+    return QTextFrame.iterator._cutePart(address, *self.__goes_with__)
 
   def end(self) -> QTextFrame.iterator:
     """
@@ -254,7 +260,7 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFrame::iterator QTextTableCell::end() const
     address = self.uglySide.call('ritual_ZNK14QTextTableCell3endEv')
-    return QTextFrame.iterator._cuteOwning(address)
+    return QTextFrame.iterator._cutePart(address, *self.__goes_with__)
 
   def tableCellFormatIndex(self) -> int:
     """
@@ -403,6 +409,7 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTextTableCell, which stays
       Python's own.
     """
+    self.__goes_with__ = o.__goes_with__
     #  QTextTableCell::QTextTableCell(const QTextTableCell &o)
     self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QTextTableCellC1ERKS_', self._valueOf(o),

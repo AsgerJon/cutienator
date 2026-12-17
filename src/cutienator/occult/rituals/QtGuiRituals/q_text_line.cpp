@@ -253,3 +253,16 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextLine() {
   return new QMetaType(QMetaType::fromType<QTextLine>());
 }
+
+//  Whether a line can be asked: 0 where it is there; 1 where it stands for
+//  no line ('isValid()' is false); 2 where its layout has no such line any
+//  more. Written by hand on 2026-12-17: Qt reads a line without a look.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_text_line_state(
+    const QTextLine *self,
+    const QTextLayout *layout) {
+  if (!self->isValid())
+    return 1;
+  const int number = self->lineNumber();
+  return number >= 0 && number < layout->lineCount() ? 0 : 2;
+}
