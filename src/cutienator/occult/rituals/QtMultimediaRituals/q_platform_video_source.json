@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QPlatformVideoSource; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_video_source_set_active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_video_source_is_active": ["bool", "address"],
+    "ritual_cute_platform_video_source_frame_format": ["address", "address"],
+    "ritual_cute_platform_video_source_ffmpeg_hw_pixel_format": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_video_source_error_string": ["text", "address"],
+    "ritual_cute_platform_video_source_has_error": ["bool", "address"],
+    "ritual_cute_platform_video_source_new_video_frame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_video_source_active_changed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_video_source_error_changed": [
+      "nothing", "address"
+    ]
+  }
+}

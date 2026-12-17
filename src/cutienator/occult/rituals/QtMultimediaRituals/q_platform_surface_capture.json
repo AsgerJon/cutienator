@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QPlatformSurfaceCapture; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_surface_capture_error": ["int", "address"],
+    "ritual_cute_platform_surface_capture_set_frame_rate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_surface_capture_frame_rate": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_surface_capture_set_ignore_cursor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_surface_capture_ignore_cursor": [
+      "bool", "address"
+    ],
+    "ritual_cute_platform_surface_capture_set_ignore_drop_shadow": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_surface_capture_ignore_drop_shadow": [
+      "bool", "address"
+    ],
+    "ritual_cute_platform_surface_capture_error_occurred": [
+      "nothing", "address", "int", "text"
+    ],
+    "ritual_cute_platform_surface_capture_takes_window": ["bool", "address"],
+    "ritual_cute_platform_surface_capture_screen": ["address", "address"],
+    "ritual_cute_platform_surface_capture_window": ["address", "address"],
+    "ritual_cute_platform_surface_capture_set_screen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_surface_capture_set_window": [
+      "nothing", "address", "address"
+    ]
+  }
+}

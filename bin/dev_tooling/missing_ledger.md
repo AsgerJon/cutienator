@@ -128,7 +128,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 128 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 6 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 135 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 5 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
@@ -147,7 +147,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 19:08 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 20:04 on
+2026-12-17
+seven classes behind a QMediaCaptureSession written under P95 with
+'QMediaCaptureSession.platformSession', no count changed; P174 and P175
+found and struck beside it; at about 19:08 on
 2026-12-17
 six classes of the maps of QtLocation written under P95 with
 'QGeoServiceProvider.mappingManager', no gap changed, P173 new; at about
@@ -1023,7 +1027,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   (written),
   QGraphicsEffectSource
   (written),
-  QTextEngine, QPlatformMediaCaptureSession, QPlatformMediaRecorder
+  QTextEngine, QPlatformMediaCaptureSession (written),
+  QPlatformMediaRecorder
   (written) and
   QPlatformVideoSink (written) of QtMultimedia, QQmlComponentAttached and
   QQmlWebChannelAttached (both written), QQuickCloseEvent (the argument of
@@ -1060,6 +1065,24 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   which neither of the two Qt installs does. A QPointF stands for Qt's
   private class QDoubleVector2D, as in the 'Map' of QML, and a tuple of three
   floats for QDoubleVector3D. 6 are left beside the deferred one.
+  Written 2026-12-17, at about 20:04: QPlatformMediaCaptureSession of
+  QtMultimedia, with 'QMediaCaptureSession.platformSession', and what it
+  hands out: QPlatformCamera, QPlatformSurfaceCapture,
+  QPlatformVideoFrameInput and QPlatformImageCapture, the
+  QPlatformVideoSource three of them are built on, eldritch, and
+  QImageEncoderSettings, which a program makes. 112 rituals. By them a
+  program has each picture of a camera or a screen as it comes
+  ('newVideoFrame'). Tried with Qt's plugin for FFmpeg on the screen of
+  'offscreen', and the session and a QCamera with that for GStreamer. Left
+  out: the setters of the session, Qt's own wiring, as the plugin went on
+  reading what was gone and ended the program; 'setAudioInput',
+  'setAudioBufferInput' and 'setAudioOutput', whose objects Qt hands to no
+  program, so QPlatformAudioInput, QPlatformAudioBufferInput and
+  QPlatformAudioOutput are not written; two signals that hand over a
+  'QPointer' and a 'std::optional', which the public classes send in plain
+  types. Refused, as 'QScreenCapture.screen' ended the program after it: a
+  window as the source behind a QScreenCapture. 5 are left beside the
+  deferred one.
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -1087,6 +1110,23 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P175. Found and struck 2026-12-17, by hand, older: a program that ended
+  while a QScreenCapture was running ended with a crash, 3 of 3 times on the
+  screen of 'offscreen' as Qt's 'grabwindow' takes it: Qt's thread went on
+  drawing while the program was taken down. What is started by 'start' or
+  'setActive' of a QScreenCapture or a QWindowCapture, or by 'setActive' of
+  what is behind them or behind a QCamera, is stopped as Python ends now
+  ('RunningCaptures'). Not cured: a 'ScreenCapture { active: true }' of QML,
+  which no function of Python starts, still ends the program so. Not tried: a
+  capture of a real screen, and a camera.
+- P174. Found and struck 2026-12-17, by hand, older:
+  'QCamera().exposureTime()' and 'setFocusDistance' ended the program on
+  Linux where the machine has no camera, 3 of 3 times, 2 of the 55 functions
+  of QCamera tried: Qt's plugin for FFmpeg reads the device without a look
+  whether it is open. The first gives -1 now, which is Qt's word for an
+  unknown time, and the second does nothing, where 'QCamera.error' tells of
+  an error. Not cured: 'camera.exposureTime' in a binding of QML, which asks
+  Qt without Python, still ends the program.
 - P173. Found 2026-12-17, open, older: 'QGeoServiceProvider("osm",
   {"osm.useragent": "me"})' is refused, as each value of a map of QVariant
   has to be a QVariant: '{"osm.useragent": QVariant("me")}' is taken. The
@@ -2470,6 +2510,14 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 20:04: what Qt has behind a QMediaCaptureSession, by hand: the
+  class files, ritual files and sigil files of QPlatformMediaCaptureSession,
+  QPlatformVideoSource, QPlatformCamera, QPlatformSurfaceCapture,
+  QPlatformVideoFrameInput, QPlatformImageCapture and QImageEncoderSettings,
+  and 'platformSession' of QMediaCaptureSession; P174 and P175. Summon of
+  QtMultimedia: OK, 112 new names, none lost. One new test file, 25 tests.
+  The suite: 265 of 265 test files pass (55 skip something), 14m26s; the five
+  example checks.
 - 2026-12-17, 19:08: the maps of QtLocation, by hand: the class files, ritual
   files and sigil files of QGeoMappingManager, QGeoMap, QGeoProjection,
   QGeoMapType, QGeoCameraCapabilities and QGeoCameraData, and

@@ -1,0 +1,29 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QImageEncoderSettings; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_image_encoder_settings_new": ["address"],
+    "ritual_cute_image_encoder_settings_copy": ["address", "address"],
+    "ritual_cute_image_encoder_settings_drop": ["nothing", "address"],
+    "ritual_cute_image_encoder_settings_equal": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_image_encoder_settings_format": ["int", "address"],
+    "ritual_cute_image_encoder_settings_set_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_image_encoder_settings_resolution": ["address", "address"],
+    "ritual_cute_image_encoder_settings_set_resolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_image_encoder_settings_quality": ["int", "address"],
+    "ritual_cute_image_encoder_settings_set_quality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_image_encoder_settings_set_resolution_of": [
+      "nothing", "address", "int", "int"
+    ]
+  }
+}

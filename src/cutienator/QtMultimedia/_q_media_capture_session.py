@@ -5,7 +5,8 @@ QMediaCaptureSession binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qmediacapturesession.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'platformSession', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,8 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QAudioBufferInput, QAudioInput, QAudioOutput, QCamera
-  from . import QImageCapture, QMediaRecorder, QScreenCapture
-  from . import QVideoFrameInput, QVideoSink, QWindowCapture
+  from . import QImageCapture, QMediaRecorder, QPlatformMediaCaptureSession
+  from . import QScreenCapture, QVideoFrameInput, QVideoSink, QWindowCapture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -66,6 +67,11 @@ class QMediaCaptureSession(QObject):
   'screenCaptureChanged', 'windowCaptureChanged', 'videoFrameInputChanged',
   'imageCaptureChanged', 'recorderChanged', 'videoOutputChanged',
   'audioOutputChanged'. It can be made from Python, in 1 way; see '__init__'.
+
+  Written by hand on 2026-12-17, beside those: 'platformSession', which gives
+  what Qt has behind the session, a QPlatformMediaCaptureSession, an eldritch
+  class. By it a program has each picture of a camera or a screen as it
+  comes.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -364,6 +370,30 @@ class QMediaCaptureSession(QObject):
     )
     from . import QAudioOutput
     return QAudioOutput._cuteAt(address)
+
+  def platformSession(self) -> Optional[QPlatformMediaCaptureSession]:
+    """
+    Calls Qt's 'QPlatformMediaCaptureSession
+    *QMediaCaptureSession::platformSession() const': what Qt has behind this
+    session. Written by hand on 2026-12-17: QPlatformMediaCaptureSession is
+    an eldritch class, which Qt hands out here.
+
+    Qt's own words: none. Qt declares the function in its public header and
+    marks it internal.
+
+    Returns
+    -------
+
+    Optional[QPlatformMediaCaptureSession]
+      The cute object standing for what Qt gave back, which goes with this
+      one. None where Qt found no plugin that records.
+    """
+    #  QPlatformMediaCaptureSession *QMediaCaptureSession::platformSession()
+    #      const
+    address = self.uglySide.call(
+        'ritual_cute_media_capture_session_platform')
+    from . import QPlatformMediaCaptureSession
+    return QPlatformMediaCaptureSession._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

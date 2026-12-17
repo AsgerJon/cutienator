@@ -544,3 +544,12 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QMediaCaptureSession() {
   return &QMediaCaptureSession::staticMetaObject;
 }
+
+//  Written by hand on 2026-12-17; see bin/dev_tooling/by_hand.txt.
+//  QPlatformMediaCaptureSession *QMediaCaptureSession::platformSession()
+//      const
+extern "C" Q_DECL_EXPORT
+QPlatformMediaCaptureSession *ritual_cute_media_capture_session_platform(
+    const QMediaCaptureSession *self) {
+  return self->platformSession();
+}

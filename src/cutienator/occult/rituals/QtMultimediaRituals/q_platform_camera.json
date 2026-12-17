@@ -1,0 +1,98 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QPlatformCamera; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_camera_set_camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_camera_set_camera_format": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_platform_camera_camera_format": ["address", "address"],
+    "ritual_cute_platform_camera_is_focus_mode_supported": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_focus_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_custom_focus_point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_camera_set_focus_distance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_camera_zoom_to": [
+      "nothing", "address", "float", "float"
+    ],
+    "ritual_cute_platform_camera_set_flash_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_is_flash_mode_supported": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_platform_camera_is_flash_ready": ["bool", "address"],
+    "ritual_cute_platform_camera_set_torch_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_is_torch_mode_supported": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_exposure_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_is_exposure_mode_supported": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_exposure_compensation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_camera_iso_sensitivity": ["int", "address"],
+    "ritual_cute_platform_camera_set_manual_iso_sensitivity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_manual_exposure_time": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_platform_camera_exposure_time": ["float", "address"],
+    "ritual_cute_platform_camera_is_white_balance_mode_supported": [
+      "bool", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_white_balance_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_set_color_temperature": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_camera_supported_features": ["int", "address"],
+    "ritual_cute_platform_camera_focus_mode": ["int", "address"],
+    "ritual_cute_platform_camera_focus_point": ["address", "address"],
+    "ritual_cute_platform_camera_min_zoom_factor": ["float", "address"],
+    "ritual_cute_platform_camera_max_zoom_factor": ["float", "address"],
+    "ritual_cute_platform_camera_zoom_factor": ["float", "address"],
+    "ritual_cute_platform_camera_custom_focus_point": ["address", "address"],
+    "ritual_cute_platform_camera_focus_distance": ["float", "address"],
+    "ritual_cute_platform_camera_flash_mode": ["int", "address"],
+    "ritual_cute_platform_camera_torch_mode": ["int", "address"],
+    "ritual_cute_platform_camera_exposure_mode": ["int", "address"],
+    "ritual_cute_platform_camera_exposure_compensation": [
+      "float", "address"
+    ],
+    "ritual_cute_platform_camera_manual_iso_sensitivity": ["int", "address"],
+    "ritual_cute_platform_camera_min_iso": ["int", "address"],
+    "ritual_cute_platform_camera_max_iso": ["int", "address"],
+    "ritual_cute_platform_camera_manual_exposure_time": ["float", "address"],
+    "ritual_cute_platform_camera_min_exposure_time": ["float", "address"],
+    "ritual_cute_platform_camera_max_exposure_time": ["float", "address"],
+    "ritual_cute_platform_camera_white_balance_mode": ["int", "address"],
+    "ritual_cute_platform_camera_color_temperature": ["int", "address"],
+    "ritual_cute_platform_camera_error": ["int", "address"],
+    "ritual_cute_platform_camera_color_temperature_for_white_balance": [
+      "int", "int"
+    ],
+    "ritual_cute_platform_camera_error_occurred": [
+      "nothing", "address", "int", "text"
+    ]
+  }
+}

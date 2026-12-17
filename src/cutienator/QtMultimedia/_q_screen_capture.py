@@ -4,7 +4,9 @@ QScreenCapture binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qscreencapture.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qscreencapture.h, Qt 6.12.0. Changes made here are lost, save
+#  'setActive', 'start', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -359,10 +361,14 @@ class QScreenCapture(QObject):
     ----------
 
     active : bool
-      Passed on as it is.
+      Passed on as it is. One that is active still as Python ends is
+      stopped then.
     """
     #  void QScreenCapture::setActive(bool active)
     self.uglySide.call('ritual_ZN14QScreenCapture9setActiveEb', active)
+    if active:
+      from ._running_captures import RunningCaptures
+      RunningCaptures.note(self, QScreenCapture.stop)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,9 +430,13 @@ class QScreenCapture(QObject):
     Calls Qt's 'void QScreenCapture::start()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qscreencapture.html#start
+
+    One that is active still as Python ends is stopped then.
     """
     #  void QScreenCapture::start()
     self.uglySide.call('ritual_ZN14QScreenCapture5startEv')
+    from ._running_captures import RunningCaptures
+    RunningCaptures.note(self, QScreenCapture.stop)
 
   def stop(self) -> None:
     """

@@ -1,0 +1,51 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QPlatformImageCapture; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_image_capture_is_ready_for_capture": [
+      "bool", "address"
+    ],
+    "ritual_cute_platform_image_capture_capture": ["int", "address", "text"],
+    "ritual_cute_platform_image_capture_capture_to_buffer": [
+      "int", "address"
+    ],
+    "ritual_cute_platform_image_capture_image_settings": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_image_capture_set_image_settings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_image_capture_set_meta_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_platform_image_capture_meta_data": ["address", "address"],
+    "ritual_cute_platform_image_capture_image_capture": [
+      "address", "address"
+    ],
+    "ritual_cute_platform_image_capture_msg_camera_not_ready": ["text"],
+    "ritual_cute_platform_image_capture_msg_image_capture_not_set": ["text"],
+    "ritual_cute_platform_image_capture_ready_for_capture_changed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_platform_image_capture_image_exposed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_platform_image_capture_image_captured": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_platform_image_capture_image_metadata_available": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_platform_image_capture_image_available": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_platform_image_capture_image_saved": [
+      "nothing", "address", "int", "text"
+    ],
+    "ritual_cute_platform_image_capture_error": [
+      "nothing", "address", "int", "int", "text"
+    ]
+  }
+}

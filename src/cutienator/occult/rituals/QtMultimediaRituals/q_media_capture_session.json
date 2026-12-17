@@ -117,6 +117,7 @@
     "ritual_take_QMediaCaptureSession": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QMediaCaptureSession": ["address"]
+    "ritual_method_list_QMediaCaptureSession": ["address"],
+    "ritual_cute_media_capture_session_platform": ["address", "address"]
   }
 }

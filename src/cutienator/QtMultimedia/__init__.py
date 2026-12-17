@@ -47,6 +47,13 @@ __all__ = (
     'QMediaRecorder',
     'QMediaEncoderSettings',
     'QPlatformMediaRecorder',
+    'QPlatformVideoSource',
+    'QPlatformCamera',
+    'QPlatformSurfaceCapture',
+    'QPlatformVideoFrameInput',
+    'QImageEncoderSettings',
+    'QPlatformImageCapture',
+    'QPlatformMediaCaptureSession',
     'QScreenCapture',
     'QVideoFrameInput',
     'QWindowCapture',
@@ -90,6 +97,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_media_recorder import QMediaRecorder
   from ._q_media_encoder_settings import QMediaEncoderSettings
   from ._q_platform_media_recorder import QPlatformMediaRecorder
+  from ._q_platform_video_source import QPlatformVideoSource
+  from ._q_platform_camera import QPlatformCamera
+  from ._q_platform_surface_capture import QPlatformSurfaceCapture
+  from ._q_platform_video_frame_input import QPlatformVideoFrameInput
+  from ._q_image_encoder_settings import QImageEncoderSettings
+  from ._q_platform_image_capture import QPlatformImageCapture
+  from ._q_platform_media_capture_session import QPlatformMediaCaptureSession
   from ._q_screen_capture import QScreenCapture
   from ._q_video_frame_input import QVideoFrameInput
   from ._q_window_capture import QWindowCapture
@@ -135,6 +149,13 @@ else:
       'QMediaRecorder': '_q_media_recorder',
       'QMediaEncoderSettings': '_q_media_encoder_settings',
       'QPlatformMediaRecorder': '_q_platform_media_recorder',
+      'QPlatformVideoSource': '_q_platform_video_source',
+      'QPlatformCamera': '_q_platform_camera',
+      'QPlatformSurfaceCapture': '_q_platform_surface_capture',
+      'QPlatformVideoFrameInput': '_q_platform_video_frame_input',
+      'QImageEncoderSettings': '_q_image_encoder_settings',
+      'QPlatformImageCapture': '_q_platform_image_capture',
+      'QPlatformMediaCaptureSession': '_q_platform_media_capture_session',
       'QScreenCapture': '_q_screen_capture',
       'QVideoFrameInput': '_q_video_frame_input',
       'QWindowCapture': '_q_window_capture',

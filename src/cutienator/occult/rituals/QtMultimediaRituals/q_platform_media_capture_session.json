@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17: the sigils of the rituals of",
+    "QPlatformMediaCaptureSession; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_platform_session_capture_session": ["address", "address"],
+    "ritual_cute_platform_session_camera": ["address", "address"],
+    "ritual_cute_platform_session_screen_capture": ["address", "address"],
+    "ritual_cute_platform_session_window_capture": ["address", "address"],
+    "ritual_cute_platform_session_video_frame_input": ["address", "address"],
+    "ritual_cute_platform_session_image_capture": ["address", "address"],
+    "ritual_cute_platform_session_media_recorder": ["address", "address"],
+    "ritual_cute_platform_session_camera_changed": ["nothing", "address"],
+    "ritual_cute_platform_session_screen_capture_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_session_window_capture_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_session_video_frame_input_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_session_image_capture_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_platform_session_encoder_changed": ["nothing", "address"],
+    "ritual_cute_platform_session_active_video_sources": [
+      "int", "address", "address", "int"
+    ]
+  }
+}

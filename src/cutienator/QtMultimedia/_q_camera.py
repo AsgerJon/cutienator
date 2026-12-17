@@ -4,7 +4,9 @@ QCamera binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qcamera.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qcamera.h, Qt 6.12.0. Changes made here are lost, save
+#  'exposureTime', 'setFocusDistance', written by hand on 2026-12-17 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -684,8 +686,18 @@ class QCamera(QObject):
     Calls Qt's 'float QCamera::exposureTime() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcamera.html#exposureTime
+
+    Returns
+    -------
+
+    float
+      In seconds, and -1 where that is not known. So it is where 'error'
+      tells of one, as with no camera on the machine: on Linux Qt reads the
+      device without a look whether it is open, and that ended the program.
     """
     #  float QCamera::exposureTime() const
+    if self.error() is not QCamera.Error.NoError:
+      return -1.0
     return self.uglySide.call('ritual_ZNK7QCamera12exposureTimeEv')
 
   def manualExposureTime(self) -> float:
@@ -877,9 +889,13 @@ class QCamera(QObject):
     ----------
 
     d : float
-      Passed on as it is.
+      Passed on as it is: 0 for near, 1 for far. Ignored where 'error' tells
+      of one, as with no camera on the machine: on Linux Qt writes to the
+      device without a look whether it is open, and that ended the program.
     """
     #  void QCamera::setFocusDistance(float d)
+    if self.error() is not QCamera.Error.NoError:
+      return
     self.uglySide.call('ritual_ZN7QCamera16setFocusDistanceEf', d)
 
   @overload(float)
