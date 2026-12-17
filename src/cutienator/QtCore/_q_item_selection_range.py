@@ -592,3 +592,15 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QItemSelectionRange4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QList<QItemSelectionRange>', by hand: 'QList[QItemSelectionRange]'
+#  gives it, and QItemSelection is built on it.
+QList.createSpecialization(
+    QItemSelectionRange, 'value',
+    make='ritual_list_make_QItemSelectionRange',
+    add='ritual_list_add_QItemSelectionRange',
+    size='ritual_list_size_QItemSelectionRange',
+    at='ritual_list_at_QItemSelectionRange',
+    drop='ritual_list_drop_QItemSelectionRange',
+)

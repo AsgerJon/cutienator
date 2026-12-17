@@ -298,6 +298,15 @@ QMetaSequence *ritual_qset_meta_sequence_QAbstractOpenGLFunctions_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QAbstractOpenGLFunctions *>>());
 }
 
+//  the QMetaAssociation of QSet<QAbstractOpenGLFunctions *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *
+ritual_qset_meta_association_QAbstractOpenGLFunctions_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QAbstractOpenGLFunctions *>>());
+}
+
 //  the QMetaType of QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions
 //      *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

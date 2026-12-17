@@ -735,6 +735,14 @@ QMetaSequence *ritual_qset_meta_sequence_QQuick3DObject_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQuick3DObject *>>());
 }
 
+//  the QMetaAssociation of QSet<QQuick3DObject *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QQuick3DObject_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QQuick3DObject *>>());
+}
+
 //  the QMetaType of QHash<QSSGRenderGraphObject *, QQuick3DObject *>, as
 //      QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

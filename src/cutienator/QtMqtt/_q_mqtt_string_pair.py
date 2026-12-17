@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QMqttStringPair(CuteMixin, metaclass=MetaCute):
@@ -311,3 +312,15 @@ class QMqttStringPair(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QMqttStringPair>', by hand: 'QList[QMqttStringPair]'
+#  gives it, and QMqttUserProperties is built on it.
+QList.createSpecialization(
+    QMqttStringPair, 'value',
+    make='ritual_list_make_QMqttStringPair',
+    add='ritual_list_add_QMqttStringPair',
+    size='ritual_list_size_QMqttStringPair',
+    at='ritual_list_at_QMqttStringPair',
+    drop='ritual_list_drop_QMqttStringPair',
+)

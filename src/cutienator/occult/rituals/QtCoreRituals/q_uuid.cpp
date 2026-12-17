@@ -388,3 +388,11 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_QUuid() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QUuid>>());
 }
+
+//  the QMetaAssociation of QSet<QUuid>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QUuid() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QUuid>>());
+}

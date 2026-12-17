@@ -414,6 +414,22 @@ ritual_cute_alternative_names_make() {
   return new QMultiMap<QSsl::AlternativeNameEntryType, QString>();
 }
 
+//  the QMetaType of QMultiMap<QSsl::AlternativeNameEntryType, QString>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_alternative_names_meta_type() {
+  return new QMetaType(QMetaType::fromType<
+      QMultiMap<QSsl::AlternativeNameEntryType, QString>>());
+}
+
+//  the QMetaAssociation of QMultiMap<QSsl::AlternativeNameEntryType,
+//      QString>, as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_cute_alternative_names_meta_association() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<
+      QMultiMap<QSsl::AlternativeNameEntryType, QString>>());
+}
+
 //  QMultiMap<QSsl::AlternativeNameEntryType, QString>: insert(const Key
 //      &key, const T &value)
 extern "C" Q_DECL_EXPORT

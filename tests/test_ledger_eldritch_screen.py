@@ -216,8 +216,11 @@ class TestLedgerEldritchScreen(BaseTest):
           written += re.findall(r'(ritual_cute_\w+)\(', file.read())
         with open(os.path.join(folder, '%s.json' % stem)) as file:
           sigils += json.load(file)['sigils']
-      self.assertEqual(len(written), count)
       self.assertEqual(written, sigils)
+      #  Those of a list for Qt's meta-type system are found by the name
+      #  of the one making it; see 'CuteContainer.getMetaRitual'.
+      written = [each for each in written if '_list_meta_' not in each]
+      self.assertEqual(len(written), count)
       self.assertEqual(sorted(set(named)), sorted(written))
     with open(os.path.join(folder, 'q_screen.cpp')) as file:
       self.assertEqual(file.read().count('ritual_cute_screen_handle('), 1)

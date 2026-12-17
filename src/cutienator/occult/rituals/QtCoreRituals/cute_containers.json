@@ -1,0 +1,23 @@
+{
+  "about": [
+    "Written by hand: what every list, set and map of Qt does by its",
+    "QMetaSequence or QMetaAssociation. See cute_containers.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_sequence_insert": [
+      "nothing", "address", "address", "long long", "address"
+    ],
+    "ritual_cute_sequence_erase": [
+      "nothing", "address", "address", "long long", "long long"
+    ],
+    "ritual_cute_association_next": [
+      "nothing", "address", "address", "bool", "address"
+    ],
+    "ritual_cute_association_next_copy": [
+      "address", "address", "address", "bool"
+    ],
+    "ritual_cute_association_next_text": [
+      "text", "address", "address", "bool"
+    ]
+  }
+}

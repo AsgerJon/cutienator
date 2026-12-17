@@ -8,6 +8,8 @@
 //  for a class of that folder.
 #include <QtGui/rhi/qshader.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderKey::QShaderKey()
 extern "C" Q_DECL_EXPORT
@@ -99,6 +101,21 @@ bool ritual_cute_shader_key_less(
 extern "C" Q_DECL_EXPORT
 QList<QShaderKey> *ritual_cute_shader_key_list_make() {
   return new QList<QShaderKey>();
+}
+
+//  the QMetaType of QList<QShaderKey>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_key_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QShaderKey>>());
+}
+
+//  the QMetaSequence of QList<QShaderKey>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_key_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QShaderKey>>());
 }
 
 //  void QList<QShaderKey>::append(const QShaderKey &value)

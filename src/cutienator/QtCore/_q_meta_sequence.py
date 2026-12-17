@@ -6,8 +6,8 @@ QMetaSequence binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromContainer', written by hand on 2026-12-06, and '__eq__', '__ne__',
-#  written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-17, and 'fromContainer', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from ..cute import WAIT
+from ..cute import CuteContainer
 
 from ..occult import Rituals
 from . import QMetaContainer
@@ -933,7 +934,8 @@ class QMetaSequence(QMetaContainer):
     Gives what Qt's meta-type system knows of a specialization as a
     sequence, as Qt's template 'QMetaSequence
     QMetaSequence::fromContainer<C>()': 'fromContainer<QList<QUrl>>()' is
-    'fromContainer(QList[QUrl])'. Written by hand: a template is no
+    'fromContainer(QList[QUrl])'. A set is a sequence as well:
+    'fromContainer(QSet[QUrl])'. Written by hand: a template is no
     single function the generator can call; it stands on the ritual of
     the specialization ('ritual_list_meta_sequence_QUrl'), which the
     compiler fills in as in C++; see MetaTypeExpert.
@@ -959,10 +961,12 @@ class QMetaSequence(QMetaContainer):
     TypeError
       'kind' is no specialization of a sequence.
     """
-    rituals = getattr(kind, '__list_rituals__', None)
+    rituals = getattr(kind, '__list_rituals__', None) or getattr(
+        kind, '__set_rituals__', None)
     if not rituals:
       infoSpec = """'%s' is no specialization of a sequence of Qt."""
       raise TypeError(' '.join((infoSpec % kind.__name__).split()))
-    ritualName = rituals['make'].replace('_make_', '_meta_sequence_', 1)
+    ritualName = CuteContainer.getMetaRitual(
+        rituals['make'], 'meta_sequence')
     address = Rituals.callFrom(kind._getPartName(), ritualName)
     return QMetaSequence._cuteOwning(address)

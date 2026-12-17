@@ -1254,6 +1254,14 @@ QMetaSequence *ritual_qset_meta_sequence_QObject_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QObject *>>());
 }
 
+//  the QMetaAssociation of QSet<QObject *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QObject_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QObject *>>());
+}
+
 //  the QMetaType of QHash<QObject *, bool>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_map_meta_type_QHash_QObject_ptr_bool() {

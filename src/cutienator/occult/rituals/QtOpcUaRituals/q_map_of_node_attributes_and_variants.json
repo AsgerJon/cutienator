@@ -6,6 +6,8 @@
   ],
   "sigils": {
     "ritual_cute_attribute_map_make": ["address"],
+    "ritual_cute_attribute_map_meta_type": ["address"],
+    "ritual_cute_attribute_map_meta_association": ["address"],
     "ritual_cute_attribute_map_put": [
       "nothing", "address", "int", "address"
     ],

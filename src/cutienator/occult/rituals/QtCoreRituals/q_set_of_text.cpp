@@ -57,3 +57,11 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_QString() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QString>>());
 }
+
+//  the QMetaAssociation of QSet<QString>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QString() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QString>>());
+}

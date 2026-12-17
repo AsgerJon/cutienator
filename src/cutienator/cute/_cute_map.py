@@ -12,14 +12,14 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from . import BytesLike, CuteMixin, CuteNumber, CuteSpace, MetaCute
-from . import ShortNameMeta
+from . import BytesLike, CuteContainer, CuteMixin, CuteNumber, CuteSpace
+from . import MetaCute, ShortNameMeta
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Iterator, List, Optional, Tuple
+  from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
 
 
-class CuteMap(CuteMixin, metaclass=MetaCute):
+class CuteMap(CuteContainer):
   """
   The maps of Qt: QMap, QHash, QMultiMap and QMultiHash, each standing
   for a value at each of its keys, or, in a QMultiMap and a QMultiHash,
@@ -32,6 +32,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     len(roles), roles[1], 1 in roles
     for key in roles: ...
     roles.insert(2, QVariant('b'))
+    roles[3] = QVariant('c')
+    del roles[1]
+    roles.take(2), roles.remove(3), roles.key(QVariant('c'))
 
   You never use this class by name. It holds what 'QMap' and 'QHash'
   share, which in Qt are two classes with nothing in common but their
@@ -78,15 +81,26 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     its specialization. It reads as a dict of Python reads: 'len', '[key]',
     'in' and 'for', which goes through the keys. It is a copy, which Python
     owns: changing it changes nothing in Qt.
-  - '[key]' raises 'KeyError' for a key the map does not have. Qt's
-    own 'value(key)' gives a value made from nothing for such a key,
-    and so does 'value' here.
+  - '[key]' and 'del' raise 'KeyError' for a key the map does not have.
+    Qt's own 'value(key)' gives a value made from nothing for such a key,
+    and so do 'value' and 'take' here.
+  - A map is made of a dict, of pairs, or of another map, which is copied
+    so. Going through a map reads every key first, so a program may change
+    the map meanwhile.
+  - An object held by its address and taken out of a map is not removed.
   - A map never waits for the class of its keys or values. 'QMap[int,
     QVariant]' is the class of that specialization from the line that names
     it, also where QVariant is still the placeholder 'WAIT' gives, and
     brings the file of QVariant in itself the first time it needs it. So
     an empty dict goes through a function that takes such a map whether
     or not the program ever made a QVariant.
+
+  What is left out, and why
+  -------------------------
+
+  Qt's functions that help C++ alone: those giving iterators ('begin',
+  'find', 'lowerBound', 'asKeyValueRange'), memory ('reserve', 'squeeze') and
+  a map of C++'s own library ('toStdMap').
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,10 +432,6 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     except (TypeError, OverflowError):
       return NotImplemented
 
-  def __len__(self) -> int:
-    """Gives how many keys the map has."""
-    return self.size()
-
   def __contains__(self, key: Any) -> bool:
     """Says whether the map has a key. What is no key of the specialization,
     a number its type of key cannot hold among them, is in no map of
@@ -444,6 +454,26 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     if key not in self:
       raise KeyError(key)
     return self.value(key)
+
+  def __setitem__(self, key: Any, value: Any) -> None:
+    """Puts a value at a key, in the place of the one '[key]' gives where
+    there is one, as Qt's 'T &operator[](const Key &key)' lets C++ do.
+    Refuses what 'insert' refuses."""
+    self.insert(key, value)
+
+  def __delitem__(self, key: Any) -> None:
+    """
+    Takes a key out, with every value at it.
+
+    Raises
+    ------
+
+    KeyError
+      The map has no such key.
+    """
+    if key not in self:
+      raise KeyError(key)
+    self._removeKey(key)
 
   def __iter__(self) -> Iterator:
     """Gives the keys, in the order Qt keeps them."""
@@ -654,14 +684,16 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """
     self._makeOf([*pairs.items()])
 
+  @overload(object)
   @overload(list)
   @overload(tuple)
   def __init__(self, pairs: Any) -> None:
     """
-    Makes a map of a list or tuple of pairs, each a key and its value,
-    in that order, for a key a dict of Python cannot hold, as a
-    QByteArray, and for the values a QMultiMap or a QMultiHash holds at
-    one key:
+    Makes a map of a list or tuple of pairs, or of anything else Python goes
+    through that gives pairs, each a key and its value, in that order, for a
+    key a dict of Python cannot hold, as a QByteArray, and for the values a
+    QMultiMap or a QMultiHash holds at one key. Another map of Qt is copied
+    so.
 
       QHash[QByteArray, QByteArray]([(QByteArray(b'k'), QByteArray(b'v'))])
 
@@ -678,6 +710,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     OverflowError
       A whole number does not fit in its type of C++.
     """
+    if isinstance(pairs, CuteMap):
+      return self._makeOf(pairs._itemsToPut())
+    pairs = self._elementsOf(pairs)
     for pair in pairs:
       if not isinstance(pair, (list, tuple)) or len(pair) != 2:
         infoSpec = """A map is made of pairs, each a key and its value,
@@ -688,7 +723,13 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   def _copyToKeep(self) -> Any:
     """Gives a map of the specialization made of the keys and values of
     this one; see 'CuteMixin._copyToKeep'."""
-    return type(self)([*self.items()])
+    return type(self)(self._itemsToPut())
+
+  def _itemsToPut(self) -> List[Tuple[Any, Any]]:
+    """Gives each key with its value in the order in which they are put into
+    another map for it to hold them as this one does: where a key has more
+    than one, the last put in comes first."""
+    return self.items() if self._holdsOnce() else self.items()[::-1]
 
   def _makeOf(self, pairs: list) -> None:
     """
@@ -802,27 +843,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     if crossing == 'value':
       return CuteMixin._valueOf(given)
     if crossing == 'address':
-      if not kept:
-        return given.uglySide.getAddress()
-      return CuteMixin._addressOf(given)
+      return self._partOf(given, wanted, kept)
     if crossing == 'enum':
       return given.value
-    return given
-
-  def _takeSide(self, side: str, given: Any) -> Any:
-    """Turns what a ritual of the map gives for a key or a value, as
-    'side' says, into it: a new cute object around a copy, the cute
-    object standing for an address, the member of an enum, or the text
-    or number as it is."""
-    kind = self._getMadeSpecialization()
-    wanted = getattr(kind, '__%s_class__' % side)
-    crossing = getattr(kind, '__%s_crossing__' % side)
-    if crossing == 'value':
-      return wanted._cuteOwning(given)
-    if crossing == 'address':
-      return wanted._cuteAt(given)
-    if crossing == 'enum':
-      return wanted(given)
     return given
 
   def _handKey(self, key: Any, kept: bool = True) -> Any:
@@ -836,13 +859,62 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     return self._handSide('value', value)
 
   def _takeValue(self, given: Any) -> Any:
-    """Gives the value a ritual of the map gave; see '_takeSide'."""
-    return self._takeSide('value', given)
+    """Gives the value a ritual of the map gave; see
+    'CuteContainer._takeOf'."""
+    return self._takeOf('value', given)
 
   def _call(self, role: str, *args: Any) -> Any:
     """Runs one ritual of the map on the C++ map."""
     ritual = self._getMadeSpecialization().__map_rituals__[role]
     return self.uglySide.call(ritual, *args)
+
+  def _removeKey(self, key: Any) -> int:
+    """Calls Qt's 'remove(const Key &key)', and gives how many values stood
+    at the key. The key stays whose it is, as Qt keeps nothing of it."""
+    key = self._fitSide('key', key)
+    cell, kept = self._cellOf('key', self._handKey(key, kept=False))
+    before = self.size()
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZNK16QMetaAssociation9removeKeyEPvPKv',
+        self._findMeta(), self.uglySide.getAddress(), cell)
+    return before - self.size()
+
+  def _blankOf(self, side: str) -> Any:
+    """Gives a key or a value made from nothing, as C++ makes one: 0, an
+    empty text, a 'QUrl()', or None for an object held by its address."""
+    kind = self._getMadeSpecialization()
+    crossing = getattr(kind, '__%s_crossing__' % side)
+    if crossing == 'address':
+      return None
+    wanted = getattr(kind, '__%s_class__' % side)
+    return wanted(0) if crossing == 'enum' else wanted()
+
+  def _everyOf(self, side: str) -> List[Any]:
+    """Gives every key or every value, as 'side' says, in the order Qt keeps
+    them: from each to the next, or, for a map C++ has no QMetaAssociation
+    of, as 'QMap[int, QEventPoint]', each counted from the first."""
+    try:
+      self._findMeta()
+    except NotImplementedError:
+      return [self._takeOf(side, self._call(side, place))
+              for place in range(self.size())]
+    return self._walk(side)
+
+  def _endOf(self, side: str, last: bool) -> Any:
+    """
+    Gives the first or the last key or value of a map in the order of its
+    keys.
+
+    Raises
+    ------
+
+    KeyError
+      The map is empty.
+    """
+    size = self.size()
+    if not size:
+      raise KeyError("This '%s' is empty." % type(self).__name__)
+    return self._takeOf(side, self._call(side, size - 1 if last else 0))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -864,6 +936,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """Calls Qt's 'size() const': how many keys the map has."""
     return self._call('size')
 
+  @overload(object)
   def contains(self, key: Any) -> bool:
     """
     Calls Qt's 'contains(const Key &key) const'. A key crossing by its
@@ -881,6 +954,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     key = self._fitSide('key', key)
     return self._call('has', self._handKey(key, kept=False))
 
+  @overload(object)
   def value(self, key: Any) -> Any:
     """
     Calls Qt's 'value(const Key &key) const'. For a key the map does
@@ -901,6 +975,14 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     given = self._call('get', self._handKey(key, kept=False))
     return self._takeValue(given)
 
+  @overload(object, object)
+  def value(self, key: Any, defaultValue: Any) -> Any:
+    """Gives the value at a key, as Qt's 'T value(const Key &key, const T
+    &defaultValue) const', and 'defaultValue' as it is for a key the map does
+    not have. Refuses a key as the form above."""
+    return self.value(key) if self.contains(key) else defaultValue
+
+  @overload(object, object)
   def insert(self, key: Any, value: Any) -> None:
     """
     Calls Qt's 'insert(const Key &key, const T &value)': puts a value
@@ -921,21 +1003,85 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     value = self._fitSide('value', value)
     self._call('put', self._handKey(key), self._handValue(value))
 
+  @overload(object)
+  def insert(self, pairs: Any) -> None:
+    """Puts every key and value of another map, of a dict or of a list of
+    pairs in, as Qt's 'void insert(const QMap<Key, T> &map)'. Refuses what
+    the form above refuses, before one is put in."""
+    given = self._getSpecialization()(pairs)
+    for key, value in given._itemsToPut():
+      self.insert(key, value)
+
+  @overload(object)
+  def remove(self, key: Any) -> int:
+    """Takes a key out, with every value at it, and gives how many there
+    were, as Qt's 'size_type remove(const Key &key)'. TypeError and
+    OverflowError for a key the map cannot hold."""
+    return self._removeKey(key)
+
+  def removeIf(self, pred: Callable) -> int:
+    """Takes out every key and value for which a function gives true, and
+    gives how many there were, as Qt's 'template <typename Predicate>
+    size_type removeIf(Predicate pred)'. The function is called once with
+    each key and its value, before the first is taken out."""
+    gone = [key for key, value in self.items() if pred(key, value)]
+    return sum(self._removeKey(key) for key in gone)
+
+  def take(self, key: Any) -> Any:
+    """Takes a key out and gives the value that stood at it, as Qt's 'T
+    take(const Key &key)': for a key the map does not have one made from
+    nothing, as 'value' does."""
+    given = self.value(key)
+    self._removeKey(key)
+    return given
+
+  @overload()
   def keys(self) -> List[Any]:
     """Gives the keys as a list of Python, in the order Qt keeps
     them."""
-    return [
-        self._takeSide('key', self._call('key', place))
-        for place in range(self.size())
-    ]
+    return self._everyOf('key')
 
+  @overload(object)
+  def keys(self, value: Any) -> List[Any]:
+    """Gives the keys at which a value stands, as Qt's 'QList<Key> keys(const
+    T &value) const'. Values are compared by '==' as Python has it."""
+    value = self._fitSide('value', value)
+    return [key for key, held in self.items() if held == value]
+
+  @overload(object)
+  def key(self, value: Any) -> Any:
+    """Gives the first key at which a value stands, as Qt's 'Key key(const T
+    &value) const': one made from nothing, as 0 or an empty text, where it
+    stands at none."""
+    for key in self.keys(value):
+      return key
+    return self._blankOf('key')
+
+  @overload(object, object)
+  def key(self, value: Any, defaultKey: Any) -> Any:
+    """Gives the first key at which a value stands, as Qt's 'Key key(const T
+    &value, const Key &defaultKey) const', and 'defaultKey' as it is where it
+    stands at none."""
+    for key in self.keys(value):
+      return key
+    return defaultKey
+
+  @overload()
   def values(self) -> List[Any]:
     """Gives the values as a list of Python, in the order of 'keys'."""
-    return [
-        self._takeValue(self._call('value', place))
-        for place in range(self.size())
-    ]
+    return self._everyOf('value')
 
   def items(self) -> List[Tuple[Any, Any]]:
     """Gives each key with its value, in the order of 'keys'."""
     return [*zip(self.keys(), self.values())]
+
+  @overload()
+  def count(self) -> int:
+    """Gives what 'size' gives, as Qt's 'size_type count() const'."""
+    return self.size()
+
+  @overload(object)
+  def count(self, key: Any) -> int:
+    """Gives how many values stand at a key, as Qt's 'size_type count(const
+    Key &key) const'."""
+    return 1 if self.contains(key) else 0

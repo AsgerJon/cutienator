@@ -113,5 +113,57 @@ QMetaType *ritual_meta_type_QXmlStreamAttribute() {
   return new QMetaType(QMetaType::fromType<QXmlStreamAttribute>());
 }
 
+//  QList<QXmlStreamAttribute>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QXmlStreamAttribute> *ritual_list_make_QXmlStreamAttribute() {
+  return new QList<QXmlStreamAttribute>();
+}
+
+//  void QList<QXmlStreamAttribute>::append(const QXmlStreamAttribute &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QXmlStreamAttribute(
+    QList<QXmlStreamAttribute> *self,
+    const QXmlStreamAttribute *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QXmlStreamAttribute>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QXmlStreamAttribute(
+    const QList<QXmlStreamAttribute> *self) {
+  return self->size();
+}
+
+//  const QXmlStreamAttribute &QList<QXmlStreamAttribute>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QXmlStreamAttribute *ritual_list_at_QXmlStreamAttribute(
+    const QList<QXmlStreamAttribute> *self,
+    long long index) {
+  return new QXmlStreamAttribute(self->at(index));
+}
+
+//  QList<QXmlStreamAttribute>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QXmlStreamAttribute(QList<QXmlStreamAttribute> *self) {
+  delete self;
+}
+
+//  the QMetaType of QList<QXmlStreamAttribute>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QXmlStreamAttribute() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QXmlStreamAttribute>>());
+}
+
+//  the QMetaSequence of QList<QXmlStreamAttribute>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QXmlStreamAttribute() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QXmlStreamAttribute>>());
+}
+
 #endif  // QT_CONFIG(xmlstream)
 #endif  // QT_CONFIG(xmlstream)

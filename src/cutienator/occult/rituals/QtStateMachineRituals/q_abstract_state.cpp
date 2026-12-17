@@ -496,6 +496,14 @@ QMetaSequence *ritual_qset_meta_sequence_QAbstractState_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QAbstractState *>>());
 }
 
+//  the QMetaAssociation of QSet<QAbstractState *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QAbstractState_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QAbstractState *>>());
+}
+
 //  a QBindable<bool> a ritual of QAbstractState gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QAbstractState__QBindable_bool(QBindable<bool> *self) {

@@ -4,9 +4,10 @@ QPolygon binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpolygon.h, Qt 6.12.0. Changes made here are lost, save '__eq__',
-#  written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtGui/qpolygon.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
+#  '__empty_ritual__', written by hand on 2026-12-17, and 'point',
+#  'setPoint', 'putPoints', 'setPoints', '__init__', '_checkNumbers', written
+#  by hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -15,12 +16,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Tuple
+  from typing import Tuple
 
   from ..QtCore import QPoint, QRect
   from . import QPolygonF
@@ -32,7 +33,7 @@ else:
   QRect = WAIT['QRect']
 
 
-class QPolygon(CuteMixin, metaclass=MetaCute):
+class QPolygon(QList[QPoint]):
   """
   The cute side of Qt's QPolygon: a plain Python object standing in front of
   one C++ QPolygon.
@@ -41,14 +42,19 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   one is Python's own: it is removed, by the ritual named in
   '__delete_ritual__', when the cute object goes.
 
+  It is a list of QPoint, as in Qt: 'append', 'len', '[0]', a loop and
+  whatever else a 'QList[QPoint]' has, it has as well; see 'QList'. A
+  function taking such a list takes it too, and one taking a QPolygon takes a
+  list or a tuple of Python.
+
   What exists
   -----------
 
   Every function of Qt's QPolygon that has a ritual and that Python can call
-  so far, 15 names in all: 'swap', 'translate', 'translated', 'boundingRect',
+  so far, 14 names in all: 'swap', 'translate', 'translated', 'boundingRect',
   'point', 'setPoint', 'setPoints', 'putPoints', 'containsPoint', 'united',
-  'intersected', 'subtracted', 'intersects', 'toPolygonF', '__eq__'. It can
-  be made from Python, in 5 ways; see '__init__'.
+  'intersected', 'subtracted', 'intersects', 'toPolygonF'. It can be made
+  from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +103,10 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   #  Qt's '~QPolygon()'. Naming it makes this a value class: Python owns
   #  every C++ QPolygon behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QPolygonD1Ev'
+
+  #  The ritual making an empty one, for what is made of a list of Python;
+  #  see 'QList'. By hand, as is the class this one is built on.
+  __empty_ritual__ = 'ritual_ZN8QPolygonC1Ev'
 
   #  Fallback Variables
 
@@ -342,8 +352,15 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
 
     y : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point: Qt would write over what is not its own.
     """
     #  void QPolygon::setPoint(int index, int x, int y)
+    self._placeAt(index, self.size())
     self.uglySide.call('ritual_ZN8QPolygon8setPointEiii', index, x, y)
 
   @overload(int, QPoint)
@@ -362,8 +379,15 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     p : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point: Qt would write over what is not its own.
     """
     #  void QPolygon::setPoint(int index, const QPoint &p)
+    self._placeAt(index, self.size())
     self.uglySide.call(
         'ritual_ZN8QPolygon8setPointEiRK6QPoint', index, self._valueOf(p),
     )
@@ -387,8 +411,15 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
       address and passed on as it is, and None as no address.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than two numbers for each point.
     """
     #  void QPolygon::setPoints(int nPoints, const int *points)
+    self._checkNumbers(points, nPoints)
     points = self._memoryOf(points, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN8QPolygon9setPointsEiPKi', nPoints, points[0],
@@ -412,22 +443,6 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QPolygon:
     """As '__copy__': C++ copies a QPolygon whole."""
     return QPolygon(self)
-
-  def __eq__(self, other: object) -> Any:
-    """
-    Says whether two objects have the same points in the same order: Qt's
-    'bool QList<QPoint>::operator==(const QList<QPoint> &other) const'.
-    NotImplemented for another class. Written by hand on 2026-12-17.
-    """
-    if not isinstance(other, QPolygon):
-      return NotImplemented
-    # bool QList<QPoint>::operator==(const QList<QPoint> &other) const
-    from ..QtCore import QMetaType
-    return QMetaType.fromType(QPolygon).equals(
-        self._valueOf(self), self._valueOf(other),
-    )
-
-  __hash__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,6 +550,7 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
       address and passed on as it is, and None as no address.
     """
     #  QPolygon::QPolygon(int nPoints, const int *points)
+    self._checkNumbers(points, nPoints)
     points = self._memoryOf(points, ctypes.c_int, False)
     self._noteCreation(QPolygon, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPolygonC1EiPKi', nPoints, points[0],
@@ -616,6 +632,23 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPolygon9translateERK6QPoint', self._valueOf(offset),
     )
 
+  @staticmethod
+  def _checkNumbers(points: object, nPoints: int) -> None:
+    """Raises ValueError where what is handed as the numbers of points, two
+    for each, has fewer. Of an address nobody can tell. By hand."""
+    if isinstance(points, int):
+      return
+    count = 0
+    if isinstance(points, (list, tuple)):
+      count = len(points)
+    elif points is not None:
+      count = memoryview(points).nbytes // ctypes.sizeof(ctypes.c_int)
+    if nPoints < 0 or count < 2 * nPoints:
+      infoSpec = """%d points have two numbers each, and %d were
+      given."""
+      info = infoSpec % (nPoints, count)
+      raise ValueError(' '.join(info.split()))
+
   @overload(int)
   def point(self, i: int) -> Tuple[int, int]:
     """
@@ -634,8 +667,15 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, int]
       What Qt left in 'x' and 'y', in that order.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point: Qt would read what is not its own.
     """
     #  void QPolygon::point(int i, int *x, int *y) const
+    self._placeAt(i, self.size())
     x = ctypes.c_int()
     y = ctypes.c_int()
     self.uglySide.call(
@@ -674,9 +714,18 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
 
     fromIndex : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, or 'from_' does not have as many points from
+      'fromIndex' on: Qt would read and write what is not its own.
     """
     #  void QPolygon::putPoints(int index, int nPoints, const QPolygon &from,
     #      int fromIndex)
+    self._checkPart(index, 0, max(index, 0))
+    from_._checkPart(fromIndex, nPoints, from_.size())
     self.uglySide.call(
         'ritual_ZN8QPolygon9putPointsEiiRKS_i',
         index, nPoints, self._valueOf(from_), fromIndex,
@@ -705,8 +754,19 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
       and reads as much as it needs, as in C++. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
       address and passed on as it is, and None as no address.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0: Qt would write over what is not its own.
+
+    ValueError
+      There are fewer than two numbers for each point.
     """
     #  void QPolygon::putPoints(int index, int nPoints, const int *points)
+    self._checkPart(index, 0, max(index, 0))
+    self._checkNumbers(points, nPoints)
     points = self._memoryOf(points, ctypes.c_int, False)
     self.uglySide.call(
         'ritual_ZN8QPolygon9putPointsEiiPKi', index, nPoints, points[0],

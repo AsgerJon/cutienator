@@ -1700,6 +1700,22 @@ QList<QSsl::SslProtocol> *ritual_cute_ssl_protocol_list_make() {
   return new QList<QSsl::SslProtocol>();
 }
 
+//  the QMetaType of QList<QSsl::SslProtocol>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_ssl_protocol_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QSsl::SslProtocol>>());
+}
+
+//  the QMetaSequence of QList<QSsl::SslProtocol>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_ssl_protocol_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QSsl::SslProtocol>>());
+}
+
 //  void QList<QSsl::SslProtocol>::append(const QSsl::SslProtocol &value)
 extern "C" Q_DECL_EXPORT
 void ritual_cute_ssl_protocol_list_add(
@@ -1733,6 +1749,22 @@ void ritual_cute_ssl_protocol_list_drop(QList<QSsl::SslProtocol> *self) {
 extern "C" Q_DECL_EXPORT
 QList<QSsl::ImplementedClass> *ritual_cute_implemented_class_list_make() {
   return new QList<QSsl::ImplementedClass>();
+}
+
+//  the QMetaType of QList<QSsl::ImplementedClass>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_implemented_class_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QSsl::ImplementedClass>>());
+}
+
+//  the QMetaSequence of QList<QSsl::ImplementedClass>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_implemented_class_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QSsl::ImplementedClass>>());
 }
 
 //  void QList<QSsl::ImplementedClass>::append(const QSsl::ImplementedClass
@@ -1771,6 +1803,22 @@ void ritual_cute_implemented_class_list_drop(
 extern "C" Q_DECL_EXPORT
 QList<QSsl::SupportedFeature> *ritual_cute_supported_feature_list_make() {
   return new QList<QSsl::SupportedFeature>();
+}
+
+//  the QMetaType of QList<QSsl::SupportedFeature>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_supported_feature_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QSsl::SupportedFeature>>());
+}
+
+//  the QMetaSequence of QList<QSsl::SupportedFeature>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_supported_feature_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QSsl::SupportedFeature>>());
 }
 
 //  void QList<QSsl::SupportedFeature>::append(const QSsl::SupportedFeature

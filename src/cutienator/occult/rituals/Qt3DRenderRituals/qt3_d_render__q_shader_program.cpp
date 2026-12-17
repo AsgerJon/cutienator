@@ -590,3 +590,12 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_Qt3DRender__QShaderProgram__ShaderType() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<Qt3DRender::QShaderProgram::ShaderType>>());
 }
+
+//  the QMetaAssociation of QSet<Qt3DRender::QShaderProgram::ShaderType>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *
+ritual_qset_meta_association_Qt3DRender__QShaderProgram__ShaderType() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<
+      QSet<Qt3DRender::QShaderProgram::ShaderType>>());
+}

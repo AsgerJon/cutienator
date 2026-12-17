@@ -131,9 +131,7 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P150 | fault | Functions with a place or a count Qt reads without looking: 'text.first(99)', 'QString().front()', 'QBitArray.fill(True, 0, 99)' | 13 of 35 calls tried | by hand; see the entry |
-| P151 | gap | Classes Qt builds on a QList have nothing of the list: no 'append', 'len' or loop for a QPolygon | 6 classes | by hand; see the entry |
-| P152 | gap | A list, a set or a map made of another, as 'QList[int](other)', and a piece of one, as 'data[1:3]' | 2 forms | by hand; see the entry |
+| P156 | note | An iterator of C++ at the end of a QCborArray, handed to 'extract' or 'erase', ends the program, as in C++ | 2 functions tried | by hand; see the entry |
 | P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
@@ -145,11 +143,14 @@ to fix' below, of each gap row in the tables after it.
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
-| P68 | gap       | A cute map takes nothing out: no 'remove', 'take', 'clear'  |      - | MapExpert, then the finishing class run and Summon |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 33 problems (at about 02:14 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 03:40 on
+2026-12-17
+P68, P150, P151 and P152 struck, lists, sets and maps that insert and take
+out, QPolygon as the list it is, and places past the end; P153, P154 and P155
+found and struck beside them, P156 new; at about 02:14 on
 2026-12-17
 P139, P142, P144 and P145 struck, pictures replaced while painted on, members
 of enumerating classes as values of any type, 'len' and what D-Bus takes into
@@ -679,17 +680,20 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Deferred by his word of 2026-12-13 ("The bluetooth thing is deferred
   for now").
 - P67. Struck 2026-12-13: solved for Linux, see the Log.
-- P68. No decision of his: a gap, and his rule is to support
-  everything. A cute map (`QMap[...]`, `QHash[...]`) has 'size',
-  'contains', 'value', 'insert', 'keys', 'values', 'items' and reading
-  by 'm[key]'; nothing takes an entry out: no 'remove', 'take',
-  'clear', 'del m[key]', and no 'm[key] = value'. Each specialization
-  has nine rituals ('make', 'put', 'get', 'has', 'key', 'value',
-  'size', 'drop', 'meta') and none that removes. 'insert' already puts
-  a new value in the place of an old one, as Qt's does. To do:
-  RitualGenerator's MapExpert writes the ritual that removes and the
-  one that empties, CuteMap gets the functions, then the finishing
-  class run and Summon.
+- P68. Struck 2026-12-17, by hand, with no generator: a list, a set and a map
+  insert, replace and take out. Qt's own QMetaSequence and QMetaAssociation
+  change any container, and the lists and maps had a ritual giving theirs
+  already; the 36 sets have one now, 5 lists and 2 maps that had none too,
+  and five rituals of 'cute_containers.cpp' work on every one of them.
+  'insert', 'removeAt', 'takeLast', 'indexOf', 'move', 'swapItemsAt' and some
+  thirty more of a list, 'remove', 'contains', 'unite', 'intersect' and the
+  signs of a set, 'take', 'remove', 'key', 'replace' and more of a map,
+  'join', 'filter', 'sort' and more of a QStringList, and Python's 'x[0] =
+  y', 'del x[0]' and 'm[key] = value'. A set is asked by its hash and a set
+  and a map are read from each to the next: a map of 10000 took 1 s to read
+  and takes 0.1. One map has no QMetaAssociation, 'QMap[int, QEventPoint]',
+  as a QEventPoint cannot be made of nothing: there 'remove' raises
+  NotImplementedError.
 - P69. Struck 2026-12-13: done (his word: "You are correct about that
   refusal"). 'connect' refuses, with TypeError, a function of overloads
   none of whose forms takes what the signal hands over, as its
@@ -1009,25 +1013,48 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
-- P152. Found 2026-12-17, open, older: 'QList[int](other)' of a list of Qt
-  raises DispatchException, where C++ has the copy constructor; so do
-  'QSet[int](other)', 'QVariantMap(other)' and a list made of a 'range'. A
-  piece, as 'data[1:3]', is refused by every class; 'sliced' gives it.
-- P151. Found 2026-12-17, open, older (looked past with P86): Qt builds
+- P156. Found 2026-12-17, open, older: 'array.extract(array.end())' of a
+  QCborArray ends the program, as in C++; so would 'erase'. An iterator of
+  another array cannot be told from one of its own. 'removeAt' and 'takeAt'
+  say what is meant and look first.
+- P155. Found and struck 2026-12-17, by hand, older: a piece of a view did
+  not hold what it views: 'QByteArrayView(b'abc').first(2)' in one line read
+  memory that was gone, and so did 'sliced', 'left', 'mid' and 'trimmed' of
+  it and of a QLatin1String, and a copy of one
+  (`tmp/keep/eldritch/lists/view_case.py`).
+- P154. Found and struck 2026-12-17, by hand, older:
+  'QMetaType.fromType(QList[QShaderKey])' gave a QMetaType of nothing: 22
+  lists and maps whose rituals a hand had named in its own way had none
+  telling what Qt's meta-type system knows of them, and the one making a list
+  was run in its place. Each has them now, found by one rule,
+  'CuteContainer.getMetaRitual', and a test reads every class file for it.
+  'fromType(QSet[int])' and 'QMetaSequence.fromContainer(QSet[int])' were
+  refused and are not now.
+- P153. Found and struck 2026-12-17, by hand, older: a list of objects held
+  the address of the object where C++ wants that of one part of it:
+  'scene.createItemGroup([rect, text])' with a QGraphicsTextItem, which is a
+  QObject first and a QGraphicsItem second, ended the program. Lists, sets
+  and maps hand over the address of the part now ('CuteContainer._partOf').
+- P152. Found and struck 2026-12-17, by hand, older: a list, a set or a map
+  is made of another, which is copied, and a list or a set of anything Python
+  goes through, as a 'range'. 'x[1:3]' gives a piece of a list, a QString, a
+  QByteArray, a QStringView, a QByteArrayView and a QBitArray; a view has
+  none with a step.
+- P151. Found and struck 2026-12-17, by hand, older (looked past with P86):
   QPolygon, QPolygonF, QItemSelection, QXmlStreamAttributes, QNdefMessage and
-  QMqttUserProperties on a QList, and the cute classes are built on none:
-  'polygon.append(point)', 'len(polygon)', 'polygon[0]' and a loop are
-  refused. A program hands 'QList[QPoint]([...])' to the constructor, and
-  reads a point by 'point(0)'.
-- P150. Found 2026-12-17, open, older: beside '[]' and 'at' (P149) other
-  functions take a place or a count Qt reads without looking. Of 35 calls
-  tried with one that is not there
-  (`tmp/keep/eldritch/painted/near_table.py`) 6 ended the program
-  ('QString().front()' and 'back()', 'QByteArray().front()',
-  'QAnyStringView().front()', 'removeAt' and 'takeAt' of a QCborArray) and 7
-  gave memory that is not the object's ('first', 'last' and 'sliced' of
-  QString, QByteArray and QByteArrayView); 'QBitArray.fill(True, 0, 10 ** 6)'
-  writes past the end without a word.
+  QMqttUserProperties are the lists they are in Qt: 'class
+  QPolygon(QList[QPoint])'. 'QItemSelection()' raised DispatchException and
+  gives an empty one. The lists of QItemSelectionRange, QXmlStreamAttribute
+  and QMqttStringPair are new.
+- P150. Found and struck 2026-12-17, by hand, older: functions that take a
+  place or a count Qt reads without looking. 'first', 'last', 'sliced',
+  'slice', 'chopped', 'front' and 'back' of QString, QByteArray and five
+  views, 'chop' and 'truncate' of the views, 'QBitArray.fill', six functions
+  of QCborArray and 'point', 'setPoint' and 'putPoints' of a QPolygon raise
+  IndexError for what is not there: of 368 calls tried
+  (`tmp/keep/eldritch/lists/past_table.py`) 21 ended the program, and
+  'setPoint(99, ...)' wrote over memory that is not the object's. 'setPoints'
+  and its like raise ValueError for fewer than two numbers for each point.
 - P149. Found and struck 2026-12-17, by hand, older: '[]' by a number in 19
   classes went to Qt as it was. 'text[-1]' and 'text[99]' of a QString, a
   QByteArray and their views, a QBitArray, a QVector3D, a QKeySequence and
@@ -2196,6 +2223,23 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 03:40: P68, P150, P151, P152 and, found beside them, P153,
+  P154, P155, all by hand: 32 files of 'src' and 56 ritual files with their
+  sigil files. Summoned here, one core: QtCore, QtGui, QtWidgets,
+  QtStateMachine, QtQuick, QtQmlCompiler, QtQuick3D, QtPrintSupport,
+  QtGraphs, QtOpenGL, QtHelp, QtCharts, QtDesigner, QtNetwork and
+  QtWebSockets, none of their rituals fewer. The ritual files of QtMqtt,
+  QtOpcUa, QtSerialBus, QtTaskTree, QtRemoteObjects, QtDataVisualization and
+  Qt3DRender were compiled for their syntax alone. Two new test files, 28
+  tests, of which 27 fail on the code before; eight older tests count rituals
+  or stand in for the C++ side, and were changed. Checked on his PC, one
+  core, with the display hidden: every function that changes a list, a set or
+  a map on 21 of them beside a list, a set or a dict of Python; inserting
+  into and emptying 264 of the 272 lists and maps whose Qt is on his PC, the
+  other eight holding what cannot be made of nothing, or addresses alone; the
+  suite, 250 of 251 test files pass (55 skip something), 12m08s, the last
+  one, a count of rituals, put right and run after; the five example checks.
+  Not checked: another system than Linux. P156 is new.
 - 2026-12-17, 02:14: P139, P142, P144, P145 and, found beside them, P147,
   P148, P149, all by hand: 47 files of 'src', no ritual file, so no Summon.
   Four new test files, 39 tests, of which 36 fail on the code before; two

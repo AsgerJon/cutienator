@@ -7,7 +7,9 @@ QCborArray binding of the Qt C++
 #  QtCore/qcborarray.h, Qt 6.12.0. Changes made here are lost, save 'begin',
 #  'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase', 'insert',
 #  written by hand on 2026-12-05, and '__getitem__', '__len__', written by
-#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and 'removeAt', 'takeAt', 'removeFirst', 'removeLast',
+#  'takeFirst', 'takeLast', written by hand on 2026-12-17, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -2501,8 +2503,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The array has no such place: Qt would end the program.
     """
     #  void QCborArray::removeAt(qsizetype i)
+    self._placeAt(i, self.size())
     self.uglySide.call('ritual_ZN10QCborArray8removeAtEx', i)
 
   @overload(int)
@@ -2523,8 +2532,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The array has no such place: Qt would end the program.
     """
     #  QCborValue QCborArray::takeAt(qsizetype i)
+    self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZN10QCborArray6takeAtEx', i)
     from . import QCborValue
     return QCborValue._cuteOwning(address)
@@ -2534,8 +2550,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QCborArray::removeFirst()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#removeFirst
+
+    Raises
+    ------
+
+    IndexError
+      The array is empty: Qt would end the program.
     """
     #  void QCborArray::removeFirst()
+    self._placeAt(0, self.size())
     self.uglySide.call('ritual_ZN10QCborArray11removeFirstEv')
 
   def removeLast(self) -> None:
@@ -2543,8 +2566,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QCborArray::removeLast()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#removeLast
+
+    Raises
+    ------
+
+    IndexError
+      The array is empty: Qt would end the program.
     """
     #  void QCborArray::removeLast()
+    self._placeAt(0, self.size())
     self.uglySide.call('ritual_ZN10QCborArray10removeLastEv')
 
   def takeFirst(self) -> QCborValue:
@@ -2558,8 +2588,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The array is empty: Qt would end the program.
     """
     #  QCborValue QCborArray::takeFirst()
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZN10QCborArray9takeFirstEv')
     from . import QCborValue
     return QCborValue._cuteOwning(address)
@@ -2575,8 +2612,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The array is empty: Qt would end the program.
     """
     #  QCborValue QCborArray::takeLast()
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZN10QCborArray8takeLastEv')
     from . import QCborValue
     return QCborValue._cuteOwning(address)

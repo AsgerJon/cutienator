@@ -199,6 +199,9 @@ class TestLedgerEldritchShaderNative(BaseTest):
       self.assertTrue(own, stem)
       self.assertFalse(own & sigils, stem)
       sigils |= own
+    #  Those of a list for Qt's meta-type system are found by the name
+    #  of the one making it; see 'CuteContainer.getMetaRitual'.
+    sigils = {each for each in sigils if '_list_meta_' not in each}
     self.assertEqual(named, sigils)
     self.assertGreaterEqual(len(named), 47)
     path = os.path.join(

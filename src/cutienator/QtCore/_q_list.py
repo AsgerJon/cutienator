@@ -10,15 +10,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import BytesLike, CuteMixin, CuteNumber, CuteSpace
-from ..cute import MetaCute, ShortNameMeta
+from ..cute import BytesLike, CuteContainer, CuteMixin, CuteNumber
+from ..cute import CuteSpace, MetaCute, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Iterator, Optional
+  from typing import Any, Callable, Dict, Iterator, List, Optional
+  from typing import Tuple, Union
 
 
-class QList(CuteMixin, metaclass=MetaCute):
+class QList(CuteContainer):
   """
   The lists of Qt. Qt has one class of list for each thing a list can
   hold, and so has cutienator: 'QList[QUrl]' is the class of the lists
@@ -28,6 +29,10 @@ class QList(CuteMixin, metaclass=MetaCute):
     len(urls), urls[0]
     for url in urls: ...
     urls.append(QUrl('c'))
+    urls.insert(0, QUrl('d'))
+    urls[1] = QUrl('e')
+    del urls[2]
+    urls.takeLast(), urls.indexOf(QUrl('d')), urls[0:1]
 
   This file is written by hand: Qt's QList is a pattern for classes and
   no class the dev tooling reads.
@@ -38,6 +43,9 @@ class QList(CuteMixin, metaclass=MetaCute):
   - A specialization is one class of list: the lists of QUrl are one
     specialization, the lists of QAction another. C++ has compiled code for
     the specializations its own functions hand around, and for no others.
+    A class Qt builds on one, as QPolygon on the lists of QPoint, is a class
+    of its own and no specialization: it names the ritual making an empty
+    one in '__empty_ritual__', and has all a list has.
   - The class of a specialization is a cute class built on this one,
     standing in front of one C++ list of that specialization.
 
@@ -91,6 +99,19 @@ class QList(CuteMixin, metaclass=MetaCute):
   - A list of objects Qt hands out by their address, as
     'QList[QAction]', holds the addresses. The objects have to be kept
     for as long as the list is used, as anywhere else.
+  - A list is made of a list or a tuple of Python, or of anything else
+    Python goes through: 'QList[int](range(3))', and 'QList[int](other)'
+    for a copy of another one.
+  - The functions changing a list are Qt's, by Qt's names: 'remove(0)' takes
+    out what stands at a place, 'removeOne(url)' the first that equals one.
+    Python's own signs do the same: 'urls[0] = url', 'del urls[0]',
+    'urls += more', and a piece as 'urls[1:3]', which is a new list. A
+    place the list does not have raises 'IndexError', where C++ would read
+    or write past its end.
+  - Elements are compared by '==' as Python has it for them, where Qt's
+    'indexOf' and its like compare by C++'s. Two objects held by their
+    address are equal where they are the same one.
+  - An object held by its address and taken out of a list is not removed.
   - A list never waits for what it holds. In the body of a class
     whose file does not bring in QUrl, 'QList[QUrl]' is the class of
     that specialization all the same, named after the class it will hold. The
@@ -98,6 +119,13 @@ class QList(CuteMixin, metaclass=MetaCute):
     an element, it brings the file of the class in itself. So an empty
     list goes through a function that takes a list of QUrl whether or
     not the program ever made a QUrl.
+
+  What is left out, and why
+  -------------------------
+
+  Qt's functions that help C++ alone: those giving iterators ('begin',
+  'cend') or memory ('data', 'reserve', 'squeeze', 'capacity'), and a second
+  name of another one ('push_back' is 'append', 'front' is 'first').
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +137,8 @@ class QList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
+  #  What Qt's meta-type system knows a list by; see 'CuteContainer'.
+  __meta_role__ = 'meta_sequence'
   #  In the specialization: the name of the class a list of the template
   #  class holds, as 'QUrl' or 'QTextEdit.ExtraSelection'; that class, once
   #  its file is brought in; how one element crosses to C++ ('value',
@@ -119,6 +149,9 @@ class QList(CuteMixin, metaclass=MetaCute):
   __element_class__: Optional[type] = None
   __element_crossing__: Optional[str] = None
   __list_rituals__: Optional[Dict[str, str]] = None
+  #  In a class Qt builds on a list, as QPolygon: the ritual making an empty
+  #  one. What is in it is added, read and changed as in any list.
+  __empty_ritual__: Optional[str] = None
   #  In a list of lists named before the class its inner list holds was
   #  brought in: the inner specialization, completed first.
   __inner_specialization__: Optional[type] = None
@@ -225,10 +258,11 @@ class QList(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def _isListSpecialization(element: Any) -> bool:
     """Says whether something is the class of one specialization of a
-    list, as 'QList[QUrl]', which a list of lists holds."""
+    list, as 'QList[QUrl]', which a list of lists holds. A class built on
+    one, as QPolygon, is none: 'QList[QPolygonF]' holds polygons."""
     if not isinstance(element, type) or not issubclass(element, QList):
       return False
-    return False if element.__element_name__ is None else True
+    return element.__dict__.get('__element_name__', None) is not None
 
   @classmethod
   def _getSpecializations(cls) -> Dict[str, type]:
@@ -257,6 +291,16 @@ class QList(CuteMixin, metaclass=MetaCute):
     infoSpec = """A list is of one kind, as QList[QUrl]([...]). 'QList'
     alone says nothing of what the list holds."""
     raise TypeError(' '.join(infoSpec.split()))
+
+  @classmethod
+  def _getOwnClass(cls) -> type:
+    """Gives the class that says which class of Qt this one stands for: the
+    specialization, or a class Qt builds on it, as QPolygon, also for a class
+    of a program built on either."""
+    for one in cls.__mro__:
+      if one.__dict__.get('__qt_class__', None) is not None:
+        return one
+    return cls._getSpecialization()
 
   @classmethod
   def _getMadeSpecialization(cls) -> type:
@@ -397,21 +441,98 @@ class QList(CuteMixin, metaclass=MetaCute):
     except TypeError:
       return NotImplemented
 
-  def __len__(self) -> int:
-    """Gives how many elements the list holds."""
-    return self.size()
+  def __getitem__(self, index: Union[int, slice]) -> Any:
+    """Gives the element at a place, counted from the end for a negative
+    one; or for a piece, as 'urls[1:3]', a new list of the same
+    specialization."""
+    if isinstance(index, slice):
+      return self._getSpecialization()(
+          [self.at(place) for place in range(*index.indices(self.size()))])
+    return self.at(self._fromEnd(index))
 
-  def __getitem__(self, index: int) -> Any:
-    """Gives the element at a place, counted from the end for a
-    negative one."""
-    if isinstance(index, int) and index < 0:
-      index += self.size()
-    return self.at(index)
+  def __setitem__(self, index: Union[int, slice], element: Any) -> None:
+    """
+    Puts an element in the place of the one at a place, as 'replace'; or the
+    elements of a list in the place of a piece, as a list of Python does:
+    'urls[1:3] = [url]'. Nothing is changed where one of them is refused.
+
+    Raises
+    ------
+
+    TypeError
+      An element is not of what the specialization holds.
+
+    IndexError
+      The list has no such place.
+
+    ValueError
+      A piece of every other element, as 'urls[::2]', is not given as many as
+      it has.
+    """
+    if not isinstance(index, slice):
+      return self.replace(self._fromEnd(index), element)
+    places = range(*index.indices(self.size()))
+    given = self._layAll(self._elementsOf(element))
+    if places.step == 1:
+      self._erase(places.start, len(places))
+      return self._layIn(places.start, given)
+    if len(given) != len(places):
+      infoSpec = """A piece of %d elements was given %d."""
+      raise ValueError(infoSpec % (len(places), len(given)))
+    for place, laid in zip(places, given):
+      self._write(place, laid)
+
+  def __delitem__(self, index: Union[int, slice]) -> None:
+    """Takes the element at a place out, or the elements of a piece, as
+    'del urls[1:3]'. IndexError for a place the list does not have."""
+    if not isinstance(index, slice):
+      return self.remove(self._fromEnd(index))
+    places = range(*index.indices(self.size()))
+    if places.step in (1, -1):
+      if places:
+        self._erase(min(places), len(places))
+      return
+    for place in sorted(places, reverse=True):
+      self._erase(place, 1)
 
   def __iter__(self) -> Iterator:
-    """Gives the elements, the first first."""
-    for index in range(self.size()):
-      yield self.at(index)
+    """Gives the elements, the first first. One put in or taken out while a
+    program goes through them is seen as in a list of Python."""
+    place = 0
+    while place < self.size():
+      yield self._read(place)
+      place += 1
+
+  def __add__(self, other: Any) -> Any:
+    """Gives a new list of the elements of this one and then those of
+    another, as Qt's 'QList operator+(const QList &lhs, const QList &rhs)';
+    of a list or a tuple of Python as well."""
+    if not isinstance(other, (QList, list, tuple)):
+      return NotImplemented
+    return self._getSpecialization()([*self, *other])
+
+  def __radd__(self, other: Any) -> Any:
+    """Gives a new list of the elements of a list or a tuple of Python and
+    then those of this one."""
+    if not isinstance(other, (list, tuple)):
+      return NotImplemented
+    return self._getSpecialization()([*other, *self])
+
+  def __iadd__(self, other: Any) -> Any:
+    """Adds what 'append' takes, as Qt's 'QList &QList::operator+=': 'urls +=
+    more' or 'urls += url'. Of a list or tuple of Python it adds each
+    element, as Python does, also to a list of lists."""
+    if isinstance(other, (list, tuple)):
+      self._layIn(self.size(), self._layAll([*other]))
+    else:
+      self.append(other)
+    return self
+
+  def __lshift__(self, other: Any) -> Any:
+    """Adds what 'append' takes and gives the list, as Qt's 'QList
+    &QList::operator<<': 'urls << url << more'."""
+    self.append(other)
+    return self
 
   def __eq__(self, other: object) -> Any:
     """
@@ -465,7 +586,7 @@ class QList(CuteMixin, metaclass=MetaCute):
   def __str__(self) -> str:
     """Shows the list as it is made: its specialization and its elements."""
     shown = ', '.join(str(element) for element in self)
-    return '%s([%s])' % (self._getSpecialization().__name__, shown)
+    return '%s([%s])' % (self._getOwnClass().__name__, shown)
 
   __repr__ = __str__
 
@@ -578,9 +699,10 @@ class QList(CuteMixin, metaclass=MetaCute):
     Gives the part of Qt the rituals of the specialization are run from:
     the part of the class or enum it holds, whose ritual file has them,
     as 'QtGraphs' for 'QList[QBarSet]' of QtGraphs; QtCore for text and
-    numbers, written by hand there. Of 'QList' itself, QtCore.
+    numbers, written by hand there. Of 'QList' itself, QtCore, and of a class
+    Qt builds on a list, as QPolygon, its own.
     """
-    if cls.__element_name__ is None:
+    if cls.__element_name__ is None or cls.__empty_ritual__ is not None:
       return super()._getPartName()
     kind = cls._getMadeSpecialization()
     if kind.__element_crossing__ in ('text', 'number'):
@@ -598,25 +720,31 @@ class QList(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """Makes an empty list. The C++ list is made at the first use."""
-    kind = self._getMadeSpecialization()
-    make = kind.__list_rituals__['make']
-    self._noteCreation(
-        kind, lambda: Rituals.callFrom(kind._getPartName(), make))
+    self._getMadeSpecialization()
+    self._noteCreation(self._getOwnClass(), self._makeEmpty)
 
+  @overload(object)
   @overload(list)
   @overload(tuple)
   def __init__(self, elements: Any) -> None:
     """
-    Makes a list of the elements of a list or tuple of Python. Each is
-    checked here, on the line that makes the list. The C++ list is made
-    at the first use.
+    Makes a list of the elements of a list or tuple of Python, or of anything
+    else Python goes through, as a 'range' or another list of Qt, which is
+    copied so. Each is checked here, on the line that makes the list. The C++
+    list is made at the first use.
 
     Raises
     ------
 
     TypeError
-      An element is not of what the specialization holds.
+      An element is not of what the specialization holds, or what was handed
+      has no elements.
     """
+    self._makeOf(self._elementsOf(elements))
+
+  def _makeOf(self, elements: List[Any]) -> None:
+    """Notes how the C++ list is made of elements of Python, each checked
+    here."""
     kind = self._getMadeSpecialization()
     rituals = kind.__list_rituals__
     elements = [self._fitElement(element) for element in elements]
@@ -625,7 +753,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     def create() -> int:
       """Makes the C++ list and adds each element."""
       partName = kind._getPartName()
-      address = Rituals.callFrom(partName, rituals['make'])
+      address = self._makeEmpty()
       for one in handed:
         Rituals.callFrom(partName, rituals['add'], address, one)
       self.__kept_elements__ = None
@@ -634,7 +762,16 @@ class QList(CuteMixin, metaclass=MetaCute):
     #  What was handed over for an element is the address of its C++
     #  object, so the elements are kept until the C++ list is made.
     self.__kept_elements__ = elements
-    self._noteCreation(kind, create)
+    self._noteCreation(self._getOwnClass(), create)
+
+  def _makeEmpty(self) -> int:
+    """Makes an empty C++ list, or one of the class Qt builds on it, and
+    gives its address."""
+    if self.__empty_ritual__ is not None:
+      return Rituals.callFrom(self._getPartName(), self.__empty_ritual__)
+    kind = self._getMadeSpecialization()
+    return Rituals.callFrom(
+        kind._getPartName(), kind.__list_rituals__['make'])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,10 +795,20 @@ class QList(CuteMixin, metaclass=MetaCute):
       return element
     return kind.__element_class__(element)
 
-  def _handOver(self, element: Any) -> Any:
+  def _handOver(self, element: Any, kept: bool = True) -> Any:
     """
     Turns an element into what the rituals of the list take in its
     place, and refuses one the specialization does not hold.
+
+    Parameters
+    ----------
+
+    element : Any
+      The element.
+
+    kept : bool
+      Whether it goes into the list. One that is only looked for, or stands
+      in the list already, stays whose it is.
 
     Raises
     ------
@@ -681,25 +828,134 @@ class QList(CuteMixin, metaclass=MetaCute):
     if crossing in ('value', 'list'):
       return CuteMixin._valueOf(element)
     if crossing == 'address':
-      return CuteMixin._addressOf(element)
+      return self._partOf(element, wanted, kept)
     if crossing == 'enum':
       return element.value
     return element
 
   def _takeBack(self, given: Any) -> Any:
     """Turns what a ritual of the list gives for an element into the
-    element: a new cute object around a copy, the cute object standing
-    for an address, the member of an enum, or the text or number
-    itself."""
+    element; see 'CuteContainer._takeOf'."""
+    return self._takeOf('element', given)
+
+  def _fromEnd(self, index: Any) -> int:
+    """
+    Gives the place in the list '[]' names: as it is, or counted from the end
+    for a negative one.
+
+    Raises
+    ------
+
+    TypeError
+      'index' is not an 'int'.
+
+    IndexError
+      The list has no such place.
+    """
+    return self._placeFromEnd(self._checkedInt(index), self.size())
+
+  @staticmethod
+  def _checkedInt(index: Any) -> int:
+    """Gives a place as it is. TypeError for what is no 'int', a 'bool' among
+    them."""
+    if isinstance(index, bool) or not isinstance(index, int):
+      infoSpec = """A place in a list is an 'int', but received '%s'."""
+      raise TypeError(infoSpec % type(index).__name__)
+    return index
+
+  def _layAll(self, elements: List[Any]) -> List[Tuple[int, Any]]:
+    """Lays elements into memory as C++ has them, every one checked before
+    the list is changed: the address of each, and what holds it until Qt has
+    copied it. See 'CuteContainer._cellOf'."""
+    elements = [self._fitElement(element) for element in elements]
+    handed = [self._handOver(element) for element in elements]
+    out = []
+    for element, one in zip(elements, handed):
+      address, cell = self._cellOf('element', one)
+      out.append((address, (element, cell)))
+    return out
+
+  def _layIn(self, place: int, given: List[Tuple[int, Any]]) -> None:
+    """Puts what '_layAll' gave into the list, in front of what stands at a
+    place, which is there, or is the end."""
+    meta, address = self._findMeta(), self.uglySide.getAddress()
+    for offset, (element, _) in enumerate(given):
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_sequence_insert', meta, address,
+          place + offset, element)
+
+  def _lay(self, element: Any) -> Tuple[int, Any]:
+    """Lays an element the list has itself, or one '_blank' gave, into
+    memory, as '_layAll' does: None, the address of no object, among them."""
+    handed = None
+    if element is not None:
+      handed = self._handOver(element, kept=False)
+    address, cell = self._cellOf('element', handed)
+    return address, (element, cell)
+
+  def _checkCount(self, count: int, place: int = 0) -> int:
+    """Gives a number of elements as it is. IndexError where the list does
+    not have as many, counted from a place on."""
+    self._checkPart(place, count, self.size())
+    return count
+
+  @staticmethod
+  def _checkMany(count: int) -> int:
+    """Gives how many elements there shall be as it is. ValueError for fewer
+    than none."""
+    if count < 0:
+      infoSpec = """A list cannot have %d elements."""
+      raise ValueError(infoSpec % count)
+    return count
+
+  def _write(self, place: int, laid: Tuple[int, Any]) -> None:
+    """Writes an element, as '_lay' or '_layAll' gave it, over the one at a
+    place that is there."""
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZNK13QMetaSequence15setValueAtIndexEPvxPKv',
+        self._findMeta(), self.uglySide.getAddress(), place, laid[0])
+
+  def _erase(self, place: int, count: int) -> None:
+    """Takes as many elements as 'count' says out, from a place on. They are
+    all there."""
+    if count:
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_sequence_erase', self._findMeta(),
+          self.uglySide.getAddress(), place, count)
+
+  def _read(self, place: int) -> Any:
+    """Gives the element at a place that is there."""
+    ritual = self._getMadeSpecialization().__list_rituals__['at']
+    return self._takeBack(self.uglySide.call(ritual, place))
+
+  def _blank(self) -> Any:
+    """Gives an element made from nothing, as C++ makes one: 0, an empty
+    text, a 'QUrl()', or None for an object held by its address."""
     kind = self._getMadeSpecialization()
-    wanted, crossing = kind.__element_class__, kind.__element_crossing__
-    if crossing in ('value', 'list'):
-      return wanted._cuteOwning(given)
-    if crossing == 'address':
-      return wanted._cuteAt(given)
-    if crossing == 'enum':
-      return wanted(given)
-    return given
+    if kind.__element_crossing__ == 'address':
+      return None
+    if kind.__element_crossing__ == 'enum':
+      return kind.__element_class__(0)
+    return kind.__element_class__()
+
+  def _isMore(self, given: Any) -> bool:
+    """Says whether 'append' is handed elements and not one: another list of
+    the specialization, or a list or tuple of Python, which in a list of
+    lists is one element."""
+    kind = self._getMadeSpecialization()
+    if isinstance(given, QList):
+      return not isinstance(given, kind.__element_class__)
+    if kind.__element_crossing__ == 'list':
+      return False
+    return isinstance(given, (list, tuple))
+
+  def _placesOf(self, element: Any) -> Iterator:
+    """Gives each place an element equal to the one given stands at, the
+    first first. TypeError, at once, for one the list does not hold."""
+    element = self._fitElement(element)
+    self._handOver(element, kept=False)
+    return (place for place in range(self.size())
+            if self._read(place) == element)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -722,6 +978,10 @@ class QList(CuteMixin, metaclass=MetaCute):
     rituals = self._getMadeSpecialization().__list_rituals__
     return self.uglySide.call(rituals['size'])
 
+  def length(self) -> int:
+    """Gives what 'size' gives, as Qt's 'qsizetype QList::length() const'."""
+    return self.size()
+
   def at(self, index: int) -> Any:
     """
     Calls Qt's 'const T &QList::at(qsizetype i) const'.
@@ -738,28 +998,326 @@ class QList(CuteMixin, metaclass=MetaCute):
     IndexError
       The list has no such place.
     """
-    if isinstance(index, bool) or not isinstance(index, int):
-      infoSpec = """A place in a list is an 'int', but received '%s'."""
-      raise TypeError(infoSpec % type(index).__name__)
+    place = self._placeAt(self._checkedInt(index), self.size())
+    return self._read(place)
+
+  @overload(int)
+  def value(self, index: int) -> Any:
+    """Gives the element at a place, as Qt's 'T QList::value(qsizetype i)
+    const': for a place the list does not have one made from nothing, as 0,
+    '' or 'QUrl()', and None for an object held by its address."""
+    if 0 <= index < self.size():
+      return self._read(index)
+    return self._blank()
+
+  @overload(int, object)
+  def value(self, index: int, defaultValue: object) -> Any:
+    """Gives the element at a place, as Qt's 'T QList::value(qsizetype i,
+    parameter_type defaultValue) const', and 'defaultValue' as it is for a
+    place the list does not have."""
+    return self._read(index) if 0 <= index < self.size() else defaultValue
+
+  @overload()
+  def first(self) -> Any:
+    """Gives the first element, as Qt's 'const T &QList::first() const'.
+    IndexError where the list is empty."""
+    return self.at(0)
+
+  @overload(int)
+  def first(self, n: int) -> Any:
+    """Gives a new list of the first 'n' elements, as Qt's 'QList<T>
+    QList::first(qsizetype n) const'. IndexError where there are fewer."""
+    return self.sliced(0, n)
+
+  @overload()
+  def last(self) -> Any:
+    """Gives the last element, as Qt's 'const T &QList::last() const'.
+    IndexError where the list is empty."""
+    return self.at(max(self.size() - 1, 0))
+
+  @overload(int)
+  def last(self, n: int) -> Any:
+    """Gives a new list of the last 'n' elements, as Qt's 'QList<T>
+    QList::last(qsizetype n) const'. IndexError where there are fewer."""
+    return self.sliced(self.size() - self._checkCount(n), n)
+
+  @overload(int)
+  def sliced(self, pos: int) -> Any:
+    """Gives a new list of the elements from a place on, as Qt's 'QList<T>
+    QList::sliced(qsizetype pos) const'. IndexError for a place past the
+    end."""
     size = self.size()
-    if not 0 <= index < size:
-      infoSpec = """The list has %d elements and no place %d."""
-      raise IndexError(infoSpec % (size, index))
-    ritual = self._getMadeSpecialization().__list_rituals__['at']
-    return self._takeBack(self.uglySide.call(ritual, index))
+    return self[self._placeAt(pos, size + 1):]
+
+  @overload(int, int)
+  def sliced(self, pos: int, n: int) -> Any:
+    """Gives a new list of 'n' elements from a place on, as Qt's 'QList<T>
+    QList::sliced(qsizetype pos, qsizetype n) const'. IndexError where they
+    are not all there."""
+    self._checkCount(n, pos)
+    return self[pos:pos + n]
+
+  @overload(int)
+  @overload(int, int)
+  def mid(self, pos: int, length: int = -1) -> Any:
+    """Gives a new list of the elements from a place on, or of 'length' of
+    them, as Qt's 'QList<T> QList::mid(qsizetype pos, qsizetype length = -1)
+    const': of those that are there, where 'sliced' refuses. One before the
+    start counts for the length all the same, as in Qt."""
+    size = self.size()
+    end = size if length < 0 else min(pos + length, size)
+    return self[max(pos, 0):max(end, 0)]
+
+  def chopped(self, n: int) -> Any:
+    """Gives a new list without the last 'n' elements, as Qt's 'QList<T>
+    QList::chopped(qsizetype n) const'. IndexError where there are fewer."""
+    return self.sliced(0, self.size() - self._checkCount(n))
+
+  @overload()
+  def count(self) -> int:
+    """Gives what 'size' gives, as Qt's 'qsizetype QList::count() const'."""
+    return self.size()
+
+  @overload(object)
+  def count(self, value: object) -> int:
+    """Gives how many elements equal one, as Qt's 'template <typename AT>
+    qsizetype QList::count(const AT &value) const'. TypeError for one the
+    list does not hold."""
+    return sum(1 for _ in self._placesOf(value))
+
+  def contains(self, value: Any) -> bool:
+    """Says whether an element equals one, as Qt's 'template <typename AT>
+    bool QList::contains(const AT &value) const'. TypeError for one the list
+    does not hold; 'value in urls' is false there."""
+    return self.indexOf(value) != -1
+
+  @overload(object)
+  @overload(object, int)
+  def indexOf(self, value: object, start: int = 0) -> int:
+    """Gives the place of the first element that equals one, or -1, as Qt's
+    'template <typename AT> qsizetype QList::indexOf(const AT &value,
+    qsizetype from = 0) const': from a place on, counted from the end for a
+    negative one. TypeError for one the list does not hold."""
+    if start < 0:
+      start = max(start + self.size(), 0)
+    for place in self._placesOf(value):
+      if place >= start:
+        return place
+    return -1
+
+  @overload(object)
+  @overload(object, int)
+  def lastIndexOf(self, value: object, start: int = -1) -> int:
+    """Gives the place of the last element that equals one, or -1, as Qt's
+    'template <typename AT> qsizetype QList::lastIndexOf(const AT &value,
+    qsizetype from = -1) const': from a place backwards, counted from the end
+    for a negative one. TypeError for one the list does not hold."""
+    if start < 0:
+      start += self.size()
+    return max((place for place in self._placesOf(value)
+                if place <= start), default=-1)
+
+  def startsWith(self, value: Any) -> bool:
+    """Says whether the first element equals one, as Qt's 'bool
+    QList::startsWith(parameter_type value) const'; false for an empty
+    list."""
+    return next(self._placesOf(value), -1) == 0
+
+  def endsWith(self, value: Any) -> bool:
+    """Says whether the last element equals one, as Qt's 'bool
+    QList::endsWith(parameter_type value) const'; false for an empty
+    list."""
+    return self.size() - 1 in self._placesOf(value)
 
   def append(self, element: Any) -> None:
     """
-    Calls Qt's 'void QList::append(const T &value)'.
+    Calls Qt's 'void QList::append(const T &value)'. Handed another list of
+    the specialization, or a list or tuple of Python, it adds each of its
+    elements, as Qt's 'void QList::append(const QList<T> &value)'; in a list
+    of lists those of Python are one element.
+
+    Raises
+    ------
+
+    TypeError
+      The element is not of what the specialization holds, or one of them is
+      not; nothing is added then.
+    """
+    given = [*element] if self._isMore(element) else [element]
+    ritual = self._getMadeSpecialization().__list_rituals__['add']
+    #  What is made here, as of a list of Python, is kept until Qt
+    #  copied it.
+    given = [self._fitElement(one) for one in given]
+    for one in [self._handOver(one) for one in given]:
+      self.uglySide.call(ritual, one)
+
+  def prepend(self, value: Any) -> None:
+    """Puts an element in front of the first, as Qt's 'void
+    QList::prepend(parameter_type value)'."""
+    self._layIn(0, self._layAll([value]))
+
+  @overload(int, object)
+  def insert(self, i: int, value: object) -> None:
+    """
+    Puts an element in front of the one at a place, as Qt's 'QList::iterator
+    QList::insert(qsizetype i, parameter_type value)'; at the end for the
+    place after the last. Nothing is given back: Qt's iterator has no meaning
+    in Python.
 
     Raises
     ------
 
     TypeError
       The element is not of what the specialization holds.
+
+    IndexError
+      The list has no such place.
     """
-    ritual = self._getMadeSpecialization().__list_rituals__['add']
-    #  What is made here, as of a list of Python, is kept until Qt
-    #  copied it.
-    element = self._fitElement(element)
-    self.uglySide.call(ritual, self._handOver(element))
+    self._layIn(self._placeAt(i, self.size() + 1), self._layAll([value]))
+
+  @overload(int, int, object)
+  def insert(self, i: int, count: int, value: object) -> None:
+    """Puts an element 'count' times in front of the one at a place, as Qt's
+    'QList::iterator QList::insert(qsizetype i, qsizetype count,
+    parameter_type value)'. Refuses what the form above refuses, and fewer
+    than none with ValueError."""
+    place = self._placeAt(i, self.size() + 1)
+    self._layIn(place, self._layAll([value]) * self._checkMany(count))
+
+  def replace(self, i: int, value: Any) -> None:
+    """Puts an element in the place of the one at a place, as Qt's 'void
+    QList::replace(qsizetype i, parameter_type value)'. IndexError for a
+    place the list does not have, TypeError for an element it does not
+    hold."""
+    place = self._placeAt(self._checkedInt(i), self.size())
+    self._write(place, self._layAll([value])[0])
+
+  @overload(int)
+  @overload(int, int)
+  def remove(self, i: int, n: int = 1) -> None:
+    """Takes the element at a place out, or 'n' elements from there on, as
+    Qt's 'void QList::remove(qsizetype i, qsizetype n = 1)'. IndexError where
+    they are not all there. Python's 'remove', which takes an element, is
+    Qt's 'removeOne'."""
+    self._checkCount(n, i)
+    self._erase(i, n)
+
+  def removeAt(self, i: int) -> None:
+    """Takes the element at a place out, as Qt's 'void
+    QList::removeAt(qsizetype i)'. IndexError for a place the list does not
+    have."""
+    self._erase(self._placeAt(self._checkedInt(i), self.size()), 1)
+
+  def removeFirst(self) -> None:
+    """Takes the first element out, as Qt's 'void QList::removeFirst()'.
+    IndexError where the list is empty."""
+    self.removeAt(0)
+
+  def removeLast(self) -> None:
+    """Takes the last element out, as Qt's 'void QList::removeLast()'.
+    IndexError where the list is empty."""
+    self.removeAt(max(self.size() - 1, 0))
+
+  def removeOne(self, value: Any) -> bool:
+    """Takes the first element that equals one out and says whether there was
+    one, as Qt's 'template <typename AT> bool QList::removeOne(const AT
+    &value)'. TypeError for one the list does not hold."""
+    place = self.indexOf(value)
+    if place < 0:
+      return False
+    self._erase(place, 1)
+    return True
+
+  def removeAll(self, value: Any) -> int:
+    """Takes every element that equals one out and gives how many there were,
+    as Qt's 'template <typename AT> qsizetype QList::removeAll(const AT
+    &value)'. TypeError for one the list does not hold."""
+    places = [*self._placesOf(value)]
+    for place in reversed(places):
+      self._erase(place, 1)
+    return len(places)
+
+  def removeIf(self, pred: Callable) -> int:
+    """Takes every element out for which a function gives true, and gives how
+    many there were, as Qt's 'template <typename Predicate> qsizetype
+    QList::removeIf(Predicate pred)'. The function is called once with each,
+    before the first is taken out."""
+    places = [place for place, one in enumerate([*self]) if pred(one)]
+    for place in reversed(places):
+      self._erase(place, 1)
+    return len(places)
+
+  def takeAt(self, i: int) -> Any:
+    """Takes the element at a place out and gives it, as Qt's 'T
+    QList::takeAt(qsizetype i)'. IndexError for a place the list does not
+    have."""
+    out = self.at(i)
+    self._erase(i, 1)
+    return out
+
+  def takeFirst(self) -> Any:
+    """Takes the first element out and gives it, as Qt's 'value_type
+    QList::takeFirst()'. IndexError where the list is empty."""
+    return self.takeAt(0)
+
+  def takeLast(self) -> Any:
+    """Takes the last element out and gives it, as Qt's 'value_type
+    QList::takeLast()'. IndexError where the list is empty."""
+    return self.takeAt(max(self.size() - 1, 0))
+
+  def swapItemsAt(self, i: int, j: int) -> None:
+    """Puts the elements at two places each in the other's, as Qt's 'void
+    QList::swapItemsAt(qsizetype i, qsizetype j)'. IndexError for a place the
+    list does not have."""
+    size = self.size()
+    first = self._placeAt(self._checkedInt(i), size)
+    second = self._placeAt(self._checkedInt(j), size)
+    one = self._lay(self._read(first))
+    other = self._lay(self._read(second))
+    self._write(first, other)
+    self._write(second, one)
+
+  def move(self, source: int, to: int) -> None:
+    """Takes the element at one place out and puts it in so that it stands at
+    another, as Qt's 'void QList::move(qsizetype from, qsizetype to)'.
+    IndexError for a place the list does not have."""
+    size = self.size()
+    source = self._placeAt(self._checkedInt(source), size)
+    to = self._placeAt(self._checkedInt(to), size)
+    lifted = self._lay(self._read(source))
+    self._erase(source, 1)
+    self._layIn(to, [lifted])
+
+  @overload(int)
+  def resize(self, size: int) -> None:
+    """Makes the list as long as 'size' says, as Qt's 'void
+    QList::resize(qsizetype size)': takes the last elements out, or adds ones
+    made from nothing, as 0, '' or 'QUrl()'."""
+    more = self._checkMany(size) - self.size()
+    if more < 0:
+      return self._erase(size, -more)
+    if more:
+      self._layIn(self.size(), [self._lay(self._blank())] * more)
+
+  @overload(int, object)
+  def resize(self, size: int, c: object) -> None:
+    """Makes the list as long as 'size' says, as Qt's 'void
+    QList::resize(qsizetype size, parameter_type c)', adding 'c' where it is
+    shorter. TypeError for a 'c' the list does not hold."""
+    given = self._layAll([c])
+    more = self._checkMany(size) - self.size()
+    if more < 0:
+      return self._erase(size, -more)
+    self._layIn(self.size(), given * more)
+
+  @overload(object)
+  @overload(object, int)
+  def fill(self, value: object, size: int = -1) -> Any:
+    """Puts one element in every place, and gives the list, as Qt's 'QList<T>
+    &QList::fill(parameter_type value, qsizetype size = -1)': in as many as
+    'size' says, and as many as there are without it."""
+    given = self._layAll([value])
+    count = self.size() if size < 0 else size
+    self.clear()
+    self._layIn(0, given * count)
+    return self

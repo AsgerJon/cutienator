@@ -1664,6 +1664,14 @@ QMetaSequence *ritual_qset_meta_sequence_QQuickWindow_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQuickWindow *>>());
 }
 
+//  the QMetaAssociation of QSet<QQuickWindow *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QQuickWindow_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QQuickWindow *>>());
+}
+
 //  the QMetaType of QHash<QQuickWindow *, QBackingStore *>, as
 //      QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

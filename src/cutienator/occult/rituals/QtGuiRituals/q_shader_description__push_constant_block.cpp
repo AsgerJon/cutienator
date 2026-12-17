@@ -11,6 +11,8 @@
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderDescription::PushConstantBlock::PushConstantBlock(), which the
 //      compiler writes: every data member as Qt's declaration sets it
@@ -102,6 +104,22 @@ extern "C" Q_DECL_EXPORT
 QList<QShaderDescription::PushConstantBlock> *
 ritual_cute_shader_push_block_list_make() {
   return new QList<QShaderDescription::PushConstantBlock>();
+}
+
+//  the QMetaType of QList<QShaderDescription::PushConstantBlock>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_push_block_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QShaderDescription::PushConstantBlock>>());
+}
+
+//  the QMetaSequence of QList<QShaderDescription::PushConstantBlock>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_push_block_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QShaderDescription::PushConstantBlock>>());
 }
 
 //  void QList<QShaderDescription::PushConstantBlock>::append(const

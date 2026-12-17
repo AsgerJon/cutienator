@@ -6,8 +6,8 @@ QMetaAssociation binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromContainer', written by hand on 2026-12-06, and '__eq__', '__ne__',
-#  written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-17, and 'fromContainer', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from ..cute import WAIT
+from ..cute import CuteContainer
 
 from ..occult import Rituals
 from . import QMetaContainer
@@ -884,11 +885,12 @@ class QMetaAssociation(QMetaContainer):
   @overload(type)
   def fromContainer(kind: type) -> QMetaAssociation:
     """
-    Gives what Qt's meta-type system knows of a specialization of a map
-    as an association, as Qt's template 'QMetaAssociation
+    Gives what Qt's meta-type system knows of a specialization of a map or
+    of a set as an association, as Qt's template 'QMetaAssociation
     QMetaAssociation::fromContainer<C>()':
     'fromContainer<QMap<QString, QVariant>>()' is
-    'fromContainer(QMap[str, QVariant])'. Written by hand: a template is
+    'fromContainer(QMap[str, QVariant])'. A set has keys and no values:
+    'fromContainer(QSet[QUrl])'. Written by hand: a template is
     no single function the generator can call; it stands on the ritual
     of the specialization ('ritual_map_meta_association_...'), which the
     compiler fills in as in C++; see MetaTypeExpert.
@@ -912,12 +914,14 @@ class QMetaAssociation(QMetaContainer):
     ------
 
     TypeError
-      'kind' is no specialization of a map.
+      'kind' is no specialization of a map or a set.
     """
-    rituals = getattr(kind, '__map_rituals__', None)
+    rituals = getattr(kind, '__map_rituals__', None) or getattr(
+        kind, '__set_rituals__', None)
     if not rituals:
-      infoSpec = """'%s' is no specialization of a map of Qt."""
+      infoSpec = """'%s' is no specialization of a map or a set of Qt."""
       raise TypeError(' '.join((infoSpec % kind.__name__).split()))
-    ritualName = rituals['make'].replace('_make_', '_meta_association_', 1)
+    ritualName = CuteContainer.getMetaRitual(
+        rituals['make'], 'meta_association')
     address = Rituals.callFrom(kind._getPartName(), ritualName)
     return QMetaAssociation._cuteOwning(address)

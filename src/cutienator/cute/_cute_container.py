@@ -1,0 +1,343 @@
+"""
+CuteContainer is what the cute lists, sets and maps of Qt have in common.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+from __future__ import annotations
+
+import ctypes
+import re
+from typing import TYPE_CHECKING
+
+from ..occult import Rituals, Ugly
+from . import CuteMixin, MetaCute, Signal
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Dict, List, Optional, Tuple
+
+
+class CuteContainer(CuteMixin, metaclass=MetaCute):
+  """
+  What QList, QSet and the maps of Qt have in common here. In Qt they have
+  nothing in common but that its meta-type system knows each of them: a
+  QMetaSequence says how a list is changed, a QMetaAssociation how a set or a
+  map is, each by functions C++ fills in for the specialization. A list
+  inserts and removes by its QMetaSequence, and a set and a map look up,
+  remove and are read by their QMetaAssociation. So a specialization needs
+  one ritual for all of it, the one giving that object
+  ('ritual_list_meta_sequence_QUrl'), and the rituals working on it are the
+  same for every one ('cute_containers.cpp' of QtCore).
+
+  You never use this class by name.
+
+  Terms
+  -----
+
+  - A side of a container is what it holds at one end: 'element' for a list
+    or a set, 'key' and 'value' for a map. The specialization says of each
+    its name, its class and how one crosses to C++, as
+    '__element_name__', '__element_class__' and '__element_crossing__'.
+  - A cell is the memory one of a side lies in, as C++ has it: four bytes for
+    a 'quint32', an address for a QAction. Qt's two classes take and give one
+    by the address of its cell.
+  """
+
+  #@ NAMESPACE
+
+  #  Class Variables
+  #  In a class of containers: what its specializations are known by to Qt's
+  #  meta-type system, as the names of their rituals have it.
+  __meta_role__ = 'meta_association'
+  #  In a specialization: the address of its QMetaSequence or its
+  #  QMetaAssociation, asked for once and kept for good; and the type of
+  #  'ctypes' of the cell of each side, under the name of the side.
+  __meta_container__: Optional[int] = None
+  __side_numbers__: Optional[Dict[str, Any]] = None
+  #  The type of 'ctypes' of each type of number, under the name the
+  #  specialization has it by; see 'QList.__number_specializations__'.
+  __number_cells__ = {
+      'int': ctypes.c_int, 'quint32': ctypes.c_uint,
+      'qint64': ctypes.c_longlong, 'quint64': ctypes.c_ulonglong,
+      'qsizetype': ctypes.c_ssize_t, 'qint16': ctypes.c_short,
+      'quint16': ctypes.c_ushort, 'quint8': ctypes.c_ubyte,
+      'qint8': ctypes.c_byte, 'qreal': ctypes.c_double,
+      'float': ctypes.c_float, 'bool': ctypes.c_bool,
+  }
+
+  #@ GETTERS
+
+  @staticmethod
+  def getMetaRitual(make: str, role: str) -> str:
+    """
+    Gives the ritual of a specialization that gives what Qt's meta-type
+    system knows of it, by the name of the one making it:
+    'ritual_list_meta_type_QUrl' for 'ritual_list_make_QUrl', and
+    'ritual_cute_shader_key_list_meta_type' for
+    'ritual_cute_shader_key_list_make'.
+
+    Parameters
+    ----------
+
+    make : str
+      The ritual making one.
+
+    role : str
+      'meta_type', 'meta_sequence' or 'meta_association'.
+    """
+    return re.sub('_make(?=_|$)', '_%s' % role, make, count=1)
+
+  @classmethod
+  def _getRituals(cls) -> Dict[str, str]:
+    """Gives the rituals of the specialization, completed: 'make', 'size' and
+    so on."""
+    kind = cls._getMadeSpecialization()
+    for name in ('__list_rituals__', '__set_rituals__', '__map_rituals__'):
+      rituals = kind.__dict__.get(name, None)
+      if rituals:
+        return rituals
+    infoSpec = """'%s' is no specialization of a container of Qt."""
+    raise TypeError(infoSpec % cls.__name__)
+
+  @classmethod
+  def _findMeta(cls) -> int:
+    """
+    Gives the address of the QMetaSequence or the QMetaAssociation of the
+    specialization, which C++ makes once and nobody removes.
+
+    Raises
+    ------
+
+    NotImplementedError
+      The specialization has no ritual giving it, as a map whose values
+      cannot be made of nothing, 'QMap[int, QEventPoint]': C++ has no
+      QMetaAssociation of it.
+    """
+    kind = cls._getMadeSpecialization()
+    meta = kind.__dict__.get('__meta_container__', None)
+    if meta is None:
+      name = cls.getMetaRitual(
+          kind._getRituals()['make'], kind.__meta_role__)
+      meta = Rituals.callFrom(kind._getPartName(), name)
+      type.__setattr__(kind, '__meta_container__', meta)
+    return meta
+
+  @classmethod
+  def _findNumber(cls, side: str) -> Any:
+    """Gives the type of 'ctypes' a number, a member or an address lies in
+    memory as, for one side of the specialization."""
+    kind = cls._getMadeSpecialization()
+    numbers = kind.__dict__.get('__side_numbers__', None)
+    if numbers is None:
+      numbers = dict()
+      type.__setattr__(kind, '__side_numbers__', numbers)
+    if side not in numbers:
+      crossing = getattr(kind, '__%s_crossing__' % side)
+      if crossing == 'address':
+        numbers[side] = ctypes.c_void_p
+      elif crossing == 'enum':
+        metaType = kind._findMetaType(side)
+        numbers[side] = Signal._enumNumber(
+            metaType.sizeOf(), metaType.flags().value)
+      else:
+        name = getattr(kind, '__%s_name__' % side).rpartition(' ')[2]
+        numbers[side] = cls.__number_cells__[name]
+    return numbers[side]
+
+  @classmethod
+  def _findMetaType(cls, side: str) -> Any:
+    """Gives the QMetaType of what one side of the specialization holds."""
+    from ..QtCore import QMetaAssociation, QMetaSequence
+    kind = cls._getMadeSpecialization()
+    if kind.__meta_role__ == 'meta_sequence':
+      return QMetaSequence.fromContainer(kind).valueMetaType()
+    meta = QMetaAssociation.fromContainer(kind)
+    return meta.mappedMetaType() if side == 'value' else meta.keyMetaType()
+
+  #@ Python API
+
+  def __len__(self) -> int:
+    """Gives how many the container holds."""
+    return self.size()
+
+  def __copy__(self) -> Any:
+    """Gives a new one holding what this one holds, for 'copy.copy': copies
+    of its values, as C++ copies a container, and the same objects where it
+    holds them by their address."""
+    return self._copyToKeep()
+
+  def __deepcopy__(self, memo: Dict[int, Any]) -> Any:
+    """As '__copy__': C++ has one way to copy a container."""
+    return self._copyToKeep()
+
+  #@ DOMAIN SPECIFIC
+
+  @staticmethod
+  def _partOf(held: Any, wanted: type, kept: bool = True) -> Optional[int]:
+    """
+    Gives the address a container of addresses has for an object: that of the
+    part of it belonging to the class the container holds. That is another
+    than the address of the object where the class of the object is built on
+    that one beside another, as a QGraphicsTextItem is a QObject first and a
+    QGraphicsItem second.
+
+    Parameters
+    ----------
+
+    held : Any
+      The cute object.
+
+    wanted : type
+      The cute class the container holds, as 'QGraphicsItem'.
+
+    kept : bool
+      Whether Qt keeps the address, as in a list it is put into, or only
+      compares it, as where it is looked for: the object stays Python's then.
+      See 'CuteMixin._addressOf'.
+    """
+    qtClass = wanted.__dict__.get('__qt_class__', None)
+    if qtClass is None or held._findCast(qtClass) is None:
+      qtClass = None
+    if kept:
+      return CuteMixin._addressOf(held, qtClass)
+    if qtClass is None:
+      return held.uglySide.getAddress()
+    return held._addressAs(qtClass)
+
+  def _cellOf(self, side: str, handed: Any) -> Tuple[int, Any]:
+    """
+    Lays what a ritual of the specialization takes for one of a side into
+    memory, as Qt's QMetaSequence and QMetaAssociation want it.
+
+    Parameters
+    ----------
+
+    side : str
+      'element', 'key' or 'value'.
+
+    handed : Any
+      The address of a value of a class of Qt or of an object, the number of
+      a member, a number, or a text.
+
+    Returns
+    -------
+
+    Tuple[int, Any]
+      The address of the cell, and what holds it: the caller keeps that until
+      Qt has read the cell.
+
+    Raises
+    ------
+
+    OverflowError
+      A whole number does not fit in its type of C++.
+    """
+    kind = self._getMadeSpecialization()
+    crossing = getattr(kind, '__%s_crossing__' % side)
+    if crossing in ('value', 'list'):
+      return handed, None
+    if crossing == 'text':
+      from ..QtCore import QString
+      text = QString(handed)
+      return text.uglySide.getAddress(), text
+    number = self._findNumber(side)
+    if crossing == 'number':
+      self._checkWhole(number, handed, "A '%s' was handed" % kind.__name__)
+    if crossing == 'address':
+      #  No ritual of an object runs here, so no one else would forget the
+      #  note that it was handed over: it stays kept until Qt removes it.
+      Ugly.takeHanded(handed)
+    cell = number(handed)
+    return ctypes.addressof(cell), cell
+
+  def _takeOf(self, side: str, given: Any) -> Any:
+    """Turns what a ritual gives for one of a side into it: a new cute object
+    around a copy, the cute object standing for an address, the member of an
+    enumerating class, or the text or the number itself."""
+    kind = self._getMadeSpecialization()
+    wanted = getattr(kind, '__%s_class__' % side)
+    crossing = getattr(kind, '__%s_crossing__' % side)
+    if crossing in ('value', 'list'):
+      return wanted._cuteOwning(given)
+    if crossing == 'address':
+      return wanted._cuteAt(given)
+    if crossing == 'enum':
+      return wanted(given)
+    return given
+
+  def _walk(self, side: str) -> List[Any]:
+    """
+    Gives every one of a side of a set or a map, in the order Qt goes through
+    them, stepping from each to the next: so reading takes as many steps as
+    there are elements. All of them are read before the first is given, so a
+    program may change the container while it goes through them.
+
+    Parameters
+    ----------
+
+    side : str
+      'element' for a set, 'key' or 'value' for a map.
+    """
+    kind = self._getMadeSpecialization()
+    meta, mapped = self._findMeta(), side == 'value'
+    crossing = getattr(kind, '__%s_crossing__' % side)
+    count, ritual, cell = self.size(), 'ritual_cute_association_next', None
+    if crossing == 'text':
+      ritual = 'ritual_cute_association_next_text'
+    elif crossing in ('value', 'list'):
+      ritual = 'ritual_cute_association_next_copy'
+    else:
+      cell = self._findNumber(side)()
+    spot = Rituals.callFrom(
+        'QtCore', 'ritual_ZNK14QMetaContainer10constBeginEPKv', meta,
+        self.uglySide.getAddress())
+    out = []
+    try:
+      for _ in range(count):
+        if cell is None:
+          given = Rituals.callFrom('QtCore', ritual, meta, spot, mapped)
+        else:
+          Rituals.callFrom(
+              'QtCore', ritual, meta, spot, mapped, ctypes.addressof(cell))
+          given = cell.value
+        out.append(self._takeOf(side, given))
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_ZNK14QMetaContainer20destroyConstIteratorEPKv',
+          meta, spot)
+    return out
+
+  @staticmethod
+  def _elementsOf(given: Any) -> List[Any]:
+    """
+    Gives what a list or a set is made of where it is made of neither a list
+    nor a tuple of Python: each element of anything Python goes through, as a
+    'range', a set, or another list of Qt.
+
+    Raises
+    ------
+
+    TypeError
+      Nothing goes through it.
+    """
+    try:
+      return [*given]
+    except TypeError:
+      if hasattr(type(given), '__iter__'):
+        raise
+      infoSpec = """A list or a set is made of elements, as of those of a
+      list or a 'range', but was handed '%s'."""
+      info = infoSpec % type(given).__name__
+      raise TypeError(' '.join(info.split())) from None
+
+  #@ PUBLIC METHODS
+
+  def isEmpty(self) -> bool:
+    """Calls Qt's 'bool isEmpty() const': whether it holds nothing."""
+    return self.size() == 0
+
+  def clear(self) -> None:
+    """Calls Qt's 'void clear()': takes everything out. Objects held by their
+    address are not removed."""
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZNK14QMetaContainer5clearEPv', self._findMeta(),
+        self.uglySide.getAddress())

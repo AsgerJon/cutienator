@@ -308,4 +308,13 @@ QMetaSequence *ritual_qset_meta_sequence_QPrintEngine__PrintEnginePropertyKey() 
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QPrintEngine::PrintEnginePropertyKey>>());
 }
 
+//  the QMetaAssociation of QSet<QPrintEngine::PrintEnginePropertyKey>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *
+ritual_qset_meta_association_QPrintEngine__PrintEnginePropertyKey() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<
+      QSet<QPrintEngine::PrintEnginePropertyKey>>());
+}
+
 #endif  // !defined(QT_NO_PRINTER)

@@ -11,6 +11,8 @@
       "nothing", "address", "address"
     ],
     "ritual_cute_list_make_custom_series_data": ["address"],
+    "ritual_cute_list_meta_type_custom_series_data": ["address"],
+    "ritual_cute_list_meta_sequence_custom_series_data": ["address"],
     "ritual_cute_list_add_custom_series_data": [
       "nothing", "address", "address"
     ],

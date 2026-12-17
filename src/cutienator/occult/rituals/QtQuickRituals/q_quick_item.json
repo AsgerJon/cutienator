@@ -560,6 +560,7 @@
     "ritual_list_meta_sequence_QQuickItem_ptr": ["address"],
     "ritual_qset_meta_type_QQuickItem_ptr": ["address"],
     "ritual_qset_meta_sequence_QQuickItem_ptr": ["address"],
+    "ritual_qset_meta_association_QQuickItem_ptr": ["address"],
     "ritual_map_meta_type_QHash_QQuickItem_ptr_QMetaObject__Connection": [
       "address"
     ],

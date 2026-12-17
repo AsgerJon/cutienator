@@ -347,6 +347,36 @@ class CuteMixin(BaseObject):
       return place + size
     return self._placeAt(place, size)
 
+  def _checkPart(self, place: int, count: int, size: int) -> None:
+    """
+    Looks whether there are as many as a count says in this object, from a
+    place on: for a function of Qt that reads or writes a piece without
+    looking, as 'QString::sliced'. The place after the last is one for a
+    count of 0.
+
+    Parameters
+    ----------
+
+    place : int
+      The place, 0 for the first.
+
+    count : int
+      How many of them are wanted.
+
+    size : int
+      How many there are.
+
+    Raises
+    ------
+
+    IndexError
+      They are not all there.
+    """
+    if not 0 <= place <= size or not 0 <= count <= size - place:
+      infoSpec = """This '%s' holds %d, and has not %d from place %d on."""
+      raise IndexError(
+          infoSpec % (type(self).__name__, size, count, place))
+
   @staticmethod
   def _madeMemoryOf(creationCall: Callable) -> Tuple[Any, ...]:
     """

@@ -586,3 +586,11 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_QtROClientIoDevice_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QtROClientIoDevice *>>());
 }
+
+//  the QMetaAssociation of QSet<QtROClientIoDevice *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QtROClientIoDevice_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QtROClientIoDevice *>>());
+}

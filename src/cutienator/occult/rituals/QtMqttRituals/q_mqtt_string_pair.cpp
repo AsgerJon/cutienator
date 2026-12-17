@@ -89,3 +89,53 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QMqttStringPair() {
   return new QMetaType(QMetaType::fromType<QMqttStringPair>());
 }
+
+//  QList<QMqttStringPair>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMqttStringPair> *ritual_list_make_QMqttStringPair() {
+  return new QList<QMqttStringPair>();
+}
+
+//  void QList<QMqttStringPair>::append(const QMqttStringPair &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMqttStringPair(
+    QList<QMqttStringPair> *self,
+    const QMqttStringPair *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMqttStringPair>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMqttStringPair(
+    const QList<QMqttStringPair> *self) {
+  return self->size();
+}
+
+//  const QMqttStringPair &QList<QMqttStringPair>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMqttStringPair *ritual_list_at_QMqttStringPair(
+    const QList<QMqttStringPair> *self,
+    long long index) {
+  return new QMqttStringPair(self->at(index));
+}
+
+//  QList<QMqttStringPair>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMqttStringPair(QList<QMqttStringPair> *self) {
+  delete self;
+}
+
+//  the QMetaType of QList<QMqttStringPair>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMqttStringPair() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QMqttStringPair>>());
+}
+
+//  the QMetaSequence of QList<QMqttStringPair>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMqttStringPair() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QMqttStringPair>>());
+}

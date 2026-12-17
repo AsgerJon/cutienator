@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QList
 
 
 class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
@@ -381,3 +382,15 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QXmlStreamAttribute>', by hand: 'QList[QXmlStreamAttribute]'
+#  gives it, and QXmlStreamAttributes is built on it.
+QList.createSpecialization(
+    QXmlStreamAttribute, 'value',
+    make='ritual_list_make_QXmlStreamAttribute',
+    add='ritual_list_add_QXmlStreamAttribute',
+    size='ritual_list_size_QXmlStreamAttribute',
+    at='ritual_list_at_QXmlStreamAttribute',
+    drop='ritual_list_drop_QXmlStreamAttribute',
+)

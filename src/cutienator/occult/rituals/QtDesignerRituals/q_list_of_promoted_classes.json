@@ -7,6 +7,8 @@
   ],
   "sigils": {
     "ritual_cute_promoted_class_list_make": ["address"],
+    "ritual_cute_promoted_class_list_meta_type": ["address"],
+    "ritual_cute_promoted_class_list_meta_sequence": ["address"],
     "ritual_cute_promoted_class_list_add": [
       "nothing", "address", "address"
     ],

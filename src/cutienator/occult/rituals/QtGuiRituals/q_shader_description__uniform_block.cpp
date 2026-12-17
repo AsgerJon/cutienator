@@ -11,6 +11,8 @@
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderDescription::UniformBlock::UniformBlock(), which the compiler
 //      writes: every data member as Qt's declaration sets it
@@ -150,6 +152,22 @@ extern "C" Q_DECL_EXPORT
 QList<QShaderDescription::UniformBlock> *
 ritual_cute_shader_uniform_block_list_make() {
   return new QList<QShaderDescription::UniformBlock>();
+}
+
+//  the QMetaType of QList<QShaderDescription::UniformBlock>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_uniform_block_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QShaderDescription::UniformBlock>>());
+}
+
+//  the QMetaSequence of QList<QShaderDescription::UniformBlock>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_uniform_block_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QShaderDescription::UniformBlock>>());
 }
 
 //  void QList<QShaderDescription::UniformBlock>::append(const

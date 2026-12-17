@@ -20,6 +20,22 @@ ritual_cute_ua_status_code_hash_make() {
   return new QHash<quint32, QOpcUa::UaStatusCode>();
 }
 
+//  the QMetaType of QHash<quint32, QOpcUa::UaStatusCode>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_ua_status_code_hash_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QHash<quint32, QOpcUa::UaStatusCode>>());
+}
+
+//  the QMetaAssociation of QHash<quint32, QOpcUa::UaStatusCode>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_cute_ua_status_code_hash_meta_association() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<
+      QHash<quint32, QOpcUa::UaStatusCode>>());
+}
+
 //  QHash<quint32, QOpcUa::UaStatusCode>: insert(const Key &key, const T
 //      &value)
 extern "C" Q_DECL_EXPORT

@@ -12,7 +12,9 @@ QByteArrayView binding of the Qt C++
 #  2026-12-15, and '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
 #  '__ge__', written by hand on 2026-12-17, and 'at', '__getitem__',
 #  '__len__', '__iter__', '__reversed__', written by hand on 2026-12-17, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'front', 'back', 'first', 'last', 'sliced', 'slice', 'chopped', 'chop',
+#  'truncate', '__getitem__', 'left', 'right', 'mid', 'trimmed', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -319,10 +321,20 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     QByteArrayView
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView QByteArrayView::first(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNK14QByteArrayView5firstEx', n)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload()
   def first(self) -> str:
@@ -336,8 +348,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the view is empty. Qt itself does not look.
     """
     #  char QByteArrayView::first() const
+    self._placeAt(0, self.size())
     letter = self.uglySide.call('ritual_ZNK14QByteArrayView5firstEv')
     return letter.decode('latin-1')
 
@@ -359,10 +378,20 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     QByteArrayView
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView QByteArrayView::last(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNK14QByteArrayView4lastEx', n)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload()
   def last(self) -> str:
@@ -376,8 +405,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the view is empty. Qt itself does not look.
     """
     #  char QByteArrayView::last() const
+    self._placeAt(0, self.size())
     letter = self.uglySide.call('ritual_ZNK14QByteArrayView4lastEv')
     return letter.decode('latin-1')
 
@@ -399,10 +435,20 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     QByteArrayView
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView QByteArrayView::sliced(qsizetype pos) const
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZNK14QByteArrayView6slicedEx', pos)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int, int)
   def sliced(self, pos: int, n: int) -> QByteArrayView:
@@ -426,13 +472,23 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     QByteArrayView
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView QByteArrayView::sliced(qsizetype pos, qsizetype n)
     #      const
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call(
         'ritual_ZNK14QByteArrayView6slicedExx', pos, n,
     )
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def chopped(self, len: int) -> QByteArrayView:
@@ -452,10 +508,20 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     QByteArrayView
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView QByteArrayView::chopped(qsizetype len) const
+    self._checkPart(0, len, self.size())
     address = self.uglySide.call('ritual_ZNK14QByteArrayView7choppedEx', len)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def left(self, n: int) -> QByteArrayView:
@@ -478,7 +544,10 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayView QByteArrayView::left(qsizetype n) const
     address = self.uglySide.call('ritual_ZNK14QByteArrayView4leftEx', n)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def right(self, n: int) -> QByteArrayView:
@@ -501,7 +570,10 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayView QByteArrayView::right(qsizetype n) const
     address = self.uglySide.call('ritual_ZNK14QByteArrayView5rightEx', n)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   @overload(int, int)
@@ -529,7 +601,10 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayView QByteArrayView::mid(qsizetype pos, qsizetype n) const
     address = self.uglySide.call('ritual_ZNK14QByteArrayView3midExx', pos, n)
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   def trimmed(self) -> QByteArrayView:
     """
@@ -545,7 +620,10 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayView QByteArrayView::trimmed() const
     address = self.uglySide.call('ritual_ZNK14QByteArrayView7trimmedEv')
-    return QByteArrayView._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QByteArrayView._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload()
   @overload(int)
@@ -1226,8 +1304,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the view is empty. Qt itself does not look.
     """
     #  char QByteArrayView::front() const
+    self._placeAt(0, self.size())
     letter = self.uglySide.call('ritual_ZNK14QByteArrayView5frontEv')
     return letter.decode('latin-1')
 
@@ -1242,8 +1327,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the view is empty. Qt itself does not look.
     """
     #  char QByteArrayView::back() const
+    self._placeAt(0, self.size())
     letter = self.uglySide.call('ritual_ZNK14QByteArrayView4backEv')
     return letter.decode('latin-1')
 
@@ -1392,6 +1484,26 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     n = self._placeFromEnd(n, self.size())
     letter = self.uglySide.call('ritual_ZNK14QByteArrayViewixEx', n)
     return letter.decode('latin-1')
+
+  @overload(slice)
+  def __getitem__(self, index: slice) -> QByteArrayView:
+    """
+    Gives a piece, as 'view[1:3]': a view of it, as 'sliced' does.
+    By hand.
+
+    Raises
+    ------
+
+    ValueError
+      A step other than one, as in 'view[::2]': a view is one piece of
+      what it views.
+    """
+    places = range(*index.indices(self.size()))
+    if places.step != 1:
+      infoSpec = """A 'QByteArrayView' is one piece of what it views, and
+      gives none with a step of %d."""
+      raise ValueError(' '.join((infoSpec % places.step).split()))
+    return self.sliced(places.start, len(places))
 
   def __len__(self) -> int:
     """Gives how many bytes it views, as 'size()'. Written by hand."""
@@ -2096,8 +2208,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Optional[QByteArrayView]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView &QByteArrayView::slice(qsizetype pos)
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZN14QByteArrayView5sliceEx', pos)
     return QByteArrayView._cuteAt(address)
 
@@ -2124,8 +2243,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Optional[QByteArrayView]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  QByteArrayView &QByteArrayView::slice(qsizetype pos, qsizetype n)
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call(
         'ritual_ZN14QByteArrayView5sliceExx', pos, n,
     )
@@ -2143,8 +2269,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  void QByteArrayView::truncate(qsizetype n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN14QByteArrayView8truncateEx', n)
 
   @overload(int)
@@ -2159,8 +2292,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The view has no such piece. Qt itself does not look.
     """
     #  void QByteArrayView::chop(qsizetype n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN14QByteArrayView4chopEx', n)
 
   @staticmethod

@@ -23,8 +23,10 @@ QString binding of the Qt C++
 #  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
 #  '_compareText', 'fromRawData', 'setRawData', 'setUnicode', 'insert',
 #  'append', 'prepend', 'replace', written by hand on 2026-12-17, and 'at',
-#  '__getitem__', '__len__', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__getitem__', '__len__', written by hand on 2026-12-17, and 'front',
+#  'back', 'first', 'last', 'sliced', 'slice', 'chopped', '__getitem__',
+#  written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1524,8 +1526,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QString::front() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK7QString5frontEv')
     return QChar._cuteOwning(address)
 
@@ -1540,8 +1549,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QString::back() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK7QString4backEv')
     return QChar._cuteOwning(address)
 
@@ -2268,8 +2284,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString QString::first(qsizetype n) const
+    self._checkPart(0, n, self.size())
     return self.uglySide.call('ritual_ZNKR7QString5firstEx', n)
 
   @overload(int)
@@ -2290,8 +2313,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString QString::last(qsizetype n) const
+    self._checkPart(0, n, self.size())
     return self.uglySide.call('ritual_ZNKR7QString4lastEx', n)
 
   @overload(int)
@@ -2312,8 +2342,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString QString::sliced(qsizetype pos) const
+    self._checkPart(pos, 0, self.size())
     return self.uglySide.call('ritual_ZNKR7QString6slicedEx', pos)
 
   @overload(int, int)
@@ -2337,8 +2374,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString QString::sliced(qsizetype pos, qsizetype n) const
+    self._checkPart(pos, n, self.size())
     return self.uglySide.call('ritual_ZNKR7QString6slicedExx', pos, n)
 
   @overload(int)
@@ -2359,8 +2403,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString QString::chopped(qsizetype n) const
+    self._checkPart(0, n, self.size())
     return self.uglySide.call('ritual_ZNKR7QString7choppedEx', n)
 
   @overload(str)
@@ -4390,6 +4441,20 @@ class QString(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK7QStringixEx', i)
     return QChar._cuteOwning(address)
 
+  @overload(slice)
+  def __getitem__(self, index: slice) -> str:
+    """
+    Gives a piece, as 'text[1:3]': a str, as 'sliced' does.
+    By hand.
+    """
+    places = range(*index.indices(self.size()))
+    if places.step == 1:
+      return self.sliced(places.start, len(places))
+    #  A place is one of UTF-16's units, of which some letters have two.
+    units = str(self).encode('utf-16-le', 'surrogatepass')
+    return b''.join(units[2 * place:2 * place + 2] for place in places
+                    ).decode('utf-16-le', 'surrogatepass')
+
   def __len__(self) -> int:
     """Gives how many letters it holds, as 'size()'. Written by hand."""
     return self.size()
@@ -4945,8 +5010,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString &QString::slice(qsizetype pos)
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZN7QString5sliceEx', pos)
     return Rituals.takeText(address)
 
@@ -4971,8 +5043,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QString &QString::slice(qsizetype pos, qsizetype n)
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call('ritual_ZN7QString5sliceExx', pos, n)
     return Rituals.takeText(address)
 

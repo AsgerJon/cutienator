@@ -68,6 +68,22 @@ QList<QPlatformScreen::Mode> *ritual_cute_platform_screen_mode_list_make() {
   return new QList<QPlatformScreen::Mode>();
 }
 
+//  the QMetaType of QList<QPlatformScreen::Mode>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_platform_screen_mode_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QPlatformScreen::Mode>>());
+}
+
+//  the QMetaSequence of QList<QPlatformScreen::Mode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_platform_screen_mode_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QPlatformScreen::Mode>>());
+}
+
 //  void QList<QPlatformScreen::Mode>::append(const QPlatformScreen::Mode
 //      &value)
 extern "C" Q_DECL_EXPORT

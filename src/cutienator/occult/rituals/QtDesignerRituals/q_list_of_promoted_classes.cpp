@@ -9,12 +9,30 @@
 //  'QDesignerPromotionInterface._createPromotedClassList' of QtDesigner.
 #include <QtDesigner/abstractpromotioninterface.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QList<QDesignerPromotionInterface::PromotedClass>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QDesignerPromotionInterface::PromotedClass> *
 ritual_cute_promoted_class_list_make() {
   return new QList<QDesignerPromotionInterface::PromotedClass>();
+}
+
+//  the QMetaType of QList<QDesignerPromotionInterface::PromotedClass>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_promoted_class_list_meta_type() {
+  return new QMetaType(QMetaType::fromType<
+      QList<QDesignerPromotionInterface::PromotedClass>>());
+}
+
+//  the QMetaSequence of QList<QDesignerPromotionInterface::PromotedClass>,
+//      as QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_promoted_class_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QDesignerPromotionInterface::PromotedClass>>());
 }
 
 //  void QList<QDesignerPromotionInterface::PromotedClass>::append(const

@@ -51,6 +51,9 @@
     ],
     "ritual_qset_meta_sequence_QRangeModelDetails__ConnectionStorage__Connection": [
       "address"
+    ],
+    "ritual_qset_meta_association_QRangeModelDetails__ConnectionStorage__Connection": [
+      "address"
     ]
   }
 }

@@ -866,6 +866,14 @@ QMetaSequence *ritual_qset_meta_sequence_QSGTexture_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSGTexture *>>());
 }
 
+//  the QMetaAssociation of QSet<QSGTexture *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QSGTexture_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QSGTexture *>>());
+}
+
 //  the QMetaType of QHash<QObject *, QSGTexture *>, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT

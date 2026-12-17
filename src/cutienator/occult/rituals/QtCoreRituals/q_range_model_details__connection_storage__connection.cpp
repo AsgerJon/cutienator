@@ -135,5 +135,15 @@ QMetaSequence *ritual_qset_meta_sequence_QRangeModelDetails__ConnectionStorage__
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QRangeModelDetails::ConnectionStorage::Connection>>());
 }
 
+//  the QMetaAssociation of
+//      QSet<QRangeModelDetails::ConnectionStorage::Connection>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *
+ritual_qset_meta_association_QRangeModelDetails__ConnectionStorage__Connection() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<
+      QSet<QRangeModelDetails::ConnectionStorage::Connection>>());
+}
+
 #endif  // !defined(Q_QDOC)
 #endif  // QT_CONFIG(rangemodel)

@@ -107,6 +107,8 @@
     "ritual_drop_QTimeZone__QLocale_Territory": ["nothing", "address"],
     "ritual_drop_QTimeZone__QTimeZone_OffsetDataList": ["nothing", "address"],
     "ritual_cute_offset_data_list_make": ["address"],
+    "ritual_cute_offset_data_list_meta_type": ["address"],
+    "ritual_cute_offset_data_list_meta_sequence": ["address"],
     "ritual_cute_offset_data_list_add": ["nothing", "address", "address"],
     "ritual_cute_offset_data_list_size": ["long long", "address"],
     "ritual_cute_offset_data_list_at": ["address", "address", "long long"],

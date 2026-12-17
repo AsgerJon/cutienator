@@ -668,4 +668,12 @@ QMetaSequence *ritual_qset_meta_sequence_QCustomSeries_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QCustomSeries *>>());
 }
 
+//  the QMetaAssociation of QSet<QCustomSeries *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QCustomSeries_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QCustomSeries *>>());
+}
+
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))

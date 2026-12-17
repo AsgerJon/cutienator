@@ -351,6 +351,8 @@
     ],
     "ritual_list_drop_QLocale__Country": ["nothing", "address"],
     "ritual_cute_day_of_week_list_make": ["address"],
+    "ritual_cute_day_of_week_list_meta_type": ["address"],
+    "ritual_cute_day_of_week_list_meta_sequence": ["address"],
     "ritual_cute_day_of_week_list_add": ["nothing", "address", "int"],
     "ritual_cute_day_of_week_list_size": ["long long", "address"],
     "ritual_cute_day_of_week_list_at": ["int", "address", "long long"],

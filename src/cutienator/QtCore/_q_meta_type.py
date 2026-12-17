@@ -12,7 +12,8 @@ QMetaType binding of the Qt C++
 #  2026-12-07 and again on 2026-12-15, and 'registerConverterFunction',
 #  '_convertFunctionForQt', 'registerMutableViewFunction',
 #  '_viewFunctionForQt', '_heldFunctionFor', written by hand on 2026-12-12,
-#  and 'isRegistered', 'isValid', written by hand on 2026-12-17, and kept by
+#  and 'isRegistered', 'isValid', written by hand on 2026-12-17, and
+#  'fromType', '_findCuteHolder', written by hand on 2026-12-17, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2052,11 +2053,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         vars(holder)['__qt_class__'].encode())
     if known:
       return QMetaType(known)
-    rituals = (getattr(holder, '__list_rituals__', None)
-               or getattr(holder, '__map_rituals__', None))
+    #  Those of a specialization itself: a class Qt builds on a list, as
+    #  QPolygon, has a QMetaType of its own.
+    rituals = (vars(holder).get('__list_rituals__', None)
+               or vars(holder).get('__map_rituals__', None)
+               or vars(holder).get('__set_rituals__', None))
     if rituals:
       #  'ritual_list_make_QUrl' -> 'ritual_list_meta_type_QUrl'.
-      ritualName = rituals['make'].replace('_make_', '_meta_type_', 1)
+      from ..cute import CuteContainer
+      ritualName = CuteContainer.getMetaRitual(
+          rituals['make'], 'meta_type')
     else:
       ritualName = 'ritual_meta_type_%s' % (
           vars(holder)['__qt_class__'].replace('::', '_'))
@@ -2077,8 +2083,8 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     for holder in cls.__mro__:
       if '__qt_class__' in vars(holder):
         return holder
-      if getattr(holder, '__list_rituals__', None) or getattr(
-          holder, '__map_rituals__', None):
+      if any(getattr(holder, name, None) for name in (
+          '__list_rituals__', '__map_rituals__', '__set_rituals__')):
         return holder
     infoSpec = """'%s' has no QMetaType: it is no class of Qt and none of
     bool, int, float, str, bytes, list or dict."""

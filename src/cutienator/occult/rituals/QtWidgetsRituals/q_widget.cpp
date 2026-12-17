@@ -4029,6 +4029,14 @@ QMetaSequence *ritual_qset_meta_sequence_QWidget_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QWidget *>>());
 }
 
+//  the QMetaAssociation of QSet<QWidget *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QWidget_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QWidget *>>());
+}
+
 //  the QMetaType of QHash<QWidget *, QRect>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_map_meta_type_QHash_QWidget_ptr_QRect() {

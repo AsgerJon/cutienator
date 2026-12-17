@@ -21,6 +21,13 @@
     "ritual_ZNK15QMqttStringPaireqERKS_": ["bool", "address", "address"],
     "ritual_ZNK15QMqttStringPairneERKS_": ["bool", "address", "address"],
     "ritual_ZN15QMqttStringPairaSERKS_": ["address", "address", "address"],
-    "ritual_meta_type_QMqttStringPair": ["address"]
+    "ritual_meta_type_QMqttStringPair": ["address"],
+    "ritual_list_make_QMqttStringPair": ["address"],
+    "ritual_list_add_QMqttStringPair": ["nothing", "address", "address"],
+    "ritual_list_size_QMqttStringPair": ["long long", "address"],
+    "ritual_list_at_QMqttStringPair": ["address", "address", "long long"],
+    "ritual_list_drop_QMqttStringPair": ["nothing", "address"],
+    "ritual_list_meta_type_QMqttStringPair": ["address"],
+    "ritual_list_meta_sequence_QMqttStringPair": ["address"]
   }
 }

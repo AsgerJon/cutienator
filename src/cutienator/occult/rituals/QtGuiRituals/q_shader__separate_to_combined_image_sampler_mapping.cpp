@@ -13,6 +13,8 @@
 #include <QtGui/rhi/qshader.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShader::SeparateToCombinedImageSamplerMapping::
 //      SeparateToCombinedImageSamplerMapping(), which the compiler writes.
@@ -99,6 +101,23 @@ extern "C" Q_DECL_EXPORT
 QList<QShader::SeparateToCombinedImageSamplerMapping> *
 ritual_cute_shader_sampler_mapping_list_make() {
   return new QList<QShader::SeparateToCombinedImageSamplerMapping>();
+}
+
+//  the QMetaType of QList<QShader::SeparateToCombinedImageSamplerMapping>,
+//      as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_sampler_mapping_list_meta_type() {
+  return new QMetaType(QMetaType::fromType<
+      QList<QShader::SeparateToCombinedImageSamplerMapping>>());
+}
+
+//  the QMetaSequence of
+//      QList<QShader::SeparateToCombinedImageSamplerMapping>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_sampler_mapping_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QShader::SeparateToCombinedImageSamplerMapping>>());
 }
 
 //  void QList<QShader::SeparateToCombinedImageSamplerMapping>::append(

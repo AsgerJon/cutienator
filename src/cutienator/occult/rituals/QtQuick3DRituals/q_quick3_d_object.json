@@ -90,6 +90,7 @@
     "ritual_list_meta_sequence_QQuick3DObject_ptr": ["address"],
     "ritual_qset_meta_type_QQuick3DObject_ptr": ["address"],
     "ritual_qset_meta_sequence_QQuick3DObject_ptr": ["address"],
+    "ritual_qset_meta_association_QQuick3DObject_ptr": ["address"],
     "ritual_map_meta_type_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr": [
       "address"
     ],

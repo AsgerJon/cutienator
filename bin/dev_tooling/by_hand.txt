@@ -3003,3 +3003,87 @@ QtCore QCborValueConstRef _q_cbor_value_const_ref EDITED __iter__, by hand on 20
 QtXml QDomNodeList _q_dom_node_list EDITED __len__, by hand on 2026-12-17 (the ledger's P145 and P149): places as Python has them, by CuteMixin._placeAt and _placeFromEnd: IndexError where C++ reads foreign memory, loops that end
 QtXml QDomNamedNodeMap _q_dom_named_node_map EDITED __iter__, __len__, by hand on 2026-12-17 (the ledger's P145 and P149): places as Python has them, by CuteMixin._placeAt and _placeFromEnd: IndexError where C++ reads foreign memory, loops that end
 QtDBus QDBusArgument _q_d_bus_argument EDITED __lshift__, _writtenHere, _fitWritten, _beginWritten, _lettersOf, _partsOf, __init__, swap, _beginPart, _endPart, _beginNext, beginArray, beginMap, _beginMapOf, appendVariant, by hand on 2026-12-17 (the ledger's P142): what goes into an array or a map has to be of its type: the library of D-Bus ends the program else
+QtCore QAnyStringView _q_any_string_view EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), by hand on 2026-12-17
+QtCore QBitArray _q_bit_array EDITED fill looks for the bits (P150), a piece by [], by hand on 2026-12-17
+QtCore QByteArray _q_byte_array EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), a piece by [], by hand on 2026-12-17
+QtCore QByteArrayView _q_byte_array_view EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), a piece by [], and a piece holds the view (P155), by hand on 2026-12-17
+QtCore QCborArray _q_cbor_array EDITED removeAt, takeAt, removeFirst, removeLast, takeFirst, takeLast look for the place (P150), by hand on 2026-12-17
+QtCore QHash _q_hash EDITED remove (P68), by hand on 2026-12-17
+QtCore QItemSelection _q_item_selection EDITED built on QList[QItemSelectionRange], '__empty_ritual__' (P151), by hand on 2026-12-17
+QtCore QItemSelectionRange _q_item_selection_range EDITED its list at the end of the file (P151), by hand on 2026-12-17
+QtCore QLatin1String _q_latin1_string EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), and a piece and a copy hold the view (P155), by hand on 2026-12-17
+QtCore QList _q_list EDITED the changes of a list (P68, P152), what a class Qt builds on one has (P151), by hand on 2026-12-17
+QtCore QMap _q_map EDITED firstKey, lastKey, first, last (P68), by hand on 2026-12-17
+QtCore QMetaAssociation _q_meta_association EDITED fromContainer knows sets and maps named by hand (P154), by hand on 2026-12-17
+QtCore QMetaSequence _q_meta_sequence EDITED fromContainer knows sets and lists named by hand (P154), by hand on 2026-12-17
+QtCore QMetaType _q_meta_type EDITED fromType knows sets, lists named by hand and classes built on a list (P154), by hand on 2026-12-17
+QtCore QMultiHash _q_multi_hash EDITED built on CuteMultiMap (P68), by hand on 2026-12-17
+QtCore QMultiMap _q_multi_map EDITED built on CuteMultiMap; firstKey, lastKey, first, last (P68), by hand on 2026-12-17
+QtCore QSet _q_set EDITED what is taken out of a set, and sets joined (P68, P152), by hand on 2026-12-17
+QtCore QString _q_string EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), a piece by [], by hand on 2026-12-17
+QtCore QStringList _q_string_list EDITED the functions a list of text has of its own (P68), by hand on 2026-12-17
+QtCore QStringView _q_string_view EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), a piece by [], by hand on 2026-12-17
+QtCore QXmlStreamAttribute _q_xml_stream_attribute EDITED its list at the end of the file (P151), by hand on 2026-12-17
+QtCore QXmlStreamAttributes _q_xml_stream_attributes EDITED built on QList[QXmlStreamAttribute], '__empty_ritual__', append; '__eq__' is QList's again (P151), by hand on 2026-12-17
+QtCore5Compat QStringRef _q_string_ref EDITED front, back, first, last, sliced, slice, chopped, chop and truncate look for the place or the count where Qt does not (P150), by hand on 2026-12-17
+QtGui QPolygon _q_polygon EDITED built on QList[QPoint], '__empty_ritual__'; '__eq__' is QList's again (P151); point, setPoint, setPoints, putPoints, _checkNumbers, __init__ look for the points (P150), by hand on 2026-12-17
+QtGui QPolygonF _q_polygon_f EDITED built on QList[QPointF], '__empty_ritual__'; '__eq__' is QList's again (P151), by hand on 2026-12-17
+QtMqtt QMqttStringPair _q_mqtt_string_pair EDITED its list at the end of the file (P151), by hand on 2026-12-17
+QtMqtt QMqttUserProperties _q_mqtt_user_properties EDITED built on QList[QMqttStringPair], '__empty_ritual__' (P151), by hand on 2026-12-17
+QtNfc QNdefMessage _q_ndef_message EDITED built on QList[QNdefRecord], '__empty_ritual__' (P151), by hand on 2026-12-17
+Qt3DRender - qt3_d_render__q_shader_program EDITED ritual_qset_meta_association_Qt3DRender__QShaderProgram__ShaderType added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCharts - q_x_y_series EDITED ritual_map_meta_association_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant, ritual_map_meta_type_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - cute_containers EDITED ritual_cute_association_next, ritual_cute_association_next_copy, ritual_cute_association_next_text, ritual_cute_sequence_erase, ritual_cute_sequence_insert added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_byte_array EDITED ritual_qset_meta_association_QByteArray added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_item_selection EDITED ritual_cute_item_selection_make added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_item_selection_range EDITED ritual_list_add_QItemSelectionRange, ritual_list_at_QItemSelectionRange, ritual_list_drop_QItemSelectionRange, ritual_list_make_QItemSelectionRange, ritual_list_meta_sequence_QItemSelectionRange, ritual_list_meta_type_QItemSelectionRange, ritual_list_size_QItemSelectionRange added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_locale EDITED ritual_cute_day_of_week_list_meta_sequence, ritual_cute_day_of_week_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_object EDITED ritual_qset_meta_association_QObject_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_persistent_model_index EDITED ritual_qset_meta_association_QPersistentModelIndex added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_range_model_details__connection_storage__connection EDITED ritual_qset_meta_association_QRangeModelDetails__ConnectionStorage__Connection added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_set_of_numbers EDITED ritual_qset_meta_association_bool, ritual_qset_meta_association_float, ritual_qset_meta_association_int, ritual_qset_meta_association_qint16, ritual_qset_meta_association_qint64, ritual_qset_meta_association_qint8, ritual_qset_meta_association_qreal, ritual_qset_meta_association_qsizetype, ritual_qset_meta_association_quint16, ritual_qset_meta_association_quint32, ritual_qset_meta_association_quint64, ritual_qset_meta_association_quint8 added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_set_of_text EDITED ritual_qset_meta_association_QString added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_time_zone EDITED ritual_cute_offset_data_list_meta_sequence, ritual_cute_offset_data_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_url EDITED ritual_qset_meta_association_QUrl added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_uuid EDITED ritual_qset_meta_association_QUuid added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtCore - q_xml_stream_attribute EDITED ritual_list_add_QXmlStreamAttribute, ritual_list_at_QXmlStreamAttribute, ritual_list_drop_QXmlStreamAttribute, ritual_list_make_QXmlStreamAttribute, ritual_list_meta_sequence_QXmlStreamAttribute, ritual_list_meta_type_QXmlStreamAttribute, ritual_list_size_QXmlStreamAttribute added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtDataVisualization - q_list_of_data_rows EDITED ritual_list_meta_sequence_QList_QBarDataItem_ptr, ritual_list_meta_sequence_QList_QSurfaceDataItem_ptr, ritual_list_meta_type_QList_QBarDataItem_ptr, ritual_list_meta_type_QList_QSurfaceDataItem_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtDesigner - q_list_of_promoted_classes EDITED ritual_cute_promoted_class_list_meta_sequence, ritual_cute_promoted_class_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGraphs - q_custom_series EDITED ritual_qset_meta_association_QCustomSeries_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGraphs - q_custom_series_data EDITED ritual_cute_list_meta_sequence_custom_series_data, ritual_cute_list_meta_type_custom_series_data added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_event_point EDITED ritual_list_meta_sequence_QEventPoint, ritual_list_meta_type_QEventPoint added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_platform_screen EDITED ritual_cute_platform_screen_list_meta_sequence, ritual_cute_platform_screen_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_platform_screen__mode EDITED ritual_cute_platform_screen_mode_list_meta_sequence, ritual_cute_platform_screen_mode_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader__separate_to_combined_image_sampler_mapping EDITED ritual_cute_shader_sampler_mapping_list_meta_sequence, ritual_cute_shader_sampler_mapping_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_description__block_variable EDITED ritual_cute_shader_block_var_list_meta_sequence, ritual_cute_shader_block_var_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_description__builtin_variable EDITED ritual_cute_shader_builtin_var_list_meta_sequence, ritual_cute_shader_builtin_var_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_description__in_out_variable EDITED ritual_cute_shader_in_out_var_list_meta_sequence, ritual_cute_shader_in_out_var_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_description__push_constant_block EDITED ritual_cute_shader_push_block_list_meta_sequence, ritual_cute_shader_push_block_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_description__storage_block EDITED ritual_cute_shader_storage_block_list_meta_sequence, ritual_cute_shader_storage_block_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_description__uniform_block EDITED ritual_cute_shader_uniform_block_list_meta_sequence, ritual_cute_shader_uniform_block_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtGui - q_shader_key EDITED ritual_cute_shader_key_list_meta_sequence, ritual_cute_shader_key_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtHelp - q_help_search_query EDITED ritual_list_meta_sequence_QHelpSearchQuery, ritual_list_meta_type_QHelpSearchQuery added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtMqtt - q_mqtt_string_pair EDITED ritual_list_add_QMqttStringPair, ritual_list_at_QMqttStringPair, ritual_list_drop_QMqttStringPair, ritual_list_make_QMqttStringPair, ritual_list_meta_sequence_QMqttStringPair, ritual_list_meta_type_QMqttStringPair, ritual_list_size_QMqttStringPair added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtNetwork - q_ssl_certificate EDITED ritual_cute_alternative_names_meta_association, ritual_cute_alternative_names_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtNetwork - q_ssl_socket EDITED ritual_cute_implemented_class_list_meta_sequence, ritual_cute_implemented_class_list_meta_type, ritual_cute_ssl_protocol_list_meta_sequence, ritual_cute_ssl_protocol_list_meta_type, ritual_cute_supported_feature_list_meta_sequence, ritual_cute_supported_feature_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtOpcUa - q_hash_of_quint32_and_ua_status_codes EDITED ritual_cute_ua_status_code_hash_meta_association, ritual_cute_ua_status_code_hash_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtOpcUa - q_list_of_ua_status_codes EDITED ritual_cute_ua_status_code_list_meta_sequence, ritual_cute_ua_status_code_list_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtOpcUa - q_map_of_node_attributes_and_variants EDITED ritual_cute_attribute_map_meta_association, ritual_cute_attribute_map_meta_type added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtOpenGL - q_abstract_open_g_l_functions EDITED ritual_qset_meta_association_QAbstractOpenGLFunctions_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtPrintSupport - q_print_engine EDITED ritual_qset_meta_association_QPrintEngine__PrintEnginePropertyKey added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtQmlCompiler - q_qml_s_a__property_pass EDITED ritual_qset_meta_association_QQmlSA__PropertyPass_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtQuick3D - q_quick3_d_object EDITED ritual_qset_meta_association_QQuick3DObject_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtQuick - q_quick_item EDITED ritual_qset_meta_association_QQuickItem_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtQuick - q_quick_window EDITED ritual_qset_meta_association_QQuickWindow_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtQuick - q_s_g_node EDITED ritual_qset_meta_association_QSGNode_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtQuick - q_s_g_texture EDITED ritual_qset_meta_association_QSGTexture_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtRemoteObjects - qt_r_o_client_io_device EDITED ritual_qset_meta_association_QtROClientIoDevice_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtRemoteObjects - qt_r_o_io_device_base EDITED ritual_qset_meta_association_QtROIoDeviceBase_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtSerialBus - q_can_signal_description EDITED ritual_map_meta_association_QHash_QString_QList_QCanSignalDescription__MultiplexValueRange, ritual_map_meta_type_QHash_QString_QList_QCanSignalDescription__MultiplexValueRange added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtStateMachine - q_abstract_state EDITED ritual_qset_meta_association_QAbstractState_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtTaskTree - qt_task_tree__group_item EDITED ritual_list_meta_sequence_QtTaskTree__GroupItem, ritual_list_meta_type_QtTaskTree__GroupItem added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtWebSockets - q_web_socket_server EDITED ritual_cute_list_meta_sequence_QWebSocketProtocol__Version, ritual_cute_list_meta_type_QWebSocketProtocol__Version added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtWidgets - q_gesture EDITED ritual_qset_meta_association_QGesture_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtWidgets - q_graphics_item EDITED ritual_qset_meta_association_QGraphicsItem_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtWidgets - q_tab_bar EDITED ritual_qset_meta_association_QTabBar_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)
+QtWidgets - q_widget EDITED ritual_qset_meta_association_QWidget_ptr added by hand on 2026-12-17 (the ledger's P68, P151 and P154)

@@ -202,5 +202,57 @@ QMetaType *ritual_meta_type_QItemSelectionRange() {
   return new QMetaType(QMetaType::fromType<QItemSelectionRange>());
 }
 
+//  QList<QItemSelectionRange>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QItemSelectionRange> *ritual_list_make_QItemSelectionRange() {
+  return new QList<QItemSelectionRange>();
+}
+
+//  void QList<QItemSelectionRange>::append(const QItemSelectionRange &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QItemSelectionRange(
+    QList<QItemSelectionRange> *self,
+    const QItemSelectionRange *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QItemSelectionRange>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QItemSelectionRange(
+    const QList<QItemSelectionRange> *self) {
+  return self->size();
+}
+
+//  const QItemSelectionRange &QList<QItemSelectionRange>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QItemSelectionRange *ritual_list_at_QItemSelectionRange(
+    const QList<QItemSelectionRange> *self,
+    long long index) {
+  return new QItemSelectionRange(self->at(index));
+}
+
+//  QList<QItemSelectionRange>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QItemSelectionRange(QList<QItemSelectionRange> *self) {
+  delete self;
+}
+
+//  the QMetaType of QList<QItemSelectionRange>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QItemSelectionRange() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QItemSelectionRange>>());
+}
+
+//  the QMetaSequence of QList<QItemSelectionRange>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QItemSelectionRange() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QItemSelectionRange>>());
+}
+
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)

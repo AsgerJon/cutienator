@@ -83,5 +83,12 @@ QMetaType *ritual_meta_type_QItemSelection() {
   return new QMetaType(QMetaType::fromType<QItemSelection>());
 }
 
+//  QItemSelection::QItemSelection(), the constructor of its
+//  QList, by hand on 2026-12-17 (the ledger's P151)
+extern "C" Q_DECL_EXPORT
+QItemSelection *ritual_cute_item_selection_make() {
+  return new QItemSelection();
+}
+
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)

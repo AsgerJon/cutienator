@@ -6,6 +6,7 @@ have in common.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ctypes
 import sys
 import types
 import weakref
@@ -90,6 +91,7 @@ class TestCuteCuteMap(BaseTest):
       type.__setattr__(made, '__module__', 'cutienator.QtFake._made')
     self.root, self.Item, self.Thing = FakeMap, Item, Thing
     self.maps = dict()  # type: Dict[int, Dict[Any, Any]]
+    self.walks = dict()  # type: Dict[int, Any]
     self.blank = self._address()
     self.seen = []
     for patcher in (
@@ -122,6 +124,21 @@ class TestCuteCuteMap(BaseTest):
     """Runs a ritual of the made-up map on 'self.maps'; any other ritual
     gives None."""
     self.seen.append(name)
+    if name == 'map_meta_association':
+      return _FAKE
+    if name.endswith('constBeginEPKv'):
+      address = self._address()
+      pairs = self.maps[args[1]]
+      #  Which of the two is read says each step.
+      self.walks[address] = (iter([*pairs]), iter([*pairs.values()]))
+      return address
+    if name.startswith('ritual_cute_association_next'):
+      given = next(self.walks[args[1]][args[2]])
+      if len(args) < 4:
+        return given
+      number = ctypes.c_double if isinstance(given, float) else ctypes.c_int
+      number.from_address(args[3]).value = given
+      return None
     if name == 'map_make':
       address = self._address()
       self.maps[address] = dict()

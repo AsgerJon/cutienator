@@ -3041,6 +3041,14 @@ QMetaSequence *ritual_qset_meta_sequence_QQuickItem_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQuickItem *>>());
 }
 
+//  the QMetaAssociation of QSet<QQuickItem *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QQuickItem_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QQuickItem *>>());
+}
+
 //  the QMetaType of QHash<QQuickItem *, QMetaObject::Connection>, as
 //      QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

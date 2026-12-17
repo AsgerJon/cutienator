@@ -92,8 +92,11 @@ class TestLedgerEldritchCustomSeriesData(BaseTest):
     with open(os.path.join(
         here, 'QtGraphs', '_q_custom_series_data.py')) as file:
       named = {*re.findall(r"'(ritual_\w+)'", file.read())}
-    self.assertEqual(len(sigils), 7)
     self.assertEqual(sigils, written)
+    #  The two telling what Qt's meta-type system knows of the list are found
+    #  by the name of the one making it; see 'CuteContainer.getMetaRitual'.
+    sigils = {each for each in sigils if '_list_meta_' not in each}
+    self.assertEqual(len(sigils), 7)
     self.assertEqual(sigils, named)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

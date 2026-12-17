@@ -5,7 +5,14 @@ QHash stands for Qt's QHash.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+
 from ..cute import CuteMap
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class QHash(CuteMap):
@@ -43,6 +50,17 @@ class QHash(CuteMap):
   #  The class of Qt this class stands for, which makes it a root; see
   #  'CuteMap'.
   __map_pattern__ = 'QHash'
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(object)
+  def remove(self, key: Any) -> bool:
+    """Takes a key out and says whether it was there, as Qt's 'bool
+    QHash::remove(const Key &key)'. TypeError and OverflowError for a key the
+    map cannot hold."""
+    return self._removeKey(key) > 0
 
 
 #  Qt's 'QHash<int, int>', whose rituals QtCore has by hand.

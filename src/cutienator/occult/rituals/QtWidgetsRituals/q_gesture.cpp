@@ -520,6 +520,14 @@ QMetaSequence *ritual_qset_meta_sequence_QGesture_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QGesture *>>());
 }
 
+//  the QMetaAssociation of QSet<QGesture *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QGesture_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QGesture *>>());
+}
+
 //  the QMetaType of QHash<QGesture *, QObject *>, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT

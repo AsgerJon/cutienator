@@ -49,6 +49,8 @@
     ],
     "ritual_cute_shader_in_out_var_equal": ["bool", "address", "address"],
     "ritual_cute_shader_in_out_var_list_make": ["address"],
+    "ritual_cute_shader_in_out_var_list_meta_type": ["address"],
+    "ritual_cute_shader_in_out_var_list_meta_sequence": ["address"],
     "ritual_cute_shader_in_out_var_list_add": [
       "nothing", "address", "address"
     ],

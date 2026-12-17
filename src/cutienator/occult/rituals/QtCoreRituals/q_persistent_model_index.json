@@ -118,6 +118,7 @@
     "ritual_list_meta_type_QPersistentModelIndex": ["address"],
     "ritual_list_meta_sequence_QPersistentModelIndex": ["address"],
     "ritual_qset_meta_type_QPersistentModelIndex": ["address"],
-    "ritual_qset_meta_sequence_QPersistentModelIndex": ["address"]
+    "ritual_qset_meta_sequence_QPersistentModelIndex": ["address"],
+    "ritual_qset_meta_association_QPersistentModelIndex": ["address"]
   }
 }

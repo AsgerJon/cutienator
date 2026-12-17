@@ -9,7 +9,8 @@ QStringRef binding of the Qt C++
 #  2026-12-05 (the docstrings and messages of the last four written anew by
 #  hand on 2026-12-12), and '__init__', 'appendTo', written by hand on
 #  2026-12-15, and 'at', '__getitem__', '__len__', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'front', 'back', 'chopped', 'chop', 'truncate', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -908,8 +909,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     QStringRef
       A new cute QStringRef around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringRef QStringRef::chopped(int n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNK10QStringRef7choppedEi', n)
     return QStringRef._cuteOwning(address)
 
@@ -1500,8 +1508,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QStringRef::front() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK10QStringRef5frontEv')
     from ..QtCore import QChar
     return QChar._cuteOwning(address)
@@ -1517,8 +1532,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QStringRef::back() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK10QStringRef4backEv')
     from ..QtCore import QChar
     return QChar._cuteOwning(address)
@@ -2619,8 +2641,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     pos : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  void QStringRef::truncate(int pos)
+    self._checkPart(0, pos, self.size())
     self.uglySide.call('ritual_ZN10QStringRef8truncateEi', pos)
 
   @overload(int)
@@ -2635,8 +2664,15 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  void QStringRef::chop(int n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN10QStringRef4chopEi', n)
 
   def clear(self) -> None:

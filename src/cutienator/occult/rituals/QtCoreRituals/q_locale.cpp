@@ -1339,6 +1339,21 @@ QList<Qt::DayOfWeek> *ritual_cute_day_of_week_list_make() {
   return new QList<Qt::DayOfWeek>();
 }
 
+//  the QMetaType of QList<Qt::DayOfWeek>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_day_of_week_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<Qt::DayOfWeek>>());
+}
+
+//  the QMetaSequence of QList<Qt::DayOfWeek>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_day_of_week_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<Qt::DayOfWeek>>());
+}
+
 //  void QList<Qt::DayOfWeek>::append(const Qt::DayOfWeek &value)
 extern "C" Q_DECL_EXPORT
 void ritual_cute_day_of_week_list_add(

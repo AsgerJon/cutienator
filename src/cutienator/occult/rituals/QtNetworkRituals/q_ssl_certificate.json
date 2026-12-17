@@ -86,6 +86,8 @@
       "nothing", "address"
     ],
     "ritual_cute_alternative_names_make": ["address"],
+    "ritual_cute_alternative_names_meta_type": ["address"],
+    "ritual_cute_alternative_names_meta_association": ["address"],
     "ritual_cute_alternative_names_put": [
       "nothing", "address", "int", "text"
     ],

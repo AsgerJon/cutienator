@@ -11,7 +11,9 @@ QLatin1String binding of the Qt C++
 #  '__init__', '_latin1Of', 'constBegin', 'constData', 'constEnd', 'data',
 #  'latin1', written by hand on 2026-12-14 ('__init__' again on 2026-12-15),
 #  and 'at', '__getitem__', '__len__', written by hand on 2026-12-17, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'front', 'back', 'first', 'last', 'sliced', 'slice', 'chopped', 'chop',
+#  'truncate', 'left', 'right', 'mid', 'trimmed', '__init__', written by hand
+#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -421,8 +423,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1Char
       A new cute QLatin1Char around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QLatin1Char QLatin1String::first() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String5firstEv')
     from . import QLatin1Char
     return QLatin1Char._cuteOwning(address)
@@ -445,10 +454,20 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1String
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView QLatin1String::first(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String5firstEx', n)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload()
   def last(self) -> QLatin1Char:
@@ -462,8 +481,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1Char
       A new cute QLatin1Char around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QLatin1Char QLatin1String::last() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String4lastEv')
     from . import QLatin1Char
     return QLatin1Char._cuteOwning(address)
@@ -486,10 +512,20 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1String
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView QLatin1String::last(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String4lastEx', n)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   def length(self) -> int:
     """
@@ -569,8 +605,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1Char
       A new cute QLatin1Char around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QLatin1Char QLatin1String::front() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String5frontEv')
     from . import QLatin1Char
     return QLatin1Char._cuteOwning(address)
@@ -586,8 +629,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1Char
       A new cute QLatin1Char around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QLatin1Char QLatin1String::back() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String4backEv')
     from . import QLatin1Char
     return QLatin1Char._cuteOwning(address)
@@ -1788,7 +1838,10 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1StringView QLatin1String::mid(qsizetype pos, qsizetype n) const
     address = self.uglySide.call('ritual_ZNK13QLatin1String3midExx', pos, n)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def left(self, n: int) -> QLatin1String:
@@ -1811,7 +1864,10 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1StringView QLatin1String::left(qsizetype n) const
     address = self.uglySide.call('ritual_ZNK13QLatin1String4leftEx', n)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def right(self, n: int) -> QLatin1String:
@@ -1834,7 +1890,10 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1StringView QLatin1String::right(qsizetype n) const
     address = self.uglySide.call('ritual_ZNK13QLatin1String5rightEx', n)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def sliced(self, pos: int) -> QLatin1String:
@@ -1855,10 +1914,20 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1String
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView QLatin1String::sliced(qsizetype pos) const
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String6slicedEx', pos)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int, int)
   def sliced(self, pos: int, n: int) -> QLatin1String:
@@ -1882,13 +1951,23 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1String
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView QLatin1String::sliced(qsizetype pos, qsizetype n)
     #      const
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call(
         'ritual_ZNK13QLatin1String6slicedExx', pos, n,
     )
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   @overload(int)
   def chopped(self, n: int) -> QLatin1String:
@@ -1908,10 +1987,20 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     QLatin1String
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView QLatin1String::chopped(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNK13QLatin1String7choppedEx', n)
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   def trimmed(self) -> QLatin1String:
     """
@@ -1927,7 +2016,10 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1StringView QLatin1String::trimmed() const
     address = self.uglySide.call('ritual_ZNK13QLatin1String7trimmedEv')
-    return QLatin1String._cuteOwning(address)
+    #  It views what this one does, and holds it.
+    piece = QLatin1String._cuteOwning(address)
+    piece.__kept_bytes__ = (self,)
+    return piece
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2900,6 +2992,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN13QLatin1StringC1ERKS_', self._valueOf(other),
     ))
     self._getUglySide()
+    #  It views what the other one does, and holds it.
+    self.__kept_bytes__ = (other,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2940,8 +3034,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Optional[QLatin1String]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView &QLatin1String::slice(qsizetype pos)
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZN13QLatin1String5sliceEx', pos)
     return QLatin1String._cuteAt(address)
 
@@ -2968,8 +3069,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Optional[QLatin1String]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QLatin1StringView &QLatin1String::slice(qsizetype pos, qsizetype n)
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call('ritual_ZN13QLatin1String5sliceExx', pos, n)
     return QLatin1String._cuteAt(address)
 
@@ -2985,8 +3093,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  void QLatin1String::chop(qsizetype n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN13QLatin1String4chopEx', n)
 
   @overload(int)
@@ -3001,8 +3116,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  void QLatin1String::truncate(qsizetype n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN13QLatin1String8truncateEx', n)
 
   def arg(self, *args: object) -> str:

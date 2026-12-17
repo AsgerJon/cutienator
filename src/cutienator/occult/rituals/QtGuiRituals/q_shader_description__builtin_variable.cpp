@@ -12,6 +12,8 @@
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderDescription::BuiltinVariable::BuiltinVariable(), which the
 //      compiler writes: 'type' and 'varType', which Qt's declaration sets
@@ -104,6 +106,22 @@ extern "C" Q_DECL_EXPORT
 QList<QShaderDescription::BuiltinVariable> *
 ritual_cute_shader_builtin_var_list_make() {
   return new QList<QShaderDescription::BuiltinVariable>();
+}
+
+//  the QMetaType of QList<QShaderDescription::BuiltinVariable>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_builtin_var_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QShaderDescription::BuiltinVariable>>());
+}
+
+//  the QMetaSequence of QList<QShaderDescription::BuiltinVariable>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_builtin_var_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QShaderDescription::BuiltinVariable>>());
 }
 
 //  void QList<QShaderDescription::BuiltinVariable>::append(const

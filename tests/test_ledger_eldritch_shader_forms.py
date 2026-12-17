@@ -103,6 +103,9 @@ class TestLedgerEldritchShaderForms(BaseTest):
         with open(path) as file:
           sigils |= set(json.load(file)['sigils'])
       self.assertTrue(named, name)
+      #  Those of a list for Qt's meta-type system are found by the name
+      #  of the one making it; see 'CuteContainer.getMetaRitual'.
+      sigils = {each for each in sigils if '_list_meta_' not in each}
       self.assertEqual(named, sigils, name)
       count += len(named)
     self.assertGreaterEqual(count, 50)

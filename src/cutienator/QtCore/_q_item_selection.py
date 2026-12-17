@@ -4,7 +4,9 @@ QItemSelection binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', '__empty_ritual__', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QItemSelectionModel, QList
 
@@ -32,7 +34,7 @@ else:
 NoneType = type(None)
 
 
-class QItemSelection(CuteMixin, metaclass=MetaCute):
+class QItemSelection(QList[QItemSelectionRange]):
   """
   The cute side of Qt's QItemSelection: a plain Python object standing in
   front of one C++ QItemSelection.
@@ -41,12 +43,18 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
   behind a cute one is Python's own: it is removed, by the ritual named in
   '__delete_ritual__', when the cute object goes.
 
+  It is a list of QItemSelectionRange, as in Qt: 'append', 'len', '[0]', a
+  loop and whatever else a 'QList[QItemSelectionRange]' has, it has as well;
+  see 'QList'. A function taking such a list takes it too, and one taking a
+  QItemSelection takes a list or a tuple of Python.
+
   What exists
   -----------
 
   Every function of Qt's QItemSelection that has a ritual and that Python can
   call so far, 5 names in all: 'select', 'contains', 'indexes', 'merge',
-  'split'. It can be made from Python, in 2 ways; see '__init__'.
+  'split'. It can be made from Python, in 2 ways, see '__init__', and as
+  every list is: empty, 'QItemSelection()', or of ranges.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +130,10 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
   #  owns every C++ QItemSelection behind a cute one, and removes it by this
   #  ritual.
   __delete_ritual__ = 'ritual_ZN14QItemSelectionD1Ev'
+
+  #  The ritual making an empty one, for what is made of a list of Python;
+  #  see 'QList'. By hand, as is the class this one is built on.
+  __empty_ritual__ = 'ritual_cute_item_selection_make'
 
   #  Fallback Variables
 

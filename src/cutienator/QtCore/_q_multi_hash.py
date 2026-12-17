@@ -5,10 +5,10 @@ QMultiHash stands for Qt's QMultiHash.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-from ..cute import CuteMap
+from ..cute import CuteMultiMap
 
 
-class QMultiHash(CuteMap):
+class QMultiHash(CuteMultiMap):
   """
   Qt's QMultiHash: one or more values at each of its keys, in no order
   of the keys. Qt has one class of QMultiHash for each type of key and
@@ -17,14 +17,17 @@ class QMultiHash(CuteMap):
   'QHttpHeaders.toMultiHash' gives.
 
   This file is written by hand: Qt's QMultiHash is a pattern for
-  classes and no class the dev tooling reads. Everything it does is in
+  classes and no class the dev tooling reads. What it does is in
   'cutienator.cute.CuteMap', which it shares with 'QMap', 'QHash' and
-  'QMultiMap'. As in Qt, a QMultiHash is no QHash.
+  'QMultiMap', and in 'CuteMultiMap', which it shares with 'QMultiMap'. As in
+  Qt, a QMultiHash is no QHash.
 
   What to expect
   --------------
 
-  - 'insert' puts a value beside those at the key, as Qt's does.
+  - 'insert' puts a value beside those at the key, as Qt's does; '[key] =
+    value' and 'replace' put it in the place of the one put in last.
+  - 'take' takes the one put in last out, 'remove' and 'del' all of them.
   - 'keys', 'values' and 'items' give each key once for each value at
     it, as Qt goes through them; '[key]' and 'value' give the one Qt's
     'value(key)' gives.

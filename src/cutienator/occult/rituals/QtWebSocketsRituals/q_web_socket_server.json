@@ -135,6 +135,10 @@
       "nothing", "address"
     ],
     "ritual_cute_list_make_QWebSocketProtocol__Version": ["address"],
+    "ritual_cute_list_meta_type_QWebSocketProtocol__Version": ["address"],
+    "ritual_cute_list_meta_sequence_QWebSocketProtocol__Version": [
+      "address"
+    ],
     "ritual_cute_list_add_QWebSocketProtocol__Version": [
       "nothing", "address", "int"
     ],

@@ -302,6 +302,22 @@ QList<QPlatformScreen *> *ritual_cute_platform_screen_list_make() {
   return new QList<QPlatformScreen *>();
 }
 
+//  the QMetaType of QList<QPlatformScreen *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_platform_screen_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QPlatformScreen *>>());
+}
+
+//  the QMetaSequence of QList<QPlatformScreen *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_platform_screen_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QPlatformScreen *>>());
+}
+
 //  void QList<QPlatformScreen *>::append(QPlatformScreen *value)
 extern "C" Q_DECL_EXPORT
 void ritual_cute_platform_screen_list_add(

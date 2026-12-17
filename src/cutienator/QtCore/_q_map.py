@@ -5,7 +5,12 @@ QMap stands for Qt's QMap.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from ..cute import CuteMap
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class QMap(CuteMap):
@@ -45,6 +50,30 @@ class QMap(CuteMap):
   #  The class of Qt this class stands for, which makes it a root; see
   #  'CuteMap'.
   __map_pattern__ = 'QMap'
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def firstKey(self) -> Any:
+    """Gives the smallest key, as Qt's 'const Key &QMap::firstKey()
+    const'. KeyError where the map is empty."""
+    return self._endOf('key', False)
+
+  def lastKey(self) -> Any:
+    """Gives the largest key, as Qt's 'const Key &QMap::lastKey()
+    const'. KeyError where the map is empty."""
+    return self._endOf('key', True)
+
+  def first(self) -> Any:
+    """Gives the first value, that of the smallest key, as Qt's 'const T
+    &QMap::first() const'. KeyError where the map is empty."""
+    return self._endOf('value', False)
+
+  def last(self) -> Any:
+    """Gives the last value, that of the largest key, as Qt's 'const T
+    &QMap::last() const'. KeyError where the map is empty."""
+    return self._endOf('value', True)
 
 
 #  Qt's 'QMap<QString, QString>', whose rituals QtCore has by hand

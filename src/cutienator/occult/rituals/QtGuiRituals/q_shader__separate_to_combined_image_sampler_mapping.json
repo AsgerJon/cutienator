@@ -28,6 +28,8 @@
       "nothing", "address", "int"
     ],
     "ritual_cute_shader_sampler_mapping_list_make": ["address"],
+    "ritual_cute_shader_sampler_mapping_list_meta_type": ["address"],
+    "ritual_cute_shader_sampler_mapping_list_meta_sequence": ["address"],
     "ritual_cute_shader_sampler_mapping_list_add": [
       "nothing", "address", "address"
     ],

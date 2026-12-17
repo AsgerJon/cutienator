@@ -86,6 +86,22 @@ void ritual_list_drop_QList_QBarDataItem_ptr(QList<QBarDataRow *> *self) {
   delete self;
 }
 
+//  the QMetaType of QList<QList<QBarDataItem> *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_QBarDataItem_ptr() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QList<QBarDataItem> *>>());
+}
+
+//  the QMetaSequence of QList<QList<QBarDataItem> *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_QBarDataItem_ptr() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QList<QBarDataItem> *>>());
+}
+
 //  QList<QSurfaceDataItem>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QSurfaceDataItem> *ritual_list_make_QSurfaceDataItem() {
@@ -156,4 +172,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QList_QSurfaceDataItem_ptr(
     QList<QSurfaceDataRow *> *self) {
   delete self;
+}
+
+//  the QMetaType of QList<QList<QSurfaceDataItem> *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_QSurfaceDataItem_ptr() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QList<QSurfaceDataItem> *>>());
+}
+
+//  the QMetaSequence of QList<QList<QSurfaceDataItem> *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_QSurfaceDataItem_ptr() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QList<QSurfaceDataItem> *>>());
 }

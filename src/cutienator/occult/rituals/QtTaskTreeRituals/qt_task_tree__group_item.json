@@ -54,6 +54,8 @@
     ],
     "ritual_list_drop_QtTaskTree__GroupItem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QtTaskTree__GroupItem": ["address"],
+    "ritual_list_meta_sequence_QtTaskTree__GroupItem": ["address"]
   }
 }

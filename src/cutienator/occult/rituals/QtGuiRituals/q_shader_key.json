@@ -22,6 +22,8 @@
     "ritual_cute_shader_key_equal": ["bool", "address", "address"],
     "ritual_cute_shader_key_less": ["bool", "address", "address"],
     "ritual_cute_shader_key_list_make": ["address"],
+    "ritual_cute_shader_key_list_meta_type": ["address"],
+    "ritual_cute_shader_key_list_meta_sequence": ["address"],
     "ritual_cute_shader_key_list_add": ["nothing", "address", "address"],
     "ritual_cute_shader_key_list_size": ["long long", "address"],
     "ritual_cute_shader_key_list_at": ["address", "address", "long long"],

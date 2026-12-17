@@ -3246,6 +3246,14 @@ QMetaSequence *ritual_qset_meta_sequence_QGraphicsItem_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QGraphicsItem *>>());
 }
 
+//  the QMetaAssociation of QSet<QGraphicsItem *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QGraphicsItem_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QGraphicsItem *>>());
+}
+
 //  the QMetaType of QList<QList<QGraphicsItem *>>, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT

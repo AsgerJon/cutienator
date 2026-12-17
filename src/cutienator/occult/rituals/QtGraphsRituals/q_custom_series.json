@@ -68,6 +68,7 @@
     "ritual_qset_drop_QCustomSeries_ptr": ["nothing", "address"],
     "ritual_qset_meta_type_QCustomSeries_ptr": ["address"],
     "ritual_qset_meta_sequence_QCustomSeries_ptr": ["address"],
+    "ritual_qset_meta_association_QCustomSeries_ptr": ["address"],
     "ritual_ZNK13QCustomSeries9dataItemsEv": ["address", "address"]
   }
 }

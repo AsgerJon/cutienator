@@ -751,6 +751,14 @@ QMetaSequence *ritual_qset_meta_sequence_QtROIoDeviceBase_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QtROIoDeviceBase *>>());
 }
 
+//  the QMetaAssociation of QSet<QtROIoDeviceBase *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QtROIoDeviceBase_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QtROIoDeviceBase *>>());
+}
+
 //  the QMetaType of QList<QtROIoDeviceBase *>, as QMetaType::fromType gives
 //      it
 extern "C" Q_DECL_EXPORT

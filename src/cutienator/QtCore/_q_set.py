@@ -9,26 +9,29 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import BytesLike, CuteMixin, CuteNumber, CuteSpace
-from ..cute import MetaCute, ShortNameMeta
+from ..cute import BytesLike, CuteContainer, CuteMixin, CuteNumber
+from ..cute import CuteSpace, MetaCute, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, Iterator, Optional
+  from typing import Any, Callable, Dict, Iterator, List, Optional
+  from typing import Tuple
 
 
-class QSet(CuteMixin, metaclass=MetaCute):
+class QSet(CuteContainer):
   """
   The sets of Qt. Qt has one class of set for each thing a set can
-  hold, and so has cutienator: 'QSet[QUrl]' is the class of the sets of
-  QUrl, which C++ writes 'QSet<QUrl>'. A set is made and read as 'QList'
-  makes and reads a list, and as a set of Python reads: no element
-  twice, and no places.
+  hold, and so has cutienator: 'QSet[QByteArray]' is the class of the sets
+  of QByteArray, which C++ writes 'QSet<QByteArray>'. A set is made and read
+  as 'QList' makes and reads a list, and as a set of Python reads: no
+  element twice, and no places.
 
-    urls = QSet[QUrl]({QUrl('a'), QUrl('b')})
-    len(urls), QUrl('a') in urls
-    for url in urls: ...
-    urls.insert(QUrl('c'))
+    names = QSet[str]({'a', 'b'})
+    len(names), 'a' in names
+    for name in names: ...
+    names.insert('c')
+    names.remove('a')
+    names | other, names & other, names - other
 
   This file is written by hand: Qt's QSet is a pattern for classes and
   no class the dev tooling reads.
@@ -36,8 +39,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
   Terms
   -----
 
-  - A specialization is one class of set: the sets of QUrl are one template
-    class, the sets of QString another. C++ has compiled code for the
+  - A specialization is one class of set: the sets of QByteArray are one,
+    the sets of QString another. C++ has compiled code for the
     specializations its own functions hand around, and for no others.
   - The class of a specialization is a cute class built on this one,
     standing in front of one C++ set of that specialization.
@@ -67,12 +70,19 @@ class QSet(CuteMixin, metaclass=MetaCute):
   - A function of Qt that gives a set gives an object of the class of
     its specialization, a copy Python owns: changing it changes nothing in
     Qt.
-  - 'len', 'for' and 'in' read it. 'in' compares each element with
-    '==' in Python; Qt's own 'contains' asks the hash of the element,
-    which only the class of the element knows in C++.
-  - A set has no places, but its rituals reach an element by the place
-    its iteration reaches it at, stepping there from the start: going
-    through a set of n elements takes some n * n / 2 steps in C++.
+  - 'len', 'for' and 'in' read it. 'in' and 'contains' ask Qt, which goes
+    by the hash of the element, as quick in a large set as in a small one.
+    What is no element of the specialization is compared with each by '=='
+    in Python, so that 1.0 is in a set of the number 1.
+  - Going through a set reads every element first, so a program may change
+    the set meanwhile.
+  - An object held by its address and taken out of a set is not removed.
+
+  What is left out, and why
+  -------------------------
+
+  Qt's functions that help C++ alone: those giving iterators ('begin',
+  'find', 'erase') and memory ('reserve', 'squeeze', 'capacity').
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,20 +314,78 @@ class QSet(CuteMixin, metaclass=MetaCute):
     except TypeError:
       return NotImplemented
 
-  def __len__(self) -> int:
-    """Gives how many elements the set holds."""
-    return self.size()
-
   def __iter__(self) -> Iterator:
     """Gives the elements, in the order Qt's iteration of the set has
     them."""
-    ritual = self._getMadeSpecialization().__set_rituals__['at']
-    for index in range(self.size()):
-      yield self._takeBack(self.uglySide.call(ritual, index))
+    yield from self.values()
 
   def __contains__(self, element: Any) -> bool:
     """Says whether an element equal to the one given is in the set."""
-    return any(held == element for held in self)
+    try:
+      return self._hasElement(element)
+    except (TypeError, OverflowError):
+      return any(held == element for held in self)
+
+  def __or__(self, other: Any) -> Any:
+    """Gives a new set of the elements in either of two, as Qt's 'QSet
+    operator|(const QSet &lhs, const QSet &rhs)'; of a set of Python as
+    well."""
+    if not isinstance(other, (QSet, set, frozenset)):
+      return NotImplemented
+    return self._copyToKeep().unite(other)
+
+  __ror__ = __add__ = __radd__ = __or__
+
+  def __and__(self, other: Any) -> Any:
+    """Gives a new set of the elements in both of two, as Qt's 'QSet
+    operator&(const QSet &lhs, const QSet &rhs)'; of a set of Python as
+    well."""
+    if not isinstance(other, (QSet, set, frozenset)):
+      return NotImplemented
+    return self._copyToKeep().intersect(other)
+
+  __rand__ = __and__
+
+  def __sub__(self, other: Any) -> Any:
+    """Gives a new set of the elements of this one that are not in another,
+    as Qt's 'QSet operator-(const QSet &lhs, const QSet &rhs)'; of a set of
+    Python as well."""
+    if not isinstance(other, (QSet, set, frozenset)):
+      return NotImplemented
+    return self._copyToKeep().subtract(other)
+
+  def __rsub__(self, other: Any) -> Any:
+    """Gives a new set of the elements of a set of Python that are not in
+    this one."""
+    if not isinstance(other, (set, frozenset)):
+      return NotImplemented
+    return self._getSpecialization()(other).subtract(self)
+
+  def __ior__(self, other: Any) -> Any:
+    """Puts the elements of another set in, as Qt's 'QSet
+    &QSet::operator|=(const QSet &other)'; or one element, as its
+    'operator|=(const T &value)'."""
+    return self.unite(self._severalOf(other))
+
+  __iadd__ = __ior__
+
+  def __iand__(self, other: Any) -> Any:
+    """Takes out every element that is not in another set, as Qt's 'QSet
+    &QSet::operator&=(const QSet &other)'; or that is not the one given, as
+    its 'operator&=(const T &value)'."""
+    return self.intersect(self._severalOf(other))
+
+  def __isub__(self, other: Any) -> Any:
+    """Takes the elements of another set out, as Qt's 'QSet
+    &QSet::operator-=(const QSet &other)'; or one element, as its
+    'operator-=(const T &value)'."""
+    return self.subtract(self._severalOf(other))
+
+  def __lshift__(self, other: Any) -> Any:
+    """Puts one element in and gives the set, as Qt's 'QSet
+    &QSet::operator<<(const T &value)'."""
+    self.insert(other)
+    return self
 
   def __eq__(self, other: object) -> Any:
     """
@@ -485,6 +553,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         kind, lambda: Rituals.callFrom(kind._getPartName(), make))
 
+  @overload(object)
   @overload(set)
   @overload(frozenset)
   @overload(list)
@@ -492,16 +561,19 @@ class QSet(CuteMixin, metaclass=MetaCute):
   def __init__(self, elements: Any) -> None:
     """
     Makes a set of the elements of a set, frozenset, list or tuple of
-    Python. Each is checked here, on the line that makes the set. The
-    C++ set is made at the first use; Qt keeps one of elements it finds
-    equal.
+    Python, or of anything else Python goes through, as a 'range' or another
+    set of Qt, which is copied so. Each is checked here, on the line that
+    makes the set. The C++ set is made at the first use; Qt keeps one of
+    elements it finds equal.
 
     Raises
     ------
 
     TypeError
-      An element is not of what the specialization holds.
+      An element is not of what the specialization holds, or what was
+      handed has no elements.
     """
+    elements = self._elementsOf(elements)
     kind = self._getMadeSpecialization()
     rituals = kind.__set_rituals__
     #  A QSet[QByteArray] takes Python's bytes; what is made of them is
@@ -528,10 +600,49 @@ class QSet(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _handOver(self, element: Any) -> Any:
+  def _copyToKeep(self) -> Any:
+    """Gives a new set of the elements of this one; see
+    'CuteMixin._copyToKeep'."""
+    return self._getSpecialization()(self.values())
+
+  def _severalOf(self, given: Any) -> Any:
+    """Gives the elements 'names |= ...' and its like are handed: another set
+    as it is, or the one element in a list."""
+    if isinstance(given, (QSet, set, frozenset)):
+      return given
+    return [given]
+
+  def _checkedOf(self, elements: Any) -> List[Any]:
+    """Gives the elements of another set, or of anything Python goes through,
+    in a list. TypeError where the set cannot hold one of them, before it is
+    changed."""
+    elements = self._elementsOf(elements)
+    for element in elements:
+      self._lookedFor(element)
+    return elements
+
+  def _hasElement(self, element: Any) -> bool:
+    """Asks Qt whether an element is in the set. TypeError and OverflowError
+    for one the set cannot hold."""
+    cell, kept = self._lookedFor(element)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZNK16QMetaAssociation11containsKeyEPKvS1_',
+        self._findMeta(), self.uglySide.getAddress(), cell)
+
+  def _lookedFor(self, element: Any) -> Tuple[int, Any]:
+    """Lays an element that is looked for into memory as C++ has it: its
+    address, and what holds it until Qt has read it. It stays whose it is."""
+    kind = self._getMadeSpecialization()
+    element = BytesLike.fit(kind.__element_class__, element)
+    cell, kept = self._cellOf(
+        'element', self._handOver(element, kept=False))
+    return cell, (element, kept)
+
+  def _handOver(self, element: Any, kept: bool = True) -> Any:
     """
     Turns an element into what the rituals of the set take in its place,
-    and refuses one the specialization does not hold.
+    and refuses one the specialization does not hold. One that is not 'kept'
+    is only looked for, and stays whose it is.
 
     Raises
     ------
@@ -551,23 +662,10 @@ class QSet(CuteMixin, metaclass=MetaCute):
     if crossing == 'value':
       return CuteMixin._valueOf(element)
     if crossing == 'address':
-      return CuteMixin._addressOf(element)
+      return self._partOf(element, wanted, kept)
     if crossing == 'enum':
       return element.value
     return element
-
-  def _takeBack(self, given: Any) -> Any:
-    """Turns what a ritual of the set gives for an element into the
-    element, as 'QList._takeBack' does."""
-    kind = self._getMadeSpecialization()
-    wanted, crossing = kind.__element_class__, kind.__element_crossing__
-    if crossing == 'value':
-      return wanted._cuteOwning(given)
-    if crossing == 'address':
-      return wanted._cuteAt(given)
-    if crossing == 'enum':
-      return wanted(given)
-    return given
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,6 +675,37 @@ class QSet(CuteMixin, metaclass=MetaCute):
     """Calls Qt's 'qsizetype QSet::size() const'."""
     rituals = self._getMadeSpecialization().__set_rituals__
     return self.uglySide.call(rituals['size'])
+
+  def count(self) -> int:
+    """Gives what 'size' gives, as Qt's 'qsizetype QSet::count() const'."""
+    return self.size()
+
+  def values(self) -> List[Any]:
+    """Gives the elements as a list of Python, as Qt's 'QList<T>
+    QSet::values() const', in the order Qt's iteration has them."""
+    return self._walk('element')
+
+  def contains(self, value: Any) -> bool:
+    """
+    Calls Qt's 'bool QSet::contains(const T &value) const'. Handed another
+    set, also one of Python, it says whether each of its elements is in this
+    one, as Qt's 'bool QSet::contains(const QSet<T> &other) const'.
+
+    Raises
+    ------
+
+    TypeError
+      The element is not of what the specialization holds; 'value in
+      names' is false there.
+    """
+    if isinstance(value, (QSet, set, frozenset)):
+      return all(self._hasElement(one) for one in value)
+    return self._hasElement(value)
+
+  def intersects(self, other: Any) -> bool:
+    """Says whether an element is in both sets, as Qt's 'bool
+    QSet::intersects(const QSet<T> &other) const'."""
+    return any(self._hasElement(one) for one in other)
 
   def insert(self, element: Any) -> None:
     """
@@ -593,3 +722,51 @@ class QSet(CuteMixin, metaclass=MetaCute):
     element = BytesLike.fit(kind.__element_class__, element)
     self.uglySide.call(
         kind.__set_rituals__['add'], self._handOver(element))
+
+  def remove(self, element: Any) -> bool:
+    """Calls Qt's 'bool QSet::remove(const T &value)': takes an element out
+    and says whether it was there. TypeError for one the set does not
+    hold."""
+    cell, kept = self._lookedFor(element)
+    before = self.size()
+    Rituals.callFrom(
+        'QtCore', 'ritual_ZNK16QMetaAssociation9removeKeyEPvPKv',
+        self._findMeta(), self.uglySide.getAddress(), cell)
+    return self.size() < before
+
+  def removeIf(self, pred: Callable) -> int:
+    """Takes every element out for which a function gives true, and gives how
+    many there were, as Qt's 'template <typename Pred> qsizetype
+    QSet::removeIf(Pred pred)'. The function is called once with each, before
+    the first is taken out."""
+    gone = [one for one in self.values() if pred(one)]
+    for one in gone:
+      self.remove(one)
+    return len(gone)
+
+  def unite(self, other: Any) -> Any:
+    """Puts the elements of another set in, and gives this one, as Qt's
+    'QSet<T> &QSet::unite(const QSet<T> &other)'."""
+    for one in self._checkedOf(other):
+      self.insert(one)
+    return self
+
+  def intersect(self, other: Any) -> Any:
+    """Takes out every element that is not in another set, and gives this
+    one, as Qt's 'QSet<T> &QSet::intersect(const QSet<T> &other)'."""
+    stays = other
+    if not isinstance(other, QSet):
+      stays = self._checkedOf(other)
+      if self._getMadeSpecialization().__element_crossing__ != 'address':
+        stays = self._getSpecialization()(stays)
+    for one in self.values():
+      if one not in stays:
+        self.remove(one)
+    return self
+
+  def subtract(self, other: Any) -> Any:
+    """Takes the elements of another set out, and gives this one, as Qt's
+    'QSet<T> &QSet::subtract(const QSet<T> &other)'."""
+    for one in self._checkedOf(other):
+      self.remove(one)
+    return self

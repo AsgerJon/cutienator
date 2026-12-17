@@ -221,3 +221,19 @@ void ritual_list_drop_QtTaskTree__GroupItem(
     QList<QtTaskTree::GroupItem> *self) {
   delete self;
 }
+
+//  the QMetaType of QList<QtTaskTree::GroupItem>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QtTaskTree__GroupItem() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QtTaskTree::GroupItem>>());
+}
+
+//  the QMetaSequence of QList<QtTaskTree::GroupItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QtTaskTree__GroupItem() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QtTaskTree::GroupItem>>());
+}

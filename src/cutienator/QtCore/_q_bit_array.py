@@ -8,7 +8,8 @@ QBitArray binding of the Qt C++
 #  'fromBits', 'bits', and the docstring of the stub 'data_ptr', written by
 #  hand on 2026-12-12, and 'at', 'testBit', 'setBit', 'clearBit',
 #  'toggleBit', '__getitem__', '__iter__', '__len__', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'fill', '__getitem__', written by hand on 2026-12-17, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -640,6 +641,18 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     from . import QBitRef
     return QBitRef._cuteOwning(address)
 
+  @overload(slice)
+  def __getitem__(self, index: slice) -> QBitArray:
+    """
+    Gives a piece, as 'bits[1:3]': a new QBitArray.
+    By hand.
+    """
+    places = range(*index.indices(self.size()))
+    out = QBitArray(len(places))
+    for to, place in enumerate(places):
+      out.setBit(to, self.testBit(place))
+    return out
+
   def __iter__(self) -> Iterator[bool]:
     """Gives each bit as a bool, from the first to the last. Written by hand:
     Python asks '[]' for 0, 1, 2 and on where there is no '__iter__', and C++
@@ -1011,8 +1024,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     last : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The bits from 'first' up to 'last' are not all there: Qt would write
+      over what is not its own.
     """
     #  void QBitArray::fill(bool val, qsizetype first, qsizetype last)
+    self._checkPart(first, last - first, self.size())
     self.uglySide.call('ritual_ZN9QBitArray4fillEbxx', val, first, last)
 
   @overload(int)

@@ -68,6 +68,21 @@ void ritual_list_drop_QHelpSearchQuery(QList<QHelpSearchQuery> *self) {
   delete self;
 }
 
+//  the QMetaType of QList<QHelpSearchQuery>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QHelpSearchQuery() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QHelpSearchQuery>>());
+}
+
+//  the QMetaSequence of QList<QHelpSearchQuery>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QHelpSearchQuery() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QHelpSearchQuery>>());
+}
+
 #endif  // QT_DEPRECATED_SINCE(6, 7)
 #endif  // QT_CONFIG(fullqthelp)
 

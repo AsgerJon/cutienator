@@ -20,6 +20,22 @@ QMap<QOpcUa::NodeAttribute, QVariant> *ritual_cute_attribute_map_make() {
   return new QMap<QOpcUa::NodeAttribute, QVariant>();
 }
 
+//  the QMetaType of QMap<QOpcUa::NodeAttribute, QVariant>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_attribute_map_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QMap<QOpcUa::NodeAttribute, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<QOpcUa::NodeAttribute, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_cute_attribute_map_meta_association() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<
+      QMap<QOpcUa::NodeAttribute, QVariant>>());
+}
+
 //  QMap<QOpcUa::NodeAttribute, QVariant>: insert(const Key &key, const T
 //      &value)
 extern "C" Q_DECL_EXPORT

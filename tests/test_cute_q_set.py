@@ -5,6 +5,7 @@ TestCuteQSet tests the cute QSet, the sets of Qt, on made-up rituals.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ctypes
 import weakref
 from typing import TYPE_CHECKING
 from unittest import mock
@@ -59,6 +60,7 @@ class TestCuteQSet(BaseTest):
     type.__setattr__(Item, '__module__', 'cutienator.QtFake._item')
     self.Item = Item
     self.sets = dict()  # type: Dict[int, List[Any]]
+    self.walks = dict()  # type: Dict[int, Any]
     for patcher in (
         mock.patch.object(QSet, '__set_specializations__', None),
         mock.patch.object(
@@ -77,11 +79,27 @@ class TestCuteQSet(BaseTest):
     return _FAKE + 64 * cls.__count__
 
   def _call(self, name: str, *args: Any) -> Any:
-    """Runs a made-up ritual of a set on 'self.sets'; any other ritual
-    gives None."""
+    """Runs a made-up ritual of a set on 'self.sets', and those of its
+    QMetaAssociation by which a set is asked, read and has an element taken
+    out; any other ritual gives None."""
+    if name.endswith('constBeginEPKv'):
+      address = self._address()
+      self.walks[address] = iter(self.sets[args[1]])
+      return address
+    if name == 'ritual_cute_association_next':
+      ctypes.c_void_p.from_address(args[3]).value = next(self.walks[args[1]])
+      return None
+    if name.endswith(('containsKeyEPKvS1_', 'removeKeyEPvPKv')):
+      held = self.sets[args[1]]
+      wanted = ctypes.c_void_p.from_address(args[2]).value
+      if 'containsKey' in name:
+        return wanted in held
+      held[:] = [one for one in held if one != wanted]
     if not name.startswith('ritual_qset_'):
       return None
     role = name.split('_')[2]
+    if role == 'meta':
+      return _FAKE
     if role == 'make':
       address = self._address()
       self.sets[address] = []

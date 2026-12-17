@@ -4,7 +4,9 @@ QMqttUserProperties binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMqtt/qmqtttype.h, Qt 6.12.0. Changes made here are lost.
+#  QtMqtt/qmqtttype.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
+#  '__empty_ritual__', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,11 +14,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from . import QMqttStringPair
+else:
+  #  The cute class this file names and is not built on. It is brought in by
+  #  the program that uses it, and whatever names it waits until then; see
+  #  'WAIT'.
+  QMqttStringPair = WAIT['QMqttStringPair']
 
 
-class QMqttUserProperties(CuteMixin, metaclass=MetaCute):
+class QMqttUserProperties(QList[QMqttStringPair]):
   """
   The cute side of Qt's QMqttUserProperties: a plain Python object standing
   in front of one C++ QMqttUserProperties.
@@ -24,6 +35,11 @@ class QMqttUserProperties(CuteMixin, metaclass=MetaCute):
   C++ hands a QMqttUserProperties around as a copy, so every C++
   QMqttUserProperties behind a cute one is Python's own: it is removed, by
   the ritual named in '__delete_ritual__', when the cute object goes.
+
+  It is a list of QMqttStringPair, as in Qt: 'append', 'len', '[0]', a loop
+  and whatever else a 'QList[QMqttStringPair]' has, it has as well; see
+  'QList'. A function taking such a list takes it too, and one taking a
+  QMqttUserProperties takes a list or a tuple of Python.
 
   What exists
   -----------
@@ -69,6 +85,10 @@ class QMqttUserProperties(CuteMixin, metaclass=MetaCute):
   #  Python owns every C++ QMqttUserProperties behind a cute one, and removes
   #  it by this ritual.
   __delete_ritual__ = 'ritual_ZN19QMqttUserPropertiesD1Ev'
+
+  #  The ritual making an empty one, for what is made of a list of Python;
+  #  see 'QList'. By hand, as is the class this one is built on.
+  __empty_ritual__ = 'ritual_ZN19QMqttUserPropertiesC1Ev'
 
   #  Fallback Variables
 

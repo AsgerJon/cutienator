@@ -11,6 +11,8 @@
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderDescription::StorageBlock::StorageBlock(), which the compiler
 //      writes: every data member as Qt's declaration sets it
@@ -184,6 +186,22 @@ extern "C" Q_DECL_EXPORT
 QList<QShaderDescription::StorageBlock> *
 ritual_cute_shader_storage_block_list_make() {
   return new QList<QShaderDescription::StorageBlock>();
+}
+
+//  the QMetaType of QList<QShaderDescription::StorageBlock>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_storage_block_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QShaderDescription::StorageBlock>>());
+}
+
+//  the QMetaSequence of QList<QShaderDescription::StorageBlock>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_storage_block_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QShaderDescription::StorageBlock>>());
 }
 
 //  void QList<QShaderDescription::StorageBlock>::append(const

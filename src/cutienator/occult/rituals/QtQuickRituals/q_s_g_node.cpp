@@ -360,6 +360,14 @@ QMetaSequence *ritual_qset_meta_sequence_QSGNode_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSGNode *>>());
 }
 
+//  the QMetaAssociation of QSet<QSGNode *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QSGNode_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QSGNode *>>());
+}
+
 //  the QMetaType of QList<QSGNode *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_list_meta_type_QSGNode_ptr() {

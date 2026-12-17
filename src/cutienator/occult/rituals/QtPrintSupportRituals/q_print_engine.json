@@ -37,6 +37,9 @@
     "ritual_qset_meta_type_QPrintEngine__PrintEnginePropertyKey": ["address"],
     "ritual_qset_meta_sequence_QPrintEngine__PrintEnginePropertyKey": [
       "address"
+    ],
+    "ritual_qset_meta_association_QPrintEngine__PrintEnginePropertyKey": [
+      "address"
     ]
   }
 }

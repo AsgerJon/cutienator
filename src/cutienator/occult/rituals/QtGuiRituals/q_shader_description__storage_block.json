@@ -44,6 +44,8 @@
     ],
     "ritual_cute_shader_storage_block_equal": ["bool", "address", "address"],
     "ritual_cute_shader_storage_block_list_make": ["address"],
+    "ritual_cute_shader_storage_block_list_meta_type": ["address"],
+    "ritual_cute_shader_storage_block_list_meta_sequence": ["address"],
     "ritual_cute_shader_storage_block_list_add": [
       "nothing", "address", "address"
     ],

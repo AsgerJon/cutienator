@@ -2050,5 +2050,13 @@ QMetaSequence *ritual_qset_meta_sequence_QTabBar_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QTabBar *>>());
 }
 
+//  the QMetaAssociation of QSet<QTabBar *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QTabBar_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QTabBar *>>());
+}
+
 #endif  // QT_CONFIG(tabbar)
 #endif  // QT_CONFIG(tabbar)

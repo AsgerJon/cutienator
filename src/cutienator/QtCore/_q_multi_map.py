@@ -5,10 +5,15 @@ QMultiMap stands for Qt's QMultiMap.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-from ..cute import CuteMap
+from typing import TYPE_CHECKING
+
+from ..cute import CuteMultiMap
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
-class QMultiMap(CuteMap):
+class QMultiMap(CuteMultiMap):
   """
   Qt's QMultiMap: one or more values at each of its keys, kept in the
   order of the keys. Qt has one class of QMultiMap for each type of key
@@ -20,14 +25,17 @@ class QMultiMap(CuteMap):
     headers.items()                # [(1, 'b'), (1, 'a')]
 
   This file is written by hand: Qt's QMultiMap is a pattern for classes
-  and no class the dev tooling reads. Everything it does is in
+  and no class the dev tooling reads. What it does is in
   'cutienator.cute.CuteMap', which it shares with 'QMap', 'QHash' and
-  'QMultiHash'. As in Qt, a QMultiMap is no QMap.
+  'QMultiHash', and in 'CuteMultiMap', which it shares with 'QMultiHash'. As
+  in Qt, a QMultiMap is no QMap.
 
   What to expect
   --------------
 
-  - 'insert' puts a value beside those at the key, as Qt's does.
+  - 'insert' puts a value beside those at the key, as Qt's does; '[key] =
+    value' and 'replace' put it in the place of the one put in last.
+  - 'take' takes the one put in last out, 'remove' and 'del' all of them.
   - 'keys', 'values' and 'items' give each key once for each value at
     it, as Qt goes through them; '[key]' and 'value' give the one Qt's
     'value(key)' gives, the one put in last.
@@ -50,6 +58,30 @@ class QMultiMap(CuteMap):
   #  The class of Qt this class stands for, which makes it a root; see
   #  'CuteMap'.
   __map_pattern__ = 'QMultiMap'
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def firstKey(self) -> Any:
+    """Gives the smallest key, as Qt's 'const Key &QMultiMap::firstKey()
+    const'. KeyError where the map is empty."""
+    return self._endOf('key', False)
+
+  def lastKey(self) -> Any:
+    """Gives the largest key, as Qt's 'const Key &QMultiMap::lastKey()
+    const'. KeyError where the map is empty."""
+    return self._endOf('key', True)
+
+  def first(self) -> Any:
+    """Gives the first value, that of the smallest key, as Qt's 'const T
+    &QMultiMap::first() const'. KeyError where the map is empty."""
+    return self._endOf('value', False)
+
+  def last(self) -> Any:
+    """Gives the last value, that of the largest key, as Qt's 'const T
+    &QMultiMap::last() const'. KeyError where the map is empty."""
+    return self._endOf('value', True)
 
 
 #  Qt's 'QMultiMap<int, QString>', whose rituals QtCore has by hand.

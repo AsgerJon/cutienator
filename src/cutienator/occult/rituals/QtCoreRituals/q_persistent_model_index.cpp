@@ -516,5 +516,13 @@ QMetaSequence *ritual_qset_meta_sequence_QPersistentModelIndex() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QPersistentModelIndex>>());
 }
 
+//  the QMetaAssociation of QSet<QPersistentModelIndex>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QPersistentModelIndex() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QPersistentModelIndex>>());
+}
+
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)

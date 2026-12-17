@@ -388,6 +388,21 @@ void ritual_list_drop_QEventPoint(QList<QEventPoint> *self) {
   delete self;
 }
 
+//  the QMetaType of QList<QEventPoint>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QEventPoint() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QEventPoint>>());
+}
+
+//  the QMetaSequence of QList<QEventPoint>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QEventPoint() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QEventPoint>>());
+}
+
 //  Added by hand on 2026-11-30: the rituals of QMap<int, QEventPoint>, which
 //  the cute class calls; written as the generator writes those of other
 //  maps.

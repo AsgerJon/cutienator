@@ -729,6 +729,22 @@ ritual_cute_list_make_QWebSocketProtocol__Version() {
   return new QList<QWebSocketProtocol::Version>();
 }
 
+//  the QMetaType of QList<QWebSocketProtocol::Version>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_list_meta_type_QWebSocketProtocol__Version() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QWebSocketProtocol::Version>>());
+}
+
+//  the QMetaSequence of QList<QWebSocketProtocol::Version>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_list_meta_sequence_QWebSocketProtocol__Version() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QWebSocketProtocol::Version>>());
+}
+
 //  void QList<QWebSocketProtocol::Version>::append(
 //      const QWebSocketProtocol::Version &value)
 extern "C" Q_DECL_EXPORT

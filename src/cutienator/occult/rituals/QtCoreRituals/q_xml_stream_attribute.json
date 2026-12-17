@@ -21,6 +21,15 @@
     "ritual_ZneRK19QXmlStreamAttributeS1_": ["bool", "address", "address"],
     "ritual_ZN19QXmlStreamAttributeC1ERKS_": ["address", "address"],
     "ritual_ZN19QXmlStreamAttributeD1Ev": ["nothing", "address"],
-    "ritual_meta_type_QXmlStreamAttribute": ["address"]
+    "ritual_meta_type_QXmlStreamAttribute": ["address"],
+    "ritual_list_make_QXmlStreamAttribute": ["address"],
+    "ritual_list_add_QXmlStreamAttribute": ["nothing", "address", "address"],
+    "ritual_list_size_QXmlStreamAttribute": ["long long", "address"],
+    "ritual_list_at_QXmlStreamAttribute": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QXmlStreamAttribute": ["nothing", "address"],
+    "ritual_list_meta_type_QXmlStreamAttribute": ["address"],
+    "ritual_list_meta_sequence_QXmlStreamAttribute": ["address"]
   }
 }

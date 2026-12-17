@@ -4,7 +4,9 @@ QNdefMessage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNfc/qndefmessage.h, Qt 6.12.0. Changes made here are lost.
+#  QtNfc/qndefmessage.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', '__empty_ritual__', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,7 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -27,7 +29,7 @@ else:
   QNdefRecord = WAIT['QNdefRecord']
 
 
-class QNdefMessage(CuteMixin, metaclass=MetaCute):
+class QNdefMessage(QList[QNdefRecord]):
   """
   The cute side of Qt's QNdefMessage: a plain Python object standing in front
   of one C++ QNdefMessage.
@@ -35,6 +37,11 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
   C++ hands a QNdefMessage around as a copy, so every C++ QNdefMessage behind
   a cute one is Python's own: it is removed, by the ritual named in
   '__delete_ritual__', when the cute object goes.
+
+  It is a list of QNdefRecord, as in Qt: 'append', 'len', '[0]', a loop and
+  whatever else a 'QList[QNdefRecord]' has, it has as well; see 'QList'. A
+  function taking such a list takes it too, and one taking a QNdefMessage
+  takes a list or a tuple of Python.
 
   What exists
   -----------
@@ -112,6 +119,10 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
   #  Qt's '~QNdefMessage()'. Naming it makes this a value class: Python owns
   #  every C++ QNdefMessage behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN12QNdefMessageD1Ev'
+
+  #  The ritual making an empty one, for what is made of a list of Python;
+  #  see 'QList'. By hand, as is the class this one is built on.
+  __empty_ritual__ = 'ritual_ZN12QNdefMessageC1Ev'
 
   #  Fallback Variables
 

@@ -2905,6 +2905,14 @@ QMetaSequence *ritual_qset_meta_sequence_QByteArray() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QByteArray>>());
 }
 
+//  the QMetaAssociation of QSet<QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QByteArray() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QByteArray>>());
+}
+
 //  the QMetaType of QHash<QByteArray, QByteArray>, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT

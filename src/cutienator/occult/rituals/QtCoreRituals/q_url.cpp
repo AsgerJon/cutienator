@@ -780,6 +780,14 @@ QMetaSequence *ritual_qset_meta_sequence_QUrl() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QUrl>>());
 }
 
+//  the QMetaAssociation of QSet<QUrl>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QUrl() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QUrl>>());
+}
+
 //  the QMetaType of QMultiMap<QString, QUrl>, as QMetaType::fromType gives
 //      it
 extern "C" Q_DECL_EXPORT

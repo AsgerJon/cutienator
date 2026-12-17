@@ -49,6 +49,7 @@
     "ritual_qset_drop_QQmlSA__PropertyPass_ptr": ["nothing", "address"],
     "ritual_meta_type_QQmlSA_PropertyPass": ["address"],
     "ritual_qset_meta_type_QQmlSA__PropertyPass_ptr": ["address"],
-    "ritual_qset_meta_sequence_QQmlSA__PropertyPass_ptr": ["address"]
+    "ritual_qset_meta_sequence_QQmlSA__PropertyPass_ptr": ["address"],
+    "ritual_qset_meta_association_QQmlSA__PropertyPass_ptr": ["address"]
   }
 }

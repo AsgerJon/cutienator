@@ -12,8 +12,10 @@ QStringView binding of the Qt C++
 #  hand on 2026-12-07, and '__copy__', '__deepcopy__', written by hand on
 #  2026-12-14, and '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
 #  '__ge__', '_compareText', written by hand on 2026-12-17, and 'at',
-#  '__getitem__', '__len__', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__getitem__', '__len__', written by hand on 2026-12-17, and 'front',
+#  'back', 'first', 'last', 'sliced', 'slice', 'chopped', 'chop', 'truncate',
+#  '__getitem__', written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -444,8 +446,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView QStringView::first(qsizetype n) const
+    self._checkPart(0, n, self.size())
     return self.uglySide.call('ritual_ZNK11QStringView5firstEx', n)
 
   @overload()
@@ -460,8 +469,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QStringView::first() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK11QStringView5firstEv')
     from . import QChar
     return QChar._cuteOwning(address)
@@ -484,8 +500,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView QStringView::last(qsizetype n) const
+    self._checkPart(0, n, self.size())
     return self.uglySide.call('ritual_ZNK11QStringView4lastEx', n)
 
   @overload()
@@ -500,8 +523,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QStringView::last() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK11QStringView4lastEv')
     from . import QChar
     return QChar._cuteOwning(address)
@@ -524,8 +554,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView QStringView::sliced(qsizetype pos) const
+    self._checkPart(pos, 0, self.size())
     return self.uglySide.call('ritual_ZNK11QStringView6slicedEx', pos)
 
   @overload(int, int)
@@ -550,8 +587,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView QStringView::sliced(qsizetype pos, qsizetype n) const
+    self._checkPart(pos, n, self.size())
     return self.uglySide.call('ritual_ZNK11QStringView6slicedExx', pos, n)
 
   @overload(int)
@@ -572,8 +616,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView QStringView::chopped(qsizetype n) const
+    self._checkPart(0, n, self.size())
     return self.uglySide.call('ritual_ZNK11QStringView7choppedEx', n)
 
   def trimmed(self) -> str:
@@ -2058,8 +2109,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QStringView::front() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK11QStringView5frontEv')
     from . import QChar
     return QChar._cuteOwning(address)
@@ -2075,8 +2133,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     QChar
       A new cute QChar around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the text is empty. Qt itself does not look.
     """
     #  QChar QStringView::back() const
+    self._placeAt(0, self.size())
     address = self.uglySide.call('ritual_ZNK11QStringView4backEv')
     from . import QChar
     return QChar._cuteOwning(address)
@@ -2393,6 +2458,26 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     from . import QChar
     return QChar._cuteOwning(address)
 
+  @overload(slice)
+  def __getitem__(self, index: slice) -> QStringView:
+    """
+    Gives a piece, as 'view[1:3]': a view of it, as 'sliced' does.
+    By hand.
+
+    Raises
+    ------
+
+    ValueError
+      A step other than one, as in 'view[::2]': a view is one piece of
+      what it views.
+    """
+    places = range(*index.indices(self.size()))
+    if places.step != 1:
+      infoSpec = """A 'QStringView' is one piece of what it views, and
+      gives none with a step of %d."""
+      raise ValueError(' '.join((infoSpec % places.step).split()))
+    return self.sliced(places.start, len(places))
+
   def __len__(self) -> int:
     """Gives how many letters it views, as 'size()'. Written by hand."""
     return self.size()
@@ -2526,8 +2611,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  void QStringView::truncate(qsizetype n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN11QStringView8truncateEx', n)
 
   @overload(int)
@@ -2542,8 +2634,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  void QStringView::chop(qsizetype n)
+    self._checkPart(0, n, self.size())
     self.uglySide.call('ritual_ZN11QStringView4chopEx', n)
 
   @overload(int)
@@ -2565,8 +2664,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     Optional[QStringView]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView &QStringView::slice(qsizetype pos)
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZN11QStringView5sliceEx', pos)
     return QStringView._cuteAt(address)
 
@@ -2592,8 +2698,15 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     Optional[QStringView]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such piece. Qt itself does not look.
     """
     #  QStringView &QStringView::slice(qsizetype pos, qsizetype n)
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call('ritual_ZN11QStringView5sliceExx', pos, n)
     return QStringView._cuteAt(address)
 

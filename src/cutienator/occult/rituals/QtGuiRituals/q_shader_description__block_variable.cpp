@@ -13,6 +13,8 @@
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderDescription::BlockVariable::BlockVariable(), which the compiler
 //      writes: every data member as Qt's declaration sets it
@@ -199,6 +201,22 @@ extern "C" Q_DECL_EXPORT
 QList<QShaderDescription::BlockVariable> *
 ritual_cute_shader_block_var_list_make() {
   return new QList<QShaderDescription::BlockVariable>();
+}
+
+//  the QMetaType of QList<QShaderDescription::BlockVariable>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_shader_block_var_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QShaderDescription::BlockVariable>>());
+}
+
+//  the QMetaSequence of QList<QShaderDescription::BlockVariable>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_shader_block_var_list_meta_sequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QList<QShaderDescription::BlockVariable>>());
 }
 
 //  void QList<QShaderDescription::BlockVariable>::append(const

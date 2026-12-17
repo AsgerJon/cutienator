@@ -67,6 +67,7 @@
     "ritual_meta_type_QAbstractOpenGLFunctions": ["address"],
     "ritual_qset_meta_type_QAbstractOpenGLFunctions_ptr": ["address"],
     "ritual_qset_meta_sequence_QAbstractOpenGLFunctions_ptr": ["address"],
+    "ritual_qset_meta_association_QAbstractOpenGLFunctions_ptr": ["address"],
     "ritual_map_meta_type_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr": [
       "address"
     ],

@@ -5,6 +5,8 @@
   ],
   "sigils": {
     "ritual_cute_ua_status_code_list_make": ["address"],
+    "ritual_cute_ua_status_code_list_meta_type": ["address"],
+    "ritual_cute_ua_status_code_list_meta_sequence": ["address"],
     "ritual_cute_ua_status_code_list_add": [
       "nothing", "address", "unsigned int"
     ],

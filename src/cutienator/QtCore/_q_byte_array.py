@@ -19,8 +19,9 @@ QByteArray binding of the Qt C++
 #  '__radd__' and '__doc__', written by hand on 2026-12-15, and '__eq__',
 #  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', written by hand on
 #  2026-12-17, and 'at', '__getitem__', '__len__', '__iter__',
-#  '__reversed__', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__reversed__', written by hand on 2026-12-17, and 'front', 'back',
+#  'first', 'last', 'sliced', 'slice', 'chopped', '__getitem__', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1577,8 +1578,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the QByteArray is empty. Qt itself does not look.
     """
     #  char QByteArray::front() const
+    self._placeAt(0, self.size())
     letter = self.uglySide.call('ritual_ZNK10QByteArray5frontEv')
     return letter.decode('latin-1')
 
@@ -1593,8 +1601,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     str
       The letter Qt gave back, of the one byte C has for it.
+
+    Raises
+    ------
+
+    IndexError
+      There is none, as the QByteArray is empty. Qt itself does not look.
     """
     #  char QByteArray::back() const
+    self._placeAt(0, self.size())
     letter = self.uglySide.call('ritual_ZNK10QByteArray4backEv')
     return letter.decode('latin-1')
 
@@ -1949,8 +1964,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray QByteArray::first(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNKR10QByteArray5firstEx', n)
     return QByteArray._cuteOwning(address)
 
@@ -1972,8 +1994,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray QByteArray::last(qsizetype n) const
+    self._checkPart(0, n, self.size())
     address = self.uglySide.call('ritual_ZNKR10QByteArray4lastEx', n)
     return QByteArray._cuteOwning(address)
 
@@ -1995,8 +2024,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray QByteArray::sliced(qsizetype pos) const
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZNKR10QByteArray6slicedEx', pos)
     return QByteArray._cuteOwning(address)
 
@@ -2022,8 +2058,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray QByteArray::sliced(qsizetype pos, qsizetype n) const
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call('ritual_ZNKR10QByteArray6slicedExx', pos, n)
     return QByteArray._cuteOwning(address)
 
@@ -2045,8 +2088,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray QByteArray::chopped(qsizetype len) const
+    self._checkPart(0, len, self.size())
     address = self.uglySide.call('ritual_ZNKR10QByteArray7choppedEx', len)
     return QByteArray._cuteOwning(address)
 
@@ -3204,6 +3254,17 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     letter = self.uglySide.call('ritual_ZNK10QByteArrayixEx', i)
     return letter.decode('latin-1')
 
+  @overload(slice)
+  def __getitem__(self, index: slice) -> QByteArray:
+    """
+    Gives a piece, as 'data[1:3]': a new QByteArray, as 'sliced' does.
+    By hand.
+    """
+    places = range(*index.indices(self.size()))
+    if places.step == 1:
+      return self.sliced(places.start, len(places))
+    return QByteArray(bytes(self)[index])
+
   def __len__(self) -> int:
     """Gives how many bytes it holds, as 'size()'. Written by hand."""
     return self.size()
@@ -4264,8 +4325,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray &QByteArray::slice(qsizetype pos)
+    self._checkPart(pos, 0, self.size())
     address = self.uglySide.call('ritual_ZN10QByteArray5sliceEx', pos)
     return QByteArray._cuteAt(address)
 
@@ -4291,8 +4359,15 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    IndexError
+      The qbytearray has no such piece. Qt itself does not look.
     """
     #  QByteArray &QByteArray::slice(qsizetype pos, qsizetype n)
+    self._checkPart(pos, n, self.size())
     address = self.uglySide.call('ritual_ZN10QByteArray5sliceExx', pos, n)
     return QByteArray._cuteAt(address)
 

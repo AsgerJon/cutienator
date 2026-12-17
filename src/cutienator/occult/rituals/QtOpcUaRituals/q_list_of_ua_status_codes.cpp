@@ -17,6 +17,22 @@ QList<QOpcUa::UaStatusCode> *ritual_cute_ua_status_code_list_make() {
   return new QList<QOpcUa::UaStatusCode>();
 }
 
+//  the QMetaType of QList<QOpcUa::UaStatusCode>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_ua_status_code_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QOpcUa::UaStatusCode>>());
+}
+
+//  the QMetaSequence of QList<QOpcUa::UaStatusCode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_ua_status_code_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QOpcUa::UaStatusCode>>());
+}
+
 //  void QList<QOpcUa::UaStatusCode>::append(const QOpcUa::UaStatusCode
 //      &value)
 extern "C" Q_DECL_EXPORT

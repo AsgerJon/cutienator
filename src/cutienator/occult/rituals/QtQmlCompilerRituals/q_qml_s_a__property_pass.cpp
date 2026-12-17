@@ -321,3 +321,11 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_QQmlSA__PropertyPass_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQmlSA::PropertyPass *>>());
 }
+
+//  the QMetaAssociation of QSet<QQmlSA::PropertyPass *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_QQmlSA__PropertyPass_ptr() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<QQmlSA::PropertyPass *>>());
+}

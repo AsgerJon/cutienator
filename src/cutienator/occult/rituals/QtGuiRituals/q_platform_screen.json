@@ -62,6 +62,8 @@
       "nothing", "double", "double", "address"
     ],
     "ritual_cute_platform_screen_list_make": ["address"],
+    "ritual_cute_platform_screen_list_meta_type": ["address"],
+    "ritual_cute_platform_screen_list_meta_sequence": ["address"],
     "ritual_cute_platform_screen_list_add": [
       "nothing", "address", "address"
     ],

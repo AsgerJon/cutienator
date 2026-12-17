@@ -34,6 +34,22 @@ QList<QCustomSeriesData *> *ritual_cute_list_make_custom_series_data() {
   return new QList<QCustomSeriesData *>();
 }
 
+//  the QMetaType of QList<QCustomSeriesData *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_list_meta_type_custom_series_data() {
+  return new QMetaType(
+      QMetaType::fromType<QList<QCustomSeriesData *>>());
+}
+
+//  the QMetaSequence of QList<QCustomSeriesData *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_list_meta_sequence_custom_series_data() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QCustomSeriesData *>>());
+}
+
 //  void QList<QCustomSeriesData *>::append(QCustomSeriesData *value)
 extern "C" Q_DECL_EXPORT
 void ritual_cute_list_add_custom_series_data(

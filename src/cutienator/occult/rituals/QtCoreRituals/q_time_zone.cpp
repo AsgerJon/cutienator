@@ -532,6 +532,22 @@ QTimeZone::OffsetDataList *ritual_cute_offset_data_list_make() {
   return new QTimeZone::OffsetDataList();
 }
 
+//  the QMetaType of QTimeZone::OffsetDataList, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_offset_data_list_meta_type() {
+  return new QMetaType(
+      QMetaType::fromType<QTimeZone::OffsetDataList>());
+}
+
+//  the QMetaSequence of QTimeZone::OffsetDataList, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_offset_data_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QTimeZone::OffsetDataList>());
+}
+
 //  void QList<QTimeZone::OffsetData>::append(
 //      const QTimeZone::OffsetData &value)
 extern "C" Q_DECL_EXPORT

@@ -466,10 +466,26 @@ QMetaSequence *ritual_qset_meta_sequence_int() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<int>>());
 }
 
+//  the QMetaAssociation of QSet<int>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_int() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<int>>());
+}
+
 //  the QMetaSequence of QSet<qreal>
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_qreal() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<qreal>>());
+}
+
+//  the QMetaAssociation of QSet<qreal>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_qreal() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<qreal>>());
 }
 
 //  the QMetaSequence of QSet<float>
@@ -478,10 +494,26 @@ QMetaSequence *ritual_qset_meta_sequence_float() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<float>>());
 }
 
+//  the QMetaAssociation of QSet<float>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_float() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<float>>());
+}
+
 //  the QMetaSequence of QSet<quint32>
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_quint32() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint32>>());
+}
+
+//  the QMetaAssociation of QSet<quint32>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_quint32() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<quint32>>());
 }
 
 //  the QMetaSequence of QSet<qint64>
@@ -490,10 +522,26 @@ QMetaSequence *ritual_qset_meta_sequence_qint64() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<qint64>>());
 }
 
+//  the QMetaAssociation of QSet<qint64>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_qint64() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<qint64>>());
+}
+
 //  the QMetaSequence of QSet<quint64>
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_quint64() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint64>>());
+}
+
+//  the QMetaAssociation of QSet<quint64>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_quint64() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<quint64>>());
 }
 
 //  the QMetaSequence of QSet<qsizetype>
@@ -502,10 +550,26 @@ QMetaSequence *ritual_qset_meta_sequence_qsizetype() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<qsizetype>>());
 }
 
+//  the QMetaAssociation of QSet<qsizetype>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_qsizetype() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<qsizetype>>());
+}
+
 //  the QMetaSequence of QSet<qint16>
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_qint16() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<qint16>>());
+}
+
+//  the QMetaAssociation of QSet<qint16>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_qint16() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<qint16>>());
 }
 
 //  the QMetaSequence of QSet<quint16>
@@ -514,10 +578,26 @@ QMetaSequence *ritual_qset_meta_sequence_quint16() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint16>>());
 }
 
+//  the QMetaAssociation of QSet<quint16>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_quint16() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<quint16>>());
+}
+
 //  the QMetaSequence of QSet<quint8>
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_quint8() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint8>>());
+}
+
+//  the QMetaAssociation of QSet<quint8>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_quint8() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<quint8>>());
 }
 
 //  the QMetaSequence of QSet<qint8>
@@ -526,8 +606,24 @@ QMetaSequence *ritual_qset_meta_sequence_qint8() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<qint8>>());
 }
 
+//  the QMetaAssociation of QSet<qint8>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_qint8() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<qint8>>());
+}
+
 //  the QMetaSequence of QSet<bool>
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_bool() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<bool>>());
+}
+
+//  the QMetaAssociation of QSet<bool>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_qset_meta_association_bool() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QSet<bool>>());
 }
