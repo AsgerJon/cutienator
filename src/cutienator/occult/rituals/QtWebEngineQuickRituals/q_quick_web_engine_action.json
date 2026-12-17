@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_action_text": ["text", "address"],
+    "ritual_cute_web_action_icon_name": ["text", "address"],
+    "ritual_cute_web_action_is_enabled": ["bool", "address"],
+    "ritual_cute_web_action_trigger": ["nothing", "address"]
+  }
+}

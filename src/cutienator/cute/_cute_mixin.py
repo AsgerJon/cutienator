@@ -2819,7 +2819,17 @@ class CuteMixin(BaseObject):
     ugly.setCuteSide(cuteSide)
     cuteSide.__ugly_side__ = ugly
     cuteSide._notePartAddresses(ugly)
+    cuteSide._startStanding()
     return cuteSide
+
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of a C++ object
+    that C++ made itself: nothing. A class whose C++ object goes unless the
+    program holds more than its address writes it anew, as
+    QQuickWebEngineJavaScriptDialogRequest does. Written by hand on
+    2026-12-17.
+    """
 
   @classmethod
   def _cuteAt(cls, address: Optional[int]) -> Optional[Any]:

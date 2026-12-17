@@ -266,13 +266,18 @@ class TestLedgerEldritchWebView(BaseTest):
     self.assertGreater(self.view.renderProcessPid(), 0)
 
   def test_settings_and_action(self) -> None:
-    """Both come as the QObject they are, with their properties."""
+    """Both come with their properties, and with classes of their own since
+    2026-12-17; see 'test_ledger_eldritch_web_requests.py'."""
+    from cutienator.QtWebEngineQuick import QQuickWebEngineAction
+    from cutienator.QtWebEngineQuick import QQuickWebEngineSettings
     from cutienator.QtWebEngineQuick import QQuickWebEngineView
     settings = self.view.settings()
+    self.assertIsInstance(settings, QQuickWebEngineSettings)
     self.assertTrue(settings.property('javascriptEnabled').value())
     self.assertTrue(settings.setProperty('javascriptEnabled', False))
     self.assertFalse(settings.property('javascriptEnabled').value())
     back = self.view.action(QQuickWebEngineView.Back)
+    self.assertIsInstance(back, QQuickWebEngineAction)
     self.assertFalse(back.property('enabled').value())
     self.assertIsNone(self.view.action(QQuickWebEngineView.NoWebAction))
     for number in (-2, 5000):
@@ -705,8 +710,12 @@ class TestLedgerEldritchWebView(BaseTest):
         recommendedStateChanged=(View.LifecycleState.Discarded,),
         printRequestedByFrame=(self.view.mainFrame(),),
         findTextFinished=(QtWebEngineCore.QWebEngineFindTextResult(),),
-        permissionRequested=(QtWebEngineCore.QWebEnginePermission(),),
-        tooltipRequested=(QObject(),), colorDialogRequested=(QObject(),))
+        permissionRequested=(QtWebEngineCore.QWebEnginePermission(),))
+    #  A request is of its own class since 2026-12-17: C++ would read a plain
+    #  QObject as one.
+    for name in ('tooltipRequested', 'colorDialogRequested'):
+      with self.assertRaises(DispatchException):
+        getattr(self.second, name).emit(QObject())
     for name in View.__qt_signals__:
       if name in plain:
         args = plain[name]

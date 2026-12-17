@@ -4,7 +4,9 @@ QAbstractItemModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'parent', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -754,6 +756,17 @@ class QAbstractItemModel(QObject):
     )
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
+
+  @overload()
+  def parent(self) -> Optional[QObject]:
+    """
+    Calls Qt's 'QObject *QObject::parent() const', which the models of Qt
+    take on by 'using QObject::parent': the object this model belongs to. In
+    a class of a program that writes 'parent(self, child)' that one stands
+    alone, and 'QObject.parent(model)' is this one.
+    """
+    #  QObject *QObject::parent() const
+    return QObject.parent(self)
 
   @overload(int, int, QModelIndex)
   def sibling(self, row: int, column: int, idx: QModelIndex) -> QModelIndex:

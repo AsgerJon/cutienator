@@ -4,7 +4,9 @@ QProgressDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qprogressdialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qprogressdialog.h, Qt 6.12.0. Changes made here are lost, save
+#  'open', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -662,6 +664,17 @@ class QProgressDialog(QDialog):
         'ritual_ZN15QProgressDialog4openEP7QObjectPKc',
         self._addressOf(receiver), self._bytesOf(member),
     )
+
+  @overload()
+  def open(self) -> None:
+    """
+    Calls Qt's 'void QDialog::open()', which QProgressDialog takes on by
+    'using QDialog::open': shows the dialog in front of the window it belongs
+    to, and returns at once. The signals 'accepted', 'rejected' and
+    'finished' tell the rest.
+    """
+    #  void QDialog::open()
+    super().open()
 
   def cancel(self) -> None:
     """

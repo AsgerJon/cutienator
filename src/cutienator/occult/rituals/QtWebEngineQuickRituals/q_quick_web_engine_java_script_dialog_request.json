@@ -1,0 +1,24 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_java_script_dialog_message": ["text", "address"],
+    "ritual_cute_web_java_script_dialog_default_text": ["text", "address"],
+    "ritual_cute_web_java_script_dialog_title": ["text", "address"],
+    "ritual_cute_web_java_script_dialog_type": ["int", "address"],
+    "ritual_cute_web_java_script_dialog_security_origin": [
+      "address", "address"
+    ],
+    "ritual_cute_web_java_script_dialog_is_accepted": ["bool", "address"],
+    "ritual_cute_web_java_script_dialog_set_accepted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_java_script_dialog_dialog_accept": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_web_java_script_dialog_dialog_reject": [
+      "nothing", "address"
+    ]
+  }
+}

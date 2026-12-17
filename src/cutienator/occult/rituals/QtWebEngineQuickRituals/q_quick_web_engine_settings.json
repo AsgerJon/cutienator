@@ -1,0 +1,209 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_settings_auto_load_images": ["bool", "address"],
+    "ritual_cute_web_settings_javascript_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_javascript_can_open_windows": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_javascript_can_access_clipboard": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_links_included_in_focus_chain": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_local_storage_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_local_content_can_access_remote_urls": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_spatial_navigation_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_local_content_can_access_file_urls": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_hyperlink_auditing_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_error_page_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_plugins_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_full_screen_support_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_screen_capture_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_web_glenabled": ["bool", "address"],
+    "ritual_cute_web_settings_accelerated2d_canvas_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_auto_load_icons_for_page": ["bool", "address"],
+    "ritual_cute_web_settings_touch_icons_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_focus_on_navigation_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_print_element_backgrounds": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_allow_running_insecure_content": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_allow_geolocation_on_insecure_origins": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_allow_window_activation": ["bool", "address"],
+    "ritual_cute_web_settings_show_scroll_bars": ["bool", "address"],
+    "ritual_cute_web_settings_playback_requires_user_gesture": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_web_rtcpublic_interfaces_only": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_javascript_can_paste": ["bool", "address"],
+    "ritual_cute_web_settings_dns_prefetch_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_pdf_viewer_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_navigate_on_drop_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_reading_from_canvas_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_force_dark_mode": ["bool", "address"],
+    "ritual_cute_web_settings_scroll_animator_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_print_header_and_footer": ["bool", "address"],
+    "ritual_cute_web_settings_prefer_cssmargins_for_printing": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_touch_events_api_enabled": ["bool", "address"],
+    "ritual_cute_web_settings_back_forward_cache_enabled": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_trim_accessibility_identifiers": [
+      "bool", "address"
+    ],
+    "ritual_cute_web_settings_default_text_encoding": ["text", "address"],
+    "ritual_cute_web_settings_unknown_url_scheme_policy": ["int", "address"],
+    "ritual_cute_web_settings_image_animation_policy": ["int", "address"],
+    "ritual_cute_web_settings_set_auto_load_images": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_javascript_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_javascript_can_open_windows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_javascript_can_access_clipboard": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_links_included_in_focus_chain": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_local_storage_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_local_content_can_access_remote_urls": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_spatial_navigation_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_local_content_can_access_file_urls": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_hyperlink_auditing_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_error_page_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_plugins_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_full_screen_support_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_screen_capture_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_web_glenabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_accelerated2d_canvas_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_auto_load_icons_for_page": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_touch_icons_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_focus_on_navigation_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_print_element_backgrounds": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_allow_running_insecure_content": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_allow_geolocation_on_insecure_origins": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_allow_window_activation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_show_scroll_bars": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_playback_requires_user_gesture": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_web_rtcpublic_interfaces_only": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_javascript_can_paste": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_dns_prefetch_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_pdf_viewer_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_navigate_on_drop_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_reading_from_canvas_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_force_dark_mode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_scroll_animator_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_print_header_and_footer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_prefer_cssmargins_for_printing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_touch_events_api_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_back_forward_cache_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_trim_accessibility_identifiers": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_settings_set_default_text_encoding": [
+      "nothing", "address", "text"
+    ],
+    "ritual_cute_web_settings_set_unknown_url_scheme_policy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_cute_web_settings_set_image_animation_policy": [
+      "nothing", "address", "int"
+    ]
+  }
+}

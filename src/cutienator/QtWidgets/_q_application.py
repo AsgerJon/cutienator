@@ -6,7 +6,8 @@ QApplication binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qapplication.h, Qt 6.12.0. Changes made here are lost, save
 #  'palette', 'font', 'setActiveWindow', 'alert', written by hand on
-#  2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'palette', written by hand on 2026-12-17, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -274,6 +275,17 @@ class QApplication(QGuiApplication):
     )
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
+
+  @staticmethod
+  @overload()
+  def palette() -> QPalette:
+    """
+    Calls Qt's 'QPalette QGuiApplication::palette()', which QApplication
+    takes on by 'using QGuiApplication::palette': the colors every widget
+    begins with.
+    """
+    #  QPalette QGuiApplication::palette()
+    return QGuiApplication.palette()
 
   @staticmethod
   @overload(QPalette)

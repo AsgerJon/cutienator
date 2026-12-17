@@ -1,0 +1,16 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_color_dialog_color": ["address", "address"],
+    "ritual_cute_web_color_dialog_is_accepted": ["bool", "address"],
+    "ritual_cute_web_color_dialog_set_accepted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_color_dialog_dialog_accept": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_web_color_dialog_dialog_reject": ["nothing", "address"]
+  }
+}

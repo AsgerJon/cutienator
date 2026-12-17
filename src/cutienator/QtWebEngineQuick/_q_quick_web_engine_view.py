@@ -40,8 +40,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtWebEngineCore import QWebEnginePermission, QWebEngineQuotaRequest
   from ..QtWebEngineCore import QWebEngineRegisterProtocolHandlerRequest
   from ..QtWebEngineCore import QWebEngineWebAuthUxRequest, QWebEngineHistory
-  from . import QQuickWebEngineFrame, QQuickWebEngineProfile
-  from . import QQuickWebEngineScriptCollection
+  from . import QQuickWebEngineAction
+  from . import QQuickWebEngineAuthenticationDialogRequest
+  from . import QQuickWebEngineClientCertificateSelection
+  from . import QQuickWebEngineColorDialogRequest
+  from . import QQuickWebEngineFileDialogRequest
+  from . import QQuickWebEngineFrame
+  from . import QQuickWebEngineJavaScriptDialogRequest
+  from . import QQuickWebEngineNewWindowRequest, QQuickWebEngineProfile
+  from . import QQuickWebEngineScriptCollection, QQuickWebEngineSettings
+  from . import QQuickWebEngineTooltipRequest
+  from . import QQuickWebEngineTouchSelectionMenuRequest
 else:
   #  The cute classes the signatures below name, each brought in by the
   #  program that uses it; see 'WAIT'.
@@ -50,8 +59,21 @@ else:
   QPointF = WAIT['QPointF']
   QQmlComponent = WAIT['QQmlComponent']
   QQmlWebChannel = WAIT['QQmlWebChannel']
+  QQuickWebEngineAuthenticationDialogRequest = WAIT[
+      'QQuickWebEngineAuthenticationDialogRequest']
+  QQuickWebEngineClientCertificateSelection = WAIT[
+      'QQuickWebEngineClientCertificateSelection']
+  QQuickWebEngineColorDialogRequest = WAIT[
+      'QQuickWebEngineColorDialogRequest']
+  QQuickWebEngineFileDialogRequest = WAIT['QQuickWebEngineFileDialogRequest']
   QQuickWebEngineFrame = WAIT['QQuickWebEngineFrame']
+  QQuickWebEngineJavaScriptDialogRequest = WAIT[
+      'QQuickWebEngineJavaScriptDialogRequest']
+  QQuickWebEngineNewWindowRequest = WAIT['QQuickWebEngineNewWindowRequest']
   QQuickWebEngineProfile = WAIT['QQuickWebEngineProfile']
+  QQuickWebEngineTooltipRequest = WAIT['QQuickWebEngineTooltipRequest']
+  QQuickWebEngineTouchSelectionMenuRequest = WAIT[
+      'QQuickWebEngineTouchSelectionMenuRequest']
   QRect = WAIT['QRect']
   QSizeF = WAIT['QSizeF']
   QUrl = WAIT['QUrl']
@@ -138,11 +160,11 @@ class QQuickWebEngineView(QQuickItem):
     next use of a view whose profile was gone. One Python made stays while a
     view has it, and one that 'deleteLater' is called on goes once no view
     has it any more.
-  - 'settings', 'action' and what some signals carry, as
-    'colorDialogRequested', are objects of classes cutienator has not yet.
-    They come as the QObject they are, with their properties, and without
-    their own functions: such a request can be read and not answered from
-    Python. Where 'accepted' of it stays False, Qt shows its own dialog.
+  - A page asks by a signal, as 'javaScriptDialogRequested', and a program
+    answers by the request that comes with it: 'request.setAccepted(True)' in
+    the function connected, and 'request.dialogAccept(...)' there or later.
+    Where no function does so, Qt shows its own dialog. A request that is to
+    be answered later is kept by the program until then.
   - What a signal hands over by its address is Qt's, and Qt removes it when
     it needs it no more, the request of 'newWindowRequested' as soon as the
     functions connected have run. The cute object raises 'RuntimeError' from
@@ -635,7 +657,7 @@ class QQuickWebEngineView(QQuickItem):
     from . import QQuickWebEngineProfile
     return QQuickWebEngineProfile._cuteAt(address)
 
-  def settings(self) -> Optional[QObject]:
+  def settings(self) -> Optional[QQuickWebEngineSettings]:
     """
     Calls Qt's 'QQuickWebEngineSettings *QQuickWebEngineView::settings()':
     the settings of this view alone.
@@ -643,14 +665,14 @@ class QQuickWebEngineView(QQuickItem):
     Returns
     -------
 
-    Optional[QObject]
-      The object as the QObject it is: cutienator has no class
-      QQuickWebEngineSettings yet. Its properties are there:
-      'view.settings().setProperty("javascriptEnabled", False)'.
+    Optional[QQuickWebEngineSettings]
+      The cute object standing for what Qt gave back. None when Qt
+      gave back no object.
     """
     #  QQuickWebEngineSettings *QQuickWebEngineView::settings()
+    from . import QQuickWebEngineSettings
     address = self.uglySide.call('ritual_cute_quick_web_view_settings')
-    return QObject._cuteAt(address)
+    return QQuickWebEngineSettings._cuteAt(address)
 
   def history(self) -> Optional[QWebEngineHistory]:
     """
@@ -891,7 +913,7 @@ class QQuickWebEngineView(QQuickItem):
     return QQmlComponent._cuteAt(address)
 
   @overload(WebAction)
-  def action(self, action: WebAction) -> Optional[QObject]:
+  def action(self, action: WebAction) -> Optional[QQuickWebEngineAction]:
     """
     Calls Qt's 'QQuickWebEngineAction *QQuickWebEngineView::action(WebAction
     action)': one action of the page, with its text, its picture and whether
@@ -906,10 +928,9 @@ class QQuickWebEngineView(QQuickItem):
     Returns
     -------
 
-    Optional[QObject]
-      The action as the QObject it is: cutienator has no class
-      QQuickWebEngineAction yet. Its 'text', 'iconName' and 'enabled' are
-      properties. None for 'NoWebAction'.
+    Optional[QQuickWebEngineAction]
+      The cute object standing for the action, the same one each time. None
+      for 'NoWebAction'.
 
     Raises
     ------
@@ -922,7 +943,8 @@ class QQuickWebEngineView(QQuickItem):
     #  QQuickWebEngineAction *QQuickWebEngineView::action(WebAction action)
     address = self.uglySide.call(
         'ritual_cute_quick_web_view_action', action.value)
-    return QObject._cuteAt(address)
+    from . import QQuickWebEngineAction
+    return QQuickWebEngineAction._cuteAt(address)
 
   def mainFrame(self) -> QQuickWebEngineFrame:
     """
@@ -2191,8 +2213,11 @@ class QQuickWebEngineView(QQuickItem):
     """
     Signal.emitThroughMeta(self, 'contextMenuRequested', request)
 
-  @overload(QObject)
-  def authenticationDialogRequested(self, request: QObject) -> None:
+  @overload(QQuickWebEngineAuthenticationDialogRequest)
+  def authenticationDialogRequested(
+      self,
+      request: QQuickWebEngineAuthenticationDialogRequest,
+  ) -> None:
     """
     Qt's 'void
     authenticationDialogRequested(QQuickWebEngineAuthenticationDialogRequest
@@ -2201,13 +2226,16 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    request : QObject
+    request : QQuickWebEngineAuthenticationDialogRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'authenticationDialogRequested', request)
 
-  @overload(QObject)
-  def javaScriptDialogRequested(self, request: QObject) -> None:
+  @overload(QQuickWebEngineJavaScriptDialogRequest)
+  def javaScriptDialogRequested(
+      self,
+      request: QQuickWebEngineJavaScriptDialogRequest,
+  ) -> None:
     """
     Qt's 'void
     javaScriptDialogRequested(QQuickWebEngineJavaScriptDialogRequest
@@ -2217,13 +2245,16 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    request : QObject
+    request : QQuickWebEngineJavaScriptDialogRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'javaScriptDialogRequested', request)
 
-  @overload(QObject)
-  def colorDialogRequested(self, request: QObject) -> None:
+  @overload(QQuickWebEngineColorDialogRequest)
+  def colorDialogRequested(
+      self,
+      request: QQuickWebEngineColorDialogRequest,
+  ) -> None:
     """
     Qt's 'void colorDialogRequested(QQuickWebEngineColorDialogRequest
     *request)': the signal sent as the page has the user choose a color.
@@ -2231,13 +2262,16 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    request : QObject
+    request : QQuickWebEngineColorDialogRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'colorDialogRequested', request)
 
-  @overload(QObject)
-  def fileDialogRequested(self, request: QObject) -> None:
+  @overload(QQuickWebEngineFileDialogRequest)
+  def fileDialogRequested(
+      self,
+      request: QQuickWebEngineFileDialogRequest,
+  ) -> None:
     """
     Qt's 'void fileDialogRequested(QQuickWebEngineFileDialogRequest
     *request)': the signal sent as the page has the user choose a file.
@@ -2245,7 +2279,7 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    request : QObject
+    request : QQuickWebEngineFileDialogRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'fileDialogRequested', request)
@@ -2345,8 +2379,11 @@ class QQuickWebEngineView(QQuickItem):
     """
     Signal.emitThroughMeta(self, 'printRequested')
 
-  @overload(QObject)
-  def selectClientCertificate(self, clientCertSelection: QObject) -> None:
+  @overload(QQuickWebEngineClientCertificateSelection)
+  def selectClientCertificate(
+      self,
+      clientCertSelection: QQuickWebEngineClientCertificateSelection,
+  ) -> None:
     """
     Qt's 'void
     selectClientCertificate(QQuickWebEngineClientCertificateSelection
@@ -2356,14 +2393,14 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    clientCertSelection : QObject
+    clientCertSelection : QQuickWebEngineClientCertificateSelection
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(
         self, 'selectClientCertificate', clientCertSelection)
 
-  @overload(QObject)
-  def tooltipRequested(self, request: QObject) -> None:
+  @overload(QQuickWebEngineTooltipRequest)
+  def tooltipRequested(self, request: QQuickWebEngineTooltipRequest) -> None:
     """
     Qt's 'void
     QQuickWebEngineView::tooltipRequested(QQuickWebEngineTooltipRequest
@@ -2373,7 +2410,7 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    request : QObject
+    request : QQuickWebEngineTooltipRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'tooltipRequested', request)
@@ -2455,24 +2492,30 @@ class QQuickWebEngineView(QQuickItem):
     """
     Signal.emitThroughMeta(self, 'canGoForwardChanged')
 
-  @overload(QWebEngineNewWindowRequest)
-  def newWindowRequested(self, request: QWebEngineNewWindowRequest) -> None:
+  @overload(QQuickWebEngineNewWindowRequest)
+  def newWindowRequested(
+      self,
+      request: QQuickWebEngineNewWindowRequest,
+  ) -> None:
     """
     Qt's 'void newWindowRequested(QQuickWebEngineNewWindowRequest *request)':
-    the signal sent as the page opens a window or a tab. 'acceptAsNewWindow'
-    of another view shows it there; nothing is opened where no function does
-    that before it returns.
+    the signal sent as the page opens a window or a tab. 'openIn' of the
+    request, or 'acceptAsNewWindow' of another view, shows it there; nothing
+    is opened where no function does that before it returns.
 
     Parameters
     ----------
 
-    request : QWebEngineNewWindowRequest
+    request : QQuickWebEngineNewWindowRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'newWindowRequested', request)
 
-  @overload(QObject)
-  def touchSelectionMenuRequested(self, request: QObject) -> None:
+  @overload(QQuickWebEngineTouchSelectionMenuRequest)
+  def touchSelectionMenuRequested(
+      self,
+      request: QQuickWebEngineTouchSelectionMenuRequest,
+  ) -> None:
     """
     Qt's 'void
     touchSelectionMenuRequested(QQuickWebEngineTouchSelectionMenuRequest
@@ -2482,7 +2525,7 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    request : QObject
+    request : QQuickWebEngineTouchSelectionMenuRequest
       Passed on as the address of its C++ object.
     """
     Signal.emitThroughMeta(self, 'touchSelectionMenuRequested', request)

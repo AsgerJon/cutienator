@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_certificates_host": ["address", "address"],
+    "ritual_cute_web_certificates_certificates": ["address", "address"],
+    "ritual_cute_web_certificates_drop_list": ["nothing", "address"],
+    "ritual_cute_web_certificates_select": ["nothing", "address", "int"],
+    "ritual_cute_web_certificates_select_option": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_web_certificates_select_none": ["nothing", "address"]
+  }
+}

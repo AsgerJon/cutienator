@@ -4,7 +4,9 @@ QPrintDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPrintSupport/qprintdialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtPrintSupport/qprintdialog.h, Qt 6.12.0. Changes made here are lost, save
+#  'open', written by hand on 2026-12-17 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -446,6 +448,17 @@ class QPrintDialog(QAbstractPrintDialog):
         'ritual_ZN12QPrintDialog4openEP7QObjectPKc',
         self._addressOf(receiver), self._bytesOf(member),
     )
+
+  @overload()
+  def open(self) -> None:
+    """
+    Calls Qt's 'void QDialog::open()', which QPrintDialog takes on by 'using
+    QDialog::open': shows the dialog in front of the window it belongs to,
+    and returns at once. The signals 'accepted', 'rejected' and 'finished'
+    tell the rest.
+    """
+    #  void QDialog::open()
+    super().open()
 
   @overload(QPrinter)
   @overload(NoneType)

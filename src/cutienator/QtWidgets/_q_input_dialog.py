@@ -6,7 +6,8 @@ QInputDialog binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qinputdialog.h, Qt 6.12.0. Changes made here are lost, save
 #  'getText', 'getMultiLineText', 'getItem', 'getInt', 'getDouble', written
-#  by hand on 2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-16, and 'open', written by hand on 2026-12-17, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1408,6 +1409,17 @@ class QInputDialog(QDialog):
         'ritual_ZN12QInputDialog4openEP7QObjectPKc',
         self._addressOf(receiver), self._bytesOf(member),
     )
+
+  @overload()
+  def open(self) -> None:
+    """
+    Calls Qt's 'void QDialog::open()', which QInputDialog takes on by 'using
+    QDialog::open': shows the dialog in front of the window it belongs to,
+    and returns at once. The signals 'accepted', 'rejected' and 'finished'
+    tell the rest.
+    """
+    #  void QDialog::open()
+    super().open()
 
   @overload(str)
   def textValueChanged(self, text: str) -> None:

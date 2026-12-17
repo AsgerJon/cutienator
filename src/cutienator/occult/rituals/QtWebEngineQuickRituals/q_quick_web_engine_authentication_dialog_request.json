@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_authentication_url": ["address", "address"],
+    "ritual_cute_web_authentication_realm": ["text", "address"],
+    "ritual_cute_web_authentication_proxy_host": ["text", "address"],
+    "ritual_cute_web_authentication_type": ["int", "address"],
+    "ritual_cute_web_authentication_is_accepted": ["bool", "address"],
+    "ritual_cute_web_authentication_set_accepted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_authentication_dialog_accept": [
+      "nothing", "address", "text", "text"
+    ],
+    "ritual_cute_web_authentication_dialog_reject": ["nothing", "address"]
+  }
+}

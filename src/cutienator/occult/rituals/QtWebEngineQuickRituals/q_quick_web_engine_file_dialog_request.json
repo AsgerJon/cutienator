@@ -1,0 +1,20 @@
+{
+  "about": [
+    "Written by hand on 2026-12-17, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_web_file_dialog_accepted_mime_types": [
+      "address", "address"
+    ],
+    "ritual_cute_web_file_dialog_default_file_name": ["text", "address"],
+    "ritual_cute_web_file_dialog_mode": ["int", "address"],
+    "ritual_cute_web_file_dialog_is_accepted": ["bool", "address"],
+    "ritual_cute_web_file_dialog_set_accepted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_cute_web_file_dialog_dialog_accept": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_web_file_dialog_dialog_reject": ["nothing", "address"]
+  }
+}

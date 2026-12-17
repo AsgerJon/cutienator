@@ -116,7 +116,7 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
+| P7  | fault     | Signals that cannot be connected (argument Python cannot take) |  10 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
@@ -126,7 +126,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 111 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 7 to write, 11 more QQuickWebEngineView hands out, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 122 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 7 to write, and 1 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
@@ -146,7 +146,12 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 30 problems (at about 03:40 on
+In all: 94 gaps in 15 rows, and 30 problems (at about 05:20 on
+2026-12-17
+the 11 classes the web view of Qt Quick hands out written under P95, so that
+a program answers what a page asks, no count changed; P157 and P158 found and
+struck beside them, functions a class of Qt takes on from its base class and
+web objects a program could remove; at about 03:40 on
 2026-12-17
 P68, P150, P151 and P152 struck, lists, sets and maps that insert and take
 out, QPolygon as the list it is, and places past the end; P153, P154 and P155
@@ -445,11 +450,18 @@ calls). Neither has a name from him yet.
   QThreads, had Qt end the program when the second was removed
   ("free(): double free"), in a program of C++ alone as well; both are
   now refused in Python outside the thread of the QThread.
-- P7. Six signals cannot be connected: Signal cannot hand Python a
-  'QList<uchar>' (QCustom3DVolume.textureDataChanged, in two parts), a
-  'const QPointerEvent' (QPointingDevice.grabChanged), a 'QSqlRecord'
-  (QSqlTableModel.beforeInsert, beforeUpdate) or a
-  'QWebEngineNavigationRequest' (QWebEnginePage.navigationRequested).
+- P7. Ten signals cannot be connected: Signal cannot hand Python a
+  'QList<uchar>' (QCustom3DVolume.textureDataChanged, in two parts), a 'const
+  QPointerEvent' (QPointingDevice.grabChanged), a 'QSqlRecord'
+  (QSqlTableModel.beforeInsert, beforeUpdate, primeInsert), a
+  'QSessionManager' (QGuiApplication.commitDataRequest, saveStateRequest), a
+  'QWebEngineNavigationRequest' (QWebEnginePage.navigationRequested) or a
+  'QWebEngineNewWindowRequest' (QWebEnginePage.newWindowRequested). The last
+  seven hand over an object of Qt's own by a plain reference, for the
+  function connected to change or to answer. Counted anew on 2026-12-17, it
+  was six: 'primeInsert', 'newWindowRequested' and the two of QSessionManager
+  were left out. The web view of Qt Quick has both web signals, by address,
+  and they work there.
 - P8. The test of every class calls no function that takes arguments:
   25,348 functions are reached by no test but the 433 classes the
   tests written by hand use. Not a fault, the edge of what is tested.
@@ -952,8 +964,13 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   ...JavaScriptDialogRequest, ...ColorDialogRequest, ...FileDialogRequest,
   ...TooltipRequest, ...TouchSelectionMenuRequest, ...NewWindowRequest (as
   the QWebEngineNewWindowRequest it is built on), and
-  ...ClientCertificateSelection with ...ClientCertificateOption. A dialog
-  request can be read from Python and not answered until its class is there.
+  ...ClientCertificateSelection with ...ClientCertificateOption.
+  Written 2026-12-17, at about 05:20: those 11, so that a program answers
+  'confirm' and 'prompt' of a page, a password, a color, files and a
+  certificate, then or later. Qt leaves such a request to the garbage
+  collector of QML, which took it from a program that held it: its cute
+  object has it by a value of QML now, as a variable of QML does
+  ('WebRequest'). 7 are left beside the deferred one.
   Counted 2026-12-15, at about 07:18: 27 classes a public function of Qt
   hands a program that cutienator lacks, found by reading the headers
   of every package by patterns (`tmp/keep/eldritch/survey/`) and
@@ -1013,6 +1030,22 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   RuntimeError there, as 'deleteLater' does since P112. The gradient of a
   shape or a QAreaSeries and the stops of a gradient take another parent all
   the same ('__takes_other_parent__'): what has them lets go of them.
+- P158. Found and struck 2026-12-17, by hand, older, the like of P112:
+  'deleteLater()' on the QWebEngineHistory of a page or a view, and on the
+  QWebEngineCookieStore, the QWebEngineClientHints and the
+  QWebEngineExtensionManager of a profile, ended the program at the next
+  page, each tried. It raises RuntimeError now, by '__removed_with__'. Left
+  as in C++, tried: the QAction that 'QWebEnginePage.action' gives, which is
+  of a public class.
+- P157. Found and struck 2026-12-17, by hand, older: a class of Qt takes on a
+  function of the class it is built on by 'using', beside forms of its own of
+  the same name, and the cute class had its own forms alone.
+  'QMessageBox().open()', 'QFileDialog().open()' and 'open()' of seven more
+  dialogs, 'app.palette()', 'model.parent()' of every model, 'accept()',
+  'ignore()' and 'isAccepted()' of a QGestureEvent, 'widget()' of a
+  QStackedLayout and 'tryLock()' of a QMutex raised DispatchException: 16
+  functions, found by a look at every class
+  (`tmp/keep/eldritch/requests/hidden_try.py`), and a test looks at them all.
 - P156. Found 2026-12-17, open, older: 'array.extract(array.end())' of a
   QCborArray ends the program, as in C++; so would 'erase'. An iterator of
   another array cannot be told from one of its own. 'removeAt' and 'takeAt'
@@ -2223,6 +2256,16 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 05:20: the 11 classes the web view of Qt Quick hands out (P95),
+  P157 and P158, all by hand: 12 new class files and 12 new ritual files with
+  140 rituals, and 21 files of 'src' changed. Summoned here, one core:
+  QtWebEngineQuick, none of its rituals fewer. Two new test files, 35 tests,
+  and one older test changed. Checked on his PC, one core, with the display
+  hidden: every function of the 11 on real pages, with a server of its own
+  for the password, the proxy and the certificates, and a real touch for the
+  menu of a marked text; the suite, 253 of 253 test files pass (55 skip
+  something), 13m12s; the five example checks. Not checked: another system
+  than Linux.
 - 2026-12-17, 03:40: P68, P150, P151, P152 and, found beside them, P153,
   P154, P155, all by hand: 32 files of 'src' and 56 ritual files with their
   sigil files. Summoned here, one core: QtCore, QtGui, QtWidgets,

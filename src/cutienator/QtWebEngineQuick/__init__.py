@@ -20,10 +20,21 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
+    'QQuickWebEngineAction',
+    'QQuickWebEngineAuthenticationDialogRequest',
+    'QQuickWebEngineClientCertificateOption',
+    'QQuickWebEngineClientCertificateSelection',
+    'QQuickWebEngineColorDialogRequest',
     'QQuickWebEngineDownloadRequest',
+    'QQuickWebEngineFileDialogRequest',
     'QQuickWebEngineFrame',
+    'QQuickWebEngineJavaScriptDialogRequest',
+    'QQuickWebEngineNewWindowRequest',
     'QQuickWebEngineProfile',
     'QQuickWebEngineScriptCollection',
+    'QQuickWebEngineSettings',
+    'QQuickWebEngineTooltipRequest',
+    'QQuickWebEngineTouchSelectionMenuRequest',
     'QQuickWebEngineView',
     'initialize',
 )
@@ -32,12 +43,32 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._initialize_function import initialize
+  from ._q_quick_web_engine_action import QQuickWebEngineAction
+  from ._q_quick_web_engine_authentication_dialog_request import (
+      QQuickWebEngineAuthenticationDialogRequest)
+  from ._q_quick_web_engine_client_certificate_option import (
+      QQuickWebEngineClientCertificateOption)
+  from ._q_quick_web_engine_client_certificate_selection import (
+      QQuickWebEngineClientCertificateSelection)
+  from ._q_quick_web_engine_color_dialog_request import (
+      QQuickWebEngineColorDialogRequest)
   from ._q_quick_web_engine_download_request import (
       QQuickWebEngineDownloadRequest)
+  from ._q_quick_web_engine_file_dialog_request import (
+      QQuickWebEngineFileDialogRequest)
   from ._q_quick_web_engine_frame import QQuickWebEngineFrame
+  from ._q_quick_web_engine_java_script_dialog_request import (
+      QQuickWebEngineJavaScriptDialogRequest)
+  from ._q_quick_web_engine_new_window_request import (
+      QQuickWebEngineNewWindowRequest)
   from ._q_quick_web_engine_profile import QQuickWebEngineProfile
   from ._q_quick_web_engine_script_collection import (
       QQuickWebEngineScriptCollection)
+  from ._q_quick_web_engine_settings import QQuickWebEngineSettings
+  from ._q_quick_web_engine_tooltip_request import (
+      QQuickWebEngineTooltipRequest)
+  from ._q_quick_web_engine_touch_selection_menu_request import (
+      QQuickWebEngineTouchSelectionMenuRequest)
   from ._q_quick_web_engine_view import QQuickWebEngineView
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
@@ -46,12 +77,31 @@ else:
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
   __class_files__ = {
+      'QQuickWebEngineAction': '_q_quick_web_engine_action',
+      'QQuickWebEngineAuthenticationDialogRequest':
+          '_q_quick_web_engine_authentication_dialog_request',
+      'QQuickWebEngineClientCertificateOption':
+          '_q_quick_web_engine_client_certificate_option',
+      'QQuickWebEngineClientCertificateSelection':
+          '_q_quick_web_engine_client_certificate_selection',
+      'QQuickWebEngineColorDialogRequest':
+          '_q_quick_web_engine_color_dialog_request',
       'QQuickWebEngineDownloadRequest':
           '_q_quick_web_engine_download_request',
+      'QQuickWebEngineFileDialogRequest':
+          '_q_quick_web_engine_file_dialog_request',
       'QQuickWebEngineFrame': '_q_quick_web_engine_frame',
+      'QQuickWebEngineJavaScriptDialogRequest':
+          '_q_quick_web_engine_java_script_dialog_request',
+      'QQuickWebEngineNewWindowRequest':
+          '_q_quick_web_engine_new_window_request',
       'QQuickWebEngineProfile': '_q_quick_web_engine_profile',
       'QQuickWebEngineScriptCollection':
           '_q_quick_web_engine_script_collection',
+      'QQuickWebEngineSettings': '_q_quick_web_engine_settings',
+      'QQuickWebEngineTooltipRequest': '_q_quick_web_engine_tooltip_request',
+      'QQuickWebEngineTouchSelectionMenuRequest':
+          '_q_quick_web_engine_touch_selection_menu_request',
       'QQuickWebEngineView': '_q_quick_web_engine_view',
       'initialize': '_initialize_function',
   }

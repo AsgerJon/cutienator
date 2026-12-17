@@ -4,7 +4,9 @@ QGestureEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgesture.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgesture.h, Qt 6.12.0. Changes made here are lost, save
+#  'isAccepted', 'accept', 'ignore', written by hand on 2026-12-17 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -231,6 +233,16 @@ class QGestureEvent(QEvent):
     return self.uglySide.call(
         'ritual_ZNK13QGestureEvent10isAcceptedEN2Qt11GestureTypeE', a0.value,
     )
+
+  @overload()
+  def isAccepted(self) -> bool:
+    """
+    Calls Qt's 'bool QEvent::isAccepted() const', which QGestureEvent takes
+    on by 'using': this is about the whole event, and not about one of its
+    gestures.
+    """
+    #  bool QEvent::isAccepted() const
+    return super().isAccepted()
 
   def widget(self) -> Optional[QWidget]:
     """
@@ -479,6 +491,16 @@ class QGestureEvent(QEvent):
         'ritual_ZN13QGestureEvent6acceptEN2Qt11GestureTypeE', a0.value,
     )
 
+  @overload()
+  def accept(self) -> None:
+    """
+    Calls Qt's 'void QEvent::accept()', which QGestureEvent takes on by
+    'using': this is about the whole event, and not about one of its
+    gestures.
+    """
+    #  void QEvent::accept()
+    super().accept()
+
   @overload(QGesture)
   @overload(NoneType)
   def ignore(self, a0: Optional[QGesture]) -> None:
@@ -516,3 +538,13 @@ class QGestureEvent(QEvent):
     self.uglySide.call(
         'ritual_ZN13QGestureEvent6ignoreEN2Qt11GestureTypeE', a0.value,
     )
+
+  @overload()
+  def ignore(self) -> None:
+    """
+    Calls Qt's 'void QEvent::ignore()', which QGestureEvent takes on by
+    'using': this is about the whole event, and not about one of its
+    gestures.
+    """
+    #  void QEvent::ignore()
+    super().ignore()
