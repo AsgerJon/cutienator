@@ -178,6 +178,12 @@
     "ritual_ZN18QCborValueConstRefD1Ev": ["nothing", "address"],
     "ritual_get_18QCborValueConstRef1i": ["long long", "address"],
     "ritual_set_18QCborValueConstRef1i": ["nothing", "address", "long long"],
-    "ritual_meta_type_QCborValueConstRef": ["address"]
+    "ritual_meta_type_QCborValueConstRef": ["address"],
+    "ritual_cute_cbor_value_const_ref_find_in_array": [
+      "long long", "address", "address", "long long", "long long"
+    ],
+    "ritual_cute_cbor_value_const_ref_find_in_map": [
+      "long long", "address", "address", "long long", "long long"
+    ]
   }
 }

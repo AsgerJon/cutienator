@@ -793,3 +793,25 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QCborArray() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QCborArray>>());
 }
+
+#include <cstdlib>
+#include <limits>
+
+//  Whether there is room for a QCborArray of 'count' values, asked before
+//  Qt fills one up to a place far past its end: Qt ends the program where
+//  there is none. Asks the system for that much memory, with some for the
+//  list to grow by, and gives it back at once. Written by hand on
+//  2026-12-18.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_cbor_array_room(long long count) {
+  //  A value takes 16 bytes in Qt's storage of CBOR.
+  constexpr long long need = 32;
+  if (count < 0 || count > (std::numeric_limits<long long>::max)() / need)
+    return false;
+  //  'volatile': a compiler may leave out a 'malloc' freed at once, and
+  //  take it to have given memory.
+  void *volatile room = std::malloc(size_t(count) * size_t(need));
+  const bool there = room != nullptr;
+  std::free(room);
+  return there;
+}

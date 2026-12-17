@@ -401,3 +401,62 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QJsonValueConstRef() {
   return new QMetaType(QMetaType::fromType<QJsonValueConstRef>());
 }
+
+#include <new>
+#include <QtCore/qnumeric.h>
+#include <type_traits>
+#include <QtCore/qjsonarray.h>
+
+//  Looks whether a reference stands at a place of the QJsonArray it was
+//  taken from, and points it at the QJsonArray as it is now: a copy of
+//  the reference Qt gives at the place.
+//  Gives the place, or -1 where the QJsonArray has none 'offset' from it;
+//  'extra' 1 lets the end count.
+//  Written by hand on 2026-12-18.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_json_value_const_ref_find_in_array(
+    QJsonValueConstRef *self,
+    QJsonArray *box,
+    long long offset,
+    long long extra) {
+  static_assert(
+      std::is_trivially_destructible<QJsonValueConstRef>::value,
+      "removed without reading its container");
+  const qsizetype place = qsizetype(self->index);
+  qsizetype at = 0;
+  if (place < 0 || qAddOverflow<qsizetype>(place, offset, &at)
+      || at < 0 || at >= box->size() + extra)
+    return -1;
+  const QJsonValueConstRef fresh = *(box->constBegin() + place);
+  self->~QJsonValueConstRef();
+  new (self) QJsonValueConstRef(fresh);
+  return place;
+}
+
+#include <QtCore/qjsonobject.h>
+
+//  Looks whether a reference stands at a place of the QJsonObject it was
+//  taken from, and points it at the QJsonObject as it is now: a copy of
+//  the reference Qt gives at the place.
+//  Gives the place, or -1 where the QJsonObject has none 'offset' from it;
+//  'extra' 1 lets the end count.
+//  Written by hand on 2026-12-18.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_json_value_const_ref_find_in_object(
+    QJsonValueConstRef *self,
+    QJsonObject *box,
+    long long offset,
+    long long extra) {
+  static_assert(
+      std::is_trivially_destructible<QJsonValueConstRef>::value,
+      "removed without reading its container");
+  const qsizetype place = qsizetype(self->index);
+  qsizetype at = 0;
+  if (place < 0 || qAddOverflow<qsizetype>(place, offset, &at)
+      || at < 0 || at >= box->size() + extra)
+    return -1;
+  const QJsonValueConstRef fresh = *(box->constBegin() + place);
+  self->~QJsonValueConstRef();
+  new (self) QJsonValueConstRef(fresh);
+  return place;
+}

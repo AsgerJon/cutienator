@@ -6,8 +6,19 @@ QJsonArray binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qjsonarray.h, Qt 6.12.0. Changes made here are lost, save
 #  '__getitem__', '__len__', written by hand on 2026-12-17, and
-#  'ConstIterator', 'Iterator', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'ConstIterator', 'Iterator', written by hand on 2026-12-17, and
+#  'const_iterator.__init__', 'const_iterator.__ge__',
+#  'const_iterator.__le__', 'const_iterator.__gt__', 'const_iterator.__lt__',
+#  'const_iterator.__ne__', 'const_iterator.__eq__',
+#  'const_iterator.__sub__', 'const_iterator.__add__',
+#  'const_iterator.__isub__', 'const_iterator.__iadd__', 'iterator.__init__',
+#  'iterator.__ge__', 'iterator.__le__', 'iterator.__gt__',
+#  'iterator.__lt__', 'iterator.__ne__', 'iterator.__eq__',
+#  'iterator.__sub__', 'iterator.__add__', 'iterator.__isub__',
+#  'iterator.__iadd__', 'insert', 'erase', 'const_iterator', 'iterator',
+#  '__getitem__', 'const_iterator.__getitem__', 'iterator.__getitem__',
+#  'replace', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,6 +28,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ._container_part import ContainerPart
 from . import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -107,7 +119,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
 
   #  The classes Qt writes inside QJsonArray, each a class in here as in C++.
 
-  class const_iterator(CuteMixin, metaclass=MetaCute):
+  class const_iterator(ContainerPart, metaclass=MetaCute):
     """
     The cute side of Qt's QJsonArray::const_iterator: a plain Python object
     standing in front of one C++ QJsonArray::const_iterator.
@@ -171,6 +183,12 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QJsonArray::const_iterator back gives a copy the
       ritual made for Python, in a new cute QJsonArray::const_iterator.
+    - It stands in the QJsonArray it was taken from, which it holds, and is
+      looked for in it before each use that reads or writes at its place:
+      where the QJsonArray has no value there, as at its end, each such use
+      raises 'IndexError', where C++ reads and writes without a look; see
+      'ContainerPart'. Comparing, copying and stepping it read nothing, and
+      are taken anywhere. Written by hand on 2026-12-18.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -190,6 +208,12 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QJsonArray::const_iterator'
+
+    #  The rituals that look where one stands in its container; see
+    #  'ContainerPart'.
+    __find_rituals__ = {
+        'QJsonArray': 'ritual_cute_json_array_const_iterator_find',
+    }
 
     #  Qt's '~QJsonArray::const_iterator()'. Naming it makes this a value
     #  class: Python owns every C++ QJsonArray::const_iterator behind a cute
@@ -253,14 +277,22 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       QJsonValueConstRef
         A new cute QJsonValueConstRef around the copy Qt gave back. Python
         owns it.
+
+      Raises
+      ------
+
+      IndexError
+        The container this one stands in has no value 'j' places from it,
+        where C++ would read without a look.
       """
       #  QJsonValueConstRef QJsonArray::const_iterator::operator[](qsizetype
       #      j) const
-      address = self.uglySide.call(
+      self._lookAt(j)
+      address = self._getBareSide().call(
           'ritual_ZNK10QJsonArray14const_iteratorixEx', j,
       )
       from . import QJsonValueConstRef
-      return QJsonValueConstRef._cuteOwning(address)
+      return QJsonValueConstRef._cuteBeside(address, self)
 
     @overload(int)
     def __iadd__(self, j: int) -> QJsonArray.const_iterator:
@@ -278,7 +310,8 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  const_iterator &QJsonArray::const_iterator::operator+=(qsizetype j)
-      self.uglySide.call('ritual_ZN10QJsonArray14const_iteratorpLEx', j)
+      self._getBareSide().call(
+          'ritual_ZN10QJsonArray14const_iteratorpLEx', j)
       return self
 
     @overload.fallback
@@ -306,7 +339,8 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  const_iterator &QJsonArray::const_iterator::operator-=(qsizetype j)
-      self.uglySide.call('ritual_ZN10QJsonArray14const_iteratormIEx', j)
+      self._getBareSide().call(
+          'ritual_ZN10QJsonArray14const_iteratormIEx', j)
       return self
 
     @overload.fallback
@@ -342,10 +376,10 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       """
       #  const_iterator QJsonArray::const_iterator::operator+(qsizetype j)
       #      const
-      address = self.uglySide.call(
+      address = self._getBareSide().call(
           'ritual_ZNK10QJsonArray14const_iteratorplEx', j,
       )
-      return QJsonArray.const_iterator._cuteOwning(address)
+      return QJsonArray.const_iterator._cuteBeside(address, self)
 
     @overload.fallback
     def __add__(self, *args: object) -> object:
@@ -380,10 +414,10 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       """
       #  const_iterator QJsonArray::const_iterator::operator-(qsizetype j)
       #      const
-      address = self.uglySide.call(
+      address = self._getBareSide().call(
           'ritual_ZNK10QJsonArray14const_iteratormiEx', j,
       )
-      return QJsonArray.const_iterator._cuteOwning(address)
+      return QJsonArray.const_iterator._cuteBeside(address, self)
 
     @overload(THIS)
     def __sub__(self, j: QJsonArray.const_iterator) -> int:
@@ -403,8 +437,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       """
       #  qsizetype QJsonArray::const_iterator::operator-(const_iterator j)
       #      const
-      return self.uglySide.call(
-          'ritual_ZNK10QJsonArray14const_iteratormiES0_', self._valueOf(j),
+      return self._getBareSide().call(
+          'ritual_ZNK10QJsonArray14const_iteratormiES0_',
+          j._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -436,7 +471,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN10QJsonArray14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -468,7 +503,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN10QJsonArray14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -499,7 +534,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const const_iterator &lhs, const const_iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN10QJsonArray14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -530,7 +565,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const const_iterator &lhs, const const_iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN10QJsonArray14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -562,7 +597,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN10QJsonArray14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -594,7 +629,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN10QJsonArray14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -650,9 +685,13 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #      qsizetype index)
       self._noteCreation(QJsonArray.const_iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN10QJsonArray14const_iteratorC1EPKS_x',
-          self._addressOf(array), index,
+          self._lentAddressOf(array), index,
       ))
-      self._getUglySide()
+      #  It stands in the QJsonArray, which it holds; see
+      #  'ContainerPart'.
+      if array is not None:
+        self._standOn(array)
+      self._getBareSide()
 
     @overload(THIS)
     def __init__(self, other: QJsonArray.const_iterator) -> None:
@@ -675,9 +714,11 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QJsonArray.const_iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN10QJsonArray14const_iteratorC1ERKS0_',
-          self._valueOf(other),
+          other._getBareSide().getAddress(),
       ))
-      self._getUglySide()
+      #  The copy stands in the container the one copied stands in.
+      self._standOn(*(other.__stands_on__ or ()))
+      self._getBareSide()
 
   #  Qt's other name for it: 'typedef const_iterator ConstIterator;'.
   ConstIterator = const_iterator
@@ -702,7 +743,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  class iterator(CuteMixin, metaclass=MetaCute):
+  class iterator(ContainerPart, metaclass=MetaCute):
     """
     The cute side of Qt's QJsonArray::iterator: a plain Python object
     standing in front of one C++ QJsonArray::iterator.
@@ -797,6 +838,12 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QJsonArray::iterator back gives a copy the ritual
       made for Python, in a new cute QJsonArray::iterator.
+    - It stands in the QJsonArray it was taken from, which it holds, and is
+      looked for in it before each use that reads or writes at its place:
+      where the QJsonArray has no value there, as at its end, each such use
+      raises 'IndexError', where C++ reads and writes without a look; see
+      'ContainerPart'. Comparing, copying and stepping it read nothing, and
+      are taken anywhere. Written by hand on 2026-12-18.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -816,6 +863,12 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QJsonArray::iterator'
+
+    #  The rituals that look where one stands in its container; see
+    #  'ContainerPart'.
+    __find_rituals__ = {
+        'QJsonArray': 'ritual_cute_json_array_iterator_find',
+    }
 
     #  Qt's '~QJsonArray::iterator()'. Naming it makes this a value class:
     #  Python owns every C++ QJsonArray::iterator behind a cute one, and
@@ -879,11 +932,20 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       QJsonValueRef
         A new cute QJsonValueRef around the copy Qt gave back. Python owns
         it.
+
+      Raises
+      ------
+
+      IndexError
+        The container this one stands in has no value 'j' places from it,
+        where C++ would read without a look.
       """
       #  QJsonValueRef QJsonArray::iterator::operator[](qsizetype j) const
-      address = self.uglySide.call('ritual_ZNK10QJsonArray8iteratorixEx', j)
+      self._lookAt(j)
+      address = self._getBareSide().call(
+          'ritual_ZNK10QJsonArray8iteratorixEx', j)
       from . import QJsonValueRef
-      return QJsonValueRef._cuteOwning(address)
+      return QJsonValueRef._cuteBeside(address, self)
 
     @overload(int)
     def __iadd__(self, j: int) -> QJsonArray.iterator:
@@ -900,7 +962,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  iterator &QJsonArray::iterator::operator+=(qsizetype j)
-      self.uglySide.call('ritual_ZN10QJsonArray8iteratorpLEx', j)
+      self._getBareSide().call('ritual_ZN10QJsonArray8iteratorpLEx', j)
       return self
 
     @overload.fallback
@@ -927,7 +989,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  iterator &QJsonArray::iterator::operator-=(qsizetype j)
-      self.uglySide.call('ritual_ZN10QJsonArray8iteratormIEx', j)
+      self._getBareSide().call('ritual_ZN10QJsonArray8iteratormIEx', j)
       return self
 
     @overload.fallback
@@ -962,8 +1024,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  iterator QJsonArray::iterator::operator+(qsizetype j) const
-      address = self.uglySide.call('ritual_ZNK10QJsonArray8iteratorplEx', j)
-      return QJsonArray.iterator._cuteOwning(address)
+      address = self._getBareSide().call(
+          'ritual_ZNK10QJsonArray8iteratorplEx', j)
+      return QJsonArray.iterator._cuteBeside(address, self)
 
     @overload.fallback
     def __add__(self, *args: object) -> object:
@@ -997,8 +1060,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         owns it.
       """
       #  iterator QJsonArray::iterator::operator-(qsizetype j) const
-      address = self.uglySide.call('ritual_ZNK10QJsonArray8iteratormiEx', j)
-      return QJsonArray.iterator._cuteOwning(address)
+      address = self._getBareSide().call(
+          'ritual_ZNK10QJsonArray8iteratormiEx', j)
+      return QJsonArray.iterator._cuteBeside(address, self)
 
     @overload(THIS)
     def __sub__(self, j: QJsonArray.iterator) -> int:
@@ -1017,8 +1081,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  qsizetype QJsonArray::iterator::operator-(iterator j) const
-      return self.uglySide.call(
-          'ritual_ZNK10QJsonArray8iteratormiES0_', self._valueOf(j),
+      return self._getBareSide().call(
+          'ritual_ZNK10QJsonArray8iteratormiES0_',
+          j._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1048,7 +1113,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN10QJsonArray8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1078,7 +1143,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN10QJsonArray8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1108,7 +1173,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN10QJsonArray8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1138,7 +1203,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN10QJsonArray8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1168,7 +1233,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN10QJsonArray8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1198,7 +1263,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN10QJsonArray8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1251,9 +1316,13 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  QJsonArray::iterator::iterator(QJsonArray *array, qsizetype index)
       self._noteCreation(QJsonArray.iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN10QJsonArray8iteratorC1EPS_x',
-          self._addressOf(array), index,
+          self._lentAddressOf(array), index,
       ))
-      self._getUglySide()
+      #  It stands in the QJsonArray, which it holds; see
+      #  'ContainerPart'.
+      if array is not None:
+        self._standOn(array)
+      self._getBareSide()
 
     @overload(THIS)
     def __init__(self, other: QJsonArray.iterator) -> None:
@@ -1274,9 +1343,11 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       #  QJsonArray::iterator::iterator(const iterator &other)
       self._noteCreation(QJsonArray.iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN10QJsonArray8iteratorC1ERKS0_',
-          self._valueOf(other),
+          other._getBareSide().getAddress(),
       ))
-      self._getUglySide()
+      #  The copy stands in the container the one copied stands in.
+      self._standOn(*(other.__stands_on__ or ()))
+      self._getBareSide()
 
   #  Qt's other name for it: 'typedef iterator Iterator;'.
   Iterator = iterator
@@ -1527,7 +1598,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QJsonArray::constBegin() const
     address = self.uglySide.call('ritual_ZNK10QJsonArray10constBeginEv')
-    return QJsonArray.const_iterator._cuteOwning(address)
+    return QJsonArray.const_iterator._cuteIn(address, self)
 
   def cbegin(self) -> const_iterator:
     """
@@ -1544,7 +1615,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QJsonArray::cbegin() const
     address = self.uglySide.call('ritual_ZNK10QJsonArray6cbeginEv')
-    return QJsonArray.const_iterator._cuteOwning(address)
+    return QJsonArray.const_iterator._cuteIn(address, self)
 
   def constEnd(self) -> const_iterator:
     """
@@ -1561,7 +1632,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QJsonArray::constEnd() const
     address = self.uglySide.call('ritual_ZNK10QJsonArray8constEndEv')
-    return QJsonArray.const_iterator._cuteOwning(address)
+    return QJsonArray.const_iterator._cuteIn(address, self)
 
   def cend(self) -> const_iterator:
     """
@@ -1578,7 +1649,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QJsonArray::cend() const
     address = self.uglySide.call('ritual_ZNK10QJsonArray4cendEv')
-    return QJsonArray.const_iterator._cuteOwning(address)
+    return QJsonArray.const_iterator._cuteIn(address, self)
 
   def empty(self) -> bool:
     """
@@ -1652,7 +1723,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZN10QJsonArrayixEx', i)
     from . import QJsonValueRef
-    return QJsonValueRef._cuteOwning(address)
+    return QJsonValueRef._cuteIn(address, self)
 
   def __len__(self) -> int:
     """Gives how many values it holds, as 'size()'. Written by hand."""
@@ -2068,8 +2139,19 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     value : QJsonValue
       Passed on as a value: Qt reads the C++ QJsonValue, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ writes without a look: the end is the
+      last one.
     """
     #  void QJsonArray::insert(qsizetype i, const QJsonValue &value)
+    if not 0 <= i <= self.size():
+      infoSpec = """This 'QJsonArray' holds %d and has no place %d to put a
+      value in."""
+      raise IndexError(' '.join((infoSpec % (self.size(), i)).split()))
     self.uglySide.call(
         'ritual_ZN10QJsonArray6insertExRK10QJsonValue',
         i, self._valueOf(value),
@@ -2100,13 +2182,24 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     iterator
       A new cute QJsonArray::iterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'before' stands in another QJsonArray, or in none.
+
+    IndexError
+      The QJsonArray has no place where 'before' stands: past its end, or
+      before the first, where C++ would write without a look.
     """
     #  iterator QJsonArray::insert(iterator before, const QJsonValue &value)
+    before._placeIn(self, 1)
     address = self.uglySide.call(
         'ritual_ZN10QJsonArray6insertENS_8iteratorERK10QJsonValue',
-        self._valueOf(before), self._valueOf(value),
+        before._getBareSide().getAddress(), self._valueOf(value),
     )
-    return QJsonArray.iterator._cuteOwning(address)
+    return QJsonArray.iterator._cuteIn(address, self)
 
   @overload(int, QJsonValue)
   def replace(self, i: int, value: QJsonValue) -> None:
@@ -2125,8 +2218,15 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     value : QJsonValue
       Passed on as a value: Qt reads the C++ QJsonValue, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ writes without a look.
     """
     #  void QJsonArray::replace(qsizetype i, const QJsonValue &value)
+    i = self._placeAt(i, self.size())
     self.uglySide.call(
         'ritual_ZN10QJsonArray7replaceExRK10QJsonValue',
         i, self._valueOf(value),
@@ -2166,7 +2266,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  iterator QJsonArray::begin()
     address = self.uglySide.call('ritual_ZN10QJsonArray5beginEv')
-    return QJsonArray.iterator._cuteOwning(address)
+    return QJsonArray.iterator._cuteIn(address, self)
 
   def end(self) -> iterator:
     """
@@ -2183,7 +2283,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  iterator QJsonArray::end()
     address = self.uglySide.call('ritual_ZN10QJsonArray3endEv')
-    return QJsonArray.iterator._cuteOwning(address)
+    return QJsonArray.iterator._cuteIn(address, self)
 
   @overload(iterator)
   def erase(self, it: iterator) -> iterator:
@@ -2205,12 +2305,24 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     iterator
       A new cute QJsonArray::iterator around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'it' stands in another QJsonArray, or in none.
+
+    IndexError
+      The QJsonArray holds no value where 'it' stands: at its end, past it,
+      or before the first, where C++ would read and write without a look.
     """
     #  iterator QJsonArray::erase(iterator it)
+    it._placeIn(self)
     address = self.uglySide.call(
-        'ritual_ZN10QJsonArray5eraseENS_8iteratorE', self._valueOf(it),
+        'ritual_ZN10QJsonArray5eraseENS_8iteratorE',
+        it._getBareSide().getAddress(),
     )
-    return QJsonArray.iterator._cuteOwning(address)
+    return QJsonArray.iterator._cuteIn(address, self)
 
   @overload(QJsonValue)
   def push_back(self, t: QJsonValue) -> None:

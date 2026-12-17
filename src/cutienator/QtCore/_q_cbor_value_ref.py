@@ -6,7 +6,9 @@ QCborValueRef binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save 'tag',
 #  written by hand on 2026-12-07, and '__iter__', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and '__find_rituals__', '__doc__', '__init__', '__getitem__',
+#  '__made_by__', '_cuteNested', '_findIn', written by hand on 2026-12-18,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,7 +24,7 @@ from . import QCborSimpleType, QCborValue, QCborValueConstRef
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Iterator, Optional
+  from typing import Any, Iterator, Optional, Tuple
 
   from . import QByteArray, QCborArray, QCborMap, QCborStreamWriter
   from . import QDateTime, QJsonValue, QLatin1String, QRegularExpression
@@ -109,6 +111,12 @@ class QCborValueRef(QCborValueConstRef):
     'QCborValue.__init__'. Written by hand.
   - A tag of CBOR, Qt's 'QCborTag', an enum with no names, is a whole
     number from 0 to 2 ** 64 - 1, as in 'QCborValue.tag'. Written by hand.
+  - It stands at a place of the QCborArray or QCborMap it was taken from,
+    which it holds, and is looked for in it before each use: it reads what
+    the container holds at that place now, and where the container has no
+    value there any more, each use raises 'IndexError', where C++ reads
+    without a look; see 'ContainerPart'. A copy is made without a look.
+    Written by hand on 2026-12-18.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,10 +131,22 @@ class QCborValueRef(QCborValueConstRef):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCborValueRef'
 
+  #  The rituals that look where one stands in its container; see
+  #  'ContainerPart'.
+  __find_rituals__ = {
+      'QCborArray': 'ritual_cute_cbor_value_ref_find_in_array',
+      'QCborMap': 'ritual_cute_cbor_value_ref_find_in_map',
+      'QCborValueRef': 'ritual_cute_cbor_value_ref_take',
+  }
+
   #  Qt's '~QCborValueRef()'. Naming it makes this a value class: Python owns
   #  every C++ QCborValueRef behind a cute one, and removes it by this
   #  ritual.
   __delete_ritual__ = 'ritual_ZN13QCborValueRefD1Ev'
+
+  #  For one Qt's 'operator[]' of another QCborValueRef gave: the ritual and
+  #  the key it was made by, which make it anew before each use.
+  __made_by__: Optional[Tuple[str, Any]] = None
 
   #  Fallback Variables
 
@@ -916,7 +936,8 @@ class QCborValueRef(QCborValueConstRef):
     """
     #  QCborValueRef QCborValueRef::operator[](qint64 key)
     address = self.uglySide.call('ritual_ZN13QCborValueRefixEx', key)
-    return QCborValueRef._cuteOwning(address)
+    return QCborValueRef._cuteNested(
+        address, self, 'ritual_ZN13QCborValueRefixEx', key)
 
   @overload(QLatin1String)
   def __getitem__(self, key: QLatin1String) -> QCborValueRef:
@@ -943,7 +964,8 @@ class QCborValueRef(QCborValueConstRef):
     address = self.uglySide.call(
         'ritual_ZN13QCborValueRefixE13QLatin1String', self._valueOf(key),
     )
-    return QCborValueRef._cuteOwning(address)
+    return QCborValueRef._cuteNested(
+        address, self, 'ritual_ZN13QCborValueRefixE13QLatin1String', key)
 
   @overload(str)
   def __getitem__(self, key: str) -> QCborValueRef:
@@ -968,7 +990,45 @@ class QCborValueRef(QCborValueConstRef):
     address = self.uglySide.call(
         'ritual_ZN13QCborValueRefixERK7QString', key,
     )
-    return QCborValueRef._cuteOwning(address)
+    return QCborValueRef._cuteNested(
+        address, self, 'ritual_ZN13QCborValueRefixERK7QString', key)
+
+  @classmethod
+  def _cuteNested(
+      cls,
+      address: int,
+      parent: QCborValueRef,
+      ritualName: str,
+      key: Any,
+  ) -> QCborValueRef:
+    """
+    Gives a new cute QCborValueRef around a copy Qt's 'operator[]' of another
+    one gave, standing in the value that one stands at. As that value may be
+    replaced since, it is made anew in it by the same call, through the other
+    one, before each use. Written by hand on 2026-12-18.
+    """
+    made = cls._cuteIn(address, parent)
+    made.__made_by__ = (ritualName, key)
+    return made
+
+  def _findIn(self, box: Any, offset: int, extra: int) -> int:
+    """
+    Looks where this one stands, as 'ContainerPart._findIn'. One standing in
+    the value another QCborValueRef stands at is made anew there by the call
+    that made it, through the other one, which is looked for first. Written
+    by hand on 2026-12-18.
+    """
+    if not isinstance(box, QCborValueRef):
+      return super()._findIn(box, offset, extra)
+    ritualName, key = self.__made_by__
+    if not isinstance(key, (int, str)):
+      key = self._valueOf(key)
+    fresh = box.uglySide.call(ritualName, key)
+    try:
+      self._getBareSide().call('ritual_cute_cbor_value_ref_take', fresh)
+    finally:
+      Rituals.callFrom('QtCore', QCborValueRef.__delete_ritual__, fresh)
+    return 0
 
   def __iter__(self) -> Iterator[Any]:
     """
@@ -1012,9 +1072,13 @@ class QCborValueRef(QCborValueConstRef):
     """
     #  QCborValueRef::QCborValueRef(const QCborValueRef &a0)
     self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRefC1ERKS_', self._valueOf(a0),
+        'QtCore',
+        'ritual_ZN13QCborValueRefC1ERKS_', a0._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    #  The copy stands where the one copied stands.
+    self._standOn(*(a0.__stands_on__ or ()))
+    self.__made_by__ = a0.__made_by__
+    self._getBareSide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

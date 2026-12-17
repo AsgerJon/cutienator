@@ -116,6 +116,7 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
+| P180 | fault | A function taking memory and a length reads as far as the length says, past the memory a program handed it | some 2200 (1 tried, 'QCborValue.fromCbor') | by hand; see the entry |
 | P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
@@ -133,7 +134,6 @@ to fix' below, of each gap row in the tables after it.
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
-| P156 | note | An iterator of C++ at the end of a QCborArray, handed to 'extract' or 'erase', ends the program, as in C++ | 2 functions tried | by hand; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
@@ -147,7 +147,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 23:17 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 00:34 on
+2026-12-18
+P156 struck, the places of the containers of CBOR and JSON; P180 new; at
+about 23:17 on
 2026-12-17
 P178 struck, what is held while a text is changed; P179 found and struck
 beside it; the table has a row for each of the 31 again; at about
@@ -1152,6 +1155,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P180. Found 2026-12-18, open, older: a function taking memory and a length,
+  'QCborValue.fromCbor(data, len)', hands Qt the start of the memory and the
+  length as given: with 3 bytes and a length of 4000, Qt read 4000 bytes,
+  past what the program handed it, and gave an answer. The length is not
+  compared with the size of the memory. Only this one was tried. By a rough
+  count of the class files (memory taken with a number whose name speaks of a
+  length, a size or a count), 2222 functions take memory that way: 2071
+  functions of OpenGL in QtOpenGL, 114 in QtGui, 23 in QtCore and 14 in six
+  other packages; each is to be looked through.
 - P179. Found and struck 2026-12-17, by hand, older, as in C++:
   'fragment.glyphRuns()' of a text 'setPlainText' or 'setHtml' gave and
   nothing has laid out yet ended the program, 3 of 3 times: Qt reads the
@@ -1361,10 +1373,41 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QStackedLayout and 'tryLock()' of a QMutex raised DispatchException: 16
   functions, found by a look at every class
   (`tmp/keep/eldritch/requests/hidden_try.py`), and a test looks at them all.
-- P156. Found 2026-12-17, open, older: 'array.extract(array.end())' of a
-  QCborArray ends the program, as in C++; so would 'erase'. An iterator of
-  another array cannot be told from one of its own. 'removeAt' and 'takeAt'
-  say what is meant and look first.
+- P156. Found 2026-12-17, struck 2026-12-18, by hand, older: an iterator of
+  QCborArray, QCborMap, QJsonArray or QJsonObject, and a QCborValueRef,
+  QCborValueConstRef, QJsonValueRef or QJsonValueConstRef, is a bare pointer
+  and a number in C++, and Qt reads and writes at it without a look. A table
+  of 472 uses (each such object held while its container is emptied,
+  shortened, copied and changed, swapped or let go of, and each function
+  taking an iterator handed the end, a place past it, one of another
+  container, or one made with none) ended the program 125 times, 107 by a
+  crash and 18 by an abort; others read memory that was gone and answered: a
+  map iterator read the value of the pair taken out. 'array[3]' of a
+  QJsonArray read after the array went ended the program, also in one line,
+  as 'QJsonDocument.fromJson(data).array()[1].toInt()'. Each stands in the
+  container it was taken from now, which it holds, and is looked for in it
+  before each use that reads or writes at its place (the new base class
+  'ContainerPart'): it reads what the container holds at that place now,
+  raises IndexError where the container has none, as at the end, and an
+  iterator of another container handed to 'erase', 'extract' or 'insert' is
+  refused with ValueError. Comparing, copying and stepping read nothing and
+  are taken anywhere. After: all 472 uses end well on the new code: 240
+  answer, 193 raise IndexError and 39 ValueError; of the answers, the two
+  that differ from before give the value at the place, where the old code
+  read -5 out of memory that was gone. Cured with it: the constructors of
+  JSON taking an array or an object ('QJsonArray.iterator(array, 0)',
+  'QJsonValueRef(array, 0)') handed it over, and Python never removed it
+  again; they lend it now. Places as numbers: 'QJsonArray.insert(i)' and
+  'replace(i)' wrote outside the array where 'i' was none of its places, and
+  a double free ended the program; both refuse it now with IndexError.
+  'QCborArray.insert(i)' far past the end has Qt fill the array with
+  undefined values up to 'i', and Qt ended the program where memory ran out
+  (on 2026-12-17 a trial of mine with 2 ** 40 filled his PC's memory and swap
+  before it was capped); the system is asked for the room first now, and
+  MemoryError raised where there is none; a place below -1 raises IndexError.
+  A use through an iterator or a reference costs about a quarter more
+  ('it[j].toInteger()' 50 us where it took 41, 'array[i].toInt()' 64 us where
+  51); stepping 'it += 1' takes 7.5 us where it took 20.
 - P155. Found and struck 2026-12-17, by hand, older: a piece of a view did
   not hold what it views: 'QByteArrayView(b'abc').first(2)' in one line read
   memory that was gone, and so did 'sliced', 'left', 'mid' and 'trimmed' of
@@ -2605,6 +2648,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 00:34: P156, by hand: the new file '_container_part.py', and
+  QCborArray, QCborMap, QJsonArray, QJsonObject, QCborValueRef,
+  QCborValueConstRef, QJsonValueRef and QJsonValueConstRef of QtCore, with 13
+  ritual files; P180 noted. Summon of QtCore: OK, 18 new names, none lost.
+  One new test file, 22 tests, of which 18 fail on the code before. The whole
+  suite: 269 of 269 test files pass (55 of them skip something), in 15m10s;
+  the five example checks exit 0.
 - 2026-12-17, 23:17: P178 and P179, by hand: '_text_part.py', QTextBlock,
   QTextFragment, QTextFrame, QTextTable, QTextTableCell, QTextLayout and
   QTextBlockGroup of QtGui, and five ritual files. Summon of QtGui: OK, 8 new

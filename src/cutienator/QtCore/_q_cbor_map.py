@@ -15,7 +15,16 @@ QCborMap binding of the Qt C++
 #  'ConstIterator.value', 'ConstIterator.__add__', 'ConstIterator.__sub__',
 #  'ConstIterator.__init__', written by hand on 2026-12-12, and '__len__',
 #  '__reversed__', written by hand on 2026-12-17, and 'const_iterator',
-#  'iterator', written by hand on 2026-12-17, and kept by hand; see
+#  'iterator', written by hand on 2026-12-17, and 'ConstIterator.__init__',
+#  'ConstIterator.__ge__', 'ConstIterator.__le__', 'ConstIterator.__gt__',
+#  'ConstIterator.__lt__', 'ConstIterator.__ne__', 'ConstIterator.__eq__',
+#  'ConstIterator.__sub__', 'ConstIterator.__add__',
+#  'ConstIterator.__isub__', 'ConstIterator.__iadd__', 'Iterator.__init__',
+#  'Iterator.__ge__', 'Iterator.__le__', 'Iterator.__gt__',
+#  'Iterator.__lt__', 'Iterator.__ne__', 'Iterator.__eq__',
+#  'Iterator.__sub__', 'Iterator.__add__', 'Iterator.__isub__',
+#  'Iterator.__iadd__', 'erase', 'extract', 'ConstIterator', 'Iterator',
+#  written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -28,6 +37,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ._container_part import ContainerPart
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
@@ -189,7 +199,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
   #  The classes Qt writes inside QCborMap, each a class in here as in C++.
 
-  class ConstIterator(CuteMixin, metaclass=MetaCute):
+  class ConstIterator(ContainerPart, metaclass=MetaCute):
     """
     The cute side of Qt's QCborMap::ConstIterator: a plain Python object
     standing in front of one C++ QCborMap::ConstIterator.
@@ -250,6 +260,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QCborMap::ConstIterator back gives a copy the
       ritual made for Python, in a new cute QCborMap::ConstIterator.
+    - It stands in the QCborMap it was taken from, which it holds, and is
+      looked for in it before each use that reads or writes at its place:
+      where the QCborMap has no pair there, as at its end, each such use
+      raises 'IndexError', where C++ reads and writes without a look; see
+      'ContainerPart'. Comparing, copying and stepping it read nothing, and
+      are taken anywhere. Written by hand on 2026-12-18.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +279,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QCborMap::ConstIterator'
+
+    #  The rituals that look where one stands in its container; see
+    #  'ContainerPart'.
+    __find_rituals__ = {
+        'QCborMap': 'ritual_cute_cbor_map_const_iterator_find',
+    }
 
     #  What C++ makes a QCborMap::ConstIterator of, unasked, where a
     #  QCborMap::ConstIterator is taken: the one argument of each constructor
@@ -395,7 +417,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  ConstIterator &QCborMap::ConstIterator::operator+=(qsizetype j)
-      self.uglySide.call('ritual_ZN8QCborMap13ConstIteratorpLEx', j)
+      self._getBareSide().call('ritual_ZN8QCborMap13ConstIteratorpLEx', j)
       return self
 
     @overload.fallback
@@ -423,7 +445,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  ConstIterator &QCborMap::ConstIterator::operator-=(qsizetype j)
-      self.uglySide.call('ritual_ZN8QCborMap13ConstIteratormIEx', j)
+      self._getBareSide().call('ritual_ZN8QCborMap13ConstIteratormIEx', j)
       return self
 
     @overload.fallback
@@ -458,7 +480,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         Python owns it, and it holds the QCborMap this one holds.
       """
       #  ConstIterator QCborMap::ConstIterator::operator+(qsizetype j) const
-      address = self.uglySide.call(
+      address = self._getBareSide().call(
           'ritual_ZNK8QCborMap13ConstIteratorplEx', j,
       )
       iterator = QCborMap.ConstIterator._cuteOwning(address)
@@ -497,7 +519,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         Python owns it, and it holds the QCborMap this one holds.
       """
       #  ConstIterator QCborMap::ConstIterator::operator-(qsizetype j) const
-      address = self.uglySide.call(
+      address = self._getBareSide().call(
           'ritual_ZNK8QCborMap13ConstIteratormiEx', j,
       )
       iterator = QCborMap.ConstIterator._cuteOwning(address)
@@ -521,8 +543,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  qsizetype QCborMap::ConstIterator::operator-(ConstIterator j) const
-      return self.uglySide.call(
-          'ritual_ZNK8QCborMap13ConstIteratormiES0_', self._valueOf(j),
+      return self._getBareSide().call(
+          'ritual_ZNK8QCborMap13ConstIteratormiES0_',
+          j._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -553,7 +576,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -584,7 +607,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -615,7 +638,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -646,7 +669,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -677,7 +700,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -708,7 +731,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -759,7 +782,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  QCborMap::ConstIterator::ConstIterator(const ConstIterator &a0)
       self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN8QCborMap13ConstIteratorC1ERKS0_',
-          self._valueOf(a0),
+          a0._getBareSide().getAddress(),
       ))
       #  The copy stands in the QCborMap the one copied stands in.
       self._standOn(*(a0.__stands_on__ or ()))
@@ -787,7 +810,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  class Iterator(CuteMixin, metaclass=MetaCute):
+  class Iterator(ContainerPart, metaclass=MetaCute):
     """
     The cute side of Qt's QCborMap::Iterator: a plain Python object standing
     in front of one C++ QCborMap::Iterator.
@@ -883,6 +906,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QCborMap::Iterator back gives a copy the ritual
       made for Python, in a new cute QCborMap::Iterator.
+    - It stands in the QCborMap it was taken from, which it holds, and is
+      looked for in it before each use that reads or writes at its place:
+      where the QCborMap has no pair there, as at its end, each such use
+      raises 'IndexError', where C++ reads and writes without a look; see
+      'ContainerPart'. Comparing, copying and stepping it read nothing, and
+      are taken anywhere. Written by hand on 2026-12-18.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -896,6 +925,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QCborMap::Iterator'
+
+    #  The rituals that look where one stands in its container; see
+    #  'ContainerPart'.
+    __find_rituals__ = {
+        'QCborMap': 'ritual_cute_cbor_map_iterator_find',
+    }
 
     #  Qt's '~QCborMap::Iterator()'. Naming it makes this a value class:
     #  Python owns every C++ QCborMap::Iterator behind a cute one, and
@@ -1012,7 +1047,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  Iterator &QCborMap::Iterator::operator+=(qsizetype j)
-      self.uglySide.call('ritual_ZN8QCborMap8IteratorpLEx', j)
+      self._getBareSide().call('ritual_ZN8QCborMap8IteratorpLEx', j)
       return self
 
     @overload.fallback
@@ -1039,7 +1074,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
       """
       #  Iterator &QCborMap::Iterator::operator-=(qsizetype j)
-      self.uglySide.call('ritual_ZN8QCborMap8IteratormIEx', j)
+      self._getBareSide().call('ritual_ZN8QCborMap8IteratormIEx', j)
       return self
 
     @overload.fallback
@@ -1072,7 +1107,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         owns it, and it holds the QCborMap this one holds.
       """
       #  Iterator QCborMap::Iterator::operator+(qsizetype j) const
-      address = self.uglySide.call('ritual_ZNK8QCborMap8IteratorplEx', j)
+      address = self._getBareSide().call(
+          'ritual_ZNK8QCborMap8IteratorplEx', j)
       iterator = QCborMap.Iterator._cuteOwning(address)
       iterator._standOn(*(self.__stands_on__ or ()))
       return iterator
@@ -1107,7 +1143,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         owns it, and it holds the QCborMap this one holds.
       """
       #  Iterator QCborMap::Iterator::operator-(qsizetype j) const
-      address = self.uglySide.call('ritual_ZNK8QCborMap8IteratormiEx', j)
+      address = self._getBareSide().call(
+          'ritual_ZNK8QCborMap8IteratormiEx', j)
       iterator = QCborMap.Iterator._cuteOwning(address)
       iterator._standOn(*(self.__stands_on__ or ()))
       return iterator
@@ -1127,8 +1164,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         stays Python's own.
       """
       #  qsizetype QCborMap::Iterator::operator-(Iterator j) const
-      return self.uglySide.call(
-          'ritual_ZNK8QCborMap8IteratormiES0_', self._valueOf(j),
+      return self._getBareSide().call(
+          'ritual_ZNK8QCborMap8IteratormiES0_',
+          j._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1158,7 +1196,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1188,7 +1226,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1217,7 +1255,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1246,7 +1284,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1276,7 +1314,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1306,7 +1344,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+          self._getBareSide().getAddress(), rhs._getBareSide().getAddress(),
       )
 
     @overload.fallback
@@ -1352,7 +1390,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       """
       #  QCborMap::Iterator::Iterator(const Iterator &a0)
       self._noteCreation(QCborMap.Iterator, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QCborMap8IteratorC1ERKS0_', self._valueOf(a0),
+          'QtCore',
+          'ritual_ZN8QCborMap8IteratorC1ERKS0_',
+          a0._getBareSide().getAddress(),
       ))
       #  The copy stands in the QCborMap the one copied stands in.
       self._standOn(*(a0.__stands_on__ or ()))
@@ -3369,10 +3409,22 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
       it, and it holds this QCborMap.
+
+    Raises
+    ------
+
+    ValueError
+      'it' stands in another QCborMap, or in none.
+
+    IndexError
+      The QCborMap holds no pair where 'it' stands: at its end, past it, or
+      before the first, where C++ would read and write without a look.
     """
     #  iterator QCborMap::erase(iterator it)
+    it._placeIn(self)
     address = self.uglySide.call(
-        'ritual_ZN8QCborMap5eraseENS_8IteratorE', self._valueOf(it),
+        'ritual_ZN8QCborMap5eraseENS_8IteratorE',
+        it._getBareSide().getAddress(),
     )
     iterator = QCborMap.Iterator._cuteOwning(address)
     #  The iterator reads this QCborMap as long as it lives.
@@ -3399,10 +3451,22 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     Iterator
       A new cute QCborMap::Iterator around the copy Qt gave back. Python owns
       it, and it holds this QCborMap.
+
+    Raises
+    ------
+
+    ValueError
+      'it' stands in another QCborMap, or in none.
+
+    IndexError
+      The QCborMap holds no pair where 'it' stands: at its end, past it, or
+      before the first, where C++ would read and write without a look.
     """
     #  iterator QCborMap::erase(const_iterator it)
+    it._placeIn(self)
     address = self.uglySide.call(
-        'ritual_ZN8QCborMap5eraseENS_13ConstIteratorE', self._valueOf(it),
+        'ritual_ZN8QCborMap5eraseENS_13ConstIteratorE',
+        it._getBareSide().getAddress(),
     )
     iterator = QCborMap.Iterator._cuteOwning(address)
     #  The iterator reads this QCborMap as long as it lives.
@@ -3428,10 +3492,22 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'it' stands in another QCborMap, or in none.
+
+    IndexError
+      The QCborMap holds no pair where 'it' stands: at its end, past it, or
+      before the first, where C++ would read and write without a look.
     """
     #  QCborValue QCborMap::extract(iterator it)
+    it._placeIn(self)
     address = self.uglySide.call(
-        'ritual_ZN8QCborMap7extractENS_8IteratorE', self._valueOf(it),
+        'ritual_ZN8QCborMap7extractENS_8IteratorE',
+        it._getBareSide().getAddress(),
     )
     from . import QCborValue
     return QCborValue._cuteOwning(address)
@@ -3455,10 +3531,22 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'it' stands in another QCborMap, or in none.
+
+    IndexError
+      The QCborMap holds no pair where 'it' stands: at its end, past it, or
+      before the first, where C++ would read and write without a look.
     """
     #  QCborValue QCborMap::extract(const_iterator it)
+    it._placeIn(self)
     address = self.uglySide.call(
-        'ritual_ZN8QCborMap7extractENS_13ConstIteratorE', self._valueOf(it),
+        'ritual_ZN8QCborMap7extractENS_13ConstIteratorE',
+        it._getBareSide().getAddress(),
     )
     from . import QCborValue
     return QCborValue._cuteOwning(address)

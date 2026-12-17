@@ -563,3 +563,75 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QCborValueRef() {
   return new QMetaType(QMetaType::fromType<QCborValueRef>());
 }
+
+#include <new>
+#include <QtCore/qnumeric.h>
+#include <type_traits>
+#include <QtCore/qcborarray.h>
+
+//  Looks whether a reference stands at a place of the QCborArray it was
+//  taken from, and points it at the QCborArray as it is now: a copy of
+//  the reference Qt gives at its start, standing where this one did.
+//  Gives the place, or -1 where the QCborArray has none 'offset' from it;
+//  'extra' 1 lets the end count.
+//  Written by hand on 2026-12-18.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_cbor_value_ref_find_in_array(
+    QCborValueRef *self,
+    QCborArray *box,
+    long long offset,
+    long long extra) {
+  static_assert(
+      std::is_trivially_destructible<QCborValueRef>::value,
+      "removed without reading its container");
+  const qsizetype place = self->i;
+  qsizetype at = 0;
+  if (place < 0 || qAddOverflow<qsizetype>(place, offset, &at)
+      || at < 0 || at >= box->size() + extra)
+    return -1;
+  const QCborValueRef fresh = *box->begin();
+  self->~QCborValueRef();
+  new (self) QCborValueRef(fresh);
+  self->i = place;
+  return place;
+}
+
+#include <QtCore/qcbormap.h>
+
+//  Looks whether a reference stands at a element of the QCborMap it was
+//  taken from, and points it at the QCborMap as it is now: a copy of
+//  the reference Qt gives at its start, standing where this one did.
+//  Gives the place, or -1 where the QCborMap has none 'offset' from it;
+//  'extra' 1 lets the end count.
+//  Written by hand on 2026-12-18.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_cbor_value_ref_find_in_map(
+    QCborValueRef *self,
+    QCborMap *box,
+    long long offset,
+    long long extra) {
+  static_assert(
+      std::is_trivially_destructible<QCborValueRef>::value,
+      "removed without reading its container");
+  const qsizetype place = self->i;
+  qsizetype at = 0;
+  if (place < 0 || qAddOverflow<qsizetype>(place, offset, &at)
+      || at < 0 || at >= 2 * box->size() + extra)
+    return -1;
+  const QCborValueRef fresh = box->begin().value();
+  self->~QCborValueRef();
+  new (self) QCborValueRef(fresh);
+  self->i = place;
+  return place;
+}
+
+//  Makes a reference stand where another one does: for one Qt's
+//  'operator[]' of a reference gave, made anew. Written by hand on
+//  2026-12-18.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_cbor_value_ref_take(
+    QCborValueRef *self,
+    const QCborValueRef *other) {
+  self->~QCborValueRef();
+  new (self) QCborValueRef(*other);
+}

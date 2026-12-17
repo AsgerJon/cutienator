@@ -287,3 +287,31 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QJsonArray_iterator() {
   return new QMetaType(QMetaType::fromType<QJsonArray::iterator>());
 }
+
+#include <QtCore/qjsonarray.h>
+#include <QtCore/qnumeric.h>
+#include <type_traits>
+
+//  Looks where an iterator stands in the QJsonArray it was taken from,
+//  as Qt's own '-' counts it, and points it at the QJsonArray as it is
+//  now. Gives the place, or -1 where the place 'offset' from it holds
+//  no value of the QJsonArray; 'extra' 1 lets the end count. Nothing is read
+//  before the place is found. Written by hand on 2026-12-18.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_json_array_iterator_find(
+    QJsonArray::iterator *self,
+    QJsonArray *box,
+    long long offset,
+    long long extra) {
+  static_assert(
+      std::is_trivially_destructible<QJsonArray::iterator>::value,
+      "removed without reading its container");
+  const QJsonArray::iterator first = box->begin();
+  const qsizetype place = *self - first;
+  qsizetype at = 0;
+  if (qAddOverflow<qsizetype>(place, offset, &at) || at < 0
+      || at >= box->size() + extra)
+    return -1;
+  *self = first + place;
+  return place;
+}

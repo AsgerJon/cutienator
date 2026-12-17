@@ -56,6 +56,9 @@
       "bool", "address", "address"
     ],
     "ritual_ZN10QCborArray13ConstIteratorD1Ev": ["nothing", "address"],
-    "ritual_meta_type_QCborArray_ConstIterator": ["address"]
+    "ritual_meta_type_QCborArray_ConstIterator": ["address"],
+    "ritual_cute_cbor_array_const_iterator_find": [
+      "long long", "address", "address", "long long", "long long"
+    ]
   }
 }

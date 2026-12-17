@@ -176,6 +176,7 @@
     ],
     "ritual_meta_type_QCborArray": ["address"],
     "ritual_list_meta_type_QCborArray": ["address"],
-    "ritual_list_meta_sequence_QCborArray": ["address"]
+    "ritual_list_meta_sequence_QCborArray": ["address"],
+    "ritual_cute_cbor_array_room": ["bool", "long long"]
   }
 }

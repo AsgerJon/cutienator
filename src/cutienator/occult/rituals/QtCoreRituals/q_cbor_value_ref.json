@@ -102,6 +102,13 @@
       "text", "address", "int"
     ],
     "ritual_ZN13QCborValueRefD1Ev": ["nothing", "address"],
-    "ritual_meta_type_QCborValueRef": ["address"]
+    "ritual_meta_type_QCborValueRef": ["address"],
+    "ritual_cute_cbor_value_ref_find_in_array": [
+      "long long", "address", "address", "long long", "long long"
+    ],
+    "ritual_cute_cbor_value_ref_find_in_map": [
+      "long long", "address", "address", "long long", "long long"
+    ],
+    "ritual_cute_cbor_value_ref_take": ["nothing", "address", "address"]
   }
 }

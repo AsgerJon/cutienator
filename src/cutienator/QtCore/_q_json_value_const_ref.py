@@ -6,8 +6,10 @@ QJsonValueConstRef binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  '__doc__', the class docstring, written by hand on 2026-12-07, and
-#  '__iter__', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__iter__', written by hand on 2026-12-17, and '__doc__',
+#  '__find_rituals__', '__init__', '_getIs_object', '_getIndex',
+#  '_setIs_object', '_setIndex', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ._container_part import ContainerPart
 from . import QJsonValue
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,7 +41,7 @@ else:
 NoneType = type(None)
 
 
-class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
+class QJsonValueConstRef(ContainerPart, metaclass=MetaCute):
   """
   The cute side of Qt's QJsonValueConstRef: a plain Python object standing in
   front of one C++ QJsonValueConstRef.
@@ -94,6 +97,12 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     'QJsonValue(ref)', a copy of the value made at once, and every function
     taking a QJsonValue takes a QJsonValueConstRef as well, as in C++; see
     'QJsonValue.__init__'. Written by hand on 2026-12-07.
+  - It stands at a place of the QJsonArray or QJsonObject it was taken from,
+    which it holds, and is looked for in it before each use: it reads what
+    the container holds at that place now, and where the container has no
+    value there any more, each use raises 'IndexError', where C++ reads
+    without a look; see 'ContainerPart'. A copy is made without a look.
+    Written by hand on 2026-12-18.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,6 +457,13 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJsonValueConstRef'
 
+  #  The rituals that look where one stands in its container; see
+  #  'ContainerPart'.
+  __find_rituals__ = {
+      'QJsonArray': 'ritual_cute_json_value_const_ref_find_in_array',
+      'QJsonObject': 'ritual_cute_json_value_const_ref_find_in_object',
+  }
+
   #  Qt's '~QJsonValueConstRef()'. Naming it makes this a value class: Python
   #  owns every C++ QJsonValueConstRef behind a cute one, and removes it by
   #  this ritual.
@@ -478,7 +494,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'quint64 QJsonValueConstRef::is_object'.
     """
     #  reads the data member quint64 QJsonValueConstRef::is_object
-    return self.uglySide.call('ritual_get_18QJsonValueConstRef9is_object')
+    return self._getBareSide().call(
+        'ritual_get_18QJsonValueConstRef9is_object')
 
   @index.GET
   def _getIndex(self) -> int:
@@ -486,7 +503,7 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'quint64 QJsonValueConstRef::index'.
     """
     #  reads the data member quint64 QJsonValueConstRef::index
-    return self.uglySide.call('ritual_get_18QJsonValueConstRef5index')
+    return self._getBareSide().call('ritual_get_18QJsonValueConstRef5index')
 
   def toVariant(self) -> QVariant:
     """
@@ -777,7 +794,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('is_object', value, int)
     #  writes the data member quint64 QJsonValueConstRef::is_object
-    self.uglySide.call('ritual_set_18QJsonValueConstRef9is_object', value)
+    self._getBareSide().call(
+        'ritual_set_18QJsonValueConstRef9is_object', value)
 
   @index.SET
   def _setIndex(self, value: int) -> None:
@@ -788,7 +806,7 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('index', value, int)
     #  writes the data member quint64 QJsonValueConstRef::index
-    self.uglySide.call('ritual_set_18QJsonValueConstRef5index', value)
+    self._getBareSide().call('ritual_set_18QJsonValueConstRef5index', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1037,9 +1055,13 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValueConstRef::QJsonValueConstRef(const QJsonValueConstRef &a0)
     self._noteCreation(QJsonValueConstRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QJsonValueConstRefC1ERKS_', self._valueOf(a0),
+        'QtCore',
+        'ritual_ZN18QJsonValueConstRefC1ERKS_',
+        a0._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    #  The copy stands where the one copied stands.
+    self._standOn(*(a0.__stands_on__ or ()))
+    self._getBareSide()
 
   @overload(QJsonArray, int)
   @overload(NoneType, int)
@@ -1056,18 +1078,28 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     ----------
 
     array : Optional[QJsonArray]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Lent: Qt reads the C++ QJsonArray, which stays Python's own, and this
+      one holds it. None is passed on as no object.
 
     idx : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'array' is None, or the QJsonArray has no value at 'idx', where C++
+      would read without a look.
     """
     #  QJsonValueConstRef::QJsonValueConstRef(QJsonArray *array, qsizetype
     #      idx)
     self._noteCreation(QJsonValueConstRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRefC1EP10QJsonArrayx',
-        self._addressOf(array), idx,
+        self._lentAddressOf(array), idx,
     ))
+    #  It stands in the QJsonArray, which it holds; see 'ContainerPart'.
+    if array is not None:
+      self._standOn(array)
     self._getUglySide()
 
   @overload(QJsonObject, int)
@@ -1084,18 +1116,28 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     ----------
 
     object : Optional[QJsonObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Lent: Qt reads the C++ QJsonObject, which stays Python's own, and this
+      one holds it. None is passed on as no object.
 
     idx : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'object' is None, or the QJsonObject has no value at 'idx', where C++
+      would read without a look.
     """
     #  QJsonValueConstRef::QJsonValueConstRef(QJsonObject *object, qsizetype
     #      idx)
     self._noteCreation(QJsonValueConstRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRefC1EP11QJsonObjectx',
-        self._addressOf(object), idx,
+        self._lentAddressOf(object), idx,
     ))
+    #  It stands in the QJsonObject, which it holds; see 'ContainerPart'.
+    if object is not None:
+      self._standOn(object)
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -6,7 +6,9 @@ QCborValueConstRef binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save 'tag',
 #  written by hand on 2026-12-07, and '__iter__', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and '__doc__', '__find_rituals__', '__init__', '_getI',
+#  '_setI', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ._container_part import ContainerPart
 from . import QCborSimpleType, QCborValue, Qt
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,7 +47,7 @@ else:
   QUuid = WAIT['QUuid']
 
 
-class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
+class QCborValueConstRef(ContainerPart, metaclass=MetaCute):
   """
   The cute side of Qt's QCborValueConstRef: a plain Python object standing in
   front of one C++ QCborValueConstRef.
@@ -120,6 +123,12 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     'QCborValue.__init__'. Written by hand.
   - A tag of CBOR, Qt's 'QCborTag', an enum with no names, is a whole
     number from 0 to 2 ** 64 - 1, as in 'QCborValue.tag'. Written by hand.
+  - It stands at a place of the QCborArray or QCborMap it was taken from,
+    which it holds, and is looked for in it before each use: it reads what
+    the container holds at that place now, and where the container has no
+    value there any more, each use raises 'IndexError', where C++ reads
+    without a look; see 'ContainerPart'. A copy is made without a look.
+    Written by hand on 2026-12-18.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,6 +517,13 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCborValueConstRef'
 
+  #  The rituals that look where one stands in its container; see
+  #  'ContainerPart'.
+  __find_rituals__ = {
+      'QCborArray': 'ritual_cute_cbor_value_const_ref_find_in_array',
+      'QCborMap': 'ritual_cute_cbor_value_const_ref_find_in_map',
+  }
+
   #  Qt's '~QCborValueConstRef()'. Naming it makes this a value class: Python
   #  owns every C++ QCborValueConstRef behind a cute one, and removes it by
   #  this ritual.
@@ -537,7 +553,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'qsizetype QCborValueConstRef::i'.
     """
     #  reads the data member qsizetype QCborValueConstRef::i
-    return self.uglySide.call('ritual_get_18QCborValueConstRef1i')
+    return self._getBareSide().call('ritual_get_18QCborValueConstRef1i')
 
   def type(self) -> QCborValue.Type:
     """
@@ -1464,7 +1480,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('i', value, int)
     #  writes the data member qsizetype QCborValueConstRef::i
-    self.uglySide.call('ritual_set_18QCborValueConstRef1i', value)
+    self._getBareSide().call('ritual_set_18QCborValueConstRef1i', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1922,9 +1938,13 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValueConstRef::QCborValueConstRef(const QCborValueConstRef &a0)
     self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QCborValueConstRefC1ERKS_', self._valueOf(a0),
+        'QtCore',
+        'ritual_ZN18QCborValueConstRefC1ERKS_',
+        a0._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    #  The copy stands where the one copied stands.
+    self._standOn(*(a0.__stands_on__ or ()))
+    self._getBareSide()
 
   @overload()
   def __init__(self) -> None:

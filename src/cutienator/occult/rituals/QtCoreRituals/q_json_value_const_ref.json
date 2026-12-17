@@ -97,6 +97,12 @@
     "ritual_set_18QJsonValueConstRef5index": [
       "nothing", "address", "unsigned long long"
     ],
-    "ritual_meta_type_QJsonValueConstRef": ["address"]
+    "ritual_meta_type_QJsonValueConstRef": ["address"],
+    "ritual_cute_json_value_const_ref_find_in_array": [
+      "long long", "address", "address", "long long", "long long"
+    ],
+    "ritual_cute_json_value_const_ref_find_in_object": [
+      "long long", "address", "address", "long long", "long long"
+    ]
   }
 }

@@ -7,7 +7,9 @@ QJsonValueRef binding of the Qt C++
 #  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  '__doc__', the class docstring, written by hand on 2026-12-07, and
 #  '__eq__', '__ne__', written by hand on 2026-12-17, and '__iter__', written
-#  by hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-17, and '__find_rituals__', '__doc__', '__init__',
+#  written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -90,6 +92,12 @@ class QJsonValueRef(QJsonValueConstRef):
     'QJsonValue(ref)', a copy of the value made at once, and every function
     taking a QJsonValue takes a QJsonValueRef as well, as in C++; see
     'QJsonValue.__init__'. Written by hand on 2026-12-07.
+  - It stands at a place of the QJsonArray or QJsonObject it was taken from,
+    which it holds, and is looked for in it before each use: it reads what
+    the container holds at that place now, and where the container has no
+    value there any more, each use raises 'IndexError', where C++ reads
+    without a look; see 'ContainerPart'. A copy is made without a look.
+    Written by hand on 2026-12-18.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +111,13 @@ class QJsonValueRef(QJsonValueConstRef):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJsonValueRef'
+
+  #  The rituals that look where one stands in its container; see
+  #  'ContainerPart'.
+  __find_rituals__ = {
+      'QJsonArray': 'ritual_cute_json_value_ref_find_in_array',
+      'QJsonObject': 'ritual_cute_json_value_ref_find_in_object',
+  }
 
   #  Qt's '~QJsonValueRef()'. Naming it makes this a value class: Python owns
   #  every C++ QJsonValueRef behind a cute one, and removes it by this
@@ -635,9 +650,12 @@ class QJsonValueRef(QJsonValueConstRef):
     """
     #  QJsonValueRef::QJsonValueRef(const QJsonValueRef &a0)
     self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QJsonValueRefC1ERKS_', self._valueOf(a0),
+        'QtCore',
+        'ritual_ZN13QJsonValueRefC1ERKS_', a0._getBareSide().getAddress(),
     ))
-    self._getUglySide()
+    #  The copy stands where the one copied stands.
+    self._standOn(*(a0.__stands_on__ or ()))
+    self._getBareSide()
 
   @overload(QJsonArray, int)
   @overload(NoneType, int)
@@ -652,17 +670,27 @@ class QJsonValueRef(QJsonValueConstRef):
     ----------
 
     array : Optional[QJsonArray]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Lent: Qt reads the C++ QJsonArray, which stays Python's own, and this
+      one holds it. None is passed on as no object.
 
     idx : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'array' is None, or the QJsonArray has no value at 'idx', where C++
+      would read without a look.
     """
     #  QJsonValueRef::QJsonValueRef(QJsonArray *array, qsizetype idx)
     self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonValueRefC1EP10QJsonArrayx',
-        self._addressOf(array), idx,
+        self._lentAddressOf(array), idx,
     ))
+    #  It stands in the QJsonArray, which it holds; see 'ContainerPart'.
+    if array is not None:
+      self._standOn(array)
     self._getUglySide()
 
   @overload(QJsonObject, int)
@@ -677,17 +705,27 @@ class QJsonValueRef(QJsonValueConstRef):
     ----------
 
     object : Optional[QJsonObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Lent: Qt reads the C++ QJsonObject, which stays Python's own, and this
+      one holds it. None is passed on as no object.
 
     idx : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'object' is None, or the QJsonObject has no value at 'idx', where C++
+      would read without a look.
     """
     #  QJsonValueRef::QJsonValueRef(QJsonObject *object, qsizetype idx)
     self._noteCreation(QJsonValueRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonValueRefC1EP11QJsonObjectx',
-        self._addressOf(object), idx,
+        self._lentAddressOf(object), idx,
     ))
+    #  It stands in the QJsonObject, which it holds; see 'ContainerPart'.
+    if object is not None:
+      self._standOn(object)
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

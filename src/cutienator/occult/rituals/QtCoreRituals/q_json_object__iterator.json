@@ -95,6 +95,9 @@
       "bool", "address", "address"
     ],
     "ritual_ZN11QJsonObject8iteratorD1Ev": ["nothing", "address"],
-    "ritual_meta_type_QJsonObject_iterator": ["address"]
+    "ritual_meta_type_QJsonObject_iterator": ["address"],
+    "ritual_cute_json_object_iterator_find": [
+      "long long", "address", "address", "long long", "long long"
+    ]
   }
 }

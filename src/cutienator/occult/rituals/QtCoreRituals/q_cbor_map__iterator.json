@@ -71,6 +71,9 @@
     "ritual_drop_QCborMap_Iterator__QCborMap_Iterator_value_type": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QCborMap_Iterator": ["address"]
+    "ritual_meta_type_QCborMap_Iterator": ["address"],
+    "ritual_cute_cbor_map_iterator_find": [
+      "long long", "address", "address", "long long", "long long"
+    ]
   }
 }

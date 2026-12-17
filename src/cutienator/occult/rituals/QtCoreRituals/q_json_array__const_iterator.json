@@ -62,6 +62,9 @@
       "bool", "address", "address"
     ],
     "ritual_ZN10QJsonArray14const_iteratorD1Ev": ["nothing", "address"],
-    "ritual_meta_type_QJsonArray_const_iterator": ["address"]
+    "ritual_meta_type_QJsonArray_const_iterator": ["address"],
+    "ritual_cute_json_array_const_iterator_find": [
+      "long long", "address", "address", "long long", "long long"
+    ]
   }
 }
