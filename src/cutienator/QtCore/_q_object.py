@@ -10,7 +10,9 @@ QObject binding of the Qt C++
 #  'connect', 'disconnect', written by hand on 2026-12-16, and kept by hand
 #  (the last on 2026-12-03), and 'bindableObjectName', written by hand on
 #  2026-12-04 and kept by hand, and 'setParent', 'deleteLater', written by
-#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-12, and '__getattr__', '__setattr__', '__made_by_qml__',
+#  written by hand on 2026-12-17, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,12 +21,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, Signal, WAIT
+from ..cute import CuteMixin, MetaCute, NamedCall, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QHash, QList, QMetaObject, QMap, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from . import QBindingStorage, QByteArray, QChildEvent, QEvent, QMetaMethod
   from . import QBindable, QThread, QTimerEvent, QVariant
@@ -103,6 +105,10 @@ class QObject(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
+  - What QML wrote into an object is on it: 'item.start()' calls a function
+    written there, 'item.told.connect(f)' hears a signal, 'item.count' reads
+    a property and 'item.count = 5' sets it; see '__getattr__' and
+    '__setattr__', written by hand.
   - Python never removes the C++ QObject.
   - Qt tells when it has removed the C++ QObject. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1168,6 +1174,94 @@ class QObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Whether QML made the object, of a class of a program that is a type of
+  #  QML: it may have written properties into it. See '__setattr__'.
+  __made_by_qml__ = False
+
+  def __getattr__(self, name: str) -> Any:
+    """
+    Gives what the C++ object has under a name beyond its cute class: what
+    QML wrote into it, above all, and what a class of C++ has that
+    cutienator has no cute class of, as the Button of Qt Quick Controls.
+
+      item.start()                         item.add(3, 4)
+      item.told.connect(self.onTold)       item.told.emit(5)
+      item.count                           button.clicked.connect(item.start)
+
+    Python asks here only where nothing else has the name: what the cute
+    class has, and an attribute of the program, are found before it.
+    Written by hand on 2026-12-17 (the ledger's P167, his word "just design
+    and build").
+
+    What comes back
+    ---------------
+
+    - A signal, as one written in QML, 'signal told(int x)', or that of a
+      property written there, 'countChanged': a Signal as any other. The
+      function connected is handed each argument as Python has it.
+    - A public function: a method that calls it at once, in this thread,
+      and gives what it gives, as Python has it. Each argument is made what
+      the function asks for, as 'QMetaObject.invokeMethod' says, which
+      calls it later, or in the thread of the object. JavaScript sees None
+      as 'undefined', so an argument with a default in QML takes that. What
+      JavaScript throws Qt writes as a warning, and None comes back.
+    - The value of a property, as Python has it: a list or an object of
+      JavaScript is a copy, a list or a dict. 'item.count = 5' sets one; see
+      '__setattr__'.
+
+    Parameters
+    ----------
+
+    name : str
+      The name.
+
+    Raises
+    ------
+
+    AttributeError
+      The C++ object has nothing of that name either.
+
+    TypeError
+      Python cannot take a value of the type of the property yet.
+    """
+    if not name.startswith('_'):
+      for found in NamedCall.findOn(self, name):
+        return found
+    #  Python's own way to say it, and what a property of the class itself
+    #  raised, where that brought Python here.
+    return object.__getattribute__(self, name)
+
+  def __setattr__(self, name: str, value: Any) -> None:
+    """
+    Sets a property the C++ object has beyond its cute class, as one
+    written in QML, 'item.count = 5', the value made the type of the
+    property, as an argument of a function is. As in C++, a binding QML has
+    on it ends then. Any other name is set on this object, as Python sets
+    it: a class of a program has its attributes to itself, and QML is asked
+    of its objects only where QML made them. Written by hand on 2026-12-17
+    (the ledger's P167).
+
+    Parameters
+    ----------
+
+    name : str
+      The name.
+
+    value : Any
+      The value.
+
+    Raises
+    ------
+
+    AttributeError
+      QML declares the property 'readonly'.
+
+    TypeError
+      The property takes no such value.
+    """
+    if name.startswith('_') or not NamedCall.setOn(self, name, value):
+      object.__setattr__(self, name, value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

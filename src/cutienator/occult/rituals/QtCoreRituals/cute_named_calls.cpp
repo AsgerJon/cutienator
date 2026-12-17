@@ -180,3 +180,48 @@ QMetaMethodReturnArgument *ritual_cute_return_argument(
   const QMetaType held(type);
   return new QMetaMethodReturnArgument{held.iface(), held.name(), data};
 }
+
+//  what the C++ object has under a name beyond its cute class: in the
+//      classes of its meta-object before the first one 'known' names, as
+//      those QML makes for an object it writes into. A line for each method,
+//      in the order 'QMetaObject::invokeMethod' looks at them: 's' for a
+//      signal, 'f' for a public function, '-' for one that is not, then how
+//      many arguments it takes, the signature and the names of the
+//      parameters by commas, a tab between them. Where there is no method,
+//      'p', a tab and the number of the property of that name; nothing
+//      where there is neither. Each property is looked at, as
+//      'QMetaObject::indexOfProperty' has a QQmlPropertyMap make the one it
+//      is asked for. 'known' has a line break around each name.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_meta_object_beyond(
+    const QMetaObject *self,
+    const char *known,
+    const char *name) {
+  const QByteArray wanted = QByteArray::fromRawData(name, qstrlen(name));
+  const QByteArray cute = QByteArray::fromRawData(known, qstrlen(known));
+  QByteArray found;
+  int property = -1;
+  for (const QMetaObject *meta = self; meta; meta = meta->superClass()) {
+    const QByteArray line = QByteArray("\n") + meta->className() + "\n";
+    if (cute.contains(line)) break;
+    const int count = meta->methodCount();
+    for (int index = meta->methodOffset(); index < count; ++index) {
+      const QMetaMethod method = meta->method(index);
+      if (method.name() != wanted) continue;
+      if (method.methodType() == QMetaMethod::Signal)
+        found += 's';
+      else
+        found += method.access() == QMetaMethod::Public ? 'f' : '-';
+      found += '\t' + QByteArray::number(method.parameterCount());
+      found += '\t' + method.methodSignature();
+      found += '\t' + method.parameterNames().join(',') + '\n';
+    }
+    const int properties = meta->propertyCount();
+    for (int index = meta->propertyOffset();
+         property < 0 && index < properties; ++index)
+      if (wanted == meta->property(index).name()) property = index;
+  }
+  if (found.isEmpty() && property >= 0)
+    found = "p\t" + QByteArray::number(property);
+  return new QString(QString::fromUtf8(found));
+}

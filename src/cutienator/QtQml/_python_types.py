@@ -292,6 +292,8 @@ class PythonTypes:
       made.__init__()
       #  An '__init__' that calls that of no cute class leaves none.
       made._getUglySide()
+      #  From here on QML writes what it declares into it.
+      made.__made_by_qml__ = True
       return True
     except BaseException as exception:
       Rituals.keepException(exception)

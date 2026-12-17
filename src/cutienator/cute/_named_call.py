@@ -4,7 +4,11 @@
 from __future__ import annotations
 
 import ctypes
+import inspect
+import keyword
 import math
+import weakref
+from types import FunctionType, MethodType
 from typing import TYPE_CHECKING
 
 from worktoy.utilities import typeCast
@@ -20,7 +24,7 @@ from ._signal import ENUMERATION, IS_POINTER, NUMBERS, POINTER_TO_QOBJECT
 from ._signal import QOBJECT_STAR, QSTRING, Signal, SIZED, VOID_STAR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List, Optional, Tuple
+  from typing import Any, Callable, Dict, List, Optional, Tuple
 
   #  One value as Qt is handed it: the number QMetaType has for its type,
   #  the name of the type where Qt has no number, where the value is, and
@@ -32,6 +36,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  QMetaType's numbers of the types looked at by number here.
 BOOL, VOID, QVARIANT, NULLPTR = 1, 43, 41, 51
 QVARIANTMAP, QVARIANTLIST, QVARIANTHASH = 8, 9, 28
+QSTRINGLIST, QBYTEARRAY = 11, 12
 #  How far a value is from the type a function asks for, the nearest first:
 #  of that very type; of the same sort, as an int for a 'qlonglong' or a
 #  QLabel for a 'QWidget*'; made into it, as an int for a 'double'; and any
@@ -74,6 +79,18 @@ class NamedCall:
   -----------------------
 
   Nothing is kept of it, unless a place is named with 'qReturnArg'.
+
+  What an object has beyond its cute class
+  ----------------------------------------
+
+  'findOn' gives what the C++ object has under a name in the classes its
+  cute class does not stand for: those QML makes for an object it writes
+  into, and those of C++ cutienator has no cute class of, as the Button of
+  Qt Quick Controls. 'QObject.__getattr__' asks it: 'item.start()' calls a
+  function, 'item.told.connect(f)' hears a signal, 'item.count' reads a
+  property, and 'setOn' sets one for 'QObject.__setattr__'. Such a function
+  gives its value itself, as Python has it, and raises TypeError where it
+  does not take the arguments.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +100,13 @@ class NamedCall:
   #  The most arguments a function called by its name may take: the rituals
   #  are written for that many ('MostArguments' of cute_named_calls.cpp).
   __most_arguments__ = 20
+  #  The functions 'findOn' gives, each made once for a name and the forms
+  #  it has: two reads of 'item.start' are the same method then, which
+  #  'disconnect' finds the connection by.
+  __named_functions__ = dict()  # type: Dict[tuple, Any]
+  #  The classes of C++ each class of Python stands for, as the ritual
+  #  takes them; see '_knownTo'.
+  __known_names__ = weakref.WeakKeyDictionary()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +202,341 @@ class NamedCall:
     return [meta.method(number) for number in numbers[:found]]
 
   @staticmethod
+  def findOn(target: Any, name: str) -> Tuple[Any, ...]:
+    """
+    Gives what the C++ object of a QObject has under a name beyond its cute
+    class, in a tuple: the Signal of a signal, a method calling a public
+    function, or the value of a property, as Python has it. An empty tuple
+    where it has none, or there is no C++ object to ask, as before
+    'super().__init__()' has run.
+
+    Parameters
+    ----------
+
+    target : Any
+      The cute QObject.
+
+    name : str
+      The name.
+
+    Raises
+    ------
+
+    AttributeError
+      Qt has removed the C++ object, and what it had with it.
+
+    TypeError
+      Python cannot take a value of the type of the property yet.
+    """
+    ugly = target.__ugly_side__
+    if ugly is None:
+      return ()
+    if ugly.isGone():
+      infoSpec = """'%s' object has no attribute '%s'. Qt has removed the
+      C++ object it stood for, and what QML wrote into that went with
+      it."""
+      info = infoSpec % (type(target).__name__, name)
+      raise AttributeError(' '.join(info.split()))
+    meta = target.metaObject()
+    found = NamedCall._askBeyond(target, meta, name)
+    if not found:
+      return ()
+    if found[0] == 'p':
+      held = meta.property(int(found[2:]))
+      return (NamedCall._readProperty(target, held),)
+    if found.startswith('s\t') or '\ns\t' in found:
+      return (Signal.foundOn(target, name),)
+    function = NamedCall._functionOf(name, found)
+    return () if function is None else (MethodType(function, target),)
+
+  @staticmethod
+  def _knownTo(cls: type) -> bytes:
+    """Gives the names of the classes of C++ a class of Python stands for,
+    its own and those it is built on, a line break around each."""
+    known = NamedCall.__known_names__.get(cls, None)
+    if known is None:
+      names = [vars(each).get('__qt_class__', None) for each in cls.__mro__]
+      known = ('\n%s\n' % '\n'.join(
+          name for name in names if isinstance(name, str))).encode()
+      NamedCall.__known_names__[cls] = known
+    return known
+
+  @staticmethod
+  def _askBeyond(target: Any, meta: Any, name: str) -> str:
+    """Gives what the meta-object of a QObject has under a name beyond its
+    cute class, in one question: a line for each method, or 'p' and the
+    number of a property; see 'ritual_cute_meta_object_beyond'."""
+    return meta.uglySide.call(
+        'ritual_cute_meta_object_beyond', NamedCall._knownTo(type(target)),
+        name.encode())
+
+  @staticmethod
+  def _readProperty(target: Any, held: Any) -> Any:
+    """Gives the value of a property of a QObject, a QMetaProperty, as
+    Python has it."""
+    box = held.read(target)
+    try:
+      return NamedCall.giveAsAsked(box, object)
+    except TypeError as typeError:
+      infoSpec = """Python cannot take the property '%s' yet, a '%s'.%s"""
+      listed = (held.typeName() or '').startswith('QQmlListProperty')
+      hint = """ 'QQmlListReference(object, "%s")' of QtQml reads a list of
+      objects.""" % held.name() if listed else ''
+      info = infoSpec % (held.name(), held.typeName(), hint)
+      raise TypeError(' '.join(info.split())) from typeError
+
+  @staticmethod
+  def setOn(target: Any, name: str, value: Any) -> bool:
+    """
+    Sets a property the C++ object of a QObject has beyond its cute class,
+    and says whether there is one. Objects of a class of a program are
+    asked only where QML made them: nothing else writes a property into
+    one.
+
+    Parameters
+    ----------
+
+    target : Any
+      The cute QObject.
+
+    name : str
+      The name.
+
+    value : Any
+      The value, made the type of the property, as an argument is.
+
+    Raises
+    ------
+
+    AttributeError
+      The property is read only.
+
+    TypeError
+      The property takes no such value.
+    """
+    cls, ugly = type(target), target.__ugly_side__
+    if ugly is None or name in vars(target) or ugly.isGone():
+      return False
+    if '__qt_class__' not in vars(cls) and not target.__made_by_qml__:
+      return False
+    if any(name in vars(each) for each in cls.__mro__):
+      return False
+    meta = target.metaObject()
+    found = NamedCall._askBeyond(target, meta, name)
+    if not found or found[0] != 'p':
+      return False
+    held = meta.property(int(found[2:]))
+    if not held.isWritable():
+      infoSpec = """The property '%s' of %r is read only."""
+      raise AttributeError(infoSpec % (name, target))
+    box = NamedCall._boxFor(value, held.typeId())
+    if box is None or not held.write(target, box):
+      infoSpec = """The property '%s' is a '%s', which %r is not."""
+      raise TypeError(infoSpec % (name, held.typeName(), value))
+    return True
+
+  @staticmethod
+  def _boxFor(value: Any, typeId: int) -> Any:
+    """Gives a new QVariant of a type of Qt holding a value of Python, made
+    that type as an argument is; None where it is none."""
+    from ..QtCore import QVariant
+    fitted = NamedCall._fitTyped(
+        value, NamedCall._ownVariant(value), typeId)
+    if fitted is None:
+      return None
+    _, _, address, held = fitted[1]
+    if typeId == QVARIANT:
+      return held
+    return QVariant._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', typeId, address))
+
+  @staticmethod
+  def _functionOf(name: str, found: str) -> Optional[FunctionType]:
+    """
+    Gives the function calling the methods of a name on the object it is
+    read from, the same for the same answer of '_askBeyond'; None where none
+    of them is public. Its signature has the names Qt knows of the
+    parameters, those a shorter form leaves out with a default, so that a
+    signal connected to it hands over as many as it takes.
+    """
+    key = (name, found)
+    if key in NamedCall.__named_functions__:
+      return NamedCall.__named_functions__[key]
+    lines = [line.split('\t') for line in found.splitlines()]
+    public = [line for line in lines if line[0] == 'f']
+    if not public:
+      return NamedCall.__named_functions__.setdefault(key, None)
+    hidden = len(public) < len(lines)
+
+    def called(self: Any, *args: Any) -> Any:
+      """Calls the function."""
+      return NamedCall.callOn(self, name, args, hidden)
+
+    counts = [int(line[1]) for line in public]
+    words = public[counts.index(max(counts))][3].split(',')
+    kinds = inspect.Parameter
+    parameters = [kinds('self', kinds.POSITIONAL_ONLY)]
+    taken = {'self'}
+    for at in range(max(counts)):
+      word = words[at] if at < len(words) else ''
+      if not word.isidentifier() or keyword.iskeyword(word) or (
+          word in taken):
+        word = 'value%d' % (at + 1)
+      taken.add(word)
+      default = kinds.empty if at < min(counts) else None
+      parameters.append(
+          kinds(word, kinds.POSITIONAL_ONLY, default=default))
+    called.__signature__ = inspect.Signature(parameters)
+    called.__name__ = name
+    called.__qualname__ = name
+    called.__doc__ = """Calls '%s' of the C++ object, which its cute class
+    does not know: QML wrote it, or a class of C++ with no cute class of its
+    own. Gives what it gives, as Python has it.""" % (
+        "', '".join(line[2] for line in public))
+    called.__named_call__ = True
+    #  Of two threads asking at once, both get the first one's.
+    return NamedCall.__named_functions__.setdefault(key, called)
+
+  @staticmethod
+  def _refuse(target: Any, name: str, args: tuple) -> TypeError:
+    """Gives the exception saying that no form of a function or a signal
+    of an object takes the arguments."""
+    infoSpec = """No form of '%s' takes %s. Its forms: %s."""
+    shown = ', '.join(type(arg).__name__ for arg in args) or 'nothing'
+    lines = NamedCall._askBeyond(
+        target, target.metaObject(), name).splitlines()
+    forms = '; '.join(line.split('\t')[2] for line in lines)
+    return TypeError(infoSpec % (name, shown, forms))
+
+  @staticmethod
+  def callOn(
+      target: Any,
+      name: str,
+      args: tuple,
+      hidden: bool = False,
+  ) -> Any:
+    """
+    Calls a function of a QObject by its name, at once and in this thread,
+    as a cute function calls Qt's, and gives what it gives, as Python has
+    it: None for one that gives nothing.
+
+    Parameters
+    ----------
+
+    target : Any
+      The cute QObject.
+
+    name : str
+      The name.
+
+    args : tuple
+      The arguments, each made what the function asks for.
+
+    hidden : bool
+      Whether the name has forms that are not public as well, which are
+      left out.
+
+    Raises
+    ------
+
+    TypeError
+      No form of the function takes the arguments; or Python cannot take
+      what it gives yet, and it is not called.
+    """
+    from ..QtCore import QMetaMethod, Qt
+    methods = NamedCall.findMethods(target.metaObject(), name, len(args))
+    if hidden:
+      public = QMetaMethod.Access.Public
+      methods = [each for each in methods if each.access() is public]
+    call = NamedCall.choose(methods, args)
+    method = call.__called_method__
+    if method is None:
+      raise NamedCall._refuse(target, name, args)
+    silent = method.returnType() == VOID
+    if not silent:
+      if not NamedCall._mayGive(method, object):
+        infoSpec = """Python cannot take the '%s' that '%s' gives yet."""
+        shown = method.methodSignature().data().decode()
+        raise TypeError(infoSpec % (method.typeName(), shown))
+      call.askFor(object)
+    given = call.finish(call.run(
+        'ritual_cute_invoke_method', method._addressAs('QMetaMethod'),
+        target._addressAs('QObject'),
+        Qt.ConnectionType.DirectConnection.value))
+    return None if silent else given[1]
+
+  @staticmethod
+  def emitOn(target: Any, name: str, args: tuple) -> None:
+    """
+    Emits a signal of a QObject by its name, as 'callOn' calls a function.
+
+    Raises
+    ------
+
+    TypeError
+      No form of the signal takes the arguments.
+    """
+    from ..QtCore import Qt
+    call = NamedCall.choose(NamedCall.findMethods(
+        target.metaObject(), name, len(args)), args)
+    method = call.__called_method__
+    if method is None:
+      raise NamedCall._refuse(target, name, args)
+    call.run(
+        'ritual_cute_invoke_method', method._addressAs('QMetaMethod'),
+        target._addressAs('QObject'),
+        Qt.ConnectionType.DirectConnection.value)
+
+  @staticmethod
+  def isNamed(function: Any) -> bool:
+    """Says whether a function is one 'findOn' gave."""
+    return getattr(function, '__named_call__', False) is True
+
+  @staticmethod
+  def typesOf(method: Any) -> tuple:
+    """Gives the types of Python the arguments of a signal found by its
+    name are handed to a function as: Python's own where it has one, and
+    'object' where the type of C++ says no more, as that of a 'var' of
+    QML."""
+    from typing import List
+    own = {QVARIANT: object, QVARIANTLIST: list, QVARIANTMAP: dict,
+           QSTRINGLIST: List[str], QBYTEARRAY: bytes}
+    found = []
+    for index in range(method.parameterCount()):
+      typeId = method.parameterType(index)
+      flags, name = Signal._askMetaType(typeId)
+      given = own.get(typeId, None)
+      if given is None and flags & ENUMERATION:
+        given = CuteValue._memberClassOf(typeId, name)
+      if given is None:
+        try:
+          given = Signal._findArgumentType(method, index)
+        except TypeError:
+          given = object
+      found.append(given)
+    return (*found,)
+
+  @staticmethod
+  def makeReader(typeId: int) -> Callable[[int, int], Any]:
+    """Gives the function reading an argument of any type Qt hands over,
+    as Python has it: a copy of it in a QVariant, read as what a function
+    gives is."""
+    from ..QtCore import QVariant
+
+    def read(args: int, index: int) -> Any:
+      """Reads the argument at a place."""
+      address = Signal._argumentAt(args, index)
+      if typeId == QVARIANT:
+        box = QVariant._cuteOwning(Rituals.callFrom(
+            'QtCore', 'ritual_cute_slot_copy', args, index, typeId))
+      else:
+        box = QVariant._cuteOwning(Rituals.callFrom(
+            'QtCore', 'ritual_cute_variant_of', typeId, address))
+      return NamedCall.giveAsAsked(box, object)
+
+    return read
+
+  @staticmethod
   def _cellAt(typeId: int, held: Any) -> Cell:
     """Gives the cell of a number or an address 'ctypes' holds."""
     return typeId, None, ctypes.addressof(held), held
@@ -224,6 +583,14 @@ class NamedCall:
     for word in inner:
       found = getattr(found, word, None)
     return found if isinstance(found, type) else None
+
+  @staticmethod
+  def _findListClass(typeId: int) -> Optional[type]:
+    """Gives the cute class of a list of one type of Qt, as
+    '_findValueClass', or None for any other type."""
+    if not Signal._askMetaType(typeId)[1].startswith('QList<'):
+      return None
+    return NamedCall._findValueClass(typeId)
 
   @staticmethod
   def _findValueClass(typeId: int) -> Optional[type]:
@@ -428,10 +795,16 @@ class NamedCall:
     index : int
       The place of the argument.
     """
-    from ..QtCore import QVariant
     typeId = method.parameterType(index)
     if not typeId:
       return cls._fitUntyped(arg, method, index)
+    return cls._fitTyped(arg, own, typeId)
+
+  @classmethod
+  def _fitTyped(cls, arg: Any, own: Any, typeId: int) -> Optional[Fit]:
+    """Gives a value as one of a type of Qt, as '_fit' gives an argument;
+    'own' is what '_ownVariant' gives for it."""
+    from ..QtCore import QVariant
     if typeId == QVARIANT:
       return cls._fitVariant(arg, own)
     if isinstance(arg, QVariant):
@@ -643,9 +1016,8 @@ class NamedCall:
     if asked is QVariant:
       return box
     base = CuteValue.baseOf(asked)
-    listed = cls._findValueClass(box.typeId()) if (
-        box.typeName() or '').startswith('QList<') else None
-    value = box.value() if listed is None else box.value(listed)
+    listed = cls._findListClass(box.typeId())
+    value = box.value()
     if listed is not None and base is not listed:
       value = [*value]
     if getattr(type(value), '__qt_class__', None) == 'QJSValue' and (
@@ -721,6 +1093,11 @@ class NamedCall:
         self.__value_cells__[0] = (
             QMetaType.type(name), name.encode(), place.data, place)
       return
+    self.askFor(asked)
+
+  def askFor(self, asked: Any) -> None:
+    """Makes a place for what the function gives, as a value of a type; see
+    'takePlace'."""
     method = self.__called_method__
     typeId = None
     if method is not None and self._mayGive(method, asked):

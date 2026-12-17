@@ -137,7 +137,6 @@ to fix' below, of each gap row in the tables after it.
 | P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
-| P167 | gap | A signal written in QML cannot be connected to a function of Python, and what QML writes into an object is no attribute of it: 'item.told', 'item.start' | - | a design of Signal and of the cute objects: his word; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -148,7 +147,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 32 problems (at about 08:29 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 09:12 on
+2026-12-17
+P167 struck on his word, what QML wrote into an object is on the Python
+object; P168 found and struck beside it; at about 08:29 on
 2026-12-17
 P120 struck, a function of an object called by its name, and its three like;
 P167 new; at about 07:34 on
@@ -1536,15 +1538,26 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   that is not there. The pie, and an area that takes itself out of its graph
   in its own 'clicked', end a program of QML alone too: the latter is left
   as it is, and 'removeSeries' says so.
-- P167. Found 2026-12-17, open, older: an object made of QML has the signals,
-  functions and properties its QML declares, and the cute object shows none
-  of them: 'item.told.connect(self.heard)' and 'item.start()' raise
-  AttributeError. A property goes by 'item.property("count")' and a function
-  by 'QMetaObject.invokeMethod(item, "start")' (P120). A signal is heard by a
-  slot alone, of the very types, with Qt's own codes written out:
-  'QObject.connect(item, "2told(int)", self, "1heard(int)")' with
-  '@Slot(qint32)'; with '@Slot(int)' Qt refuses it, as that is a 'qlonglong'.
-  The trial: `tmp/keep/eldritch/named/hearing.py`.
+- P168. Found and struck 2026-12-17, by hand, older: a signal connected to
+  one Qt alone emits, 'button.clicked.connect(timer.timeout)', raised
+  TypeError as it was sent, where it hands over more than that one takes:
+  Python did not know how many that is. Its meta-object says it now
+  ('Signal._findSlotForms').
+- P167. Found and struck 2026-12-17, by hand, on his word ("No, just design
+  and build"): what QML writes into an object was not on the Python object.
+  The rule: what a C++ object has beyond its cute class is found on it by its
+  name, after all that the class and the program have. 'item.start()' calls a
+  function and gives its value, 'item.told.connect(f)' is a Signal as any
+  other, 'item.count' reads a property and 'item.count = 5' sets it, as
+  'player.Volume = 0.5' does of a QDBusInterface. "Beyond" is every class of
+  the meta-object before the first one the cute class stands for, so Qt's own
+  properties stay functions ('label.enabled' is none), and the private
+  classes Qt hands out have theirs: the Button, Slider and TextField of Qt
+  Quick Controls, which no cute class stands for, are used so. In a class of
+  a program every attribute is its own, but where QML made the object. One
+  question to C++ for a name ('ritual_cute_meta_object_beyond'), some 50
+  microseconds; setting an attribute a program has costs half a microsecond.
+  Not there: a 'property list<Item>', which 'QQmlListReference' reads.
 - P120. Found 2026-12-16, struck 2026-12-17, by hand:
   'QMetaObject.invokeMethod(item, "start")' was refused, as every form with a
   name asked for ten QGenericArgument as well: a program had no way to call a
@@ -2366,6 +2379,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 09:12: P167 and P168, by hand: 'NamedCall.findOn' and 'setOn',
+  'Signal.foundOn', 'QObject.__getattr__' and '__setattr__', one new ritual.
+  Summoned here, one core: QtCore, one new name, none fewer. A new test file,
+  19 tests. Beside them 'QVariant.value()' of a 'list<int>' of QML, and a
+  signal of any value connected to a cute function. The suite: 259 of 259
+  test files pass (55 of them skip something), 14m20s; the five example
+  checks.
 - 2026-12-17, 08:29: P120, by hand: 'cute/_named_call.py',
   'QtCore/_q_return_arg.py', three class files, a new ritual file of QtCore.
   Summoned here, one core: QtCore, six new names, none fewer. A new test

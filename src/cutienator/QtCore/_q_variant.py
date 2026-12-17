@@ -13,8 +13,8 @@ QVariant binding of the Qt C++
 #  'Private.hasAlwaysBeenAbleToUseInternalSpace', written by hand on
 #  2026-12-12, and '__init__', '__doc__', written by hand on 2026-12-16, and
 #  'fromValue', '__cast_as__', 'value', 'emplace', '_placeOf',
-#  '_findInPlace', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_findInPlace', written by hand on 2026-12-17, and 'value', written by
+#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3590,7 +3590,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       give an empty one), the box holds nothing and a class is asked for,
       or Python cannot take a value of that type yet.
     """
-    from ..cute import CuteFlags, CuteNum, CuteNumber, CuteValue, Signal
+    from ..cute import CuteFlags, CuteNum, CuteNumber, CuteValue
+    from ..cute import NamedCall, Signal
     from . import QObject
     typeId = self.typeId()
     if cls is None:
@@ -3599,7 +3600,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       found = CuteValue.fromVariant(self)
       if found is not self:
         return found
-      cls = Signal._findPythonType(typeId)
+      #  A list of one type, as a 'list<int>' of QML, is its cute QList.
+      cls = NamedCall._findListClass(typeId) or (
+          Signal._findPythonType(typeId))
     if not typeId:
       infoSpec = """The QVariant holds nothing, so there is no '%s' to
       give."""

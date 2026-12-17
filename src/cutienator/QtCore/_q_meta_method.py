@@ -1778,7 +1778,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     through an object, as 'timer.timeout', is the signal of the class
     that declares it each time, as in C++. A signal a class of a program
     declares, as 'Counter.changed', is found the same way, in the
-    meta-object made for that class.
+    meta-object made for that class; one written in QML, 'item.told', in
+    that of the object.
 
     Of a signal with several forms, as 'QCompleter.activated', this gives
     the first form Qt declares, the one 'connect' of the signal connects:
@@ -1817,6 +1818,9 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     from . import QMetaObject
     if not isinstance(signal, Signal):
       raise TypeException('signal', signal, Signal)
+    if signal.__found_by_name__:
+      #  One no cute class declares, as one written in QML: the object says.
+      return signal._findMethods(signal._getTiedObject())[0]
     owner = signal.getFieldOwner()
     if owner is None:
       infoSpec = """No Q_OBJECT in the class with the signal: %r is in

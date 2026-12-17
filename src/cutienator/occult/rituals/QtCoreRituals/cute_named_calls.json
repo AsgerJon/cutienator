@@ -21,6 +21,9 @@
     "ritual_cute_meta_object_methods_named": [
       "int", "address", "chars", "int", "address", "int"
     ],
-    "ritual_cute_return_argument": ["address", "int", "address"]
+    "ritual_cute_return_argument": ["address", "int", "address"],
+    "ritual_cute_meta_object_beyond": [
+      "text", "address", "chars", "chars"
+    ]
   }
 }

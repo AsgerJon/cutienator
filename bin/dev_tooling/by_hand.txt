@@ -3189,3 +3189,7 @@ QtCore QMetaMethod _q_meta_method EDITED invoke, _checkCount, _checkTarget, invo
 QtCore QMetaMethodReturnArgument _q_meta_method_return_argument EDITED __asked_type__, __kept_place__, __init__ by hand on 2026-12-17 (the ledger's P120): what 'qReturnArg' was handed
 QtCore qReturnArg _q_return_arg EDITED written by hand on 2026-12-17, whole (the ledger's P120): a function of Qt that belongs to no class
 QtCore - cute_named_calls EDITED ritual_cute_invoke_by_name, ritual_cute_invoke_method, ritual_cute_invoke_on_gadget, ritual_cute_meta_object_methods_named, ritual_cute_new_instance, ritual_cute_return_argument added by hand on 2026-12-17 (the ledger's P120)
+QtCore QObject _q_object EDITED __getattr__, __setattr__, __made_by_qml__ by hand on 2026-12-17 (the ledger's P167): what the C++ object has beyond its cute class, as what QML wrote into it, by its name: a function, a signal, a property, by 'NamedCall.findOn' and 'setOn' of cute/_named_call.py
+QtCore QMetaMethod _q_meta_method EDITED fromSignal by hand on 2026-12-17 (the ledger's P167): a signal written in QML is found in the meta-object of its object
+QtCore QVariant _q_variant EDITED value by hand on 2026-12-17 (the ledger's P167): a list of one type with no class named, as a 'list<int>' of QML, is its cute QList
+QtCore - cute_named_calls EDITED ritual_cute_meta_object_beyond added by hand on 2026-12-17 (the ledger's P167)

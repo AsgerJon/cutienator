@@ -114,7 +114,7 @@ SOURCE_LOCATION = (
 
 class Signal(Object):
   """
-  A signal of Qt on a cute class. There are two kinds, both of this one
+  A signal of Qt on a cute class. There are three kinds, all of this one
   class:
 
   - A signal Qt declares, as 'QAbstractButton.clicked'. The generated
@@ -129,6 +129,8 @@ class Signal(Object):
     the meta-object of its C++ object when it is made, so Qt knows them
     as its own: they connect, queue between threads and end with the
     object as every signal of Qt does.
+  - A signal no class of Python knows, as one written in QML, read from
+    its object: 'item.told.connect(f)'; see 'foundOn'.
 
   Read through the class, a 'Signal' is the declaration. Read through an
   object, it is a 'Signal' tied to that object, the same one at every
@@ -357,8 +359,9 @@ class Signal(Object):
     handed over is taken by a bool alone, and a parameter that is a bool
     takes a bool alone, though Python builds 'bool' on 'int'. Loose,
     also a whole number for a float, a sized number, an enum or flags of
-    Qt, and a QObject for a class built on it, as a signal whose
-    meta-types alone name its types hands over any QObject as one.
+    Qt, a QObject for a class built on it, as a signal whose
+    meta-types alone name its types hands over any QObject as one, and
+    'object', which may be any value, for every type.
     """
     from ..QtCore import QObject
     from ._cute_num import CuteNum
@@ -376,6 +379,9 @@ class Signal(Object):
       return True
     if not loose:
       return False
+    if given is object:
+      #  Any value, as a 'var' of QML: the function says at each call.
+      return True
     if issubclass(given, int):
       return taken is float or issubclass(taken, (int, CuteNum, CuteFlags))
     return issubclass(given, QObject) and issubclass(taken, given)
@@ -385,9 +391,9 @@ class Signal(Object):
     """Gives the forms a function connected to a signal may be called
     in, each as its types: those of a cute function of overloads, or
     those of the signal of an object it emits, the form in brackets
-    alone for one read so. None for any other function, whose
-    parameters '_countTaken' counts, and for a signal of Qt whose
-    function names no types."""
+    alone for one read so, and what the meta-object says of one whose
+    function names no types, as 'QTimer.timeout'. None for any other
+    function, whose parameters '_countTaken' counts."""
     if isinstance(slot, Signal):
       target = slot._getTiedObject()
       if slot.__chosen_form__ is not None:
@@ -401,7 +407,8 @@ class Signal(Object):
         forms = [(*sig.getRawTypes(),)
                  for sig in BytesLike.getWrittenSigs(emitting)]
       else:
-        return None
+        return [slot._findTypes(method, target)
+                for method in slot._findMethods(target)]
       owner = slot.getFieldOwner() or type(target)
     else:
       dispatcher = Signal._findDispatcher(slot)
@@ -727,6 +734,12 @@ class Signal(Object):
   #  In a 'Signal' read with types in brackets, as 'activated[str]': the
   #  types, or the names of types of C++; None for all forms.
   __chosen_form__ = None
+  #  Whether the signal is one no cute class declares, found by its name in
+  #  the meta-object of an object, as one written in QML; and the
+  #  declaration of each such name, made when it is first read: see
+  #  'foundOn'.
+  __found_by_name__ = False
+  __found_declarations__ = dict()  # type: Dict[str, Signal]
   #  What each connection keeps, by the key Qt hands back with each
   #  call: the function, the readers of the arguments, how many it takes
   #  and the connection.
@@ -1046,7 +1059,42 @@ class Signal(Object):
     tied.__tied_object__ = instance
     tied.__tied_declaration__ = self.__tied_declaration__ or self
     tied.__chosen_form__ = chosen
+    tied.__found_by_name__ = self.__found_by_name__
     return tied
+
+  @classmethod
+  def foundOn(cls, sender: Any, name: str) -> Signal:
+    """
+    Gives the signal of an object no cute class declares, as one written
+    in QML: 'item.told'. It is a Signal as any other, tied to the object.
+    Its types are those Qt's meta-object says, handed over as Python has
+    them, see 'NamedCall.typesOf', and it is emitted by its name, each
+    argument made what the signal takes.
+
+    Parameters
+    ----------
+
+    sender : Any
+      The object, whose meta-object has the signal.
+
+    name : str
+      The name of the signal.
+    """
+    from ..QtCore import QObject
+    declared = cls.__found_declarations__.get(name, None)
+    if declared is None:
+      def emitNamed(self: Any, *args: Any) -> None:
+        """Emits the signal."""
+        from ._named_call import NamedCall
+        NamedCall.emitOn(self, name, args)
+
+      made = Signal()
+      made.__emit_function__ = emitNamed
+      made.__field_name__ = name
+      made.__field_owner__ = QObject
+      made.__found_by_name__ = True
+      declared = cls.__found_declarations__.setdefault(name, made)
+    return declared.__instance_get__(sender, type(sender))
 
   def __repr__(self) -> str:
     """Says which signal it is, and of what."""
@@ -1158,6 +1206,9 @@ class Signal(Object):
     '_typeFitsMeta', else all those taking as many, else, when it names
     none, the one its meta-types say; for a signal of a program, the
     form declared at the method's number."""
+    if self.__found_by_name__:
+      from ._named_call import NamedCall
+      return [NamedCall.typesOf(method)]
     count = method.parameterCount()
     emitting = self.__emit_function__
     owner = self.getFieldOwner() or type(sender)
@@ -1487,6 +1538,15 @@ class Signal(Object):
     infoSpec = """A signal cannot hand Python a '%s' yet (QMetaType
     %d)."""
     raise TypeError(' '.join((infoSpec % (name, typeId)).split()))
+
+  def _readerFor(self, given: Any, typeId: int, dying: bool) -> Reader:
+    """Gives the function reading an argument of this signal, as
+    '_makeReader' does: of one found by its name, whatever its type says no
+    more of than 'object' is read by 'NamedCall.makeReader'."""
+    if self.__found_by_name__ and given is object:
+      from ._named_call import NamedCall
+      return NamedCall.makeReader(typeId)
+    return self._makeReader(given, typeId, dying)
 
   @staticmethod
   def _makeReader(given: type, typeId: int, dying: bool = False) -> Reader:
@@ -1824,7 +1884,7 @@ class Signal(Object):
       function would never be called."""
       info = infoSpec % self.getFieldName()
       raise ValueError(' '.join(info.split()))
-    readers = (*(None if index in lenders else self._makeReader(
+    readers = (*(None if index in lenders else self._readerFor(
         given, typeIds[index], dying)
                  for index, given in enumerate(types)),)
     #  A whole number read as a member of an enum: one no member has is
@@ -2478,7 +2538,9 @@ class Signal(Object):
       from ..QtCore import QObject
       cuteObject = QObject._cuteAt(address)
       function = getattr(cuteObject, name, None)
-      if not callable(function):
+      from ._named_call import NamedCall
+      if not callable(function) or NamedCall.isNamed(function):
+        #  One found by its name is this very slot: it would call itself.
         infoSpec = """Qt called the slot '%s' of %r, which has no method
         of that name."""
         raise RuntimeError(' '.join((infoSpec % (name, cuteObject)).split()))
