@@ -5,14 +5,15 @@ QMetaMethod binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
-#  'fromSignal', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'fromSignal', written by hand on 2026-12-06, and 'invoke', '_checkCount',
+#  '_checkTarget', 'invokeOnGadget', '_findGadget', written by hand on
+#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.core.sentinels import THIS
+from worktoy.core.sentinels import ARGS, THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -94,6 +95,10 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     the meta-object of its class. Of a signal with several forms it gives
     the first one Qt declares. What is no signal is refused with
     'TypeException'.
+  - Qt's templates 'invoke' and 'invokeOnGadget', taking any number of
+    arguments, are written by hand, on hand rituals: each argument is made
+    what the method asks for, and the place for what the method gives is
+    what 'qReturnArg' gives; see 'NamedCall'.
   """
 
   #  The enums Qt writes inside QMetaMethod, each a class in here as in C++,
@@ -1175,6 +1180,110 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         self._valueOf(val8), self._valueOf(val9),
     )
 
+  @overload(QObject, ARGS)
+  @overload(NoneType, ARGS)
+  def invoke(self, object: Optional[QObject], *rest: Any) -> Any:
+    """
+    Calls the method on an object, as Qt's public templates 'bool
+    QMetaMethod::invoke(QObject *obj, ...) const' of Qt 6.5 do. As in C++,
+    what follows the object is read in order: a Qt.ConnectionType first, if
+    one is given (else 'AutoConnection'); then a place for what the method
+    gives, if 'qReturnArg' names one; then the arguments:
+
+      method.invoke(timer, 500)
+      done, total = method.invoke(item, qReturnArg(int), 3, 4)
+
+    Each argument is made what the method asks for, and the call is made at
+    once or later, as 'QMetaObject.invokeMethod' says, which finds the
+    method by its name.
+
+    Written by hand on 2026-12-17 (the ledger's P120), on the hand ritual
+    'ritual_cute_invoke_method', which runs Qt's template.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#invoke
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      An object of the class the method belongs to. For None Qt makes no
+      call and gives False.
+
+    *rest : Any
+      A Qt.ConnectionType, what 'qReturnArg' gives, and the arguments, as
+      above. Where a QGenericArgument is among them, Qt's older function is
+      called, and C++'s empty ones are filled in.
+
+    Returns
+    -------
+
+    bool or Tuple[bool, Any]
+      True where Qt made the call or will make it; False, as Qt gives it,
+      for too few arguments or ones the method does not take, with a
+      warning of Qt's. Where 'qReturnArg' was handed a type, a tuple of
+      that and of what the method gave, None where no call was made.
+
+    Raises
+    ------
+
+    TypeError
+      The object is of another class, which Qt does not look at: it would
+      call the method on an object that has none. Or there are more
+      arguments than the method takes, which Qt does not look at either; or
+      Qt has no type of C++ for one; or the method was called and gave
+      something else than the type asked for.
+    """
+    from ..cute import NamedCall
+    older = NamedCall.fillUp(rest)
+    if older is not None:
+      return self.invoke(object, *older)
+    connection, place, args = NamedCall.readRest(rest)
+    self._checkTarget(object)
+    call = NamedCall.choose(self._checkCount(args), args)
+    call.takePlace(place)
+    #  bool QMetaMethod::invoke(QObject *obj, Qt::ConnectionType c,
+    #      QTemplatedMetaMethodReturnArgument r, Args &&...arguments) const
+    return call.finish(call.run(
+        'ritual_cute_invoke_method', self._valueOf(self),
+        self._lentAddressOf(object, 'QObject'), connection))
+
+  def _checkCount(self, args: tuple) -> list:
+    """
+    Gives this method in a list, for 'NamedCall.choose', or nothing in it
+    where there are fewer arguments than it takes, which Qt says itself.
+
+    Raises
+    ------
+
+    TypeError
+      There are more: Qt reads the types of as many as it is handed, past
+      the end of those the method has.
+    """
+    count = self.parameterCount() if self.isValid() else len(args)
+    if len(args) > count:
+      infoSpec = """'%s' takes %d arguments, not %d."""
+      shown = self.methodSignature().data().decode()
+      raise TypeError(infoSpec % (shown, count, len(args)))
+    return [self] if self.isValid() and len(args) == count else []
+
+  def _checkTarget(self, target: Optional[QObject]) -> None:
+    """
+    Refuses an object of a class the method does not belong to.
+
+    Raises
+    ------
+
+    TypeError
+      It is one.
+    """
+    owner = self.enclosingMetaObject()
+    if target is None or owner is None or owner.cast(target) is not None:
+      return
+    infoSpec = """'%s' is a method of '%s', and a %s is none."""
+    shown = self.methodSignature().data().decode()
+    name = type(target).__name__
+    raise TypeError(infoSpec % (shown, owner.className(), name))
+
   @overload(
       object, QGenericReturnArgument, QGenericArgument, QGenericArgument,
       QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument,
@@ -1367,6 +1476,92 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         self._valueOf(val5), self._valueOf(val6), self._valueOf(val7),
         self._valueOf(val8), self._valueOf(val9),
     )
+
+  @overload(object, ARGS)
+  def invokeOnGadget(self, gadget: object, *rest: Any) -> Any:
+    """
+    Calls the method on a value of a class of Qt, as Qt's public templates
+    'bool QMetaMethod::invokeOnGadget(void *gadget, ...) const' of Qt 6.5
+    do: at once, always. A place for what the method gives comes first, if
+    'qReturnArg' names one, then the arguments:
+
+      done, far = method.invokeOnGadget(here, qReturnArg(float), there)
+
+    Written by hand on 2026-12-17 (the ledger's P120), on the hand ritual
+    'ritual_cute_invoke_on_gadget', which runs Qt's template.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#invokeOnGadget
+
+    Parameters
+    ----------
+
+    gadget : object
+      The value: a cute object of the class the method belongs to, or of
+      one built on it. Or the memory or the address of one, which nobody
+      can look at: whatever lies there is taken for it. For None Qt makes
+      no call and gives False.
+
+    *rest : Any
+      What 'qReturnArg' gives, and the arguments, each made what the method
+      asks for, as 'QMetaObject.invokeMethod' says. Where a
+      QGenericArgument is among them, Qt's older function is called.
+
+    Returns
+    -------
+
+    bool or Tuple[bool, Any]
+      As 'invoke' gives it.
+
+    Raises
+    ------
+
+    TypeError
+      As 'invoke' raises it.
+    """
+    from ..cute import NamedCall
+    older = NamedCall.fillUp(rest)
+    if older is not None:
+      return self.invokeOnGadget(gadget, *older)
+    _, place, args = NamedCall.readRest(rest)
+    held = self._findGadget(gadget)
+    call = NamedCall.choose(self._checkCount(args), args)
+    call.takePlace(place)
+    #  bool QMetaMethod::invokeOnGadget(void *gadget,
+    #      QTemplatedMetaMethodReturnArgument r, Args &&...arguments) const
+    return call.finish(call.run(
+        'ritual_cute_invoke_on_gadget', self._valueOf(self), held[0]))
+
+  def _findGadget(self, gadget: Any) -> tuple:
+    """
+    Gives the address of the value a method is called on, and what holds
+    it.
+
+    Raises
+    ------
+
+    TypeError
+      It is a cute object of a class the method does not belong to.
+    """
+    from . import QMetaObject, QObject
+    owner = self.enclosingMetaObject()
+    if not isinstance(gadget, CuteMixin):
+      return self._memoryOf(gadget, None, True)
+    if owner is None:
+      #  A QMetaMethod of nothing: Qt gives False, whatever lies there.
+      return gadget.uglySide.getAddress(), gadget
+    if isinstance(gadget, QObject):
+      self._checkTarget(gadget)
+      return self._lentAddressOf(gadget, 'QObject'), gadget
+    try:
+      own = QMetaObject.staticMetaObject(type(gadget))
+    except (TypeError, NotImplementedError):
+      own = None
+    if own is None or not own.inherits(owner):
+      infoSpec = """'%s' is a method of '%s', and a %s is none."""
+      shown = self.methodSignature().data().decode()
+      name = type(gadget).__name__
+      raise TypeError(infoSpec % (shown, owner.className(), name))
+    return gadget._addressAs(owner.className()), gadget
 
   def isValid(self) -> bool:
     """

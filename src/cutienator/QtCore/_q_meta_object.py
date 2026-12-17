@@ -11,7 +11,8 @@ QMetaObject binding of the Qt C++
 #  'Connection.__doc__', 'SuperData.__doc__', written by hand on 2026-12-07,
 #  and 'SuperData.link', written by hand on 2026-12-12, and 'connect',
 #  'disconnect', 'disconnectOne', 'connectSlotsByName', 'activate',
-#  'metacall', written by hand on 2026-12-16, and kept by hand; see
+#  'metacall', written by hand on 2026-12-16, and 'invokeMethod',
+#  'newInstance', written by hand on 2026-12-17, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -112,6 +113,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     Python holds the function until Qt lets go of it, and what it raises
     is raised where Python was. A function that does not take the
     arguments is refused with 'TypeError', and never reaches C++.
+  - Those taking the name of a function, 'invokeMethod(object, name, type,
+    place, *args)', and that of 'newInstance' are written by hand too, on
+    hand rituals: each argument is made what the function asks for, and the
+    place is what 'qReturnArg' gives; see 'NamedCall'.
   - A QMetaObject.SuperData is taken wherever a QMetaObject is, as C++
     converts it by its 'operator const QMetaObject *()': written by hand,
     in '__cast_as__', the call is handed the very meta object the SuperData
@@ -1860,7 +1865,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
 
     *rest : Any
       A Qt.ConnectionType, a QMetaMethodReturnArgument and the
-      arguments, as above. The QMetaMethodReturnArgument names the place
+      arguments, as above. The QMetaMethodReturnArgument is what
+      'qReturnArg' gives, as 'qReturnArg(int)': it names the place
       ('data') and its type, by name ('name'), as 'qReturnArg' does; what
       the function gives is made that type, by 'QVariant.fromValue' and
       Qt's conversion, and copied there: a number given for a number of
@@ -1872,11 +1878,13 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    bool
+    bool or Tuple[bool, Any]
       True where Qt made the call or will make it. False, as Qt gives it,
       for no object and for a type Qt does not call by; and False, as
       Qt's template gives it, for a call made later that names a place
-      for what the function gives.
+      for what the function gives. Where 'qReturnArg' was handed a type, a
+      tuple of that and of what the function gave, None where no call was
+      made.
 
     Raises
     ------
@@ -1899,7 +1907,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     import itertools
     import math
     from collections.abc import Callable
-    from ..cute import CuteNumber
+    from ..cute import CuteNumber, NamedCall
     from ..cute._signal import NUMBERS
     from . import QMetaMethodReturnArgument, QMetaType, QObject, QThread
     from . import QVariant
@@ -1938,8 +1946,14 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         where the object lives, makes."""
         raise RuntimeError(' '.join(infoSpec.split()))
     variantId = QMetaType.fromType(QVariant).id()
-    returnId, place = 0, None
-    if ret is not None and ret.data:
+    returnId, place, given = 0, None, None
+    asked = None if ret is None else ret.__asked_type__
+    if asked is not None:
+      if connection.value == Qt.ConnectionType.QueuedConnection.value:
+        #  As below: Qt makes no later call that names a place.
+        return False, None
+      returnId, _, place, given = NamedCall.makePlace(asked)
+    elif ret is not None and ret.data:
       #  The type of the place, by its name, as 'qReturnArg' writes it.
       named = QMetaType.type(ret.name or '')
       if not named:
@@ -2068,7 +2082,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     key = next(keys)
     links[key] = (function, (*boxes,), returnId, place)
     try:
-      return Rituals.callFrom(
+      done = Rituals.callFrom(
           'QtCore', 'ritual_cute_invoke_function',
           CuteMixin._lentAddressOf(context, 'QObject'),
           ctypes.cast(callForQt, ctypes.c_void_p).value,
@@ -2079,6 +2093,111 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       #  function, and will not say when to let go of it.
       links.pop(key, None)
       raise
+    if asked is None:
+      return done
+    return done, NamedCall.giveAsAsked(given, asked) if done else None
+
+  @staticmethod
+  @overload(QObject, str, ARGS)
+  @overload(NoneType, str, ARGS)
+  def invokeMethod(obj: Optional[QObject], member: str, *rest: Any) -> Any:
+    """
+    Calls a function of an object by its name, as Qt's public templates
+    'bool QMetaObject::invokeMethod(QObject *obj, const char *member, ...)'
+    of Qt 6.5 do: one written in QML, a slot or a signal of Qt, a function
+    Qt marks 'Q_INVOKABLE', or a method of a program under '@Slot'. As in
+    C++, what follows the name is read in order: a Qt.ConnectionType first,
+    if one is given (else 'AutoConnection'); then a place for what the
+    function gives, if 'qReturnArg' names one; then the arguments:
+
+      QMetaObject.invokeMethod(item, 'start')
+      QMetaObject.invokeMethod(item, 'move', 3, 'left')
+      QMetaObject.invokeMethod(
+          item, 'start', Qt.ConnectionType.QueuedConnection)
+      done, total = QMetaObject.invokeMethod(
+          item, 'add', qReturnArg(int), 3, 4)
+
+    Written by hand on 2026-12-17 (the ledger's P120), on the hand ritual
+    'ritual_cute_invoke_by_name', which runs Qt's template.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#invokeMethod
+
+    What the function is handed
+    ---------------------------
+
+    Each argument is made what the function asks for, as a cute function
+    naming that type would take it: an int goes to an 'int', a 'qlonglong'
+    or a 'double'; a member to its enumerating class; a QObject to a
+    pointer to its class or to one it is built on; None to any pointer; a
+    list or a dict to a list or a map; and anything to a QVariant, which is
+    what a function written in QML takes. Of two functions of one name the
+    one that fits best is called; see 'NamedCall'. A QObject goes by its
+    address: for a call made later the program holds it until then.
+
+    When Qt calls it
+    ----------------
+
+    By the type: at once, before this returns ('DirectConnection'); later,
+    from the loop of events of the thread of the object
+    ('QueuedConnection'); the same, with this thread waiting until it has
+    run ('BlockingQueuedConnection'); or at once from the thread of the
+    object and later from any other ('AutoConnection'). What a function of
+    Python raises is raised here for a call made at once, and where the
+    loop of events runs for a later one.
+
+    Parameters
+    ----------
+
+    obj : Optional[QObject]
+      The object. For None Qt makes no call and gives False.
+
+    member : str
+      The name of the function alone, as 'start'.
+
+    *rest : Any
+      A Qt.ConnectionType, what 'qReturnArg' gives, and the arguments, as
+      above; 20 arguments at most. Where a QGenericArgument is among them,
+      Qt's older function is called, and C++'s empty ones are filled in.
+
+    Returns
+    -------
+
+    bool or Tuple[bool, Any]
+      True where Qt made the call or will make it. False, as Qt gives it,
+      where the object has no function of that name taking the arguments:
+      Qt writes a warning then, which names those there are. Where
+      'qReturnArg' was handed a type, a tuple of that and of what the
+      function gave, None where no call was made.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no type of C++ for an argument, as for an object of a class of
+      Python alone; or the function was called and gave something else than
+      the type asked for, as one written in QML may.
+
+    OverflowError
+      The function was called and gave a number the sized number asked for
+      cannot hold.
+    """
+    from ..cute import NamedCall
+    older = NamedCall.fillUp(rest)
+    if older is not None:
+      return QMetaObject.invokeMethod(obj, member, *older)
+    connection, place, args = NamedCall.readRest(rest)
+    methods = []
+    if obj is not None:
+      methods = NamedCall.findMethods(obj.metaObject(), member, len(args))
+    call = NamedCall.choose(methods, args)
+    call.takePlace(place)
+    #  bool QMetaObject::invokeMethod(QObject *obj, const char *member,
+    #      Qt::ConnectionType c, QTemplatedMetaMethodReturnArgument r,
+    #      Args &&...arguments)
+    return call.finish(call.run(
+        'ritual_cute_invoke_by_name',
+        CuteMixin._lentAddressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
+        connection))
 
   @staticmethod
   @overload(QObject, Call, int, object)
@@ -2736,6 +2855,54 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         self._valueOf(val6), self._valueOf(val7), self._valueOf(val8),
         self._valueOf(val9),
     )
+    from . import QObject
+    return QObject._cuteAt(address)
+
+  @overload(ARGS)
+  def newInstance(self, *args: Any) -> Optional[QObject]:
+    """
+    Makes a new object of the class, as Qt's public template 'QObject
+    *QMetaObject::newInstance<Args...>(Args &&...arguments) const' of Qt 6.5
+    does, by one of the constructors Qt marks 'Q_INVOKABLE':
+
+      QMetaObject.staticMetaObject(QObject).newInstance(parent)
+
+    Written by hand on 2026-12-17 (the ledger's P120), on the hand ritual
+    'ritual_cute_new_instance', which runs Qt's template.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#newInstance-1
+
+    Parameters
+    ----------
+
+    *args : Any
+      What the constructor takes, each made what it asks for, as
+      'invokeMethod' says; 20 at most. Where a QGenericArgument is among
+      them, Qt's older function is called.
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The cute object of the new one; None, as Qt gives it, where the class
+      has no such constructor or is no QObject. Qt made it, so a parent
+      removes it, or 'deleteLater()'.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no type of C++ for an argument.
+    """
+    from ..cute import NamedCall
+    older = NamedCall.fillUp(args)
+    if older is not None:
+      return self.newInstance(*older)
+    makers = [self.constructor(at) for at in range(self.constructorCount())]
+    makers = [each for each in makers if each.parameterCount() == len(args)]
+    call = NamedCall.choose(makers, args)
+    #  QObject *QMetaObject::newInstance(Args &&...arguments) const
+    address = call.run('ritual_cute_new_instance', self._valueOf(self))
     from . import QObject
     return QObject._cuteAt(address)
 

@@ -29,6 +29,7 @@ from ._cute_value import CuteValue
 from ._class_info import ClassInfo
 from ._signal import Signal
 from ._cute_space import CuteSpace
+from ._named_call import NamedCall
 from ._eldritch_error import EldritchError
 from ._abstract_cute import AbstractCute
 from ._meta_cute import MetaCute
@@ -74,6 +75,7 @@ __all__ = (
     'ClassInfo',
     'Signal',
     'CuteSpace',
+    'NamedCall',
     'EldritchError',
     'AbstractCute',
     'EventClasses',

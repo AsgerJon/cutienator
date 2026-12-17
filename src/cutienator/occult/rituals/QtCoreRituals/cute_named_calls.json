@@ -1,0 +1,26 @@
+{
+  "about": [
+    "Written by hand: a function of an object of C++ called by its name,",
+    "with any number of arguments. See cute_named_calls.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_invoke_by_name": [
+      "bool", "address", "chars", "int", "int", "address", "address",
+      "address"
+    ],
+    "ritual_cute_new_instance": [
+      "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_cute_invoke_method": [
+      "bool", "address", "address", "int", "int", "address", "address",
+      "address"
+    ],
+    "ritual_cute_invoke_on_gadget": [
+      "bool", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_cute_meta_object_methods_named": [
+      "int", "address", "chars", "int", "address", "int"
+    ],
+    "ritual_cute_return_argument": ["address", "int", "address"]
+  }
+}

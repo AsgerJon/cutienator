@@ -4,7 +4,9 @@ QMetaMethodReturnArgument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
+#  '__asked_type__', '__kept_place__', '__init__', written by hand on
+#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -62,6 +64,7 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaMethodReturnArgument back gives a copy the
     ritual made for Python, in a new cute QMetaMethodReturnArgument.
+  - A program gets one from 'qReturnArg', as in C++: 'qReturnArg(int)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,6 +87,11 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  What 'qReturnArg' was handed (by hand, 2026-12-17): a type, whose value
+  #  is given back beside the answer of the call, or the cute object C++
+  #  writes into, which is held here.
+  __asked_type__ = None
+  __kept_place__ = None
 
   #  Public Variables
   #  The data members of Qt's QMetaMethodReturnArgument, each read and
@@ -197,6 +205,8 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    self.__asked_type__ = other.__asked_type__
+    self.__kept_place__ = other.__kept_place__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

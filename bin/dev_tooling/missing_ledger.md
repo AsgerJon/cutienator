@@ -137,7 +137,7 @@ to fix' below, of each gap row in the tables after it.
 | P133 | gap | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | by hand; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
-| P120 | gap | A function of an object called by its name, 'QMetaObject.invokeMethod(item, 'start')', takes ten QGenericArgument or none at all | 1 function template | by hand; see the entry |
+| P167 | gap | A signal written in QML cannot be connected to a function of Python, and what QML writes into an object is no attribute of it: 'item.told', 'item.start' | - | a design of Signal and of the cute objects: his word; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -148,7 +148,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 32 problems (at about 07:34 on
+In all: 94 gaps in 15 rows, and 32 problems (at about 08:29 on
+2026-12-17
+P120 struck, a function of an object called by its name, and its three like;
+P167 new; at about 07:34 on
 2026-12-17
 P160 struck, 71 functions whose last arguments had to be written out; P162,
 P163 and P164 found and struck beside it, forms no count had shown, as
@@ -1533,13 +1536,34 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   that is not there. The pie, and an area that takes itself out of its graph
   in its own 'clicked', end a program of QML alone too: the latter is left
   as it is, and 'removeSeries' says so.
-- P120. Found 2026-12-16, open. 'QMetaObject.invokeMethod(item, 'start')'
-  raises TypeException: where a name is given, every form of it asks for ten
-  QGenericArgument as well, which C++ leaves out. A program calls a function
-  it wrote in QML by that. The road: Qt's public function template
-  'invokeMethod(QObject *, const char *, Args &&...)' of 6.5, by hand, as
-  the one taking a function of Python was on 2026-12-08, with each argument
-  copied as 'QVariant.fromValue' makes it.
+- P167. Found 2026-12-17, open, older: an object made of QML has the signals,
+  functions and properties its QML declares, and the cute object shows none
+  of them: 'item.told.connect(self.heard)' and 'item.start()' raise
+  AttributeError. A property goes by 'item.property("count")' and a function
+  by 'QMetaObject.invokeMethod(item, "start")' (P120). A signal is heard by a
+  slot alone, of the very types, with Qt's own codes written out:
+  'QObject.connect(item, "2told(int)", self, "1heard(int)")' with
+  '@Slot(qint32)'; with '@Slot(int)' Qt refuses it, as that is a 'qlonglong'.
+  The trial: `tmp/keep/eldritch/named/hearing.py`.
+- P120. Found 2026-12-16, struck 2026-12-17, by hand:
+  'QMetaObject.invokeMethod(item, "start")' was refused, as every form with a
+  name asked for ten QGenericArgument as well: a program had no way to call a
+  function it wrote in QML. Qt's public templates of 6.5 are there now, with
+  any number of arguments up to 20 and what the function gives: 'done, total
+  = QMetaObject.invokeMethod(item, "add", qReturnArg(int), 3, 4)'; so are
+  'QMetaObject.newInstance', 'QMetaMethod.invoke' and
+  'QMetaMethod.invokeOnGadget'. In C++ the types of the arguments pick the
+  function; here the function says what it takes and each argument is made
+  that ('cute/_named_call.py'), and Qt does the call, by six rituals of
+  `cute_named_calls.cpp`. Where none fits Qt gives False and writes its own
+  warning. Two wrong uses Qt does not look at are refused: a method called on
+  an object of another class, and more arguments than it takes. Looked at:
+  every method of the 658 classes with a meta-object that stand here, 3686
+  methods (`tmp/keep/eldritch/named/types_scan.py`): there is a way to hand
+  over all but 16 of their 3003 parameters, among those 'int *', a map of
+  QXYSeries and a 'std::chrono::seconds'; of the 49 types they give Python
+  reads 48 (`results_scan.py`), not QPdfSelection, of which Qt makes no empty
+  one.
 - P119. Found and struck 2026-12-16, written by hand, in the core. An object
   Qt hands out as a QObject is of the cute class its meta object names
   ('CuteMixin._findRealClass'). 39 names of QtGraphs are names of QtCharts or
@@ -2342,6 +2366,11 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-17, 08:29: P120, by hand: 'cute/_named_call.py',
+  'QtCore/_q_return_arg.py', three class files, a new ritual file of QtCore.
+  Summoned here, one core: QtCore, six new names, none fewer. A new test
+  file, 18 tests. The suite: 258 of 258 test files pass (55 of them skip
+  something), 13m53s; the five example checks. P167 is new.
 - 2026-12-17, 07:34: P160, P162, P163 and P164, all by hand: 54 class files,
   'cute/_cute_mixin.py' and three ritual files. Summoned here, one core:
   QtCore, QtNetwork, QtScxml, four new names, none fewer. Two new test files,

@@ -293,6 +293,7 @@ __all__ = (
     'qVersion',
     'qSharedBuild',
     'qAppName',
+    'qReturnArg',
     'qDebug',
     'qInfo',
     'qWarning',
@@ -660,6 +661,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_version import qVersion
   from ._q_shared_build import qSharedBuild
   from ._q_app_name import qAppName
+  from ._q_return_arg import qReturnArg
   from ._q_debug_function import qDebug
   from ._q_info import qInfo
   from ._q_warning import qWarning
@@ -1031,6 +1033,7 @@ else:
       'qVersion': '_q_version',
       'qSharedBuild': '_q_shared_build',
       'qAppName': '_q_app_name',
+      'qReturnArg': '_q_return_arg',
       'qDebug': '_q_debug_function',
       'qInfo': '_q_info',
       'qWarning': '_q_warning',
