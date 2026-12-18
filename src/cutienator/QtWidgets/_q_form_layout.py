@@ -6,8 +6,8 @@ QFormLayout binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qformlayout.h, Qt 6.12.0. Changes made here are lost, save
 #  'isRowVisible', 'setRowVisible', 'setItem', 'setWidget', 'setLayout',
-#  written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18, and '_cuteRowsTo', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1003,7 +1003,9 @@ class QFormLayout(QLayout):
     ----------
 
     row : int
-      Passed on as it is.
+      The row. Past the last, the empty rows up to it are made first, as in
+      Qt, but a block of 1024 at a time: Qt makes them one at a time, each
+      moving those it made before, which took 7 seconds for 160000.
 
     role : ItemRole
       Passed on as its number.
@@ -1025,6 +1027,7 @@ class QFormLayout(QLayout):
     self._cellsFor(
         self.rowCount(), row + 1 - self.rowCount(), 2, 8,
         'QFormLayout::setItem')
+    self._cuteRowsTo(row)
     self.uglySide.call(
         'ritual_ZN11QFormLayout7setItemEiNS_8ItemRoleEP11QLayoutItem',
         row, role.value, self._addressOf(item, 'QLayoutItem'),
@@ -1048,7 +1051,9 @@ class QFormLayout(QLayout):
     ----------
 
     row : int
-      Passed on as it is.
+      The row. Past the last, the empty rows up to it are made first, as in
+      Qt, but a block of 1024 at a time: Qt makes them one at a time, each
+      moving those it made before, which took 7 seconds for 160000.
 
     role : ItemRole
       Passed on as its number.
@@ -1070,6 +1075,7 @@ class QFormLayout(QLayout):
     self._cellsFor(
         self.rowCount(), row + 1 - self.rowCount(), 2, 8,
         'QFormLayout::setWidget')
+    self._cuteRowsTo(row)
     self.uglySide.call(
         'ritual_ZN11QFormLayout9setWidgetEiNS_8ItemRoleEP7QWidget',
         row, role.value, self._addressOf(widget),
@@ -1093,7 +1099,9 @@ class QFormLayout(QLayout):
     ----------
 
     row : int
-      Passed on as it is.
+      The row. Past the last, the empty rows up to it are made first, as in
+      Qt, but a block of 1024 at a time: Qt makes them one at a time, each
+      moving those it made before, which took 7 seconds for 160000.
 
     role : ItemRole
       Passed on as its number.
@@ -1115,6 +1123,7 @@ class QFormLayout(QLayout):
     self._cellsFor(
         self.rowCount(), row + 1 - self.rowCount(), 2, 8,
         'QFormLayout::setLayout')
+    self._cuteRowsTo(row)
     self.uglySide.call(
         'ritual_ZN11QFormLayout9setLayoutEiNS_8ItemRoleEP7QLayout',
         row, role.value, self._addressOf(layout),
@@ -1250,6 +1259,28 @@ class QFormLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _cuteRowsTo(self, row: int) -> None:
+    """
+    Makes the empty rows up to a row far past the last, a block of 1024 at
+    a time. Qt makes each empty row at the same place, after the last row
+    there was, and moves every one it made before: its time grows with the
+    square of their count, where a block at a time grows with the count. A
+    widget of None at the last row of a block makes the block and sets
+    nothing, as in Qt.
+
+    Parameters
+    ----------
+
+    row : int
+      The row a widget, layout or item is set at.
+    """
+    while row - self.rowCount() > 1024:
+      self.uglySide.call(
+          'ritual_ZN11QFormLayout9setWidgetEiNS_8ItemRoleEP7QWidget',
+          self.rowCount() + 1023, 0, self._addressOf(None),
+      )
+
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

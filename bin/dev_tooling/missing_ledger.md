@@ -147,7 +147,9 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 06:09 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 06:51 on
+2026-12-18
+P185 found and struck, long runs of a number far out; at about 06:09 on
 2026-12-18
 P184 found and struck, places, counts and bases of the other packages Qt
 reads without a look; at about 03:51 on
@@ -1164,6 +1166,44 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P185. Found and struck 2026-12-18, by hand, older: functions that ran for
+  long, or without end, on a number far out. His word of 2026-12-18, about
+  06:14: a program must not freeze or crash on a wrong value, it is to say
+  ValueError or TypeError at once; so a long run is a fault too. The three
+  long runs P181 and P183 had left as Qt's own were tried again, each in a
+  program of its own with a limit of 20 seconds. 'QTableView.setSpan' of a
+  span past the cells of the model: Qt keeps a span as given and goes through
+  each row and column of it at every drawing ('drawAndClipSpans'), past the
+  model too; for a span to the largest int the row after the last overflows
+  and the loop never ends. A span of 2 ** 31 - 1 rows and columns, and one of
+  2 ** 31 - 1 rows from row 1, of a table view of 2 by 2, and one of 2 ** 31
+  - 1 rows of a QTableWidget of 3 by 3, ran past the limit when drawn; one at
+  row and column 2 ** 31 - 1 overflowed Qt's last row and kept no span. A
+  span set before the rows is moved past them by Qt as they come (a
+  QTableWidget of no rows, a span of 2 by 2 at row 0, then three rows: the
+  span stood at row 3). 'QTextCursor.movePosition(NoMove, mode, 2 ** 31 - 1)'
+  ran past the limit: Qt takes each step at a time, and every 'NoMove'
+  answers that it moved. Found by reading Qt's source and then tried:
+  'NoMove' in a hidden block with visual navigation never ended, not even
+  once, as Qt looks for a visible block by moving 'NoMove' again. Other moves
+  2 ** 31 - 1 times stop where the text does (NextCharacter, Down, NextWord,
+  NextCell: as before, in 0.04 s). 'QFormLayout.setWidget' at a row far past
+  the last: Qt makes each empty row at the same place and moves every one it
+  made before, so that the time grows with the square of their count: 10000
+  rows in 0.03 s, 40000 in 0.42 s, 80000 in 1.8 s, 160000 in 7.4 s;
+  'setLayout' and 'setItem' make their rows the same way. Now: a span past
+  the rows or columns of the model, or set before the model, IndexError (a
+  span of one cell takes one away and one below 1 is passed over, as in Qt);
+  'NoMove' more than once is cut to once, and in a hidden block with visual
+  navigation it is made with visual navigation off for the call; the empty
+  rows of a form are made a block of 1024 at a time, by a widget of None at
+  the last row of each block, which in Qt makes the rows and sets nothing:
+  160000 rows in 0.03 s. After: none of the 30 cases runs long, the longest
+  taking 2.2 s (a model of 3000 rows made in Python), and every other answer
+  is as before. Not looked for: long runs at numbers between those the tables
+  of P181 to P184 tried (0, -1, the size, one past it, the largest int, 2 **
+  40 and their like below 0, with a limit of 5 seconds); the form layout's
+  was found by timing rows of 10000 and more.
 - P184. Found and struck 2026-12-18, by hand, older: functions of the
   packages beside QtCore, QtGui and QtWidgets that take a number Qt reads as
   a place, a count or a base without a look, the table of P181 run on the
@@ -1262,8 +1302,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   fewer than its model, and Qt read the others: ValueError. 'setBspTreeDepth'
   above 29 overflowed Qt's count of the parts of the tree: OverflowError.
   After: none of the 57 ends the program; the table found none in its 5394
-  calls. Not cured, as Qt's own long run: 'QTableView.setSpan' of a span far
-  past the model ran past 100 seconds when the table was drawn. 1404 such
+  calls. Not cured then, as Qt's own long run: 'QTableView.setSpan' of a
+  span far past the model ran past 100 seconds when the table was drawn
+  (cured in P185, as was the long run of 'QFormLayout.setWidget'). 1404 such
   functions of the other packages were not tried then; those of the
   packages his PC has are P184.
 - P181. Found and struck 2026-12-18, by hand, older: functions of QtCore and
@@ -1306,8 +1347,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   calls, 1 is Qt's own (a drop of foreign data: 'dropMimeData' and
   'decodeData' read a count from it and ask for room for that many; a program
   of C++ ends the same way, 3 of 3 times), and 1 is a long loop as asked
-  ('movePosition' 2 ** 31 - 1 times). 1990 such functions of the other
-  packages were not tried then; those of QtWidgets are P183.
+  ('movePosition' 2 ** 31 - 1 times, cured in P185). 1990 such functions of
+  the other packages were not tried then; those of QtWidgets are P183.
 - P182. Found and struck 2026-12-18, by hand, older: a QLatin1StringMatcher
   keeps the address of the letters of its pattern alone, and read them after
   Python had let go of them: 'QLatin1StringMatcher(QLatin1String(text))'
@@ -2810,6 +2851,11 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 06:51: P185, by hand: QTableView '_cuteSpanFits', QFormLayout
+  '_cuteRowsTo'; 5 checks in 3 class files of QtGui and QtWidgets. No ritual
+  file changed. One new test file, 9 tests, of which 6 fail on the code
+  before. The whole suite: 273 of 273 test files pass (55 of them skip
+  something), in 14m22s; the five example checks exit 0.
 - 2026-12-18, 06:09: P184, by hand: 'CuteMixin' has '_oneMoreFits' and
   '_readBaseOf', QAbstractDataProxy of QtGraphs '_cuteSeries',
   QSGMaterialShader::RenderState '_cuteFramed' and

@@ -4,7 +4,9 @@ QTableView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtableview.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtableview.h, Qt 6.12.0. Changes made here are lost, save
+#  'setSpan', '_cuteSpanFits', written by hand on 2026-12-18 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -978,13 +980,26 @@ class QTableView(QAbstractItemView):
       Passed on as it is.
 
     rowSpan : int
-      Passed on as it is.
+      How many rows the span covers; with 'row', at most the rows of the
+      model.
 
     columnSpan : int
-      Passed on as it is.
+      How many columns the span covers; with 'column', at most the columns
+      of the model.
+
+    Raises
+    ------
+
+    IndexError
+      The span reaches past the rows or the columns of the model: Qt goes
+      through each cell a span covers at every drawing, past the model too,
+      and without end for a span to the largest int.
     """
     #  void QTableView::setSpan(int row, int column, int rowSpan, int
     #      columnSpan)
+    if min(row, column) >= 0 and min(rowSpan, columnSpan) >= 1:
+      if max(rowSpan, columnSpan) > 1:
+        self._cuteSpanFits(row, column, rowSpan, columnSpan)
     self.uglySide.call(
         'ritual_ZN10QTableView7setSpanEiiii',
         row, column, rowSpan, columnSpan,
@@ -1076,6 +1091,57 @@ class QTableView(QAbstractItemView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _cuteSpanFits(
+      self,
+      row: int,
+      column: int,
+      rowSpan: int,
+      columnSpan: int,
+  ) -> None:
+    """
+    Looks whether a span lies within the rows and columns of the model, as
+    the view shows them from its root index. A span of one cell is left to
+    Qt: it takes away a span that begins there, and adds none.
+
+    Parameters
+    ----------
+
+    row : int
+      The first row of the span.
+
+    column : int
+      The first column of the span.
+
+    rowSpan : int
+      How many rows it covers.
+
+    columnSpan : int
+      How many columns it covers.
+
+    Raises
+    ------
+
+    IndexError
+      The span reaches past the rows or the columns of the model, or the
+      view has no model.
+    """
+    shown = self.model()
+    rows, columns = 0, 0
+    if shown is not None:
+      root = self.rootIndex()
+      rows, columns = shown.rowCount(root), shown.columnCount(root)
+    if row + rowSpan <= rows and column + columnSpan <= columns:
+      return
+    infoSpec = """The model of this '%s' has %d rows and %d columns, and a
+    span of %d rows and %d columns from row %d, column %d reaches past them:
+    Qt would go through each of its cells at every drawing. Set the model,
+    and its rows, before the span."""
+    info = infoSpec % (
+        type(self).__name__, rows, columns, rowSpan, columnSpan, row,
+        column)
+    raise IndexError(' '.join(info.split()))
+
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,8 +5,8 @@ QTextCursor binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost, save
-#  'insertTable', written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'insertTable', written by hand on 2026-12-18, and 'movePosition', written
+#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1089,9 +1089,22 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
       MoveMode.MoveAnchor.
 
     n : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+      How many times; may be left out, as in Qt: it is then 1. For
+      MoveOperation.NoMove more than once is cut to once: Qt takes each
+      step at a time, and every one answers as the first. And in a hidden
+      block with visual navigation, NoMove is made with visual navigation
+      off for the call: Qt would look for a visible block by moving NoMove
+      again, without end.
     """
     #  bool QTextCursor::movePosition(MoveOperation op, MoveMode a1, int n)
+    if op is QTextCursor.MoveOperation.NoMove:
+      n = min(n, 1)
+      if self.visualNavigation() and not self.block().isVisible():
+        self.setVisualNavigation(False)
+        try:
+          return self.movePosition(op, mode, n)
+        finally:
+          self.setVisualNavigation(True)
     return self.uglySide.call(
         'ritual_ZN11QTextCursor12movePositionENS_13MoveOperationENS_8MoveMo'
         'deEi',
