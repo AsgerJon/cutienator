@@ -4,7 +4,9 @@ QXmlAttributes binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
+#  'localName', 'qName', 'uri', 'value', written by hand on 2026-12-18 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -194,8 +196,15 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such attribute, where C++ reads memory that is not its own.
     """
     #  QString QXmlAttributes::localName(int index) const
+    self._placeAt(index, self.count())
     return self.uglySide.call(
         'ritual_ZNK14QXmlAttributes9localNameEi', index,
     )
@@ -218,8 +227,15 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such attribute, where C++ reads memory that is not its own.
     """
     #  QString QXmlAttributes::qName(int index) const
+    self._placeAt(index, self.count())
     return self.uglySide.call('ritual_ZNK14QXmlAttributes5qNameEi', index)
 
   @overload(int)
@@ -240,8 +256,15 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such attribute, where C++ reads memory that is not its own.
     """
     #  QString QXmlAttributes::uri(int index) const
+    self._placeAt(index, self.count())
     return self.uglySide.call('ritual_ZNK14QXmlAttributes3uriEi', index)
 
   @overload(int)
@@ -337,8 +360,15 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such attribute, where C++ reads memory that is not its own.
     """
     #  QString QXmlAttributes::value(int index) const
+    self._placeAt(index, self.count())
     return self.uglySide.call('ritual_ZNK14QXmlAttributes5valueEi', index)
 
   @overload(str)

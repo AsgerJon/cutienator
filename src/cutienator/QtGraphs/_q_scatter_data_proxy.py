@@ -4,7 +4,10 @@ QScatterDataProxy binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qscatterdataproxy.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qscatterdataproxy.h, Qt 6.12.0. Changes made here are lost, save
+#  'addItem', 'addItems', 'resetArray', 'itemAt', 'scaleAt', 'setItem',
+#  'setItems', 'insertItem', 'insertItems', 'removeItems', written by hand on
+#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -233,9 +236,21 @@ class QScatterDataProxy(QAbstractDataProxy):
     QScatterDataItem
       A new cute QScatterDataItem around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such item, where C++ reads memory that is not its own.
     """
     #  const QScatterDataItem &QScatterDataProxy::itemAt(qsizetype index)
     #      const
+    self._cuteSeries('QScatterDataProxy::itemAt')
+    self._placeAt(index, self.itemCount())
     address = self.uglySide.call(
         'ritual_ZNK17QScatterDataProxy6itemAtEx', index,
     )
@@ -260,8 +275,23 @@ class QScatterDataProxy(QAbstractDataProxy):
 
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      'index' is below 0, where C++ reads before its list.
     """
     #  QVector3D QScatterDataProxy::scaleAt(qsizetype index) const
+    self._cuteSeries('QScatterDataProxy::scaleAt')
+    if index < 0:
+      infoSpec = """There is no item %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     address = self.uglySide.call(
         'ritual_ZNK17QScatterDataProxy7scaleAtEx', index,
     )
@@ -289,9 +319,21 @@ class QScatterDataProxy(QAbstractDataProxy):
     item : QScatterDataItem
       Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such item, where C++ writes memory that is not its own.
     """
     #  void QScatterDataProxy::setItem(qsizetype index, QScatterDataItem
     #      item)
+    self._cuteSeries('QScatterDataProxy::setItem')
+    self._placeAt(index, self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy7setItemEx16QScatterDataItem',
         index, self._valueOf(item),
@@ -315,9 +357,22 @@ class QScatterDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The items from 'index' on are fewer than those given, or 'index' is
+      below 0: C++ writes memory that is not its own.
     """
     #  void QScatterDataProxy::setItems(qsizetype index, QScatterDataArray
     #      items)
+    self._cuteSeries('QScatterDataProxy::setItems')
+    self._checkPart(index, len(items), self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy8setItemsEx5QListI16QScatterDataItemE',
         index, self._valueOf(items),
@@ -385,8 +440,16 @@ class QScatterDataProxy(QAbstractDataProxy):
     Calls Qt's 'void QScatterDataProxy::resetArray()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qscatterdataproxy.html#resetArray
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  void QScatterDataProxy::resetArray()
+    self._cuteSeries('QScatterDataProxy::resetArray')
     self.uglySide.call('ritual_ZN17QScatterDataProxy10resetArrayEv')
 
   @overload(QList[QScatterDataItem])
@@ -448,8 +511,16 @@ class QScatterDataProxy(QAbstractDataProxy):
     item : QScatterDataItem
       Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QScatterDataProxy::addItem(QScatterDataItem item)
+    self._cuteSeries('QScatterDataProxy::addItem')
     return self.uglySide.call(
         'ritual_ZN17QScatterDataProxy7addItemE16QScatterDataItem',
         self._valueOf(item),
@@ -470,8 +541,16 @@ class QScatterDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QScatterDataProxy::addItems(QScatterDataArray items)
+    self._cuteSeries('QScatterDataProxy::addItems')
     return self.uglySide.call(
         'ritual_ZN17QScatterDataProxy8addItemsE5QListI16QScatterDataItemE',
         self._valueOf(items),
@@ -494,9 +573,22 @@ class QScatterDataProxy(QAbstractDataProxy):
     item : QScatterDataItem
       Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last item, where C++ moves memory that
+      is not its own.
     """
     #  void QScatterDataProxy::insertItem(qsizetype index, QScatterDataItem
     #      item)
+    self._cuteSeries('QScatterDataProxy::insertItem')
+    self._checkPart(index, 0, self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy10insertItemEx16QScatterDataItem',
         index, self._valueOf(item),
@@ -520,9 +612,22 @@ class QScatterDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last item, where C++ moves memory that
+      is not its own.
     """
     #  void QScatterDataProxy::insertItems(qsizetype index, QScatterDataArray
     #      items)
+    self._cuteSeries('QScatterDataProxy::insertItems')
+    self._checkPart(index, 0, self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy11insertItemsEx5QListI16QScatterDataIt'
         'emE',
@@ -545,9 +650,32 @@ class QScatterDataProxy(QAbstractDataProxy):
 
     removeCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      'index' is below 0, where C++ writes before its list.
+
+    ValueError
+      'removeCount' is below 0, where C++ moves memory that is not its
+      own.
     """
     #  void QScatterDataProxy::removeItems(qsizetype index, qsizetype
     #      removeCount)
+    self._cuteSeries('QScatterDataProxy::removeItems')
+    if index < 0:
+      infoSpec = """There is no item %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
+    if removeCount < 0:
+      infoSpec = """Qt removes no %d items: C++ would move memory that is
+      not its own."""
+      raise ValueError(' '.join((infoSpec % removeCount).split()))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy11removeItemsExx', index, removeCount,
     )

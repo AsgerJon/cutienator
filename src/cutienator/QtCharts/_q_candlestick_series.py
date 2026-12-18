@@ -4,7 +4,9 @@ QCandlestickSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qcandlestickseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qcandlestickseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'insert', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -754,8 +756,16 @@ class QCandlestickSeries(QAbstractSeries):
     set : Optional[QCandlestickSet]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last candlestick, where C++ moves
+      memory that is not its own.
     """
     #  bool QCandlestickSeries::insert(int index, QCandlestickSet *set)
+    self._checkPart(index, 0, self.count())
     return self.uglySide.call(
         'ritual_ZN18QCandlestickSeries6insertEiP15QCandlestickSet',
         index, self._addressOf(set),

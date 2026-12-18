@@ -4,10 +4,10 @@ QSurface3DSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qsurface3dseries.h, Qt 6.12.0. Changes made here are lost,
-#  save 'setShading', written by hand on 2026-12-07, and 'shadingChanged',
-#  written by hand on 2026-12-12, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtGraphs/qsurface3dseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'setShading', written by hand on 2026-12-07, and 'shadingChanged', written
+#  by hand on 2026-12-12, and 'clearRow', written by hand on 2026-12-18, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -832,8 +832,15 @@ class QSurface3DSeries(QAbstract3DSeries):
 
     rowIndex : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, where C++ writes memory that is not its own.
     """
     #  void QSurface3DSeries::clearRow(qsizetype rowIndex)
+    self._placeAt(rowIndex, self.dataArray().size())
     self.uglySide.call('ritual_ZN16QSurface3DSeries8clearRowEx', rowIndex)
 
   def clearArray(self) -> None:

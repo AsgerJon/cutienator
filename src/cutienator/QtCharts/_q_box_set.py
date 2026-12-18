@@ -5,8 +5,9 @@ QBoxSet binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCharts/qboxset.h, Qt 6.12.0. Changes made here are lost, save
-#  '__getitem__', '__iter__', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__getitem__', '__iter__', written by hand on 2026-12-17, and 'setValue',
+#  written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -305,8 +306,18 @@ class QBoxSet(QObject):
 
     value : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ writes before its five values.
     """
     #  void QBoxSet::setValue(const int index, const qreal value)
+    if index < 0:
+      infoSpec = """There is no value %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     self.uglySide.call('ritual_ZN7QBoxSet8setValueEid', index, value)
 
   @overload(QPen)

@@ -5,7 +5,9 @@ QSqlTableModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqltablemodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', written by hand on 2026-12-07 and kept by hand; see
+#  'data', written by hand on 2026-12-07, and 'record', 'primaryValues',
+#  'updateRowInTable', 'deleteRowFromTable', 'removeColumns', 'removeRows',
+#  written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -378,8 +380,16 @@ class QSqlTableModel(QSqlQueryModel):
 
     QSqlRecord
       A new cute QSqlRecord around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'row' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and reads a row that is not there.
     """
     #  QSqlRecord QSqlTableModel::record(int row) const
+    self._oneMoreFits(row, 'QSqlTableModel::record')
     address = self.uglySide.call('ritual_ZNK14QSqlTableModel6recordEi', row)
     from . import QSqlRecord
     return QSqlRecord._cuteOwning(address)
@@ -738,8 +748,16 @@ class QSqlTableModel(QSqlQueryModel):
 
     QSqlRecord
       A new cute QSqlRecord around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'row' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and reads a row that is not there.
     """
     #  QSqlRecord QSqlTableModel::primaryValues(int row) const
+    self._oneMoreFits(row, 'QSqlTableModel::primaryValues')
     address = self.uglySide.call(
         'ritual_ZNK14QSqlTableModel13primaryValuesEi', row,
     )
@@ -1071,6 +1089,8 @@ class QSqlTableModel(QSqlQueryModel):
     """
     #  bool QSqlTableModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
+    if count > 0 and not self._partThere(column, count, self.columnCount()):
+      return False
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -1110,6 +1130,8 @@ class QSqlTableModel(QSqlQueryModel):
     """
     #  bool QSqlTableModel::removeRows(int row, int count, const QModelIndex
     #      &parent)
+    if count > 0 and not self._partThere(row, count, self.rowCount()):
+      return False
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -1374,9 +1396,17 @@ class QSqlTableModel(QSqlQueryModel):
     values : QSqlRecord
       Passed on as a value: Qt reads the C++ QSqlRecord, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'row' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and reads a row that is not there.
     """
     #  bool QSqlTableModel::updateRowInTable(int row, const QSqlRecord
     #      &values)
+    self._oneMoreFits(row, 'QSqlTableModel::updateRowInTable')
     ritual = 'ritual_ZN14QSqlTableModel16updateRowInTableEiRK10QSqlRecord'
     if self.uglySide.isOurs():
       ritual = (
@@ -1419,8 +1449,16 @@ class QSqlTableModel(QSqlQueryModel):
 
     row : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      'row' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and reads a row that is not there.
     """
     #  bool QSqlTableModel::deleteRowFromTable(int row)
+    self._oneMoreFits(row, 'QSqlTableModel::deleteRowFromTable')
     ritual = 'ritual_ZN14QSqlTableModel18deleteRowFromTableEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlTableModel18deleteRowFromTableEi'

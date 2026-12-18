@@ -9,8 +9,9 @@ QXYSeries binding of the Qt C++
 #  '_cutePointsConfigurationHash', 'pointsConfiguration',
 #  'pointsConfigurationChanged', 'setPointsConfiguration', written by hand on
 #  2026-12-07, and 'setPointConfiguration', 'clearPointConfiguration',
-#  'clearPointsConfiguration', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'clearPointsConfiguration', written by hand on 2026-12-17, and 'at',
+#  'replace', 'remove', 'removePoints', written by hand on 2026-12-18, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -341,8 +342,15 @@ class QXYSeries(QAbstractSeries):
 
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ reads memory that is not its own.
     """
     #  const QPointF &QXYSeries::at(int index) const
+    self._placeAt(index, self.count())
     address = self.uglySide.call('ritual_ZNK9QXYSeries2atEi', index)
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1293,8 +1301,15 @@ class QXYSeries(QAbstractSeries):
 
     newY : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ writes memory that is not its own.
     """
     #  void QXYSeries::replace(int index, qreal newX, qreal newY)
+    self._placeAt(index, self.count())
     self.uglySide.call('ritual_ZN9QXYSeries7replaceEidd', index, newX, newY)
 
   @overload(int, QPointF)
@@ -1313,8 +1328,15 @@ class QXYSeries(QAbstractSeries):
     newPoint : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ writes memory that is not its own.
     """
     #  void QXYSeries::replace(int index, const QPointF &newPoint)
+    self._placeAt(index, self.count())
     self.uglySide.call(
         'ritual_ZN9QXYSeries7replaceEiRK7QPointF',
         index, self._valueOf(newPoint),
@@ -1391,8 +1413,15 @@ class QXYSeries(QAbstractSeries):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ reads memory that is not its own.
     """
     #  void QXYSeries::remove(int index)
+    self._placeAt(index, self.count())
     self.uglySide.call('ritual_ZN9QXYSeries6removeEi', index)
 
   @overload(int, int)
@@ -1410,8 +1439,17 @@ class QXYSeries(QAbstractSeries):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The points from 'index' on are fewer than 'count', or 'index' is
+      below 0: C++ moves memory that is not its own.
     """
     #  void QXYSeries::removePoints(int index, int count)
+    if count > 0:
+      self._checkPart(index, count, self.count())
     self.uglySide.call('ritual_ZN9QXYSeries12removePointsEii', index, count)
 
   @overload(int, QPointF)

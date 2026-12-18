@@ -4,7 +4,9 @@ QXYSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qxyseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qxyseries.h, Qt 6.12.0. Changes made here are lost, save 'at',
+#  written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -241,8 +243,15 @@ class QXYSeries(QAbstractSeries):
 
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ reads memory that is not its own.
     """
     #  QPointF QXYSeries::at(qsizetype index) const
+    self._placeAt(index, self.count())
     address = self.uglySide.call('ritual_ZNK9QXYSeries2atEx', index)
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)

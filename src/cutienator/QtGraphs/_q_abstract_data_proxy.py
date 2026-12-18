@@ -4,7 +4,9 @@ QAbstractDataProxy binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qabstractdataproxy.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qabstractdataproxy.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteSeries', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -220,6 +222,32 @@ class QAbstractDataProxy(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _cuteSeries(self, function: str) -> None:
+    """
+    Refuses a function of Qt that reads the series of the proxy where the
+    proxy is in none: Qt keeps the data of a graph of three dimensions in
+    its series, and its proxy reads them through it without a look, and
+    C++ ends the program. Written by hand on 2026-12-18.
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series.
+    """
+    if self.series() is None:
+      infoSpec = """Qt's '%s' reads the series of the proxy, and this %s
+      is in no series: give it to one first, as 'QBar3DSeries(proxy)'
+      or 'series.setDataProxy(proxy)'."""
+      words = infoSpec % (function, type(self).__name__)
+      raise ValueError(' '.join(words.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

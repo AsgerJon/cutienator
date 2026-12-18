@@ -4,7 +4,10 @@ QQuick3DInstancing binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick3D/qquick3dinstancing.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick3D/qquick3dinstancing.h, Qt 6.12.0. Changes made here are lost,
+#  save 'instancePosition', 'instanceScale', 'instanceRotation',
+#  'instanceColor', 'instanceCustomData', written by hand on 2026-12-18 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1089,8 +1092,18 @@ class QQuick3DInstancing(QQuick3DObject):
 
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ reads before its table of instances.
     """
     #  QVector3D QQuick3DInstancing::instancePosition(int index)
+    if index < 0:
+      infoSpec = """There is no instance %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     address = self.uglySide.call(
         'ritual_ZN18QQuick3DInstancing16instancePositionEi', index,
     )
@@ -1116,8 +1129,18 @@ class QQuick3DInstancing(QQuick3DObject):
 
     QVector3D
       A new cute QVector3D around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ reads before its table of instances.
     """
     #  QVector3D QQuick3DInstancing::instanceScale(int index)
+    if index < 0:
+      infoSpec = """There is no instance %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     address = self.uglySide.call(
         'ritual_ZN18QQuick3DInstancing13instanceScaleEi', index,
     )
@@ -1143,8 +1166,18 @@ class QQuick3DInstancing(QQuick3DObject):
 
     QQuaternion
       A new cute QQuaternion around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ reads before its table of instances.
     """
     #  QQuaternion QQuick3DInstancing::instanceRotation(int index)
+    if index < 0:
+      infoSpec = """There is no instance %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     address = self.uglySide.call(
         'ritual_ZN18QQuick3DInstancing16instanceRotationEi', index,
     )
@@ -1170,8 +1203,18 @@ class QQuick3DInstancing(QQuick3DObject):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ reads before its table of instances.
     """
     #  QColor QQuick3DInstancing::instanceColor(int index)
+    if index < 0:
+      infoSpec = """There is no instance %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     address = self.uglySide.call(
         'ritual_ZN18QQuick3DInstancing13instanceColorEi', index,
     )
@@ -1197,8 +1240,18 @@ class QQuick3DInstancing(QQuick3DObject):
 
     QVector4D
       A new cute QVector4D around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ reads before its table of instances.
     """
     #  QVector4D QQuick3DInstancing::instanceCustomData(int index)
+    if index < 0:
+      infoSpec = """There is no instance %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
     address = self.uglySide.call(
         'ritual_ZN18QQuick3DInstancing18instanceCustomDataEi', index,
     )

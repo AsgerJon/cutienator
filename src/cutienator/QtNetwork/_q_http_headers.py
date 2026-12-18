@@ -7,7 +7,9 @@ QHttpHeaders binding of the Qt C++
 #  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
 #  '_takeDateTimeValues', '_takeIntValues', 'dateTimeValues',
 #  'fromListOfPairs', 'intValues', 'toListOfPairs', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-06, and 'valueAt', 'nameAt', 'intValueAt', 'dateTimeValueAt',
+#  'replace', 'removeAt', 'insert', 'reserve', written by hand on 2026-12-18,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -630,8 +632,15 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     QByteArrayView
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ reads memory that is not its own.
     """
     #  QByteArrayView QHttpHeaders::valueAt(qsizetype i) const
+    self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK12QHttpHeaders7valueAtEx', i)
     from ..QtCore import QByteArrayView
     return QByteArrayView._cuteOwning(address)
@@ -654,8 +663,15 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     QLatin1String
       A new cute QLatin1String around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ reads memory that is not its own.
     """
     #  QLatin1StringView QHttpHeaders::nameAt(qsizetype i) const
+    self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK12QHttpHeaders6nameAtEx', i)
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
@@ -795,8 +811,15 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     Optional[int]
       What Qt gave back. None where Qt gave back none.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ reads memory that is not its own.
     """
     #  std::optional<qint64> QHttpHeaders::intValueAt(qsizetype i) const
+    self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK12QHttpHeaders10intValueAtEx', i)
     if address is None:
       return None
@@ -886,9 +909,16 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     Optional[QDateTime]
       A new cute QDateTime around the copy Qt gave back. Python owns it. None
       where Qt gave back none.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ reads memory that is not its own.
     """
     #  std::optional<QDateTime> QHttpHeaders::dateTimeValueAt(qsizetype i)
     #      const
+    self._placeAt(i, self.size())
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders15dateTimeValueAtEx', i,
     )
@@ -1283,9 +1313,17 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     value : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last header, where C++ moves memory
+      that is not its own.
     """
     #  bool QHttpHeaders::insert(qsizetype i, QAnyStringView name,
     #      QAnyStringView value)
+    self._checkPart(i, 0, self.size())
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders6insertEx14QAnyStringViewS0_',
         i, name, value,
@@ -1310,9 +1348,17 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     value : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last header, where C++ moves memory
+      that is not its own.
     """
     #  bool QHttpHeaders::insert(qsizetype i, WellKnownHeader name,
     #      QAnyStringView value)
+    self._checkPart(i, 0, self.size())
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders6insertExNS_15WellKnownHeaderE14QAnyStringV'
         'iew',
@@ -1338,9 +1384,16 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     newValue : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ writes memory that is not its own.
     """
     #  bool QHttpHeaders::replace(qsizetype i, QAnyStringView name,
     #      QAnyStringView newValue)
+    self._placeAt(i, self.size())
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders7replaceEx14QAnyStringViewS0_',
         i, name, newValue,
@@ -1365,9 +1418,16 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     newValue : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ writes memory that is not its own.
     """
     #  bool QHttpHeaders::replace(qsizetype i, WellKnownHeader name,
     #      QAnyStringView newValue)
+    self._placeAt(i, self.size())
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders7replaceExNS_15WellKnownHeaderE14QAnyString'
         'View',
@@ -1481,8 +1541,15 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such header, where C++ reads memory that is not its own.
     """
     #  void QHttpHeaders::removeAt(qsizetype i)
+    self._placeAt(i, self.size())
     self.uglySide.call('ritual_ZN12QHttpHeaders8removeAtEx', i)
 
   @overload(int)
@@ -1497,8 +1564,16 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QHttpHeaders::reserve(qsizetype size)
+    self._roomFor(size, 64, 'QHttpHeaders::reserve')
     self.uglySide.call('ritual_ZN12QHttpHeaders7reserveEx', size)
 
   @overload(str)

@@ -147,7 +147,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 03:51 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 06:09 on
+2026-12-18
+P184 found and struck, places, counts and bases of the other packages Qt
+reads without a look; at about 03:51 on
 2026-12-18
 P183 found and struck, places and counts of QtWidgets Qt reads without a
 look; at about 02:34 on
@@ -1161,6 +1164,67 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P184. Found and struck 2026-12-18, by hand, older: functions of the
+  packages beside QtCore, QtGui and QtWidgets that take a number Qt reads as
+  a place, a count or a base without a look, the table of P181 run on the
+  1404 such functions, those of the 47 packages his PC has first: 822. Of
+  them 336 are 'tr', whose number picks a plural and is no place (tried with
+  0, -1 and the largest int and its like below on classes of six packages:
+  Qt's text, as written). Of the other 486, 450 tried, the other 36 being
+  classes that reach outside the program (a reply of the network, Bluetooth,
+  speech, printers, sound, a bus of D-Bus), those of Qt WebEngine, and those
+  of QtPdf; 356 reached. Of 3336 calls, 68 functions ended the program, 172
+  times by a crash, 11 by an abort and 14 times by running past 5 seconds.
+  The narrowing of P181 had kept a number only by a name of its list:
+  'rowIndex', 'columnIndex', 'gridLine', 'indexFrom', 'base' and more it left
+  out: 241 functions more, and of 1344 calls 23 of them ended the program.
+  P181 had not tried a base either: of the 40 readers of a whole number of
+  QtCore ('QString.toUInt' and its like on QByteArray, QByteArrayView,
+  QLatin1String and QStringView), the 20 unsigned ended the program with a
+  base of -1, and 'QString("11").toInt(37)' with 37;
+  'QTextStream.setIntegerBase(1)' ended it at the next number written. The
+  same names left out in QtCore, QtGui and QtWidgets, 102 functions, 690
+  calls: 'QLineEdit.cursorForward(mark, 2 ** 31 - 1)' and 'cursorBackward'
+  ran past 5 seconds, Qt taking each step at a time past the end of the text;
+  the steps are cut to one past the text now, where each beyond it lands as
+  the last did. The 35 signals of QtWidgets that take a place, emitted with
+  far numbers 276 times, ended nothing. Drawing the chart after 553 calls of
+  QtCharts (setters of counts and selections, mappers and signals, with far
+  numbers) found nothing more. Reading Qt's source found writes before a list
+  that end nothing at once: 'QBarSet.insert(-1, value)' of QtCharts,
+  'QXYSeries.replace(-1, point)', 'QBoxSet.setValue(-1, value)',
+  'setVertexData(-1, data)' of a QQuick3DGeometry and its two like, the
+  instances of a QQuick3DInstancing read below 0; and 'QSqlQuery.seek(2 ** 31
+  - 1)' answered True for a row that is not there. Now: a place there is none
+  at, read, written or put at, IndexError (the series, sets, axes and mappers
+  of QtCharts and QtGraphs, the rows and items of the data proxies of three
+  dimensions, the headers of QHttpHeaders, the attributes of QXmlAttributes
+  and of a QQuick3DGeometry, the holes of a QGeoPolygon, the records of a
+  QNdefFilter, 'QDesignerWidgetDataBaseInterface.item', the fields of a
+  QSqlRecord, the bound values of QtSql below 0, a step of an iterator of a
+  QDomNodeList further than the list is long, which Qt took one step at a
+  time); a row of the largest int in QtSql, OverflowError; a place grown to
+  past room, MemoryError; a data proxy of QtGraphs in no series, ValueError
+  ('QBarDataProxy().addRow(row)' ended the program: Qt keeps the data in the
+  series and reads it through an empty pointer); a RenderState Python made,
+  which stands for no frame, ValueError; 'QSslSocket.skipData' of a socket
+  never opened, ValueError; a base other than 0 and 2 to 36, ValueError;
+  'removeRows' and 'removeColumns' of the models of QtSql, False for a part
+  past the end ('QSqlQueryModel.removeColumns' answered True there: Qt looks
+  only at the first column, tells the views of columns that are not there and
+  shifts its offsets by the whole count); counts Qt cuts itself, cut the same
+  way in Python without Qt's overflow ('QBarSet.remove' of QtCharts, the
+  steps of the cursor of a QLineEdit). After: none of these functions ends
+  the program, and the tables found none in their calls. Not tried: QtPdf and
+  QtPdfWidgets (Chromium's start reserves more address space than the cap of
+  3 GB allows, and auto mode refused a larger cap; Qt's source of them is not
+  on his PC), Qt WebEngine, the 582 functions of the packages his PC has not
+  (Qt3D, QtDataVisualization, QtWaylandCompositor, QtRemoteObjects, QtSensors
+  and the like: only on gcheap, on his word). Not reached: the functions a
+  program writes itself (the interfaces of QtDesigner, the instancing of
+  QtQuick3D, a QQuickRhiItem), and classes of QtVirtualKeyboard, which only
+  its plugin makes. 'readData' and its like, taking memory and a length, go
+  with P180.
 - P183. Found and struck 2026-12-18, by hand, older: functions of QtWidgets
   that take a number Qt reads as a place or a count without a look, the table
   of P181 run on the 586 of them: 576 tried, the other 10 being 4 classes
@@ -1200,7 +1264,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   After: none of the 57 ends the program; the table found none in its 5394
   calls. Not cured, as Qt's own long run: 'QTableView.setSpan' of a span far
   past the model ran past 100 seconds when the table was drawn. 1404 such
-  functions of the other packages are not tried yet.
+  functions of the other packages were not tried then; those of the
+  packages his PC has are P184.
 - P181. Found and struck 2026-12-18, by hand, older: functions of QtCore and
   QtGui that take a number Qt reads as a place or a count without a look. A
   table tried each function of the 1027 whose number is named as a place or a
@@ -2745,6 +2810,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 06:09: P184, by hand: 'CuteMixin' has '_oneMoreFits' and
+  '_readBaseOf', QAbstractDataProxy of QtGraphs '_cuteSeries',
+  QSGMaterialShader::RenderState '_cuteFramed' and
+  QDomNodeList::const_iterator '_cuteSteps'; 186 checks in 44 class files of
+  13 packages. No ritual file changed. One new test file, 14 tests, of which
+  13 fail on the code before. The whole suite: 272 of 272 test files pass (55
+  of them skip something), in 14m50s; the five example checks exit 0.
 - 2026-12-18, 03:51: P183, by hand: 'CuteMixin' has '_growTo', and
   QGraphicsGridLayout '_cuteGridFor'; 58 checks in 11 class files of
   QtWidgets. No ritual file changed. One new test file, 16 tests, of which 14

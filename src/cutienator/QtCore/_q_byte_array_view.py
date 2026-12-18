@@ -14,7 +14,9 @@ QByteArrayView binding of the Qt C++
 #  '__len__', '__iter__', '__reversed__', written by hand on 2026-12-17, and
 #  'front', 'back', 'first', 'last', 'sliced', 'slice', 'chopped', 'chop',
 #  'truncate', '__getitem__', 'left', 'right', 'mid', 'trimmed', written by
-#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt',
+#  'toLong', 'toULong', 'toLongLong', 'toULongLong', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -644,8 +646,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  short QByteArrayView::toShort(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toShort')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView7toShortEPbi', ctypes.addressof(ok), base,
@@ -671,8 +681,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  ushort QByteArrayView::toUShort(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toUShort')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView8toUShortEPbi',
@@ -699,8 +717,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  int QByteArrayView::toInt(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toInt')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView5toIntEPbi', ctypes.addressof(ok), base,
@@ -726,8 +752,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  uint QByteArrayView::toUInt(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toUInt')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView6toUIntEPbi', ctypes.addressof(ok), base,
@@ -753,8 +787,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  long QByteArrayView::toLong(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toLong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView6toLongEPbi', ctypes.addressof(ok), base,
@@ -780,8 +822,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  ulong QByteArrayView::toULong(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toULong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView7toULongEPbi', ctypes.addressof(ok), base,
@@ -808,8 +858,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  qlonglong QByteArrayView::toLongLong(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toLongLong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView10toLongLongEPbi',
@@ -837,8 +895,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  qulonglong QByteArrayView::toULongLong(bool *ok, int base) const
+    self._readBaseOf(base, 'QByteArrayView::toULongLong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK14QByteArrayView11toULongLongEPbi',

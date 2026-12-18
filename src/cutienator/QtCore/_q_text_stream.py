@@ -9,8 +9,8 @@ QTextStream binding of the Qt C++
 #  2026-12-15 and 2026-12-16), and 'setString', written by hand on
 #  2026-12-15, and '__rshift__' and '_runInside', written by hand on
 #  2026-12-16 (the first again on 2026-12-17), and 'setDevice', '__init__',
-#  written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-15, and 'setIntegerBase', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -689,8 +689,16 @@ class QTextStream(QIODeviceBase):
 
     base : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's writing of the next
+      number ends the program.
     """
     #  void QTextStream::setIntegerBase(int base)
+    self._readBaseOf(base, 'QTextStream::setIntegerBase')
     self.uglySide.call('ritual_ZN11QTextStream14setIntegerBaseEi', base)
 
   @overload(RealNumberNotation)

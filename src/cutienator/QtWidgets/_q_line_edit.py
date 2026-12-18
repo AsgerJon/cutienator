@@ -4,7 +4,9 @@ QLineEdit binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlineedit.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlineedit.h, Qt 6.12.0. Changes made here are lost, save
+#  'cursorForward', 'cursorBackward', written by hand on 2026-12-18 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1154,9 +1156,13 @@ class QLineEdit(QWidget):
       Passed on as it is.
 
     steps : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+      How many; may be left out, as in Qt: it is then 1. Steps further
+      than one past the text are cut to that: Qt takes each step at a time,
+      and every one beyond the text lands where the last did.
     """
     #  void QLineEdit::cursorForward(bool mark, int steps)
+    limit = len(self.text()) + len(self.displayText()) + 1
+    steps = max(-limit, min(steps, limit))
     self.uglySide.call('ritual_ZN9QLineEdit13cursorForwardEbi', mark, steps)
 
   @overload(bool)
@@ -1174,9 +1180,13 @@ class QLineEdit(QWidget):
       Passed on as it is.
 
     steps : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+      How many; may be left out, as in Qt: it is then 1. Steps further
+      than one past the text are cut to that: Qt takes each step at a time,
+      and every one beyond the text lands where the last did.
     """
     #  void QLineEdit::cursorBackward(bool mark, int steps)
+    limit = len(self.text()) + len(self.displayText()) + 1
+    steps = max(-limit, min(steps, limit))
     self.uglySide.call('ritual_ZN9QLineEdit14cursorBackwardEbi', mark, steps)
 
   @overload(bool)

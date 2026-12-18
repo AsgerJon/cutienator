@@ -10,7 +10,10 @@ QDomNodeList binding of the Qt C++
 #  messages of 'crbegin', 'crend', 'rbegin' and 'rend' written anew by hand
 #  on 2026-12-12; 'begin', 'cbegin', 'cend', 'constBegin', 'constEnd' and
 #  'end' again on 2026-12-13), and 'const_iterator', written by hand on
-#  2026-12-13, and '__len__', written by hand on 2026-12-17, and kept by
+#  2026-12-13, and '__len__', written by hand on 2026-12-17, and
+#  'const_iterator.__getitem__', 'const_iterator.__add__',
+#  'const_iterator.__iadd__', 'const_iterator.__isub__',
+#  'const_iterator._cuteSteps', written by hand on 2026-12-18, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -140,8 +143,11 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     - Qt's iterator steps one node at a time, so it has no 'it - other'
       and no 'it < other': Qt writes neither. 'x.size()' is the count.
     - As in C++, the iterator reads the QDomNodeList it came from, and the
-      nodes of the document by their place: no step past the last node or
-      before the first is checked. One step on from where 'end' stands is
+      nodes of the document by their place: a step past the last node or
+      before the first is not checked, but one further than the list is
+      long is refused, with IndexError (Qt takes the steps one at a time,
+      and such a step lands outside the list from wherever the iterator
+      stands). One step on from where 'end' stands is
       the first node again; one step back from the first is no node at
       all, where 'it[0]' gives a QDomNode whose 'isNull()' is True. A node
       taken out of the document while an iterator stands at it leaves the
@@ -196,7 +202,8 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       const', by a ritual written by hand: the node 'n' steps on from where
       the iterator stands, back with 'n' below 0, as C++'s
       '*std::next(it, n)'; 'it[0]' is the one it stands at, C++'s '*it'. As
-      in C++, no step past the nodes of the QDomNodeList is checked.
+      in C++, a step past the nodes of the QDomNodeList is not checked, but
+      for one further than the list is long.
 
       Parameters
       ----------
@@ -210,8 +217,16 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       QDomNode
         A new cute QDomNode around the copy Qt gave back. Python owns it.
         Where the iterator stands at no node, its 'isNull()' is True.
+
+      Raises
+      ------
+
+      IndexError
+        The iterator would stand more steps away than the list has nodes,
+        past its first or its last.
       """
       #  reference const_iterator::operator*() const
+      self._cuteSteps(n)
       address = self.uglySide.call(
           'ritual_cute_dom_node_list_iterator_at', n,
       )
@@ -297,9 +312,17 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
       QDomNodeList.const_iterator
         A new cute QDomNodeList::const_iterator around the one the ritual
         made. Python owns it.
+
+      Raises
+      ------
+
+      IndexError
+        The iterator would stand more steps away than the list has nodes,
+        past its first or its last.
       """
       #  std::next(it, n), on const_iterator &const_iterator::operator++()
       #      and operator--()
+      self._cuteSteps(n)
       address = self.uglySide.call(
           'ritual_cute_dom_node_list_iterator_plus', n,
       )
@@ -364,9 +387,17 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
 
       n : int
         Passed on as it is.
+
+      Raises
+      ------
+
+      IndexError
+        The iterator would stand more steps away than the list has nodes,
+        past its first or its last.
       """
       #  std::advance(it, n), on const_iterator
       #      &const_iterator::operator++() and operator--()
+      self._cuteSteps(n)
       self.uglySide.call(
           'ritual_cute_dom_node_list_iterator_step', n,
       )
@@ -392,9 +423,17 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
 
       n : int
         Passed on as its negative.
+
+      Raises
+      ------
+
+      IndexError
+        The iterator would stand more steps away than the list has nodes,
+        past its first or its last.
       """
       #  std::advance(it, -n), on const_iterator
       #      &const_iterator::operator--() and operator++()
+      self._cuteSteps(n)
       self.uglySide.call(
           'ritual_cute_dom_node_list_iterator_step', -n,
       )
@@ -464,6 +503,34 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def _cuteSteps(self, n: int) -> None:
+      """
+      Refuses a step further than the QDomNodeList the iterator holds is
+      long: from wherever it stands, such a step lands past the first node
+      or the last, and Qt steps one node at a time, 'n' times. Written by
+      hand on 2026-12-18.
+
+      Parameters
+      ----------
+
+      n : int
+        The steps, back with 'n' below 0.
+
+      Raises
+      ------
+
+      IndexError
+        The steps are more than the list has nodes.
+      """
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QDomNodeList):
+          if abs(n) > owner.size():
+            infoSpec = """There is no node %d steps away: the list has %d
+            nodes."""
+            words = infoSpec % (n, owner.size())
+            raise IndexError(' '.join(words.split()))
+          return
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #

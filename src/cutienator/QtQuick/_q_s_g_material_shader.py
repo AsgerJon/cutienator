@@ -6,7 +6,15 @@ QSGMaterialShader binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost, save
 #  'RenderState.rhi', 'RenderState.resourceUpdateBatch', 'setShader', written
-#  by hand on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-14, and 'RenderState.opacity',
+#  'RenderState.combinedMatrix', 'RenderState.modelViewMatrix',
+#  'RenderState.projectionMatrix', 'RenderState.projectionMatrixCount',
+#  'RenderState.viewportRect', 'RenderState.deviceRect',
+#  'RenderState.determinant', 'RenderState.devicePixelRatio',
+#  'RenderState.uniformData', 'RenderState.rhi',
+#  'RenderState.resourceUpdateBatch', 'RenderState.__init__',
+#  'RenderState._cuteFramed', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -928,8 +936,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#opacity
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  float QSGMaterialShader::RenderState::opacity() const
+      self._cuteFramed('QSGMaterialShader::RenderState::opacity')
       return self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState7opacityEv',
       )
@@ -948,8 +964,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QMatrix4x4
         A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QMatrix4x4 QSGMaterialShader::RenderState::combinedMatrix() const
+      self._cuteFramed('QSGMaterialShader::RenderState::combinedMatrix')
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState14combinedMatrixEv',
       )
@@ -976,9 +1000,21 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QMatrix4x4
         A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
+
+      IndexError
+        There is no such view, where C++ reads memory that is not its own.
       """
       #  QMatrix4x4 QSGMaterialShader::RenderState::combinedMatrix(qsizetype
       #      index) const
+      self._cuteFramed('QSGMaterialShader::RenderState::combinedMatrix')
+      self._placeAt(index, self.projectionMatrixCount())
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState14combinedMatrixEx',
           index,
@@ -999,8 +1035,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QMatrix4x4
         A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QMatrix4x4 QSGMaterialShader::RenderState::modelViewMatrix() const
+      self._cuteFramed('QSGMaterialShader::RenderState::modelViewMatrix')
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState15modelViewMatrixEv',
       )
@@ -1021,8 +1065,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QMatrix4x4
         A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QMatrix4x4 QSGMaterialShader::RenderState::projectionMatrix() const
+      self._cuteFramed('QSGMaterialShader::RenderState::projectionMatrix')
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState16projectionMatrixEv',
       )
@@ -1050,10 +1102,22 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QMatrix4x4
         A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
+
+      IndexError
+        There is no such view, where C++ reads memory that is not its own.
       """
       #  QMatrix4x4
       #      QSGMaterialShader::RenderState::projectionMatrix(qsizetype
       #      index) const
+      self._cuteFramed('QSGMaterialShader::RenderState::projectionMatrix')
+      self._placeAt(index, self.projectionMatrixCount())
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState16projectionMatrixEx',
           index,
@@ -1068,9 +1132,17 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  qsizetype QSGMaterialShader::RenderState::projectionMatrixCount()
       #      const
+      self._cuteFramed('QSGMaterialShader::RenderState::projectionMatrixCount')
       return self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState21projectionMatrixCoun'
           'tEv',
@@ -1089,8 +1161,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QRect
         A new cute QRect around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QRect QSGMaterialShader::RenderState::viewportRect() const
+      self._cuteFramed('QSGMaterialShader::RenderState::viewportRect')
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState12viewportRectEv',
       )
@@ -1109,8 +1189,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       QRect
         A new cute QRect around the copy Qt gave back. Python owns it.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QRect QSGMaterialShader::RenderState::deviceRect() const
+      self._cuteFramed('QSGMaterialShader::RenderState::deviceRect')
       address = self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState10deviceRectEv',
       )
@@ -1123,8 +1211,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#determinant
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  float QSGMaterialShader::RenderState::determinant() const
+      self._cuteFramed('QSGMaterialShader::RenderState::determinant')
       return self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState11determinantEv',
       )
@@ -1136,8 +1232,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
 
       Qt's own words:
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  float QSGMaterialShader::RenderState::devicePixelRatio() const
+      self._cuteFramed('QSGMaterialShader::RenderState::devicePixelRatio')
       return self.uglySide.call(
           'ritual_ZNK17QSGMaterialShader11RenderState16devicePixelRatioEv',
       )
@@ -1181,6 +1285,7 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#RenderState
       """
       #  QSGMaterialShader::RenderState::RenderState()
+      self.__no_frame__ = True
       self._noteCreation(
           QSGMaterialShader.RenderState, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1Ev',
@@ -1205,6 +1310,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       """
       #  QSGMaterialShader::RenderState::RenderState(const
       #      QSGMaterialShader::RenderState &other)
+      if vars(other).get('__no_frame__', False):
+        self.__no_frame__ = True
       self._noteCreation(
           QSGMaterialShader.RenderState, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_',
@@ -1215,6 +1322,32 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def _cuteFramed(self, function: str) -> None:
+      """
+      Refuses a function of Qt that reads the renderer of a frame, on a
+      RenderState Python made: Qt hands its own to 'updateUniformData' and
+      its like during a frame, and one made otherwise stands for none, so
+      Qt's functions read what is not there. Written by hand on
+      2026-12-18.
+
+      Parameters
+      ----------
+
+      function : str
+        The function of Qt, for the words of the error.
+
+      Raises
+      ------
+
+      ValueError
+        Python made this RenderState, or copied it from one it made.
+      """
+      if vars(self).get('__no_frame__', False):
+        infoSpec = """Qt's '%s' reads the renderer of a frame, and this
+        RenderState was made by Python, standing for none: use the one Qt
+        hands to 'updateUniformData'."""
+        raise ValueError(' '.join((infoSpec % function).split()))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1245,8 +1378,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       Optional[QByteArray]
         The cute object standing for what Qt gave back. None when Qt gave
         back no object.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QByteArray *QSGMaterialShader::RenderState::uniformData()
+      self._cuteFramed('QSGMaterialShader::RenderState::uniformData')
       address = self.uglySide.call(
           'ritual_ZN17QSGMaterialShader11RenderState11uniformDataEv',
       )
@@ -1269,8 +1410,16 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         The cute QRhi standing for the rendering layer the scene graph
         draws with. Qt owns it. Only a RenderState Qt hands to a function
         of a QSGMaterialShader while it draws has one.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QRhi *QSGMaterialShader::RenderState::rhi()
+      self._cuteFramed('QSGMaterialShader::RenderState::rhi')
       address = self.uglySide.call('ritual_cute_sg_render_state_rhi')
       from ..QtGui import QRhi
       return QRhi._cuteAt(address)
@@ -1293,9 +1442,17 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         graph gathers its uploads and copies in, as those of a texture in
         'updateSampledImage'. Qt owns it. Only a RenderState Qt hands to a
         function of a QSGMaterialShader while it draws has one.
+
+      Raises
+      ------
+
+      ValueError
+        The RenderState was made by Python and stands for no frame: Qt reads
+        the renderer of a frame, and C++ ends the program.
       """
       #  QRhiResourceUpdateBatch
       #      *QSGMaterialShader::RenderState::resourceUpdateBatch()
+      self._cuteFramed('QSGMaterialShader::RenderState::resourceUpdateBatch')
       address = self.uglySide.call(
           'ritual_cute_sg_render_state_resource_update_batch')
       from ..QtGui import QRhiResourceUpdateBatch

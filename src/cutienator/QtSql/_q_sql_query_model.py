@@ -6,7 +6,8 @@ QSqlQueryModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqlquerymodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'data', written by hand on 2026-12-07, and 'query', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'record', 'insertColumns', 'removeColumns', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -286,8 +287,16 @@ class QSqlQueryModel(QAbstractTableModel):
 
     QSqlRecord
       A new cute QSqlRecord around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'row' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and reads a row that is not there.
     """
     #  QSqlRecord QSqlQueryModel::record(int row) const
+    self._oneMoreFits(row, 'QSqlQueryModel::record')
     address = self.uglySide.call('ritual_ZNK14QSqlQueryModel6recordEi', row)
     from . import QSqlRecord
     return QSqlRecord._cuteOwning(address)
@@ -761,9 +770,22 @@ class QSqlQueryModel(QAbstractTableModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      The columns would be more than an int counts.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  bool QSqlQueryModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
+    if count > 0:
+      self._growTo(self.record().count() + count - 1, 64,
+                   'QSqlQueryModel::insertColumns')
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -803,6 +825,8 @@ class QSqlQueryModel(QAbstractTableModel):
     """
     #  bool QSqlQueryModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
+    if count > 0 and not self._partThere(column, count, self.columnCount()):
+      return False
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()

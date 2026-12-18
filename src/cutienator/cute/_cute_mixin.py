@@ -589,6 +589,42 @@ class CuteMixin(BaseObject):
     raise ValueError(' '.join((infoSpec % (function, base)).split()))
 
   @staticmethod
+  def _readBaseOf(base: int, function: str) -> int:
+    """
+    Gives a base a function of Qt reads a whole number in, where it is 0
+    (the base the text itself says, as C does) or one from 2 to 36, as Qt
+    asks: Qt's functions do not look, and with another its reading of the
+    digits ends the program. Written by hand on 2026-12-18 (the ledger's
+    P184).
+
+    Parameters
+    ----------
+
+    base : int
+      The base.
+
+    function : str
+      The function of Qt, as 'QString::toInt', for the words of the error.
+
+    Returns
+    -------
+
+    int
+      The base, as it was given.
+
+    Raises
+    ------
+
+    ValueError
+      The base is not 0 and not one from 2 to 36.
+    """
+    if base == 0 or 2 <= base <= 36:
+      return base
+    infoSpec = """Qt's '%s' reads digits in a base of 2 to 36, or in the
+    base the text says with 0, not in %d."""
+    raise ValueError(' '.join((infoSpec % (function, base)).split()))
+
+  @staticmethod
   def _growTo(place: int, each: int, function: str) -> int:
     """
     Gives a place a function of Qt makes its lists grow to, where there may
@@ -638,6 +674,35 @@ class CuteMixin(BaseObject):
       cannot hold one more."""
       raise OverflowError(' '.join((infoSpec % (function, place)).split()))
     CuteMixin._roomFor(place + 1, each, function)
+    return place
+
+  @staticmethod
+  def _oneMoreFits(place: int, function: str) -> int:
+    """
+    Gives a place, a row as a rule, where Qt can count one more past it in
+    an int: at the largest int that overflows, and Qt goes on as if it had
+    gone there, reading what is not there. Written by hand on 2026-12-18
+    (the ledger's P184).
+
+    Parameters
+    ----------
+
+    place : int
+      The place.
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    OverflowError
+      The place is the largest an int holds, or past it.
+    """
+    if place >= 2 ** 31 - 1:
+      infoSpec = """Qt's '%s' counts one more past %d in an int, which
+      overflows: it would read what is not there."""
+      raise OverflowError(' '.join((infoSpec % (function, place)).split()))
     return place
 
   def _callFilled(self, owner: type, name: str, *args) -> Any:

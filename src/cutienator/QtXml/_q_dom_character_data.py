@@ -4,7 +4,8 @@ QDomCharacterData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'insertData', written by hand on
+#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -306,9 +307,19 @@ class QDomCharacterData(QDomNode):
 
     arg : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for the text Qt pads with blanks up to
+      'offset': C++ would end the program.
     """
     #  void QDomCharacterData::insertData(unsigned long offset, const QString
     #      &arg)
+    if offset > self.length():
+      self._roomFor(
+          offset + len(arg), 2, 'QDomCharacterData::insertData')
     self.uglySide.call(
         'ritual_ZN17QDomCharacterData10insertDataEmRK7QString', offset, arg,
     )

@@ -4,7 +4,9 @@ QBarCategoryAxis binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qbarcategoryaxis.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qbarcategoryaxis.h, Qt 6.12.0. Changes made here are lost, save
+#  'at', 'insert', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -229,8 +231,15 @@ class QBarCategoryAxis(QAbstractAxis):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such category, where C++ reads memory that is not its own.
     """
     #  QString QBarCategoryAxis::at(qsizetype index) const
+    self._placeAt(index, self.count())
     return self.uglySide.call('ritual_ZNK16QBarCategoryAxis2atEx', index)
 
   def count(self) -> int:
@@ -546,9 +555,17 @@ class QBarCategoryAxis(QAbstractAxis):
 
     category : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last category, where C++ moves memory
+      that is not its own.
     """
     #  void QBarCategoryAxis::insert(qsizetype index, const QString
     #      &category)
+    self._checkPart(index, 0, self.count())
     self.uglySide.call(
         'ritual_ZN16QBarCategoryAxis6insertExRK7QString', index, category,
     )

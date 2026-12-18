@@ -5,7 +5,8 @@ QGeoPolygon binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qgeopolygon.h, Qt 6.12.0. Changes made here are lost, save
-#  '__rlshift__', written by hand on 2026-12-17 and kept by hand; see
+#  '__rlshift__', written by hand on 2026-12-17, and 'length', 'hole',
+#  'holePath', written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -154,8 +155,15 @@ class QGeoPolygon(QGeoShape):
 
     QList[QVariant]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such hole, where C++ reads memory that is not its own.
     """
     #  const QVariantList QGeoPolygon::hole(qsizetype index) const
+    self._placeAt(index, self.holesCount())
     address = self.uglySide.call('ritual_ZNK11QGeoPolygon4holeEx', index)
     from ..QtCore import QVariant
     return QList[QVariant]._cuteOwning(address)
@@ -179,9 +187,16 @@ class QGeoPolygon(QGeoShape):
 
     QList[QGeoCoordinate]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such hole, where C++ reads memory that is not its own.
     """
     #  const QList<QGeoCoordinate> QGeoPolygon::holePath(qsizetype index)
     #      const
+    self._placeAt(index, self.holesCount())
     address = self.uglySide.call('ritual_ZNK11QGeoPolygon8holePathEx', index)
     from . import QGeoCoordinate
     return QList[QGeoCoordinate]._cuteOwning(address)
@@ -248,9 +263,19 @@ class QGeoPolygon(QGeoShape):
 
     indexTo : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Raises
+    ------
+
+    IndexError
+      'indexFrom' is below 0, where C++ reads before its path.
     """
     #  double QGeoPolygon::length(qsizetype indexFrom, qsizetype indexTo)
     #      const
+    if indexFrom < 0:
+      infoSpec = """There is no point %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % indexFrom).split()))
     return self.uglySide.call(
         'ritual_ZNK11QGeoPolygon6lengthExx', indexFrom, indexTo,
     )

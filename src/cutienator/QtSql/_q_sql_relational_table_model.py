@@ -4,7 +4,9 @@ QSqlRelationalTableModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqlrelationaltablemodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqlrelationaltablemodel.h, Qt 6.12.0. Changes made here are lost,
+#  save 'updateRowInTable', 'setRelation', 'removeColumns', written by hand
+#  on 2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -432,9 +434,22 @@ class QSqlRelationalTableModel(QSqlTableModel):
     relation : QSqlRelation
       Passed on as a value: Qt reads the C++ QSqlRelation, which stays
       Python's own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many relations: C++ would end the
+      program.
     """
     #  void QSqlRelationalTableModel::setRelation(int column, const
     #      QSqlRelation &relation)
+    if column >= 0:
+      self._growTo(column, 16, 'QSqlRelationalTableModel::setRelation')
     ritual = (
         'ritual_ZN24QSqlRelationalTableModel11setRelationEiRK12QSqlRelation')
     if self.uglySide.isOurs():
@@ -570,6 +585,8 @@ class QSqlRelationalTableModel(QSqlTableModel):
     """
     #  bool QSqlRelationalTableModel::removeColumns(int column, int count,
     #      const QModelIndex &parent)
+    if count > 0 and not self._partThere(column, count, self.columnCount()):
+      return False
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -646,9 +663,17 @@ class QSqlRelationalTableModel(QSqlTableModel):
     values : QSqlRecord
       Passed on as a value: Qt reads the C++ QSqlRecord, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'row' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and reads a row that is not there.
     """
     #  bool QSqlRelationalTableModel::updateRowInTable(int row, const
     #      QSqlRecord &values)
+    self._oneMoreFits(row, 'QSqlRelationalTableModel::updateRowInTable')
     ritual = (
         'ritual_ZN24QSqlRelationalTableModel16updateRowInTableEiRK10QSqlRec'
         'ord')

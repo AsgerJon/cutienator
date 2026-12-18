@@ -5,8 +5,9 @@ QBarSet binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qbarset.h, Qt 6.12.0. Changes made here are lost, save
-#  '__getitem__', '__iter__', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__getitem__', '__iter__', written by hand on 2026-12-17, and 'insert',
+#  written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -716,8 +717,16 @@ class QBarSet(QObject):
 
     value : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last value, where C++ moves memory
+      that is not its own.
     """
     #  void QBarSet::insert(qsizetype index, qreal value)
+    self._checkPart(index, 0, self.count())
     self.uglySide.call('ritual_ZN7QBarSet6insertExd', index, value)
 
   @overload(int)

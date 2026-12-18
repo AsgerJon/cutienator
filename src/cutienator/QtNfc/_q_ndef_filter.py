@@ -5,8 +5,8 @@ QNdefFilter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNfc/qndeffilter.h, Qt 6.12.0. Changes made here are lost, save
-#  'Record._setType', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'Record._setType', written by hand on 2026-12-15, and 'recordAt', written
+#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -398,8 +398,15 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     Record
       A new cute QNdefFilter::Record around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such record, where C++ reads memory that is not its own.
     """
     #  Record QNdefFilter::recordAt(qsizetype i) const
+    self._placeAt(i, self.recordCount())
     address = self.uglySide.call('ritual_ZNK11QNdefFilter8recordAtEx', i)
     return QNdefFilter.Record._cuteOwning(address)
 

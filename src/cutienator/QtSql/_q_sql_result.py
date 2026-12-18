@@ -5,8 +5,9 @@ QSqlResult binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqlresult.h, Qt 6.12.0. Changes made here are lost, save
-#  'boundValues', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'boundValues', written by hand on 2026-12-17, and 'fetch',
+#  'boundValueName', 'bindValue', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -636,8 +637,18 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      'pos' is below 0, where C++ reads before its list.
     """
     #  QString QSqlResult::boundValueName(int pos) const
+    if pos < 0:
+      infoSpec = """There is no bound value %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % pos).split()))
     return self.uglySide.call(
         'ritual_ZNK10QSqlResult14boundValueNameEi', pos,
     )
@@ -1036,9 +1047,24 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
 
     type : QSql.ParamType
       Passed on as its number.
+
+    Raises
+    ------
+
+    IndexError
+      'pos' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'pos' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many bound values: C++ would end the
+      program.
     """
     #  void QSqlResult::bindValue(int pos, const QVariant &val,
     #      QSql::ParamType type)
+    self._growTo(pos, 16, 'QSqlResult::bindValue')
     ritual = (
         'ritual_ZN10QSqlResult9bindValueEiRK8QVariant6QFlagsIN4QSql13ParamT'
         'ypeFlagEE')
@@ -1253,8 +1279,13 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     NotImplementedError
       Called on an object of a class of a program built on QSqlResult, as
       'super().fetch(i)': Qt has no 'fetch' of its own to run.
+
+    OverflowError
+      'i' is the largest an int holds: Qt counts one row more in an int,
+      which overflows, and says it went there.
     """
     #  bool QSqlResult::fetch(int i)
+    self._oneMoreFits(i, 'QSqlResult::fetch')
     if self.uglySide.isOurs():
       infoSpec = """Qt's QSqlResult has no 'fetch' of its own: it is an
       abstract method, which '%s' writes itself."""

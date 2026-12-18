@@ -6,8 +6,9 @@ QSslSocket binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost, save
 #  '_createSslEnumLists', 'implementedClasses', 'supportedFeatures',
-#  'supportedProtocols', written by hand on 2026-12-07 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'supportedProtocols', written by hand on 2026-12-07, and 'skipData',
+#  written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1886,8 +1887,19 @@ class QSslSocket(QTcpSocket):
 
     maxSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The socket is not open: one that never connected has no socket
+      under it, which Qt reads, and C++ ends the program.
     """
     #  qint64 QSslSocket::skipData(qint64 maxSize)
+    if not self.isOpen():
+      infoSpec = """Qt's 'QSslSocket::skipData' reads the socket under
+      it, which a socket that never connected has not: open it first."""
+      raise ValueError(' '.join(infoSpec.split()))
     ritual = 'ritual_ZN10QSslSocket8skipDataEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSslSocket8skipDataEx'

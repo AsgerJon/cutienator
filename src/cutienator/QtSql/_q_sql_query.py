@@ -4,7 +4,9 @@ QSqlQuery binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqlquery.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqlquery.h, Qt 6.12.0. Changes made here are lost, save 'seek',
+#  'boundValueName', 'bindValue', written by hand on 2026-12-18 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -499,8 +501,18 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      'pos' is below 0, where C++ reads before its list.
     """
     #  QString QSqlQuery::boundValueName(int pos) const
+    if pos < 0:
+      infoSpec = """There is no bound value %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % pos).split()))
     return self.uglySide.call('ritual_ZNK9QSqlQuery14boundValueNameEi', pos)
 
   def executedQuery(self) -> str:
@@ -806,8 +818,17 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
 
     relative : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Raises
+    ------
+
+    OverflowError
+      The row sought is the largest an int holds, or past it: Qt counts
+      one row more in an int, which overflows, and says it went there.
     """
     #  bool QSqlQuery::seek(int i, bool relative)
+    self._oneMoreFits(
+        i + max(self.at(), 0) if relative else i, 'QSqlQuery::seek')
     return self.uglySide.call('ritual_ZN9QSqlQuery4seekEib', i, relative)
 
   def next(self) -> bool:
@@ -959,9 +980,24 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     type : QSql.ParamType
       Passed on as its number. May be left out, as in Qt: it is then
       QSql.ParamType.In.
+
+    Raises
+    ------
+
+    IndexError
+      'pos' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'pos' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many bound values: C++ would end the
+      program.
     """
     #  void QSqlQuery::bindValue(int pos, const QVariant &val,
     #      QSql::ParamType type)
+    self._growTo(pos, 16, 'QSqlQuery::bindValue')
     self.uglySide.call(
         'ritual_ZN9QSqlQuery9bindValueEiRK8QVariant6QFlagsIN4QSql13ParamTyp'
         'eFlagEE',

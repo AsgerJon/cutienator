@@ -4,7 +4,10 @@ QBarDataProxy binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qbardataproxy.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qbardataproxy.h, Qt 6.12.0. Changes made here are lost, save
+#  'addRow', 'addRows', 'resetArray', 'itemAt', 'setItem', 'removeRows',
+#  'setRow', 'setRows', 'insertRow', 'insertRows', 'rowAt', written by hand
+#  on 2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -252,8 +255,20 @@ class QBarDataProxy(QAbstractDataProxy):
 
     QList[QBarDataItem]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, where C++ reads memory that is not its own.
     """
     #  const QBarDataRow &QBarDataProxy::rowAt(qsizetype rowIndex) const
+    self._cuteSeries('QBarDataProxy::rowAt')
+    self._placeAt(rowIndex, self.rowCount())
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy5rowAtEx', rowIndex,
     )
@@ -282,9 +297,23 @@ class QBarDataProxy(QAbstractDataProxy):
 
     QBarDataItem
       A new cute QBarDataItem around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QBarDataItem &QBarDataProxy::itemAt(qsizetype rowIndex,
     #      qsizetype columnIndex) const
+    self._cuteSeries('QBarDataProxy::itemAt')
+    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(columnIndex, self.rowAt(rowIndex).size())
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy6itemAtExx', rowIndex, columnIndex,
     )
@@ -311,8 +340,22 @@ class QBarDataProxy(QAbstractDataProxy):
 
     QBarDataItem
       A new cute QBarDataItem around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QBarDataItem &QBarDataProxy::itemAt(QPoint position) const
+    self._cuteSeries('QBarDataProxy::itemAt')
+    self._placeAt(position.x(), self.rowCount())
+    self._placeAt(position.y(), self.rowAt(position.x()).size())
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy6itemAtE6QPoint', self._valueOf(position),
     )
@@ -341,8 +384,20 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, where C++ writes memory that is not its own.
     """
     #  void QBarDataProxy::setRow(qsizetype rowIndex, QBarDataRow row)
+    self._cuteSeries('QBarDataProxy::setRow')
+    self._placeAt(rowIndex, self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy6setRowEx5QListI12QBarDataItemE',
         rowIndex, self._valueOf(row),
@@ -374,9 +429,21 @@ class QBarDataProxy(QAbstractDataProxy):
 
     label : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, where C++ writes memory that is not its own.
     """
     #  void QBarDataProxy::setRow(qsizetype rowIndex, QBarDataRow row,
     #      QString label)
+    self._cuteSeries('QBarDataProxy::setRow')
+    self._placeAt(rowIndex, self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy6setRowEx5QListI12QBarDataItemE7QString',
         rowIndex, self._valueOf(row), label,
@@ -400,8 +467,21 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The rows from 'rowIndex' on are fewer than those given, or
+      'rowIndex' is below 0: C++ writes memory that is not its own.
     """
     #  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows)
+    self._cuteSeries('QBarDataProxy::setRows')
+    self._checkPart(rowIndex, len(rows), self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEE',
         rowIndex, self._valueOf(rows),
@@ -435,9 +515,22 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The rows from 'rowIndex' on are fewer than those given, or
+      'rowIndex' is below 0: C++ writes memory that is not its own.
     """
     #  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows,
     #      QStringList labels)
+    self._cuteSeries('QBarDataProxy::setRows')
+    self._checkPart(rowIndex, len(rows), self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEES0_I7'
         'QStringE',
@@ -469,9 +562,23 @@ class QBarDataProxy(QAbstractDataProxy):
     item : QBarDataItem
       Passed on as a value: Qt reads the C++ QBarDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QBarDataProxy::setItem(qsizetype rowIndex, qsizetype columnIndex,
     #      QBarDataItem item)
+    self._cuteSeries('QBarDataProxy::setItem')
+    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(columnIndex, self.rowAt(rowIndex).size())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setItemExx12QBarDataItem',
         rowIndex, columnIndex, self._valueOf(item),
@@ -495,8 +602,22 @@ class QBarDataProxy(QAbstractDataProxy):
     item : QBarDataItem
       Passed on as a value: Qt reads the C++ QBarDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QBarDataProxy::setItem(QPoint position, QBarDataItem item)
+    self._cuteSeries('QBarDataProxy::setItem')
+    self._placeAt(position.x(), self.rowCount())
+    self._placeAt(position.y(), self.rowAt(position.x()).size())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setItemE6QPoint12QBarDataItem',
         self._valueOf(position), self._valueOf(item),
@@ -563,8 +684,16 @@ class QBarDataProxy(QAbstractDataProxy):
     Calls Qt's 'void QBarDataProxy::resetArray()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#resetArray
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  void QBarDataProxy::resetArray()
+    self._cuteSeries('QBarDataProxy::resetArray')
     self.uglySide.call('ritual_ZN13QBarDataProxy10resetArrayEv')
 
   @overload(QList[QList[QBarDataItem]])
@@ -642,8 +771,16 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QBarDataProxy::addRow(QBarDataRow row)
+    self._cuteSeries('QBarDataProxy::addRow')
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy6addRowE5QListI12QBarDataItemE',
         self._valueOf(row),
@@ -667,8 +804,16 @@ class QBarDataProxy(QAbstractDataProxy):
 
     label : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QBarDataProxy::addRow(QBarDataRow row, QString label)
+    self._cuteSeries('QBarDataProxy::addRow')
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy6addRowE5QListI12QBarDataItemE7QString',
         self._valueOf(row), label,
@@ -688,8 +833,16 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QBarDataProxy::addRows(QBarDataArray rows)
+    self._cuteSeries('QBarDataProxy::addRows')
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEE',
         self._valueOf(rows),
@@ -719,9 +872,17 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QBarDataProxy::addRows(QBarDataArray rows, QStringList
     #      labels)
+    self._cuteSeries('QBarDataProxy::addRows')
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEES0_I7Q'
         'StringE',
@@ -746,8 +907,21 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last row, where C++ moves memory that
+      is not its own.
     """
     #  void QBarDataProxy::insertRow(qsizetype rowIndex, QBarDataRow row)
+    self._cuteSeries('QBarDataProxy::insertRow')
+    self._checkPart(rowIndex, 0, self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEx5QListI12QBarDataItemE',
         rowIndex, self._valueOf(row),
@@ -779,9 +953,22 @@ class QBarDataProxy(QAbstractDataProxy):
 
     label : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last row, where C++ moves memory that
+      is not its own.
     """
     #  void QBarDataProxy::insertRow(qsizetype rowIndex, QBarDataRow row,
     #      QString label)
+    self._cuteSeries('QBarDataProxy::insertRow')
+    self._checkPart(rowIndex, 0, self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEx5QListI12QBarDataItemE7QString',
         rowIndex, self._valueOf(row), label,
@@ -809,8 +996,21 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last row, where C++ moves memory that
+      is not its own.
     """
     #  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows)
+    self._cuteSeries('QBarDataProxy::insertRows')
+    self._checkPart(rowIndex, 0, self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEE',
         rowIndex, self._valueOf(rows),
@@ -844,9 +1044,22 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last row, where C++ moves memory that
+      is not its own.
     """
     #  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows,
     #      QStringList labels)
+    self._cuteSeries('QBarDataProxy::insertRows')
+    self._checkPart(rowIndex, 0, self.rowCount())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEES'
         '0_I7QStringE',
@@ -879,9 +1092,19 @@ class QBarDataProxy(QAbstractDataProxy):
     removeLabels : RemoveLabels
       Passed on as its number. May be left out, as in Qt: it is then
       RemoveLabels.No.
+
+    Raises
+    ------
+
+    IndexError
+      'rowIndex' is below 0, where C++ writes before its rows.
     """
     #  void QBarDataProxy::removeRows(qsizetype rowIndex, qsizetype
     #      removeCount, RemoveLabels removeLabels)
+    if rowIndex < 0:
+      infoSpec = """There is no row %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % rowIndex).split()))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10removeRowsExxNS_12RemoveLabelsE',
         rowIndex, removeCount, removeLabels.value,

@@ -5,9 +5,9 @@ QCustomSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qcustomseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'mapX', 'mapY', 'dataItems', 'insert' and 'remove' with
-#  '_refuseBefore', written by hand on 2026-12-16 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'mapX', 'mapY', 'dataItems', 'insert' and 'remove' with '_refuseBefore',
+#  written by hand on 2026-12-16, and 'updateDelegate', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -601,8 +601,16 @@ class QCustomSeries(QAbstractSeries):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such item of data, where C++ reads memory that is not its
+      own.
     """
     #  void QCustomSeries::updateDelegate(QQuickItem *item, qsizetype index)
+    self._placeAt(index, len(self.dataItems()))
     ritual = 'ritual_ZN13QCustomSeries14updateDelegateEP10QQuickItemx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QCustomSeries14updateDelegateEP10QQuickItemx'

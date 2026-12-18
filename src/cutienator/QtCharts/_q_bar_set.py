@@ -5,8 +5,9 @@ QBarSet binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCharts/qbarset.h, Qt 6.12.0. Changes made here are lost, save
-#  '__getitem__', '__iter__', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__getitem__', '__iter__', written by hand on 2026-12-17, and 'insert',
+#  'remove', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -724,8 +725,16 @@ class QBarSet(QObject):
 
     value : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last value, where C++ moves memory
+      that is not its own.
     """
     #  void QBarSet::insert(const int index, const qreal value)
+    self._checkPart(index, 0, self.count())
     self.uglySide.call('ritual_ZN7QBarSet6insertEid', index, value)
 
   @overload(int)
@@ -740,12 +749,19 @@ class QBarSet(QObject):
     ----------
 
     index : int
-      Passed on as it is.
+      The first value removed; where there is no value at it, nothing is
+      removed, as in Qt.
 
     count : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+      How many; may be left out, as in Qt: it is then 1. A count past the
+      last value is cut to the values there are, as Qt does, without Qt's
+      count of 'index + count' in an int, which overflowed.
     """
     #  void QBarSet::remove(const int index, const int count)
+    size = self.count()
+    if not 0 <= index < size:
+      return
+    count = min(count, size - index)
     self.uglySide.call('ritual_ZN7QBarSet6removeEii', index, count)
 
   @overload(int, float)

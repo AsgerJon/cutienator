@@ -5,8 +5,8 @@ QGeoPath binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qgeopath.h, Qt 6.12.0. Changes made here are lost, save
-#  '__rlshift__', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__rlshift__', written by hand on 2026-12-17, and 'length', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -215,8 +215,18 @@ class QGeoPath(QGeoShape):
 
     indexTo : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Raises
+    ------
+
+    IndexError
+      'indexFrom' is below 0, where C++ reads before its path.
     """
     #  double QGeoPath::length(qsizetype indexFrom, qsizetype indexTo) const
+    if indexFrom < 0:
+      infoSpec = """There is no point %d: Qt would read before its
+      first."""
+      raise IndexError(' '.join((infoSpec % indexFrom).split()))
     return self.uglySide.call(
         'ritual_ZNK8QGeoPath6lengthExx', indexFrom, indexTo,
     )

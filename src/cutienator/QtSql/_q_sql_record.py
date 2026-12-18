@@ -4,7 +4,9 @@ QSqlRecord binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqlrecord.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqlrecord.h, Qt 6.12.0. Changes made here are lost, save 'insert',
+#  written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -714,8 +716,16 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     field : QSqlField
       Passed on as a value: Qt reads the C++ QSqlField, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last field, where C++ moves memory
+      that is not its own.
     """
     #  void QSqlRecord::insert(int pos, const QSqlField &field)
+    self._checkPart(pos, 0, self.count())
     self.uglySide.call(
         'ritual_ZN10QSqlRecord6insertEiRK9QSqlField',
         pos, self._valueOf(field),

@@ -4,7 +4,10 @@ QSurfaceDataProxy binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qsurfacedataproxy.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qsurfacedataproxy.h, Qt 6.12.0. Changes made here are lost, save
+#  'addRow', 'addRows', 'resetArray', 'itemAt', 'setItem', 'removeRows',
+#  'setRow', 'setRows', 'insertRow', 'insertRows', written by hand on
+#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -244,9 +247,23 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     QSurfaceDataItem
       A new cute QSurfaceDataItem around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QSurfaceDataItem &QSurfaceDataProxy::itemAt(qsizetype rowIndex,
     #      qsizetype columnIndex) const
+    self._cuteSeries('QSurfaceDataProxy::itemAt')
+    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(columnIndex, self.series().dataArray().at(rowIndex).size())
     address = self.uglySide.call(
         'ritual_ZNK17QSurfaceDataProxy6itemAtExx', rowIndex, columnIndex,
     )
@@ -274,9 +291,25 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     QSurfaceDataItem
       A new cute QSurfaceDataItem around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QSurfaceDataItem &QSurfaceDataProxy::itemAt(QPoint position)
     #      const
+    self._cuteSeries('QSurfaceDataProxy::itemAt')
+    self._placeAt(position.x(), self.rowCount())
+    self._placeAt(
+        position.y(),
+        self.series().dataArray().at(position.x()).size())
     address = self.uglySide.call(
         'ritual_ZNK17QSurfaceDataProxy6itemAtE6QPoint',
         self._valueOf(position),
@@ -306,9 +339,21 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, where C++ writes memory that is not its own.
     """
     #  void QSurfaceDataProxy::setRow(qsizetype rowIndex, QSurfaceDataRow
     #      row)
+    self._cuteSeries('QSurfaceDataProxy::setRow')
+    self._placeAt(rowIndex, self.rowCount())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy6setRowEx5QListI16QSurfaceDataItemE',
         rowIndex, self._valueOf(row),
@@ -336,9 +381,22 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The rows from 'rowIndex' on are fewer than those given, or
+      'rowIndex' is below 0: C++ writes memory that is not its own.
     """
     #  void QSurfaceDataProxy::setRows(qsizetype rowIndex, QSurfaceDataArray
     #      rows)
+    self._cuteSeries('QSurfaceDataProxy::setRows')
+    self._checkPart(rowIndex, len(rows), self.rowCount())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setRowsEx5QListIS0_I16QSurfaceDataIte'
         'mEE',
@@ -370,9 +428,23 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     item : QSurfaceDataItem
       Passed on as a value: Qt reads the C++ QSurfaceDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QSurfaceDataProxy::setItem(qsizetype rowIndex, qsizetype
     #      columnIndex, QSurfaceDataItem item)
+    self._cuteSeries('QSurfaceDataProxy::setItem')
+    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(columnIndex, self.series().dataArray().at(rowIndex).size())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setItemExx16QSurfaceDataItem',
         rowIndex, columnIndex, self._valueOf(item),
@@ -396,9 +468,25 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     item : QSurfaceDataItem
       Passed on as a value: Qt reads the C++ QSurfaceDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QSurfaceDataProxy::setItem(QPoint position, QSurfaceDataItem
     #      item)
+    self._cuteSeries('QSurfaceDataProxy::setItem')
+    self._placeAt(position.x(), self.rowCount())
+    self._placeAt(
+        position.y(),
+        self.series().dataArray().at(position.x()).size())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setItemE6QPoint16QSurfaceDataItem',
         self._valueOf(position), self._valueOf(item),
@@ -466,8 +554,16 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     Calls Qt's 'void QSurfaceDataProxy::resetArray()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#resetArray
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  void QSurfaceDataProxy::resetArray()
+    self._cuteSeries('QSurfaceDataProxy::resetArray')
     self.uglySide.call('ritual_ZN17QSurfaceDataProxy10resetArrayEv')
 
   @overload(QList[QList[QSurfaceDataItem]])
@@ -507,8 +603,16 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QSurfaceDataProxy::addRow(QSurfaceDataRow row)
+    self._cuteSeries('QSurfaceDataProxy::addRow')
     return self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy6addRowE5QListI16QSurfaceDataItemE',
         self._valueOf(row),
@@ -529,8 +633,16 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
     """
     #  qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray rows)
+    self._cuteSeries('QSurfaceDataProxy::addRows')
     return self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7addRowsE5QListIS0_I16QSurfaceDataItem'
         'EE',
@@ -555,9 +667,22 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last row, where C++ moves memory that
+      is not its own.
     """
     #  void QSurfaceDataProxy::insertRow(qsizetype rowIndex, QSurfaceDataRow
     #      row)
+    self._cuteSeries('QSurfaceDataProxy::insertRow')
+    self._checkPart(rowIndex, 0, self.rowCount())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy9insertRowEx5QListI16QSurfaceDataItemE',
         rowIndex, self._valueOf(row),
@@ -585,9 +710,22 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The proxy is in no series: Qt reads the data of its series, and C++
+      ends the program.
+
+    IndexError
+      The place is below 0 or past the last row, where C++ moves memory that
+      is not its own.
     """
     #  void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
     #      QSurfaceDataArray rows)
+    self._cuteSeries('QSurfaceDataProxy::insertRows')
+    self._checkPart(rowIndex, 0, self.rowCount())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy10insertRowsEx5QListIS0_I16QSurfaceDat'
         'aItemEE',
@@ -610,9 +748,19 @@ class QSurfaceDataProxy(QAbstractDataProxy):
 
     removeCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'rowIndex' is below 0, where C++ writes before its rows.
     """
     #  void QSurfaceDataProxy::removeRows(qsizetype rowIndex, qsizetype
     #      removeCount)
+    if rowIndex < 0:
+      infoSpec = """There is no row %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % rowIndex).split()))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy10removeRowsExx', rowIndex, removeCount,
     )

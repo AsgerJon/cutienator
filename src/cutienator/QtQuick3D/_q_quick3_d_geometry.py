@@ -5,8 +5,10 @@ QQuick3DGeometry binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/qquick3dgeometry.h, Qt 6.12.0. Changes made here are lost, save
-#  'addAttribute', 'addTargetAttribute', written by hand on 2026-12-17 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'addAttribute', 'addTargetAttribute', written by hand on 2026-12-17, and
+#  'attribute', 'targetAttribute', 'setVertexData', 'setIndexData',
+#  'setTargetData', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -788,8 +790,15 @@ class QQuick3DGeometry(QQuick3DObject):
     Attribute
       A new cute QQuick3DGeometry::Attribute around the copy Qt gave back.
       Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such attribute, where C++ reads memory that is not its own.
     """
     #  Attribute QQuick3DGeometry::attribute(int index) const
+    self._placeAt(index, self.attributeCount())
     address = self.uglySide.call(
         'ritual_ZNK16QQuick3DGeometry9attributeEi', index,
     )
@@ -1024,8 +1033,15 @@ class QQuick3DGeometry(QQuick3DObject):
     TargetAttribute
       A new cute QQuick3DGeometry::TargetAttribute around the copy Qt gave
       back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such attribute, where C++ reads memory that is not its own.
     """
     #  TargetAttribute QQuick3DGeometry::targetAttribute(int index) const
+    self._placeAt(index, self.targetAttributeCount())
     address = self.uglySide.call(
         'ritual_ZNK16QQuick3DGeometry15targetAttributeEi', index,
     )
@@ -1087,9 +1103,19 @@ class QQuick3DGeometry(QQuick3DObject):
     data : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      'offset' is below 0, where C++ writes before its buffer.
     """
     #  void QQuick3DGeometry::setVertexData(int offset, const QByteArray
     #      &data)
+    if offset < 0:
+      infoSpec = """There is no byte %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % offset).split()))
     self.uglySide.call(
         'ritual_ZN16QQuick3DGeometry13setVertexDataEiRK10QByteArray',
         offset, self._valueOf(data),
@@ -1132,9 +1158,19 @@ class QQuick3DGeometry(QQuick3DObject):
     data : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      'offset' is below 0, where C++ writes before its buffer.
     """
     #  void QQuick3DGeometry::setIndexData(int offset, const QByteArray
     #      &data)
+    if offset < 0:
+      infoSpec = """There is no byte %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % offset).split()))
     self.uglySide.call(
         'ritual_ZN16QQuick3DGeometry12setIndexDataEiRK10QByteArray',
         offset, self._valueOf(data),
@@ -1242,9 +1278,19 @@ class QQuick3DGeometry(QQuick3DObject):
     data : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      'offset' is below 0, where C++ writes before its buffer.
     """
     #  void QQuick3DGeometry::setTargetData(int offset, const QByteArray
     #      &data)
+    if offset < 0:
+      infoSpec = """There is no byte %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % offset).split()))
     self.uglySide.call(
         'ritual_ZN16QQuick3DGeometry13setTargetDataEiRK10QByteArray',
         offset, self._valueOf(data),

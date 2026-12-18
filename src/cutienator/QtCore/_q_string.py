@@ -29,7 +29,9 @@ QString binding of the Qt C++
 #  written by hand on 2026-12-17, and '__init__', 'resize',
 #  'resizeForOverwrite', 'reserve', 'fill', 'insert', 'assign',
 #  'leftJustified', 'rightJustified', 'repeated', 'number', 'setNum',
-#  'replace', 'arg', written by hand on 2026-12-18, and kept by hand; see
+#  'replace', 'arg', written by hand on 2026-12-18, and 'toShort',
+#  'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
+#  'toULongLong', written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -3423,8 +3425,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  short QString::toShort(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toShort')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString7toShortEPbi', ctypes.addressof(ok), base,
@@ -3450,8 +3460,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  ushort QString::toUShort(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toUShort')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString8toUShortEPbi', ctypes.addressof(ok), base,
@@ -3477,8 +3495,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  int QString::toInt(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toInt')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString5toIntEPbi', ctypes.addressof(ok), base,
@@ -3504,8 +3530,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  uint QString::toUInt(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toUInt')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString6toUIntEPbi', ctypes.addressof(ok), base,
@@ -3531,8 +3565,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  long QString::toLong(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toLong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString6toLongEPbi', ctypes.addressof(ok), base,
@@ -3558,8 +3600,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  ulong QString::toULong(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toULong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString7toULongEPbi', ctypes.addressof(ok), base,
@@ -3585,8 +3635,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  qlonglong QString::toLongLong(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toLongLong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString10toLongLongEPbi', ctypes.addressof(ok), base,
@@ -3612,8 +3670,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, bool]
       What Qt gave back. Then what Qt left in 'ok'.
+
+    Raises
+    ------
+
+    ValueError
+      'base' is not 0 and not one from 2 to 36: Qt's reading of the digits
+      ends the program.
     """
     #  qulonglong QString::toULongLong(bool *ok, int base) const
+    self._readBaseOf(base, 'QString::toULongLong')
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZNK7QString11toULongLongEPbi', ctypes.addressof(ok), base,

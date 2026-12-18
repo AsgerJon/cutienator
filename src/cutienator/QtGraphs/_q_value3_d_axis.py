@@ -4,7 +4,9 @@ QValue3DAxis binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qvalue3daxis.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qvalue3daxis.h, Qt 6.12.0. Changes made here are lost, save
+#  'labelPositionAt', 'gridPositionAt', 'subGridPositionAt', written by hand
+#  on 2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -431,8 +433,16 @@ class QValue3DAxis(QAbstract3DAxis):
 
     gridLine : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such line of the grid: C++ reads memory that is not its
+      own. An axis has its lines once a graph has laid it out.
     """
     #  float QValue3DAxis::gridPositionAt(qsizetype gridLine)
+    self._placeAt(gridLine, len(self.formatter().gridPositions()))
     return self.uglySide.call(
         'ritual_ZN12QValue3DAxis14gridPositionAtEx', gridLine,
     )
@@ -450,8 +460,16 @@ class QValue3DAxis(QAbstract3DAxis):
 
     gridLine : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such line of the grid: C++ reads memory that is not its
+      own. An axis has its lines once a graph has laid it out.
     """
     #  float QValue3DAxis::subGridPositionAt(qsizetype gridLine)
+    self._placeAt(gridLine, len(self.formatter().subGridPositions()))
     return self.uglySide.call(
         'ritual_ZN12QValue3DAxis17subGridPositionAtEx', gridLine,
     )
@@ -468,8 +486,16 @@ class QValue3DAxis(QAbstract3DAxis):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such label: C++ reads memory that is not its own. An
+      axis has its labels once a graph has laid it out.
     """
     #  float QValue3DAxis::labelPositionAt(qsizetype index)
+    self._placeAt(index, len(self.formatter().labelPositions()))
     return self.uglySide.call(
         'ritual_ZN12QValue3DAxis15labelPositionAtEx', index,
     )

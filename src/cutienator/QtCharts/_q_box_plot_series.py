@@ -4,7 +4,9 @@ QBoxPlotSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qboxplotseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qboxplotseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'insert', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -493,8 +495,16 @@ class QBoxPlotSeries(QAbstractSeries):
     box : Optional[QBoxSet]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0 or past the last box, where C++ moves memory that
+      is not its own.
     """
     #  bool QBoxPlotSeries::insert(int index, QBoxSet *box)
+    self._checkPart(index, 0, self.count())
     return self.uglySide.call(
         'ritual_ZN14QBoxPlotSeries6insertEiP7QBoxSet',
         index, self._addressOf(box),
