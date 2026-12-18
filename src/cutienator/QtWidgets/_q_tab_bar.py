@@ -4,7 +4,9 @@ QTabBar binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtabbar.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtabbar.h, Qt 6.12.0. Changes made here are lost, save
+#  'minimumTabSizeHint', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -812,8 +814,15 @@ class QTabBar(QWidget):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such tab, where C++ reads memory that is not its own.
     """
     #  QSize QTabBar::minimumTabSizeHint(int index) const
+    self._placeAt(index, self.count())
     ritual = 'ritual_ZNK7QTabBar18minimumTabSizeHintEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QTabBar18minimumTabSizeHintEi'

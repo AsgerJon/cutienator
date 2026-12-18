@@ -588,6 +588,58 @@ class CuteMixin(BaseObject):
     not %d."""
     raise ValueError(' '.join((infoSpec % (function, base)).split()))
 
+  @staticmethod
+  def _growTo(place: int, each: int, function: str) -> int:
+    """
+    Gives a place a function of Qt makes its lists grow to, where there may
+    be one: Qt makes room for the place and the one before it without a
+    look, counting them as 'place + 1' in an int, which overflows for the
+    largest place, and with a place below 0 it writes before its list, as
+    'QGridLayout::setRowStretch' does.
+
+    Parameters
+    ----------
+
+    place : int
+      The place, 0 for the first.
+
+    each : int
+      How many bytes Qt takes for one place, at least.
+
+    function : str
+      The function of Qt, as 'QGridLayout::setRowStretch', for the words of
+      the error.
+
+    Returns
+    -------
+
+    int
+      The place, as it was given.
+
+    Raises
+    ------
+
+    IndexError
+      The place is below 0.
+
+    OverflowError
+      The place is the largest an int holds: Qt's count of the places up to
+      it overflows.
+
+    MemoryError
+      The system has no room for so many: C++ would end the program.
+    """
+    if place < 0:
+      infoSpec = """Qt's '%s' has no place %d: it would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % (function, place)).split()))
+    if place >= 2 ** 31 - 1:
+      infoSpec = """Qt's '%s' counts the places up to %d in an int, which
+      cannot hold one more."""
+      raise OverflowError(' '.join((infoSpec % (function, place)).split()))
+    CuteMixin._roomFor(place + 1, each, function)
+    return place
+
   def _callFilled(self, owner: type, name: str, *args) -> Any:
     """
     Calls an abstract method of Qt for its shorter form, the one that

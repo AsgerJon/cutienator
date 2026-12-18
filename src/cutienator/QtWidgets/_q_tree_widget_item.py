@@ -8,8 +8,11 @@ QTreeWidgetItem binding of the Qt C++
 #  '_refuseWideInt', 'data', 'setData', 'setTextAlignment', written by hand
 #  on 2026-12-07, and '__init__', '__copy__', '__deepcopy__', '__doc__',
 #  written by hand on 2026-12-12, and 'addChildren', 'insertChildren',
-#  'removeChild', 'takeChild', 'takeChildren', 'clone', written by hand
-#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'removeChild', 'takeChild', 'takeChildren', 'clone', written by hand on
+#  2026-12-14, and 'setText', 'setIcon', 'setStatusTip', 'setToolTip',
+#  'setWhatsThis', 'setFont', 'setTextAlignment', 'setBackground',
+#  'setForeground', 'setCheckState', 'setSizeHint', 'setData', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -941,8 +944,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     text : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setText(int column, const QString &text)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setText')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem7setTextEiRK7QString', column, text,
     )
@@ -963,8 +979,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     icon : QIcon
       Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setIcon(int column, const QIcon &icon)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setIcon')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem7setIconEiRK5QIcon',
         column, self._valueOf(icon),
@@ -986,9 +1015,22 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     statusTip : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setStatusTip(int column, const QString
     #      &statusTip)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setStatusTip')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem12setStatusTipEiRK7QString',
         column, statusTip,
@@ -1010,8 +1052,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     toolTip : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setToolTip(int column, const QString &toolTip)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setToolTip')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem10setToolTipEiRK7QString',
         column, toolTip,
@@ -1033,9 +1088,22 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     whatsThis : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setWhatsThis(int column, const QString
     #      &whatsThis)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setWhatsThis')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem12setWhatsThisEiRK7QString',
         column, whatsThis,
@@ -1057,8 +1125,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setFont(int column, const QFont &font)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setFont')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem7setFontEiRK5QFont',
         column, self._valueOf(font),
@@ -1089,7 +1170,17 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       'column' or 'alignment' is out of the range of Qt's 'int', and is
       refused, not cut to other flags; see '_refuseWideInt'. Written by
       hand on 2026-12-07.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setTextAlignment')
     QTreeWidgetItem._refuseWideInt(
         'setTextAlignment', column=column, alignment=alignment)
     #  void QTreeWidgetItem::setTextAlignment(int column, int alignment)
@@ -1126,7 +1217,17 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     OverflowError
       'column' is out of the range of Qt's 'int'; see '_refuseWideInt'.
       Written by hand on 2026-12-07.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setTextAlignment')
     QTreeWidgetItem._refuseWideInt('setTextAlignment', column=column)
     #  void QTreeWidgetItem::setTextAlignment(int column, Qt::AlignmentFlag
     #      alignment)
@@ -1152,8 +1253,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     brush : QBrush
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setBackground(int column, const QBrush &brush)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setBackground')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem13setBackgroundEiRK6QBrush',
         column, self._valueOf(brush),
@@ -1176,8 +1290,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     brush : QBrush
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setForeground(int column, const QBrush &brush)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setForeground')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem13setForegroundEiRK6QBrush',
         column, self._valueOf(brush),
@@ -1199,8 +1326,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     state : Qt.CheckState
       Passed on as its number.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setCheckState(int column, Qt::CheckState state)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setCheckState')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem13setCheckStateEiN2Qt10CheckStateE',
         column, state.value,
@@ -1222,8 +1362,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QTreeWidgetItem::setSizeHint(int column, const QSize &size)
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setSizeHint')
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem11setSizeHintEiRK5QSize',
         column, self._valueOf(size),
@@ -1263,7 +1416,17 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     OverflowError
       'column' is out of the range of Qt's 'int'; see '_refuseWideInt'.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setData')
     QTreeWidgetItem._refuseWideInt('setData', column=column)
     #  void QTreeWidgetItem::setData(int column, int role, const QVariant
     #      &value)
@@ -1300,7 +1463,17 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     OverflowError
       'column' or 'role' is out of the range of Qt's 'int'; see
       '_refuseWideInt'.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
+    if column >= 0:
+      self._growTo(column, 128, 'QTreeWidgetItem::setData')
     QTreeWidgetItem._refuseWideInt('setData', column=column, role=role)
     #  void QTreeWidgetItem::setData(int column, int role, const QVariant
     #      &value)

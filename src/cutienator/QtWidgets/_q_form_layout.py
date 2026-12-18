@@ -4,7 +4,10 @@ QFormLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qformlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qformlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  'isRowVisible', 'setRowVisible', 'setItem', 'setWidget', 'setLayout',
+#  written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -560,8 +563,15 @@ class QFormLayout(QLayout):
 
     row : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, where C++ reads memory that is not its own.
     """
     #  bool QFormLayout::isRowVisible(int row) const
+    self._placeAt(row, self.rowCount())
     return self.uglySide.call('ritual_ZNK11QFormLayout12isRowVisibleEi', row)
 
   @overload(QWidget)
@@ -1001,8 +1011,20 @@ class QFormLayout(QLayout):
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QFormLayout::setItem(int row, ItemRole role, QLayoutItem *item)
+    self._cellsFor(
+        self.rowCount(), row + 1 - self.rowCount(), 2, 8,
+        'QFormLayout::setItem')
     self.uglySide.call(
         'ritual_ZN11QFormLayout7setItemEiNS_8ItemRoleEP11QLayoutItem',
         row, role.value, self._addressOf(item, 'QLayoutItem'),
@@ -1034,8 +1056,20 @@ class QFormLayout(QLayout):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QFormLayout::setWidget(int row, ItemRole role, QWidget *widget)
+    self._cellsFor(
+        self.rowCount(), row + 1 - self.rowCount(), 2, 8,
+        'QFormLayout::setWidget')
     self.uglySide.call(
         'ritual_ZN11QFormLayout9setWidgetEiNS_8ItemRoleEP7QWidget',
         row, role.value, self._addressOf(widget),
@@ -1067,8 +1101,20 @@ class QFormLayout(QLayout):
     layout : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QFormLayout::setLayout(int row, ItemRole role, QLayout *layout)
+    self._cellsFor(
+        self.rowCount(), row + 1 - self.rowCount(), 2, 8,
+        'QFormLayout::setLayout')
     self.uglySide.call(
         'ritual_ZN11QFormLayout9setLayoutEiNS_8ItemRoleEP7QLayout',
         row, role.value, self._addressOf(layout),
@@ -1089,8 +1135,15 @@ class QFormLayout(QLayout):
 
     on : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, where C++ reads memory that is not its own.
     """
     #  void QFormLayout::setRowVisible(int row, bool on)
+    self._placeAt(row, self.rowCount())
     self.uglySide.call('ritual_ZN11QFormLayout13setRowVisibleEib', row, on)
 
   @overload(QWidget, bool)

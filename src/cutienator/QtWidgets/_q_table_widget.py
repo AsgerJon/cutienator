@@ -4,7 +4,9 @@ QTableWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'setRowCount', 'setColumnCount', written by hand on 2026-12-18
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -903,8 +905,19 @@ class QTableWidget(QTableView):
 
     rows : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTableWidget::setRowCount(int rows)
+    self._cellsFor(self.rowCount(), rows - self.rowCount(),
+                   self.columnCount(), 8, 'QTableWidget::setRowCount')
     self.uglySide.call('ritual_ZN12QTableWidget11setRowCountEi', rows)
 
   @overload(int)
@@ -919,8 +932,19 @@ class QTableWidget(QTableView):
 
     columns : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTableWidget::setColumnCount(int columns)
+    self._cellsFor(self.columnCount(), columns - self.columnCount(),
+                   self.rowCount(), 8, 'QTableWidget::setColumnCount')
     self.uglySide.call('ritual_ZN12QTableWidget14setColumnCountEi', columns)
 
   @overload(int, int, QTableWidgetItem)
@@ -1364,8 +1388,25 @@ class QTableWidget(QTableView):
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      'rows' or 'columns' is below 0, where C++ ends the program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  QTableWidget::QTableWidget(int rows, int columns, QWidget *parent)
+    if rows < 0 or columns < 0:
+      infoSpec = """A table has no %d rows or %d columns."""
+      raise ValueError(infoSpec % (rows, columns))
+    self._cellsFor(0, rows, columns, 8, 'QTableWidget::QTableWidget')
+    self._roomFor(columns, 8, 'QTableWidget::QTableWidget')
     self._noteCreation(QTableWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QTableWidgetC1EiiP7QWidget',
         rows, columns, self._addressOf(parent),

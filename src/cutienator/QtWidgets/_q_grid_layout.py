@@ -4,7 +4,12 @@ QGridLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgridlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgridlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  'rowStretch', 'columnStretch', 'rowMinimumHeight', 'columnMinimumWidth',
+#  'setRowStretch', 'setColumnStretch', 'setRowMinimumHeight',
+#  'setColumnMinimumWidth', 'setDefaultPositioning', 'addWidget',
+#  'addLayout', 'addItem', written by hand on 2026-12-18 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -281,8 +286,15 @@ class QGridLayout(QLayout):
 
     row : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::rowStretch(int row) const
+    self._placeAt(row, self.rowCount())
     return self.uglySide.call('ritual_ZNK11QGridLayout10rowStretchEi', row)
 
   @overload(int)
@@ -297,8 +309,15 @@ class QGridLayout(QLayout):
 
     column : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such column, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::columnStretch(int column) const
+    self._placeAt(column, self.columnCount())
     return self.uglySide.call(
         'ritual_ZNK11QGridLayout13columnStretchEi', column,
     )
@@ -315,8 +334,15 @@ class QGridLayout(QLayout):
 
     row : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::rowMinimumHeight(int row) const
+    self._placeAt(row, self.rowCount())
     return self.uglySide.call(
         'ritual_ZNK11QGridLayout16rowMinimumHeightEi', row,
     )
@@ -334,8 +360,15 @@ class QGridLayout(QLayout):
 
     column : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such column, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::columnMinimumWidth(int column) const
+    self._placeAt(column, self.columnCount())
     return self.uglySide.call(
         'ritual_ZNK11QGridLayout18columnMinimumWidthEi', column,
     )
@@ -620,8 +653,23 @@ class QGridLayout(QLayout):
 
     stretch : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
     """
     #  void QGridLayout::setRowStretch(int row, int stretch)
+    self._growTo(row, 48, 'QGridLayout::setRowStretch')
     self.uglySide.call(
         'ritual_ZN11QGridLayout13setRowStretchEii', row, stretch,
     )
@@ -641,8 +689,23 @@ class QGridLayout(QLayout):
 
     stretch : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QGridLayout::setColumnStretch(int column, int stretch)
+    self._growTo(column, 48, 'QGridLayout::setColumnStretch')
     self.uglySide.call(
         'ritual_ZN11QGridLayout16setColumnStretchEii', column, stretch,
     )
@@ -663,8 +726,23 @@ class QGridLayout(QLayout):
 
     minSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
     """
     #  void QGridLayout::setRowMinimumHeight(int row, int minSize)
+    self._growTo(row, 48, 'QGridLayout::setRowMinimumHeight')
     self.uglySide.call(
         'ritual_ZN11QGridLayout19setRowMinimumHeightEii', row, minSize,
     )
@@ -686,8 +764,23 @@ class QGridLayout(QLayout):
 
     minSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QGridLayout::setColumnMinimumWidth(int column, int minSize)
+    self._growTo(column, 48, 'QGridLayout::setColumnMinimumWidth')
     self.uglySide.call(
         'ritual_ZN11QGridLayout21setColumnMinimumWidthEii', column, minSize,
     )
@@ -746,8 +839,16 @@ class QGridLayout(QLayout):
 
     orient : Qt.Orientation
       Passed on as its number.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QGridLayout::setDefaultPositioning(int n, Qt::Orientation orient)
+    self._roomFor(n, 48, 'QGridLayout::setDefaultPositioning')
     self.uglySide.call(
         'ritual_ZN11QGridLayout21setDefaultPositioningEiN2Qt11OrientationE',
         n, orient.value,
@@ -873,9 +974,23 @@ class QGridLayout(QLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    OverflowError
+      'row' or 'column' is the largest an int holds, and Qt's count of one
+      more overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
     """
     #  void QGridLayout::addWidget(QWidget *a0, int row, int column,
     #      Qt::Alignment a3)
+    if row >= 0 and column >= 0:
+      self._growTo(row, 48, 'QGridLayout::addWidget')
+      self._growTo(column, 48, 'QGridLayout::addWidget')
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addWidgetEP7QWidgetii6QFlagsIN2Qt13Alignmen'
         'tFlagEE',
@@ -923,9 +1038,28 @@ class QGridLayout(QLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    IndexError
+      'row' or 'column' is below 0, where C++ writes before its lists.
+
+    OverflowError
+      The last row or column is the largest an int holds, or past it, and
+      Qt's count overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
     """
     #  void QGridLayout::addWidget(QWidget *a0, int row, int column, int
     #      rowSpan, int columnSpan, Qt::Alignment a5)
+    self._growTo(row, 48, 'QGridLayout::addWidget')
+    self._growTo(column, 48, 'QGridLayout::addWidget')
+    self._growTo(row + max(rowSpan, 1) - 1, 48, 'QGridLayout::addWidget')
+    self._growTo(
+        column + max(columnSpan, 1) - 1, 48, 'QGridLayout::addWidget')
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addWidgetEP7QWidgetiiii6QFlagsIN2Qt13Alignm'
         'entFlagEE',
@@ -966,9 +1100,25 @@ class QGridLayout(QLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    IndexError
+      'row' or 'column' is below 0, where C++ writes before its lists.
+
+    OverflowError
+      The last row or column is the largest an int holds, or past it, and
+      Qt's count overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
     """
     #  void QGridLayout::addLayout(QLayout *a0, int row, int column,
     #      Qt::Alignment a3)
+    self._growTo(row, 48, 'QGridLayout::addLayout')
+    self._growTo(column, 48, 'QGridLayout::addLayout')
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addLayoutEP7QLayoutii6QFlagsIN2Qt13Alignmen'
         'tFlagEE',
@@ -1016,9 +1166,28 @@ class QGridLayout(QLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    IndexError
+      'row' or 'column' is below 0, where C++ writes before its lists.
+
+    OverflowError
+      The last row or column is the largest an int holds, or past it, and
+      Qt's count overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
     """
     #  void QGridLayout::addLayout(QLayout *a0, int row, int column, int
     #      rowSpan, int columnSpan, Qt::Alignment a5)
+    self._growTo(row, 48, 'QGridLayout::addLayout')
+    self._growTo(column, 48, 'QGridLayout::addLayout')
+    self._growTo(row + max(rowSpan, 1) - 1, 48, 'QGridLayout::addLayout')
+    self._growTo(
+        column + max(columnSpan, 1) - 1, 48, 'QGridLayout::addLayout')
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addLayoutEP7QLayoutiiii6QFlagsIN2Qt13Alignm'
         'entFlagEE',
@@ -1098,9 +1267,28 @@ class QGridLayout(QLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    IndexError
+      'row' or 'column' is below 0, where C++ writes before its lists.
+
+    OverflowError
+      The last row or column is the largest an int holds, or past it, and
+      Qt's count overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
     """
     #  void QGridLayout::addItem(QLayoutItem *item, int row, int column, int
     #      rowSpan, int columnSpan, Qt::Alignment a5)
+    self._growTo(row, 48, 'QGridLayout::addItem')
+    self._growTo(column, 48, 'QGridLayout::addItem')
+    self._growTo(row + max(rowSpan, 1) - 1, 48, 'QGridLayout::addItem')
+    self._growTo(
+        column + max(columnSpan, 1) - 1, 48, 'QGridLayout::addItem')
     self.uglySide.call(
         'ritual_ZN11QGridLayout7addItemEP11QLayoutItemiiii6QFlagsIN2Qt13Ali'
         'gnmentFlagEE',

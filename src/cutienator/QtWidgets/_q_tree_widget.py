@@ -5,8 +5,9 @@ QTreeWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost, save
-#  'addTopLevelItems', 'insertTopLevelItems', 'takeTopLevelItem', written
-#  by hand on 2026-12-14 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'addTopLevelItems', 'insertTopLevelItems', 'takeTopLevelItem', written by
+#  hand on 2026-12-14, and 'setColumnCount', written by hand on 2026-12-18,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -840,8 +841,16 @@ class QTreeWidget(QTreeView):
 
     columns : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QTreeWidget::setColumnCount(int columns)
+    self._roomFor(columns, 128, 'QTreeWidget::setColumnCount')
     self.uglySide.call('ritual_ZN11QTreeWidget14setColumnCountEi', columns)
 
   @overload(QTreeWidgetItem)

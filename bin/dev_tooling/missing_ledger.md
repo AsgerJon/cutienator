@@ -147,7 +147,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 02:34 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 03:51 on
+2026-12-18
+P183 found and struck, places and counts of QtWidgets Qt reads without a
+look; at about 02:34 on
 2026-12-18
 P181 and P182 found and struck, places and counts Qt reads without a look
 in QtCore and QtGui, and three matchers; P180 grown; at about 00:34 on
@@ -1158,6 +1161,46 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P183. Found and struck 2026-12-18, by hand, older: functions of QtWidgets
+  that take a number Qt reads as a place or a count without a look, the table
+  of P181 run on the 586 of them: 576 tried, the other 10 being 4 classes
+  that reach the system's dialogs or tray and 6 drawing functions of no
+  class; 426 reached. Of 5394 calls, 52 functions ended the program, 111
+  times by a crash and 3 times by running past 5 seconds. One more step after
+  a far number (the widget laid out and drawn, the scene asked for its items)
+  found 5 more: two forms of 'addWidget', 'addLayout' and 'addItem' of a
+  QGridLayout at the largest row or column, when the widget was drawn, and
+  'QGraphicsScene.setBspTreeDepth(30)', when the scene next looked for an
+  item. Reading Qt's source found rows and columns below 0 written before
+  Qt's list without ending anything at once: 'setRowStretch(-1, s)' and its
+  three like, and 'addItem', 'addLayout' and 'addWidget' with spans of a
+  QGridLayout. Places read without a look: 'QFormLayout.isRowVisible' and
+  'setRowVisible', the stretch and the least height or width of a row or
+  column of a QGridLayout, 'QSplitter.moveSplitter',
+  'QTabBar.minimumTabSizeHint': IndexError now. Rows and columns below 0,
+  there and in the 14 setters of a row or column of a QGraphicsGridLayout,
+  'QGraphicsLinearLayout.setItemSpacing' and 'QHeaderView.initializeSections'
+  from below 0: IndexError. A place Qt grows its lists to, counting one more
+  in an int: the largest int overflowed it in all of these and in the 14
+  setters of a column of a QTreeWidgetItem ('setText(2 ** 31 - 1, text)'):
+  OverflowError, and MemoryError where the system has no room. Cells counted
+  in an int: 'QTableWidget(2 ** 31 - 1, 2)', 'setRowCount' and
+  'setColumnCount': OverflowError, 'QTableWidget(-1, 2)': ValueError; the
+  grid of rows by columns of a QGraphicsGridLayout, whose 'rowCount' and
+  'columnCount' count the rows and columns up to the last holding an item: a
+  grid grown to 46341 columns and then rows ended the program, and the most
+  it grew to is kept beside them now, OverflowError. 'QFormLayout.setWidget'
+  far past the last row ran for long, Qt making the rows one at a time (40000
+  rows in 0.44 s, each more slowly): OverflowError where the cells pass an
+  int, MemoryError without room, the rows between made as asked.
+  'QTreeWidget.setColumnCount' looks for room first.
+  'QHeaderView.initializeSections(0, 0)' of a header of two sections left it
+  fewer than its model, and Qt read the others: ValueError. 'setBspTreeDepth'
+  above 29 overflowed Qt's count of the parts of the tree: OverflowError.
+  After: none of the 57 ends the program; the table found none in its 5394
+  calls. Not cured, as Qt's own long run: 'QTableView.setSpan' of a span far
+  past the model ran past 100 seconds when the table was drawn. 1404 such
+  functions of the other packages are not tried yet.
 - P181. Found and struck 2026-12-18, by hand, older: functions of QtCore and
   QtGui that take a number Qt reads as a place or a count without a look. A
   table tried each function of the 1027 whose number is named as a place or a
@@ -1199,7 +1242,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'decodeData' read a count from it and ask for room for that many; a program
   of C++ ends the same way, 3 of 3 times), and 1 is a long loop as asked
   ('movePosition' 2 ** 31 - 1 times). 1990 such functions of the other
-  packages are not tried yet, 586 of them of QtWidgets.
+  packages were not tried then; those of QtWidgets are P183.
 - P182. Found and struck 2026-12-18, by hand, older: a QLatin1StringMatcher
   keeps the address of the letters of its pattern alone, and read them after
   Python had let go of them: 'QLatin1StringMatcher(QLatin1String(text))'
@@ -2702,6 +2745,11 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 03:51: P183, by hand: 'CuteMixin' has '_growTo', and
+  QGraphicsGridLayout '_cuteGridFor'; 58 checks in 11 class files of
+  QtWidgets. No ritual file changed. One new test file, 16 tests, of which 14
+  fail on the code before. The whole suite: 271 of 271 test files pass (55 of
+  them skip something), in 14m36s; the five example checks exit 0.
 - 2026-12-18, 02:34: P181 and P182, by hand: 'CuteMixin' has '_roomFor',
   '_digitsFor', '_cellsFor', '_partThere' and '_baseOf'; 131 checks in 22
   class files of QtCore and QtGui, and the matchers hold their patterns;

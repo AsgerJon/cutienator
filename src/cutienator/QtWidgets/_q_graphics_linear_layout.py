@@ -4,7 +4,9 @@ QGraphicsLinearLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicslinearlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicslinearlayout.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setItemSpacing', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -365,8 +367,23 @@ class QGraphicsLinearLayout(QGraphicsLayout):
 
     spacing : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'index' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many places: C++ would end the
+      program.
     """
     #  void QGraphicsLinearLayout::setItemSpacing(int index, qreal spacing)
+    self._growTo(index, 16, 'QGraphicsLinearLayout::setItemSpacing')
     self.uglySide.call(
         'ritual_ZN21QGraphicsLinearLayout14setItemSpacingEid',
         index, spacing,

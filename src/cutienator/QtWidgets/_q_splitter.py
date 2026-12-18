@@ -4,7 +4,9 @@ QSplitter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qsplitter.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qsplitter.h, Qt 6.12.0. Changes made here are lost, save
+#  'moveSplitter', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -923,8 +925,15 @@ class QSplitter(QFrame):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such widget, where C++ reads memory that is not its own.
     """
     #  void QSplitter::moveSplitter(int pos, int index)
+    self._placeAt(index, self.count())
     self.uglySide.call('ritual_ZN9QSplitter12moveSplitterEii', pos, index)
 
   @overload(int, int)

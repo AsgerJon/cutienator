@@ -4,7 +4,14 @@ QGraphicsGridLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicsgridlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicsgridlayout.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setRowSpacing', 'setColumnSpacing', 'setRowStretchFactor',
+#  'setColumnStretchFactor', 'setRowMinimumHeight', 'setRowPreferredHeight',
+#  'setRowMaximumHeight', 'setRowFixedHeight', 'setColumnMinimumWidth',
+#  'setColumnPreferredWidth', 'setColumnMaximumWidth', 'setColumnFixedWidth',
+#  'setRowAlignment', 'setColumnAlignment', 'addItem', '_cuteGridFor',
+#  written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -636,8 +643,23 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     spacing : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
     """
     #  void QGraphicsGridLayout::setRowSpacing(int row, qreal spacing)
+    self._growTo(row, 16, 'QGraphicsGridLayout::setRowSpacing')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout13setRowSpacingEid', row, spacing,
     )
@@ -659,8 +681,23 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     spacing : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
     """
     #  void QGraphicsGridLayout::setColumnSpacing(int column, qreal spacing)
+    self._growTo(column, 16, 'QGraphicsGridLayout::setColumnSpacing')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout16setColumnSpacingEid',
         column, spacing,
@@ -683,8 +720,28 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     stretch : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setRowStretchFactor(int row, int stretch)
+    self._growTo(row, 64, 'QGraphicsGridLayout::setRowStretchFactor')
+    self._cuteGridFor(
+        row + 1, 0, 'QGraphicsGridLayout::setRowStretchFactor')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout19setRowStretchFactorEii',
         row, stretch,
@@ -707,9 +764,29 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     stretch : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setColumnStretchFactor(int column, int
     #      stretch)
+    self._growTo(column, 64, 'QGraphicsGridLayout::setColumnStretchFactor')
+    self._cuteGridFor(
+        0, column + 1, 'QGraphicsGridLayout::setColumnStretchFactor')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout22setColumnStretchFactorEii',
         column, stretch,
@@ -732,8 +809,28 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     height : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setRowMinimumHeight(int row, qreal height)
+    self._growTo(row, 64, 'QGraphicsGridLayout::setRowMinimumHeight')
+    self._cuteGridFor(
+        row + 1, 0, 'QGraphicsGridLayout::setRowMinimumHeight')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout19setRowMinimumHeightEid',
         row, height,
@@ -756,8 +853,28 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     height : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setRowPreferredHeight(int row, qreal height)
+    self._growTo(row, 64, 'QGraphicsGridLayout::setRowPreferredHeight')
+    self._cuteGridFor(
+        row + 1, 0, 'QGraphicsGridLayout::setRowPreferredHeight')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout21setRowPreferredHeightEid',
         row, height,
@@ -780,8 +897,28 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     height : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setRowMaximumHeight(int row, qreal height)
+    self._growTo(row, 64, 'QGraphicsGridLayout::setRowMaximumHeight')
+    self._cuteGridFor(
+        row + 1, 0, 'QGraphicsGridLayout::setRowMaximumHeight')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout19setRowMaximumHeightEid',
         row, height,
@@ -804,8 +941,28 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     height : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setRowFixedHeight(int row, qreal height)
+    self._growTo(row, 64, 'QGraphicsGridLayout::setRowFixedHeight')
+    self._cuteGridFor(
+        row + 1, 0, 'QGraphicsGridLayout::setRowFixedHeight')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout17setRowFixedHeightEid', row, height,
     )
@@ -827,9 +984,29 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     width : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setColumnMinimumWidth(int column, qreal
     #      width)
+    self._growTo(column, 64, 'QGraphicsGridLayout::setColumnMinimumWidth')
+    self._cuteGridFor(
+        0, column + 1, 'QGraphicsGridLayout::setColumnMinimumWidth')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout21setColumnMinimumWidthEid',
         column, width,
@@ -852,9 +1029,29 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     width : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setColumnPreferredWidth(int column, qreal
     #      width)
+    self._growTo(column, 64, 'QGraphicsGridLayout::setColumnPreferredWidth')
+    self._cuteGridFor(
+        0, column + 1, 'QGraphicsGridLayout::setColumnPreferredWidth')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout23setColumnPreferredWidthEid',
         column, width,
@@ -877,9 +1074,29 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     width : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setColumnMaximumWidth(int column, qreal
     #      width)
+    self._growTo(column, 64, 'QGraphicsGridLayout::setColumnMaximumWidth')
+    self._cuteGridFor(
+        0, column + 1, 'QGraphicsGridLayout::setColumnMaximumWidth')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout21setColumnMaximumWidthEid',
         column, width,
@@ -902,8 +1119,28 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     width : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setColumnFixedWidth(int column, qreal width)
+    self._growTo(column, 64, 'QGraphicsGridLayout::setColumnFixedWidth')
+    self._cuteGridFor(
+        0, column + 1, 'QGraphicsGridLayout::setColumnFixedWidth')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout19setColumnFixedWidthEid',
         column, width,
@@ -926,9 +1163,29 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     alignment : Qt.Alignment
       Passed on as its number.
+
+    Raises
+    ------
+
+    IndexError
+      'row' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'row' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many rows: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setRowAlignment(int row, Qt::Alignment
     #      alignment)
+    self._growTo(row, 64, 'QGraphicsGridLayout::setRowAlignment')
+    self._cuteGridFor(
+        row + 1, 0, 'QGraphicsGridLayout::setRowAlignment')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout15setRowAlignmentEi6QFlagsIN2Qt13Ali'
         'gnmentFlagEE',
@@ -952,9 +1209,29 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     alignment : Qt.Alignment
       Passed on as its number.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below 0, where C++ writes before its list.
+
+    OverflowError
+      'column' is the largest an int holds, and Qt's count of one more
+      overflows.
+
+    MemoryError
+      The system has no room for so many columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::setColumnAlignment(int column, Qt::Alignment
     #      alignment)
+    self._growTo(column, 64, 'QGraphicsGridLayout::setColumnAlignment')
+    self._cuteGridFor(
+        0, column + 1, 'QGraphicsGridLayout::setColumnAlignment')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout18setColumnAlignmentEi6QFlagsIN2Qt13'
         'AlignmentFlagEE',
@@ -1056,6 +1333,43 @@ class QGraphicsGridLayout(QGraphicsLayout):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _cuteGridFor(self, rows: int, columns: int, function: str) -> None:
+    """
+    Looks whether Qt's grid of this layout may grow to as many rows and
+    columns, before a function of Qt that grows it: Qt counts the cells of
+    the grid, rows by columns, in an int, and makes room for them without a
+    look. 'rowCount' and 'columnCount' count the rows and columns up to the
+    last one holding an item, and the grid may have more, so the most this
+    object grew it to is kept beside them, in '__grid_reach__'.
+
+    Parameters
+    ----------
+
+    rows : int
+      How many rows the grid is to have at least.
+
+    columns : int
+      How many columns the grid is to have at least.
+
+    function : str
+      The function of Qt, as 'QGraphicsGridLayout::addItem', for the words
+      of the error.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than an int holds.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
+    """
+    reach = vars(self).get('__grid_reach__', (0, 0))
+    rows = max(rows, reach[0], self.rowCount())
+    columns = max(columns, reach[1], self.columnCount())
+    self._cellsFor(0, rows, columns, 8, function)
+    self.__grid_reach__ = (rows, columns)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1114,9 +1428,30 @@ class QGraphicsGridLayout(QGraphicsLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    OverflowError
+      'row' or 'column' is the largest an int holds, and Qt's count of one
+      more overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::addItem(QGraphicsLayoutItem *item, int row,
     #      int column, int rowSpan, int columnSpan, Qt::Alignment alignment)
+    if row >= 0 and column >= 0 and rowSpan >= 1 and columnSpan >= 1:
+      self._growTo(row + rowSpan - 1, 64,
+                   'QGraphicsGridLayout::addItem')
+      self._growTo(column + columnSpan - 1, 64,
+                   'QGraphicsGridLayout::addItem')
+      self._cuteGridFor(row + rowSpan, column + columnSpan,
+                        'QGraphicsGridLayout::addItem')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout7addItemEP19QGraphicsLayoutItemiiii6'
         'QFlagsIN2Qt13AlignmentFlagEE',
@@ -1157,9 +1492,30 @@ class QGraphicsGridLayout(QGraphicsLayout):
     alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
+
+    Raises
+    ------
+
+    OverflowError
+      'row' or 'column' is the largest an int holds, and Qt's count of one
+      more overflows.
+
+    MemoryError
+      The system has no room for so many rows or columns: C++ would end the
+      program.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
     """
     #  void QGraphicsGridLayout::addItem(QGraphicsLayoutItem *item, int row,
     #      int column, Qt::Alignment alignment)
+    if row >= 0 and column >= 0:
+      self._growTo(row, 64,
+                   'QGraphicsGridLayout::addItem')
+      self._growTo(column, 64,
+                   'QGraphicsGridLayout::addItem')
+      self._cuteGridFor(row + 1, column + 1,
+                        'QGraphicsGridLayout::addItem')
     self.uglySide.call(
         'ritual_ZN19QGraphicsGridLayout7addItemEP19QGraphicsLayoutItemii6QF'
         'lagsIN2Qt13AlignmentFlagEE',

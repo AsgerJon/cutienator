@@ -4,7 +4,9 @@ QGraphicsScene binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicsscene.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicsscene.h, Qt 6.12.0. Changes made here are lost, save
+#  'setBspTreeDepth', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1375,8 +1377,25 @@ class QGraphicsScene(QObject):
 
     depth : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      'depth' is more than 29: Qt's count of the parts of the tree
+      overflows an int.
+
+    MemoryError
+      The system has no room for so deep a tree: C++ would end the program
+      the next time the scene looks for an item.
     """
     #  void QGraphicsScene::setBspTreeDepth(int depth)
+    if depth > 29:
+      infoSpec = """Qt counts the 2 ** (depth + 1) parts of the tree of
+      a scene in an int, which holds them up to a depth of 29, not %d."""
+      raise OverflowError(' '.join((infoSpec % depth).split()))
+    if depth > 0:
+      self._roomFor(1 << depth, 56, 'QGraphicsScene::setBspTreeDepth')
     self.uglySide.call('ritual_ZN14QGraphicsScene15setBspTreeDepthEi', depth)
 
   @overload(QPainterPath, QTransform)
