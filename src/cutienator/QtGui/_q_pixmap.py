@@ -1266,8 +1266,17 @@ class QPixmap(QPaintDevice):
       each a str or bytes, is passed on as the addresses of the texts, each
       ending in a zero byte. An int is taken as an address and passed on as
       it is, and None as no address.
+
+    Raises
+    ------
+
+    ValueError
+      The list holds fewer lines than its first line says, its colors and
+      rows after it, which Qt reads, or no line at all.
     """
     #  QPixmap::QPixmap(const char *const *xpm)
+    from . import QImage as pictures
+    pictures._cuteXpmFits(xpm)
     xpm = self._memoryOf(xpm, ctypes.c_char_p, False)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1EPKPKc', xpm[0],
@@ -1462,10 +1471,11 @@ class QPixmap(QPaintDevice):
 
     buf : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'len' bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused.
 
     len : int
       Passed on as it is.
@@ -1484,11 +1494,20 @@ class QPixmap(QPaintDevice):
     RuntimeError
       A QPainter is at work on this pixmap. C++ ends the program at the
       painter's next line then.
+
+    ValueError
+      The length is below 0, or the memory holds fewer bytes than it says, or
+      None is given with a length above 0.
     """
     #  bool QPixmap::loadFromData(const uchar *buf, uint len, const char
     #      *format, Qt::ImageConversionFlags flags)
     self._refusePainted('loadFromData')
     buf = self._memoryOf(buf, ctypes.c_ubyte, False)
+    if len < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QPixmap::loadFromData' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % len).split()))
+    self._memoryHolds(buf, len, 1, 'QPixmap::loadFromData')
     return self.uglySide.call(
         'ritual_ZN7QPixmap12loadFromDataEPKhjPKc6QFlagsIN2Qt19ImageConversi'
         'onFlagEE',

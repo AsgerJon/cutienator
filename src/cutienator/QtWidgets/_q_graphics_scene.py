@@ -5,8 +5,8 @@ QGraphicsScene binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsscene.h, Qt 6.12.0. Changes made here are lost, save
-#  'setBspTreeDepth', written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setBspTreeDepth', written by hand on 2026-12-18, and 'drawItems', written
+#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3404,11 +3404,12 @@ class QGraphicsScene(QObject):
       Passed on as it is.
 
     items : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'numItems'
+      addresses of items: Qt reads so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. A list or tuple
+      of numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused.
 
     options : Optional[QStyleOptionGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
@@ -3417,11 +3418,23 @@ class QGraphicsScene(QObject):
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory of 'items' holds fewer addresses than 'numItems', or
+      'numItems' is above 1 where 'options' is one a program made, or None is
+      given for either: Qt reads so many there.
     """
     #  void QGraphicsScene::drawItems(QPainter *painter, int numItems,
     #      QGraphicsItem **items, const QStyleOptionGraphicsItem *options,
     #      QWidget *widget)
     items = self._memoryOf(items, ctypes.c_void_p, True)
+    self._memoryHolds(
+        items, numItems, ctypes.sizeof(ctypes.c_void_p),
+        'QGraphicsScene::drawItems')
+    self._oneThere(options, numItems, 'QGraphicsScene::drawItems')
     ritual = (
         'ritual_ZN14QGraphicsScene9drawItemsEP8QPainteriPP13QGraphicsItemPK'
         '24QStyleOptionGraphicsItemP7QWidget')

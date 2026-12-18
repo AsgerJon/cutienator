@@ -31,7 +31,8 @@ QString binding of the Qt C++
 #  'leftJustified', 'rightJustified', 'repeated', 'number', 'setNum',
 #  'replace', 'arg', written by hand on 2026-12-18, and 'toShort',
 #  'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
-#  'toULongLong', written by hand on 2026-12-18, and kept by hand; see
+#  'toULongLong', written by hand on 2026-12-18, and 'fromUtf16', 'fromUcs4',
+#  'setUtf16', written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1038,10 +1039,12 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     unicode : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'size' letters
+      of two bytes, or a zero where 'size' is below 0: Qt reads so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. A list or tuple of numbers is made into numbers as C has them
+      for the call. An int is taken as an address and passed on as it is, as
+      in C++. None is taken as no text.
 
     size : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -1051,9 +1054,19 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer letters than the size says, or, for a size below
+      0, which has Qt read until a zero, no zero.
     """
     #  QString QString::fromUtf16(const char16_t *a0, qsizetype size)
     unicode = CuteMixin._memoryOf(unicode, ctypes.c_ushort, False)
+    if size < 0:
+      CuteMixin._zeroWithin(unicode, 2, 'QString::fromUtf16')
+    CuteMixin._memoryHolds(unicode, size, 2, 'QString::fromUtf16', True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString9fromUtf16EPKDsx', unicode[0], size,
     )
@@ -1073,10 +1086,12 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     unicode : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'size' letters
+      of four bytes, or a zero where 'size' is below 0: Qt reads so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. A list or tuple of numbers is made into numbers as C has
+      them for the call. An int is taken as an address and passed on as it
+      is, as in C++. None is taken as no text.
 
     size : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -1086,9 +1101,19 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer letters than the size says, or, for a size below
+      0, which has Qt read until a zero, no zero.
     """
     #  QString QString::fromUcs4(const char32_t *a0, qsizetype size)
     unicode = CuteMixin._memoryOf(unicode, ctypes.c_uint, False)
+    if size < 0:
+      CuteMixin._zeroWithin(unicode, 4, 'QString::fromUcs4')
+    CuteMixin._memoryHolds(unicode, size, 4, 'QString::fromUcs4', True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString8fromUcs4EPKDix', unicode[0], size,
     )
@@ -1140,10 +1165,11 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     unicode : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'size' letters
+      of two bytes: Qt reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused.
 
     size : int
       Passed on as it is.
@@ -1153,9 +1179,21 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      The size is below 0, or the memory holds fewer letters than it says, or
+      None is given with a size above 0.
     """
     #  QString QString::fromRawData(const char16_t *unicode, qsizetype size)
     unicode = CuteMixin._memoryOf(unicode, ctypes.c_ushort, False)
+    if size < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QString::fromRawData' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % size).split()))
+    CuteMixin._memoryHolds(unicode, size, 2, 'QString::fromRawData')
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString11fromRawDataEPKDsx', unicode[0], size,
     )
@@ -3913,10 +3951,12 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     utf16 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'size' letters
+      of two bytes: Qt reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is taken: the text is
+      then 'size' letters Qt leaves as they are, as in C++.
 
     size : int
       Passed on as it is.
@@ -3926,9 +3966,20 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    ValueError
+      The size is below 0, or the memory holds fewer letters than it says.
     """
     #  QString &QString::setUtf16(const char16_t *utf16, qsizetype size)
     utf16 = self._memoryOf(utf16, ctypes.c_ushort, False)
+    if size < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QString::setUtf16' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % size).split()))
+    self._memoryHolds(utf16, size, 2, 'QString::setUtf16', True)
     address = self.uglySide.call(
         'ritual_ZN7QString8setUtf16EPKDsx', utf16[0], size,
     )

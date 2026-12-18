@@ -4,7 +4,9 @@ QFontMetricsF binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qfontmetrics.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qfontmetrics.h, Qt 6.12.0. Changes made here are lost, save
+#  'boundingRect', 'size', written by hand on 2026-12-18 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -489,21 +491,30 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
     tabarray : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address. May be left out, as in Qt: it is then None.
+      Memory Qt reads: any object with the buffer protocol, as a bytearray or
+      an array.array of numbers of four bytes, the places of the tabs, ending
+      in a 0: Qt reads up to the 0 without a look, and memory with none is
+      refused. A list or tuple of numbers is made into numbers as C has them
+      for the call; put the 0 at its end. An int is taken as an address and
+      passed on as it is, as in C++, and None as no tabs.
 
     Returns
     -------
 
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The memory of 'tabarray' holds no zero, which Qt reads its numbers
+      until.
     """
     #  QRectF QFontMetricsF::boundingRect(const QRectF &r, int flags, const
     #      QString &string, int tabstops, int *tabarray) const
     tabarray = self._memoryOf(tabarray, ctypes.c_int, True)
+    self._zeroWithin(tabarray, 4, 'QFontMetricsF::boundingRect')
     address = self.uglySide.call(
         'ritual_ZNK13QFontMetricsF12boundingRectERK6QRectFiRK7QStringiPi',
         self._valueOf(r), flags, string, tabstops, tabarray[0],
@@ -540,21 +551,30 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
     tabarray : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address. May be left out, as in Qt: it is then None.
+      Memory Qt reads: any object with the buffer protocol, as a bytearray or
+      an array.array of numbers of four bytes, the places of the tabs, ending
+      in a 0: Qt reads up to the 0 without a look, and memory with none is
+      refused. A list or tuple of numbers is made into numbers as C has them
+      for the call; put the 0 at its end. An int is taken as an address and
+      passed on as it is, as in C++, and None as no tabs.
 
     Returns
     -------
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The memory of 'tabarray' holds no zero, which Qt reads its numbers
+      until.
     """
     #  QSizeF QFontMetricsF::size(int flags, const QString &str, int
     #      tabstops, int *tabarray) const
     tabarray = self._memoryOf(tabarray, ctypes.c_int, True)
+    self._zeroWithin(tabarray, 4, 'QFontMetricsF::size')
     address = self.uglySide.call(
         'ritual_ZNK13QFontMetricsF4sizeEiRK7QStringiPi',
         flags, str, tabstops, tabarray[0],

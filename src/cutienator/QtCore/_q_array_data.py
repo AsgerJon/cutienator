@@ -5,7 +5,8 @@ QArrayData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qarraydata.h, Qt 6.12.0. Changes made here are lost, save
-#  'reallocateUnaligned', written by hand on 2026-12-06 and kept by hand;
+#  'reallocateUnaligned', written by hand on 2026-12-06, and 'allocate',
+#  'allocate1', 'allocate2', written by hand on 2026-12-18, and kept by hand;
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -144,10 +145,19 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than one address, which Qt writes there, or None
+      is given.
     """
     #  void *QArrayData::allocate(QArrayData **pdata, qsizetype objectSize,
     #      qsizetype alignment, qsizetype capacity, AllocationOption option)
     pdata = CuteMixin._memoryOf(pdata, ctypes.c_void_p, True)
+    CuteMixin._memoryHolds(
+        pdata, 1, ctypes.sizeof(ctypes.c_void_p), 'QArrayData::allocate')
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QArrayData8allocateEPPS_xxxNS_16AllocationOptionE',
@@ -191,10 +201,19 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than one address, which Qt writes there, or None
+      is given.
     """
     #  void *QArrayData::allocate1(QArrayData **pdata, qsizetype capacity,
     #      AllocationOption option)
     pdata = CuteMixin._memoryOf(pdata, ctypes.c_void_p, True)
+    CuteMixin._memoryHolds(
+        pdata, 1, ctypes.sizeof(ctypes.c_void_p), 'QArrayData::allocate1')
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QArrayData9allocate1EPPS_xNS_16AllocationOptionE',
@@ -238,10 +257,19 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than one address, which Qt writes there, or None
+      is given.
     """
     #  void *QArrayData::allocate2(QArrayData **pdata, qsizetype capacity,
     #      AllocationOption option)
     pdata = CuteMixin._memoryOf(pdata, ctypes.c_void_p, True)
+    CuteMixin._memoryHolds(
+        pdata, 1, ctypes.sizeof(ctypes.c_void_p), 'QArrayData::allocate2')
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QArrayData9allocate2EPPS_xNS_16AllocationOptionE',

@@ -8,7 +8,8 @@ QIODevice binding of the Qt C++
 #  '__init__', 'readData', 'writeData', '__virtual_functions__' (with
 #  'readData', 'readLineData', 'writeData'), written by hand on 2026-12-07,
 #  and 'read', 'readLine', 'readLineInto', written by hand on 2026-12-18, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'peek', 'getChar', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -811,16 +812,25 @@ class QIODevice(QObject, QIODeviceBase):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxlen' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QIODevice::read(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::read')
     return self.uglySide.call(
         'ritual_ZN9QIODevice4readEPcx', data[0], maxlen,
     )
@@ -888,16 +898,25 @@ class QIODevice(QObject, QIODeviceBase):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxlen' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QIODevice::readLine(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::readLine')
     return self.uglySide.call(
         'ritual_ZN9QIODevice8readLineEPcx', data[0], maxlen,
     )
@@ -1062,16 +1081,25 @@ class QIODevice(QObject, QIODeviceBase):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxlen' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QIODevice::peek(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::peek')
     return self.uglySide.call(
         'ritual_ZN9QIODevice4peekEPcx', data[0], maxlen,
     )
@@ -1184,13 +1212,21 @@ class QIODevice(QObject, QIODeviceBase):
 
     c : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least one
+      byte: Qt writes up to so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is taken, and Qt then drops the
+      byte it read, as in C++.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds no byte, which Qt writes there.
     """
     #  bool QIODevice::getChar(char *c)
     c = self._memoryOf(c, ctypes.c_char, True)
+    self._memoryHolds(c, 1, 1, 'QIODevice::getChar', True)
     return self.uglySide.call('ritual_ZN9QIODevice7getCharEPc', c[0])
 
   def readyRead(self) -> None:
@@ -1292,12 +1328,12 @@ class QIODevice(QObject, QIODeviceBase):
     ----------
 
     data : object
-      The memory Qt lends to be filled: a writable memoryview of 'maxlen'
-      bytes, as 'data[:3] = b"abc"' fills it. What it holds is written into
-      Qt's memory as the method returns, and the view is released: kept
-      after the call it raises 'ValueError', and a view made of it and kept,
-      as 'data[2:]', has the call refused with 'BufferError'. None where Qt
-      hands no memory.
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxlen' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxlen' is above 0.
 
     maxlen : int
       How many bytes 'data' holds.
@@ -1322,6 +1358,10 @@ class QIODevice(QObject, QIODeviceBase):
       Called on an object of a class of a program built on QIODevice, as
       'super().readData(data, maxlen)': Qt has no 'readData' of its own to
       run.
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  Written by hand on 2026-12-14 (the ledger's P79): the call to Qt,
     #  for a device Qt made of a class of its own, in the shape
@@ -1333,6 +1373,7 @@ class QIODevice(QObject, QIODeviceBase):
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::readData')
     return self.uglySide.call(
         'ritual_ZN9QIODevice8readDataEPcx', data[0], maxlen,
     )
@@ -1349,16 +1390,25 @@ class QIODevice(QObject, QIODeviceBase):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxlen' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::readLineData')
     ritual = 'ritual_ZN9QIODevice12readLineDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QIODevice12readLineDataEPcx'

@@ -324,6 +324,183 @@ class CuteMixin(BaseObject):
     made = (ctypes.c_char * view.nbytes).from_buffer(view)
     return ctypes.addressof(made), made
 
+  @staticmethod
+  def _memoryHolds(
+      given: Tuple[Optional[int], Any],
+      count: int,
+      each: int,
+      function: str,
+      empty: bool = False,
+  ) -> None:
+    """
+    Looks whether the memory '_memoryOf' gave for a call holds what a
+    function of Qt reads or writes there without a look: 'count' things of
+    'each' bytes, from where it begins. A count of 0 or less reads and
+    writes nothing. An address given as an int is the program's word, as
+    in C++, and is not looked at. Written by hand on 2026-12-18 (the
+    ledger's P180): Qt read and wrote past the memory it was handed.
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave: the address, and what holds the memory.
+
+    count : int
+      How many things Qt reads or writes there.
+
+    each : int
+      How many bytes each of them has.
+
+    function : str
+      The function of Qt, as 'QIODevice::read', for the words of the
+      error.
+
+    empty : bool
+      Whether Qt takes no memory, None, there and then reads and writes
+      nothing; otherwise it reads or writes at an address of nothing.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than Qt reads or writes there, or None was
+      given where Qt reads or writes.
+    """
+    address, made = given
+    if count <= 0:
+      return
+    if made is None:
+      if address is not None or empty:
+        return
+      infoSpec = """Qt's '%s' reaches %d %s in the memory it is handed,
+      without a look, and None was given: hand it memory."""
+      need = count * each
+      info = infoSpec % (function, need, 'byte' if need == 1 else 'bytes')
+      raise ValueError(' '.join(info.split()))
+    if isinstance(made, bytes):
+      size = len(made)
+    else:
+      size = ctypes.sizeof(made)
+    if count * each <= size:
+      return
+    infoSpec = """Qt's '%s' reaches %d %s into the memory it is handed,
+    without a look, and the memory holds %d: hand it as much memory, or a
+    smaller count."""
+    need = count * each
+    unit = 'byte' if need == 1 else 'bytes'
+    info = infoSpec % (function, need, unit, size)
+    raise ValueError(' '.join(info.split()))
+
+  @staticmethod
+  def _zeroWithin(
+      given: Tuple[Optional[int], Any],
+      each: int,
+      function: str,
+  ) -> None:
+    """
+    Looks whether the memory '_memoryOf' gave for a call holds a zero of
+    'each' bytes, as a function of Qt that reads until it meets one does:
+    a text of C, or a length of -1 that says 'until the zero'. Bytes of
+    Python have a zero after their last byte, and so hold one where each
+    is one byte. An address given as an int and None are left alone, as
+    in '_memoryHolds'. Written by hand on 2026-12-18 (the ledger's P180).
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave: the address, and what holds the memory.
+
+    each : int
+      How many bytes each thing Qt reads there has; the zero is one of
+      them.
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds no zero, and Qt would read past it looking for
+      one.
+    """
+    address, made = given
+    if made is None:
+      return
+    if isinstance(made, bytes):
+      if each == 1:
+        return
+      data = made
+    else:
+      data = bytes(made)
+    zero = bytes(each)
+    found = data.find(zero)
+    while found >= 0 and found % each:
+      found = data.find(zero, found + 1)
+    if found >= 0:
+      return
+    infoSpec = """Qt's '%s' reads the memory it is handed until it meets a
+    zero of %d bytes, without a look, and the memory holds none: put one
+    at its end, or hand over a length."""
+    info = infoSpec % (function, each)
+    raise ValueError(' '.join(info.split()))
+
+  @staticmethod
+  def _oneThere(
+      thing: Any,
+      count: int,
+      function: str,
+      empty: bool = False,
+  ) -> None:
+    """
+    Looks at a count of things a function of Qt reads or writes from the
+    address of one object on, as 'QPaintEngine::drawRects(const QRect *,
+    int)': C++ hands it an array of them, and an object a program made is
+    one. One that Qt gave by its address may stand in an array of Qt's, and
+    the count is then the program's to know, as in C++. Written by hand on
+    2026-12-18 (the ledger's P180): Qt read and wrote past the one object.
+
+    Parameters
+    ----------
+
+    thing : Any
+      The object, a cute object or None.
+
+    count : int
+      How many things Qt reads or writes from there on.
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    empty : bool
+      Whether Qt takes None there and then reads nothing.
+
+    Raises
+    ------
+
+    ValueError
+      The count is more than one where one object a program made is
+      given, or more than none where None is given and Qt reads at an
+      address of nothing.
+    """
+    if count <= 0:
+      return
+    if thing is None:
+      if empty:
+        return
+      infoSpec = """Qt's '%s' reads %d things from the address it is
+      handed, without a look, and None was given."""
+      raise ValueError(' '.join((infoSpec % (function, count)).split()))
+    if count == 1 or not thing.uglySide.isOwned():
+      return
+    infoSpec = """Qt's '%s' reaches %d things from the address of the one
+    it is handed, without a look, and one '%s' a program made is one:
+    give a count of 1, or a list where a form takes one."""
+    info = infoSpec % (function, count, type(thing).__name__)
+    raise ValueError(' '.join(info.split()))
+
   def _placeAt(self, place: int, size: int) -> int:
     """
     Gives a place in this object as it is, where there is one: for a function

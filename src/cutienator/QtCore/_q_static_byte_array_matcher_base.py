@@ -4,7 +4,9 @@ QStaticByteArrayMatcherBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'indexOfIn', written by hand on 2026-12-18 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -134,10 +136,23 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
 
     from_ : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'nlen' or 'hlen' is more than the bytes of its text, or a text is None
+      with its length above 0: Qt reads so many bytes there.
     """
     #  qsizetype QStaticByteArrayMatcherBase::indexOfIn(const char *needle,
     #      size_t nlen, const char *haystack, qsizetype hlen, qsizetype from)
     #      const
+    self._memoryHolds(
+        (None, self._bytesOf(needle)), nlen, 1,
+        'QStaticByteArrayMatcherBase::indexOfIn')
+    self._memoryHolds(
+        (None, self._bytesOf(haystack)), hlen, 1,
+        'QStaticByteArrayMatcherBase::indexOfIn')
     return self.uglySide.call(
         'ritual_ZNK27QStaticByteArrayMatcherBase9indexOfInEPKcmS1_xx',
         self._bytesOf(needle), nlen, self._bytesOf(haystack), hlen, from_,
@@ -190,9 +205,19 @@ class QStaticByteArrayMatcherBase(CuteMixin, metaclass=MetaCute):
 
     n : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'n' is more than the bytes of 'pattern', or 'pattern' is None with 'n'
+      above 0: Qt reads so many bytes there.
     """
     #  QStaticByteArrayMatcherBase::QStaticByteArrayMatcherBase(const char
     #      *pattern, size_t n)
+    self._memoryHolds(
+        (None, self._bytesOf(pattern)), n, 1,
+        'QStaticByteArrayMatcherBase::QStaticByteArrayMatcherBase')
     self._noteCreation(QStaticByteArrayMatcherBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN27QStaticByteArrayMatcherBaseC1EPKcm',
         self._bytesOf(pattern), n,

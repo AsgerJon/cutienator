@@ -8,7 +8,8 @@ QCborValue binding of the Qt C++
 #  '__init__', '_cuteTagNumber', 'tag', '__implicit_from__', written by hand
 #  on 2026-12-07 (the first, its form taking an int, again on 2026-12-16),
 #  and '__doc__', written by hand on 2026-12-16, and '__iter__', written by
-#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and 'fromCbor', written by hand on 2026-12-18, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -383,10 +384,12 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'len' bytes, or
+      a zero byte where 'len' is below 0: Qt reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is taken as no data.
 
     len : int
       Passed on as it is.
@@ -400,10 +403,20 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
     QCborValue
       A new cute QCborValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the length says, or, for a length
+      below 0, which has Qt read until a zero byte, no zero byte.
     """
     #  QCborValue QCborValue::fromCbor(const quint8 *data, qsizetype len,
     #      QCborParserError *error)
     data = CuteMixin._memoryOf(data, ctypes.c_ubyte, False)
+    if len < 0:
+      CuteMixin._zeroWithin(data, 1, 'QCborValue::fromCbor')
+    CuteMixin._memoryHolds(data, len, 1, 'QCborValue::fromCbor', True)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue8fromCborEPKhxP16QCborParserError',
         data[0], len, CuteMixin._addressOf(error),

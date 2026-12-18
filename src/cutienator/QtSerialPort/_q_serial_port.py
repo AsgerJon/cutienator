@@ -7,7 +7,8 @@ QSerialPort binding of the Qt C++
 #  QtSerialPort/qserialport.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableDataBits', 'bindableError', 'bindableFlowControl',
 #  'bindableIsBreakEnabled', 'bindableParity', 'bindableStopBits', written by
-#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-04, and 'readData', 'readLineData', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1259,16 +1260,25 @@ class QSerialPort(QIODevice):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxSize' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxSize' is above 0.
 
     maxSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QSerialPort::readData(char *data, qint64 maxSize)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxSize, 1, 'QSerialPort::readData')
     ritual = 'ritual_ZN11QSerialPort8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSerialPort8readDataEPcx'
@@ -1287,16 +1297,25 @@ class QSerialPort(QIODevice):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxSize' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxSize' is above 0.
 
     maxSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QSerialPort::readLineData(char *data, qint64 maxSize)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxSize, 1, 'QSerialPort::readLineData')
     ritual = 'ritual_ZN11QSerialPort12readLineDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSerialPort12readLineDataEPcx'

@@ -6,8 +6,8 @@ QRandomGenerator binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost, save
 #  '_findUIntRow', 'fillRange', written by hand on 2026-12-06, and 'bounded',
-#  '__doc__', written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__doc__', written by hand on 2026-12-16, and '__init__', written by hand
+#  on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -376,17 +376,31 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
 
     seedBuffer : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'len' numbers of
+      four bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused.
 
     len : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The length is below 0, or the memory holds fewer numbers than it says,
+      or None is given with a length above 0.
     """
     #  QRandomGenerator::QRandomGenerator(const quint32 *seedBuffer,
     #      qsizetype len)
     seedBuffer = self._memoryOf(seedBuffer, ctypes.c_uint, False)
+    if len < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QRandomGenerator::QRandomGenerator' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % len).split()))
+    self._memoryHolds(
+        seedBuffer, len, 4, 'QRandomGenerator::QRandomGenerator')
     self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QRandomGeneratorC1EPKjx', seedBuffer[0], len,
     ))
@@ -406,23 +420,28 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     ----------
 
     begin : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      The address of the first number, an int, as in C++, or None. Memory of
+      Python is refused: give it with its length to the form taking one.
 
     end : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      The address after the last number, an int, as in C++, or None.
+
+    Raises
+    ------
+
+    ValueError
+      Memory of Python is given: 'begin' and 'end' are two places in one
+      piece of memory, which two objects never are.
     """
     #  QRandomGenerator::QRandomGenerator(const quint32 *begin, const quint32
     #      *end)
     begin = self._memoryOf(begin, ctypes.c_uint, False)
     end = self._memoryOf(end, ctypes.c_uint, False)
+    if begin[1] is not None or end[1] is not None:
+      info = """Qt reads the numbers from 'begin' up to 'end', two places
+      in one piece of memory, and Python hands over two objects: give one
+      with its length."""
+      raise ValueError(' '.join(info.split()))
     self._noteCreation(QRandomGenerator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QRandomGeneratorC1EPKjS1_', begin[0], end[0],
     ))

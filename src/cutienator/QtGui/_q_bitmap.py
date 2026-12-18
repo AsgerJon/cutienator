@@ -5,7 +5,8 @@ QBitmap binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbitmap.h,
 #  Qt 6.12.0. Changes made here are lost, save 'swap', written by hand on
-#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'fromData', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -149,10 +150,12 @@ class QBitmap(QPixmap):
 
     bits : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least (width + 7) / 8
+      bytes for each line of the bitmap: Qt reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused.
 
     monoFormat : QImage.Format
       Passed on as its number. May be left out, as in Qt: it is then
@@ -163,10 +166,26 @@ class QBitmap(QPixmap):
 
     QBitmap
       A new cute QBitmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the bitmap takes, (width + 7) / 8 for
+      each line, or None is given, or the width is so far below 0 that Qt
+      copies a count below 0.
     """
     #  QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
     #      QImage::Format monoFormat)
     bits = CuteMixin._memoryOf(bits, ctypes.c_ubyte, False)
+    width, height = size.width(), size.height()
+    if height > 0 and width + 7 <= -8:
+      infoSpec = """Qt's 'QBitmap::fromData' copies (%d + 7) / 8 bytes for
+      each line, a count below 0."""
+      raise ValueError(' '.join((infoSpec % width).split()))
+    CuteMixin._memoryHolds(
+        bits, (width + 7) // 8 * height if width > 0 else 0, 1,
+        'QBitmap::fromData')
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBitmap8fromDataERK5QSizePKhN6QImage6FormatE',
         CuteMixin._valueOf(size), bits[0], monoFormat.value,

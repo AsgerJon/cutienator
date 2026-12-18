@@ -591,9 +591,14 @@ class QStringDecoder(QStringConverter):
 
     ValueError
       'maxlen' is negative. Nothing reaches C++ then.
+
+    ValueError
+      'maxlen' is above 1 where 'out' is one QChar a program made: Qt writes
+      up to so many letters from there on.
     """
     #  FinalizeResultQChar QStringDecoder::finalize(QChar *out, qsizetype
     #      maxlen)
+    self._oneThere(out, maxlen, 'QStringDecoder::finalize', True)
     if maxlen < 0:
       infoSpec = """Qt's 'QStringDecoder::finalize' writes at most
       'maxlen' letters, and %d is no number of letters."""

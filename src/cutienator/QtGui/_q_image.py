@@ -12,8 +12,9 @@ QImage binding of the Qt C++
 #  'convertToFormat_inplace', 'convertToColorSpace', 'applyColorTransform',
 #  'invertPixels', '_refuseRecolored', '__moving_formats__',
 #  '__inverting_formats__', written by hand on 2026-12-17, and 'color',
-#  'smoothScaled', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'smoothScaled', written by hand on 2026-12-18, and 'fromData',
+#  '_cuteBytesFit', '_cuteXpmFits', written by hand on 2026-12-18, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -330,10 +331,11 @@ class QImage(QPaintDevice):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'size' bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused.
 
     size : int
       Passed on as it is.
@@ -347,10 +349,22 @@ class QImage(QPaintDevice):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The length is below 0, or the memory holds fewer bytes than it says, or
+      None is given with a length above 0.
     """
     #  QImage QImage::fromData(const uchar *data, int size, const char
     #      *format)
     data = CuteMixin._memoryOf(data, ctypes.c_ubyte, False)
+    if size < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QImage::fromData' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % size).split()))
+    CuteMixin._memoryHolds(data, size, 1, 'QImage::fromData')
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImage8fromDataEPKhiPKc',
         data[0], size, CuteMixin._bytesOf(format),
@@ -2534,12 +2548,13 @@ class QImage(QPaintDevice):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the height times
+      the bytes of a line, the width times the bits of the format, rounded up
+      to 4 bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address. Memory of
-      Python is kept until Qt says that the last QImage, QPixmap or QVariant
-      sharing it is gone; see '_cuteOver'.
+      address and passed on as it is, as in C++. None is taken, and makes a
+      null picture.
 
     width : int
       Passed on as it is.
@@ -2561,10 +2576,18 @@ class QImage(QPaintDevice):
       needs: Python cannot know how much Qt writes there. Qt is handed where
       it begins. An int is taken as an address and passed on as it is, and
       None as no address. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the picture takes, its lines times
+      its height, which Qt reads there for as long as the picture is used.
     """
     #  QImage::QImage(const uchar *data, int width, int height, Format
     #      format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
+    self._cuteBytesFit(data, width, height, 0, format)
     cleanupInfo = self._memoryOf(cleanupInfo, None, True)
     self._noteCreation(QImage, lambda: self._cuteOver(
         'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_',
@@ -2600,12 +2623,13 @@ class QImage(QPaintDevice):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address. Memory of
-      Python is kept until Qt says that the last QImage, QPixmap or QVariant
-      sharing it is gone; see '_cuteOver'.
+      bytearray, a memoryview or an array.array, of at least the height times
+      'bytesPerLine', or, for 'bytesPerLine' of 0 or less, the height times
+      the width times the bits of the format, rounded up to 4 bytes: Qt reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is taken, and makes a null picture.
 
     width : int
       Passed on as it is.
@@ -2630,11 +2654,19 @@ class QImage(QPaintDevice):
       needs: Python cannot know how much Qt writes there. Qt is handed where
       it begins. An int is taken as an address and passed on as it is, and
       None as no address. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the picture takes, its lines times
+      its height, which Qt reads there for as long as the picture is used.
     """
     #  QImage::QImage(const uchar *data, int width, int height, qsizetype
     #      bytesPerLine, Format format, QImageCleanupFunction
     #      cleanupFunction, void *cleanupInfo)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
+    self._cuteBytesFit(data, width, height, bytesPerLine, format)
     cleanupInfo = self._memoryOf(cleanupInfo, None, True)
     self._noteCreation(QImage, lambda: self._cuteOver(
         'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_',
@@ -2661,8 +2693,16 @@ class QImage(QPaintDevice):
       each a str or bytes, is passed on as the addresses of the texts, each
       ending in a zero byte. An int is taken as an address and passed on as
       it is, and None as no address.
+
+    Raises
+    ------
+
+    ValueError
+      The list holds fewer lines than its first line says, its colors and
+      rows after it, which Qt reads, or no line at all.
     """
     #  QImage::QImage(const char *const *xpm)
+    QImage._cuteXpmFits(xpm)
     xpm = self._memoryOf(xpm, ctypes.c_char_p, False)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImageC1EPKPKc', xpm[0],
@@ -2672,6 +2712,109 @@ class QImage(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _cuteBytesFit(
+      given: Tuple[Optional[int], Any],
+      width: int,
+      height: int,
+      bytesPerLine: int,
+      format: QImage.Format,
+  ) -> None:
+    """
+    Looks whether memory a picture is made over holds the bytes Qt reads
+    there, as Qt counts them in 'QImageData::create': each line holds
+    'bytesPerLine' bytes, or, for 0 or less, the width times the bits of
+    the format rounded up to 4 bytes. A picture Qt makes null itself, of
+    no memory, width, height or format, or of more than its counts hold,
+    reads nothing.
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave for the memory.
+
+    width : int
+      The width of the picture.
+
+    height : int
+      The height of the picture.
+
+    bytesPerLine : int
+      The bytes of a line, or 0 or less for Qt's own count.
+
+    format : QImage.Format
+      The format of the picture.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the picture takes.
+    """
+    if min(width, height) <= 0:
+      return
+    depth = QImage.toPixelFormat(format).bitsPerPixel()
+    if depth <= 0 or width > (2 ** 31 - 32) // depth:
+      return
+    line = (width * depth + 31) // 32 * 4
+    if bytesPerLine > 0:
+      if bytesPerLine < (width * depth + 7) // 8:
+        return
+      line = bytesPerLine
+    if line * height >= 2 ** 63:
+      return
+    CuteMixin._memoryHolds(
+        given, line * height, 1, 'QImage::QImage', True)
+
+  @staticmethod
+  def _cuteXpmFits(xpm: Any) -> None:
+    """
+    Looks whether a picture of XPM, a list of its lines, has as many lines
+    as its first line says: Qt reads the colors and the rows after it
+    without a look, where a file of it would end. The first line is read as
+    Qt reads it, four numbers: the width, the height, the number of colors
+    and the letters of a color. Where Qt finds them not right, it reads no
+    more lines. An address given as an int, and None, are left alone.
+
+    Parameters
+    ----------
+
+    xpm : Any
+      What the picture is made of.
+
+    Raises
+    ------
+
+    ValueError
+      The list holds fewer lines than its first line says, or none.
+    """
+    import re
+    if xpm is None or isinstance(xpm, int):
+      return
+    if not isinstance(xpm, (list, tuple)):
+      if memoryview(xpm).nbytes >= ctypes.sizeof(ctypes.c_char_p):
+        return
+      lines, need = 0, 1
+    else:
+      lines, need = len(xpm), 1
+      first = xpm[0] if xpm else ''
+      if isinstance(first, bytes):
+        first = first.decode('latin-1')
+      found = re.match(r'\s*([-+]?\d+)' * 4, str(first))
+      if found is not None:
+        width, height, colors, letters = map(int, found.groups())
+        if 0 < width <= 32767 and 0 < height <= 32767 and (
+            0 < colors <= 64 ** 4 and 0 < letters <= 15):
+          need = 1 + colors + height
+    if lines >= need:
+      return
+    infoSpec = """A picture of XPM was handed over with %d lines, and Qt
+    reads %d: its first line, and after it as many colors and rows as that
+    line says, without a look."""
+    raise ValueError(' '.join((infoSpec % (lines, need)).split()))
+
 
   @staticmethod
   def _cutePixels() -> tuple:
@@ -3365,10 +3508,11 @@ class QImage(QPaintDevice):
 
     buf : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'len' bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused.
 
     len : int
       Passed on as it is.
@@ -3383,11 +3527,20 @@ class QImage(QPaintDevice):
     RuntimeError
       A QPainter is at work on this image. C++ ends the program at the
       painter's next line then.
+
+    ValueError
+      The length is below 0, or the memory holds fewer bytes than it says, or
+      None is given with a length above 0.
     """
     #  bool QImage::loadFromData(const uchar *buf, int len, const char
     #      *format)
     self._refusePainted('loadFromData')
     buf = self._memoryOf(buf, ctypes.c_ubyte, False)
+    if len < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QImage::loadFromData' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % len).split()))
+    self._memoryHolds(buf, len, 1, 'QImage::loadFromData')
     return self.uglySide.call(
         'ritual_ZN6QImage12loadFromDataEPKhiPKc',
         buf[0], len, self._bytesOf(format),

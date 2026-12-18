@@ -5,8 +5,9 @@ QAudioFormat binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qaudioformat.h, Qt 6.12.0. Changes made here are lost, save
-#  'NChannelPositions', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'NChannelPositions', written by hand on 2026-12-17, and
+#  'normalizedSampleValue', written by hand on 2026-12-18, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -444,12 +445,24 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
 
     sample : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the bytes of one
+      sample, 'bytesPerSample()': Qt reads so many there without a look, and
+      a smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused for a
+      format of known samples.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than one sample of the format, which Qt
+      reads, or None is given for a format of known samples.
     """
     #  float QAudioFormat::normalizedSampleValue(const void *sample) const
     sample = self._memoryOf(sample, None, False)
+    self._memoryHolds(
+        sample, self.bytesPerSample(), 1,
+        'QAudioFormat::normalizedSampleValue')
     return self.uglySide.call(
         'ritual_ZNK12QAudioFormat21normalizedSampleValueEPKv', sample[0],
     )

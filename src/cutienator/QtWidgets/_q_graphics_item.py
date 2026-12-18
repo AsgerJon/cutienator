@@ -6,7 +6,8 @@ QGraphicsItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'ItemType', written by hand on 2026-12-13, and 'paint', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'isBlockedByModalPanel', written by hand on 2026-12-18,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -870,10 +871,19 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       needs: Python cannot know how much Qt writes there. Qt is handed where
       it begins. An int is taken as an address and passed on as it is, and
       None as no address. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than one address, which Qt writes there.
     """
     #  bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem
     #      **blockingPanel) const
     blockingPanel = self._memoryOf(blockingPanel, ctypes.c_void_p, True)
+    self._memoryHolds(
+        blockingPanel, 1, ctypes.sizeof(ctypes.c_void_p),
+        'QGraphicsItem::isBlockedByModalPanel', True)
     return self._callAs(
         'QGraphicsItem',
         'ritual_ZNK13QGraphicsItem21isBlockedByModalPanelEPPS_',

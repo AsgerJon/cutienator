@@ -5,8 +5,9 @@ QPaintEngine binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
-#  '_cuteOf', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_cuteOf', written by hand on 2026-12-15, and 'drawLines', 'drawPoints',
+#  'drawPolygon', 'drawRects', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1018,8 +1019,16 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     rectCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'rectCount' is above 1 where 'rects' is one QRect a program made, or
+      above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawRects(const QRect *rects, int rectCount)
+    self._oneThere(rects, rectCount, 'QPaintEngine::drawRects')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawRectsEPK5QRecti',
         self._addressOf(rects), rectCount,
@@ -1042,8 +1051,16 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     rectCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'rectCount' is above 1 where 'rects' is one QRectF a program made, or
+      above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawRects(const QRectF *rects, int rectCount)
+    self._oneThere(rects, rectCount, 'QPaintEngine::drawRects')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawRectsEPK6QRectFi',
         self._addressOf(rects), rectCount,
@@ -1109,8 +1126,16 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     lineCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'lineCount' is above 1 where 'lines' is one QLine a program made, or
+      above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawLines(const QLine *lines, int lineCount)
+    self._oneThere(lines, lineCount, 'QPaintEngine::drawLines')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawLinesEPK5QLinei',
         self._addressOf(lines), lineCount,
@@ -1133,8 +1158,16 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     lineCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'lineCount' is above 1 where 'lines' is one QLineF a program made, or
+      above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawLines(const QLineF *lines, int lineCount)
+    self._oneThere(lines, lineCount, 'QPaintEngine::drawLines')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawLinesEPK6QLineFi',
         self._addressOf(lines), lineCount,
@@ -1259,8 +1292,16 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     pointCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'pointCount' is above 1 where 'points' is one QPointF a program made,
+      or above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawPoints(const QPointF *points, int pointCount)
+    self._oneThere(points, pointCount, 'QPaintEngine::drawPoints')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine10drawPointsEPK7QPointFi',
         self._addressOf(points), pointCount,
@@ -1283,8 +1324,16 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     pointCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'pointCount' is above 1 where 'points' is one QPoint a program made, or
+      above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawPoints(const QPoint *points, int pointCount)
+    self._oneThere(points, pointCount, 'QPaintEngine::drawPoints')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine10drawPointsEPK6QPointi',
         self._addressOf(points), pointCount,
@@ -1378,9 +1427,17 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     mode : PolygonDrawMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'pointCount' is above 1 where 'points' is one QPointF a program made,
+      or above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawPolygon(const QPointF *points, int pointCount,
     #      PolygonDrawMode mode)
+    self._oneThere(points, pointCount, 'QPaintEngine::drawPolygon')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDr'
         'awModeE',
@@ -1412,9 +1469,17 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     mode : PolygonDrawMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'pointCount' is above 1 where 'points' is one QPoint a program made, or
+      above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawPolygon(const QPoint *points, int pointCount,
     #      PolygonDrawMode mode)
+    self._oneThere(points, pointCount, 'QPaintEngine::drawPolygon')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDra'
         'wModeE',

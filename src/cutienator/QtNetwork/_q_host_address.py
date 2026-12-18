@@ -8,7 +8,8 @@ QHostAddress binding of the Qt C++
 #  'parseSubnet', written by hand on 2026-12-06, and 'isInSubnet', written by
 #  hand on 2026-12-17, and 'NetworkLayerProtocol', 'IPv4Protocol',
 #  'IPv6Protocol', 'AnyIPProtocol', 'UnknownNetworkLayerProtocol', written by
-#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and '__init__', 'setAddress', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -514,10 +515,23 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     ----------
 
     address : Optional[int]
-      The address of a 'sockaddr', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address of a 'sockaddr', which no cute class stands for. Python
+      reaches this form with None alone, which is refused: Qt reads the
+      struct there without a look. An int is taken by the form of an address
+      of IPv4.
+
+    Raises
+    ------
+
+    ValueError
+      None is given, the one value that reaches this form: Qt reads a
+      'sockaddr' there.
     """
     #  void QHostAddress::setAddress(const sockaddr *address)
+    if address is None:
+      info = """Qt reads a 'sockaddr' at the address without a look, and
+      None is none."""
+      raise ValueError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN12QHostAddress10setAddressEPK8sockaddr', address,
     )
@@ -534,13 +548,21 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
 
     ip6Addr : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer than 16 bytes, which Qt reads, or None is given.
     """
     #  void QHostAddress::setAddress(const quint8 *ip6Addr)
     ip6Addr = self._memoryOf(ip6Addr, ctypes.c_ubyte, False)
+    self._memoryHolds(ip6Addr, 16, 1, 'QHostAddress::setAddress')
     self.uglySide.call('ritual_ZN12QHostAddress10setAddressEPKh', ip6Addr[0])
 
   @overload(str)
@@ -802,10 +824,23 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     ----------
 
     address : Optional[int]
-      The address of a 'sockaddr', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address of a 'sockaddr', which no cute class stands for. Python
+      reaches this form with None alone, which is refused: Qt reads the
+      struct there without a look. An int is taken by the form of an address
+      of IPv4.
+
+    Raises
+    ------
+
+    ValueError
+      None is given, the one value that reaches this form: Qt reads a
+      'sockaddr' there.
     """
     #  QHostAddress::QHostAddress(const sockaddr *address)
+    if address is None:
+      info = """Qt reads a 'sockaddr' at the address without a look, and
+      None is none."""
+      raise ValueError(' '.join(info.split()))
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHostAddressC1EPK8sockaddr', address,
     ))
@@ -823,13 +858,21 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
 
     ip6Addr : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer than 16 bytes, which Qt reads, or None is given.
     """
     #  QHostAddress::QHostAddress(const quint8 *ip6Addr)
     ip6Addr = self._memoryOf(ip6Addr, ctypes.c_ubyte, False)
+    self._memoryHolds(ip6Addr, 16, 1, 'QHostAddress::QHostAddress')
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0],
     ))

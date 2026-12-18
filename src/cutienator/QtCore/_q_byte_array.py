@@ -26,7 +26,8 @@ QByteArray binding of the Qt C++
 #  'leftJustified', 'rightJustified', 'repeated', 'number', 'setNum', written
 #  by hand on 2026-12-18, and 'toShort', 'toUShort', 'toInt', 'toUInt',
 #  'toLong', 'toULong', 'toLongLong', 'toULongLong', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'replace', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3276,8 +3277,21 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    ValueError
+      'n' is below 0, or more than the bytes of 'a': Qt reads so many bytes
+      there, for as long as the byte array is used.
     """
     #  QByteArray &QByteArray::setRawData(const char *a, qsizetype n)
+    if n < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QByteArray::setRawData' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % n).split()))
+    self._memoryHolds(
+        (None, self._bytesOf(a)), n, 1, 'QByteArray::setRawData', True)
     a = self.__kept_raw_data__ = (
         *self.__dict__.get('__kept_raw_data__', ()), self._bytesOf(a))
     address = self.uglySide.call(
@@ -5316,9 +5330,22 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    ValueError
+      'alen' is below 0, or more than the bytes of 's', or 's' is None with
+      'alen' above 0: Qt reads so many bytes there.
     """
     #  QByteArray &QByteArray::replace(qsizetype index, qsizetype len, const
     #      char *s, qsizetype alen)
+    if alen < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QByteArray::replace' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % alen).split()))
+    self._memoryHolds(
+        (None, self._bytesOf(s)), alen, 1, 'QByteArray::replace')
     address = self.uglySide.call(
         'ritual_ZN10QByteArray7replaceExxPKcx',
         index, len, self._bytesOf(s), alen,
@@ -5443,9 +5470,24 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    ValueError
+      'bsize' or 'asize' is below 0, or more than the bytes of its text, or a
+      text is None with its size above 0: Qt reads so many bytes there.
     """
     #  QByteArray &QByteArray::replace(const char *before, qsizetype bsize,
     #      const char *after, qsizetype asize)
+    if min(bsize, asize) < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QByteArray::replace' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % min(bsize, asize)).split()))
+    self._memoryHolds(
+        (None, self._bytesOf(before)), bsize, 1, 'QByteArray::replace')
+    self._memoryHolds(
+        (None, self._bytesOf(after)), asize, 1, 'QByteArray::replace')
     address = self.uglySide.call(
         'ritual_ZN10QByteArray7replaceEPKcxS1_x',
         self._bytesOf(before), bsize, self._bytesOf(after), asize,

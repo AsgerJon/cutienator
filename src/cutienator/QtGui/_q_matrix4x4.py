@@ -7,7 +7,8 @@ QMatrix4x4 binding of the Qt C++
 #  QtGui/qmatrix4x4.h, Qt 6.12.0. Changes made here are lost, save
 #  'normalMatrix', 'toGenericMatrix', written by hand on 2026-12-07, and
 #  'row', 'column', 'setRow', 'setColumn', '__call__', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and '__init__', 'copyDataTo', written by hand on 2026-12-18,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1487,13 +1488,22 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 16 numbers of
+      four bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer than 16 numbers of four bytes, which Qt reads,
+      or None is given.
     """
     #  QMatrix4x4::QMatrix4x4(const float *values)
     values = self._memoryOf(values, ctypes.c_float, False)
+    self._memoryHolds(values, 16, 4, 'QMatrix4x4::QMatrix4x4')
     self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QMatrix4x4C1EPKf', values[0],
     ))
@@ -1512,19 +1522,33 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many numbers
+      of four bytes as Qt reads: the first 4 of each of the first 4 columns,
+      a column being 'rows' numbers: Qt reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused.
 
     cols : int
       Passed on as it is.
 
     rows : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer numbers than Qt reads: the rows times the
+      columns, of at most 4 each, from rows of 'rows' numbers.
     """
     #  QMatrix4x4::QMatrix4x4(const float *values, int cols, int rows)
     values = self._memoryOf(values, ctypes.c_float, False)
+    if min(cols, rows) > 0:
+      self._memoryHolds(
+          values, (min(cols, 4) - 1) * rows + min(rows, 4), 4,
+          'QMatrix4x4::QMatrix4x4')
     self._noteCreation(QMatrix4x4, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QMatrix4x4C1EPKfii', values[0], cols, rows,
     ))
@@ -2051,13 +2075,21 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
 
     values : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 16
+      numbers of four bytes: Qt writes up to so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. An int is
+      taken as an address and passed on as it is, as in C++. None is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer than 16 numbers of four bytes, which Qt writes,
+      or None is given.
     """
     #  void QMatrix4x4::copyDataTo(float *values) const
     values = self._memoryOf(values, ctypes.c_float, True)
+    self._memoryHolds(values, 16, 4, 'QMatrix4x4::copyDataTo')
     self.uglySide.call('ritual_ZNK10QMatrix4x410copyDataToEPf', values[0])
 
   def optimize(self) -> None:

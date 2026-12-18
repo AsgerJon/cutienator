@@ -7,7 +7,8 @@ QMetaMethod binding of the Qt C++
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromSignal', written by hand on 2026-12-06, and 'invoke', '_checkCount',
 #  '_checkTarget', 'invokeOnGadget', '_findGadget', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'getParameterTypes', written by hand on 2026-12-18, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1750,13 +1751,23 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
 
     types : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'parameterCount()' numbers of four bytes: Qt writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused for a method with parameters.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer numbers than the method has parameters, which Qt
+      writes, or None is given for a method with parameters.
     """
     #  void QMetaMethod::getParameterTypes(int *types) const
     types = self._memoryOf(types, ctypes.c_int, True)
+    self._memoryHolds(
+        types, self.parameterCount(), 4, 'QMetaMethod::getParameterTypes')
     self.uglySide.call(
         'ritual_ZNK11QMetaMethod17getParameterTypesEPi', types[0],
     )

@@ -116,7 +116,8 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P180 | fault | A function taking memory and a length reads as far as the length says, past the memory a program handed it | some 2200 (7 tried, 'QCborValue.fromCbor') | by hand; see the entry |
+| P186 | fault | Memory handed over as an object of a type Qt knows by a QMetaType, or as a container, an iterator or a gadget of C++, is read as such an object | 83 functions, none tried | by hand; see the entry |
+| P180 | fault | A function of OpenGL taking memory reads or writes there as far as a count or its own rules say, past the memory a program handed it | 7123 functions of 31 classes, none tried | by hand; see the entry |
 | P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
@@ -147,7 +148,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 06:51 on
+In all: 94 gaps in 15 rows, and 32 problems (at about 07:57 on
+2026-12-18
+P180 shrunk to OpenGL, memory shorter than Qt reads or writes cured outside
+it; P186 new; at about 06:51 on
 2026-12-18
 P185 found and struck, long runs of a number far out; at about 06:09 on
 2026-12-18
@@ -1166,6 +1170,20 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P186. Found 2026-12-18, open, older: 83 functions of 15 class files take
+  memory as an object of a type Qt knows by a QMetaType, or as a container,
+  an iterator or a gadget of C++: QMetaType 'create', 'construct', 'destroy',
+  'destruct', 'convert', 'view', 'compare', 'equals', 'save', 'load' and
+  'debugStream'; QVariant's forms of a QMetaType and memory, 'convert',
+  'view' and 'create'; QJSPrimitiveValue's; QMetaSequence, QMetaAssociation,
+  QMetaContainer, their iterables and their classes of
+  QtMetaContainerPrivate; QMetaProperty 'readOnGadget', 'writeOnGadget',
+  'resetOnGadget'; QMetaMethod 'invokeOnGadget'; QGenericArgument and
+  QGenericReturnArgument; QDBusMetaType 'marshall' and 'demarshall'. Qt reads
+  'sizeOf()' bytes there, or the object's own members, which for most types
+  are addresses: memory of Python is such an object only where it was copied
+  from one. Found while P180 looked through the functions taking memory; none
+  tried.
 - P185. Found and struck 2026-12-18, by hand, older: functions that ran for
   long, or without end, on a number far out. His word of 2026-12-18, about
   06:14: a program must not freeze or crash on a wrong value, it is to say
@@ -1367,6 +1385,49 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   length, a size or a count), 2222 functions take memory that way: 2071
   functions of OpenGL in QtOpenGL, 114 in QtGui, 23 in QtCore and 14 in six
   other packages; each is to be looked through.
+  Cured by hand 2026-12-18 outside OpenGL. Looked through anew: every
+  function taking memory ('_memoryOf', 7351 functions) and every function
+  whose declaration of Qt pairs a pointer to data with a count (154 outside
+  OpenGL, of which 111 forms take the count from the program; most texts with
+  a length were taken as bytes, whose length Python passes on itself). A
+  table of 95 cases, each in a program of its own under a cap of 3 GB, handed
+  over memory shorter than the count or than what Qt reads there by its own
+  rules, None, and counts below 0: 34 ended the program (28 by a crash, 5 by
+  a bus error, 1 by an abort), and 21 more answered where Qt was told to read
+  or write past the memory (a QUuid and a QHostAddress of 3 bytes, a
+  QMatrix4x4 of 2 numbers, the tabs of a QFontMetrics with no 0 at their end,
+  a sample of a QAudioFormat, 'fromCbor' and 'fromUtf16' with -1 and no zero,
+  'getChar' and 'isBlockedByModalPanel' writing into memory too small, a
+  QCborStreamReader keeping a length past its bytes, and their like); 29
+  refused already. Now 88 checks in 44 class files of 11 packages, with three
+  helpers of CuteMixin: '_memoryHolds' (memory holding less than Qt reads or
+  writes there, and None where Qt reads or writes: ValueError; an address
+  given as an int is the program's word, as in C++), '_zeroWithin' (memory Qt
+  reads up to a zero, which holds none), '_oneThere' (a count above 1 where
+  one object a program made is handed over, as
+  'QPaintEngine.drawRects(QRect(), 5)'); QImage '_cuteBytesFit' (the lines of
+  a picture over memory, as Qt counts them) and '_cuteXpmFits' (a list of XPM
+  shorter than its first line says, which Qt read past), QCustom3DVolume
+  '_cuteSliceFits' (a slice shorter than the texture across the axis, and a
+  volume with no texture data, whose size Qt read through an empty pointer).
+  The devices write into memory of at least the count ('read', 'readLine',
+  'peek', each 'readData' and 'readLineData', 'readRawData', 'readDatagram').
+  Found beside, by the new test: 'QHostAddress(None)' and 'setAddress(None)'
+  reach the form of a 'sockaddr', which Qt reads without a look, and ended
+  the program: ValueError (of the 92 forms taking the address of a struct no
+  cute class stands for, these 2 are reached by None alone; the others take
+  an int too). Found by reading the body: 'QRawFont.glyphIndexesForChars'
+  told Qt there was room for no index, so Qt always answered False; it tells
+  Qt now that 'numChars' fit, as the memory holds. After: of the 95 cases
+  none ends the program, 86 are refused with ValueError (the others are right
+  uses, or Qt's own answer, as a null picture over None), and 35 right
+  uses beside them answer (a picture of 4 by 3 over 48 bytes, a matrix of 16
+  numbers, a seed of 3 numbers, a slice of a volume along each axis...).
+  Left: OpenGL, 7095 functions taking memory in 28 classes of its functions
+  (583 functions of OpenGL, each in every version that has it) and 28 of
+  QOpenGLBuffer, QOpenGLShaderProgram and QOpenGLTexture; each needs the size
+  its function of OpenGL reads or writes, by its count, its 'pname' or its
+  picture. The values of a QMetaType in memory are P186.
 - P179. Found and struck 2026-12-17, by hand, older, as in C++:
   'fragment.glyphRuns()' of a text 'setPlainText' or 'setHtml' gave and
   nothing has laid out yet ended the program, 3 of 3 times: Qt reads the
@@ -2851,6 +2912,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 07:57: P180 outside OpenGL, by hand: CuteMixin '_memoryHolds',
+  '_zeroWithin' and '_oneThere', QImage '_cuteBytesFit' and '_cuteXpmFits',
+  QCustom3DVolume '_cuteSliceFits' (QtGraphs and QtDataVisualization); 88
+  checks in 44 class files of 11 packages. No ritual file changed. P186
+  found. One new test file, 25 tests, of which 25 fail on the code before.
+  The whole suite: 274 of 274 test files pass (55 of them skip something), in
+  15m55s; the five example checks exit 0.
 - 2026-12-18, 06:51: P185, by hand: QTableView '_cuteSpanFits', QFormLayout
   '_cuteRowsTo'; 5 checks in 3 class files of QtGui and QtWidgets. No ritual
   file changed. One new test file, 9 tests, of which 6 fail on the code

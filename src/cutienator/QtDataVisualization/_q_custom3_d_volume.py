@@ -5,7 +5,8 @@ QCustom3DVolume binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qcustom3dvolume.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setSubTextureData', '_cuteSliceFits', written by hand on
+#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -732,14 +733,26 @@ class QCustom3DVolume(QCustom3DItem):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the bytes of one
+      slice along the axis: of the texture's width and height for
+      Qt.Axis.ZAxis, of its width and depth for Qt.Axis.YAxis, of its height
+      and depth for Qt.Axis.XAxis: Qt reads so many there without a look, and
+      a smaller one is refused. Qt is handed where it begins. A list or tuple
+      of numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is taken,
+      and Qt then does nothing.
+
+    Raises
+    ------
+
+    ValueError
+      The volume has no texture data, which Qt reads without a look, or the
+      memory holds fewer bytes than a slice along the axis, which Qt copies.
     """
     #  void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
     #      const uchar *data)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
+    self._cuteSliceFits(axis, data)
     self.uglySide.call(
         'ritual_ZN15QCustom3DVolume17setSubTextureDataEN2Qt4AxisEiPKh',
         axis.value, index, data[0],
@@ -1088,6 +1101,53 @@ class QCustom3DVolume(QCustom3DItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _cuteSliceFits(
+      self,
+      axis: Qt.Axis,
+      given: Tuple[Optional[int], Any],
+  ) -> None:
+    """
+    Looks at a slice handed to 'setSubTextureData' before Qt copies it into
+    the texture data: Qt reads the size of that data without a look, so the
+    volume has to have some, and copies a whole slice from the memory, of
+    the texture's height and depth along Qt.Axis.XAxis, its width and
+    depth along Qt.Axis.YAxis, and its width and height along the other.
+    None makes Qt do nothing, and is left alone.
+
+    Parameters
+    ----------
+
+    axis : Qt.Axis
+      The axis the slice is across.
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave for the memory.
+
+    Raises
+    ------
+
+    ValueError
+      The volume has no texture data, or the memory holds fewer bytes than
+      a slice.
+    """
+    if given[0] is None:
+      return
+    if self.textureData() is None:
+      info = """This volume has no texture data, whose size Qt reads
+      without a look before it copies a slice in: give it some first."""
+      raise ValueError(' '.join(info.split()))
+    each = 4
+    if self.textureFormat() is QImage.Format.Format_Indexed8:
+      each = 1
+    if axis is Qt.Axis.XAxis:
+      need = self.textureHeight() * self.textureDepth() * each
+    elif axis is Qt.Axis.YAxis:
+      need = self.textureDepth() * self.textureDataWidth()
+    else:
+      need = self.textureHeight() * self.textureDataWidth()
+    self._memoryHolds(given, need, 1, 'QCustom3DVolume::setSubTextureData')
+
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

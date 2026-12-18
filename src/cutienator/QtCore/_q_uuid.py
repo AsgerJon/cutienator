@@ -7,7 +7,8 @@ QUuid binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'Id128Bytes.__doc__', the
 #  docstring of the class Id128Bytes, written by hand on 2026-12-07, and
 #  'fromUInt128', 'toUInt128', written by hand on 2026-12-12, and 'isNull',
-#  'variant', 'version', written by hand on 2026-12-17, and kept by hand; see
+#  'variant', 'version', written by hand on 2026-12-17, and 'fromBytes',
+#  written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -321,9 +322,10 @@ class QUuid(CuteMixin, metaclass=MetaCute):
 
     bytes : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused.
 
     order : QSysInfo.Endian
       Passed on as its number. May be left out, as in Qt: it is then
@@ -334,9 +336,16 @@ class QUuid(CuteMixin, metaclass=MetaCute):
 
     QUuid
       A new cute QUuid around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer than 16 bytes, which Qt reads, or None is given.
     """
     #  QUuid QUuid::fromBytes(const void *bytes, QSysInfo::Endian order)
     bytes = CuteMixin._memoryOf(bytes, None, False)
+    CuteMixin._memoryHolds(bytes, 16, 1, 'QUuid::fromBytes')
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN5QUuid9fromBytesEPKvN8QSysInfo6EndianE',
         bytes[0], order.value,

@@ -7,8 +7,9 @@ QRegion binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'rects', written by hand on
 #  2026-12-06, and 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
 #  2026-12-05 and again on 2026-12-12, and '__iter__', '__reversed__',
-#  '__contains__', '__doc__', written by hand on 2026-12-12, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__contains__', '__doc__', written by hand on 2026-12-12, and 'setRects',
+#  written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -584,8 +585,16 @@ class QRegion(CuteMixin, metaclass=MetaCute):
 
     num : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'num' is above 1 where 'rect' is one QRect a program made: Qt reads so
+      many from there on.
     """
     #  void QRegion::setRects(const QRect *rect, int num)
+    self._oneThere(rect, num, 'QRegion::setRects', True)
     self.uglySide.call(
         'ritual_ZN7QRegion8setRectsEPK5QRecti', self._addressOf(rect), num,
     )

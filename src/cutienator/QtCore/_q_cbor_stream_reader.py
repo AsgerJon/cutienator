@@ -8,8 +8,8 @@ QCborStreamReader binding of the Qt C++
 #  '_toFloatingPoint', 'readByteArray', 'readString', 'readStringChunk',
 #  'readUtf8String', written by hand on 2026-12-06, and 'toNegativeInteger',
 #  'toTag', written by hand on 2026-12-07, and 'setDevice', '__init__',
-#  written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-15, and 'addData', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -753,17 +753,29 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'len' bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused.
 
     len : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The length is below 0, or the memory holds fewer bytes than it says, or
+      None is given with a length above 0.
     """
     #  QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
     #      len)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
+    if len < 0:
+      infoSpec = """A length of %d is below 0, and Qt's
+      'QCborStreamReader::QCborStreamReader' reads past the memory then."""
+      raise ValueError(' '.join((infoSpec % len).split()))
+    self._memoryHolds(data, len, 1, 'QCborStreamReader::QCborStreamReader')
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len,
     ))
@@ -842,16 +854,24 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'len' bytes: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused.
 
     len : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the length says, or None is given
+      with a length above 0.
     """
     #  void QCborStreamReader::addData(const quint8 *data, qsizetype len)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
+    self._memoryHolds(data, len, 1, 'QCborStreamReader::addData')
     self.uglySide.call(
         'ritual_ZN17QCborStreamReader7addDataEPKhx', data[0], len,
     )

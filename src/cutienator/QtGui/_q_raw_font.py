@@ -5,8 +5,9 @@ QRawFont binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qrawfont.h, Qt 6.12.0. Changes made here are lost, save
-#  'glyphIndexesForChars', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'glyphIndexesForChars', written by hand on 2026-12-17, and
+#  'advancesForGlyphIndexes', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -378,10 +379,11 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
 
     glyphIndexes : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'numGlyphs'
+      numbers of four bytes: Qt reads so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. A list or tuple
+      of numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused.
 
     advances : Optional[QPointF]
       Passed on as the address of its C++ object. None is passed on as no
@@ -389,10 +391,22 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
 
     numGlyphs : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer numbers than 'numGlyphs', which Qt reads, or
+      'numGlyphs' is above 1 where 'advances' is one QPointF a program made,
+      which Qt writes so many from, or None is given for either.
     """
     #  bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
     #      QPointF *advances, int numGlyphs) const
     glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, False)
+    self._memoryHolds(
+        glyphIndexes, numGlyphs, 4, 'QRawFont::advancesForGlyphIndexes')
+    self._oneThere(
+        advances, numGlyphs, 'QRawFont::advancesForGlyphIndexes')
     return self.uglySide.call(
         'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi',
         glyphIndexes[0], self._addressOf(advances), numGlyphs,
@@ -420,10 +434,11 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
 
     glyphIndexes : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'numGlyphs'
+      numbers of four bytes: Qt reads so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. A list or tuple
+      of numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused.
 
     advances : Optional[QPointF]
       Passed on as the address of its C++ object. None is passed on as no
@@ -434,10 +449,22 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
 
     layoutFlags : LayoutFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer numbers than 'numGlyphs', which Qt reads, or
+      'numGlyphs' is above 1 where 'advances' is one QPointF a program made,
+      which Qt writes so many from, or None is given for either.
     """
     #  bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
     #      QPointF *advances, int numGlyphs, LayoutFlags layoutFlags) const
     glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, False)
+    self._memoryHolds(
+        glyphIndexes, numGlyphs, 4, 'QRawFont::advancesForGlyphIndexes')
+    self._oneThere(
+        advances, numGlyphs, 'QRawFont::advancesForGlyphIndexes')
     return self.uglySide.call(
         'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi6QFlagsI'
         'NS_10LayoutFlagEE',
@@ -471,21 +498,32 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
 
     glyphIndexes : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'numChars' numbers of four bytes: Qt writes up to so many there without
+      a look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where 'numChars' is above 0. Qt is told that so many fit, and
+      writes one for each letter, or for each pair of surrogates.
 
     Returns
     -------
 
     Tuple[bool, int]
       What Qt gave back. Then what Qt left in 'numGlyphs'.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer than 'numChars' numbers, which Qt is told fit
+      there and writes up to, or None is given with 'numChars' above 0.
     """
     #  bool QRawFont::glyphIndexesForChars(const QChar *chars, int numChars,
     #      quint32 *glyphIndexes, int *numGlyphs) const
     glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, True)
-    numGlyphs = ctypes.c_int()
+    self._memoryHolds(
+        glyphIndexes, numChars, 4, 'QRawFont::glyphIndexesForChars')
+    numGlyphs = ctypes.c_int(max(numChars, 0))
     from ..QtCore import QChar as letters
     given = self.uglySide.call(
         'ritual_ZNK8QRawFont20glyphIndexesForCharsEPK5QChariPjPi',

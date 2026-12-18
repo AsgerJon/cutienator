@@ -5,8 +5,9 @@ QLocalSocket binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qlocalsocket.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableSocketOptions', written by hand on 2026-12-04 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'bindableSocketOptions', written by hand on 2026-12-04, and 'readData',
+#  'readLineData', 'writeData', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -819,16 +820,25 @@ class QLocalSocket(QIODevice):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'a1'
+      bytes: Qt writes up to so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where 'a1' is above
+      0.
 
     a1 : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QLocalSocket::readData(char *a0, qint64 a1)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, a1, 1, 'QLocalSocket::readData')
     ritual = 'ritual_ZN12QLocalSocket8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QLocalSocket8readDataEPcx'
@@ -847,16 +857,25 @@ class QLocalSocket(QIODevice):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxSize' bytes: Qt writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      'maxSize' is above 0.
 
     maxSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds fewer bytes than the count says, which Qt writes up
+      to, or None is given with a count above 0.
     """
     #  qint64 QLocalSocket::readLineData(char *data, qint64 maxSize)
     data = self._memoryOf(data, ctypes.c_char, True)
+    self._memoryHolds(data, maxSize, 1, 'QLocalSocket::readLineData')
     ritual = 'ritual_ZN12QLocalSocket12readLineDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QLocalSocket12readLineDataEPcx'
@@ -897,8 +916,17 @@ class QLocalSocket(QIODevice):
 
     a1 : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'a1' is more than the bytes of 'data', or 'data' is None with 'a1'
+      above 0: Qt reads so many bytes there.
     """
     #  qint64 QLocalSocket::writeData(const char *a0, qint64 a1)
+    self._memoryHolds(
+        (None, self._bytesOf(data)), a1, 1, 'QLocalSocket::writeData')
     ritual = 'ritual_ZN12QLocalSocket9writeDataEPKcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QLocalSocket9writeDataEPKcx'
