@@ -9,7 +9,8 @@ QBitArray binding of the Qt C++
 #  hand on 2026-12-12, and 'at', 'testBit', 'setBit', 'clearBit',
 #  'toggleBit', '__getitem__', '__iter__', '__len__', written by hand on
 #  2026-12-17, and 'fill', '__getitem__', written by hand on 2026-12-17, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', 'resize', 'fill', written by hand on 2026-12-18, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -837,8 +838,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     val : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QBitArray::QBitArray(qsizetype size, bool val)
+    self._roomFor((size + 7) // 8, 1, 'QBitArray::QBitArray')
     self._noteCreation(QBitArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QBitArrayC1Exb', size, val,
     ))
@@ -915,8 +924,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QBitArray::resize(qsizetype size)
+    self._roomFor((size + 7) // 8, 1, 'QBitArray::resize')
     self.uglySide.call('ritual_ZN9QBitArray6resizeEx', size)
 
   def detach(self) -> None:
@@ -1001,8 +1018,16 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
 
     asize : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  bool QBitArray::fill(bool aval, qsizetype asize)
+    self._roomFor((asize + 7) // 8, 1, 'QBitArray::fill')
     return self.uglySide.call('ritual_ZN9QBitArray4fillEbx', aval, asize)
 
   @overload(bool, int, int)

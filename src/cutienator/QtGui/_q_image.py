@@ -11,8 +11,9 @@ QImage binding of the Qt C++
 #  by hand on 2026-12-15, and 'load', 'loadFromData', 'swap', 'convertTo',
 #  'convertToFormat_inplace', 'convertToColorSpace', 'applyColorTransform',
 #  'invertPixels', '_refuseRecolored', '__moving_formats__',
-#  '__inverting_formats__', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__inverting_formats__', written by hand on 2026-12-17, and 'color',
+#  'smoothScaled', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -772,8 +773,15 @@ class QImage(QPaintDevice):
 
     i : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  QRgb QImage::color(int i) const
+    i = self._placeAt(i, self.colorCount())
     return self.uglySide.call('ritual_ZNK6QImage5colorEi', i)
 
   def allGray(self) -> bool:
@@ -2008,8 +2016,16 @@ class QImage(QPaintDevice):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QImage QImage::smoothScaled(int w, int h) const
+    self._roomFor(max(w, 0) * max(h, 0), 4, 'QImage::smoothScaled')
     address = self.uglySide.call('ritual_ZNK6QImage12smoothScaledEii', w, h)
     return QImage._cuteOwning(address)
 

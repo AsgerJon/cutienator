@@ -26,7 +26,10 @@ QString binding of the Qt C++
 #  '__getitem__', '__len__', written by hand on 2026-12-17, and 'front',
 #  'back', 'first', 'last', 'sliced', 'slice', 'chopped', '__getitem__',
 #  written by hand on 2026-12-17, and 'leftJustified', 'rightJustified',
-#  written by hand on 2026-12-17, and kept by hand; see
+#  written by hand on 2026-12-17, and '__init__', 'resize',
+#  'resizeForOverwrite', 'reserve', 'fill', 'insert', 'assign',
+#  'leftJustified', 'rightJustified', 'repeated', 'number', 'setNum',
+#  'replace', 'arg', written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1221,9 +1224,13 @@ class QString(CuteMixin, metaclass=MetaCute):
     OverflowError
       The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
       holds.
+
+    ValueError
+      'base' is not from 2 to 36, which Qt asks for and does not look at.
     """
     #  QString QString::number(qlonglong a0, int base)
     #  QString QString::number(qulonglong a0, int base)
+    QString._baseOf(base, 'QString::number')
     from ..cute import CuteNumber
     ritual = CuteNumber.chooseForm(n, {
         'qlonglong': 'ritual_ZN7QString6numberExi',
@@ -1264,8 +1271,20 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count of the digits
+      overflows.
+
+    MemoryError
+      The system has no room for so many digits: C++ would end the
+      program.
     """
     #  QString QString::number(double a0, char format, int precision)
+    QString._digitsFor(precision, 'QString::number')
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     return Rituals.callFrom(
@@ -2646,9 +2665,17 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString QString::leftJustified(qsizetype width, QChar fill, bool
     #      trunc) const
+    self._roomFor(width, 2, 'QString::leftJustified')
     if fill is None:
       from . import QChar
       fill = QChar(' ')
@@ -2690,9 +2717,17 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString QString::rightJustified(qsizetype width, QChar fill, bool
     #      trunc) const
+    self._roomFor(width, 2, 'QString::rightJustified')
     if fill is None:
       from . import QChar
       fill = QChar(' ')
@@ -2974,8 +3009,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString QString::repeated(qsizetype times) const
+    self._roomFor(times * self.size(), 2, 'QString::repeated')
     return self.uglySide.call('ritual_ZNK7QString8repeatedEx', times)
 
   def utf16(self) -> Optional[int]:
@@ -3857,9 +3900,13 @@ class QString(CuteMixin, metaclass=MetaCute):
     OverflowError
       The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
       holds.
+
+    ValueError
+      'base' is not from 2 to 36, which Qt asks for and does not look at.
     """
     #  QString &QString::setNum(qlonglong a0, int base)
     #  QString &QString::setNum(qulonglong a0, int base)
+    self._baseOf(base, 'QString::setNum')
     from ..cute import CuteNumber
     ritual = CuteNumber.chooseForm(n, {
         'qlonglong': 'ritual_ZN7QString6setNumExi',
@@ -3906,8 +3953,20 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count of the digits
+      overflows.
+
+    MemoryError
+      The system has no room for so many digits: C++ would end the
+      program.
     """
     #  QString &QString::setNum(double a0, char format, int precision)
+    self._digitsFor(precision, 'QString::setNum')
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4752,8 +4811,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     c : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString::QString(qsizetype size, QChar c)
+    self._roomFor(size, 2, 'QString::QString')
     self._noteCreation(QString, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QStringC1Ex5QChar', size, self._valueOf(c),
     ))
@@ -4837,8 +4904,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     a1 : Qt.Initialization
       Passed on as its number.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString::QString(qsizetype size, Qt::Initialization a1)
+    self._roomFor(size, 2, 'QString::QString')
     self._noteCreation(QString, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QStringC1ExN2Qt14InitializationE',
         size, a1.value,
@@ -4901,8 +4976,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QString::resize(qsizetype size)
+    self._roomFor(size, 2, 'QString::resize')
     self.uglySide.call('ritual_ZN7QString6resizeEx', size)
 
   @overload(int, QChar)
@@ -4920,8 +5003,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     fillChar : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QString::resize(qsizetype size, QChar fillChar)
+    self._roomFor(size, 2, 'QString::resize')
     self.uglySide.call(
         'ritual_ZN7QString6resizeEx5QChar', size, self._valueOf(fillChar),
     )
@@ -4938,8 +5029,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QString::resizeForOverwrite(qsizetype size)
+    self._roomFor(size, 2, 'QString::resizeForOverwrite')
     self.uglySide.call('ritual_ZN7QString18resizeForOverwriteEx', size)
 
   @overload(QChar)
@@ -4964,8 +5063,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::fill(QChar c, qsizetype size)
+    self._roomFor(size, 2, 'QString::fill')
     address = self.uglySide.call(
         'ritual_ZN7QString4fillE5QCharx', self._valueOf(c), size,
     )
@@ -5078,8 +5185,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QString::reserve(qsizetype size)
+    self._roomFor(size, 2, 'QString::reserve')
     self.uglySide.call('ritual_ZN7QString7reserveEx', size)
 
   def squeeze(self) -> None:
@@ -5147,8 +5262,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::insert(qsizetype i, QChar c)
+    self._roomFor(i, 2, 'QString::insert')
     address = self.uglySide.call(
         'ritual_ZN7QString6insertEx5QChar', i, self._valueOf(c),
     )
@@ -5181,8 +5304,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::insert(qsizetype i, const QChar *uc, qsizetype len)
+    self._roomFor(i, 2, 'QString::insert')
     from . import QChar as letters
     address = self.uglySide.call(
         'ritual_ZN7QString6insertExPK5QCharx', i, letters._oneAt(uc, len),
@@ -5211,8 +5342,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::insert(qsizetype i, const QString &s)
+    self._roomFor(i, 2, 'QString::insert')
     address = self.uglySide.call('ritual_ZN7QString6insertExRKS_', i, s)
     return Rituals.takeText(address)
 
@@ -5238,8 +5377,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::insert(qsizetype i, QLatin1StringView s)
+    self._roomFor(i, 2, 'QString::insert')
     address = self.uglySide.call(
         'ritual_ZN7QString6insertEx13QLatin1String', i, self._valueOf(s),
     )
@@ -5266,8 +5413,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::insert(qsizetype i, const char *s)
+    self._roomFor(i, 2, 'QString::insert')
     address = self.uglySide.call(
         'ritual_ZN7QString6insertExPKc', i, self._bytesOf(s),
     )
@@ -5295,8 +5450,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::insert(qsizetype i, const QByteArray &s)
+    self._roomFor(i, 2, 'QString::insert')
     address = self.uglySide.call(
         'ritual_ZN7QString6insertExRK10QByteArray', i, self._valueOf(s),
     )
@@ -5660,8 +5823,16 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString &QString::assign(qsizetype n, QChar c)
+    self._roomFor(n, 2, 'QString::assign')
     address = self.uglySide.call(
         'ritual_ZN7QString6assignEx5QChar', n, self._valueOf(c),
     )
@@ -5974,8 +6145,19 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    ValueError
+      'len' is below 0, which Qt does not take.
     """
     #  QString &QString::replace(qsizetype i, qsizetype len, QChar after)
+    if len < 0:
+      #  Qt says the count "must not be negative", and does not look: one
+      #  far below 0 asks for room past what there is.
+      infoSpec = "Qt's 'QString::replace' takes no count below 0: %d."
+      raise ValueError(infoSpec % len)
     address = self.uglySide.call(
         'ritual_ZN7QString7replaceExx5QChar', i, len, self._valueOf(after),
     )
@@ -6011,9 +6193,20 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    ValueError
+      'len' is below 0, which Qt does not take.
     """
     #  QString &QString::replace(qsizetype i, qsizetype len, const QChar *s,
     #      qsizetype slen)
+    if len < 0:
+      #  Qt says the count "must not be negative", and does not look: one
+      #  far below 0 asks for room past what there is.
+      infoSpec = "Qt's 'QString::replace' takes no count below 0: %d."
+      raise ValueError(infoSpec % len)
     from . import QChar as letters
     address = self.uglySide.call(
         'ritual_ZN7QString7replaceExxPK5QCharx',
@@ -6046,9 +6239,20 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    ValueError
+      'len' is below 0, which Qt does not take.
     """
     #  QString &QString::replace(qsizetype i, qsizetype len, const QString
     #      &after)
+    if len < 0:
+      #  Qt says the count "must not be negative", and does not look: one
+      #  far below 0 asks for room past what there is.
+      infoSpec = "Qt's 'QString::replace' takes no count below 0: %d."
+      raise ValueError(infoSpec % len)
     address = self.uglySide.call(
         'ritual_ZN7QString7replaceExxRKS_', i, len, after,
     )
@@ -6712,6 +6916,10 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'base' is not from 2 to 36, which Qt asks for.
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     ritualName, number = QString._findWholeArg(a)
     if not 2 <= base <= 36:
@@ -6720,6 +6928,7 @@ class QString(CuteMixin, metaclass=MetaCute):
       infoSpec = """Qt's 'QString::arg' writes a whole number in a base
       from 2 to 36, not %d."""
       raise ValueError(' '.join((infoSpec % base).split()))
+    self._roomFor(abs(fieldWidth), 2, 'QString::arg')
     fill = QChar(0x20, 0) if fillChar is None else fillChar
     #  QString QString::arg<T>(T a, int fieldWidth, int base, QChar
     #      fillChar) const
@@ -6782,11 +6991,21 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'format' is none of those six letters.
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count of the digits
+      overflows.
     """
     if len(format) != 1 or format not in 'eEfFgG':
       infoSpec = """Qt's 'QString::arg' writes a number with a fraction in
       one of the formats 'e', 'E', 'f', 'F', 'g' and 'G', not %r."""
       raise ValueError(' '.join((infoSpec % format).split()))
+    self._roomFor(abs(fieldWidth), 2, 'QString::arg')
+    self._digitsFor(precision, 'QString::arg')
     fill = QChar(0x20, 0) if fillChar is None else fillChar
     #  QString QString::arg<double>(double a, int fieldWidth, char format,
     #      int precision, QChar fillChar) const
@@ -6845,7 +7064,15 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
+    self._roomFor(abs(fieldWidth), 2, 'QString::arg')
     fill = QChar(0x20, 0) if fillChar is None else fillChar
     #  QString QString::arg<QString>(const QString &a, int fieldWidth,
     #      QChar fillChar) const

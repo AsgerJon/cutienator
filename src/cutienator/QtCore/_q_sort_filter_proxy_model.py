@@ -11,7 +11,9 @@ QSortFilterProxyModel binding of the Qt C++
 #  'bindableIsSortLocaleAware', 'bindableRecursiveFilteringEnabled',
 #  'bindableSortCaseSensitivity', 'bindableSortRole', written by hand on
 #  2026-12-04, and 'setFilterRole', 'setSortRole', written by hand on
-#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-07, and 'sort', 'insertRows', 'insertColumns', 'removeRows',
+#  'removeColumns', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1973,9 +1975,22 @@ class QSortFilterProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QSortFilterProxyModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.rowCount(*inside), count,
+                   self.columnCount(*inside), 8,
+                   'QSortFilterProxyModel::insertRows')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2014,9 +2029,22 @@ class QSortFilterProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QSortFilterProxyModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.columnCount(*inside), count,
+                   self.rowCount(*inside), 8,
+                   'QSortFilterProxyModel::insertColumns')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2059,6 +2087,9 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     """
     #  bool QSortFilterProxyModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(row, count, self.rowCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2100,6 +2131,9 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     """
     #  bool QSortFilterProxyModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(column, count, self.columnCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2156,8 +2190,19 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     order : Qt.SortOrder
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.SortOrder.AscendingOrder.
+
+    Raises
+    ------
+
+    IndexError
+      'column' is below -1.
     """
     #  void QSortFilterProxyModel::sort(int column, Qt::SortOrder order)
+    if column < -1:
+      #  -1 is no column, for the order of the source; Qt reads one below
+      #  it as a place.
+      infoSpec = "A QSortFilterProxyModel sorts by no column %d."
+      raise IndexError(infoSpec % column)
     ritual = 'ritual_ZN21QSortFilterProxyModel4sortEiN2Qt9SortOrderE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QSortFilterProxyModel4sortEiN2Qt9SortOrderE'

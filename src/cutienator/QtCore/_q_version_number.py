@@ -9,8 +9,8 @@ QVersionNumber binding of the Qt C++
 #  'crend', 'rbegin', 'rend', '__iter__', '__reversed__', written by hand on
 #  2026-12-05 (all ten iterator ones again on 2026-12-12), and
 #  'const_iterator', 'const_reverse_iterator', written by hand on 2026-12-12,
-#  and '__init__', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  and '__init__', written by hand on 2026-12-17, and 'segmentAt', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1223,6 +1223,10 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  int QVersionNumber::segmentAt(qsizetype index) const
+    if index < 0:
+      #  Qt gives 0 for a place it has no segment at, and looks only past
+      #  the last: below 0 it reads before its segments.
+      return 0
     return self.uglySide.call(
         'ritual_ZNK14QVersionNumber9segmentAtEx', index,
     )

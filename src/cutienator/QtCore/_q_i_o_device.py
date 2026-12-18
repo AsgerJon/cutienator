@@ -6,8 +6,9 @@ QIODevice binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qiodevice.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', 'readData', 'writeData', '__virtual_functions__' (with
-#  'readData', 'readLineData', 'writeData'), written by hand on 2026-12-07
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'readData', 'readLineData', 'writeData'), written by hand on 2026-12-07,
+#  and 'read', 'readLine', 'readLineInto', written by hand on 2026-12-18, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -783,8 +784,17 @@ class QIODevice(QObject, QIODeviceBase):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for 'maxlen' bytes, for which Qt makes room
+      before it reads, and C++ would end the program: 'readAll()' reads what
+      there is.
     """
     #  QByteArray QIODevice::read(qint64 maxlen)
+    self._roomFor(maxlen, 1, 'QIODevice::read')
     address = self.uglySide.call('ritual_ZN9QIODevice4readEx', maxlen)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
@@ -851,8 +861,17 @@ class QIODevice(QObject, QIODeviceBase):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for 'maxlen' bytes, for which Qt makes room
+      before it reads, and C++ would end the program: 'readAll()' reads what
+      there is.
     """
     #  QByteArray QIODevice::readLine(qint64 maxlen)
+    self._roomFor(maxlen, 1, 'QIODevice::readLine')
     address = self.uglySide.call('ritual_ZN9QIODevice8readLineEx', maxlen)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
@@ -907,8 +926,17 @@ class QIODevice(QObject, QIODeviceBase):
 
     maxlen : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for 'maxlen' bytes, for which Qt makes room
+      before it reads, and C++ would end the program: 'readAll()' reads what
+      there is.
     """
     #  bool QIODevice::readLineInto(QByteArray *result, qint64 maxlen)
+    self._roomFor(maxlen, 1, 'QIODevice::readLineInto')
     return self.uglySide.call(
         'ritual_ZN9QIODevice12readLineIntoEP10QByteArrayx',
         self._addressOf(result), maxlen,

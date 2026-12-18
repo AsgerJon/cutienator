@@ -468,6 +468,9 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       The piece to look from. May be left out, as in Qt: it is then 0.
     """
     #  int QTextEngine::findItem(int strPos, int firstItem) const
+    #  Qt starts after 'firstItem' by adding 1, which overflows the largest
+    #  int; past the last item every number gives the same.
+    firstItem = min(firstItem, 2 ** 31 - 2)
     return self.uglySide.call(
         'ritual_cute_text_engine_find_item',
         strPos,

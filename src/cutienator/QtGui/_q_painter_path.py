@@ -6,7 +6,8 @@ QPainterPath binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpainterpath.h, Qt 6.12.0. Changes made here are lost, save
 #  'Element.__doc__', the docstring of the class Element, written by hand on
-#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-07, and 'elementAt', 'setElementPositionAt', 'reserve', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -841,8 +842,15 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     Element
       A new cute QPainterPath::Element around the copy Qt gave back. Python
       owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  QPainterPath::Element QPainterPath::elementAt(int i) const
+    i = self._placeAt(i, self.elementCount())
     address = self.uglySide.call('ritual_ZNK12QPainterPath9elementAtEi', i)
     return QPainterPath.Element._cuteOwning(address)
 
@@ -1124,8 +1132,15 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
 
     y : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  void QPainterPath::setElementPositionAt(int i, qreal x, qreal y)
+    i = self._placeAt(i, self.elementCount())
     self.uglySide.call(
         'ritual_ZN12QPainterPath20setElementPositionAtEidd', i, x, y,
     )
@@ -1649,8 +1664,23 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      'size' elements are more than Qt counts the bytes of in an int.
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QPainterPath::reserve(int size)
+    if size > 2 ** 31 // 24:
+      #  Qt counts the bytes of 'size' elements of 24 in an int.
+      infoSpec = "Qt's 'QPainterPath::reserve' holds no %d elements."
+      raise OverflowError(infoSpec % size)
+    self._roomFor(size, 24, 'QPainterPath::reserve')
     self.uglySide.call('ritual_ZN12QPainterPath7reserveEi', size)
 
   def closeSubpath(self) -> None:

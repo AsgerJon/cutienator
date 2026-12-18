@@ -10,8 +10,9 @@ QTextLine binding of the Qt C++
 #  'horizontalAdvance', 'naturalTextRect', 'cursorToX', 'xToCursor',
 #  'position', 'textStart', 'textLength', 'glyphRuns', 'setLeadingIncluded',
 #  'setLineWidth', 'setNumColumns', 'setPosition', 'draw', '__init__',
-#  '_cuteOf', '_requireLine', written by hand on 2026-12-17 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '_cuteOf', '_requireLine', written by hand on 2026-12-17, and
+#  'setNumColumns', written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -674,10 +675,13 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     ------
 
     RuntimeError
-      There is no such line, or no longer; see '_requireLine'.
+      There is no such line, or no longer; see '_requireLine'. Or its layout
+      is not being laid out: Qt lays out a line between 'beginLayout' and
+      'endLayout' of its QTextLayout, and reads what is gone after them.
     """
     #  void QTextLine::setNumColumns(int columns)
     self._requireLine()
+    self.__text_layout__._requireLaying()
     self.uglySide.call('ritual_ZN9QTextLine13setNumColumnsEi', columns)
 
   @overload(int, float)
@@ -701,10 +705,13 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     ------
 
     RuntimeError
-      There is no such line, or no longer; see '_requireLine'.
+      There is no such line, or no longer; see '_requireLine'. Or its layout
+      is not being laid out: Qt lays out a line between 'beginLayout' and
+      'endLayout' of its QTextLayout, and reads what is gone after them.
     """
     #  void QTextLine::setNumColumns(int columns, qreal alignmentWidth)
     self._requireLine()
+    self.__text_layout__._requireLaying()
     self.uglySide.call(
         'ritual_ZN9QTextLine13setNumColumnsEid', columns, alignmentWidth,
     )

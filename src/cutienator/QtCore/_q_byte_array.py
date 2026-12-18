@@ -21,7 +21,10 @@ QByteArray binding of the Qt C++
 #  2026-12-17, and 'at', '__getitem__', '__len__', '__iter__',
 #  '__reversed__', written by hand on 2026-12-17, and 'front', 'back',
 #  'first', 'last', 'sliced', 'slice', 'chopped', '__getitem__', written by
-#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and '__init__', 'resize', 'resizeForOverwrite',
+#  'reserve', 'fill', 'insert', 'assign', 'append', 'prepend',
+#  'leftJustified', 'rightJustified', 'repeated', 'number', 'setNum', written
+#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1155,9 +1158,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     OverflowError
       The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
       holds.
+
+    ValueError
+      'base' is not from 2 to 36, which Qt asks for and does not look at.
     """
     #  QByteArray QByteArray::number(qlonglong a0, int base)
     #  QByteArray QByteArray::number(qulonglong a0, int base)
+    QByteArray._baseOf(base, 'QByteArray::number')
     from ..cute import CuteNumber
     ritual = CuteNumber.chooseForm(n, {
         'qlonglong': 'ritual_ZN10QByteArray6numberExi',
@@ -1203,8 +1210,20 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count of the digits
+      overflows.
+
+    MemoryError
+      The system has no room for so many digits: C++ would end the
+      program.
     """
     #  QByteArray QByteArray::number(double a0, char format, int precision)
+    QByteArray._digitsFor(precision, 'QByteArray::number')
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     address = Rituals.callFrom(
@@ -2310,9 +2329,17 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray QByteArray::leftJustified(qsizetype width, char fill, bool
     #      truncate) const
+    self._roomFor(width, 1, 'QByteArray::leftJustified')
     if len(fill) != 1:
       raise ValueError("'fill' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -2358,9 +2385,17 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray QByteArray::rightJustified(qsizetype width, char fill, bool
     #      truncate) const
+    self._roomFor(width, 1, 'QByteArray::rightJustified')
     if len(fill) != 1:
       raise ValueError("'fill' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -2415,8 +2450,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray QByteArray::repeated(qsizetype times) const
+    self._roomFor(times * self.size(), 1, 'QByteArray::repeated')
     address = self.uglySide.call('ritual_ZNK10QByteArray8repeatedEx', times)
     return QByteArray._cuteOwning(address)
 
@@ -3065,9 +3108,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     OverflowError
       The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
       holds.
+
+    ValueError
+      'base' is not from 2 to 36, which Qt asks for and does not look at.
     """
     #  QByteArray &QByteArray::setNum(qlonglong a0, int base)
     #  QByteArray &QByteArray::setNum(qulonglong a0, int base)
+    self._baseOf(base, 'QByteArray::setNum')
     from ..cute import CuteNumber
     ritual = CuteNumber.chooseForm(n, {
         'qlonglong': 'ritual_ZN10QByteArray6setNumExi',
@@ -3115,8 +3162,20 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count of the digits
+      overflows.
+
+    MemoryError
+      The system has no room for so many digits: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::setNum(double a0, char format, int precision)
+    self._digitsFor(precision, 'QByteArray::setNum')
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4029,8 +4088,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
       for it. Other text is refused with ValueError.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray::QByteArray(qsizetype size, char c)
+    self._roomFor(size, 1, 'QByteArray::QByteArray')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     self._noteCreation(QByteArray, lambda: Rituals.callFrom(
@@ -4053,8 +4120,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     a1 : Qt.Initialization
       Passed on as its number.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray::QByteArray(qsizetype size, Qt::Initialization a1)
+    self._roomFor(size, 1, 'QByteArray::QByteArray')
     self._noteCreation(QByteArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QByteArrayC1ExN2Qt14InitializationE',
         size, a1.value,
@@ -4154,8 +4229,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QByteArray::resize(qsizetype size)
+    self._roomFor(size, 1, 'QByteArray::resize')
     self.uglySide.call('ritual_ZN10QByteArray6resizeEx', size)
 
   @overload(int, str)
@@ -4174,8 +4257,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     c : str
       A single letter, a 'str' of one letter, passed on as the one byte C has
       for it. Other text is refused with ValueError.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QByteArray::resize(qsizetype size, char c)
+    self._roomFor(size, 1, 'QByteArray::resize')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     self.uglySide.call(
@@ -4194,8 +4285,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QByteArray::resizeForOverwrite(qsizetype size)
+    self._roomFor(size, 1, 'QByteArray::resizeForOverwrite')
     self.uglySide.call('ritual_ZN10QByteArray18resizeForOverwriteEx', size)
 
   @overload(str)
@@ -4222,8 +4321,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::fill(char c, qsizetype size)
+    self._roomFor(size, 1, 'QByteArray::fill')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4243,8 +4350,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     size : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  void QByteArray::reserve(qsizetype size)
+    self._roomFor(size, 1, 'QByteArray::reserve')
     self.uglySide.call('ritual_ZN10QByteArray7reserveEx', size)
 
   def squeeze(self) -> None:
@@ -4432,8 +4547,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::prepend(qsizetype count, char c)
+    self._roomFor(count, 1, 'QByteArray::prepend')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4610,8 +4733,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::append(qsizetype count, char c)
+    self._roomFor(count, 1, 'QByteArray::append')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4777,8 +4908,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::assign(qsizetype n, char c)
+    self._roomFor(n, 1, 'QByteArray::assign')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4810,8 +4949,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::insert(qsizetype i, QByteArrayView data)
+    self._roomFor(i, 1, 'QByteArray::insert')
     address = self.uglySide.call(
         'ritual_ZN10QByteArray6insertEx14QByteArrayView',
         i, self._valueOf(data),
@@ -4841,8 +4988,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::insert(qsizetype i, const char *s)
+    self._roomFor(i, 1, 'QByteArray::insert')
     address = self.uglySide.call(
         'ritual_ZN10QByteArray6insertExPKc', i, self._bytesOf(s),
     )
@@ -4872,8 +5027,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::insert(qsizetype i, const QByteArray &data)
+    self._roomFor(i, 1, 'QByteArray::insert')
     address = self.uglySide.call(
         'ritual_ZN10QByteArray6insertExRKS_', i, self._valueOf(data),
     )
@@ -4906,8 +5069,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::insert(qsizetype i, qsizetype count, char c)
+    self._roomFor(i + count, 1, 'QByteArray::insert')
     if len(c) != 1:
       raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
@@ -4939,9 +5110,17 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Optional[QByteArray]
       The cute object standing for Qt's own object, which Qt keeps owning.
       None when Qt gave back no object.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QByteArray &QByteArray::insert(qsizetype i, const char *s, qsizetype
     #      len)
+    self._roomFor(i, 1, 'QByteArray::insert')
     address = self.uglySide.call(
         'ritual_ZN10QByteArray6insertExPKcx', i, s, len(s),
     )

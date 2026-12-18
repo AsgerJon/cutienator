@@ -4,7 +4,10 @@ QTransposeProxyModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'insertRows', 'insertColumns', 'removeRows', 'removeColumns', 'moveRows',
+#  'moveColumns', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -680,9 +683,22 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QTransposeProxyModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.rowCount(*inside), count,
+                   self.columnCount(*inside), 8,
+                   'QTransposeProxyModel::insertRows')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -724,6 +740,9 @@ class QTransposeProxyModel(QAbstractProxyModel):
     """
     #  bool QTransposeProxyModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(row, count, self.rowCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -773,6 +792,11 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #  bool QTransposeProxyModel::moveRows(const QModelIndex &sourceParent,
     #      int sourceRow, int count, const QModelIndex &destinationParent,
     #      int destinationChild)
+    if not self._partThere(
+        sourceRow, count, self.rowCount(sourceParent)):
+      return False
+    if not 0 <= destinationChild <= self.rowCount(destinationParent):
+      return False
     ritual = 'ritual_ZN20QTransposeProxyModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():
       ritual = (
@@ -812,9 +836,22 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QTransposeProxyModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.columnCount(*inside), count,
+                   self.rowCount(*inside), 8,
+                   'QTransposeProxyModel::insertColumns')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -857,6 +894,9 @@ class QTransposeProxyModel(QAbstractProxyModel):
     """
     #  bool QTransposeProxyModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(column, count, self.columnCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -908,6 +948,11 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #  bool QTransposeProxyModel::moveColumns(const QModelIndex
     #      &sourceParent, int sourceColumn, int count, const QModelIndex
     #      &destinationParent, int destinationChild)
+    if not self._partThere(
+        sourceColumn, count, self.columnCount(sourceParent)):
+      return False
+    if not 0 <= destinationChild <= self.columnCount(destinationParent):
+      return False
     ritual = (
         'ritual_ZN20QTransposeProxyModel11moveColumnsERK11QModelIndexiiS2_i')
     if self.uglySide.isOurs():

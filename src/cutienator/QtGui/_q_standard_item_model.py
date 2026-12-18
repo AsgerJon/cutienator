@@ -6,7 +6,10 @@ QStandardItemModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableSortRole', written by hand on 2026-12-04, and 'data',
-#  'setSortRole', written by hand on 2026-12-07 and kept by hand; see
+#  'setSortRole', written by hand on 2026-12-07, and 'insertRows',
+#  'insertColumns', 'removeRows', 'removeColumns', '__init__', 'setRowCount',
+#  'setColumnCount', 'setHorizontalHeaderItem', 'setVerticalHeaderItem',
+#  'setItem', written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1089,9 +1092,23 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setItem(int row, int column, QStandardItem
     #      *item)
+    rows, columns = self.rowCount(), self.columnCount()
+    self._cellsFor(rows, row + 1 - rows, max(columns, column + 1), 8,
+                   'QStandardItemModel::setItem')
+    self._cellsFor(columns, column + 1 - columns, max(rows, row + 1), 8,
+                   'QStandardItemModel::setItem')
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel7setItemEiiP13QStandardItem',
         row, column, self._addressOf(item),
@@ -1115,8 +1132,22 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setItem(int row, QStandardItem *item)
+    rows, columns = self.rowCount(), self.columnCount()
+    self._cellsFor(rows, row + 1 - rows, max(columns, 1), 8,
+                   'QStandardItemModel::setItem')
+    self._cellsFor(columns, 1 - columns, max(rows, row + 1), 8,
+                   'QStandardItemModel::setItem')
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel7setItemEiP13QStandardItem',
         row, self._addressOf(item),
@@ -1145,9 +1176,21 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setHorizontalHeaderItem(int column,
     #      QStandardItem *item)
+    self._cellsFor(self.columnCount(), column + 1 - self.columnCount(),
+                   self.rowCount(), 8,
+                   'QStandardItemModel::setHorizontalHeaderItem')
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel23setHorizontalHeaderItemEiP13QStanda'
         'rdItem',
@@ -1177,9 +1220,21 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setVerticalHeaderItem(int row, QStandardItem
     #      *item)
+    self._cellsFor(self.rowCount(), row + 1 - self.rowCount(),
+                   self.columnCount(), 8,
+                   'QStandardItemModel::setVerticalHeaderItem')
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel21setVerticalHeaderItemEiP13QStandard'
         'Item',
@@ -1249,8 +1304,19 @@ class QStandardItemModel(QAbstractItemModel):
 
     rows : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setRowCount(int rows)
+    self._cellsFor(self.rowCount(), rows - self.rowCount(),
+                   self.columnCount(), 8, 'QStandardItemModel::setRowCount')
     self.uglySide.call('ritual_ZN18QStandardItemModel11setRowCountEi', rows)
 
   @overload(int)
@@ -1266,8 +1332,19 @@ class QStandardItemModel(QAbstractItemModel):
 
     columns : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setColumnCount(int columns)
+    self._cellsFor(self.columnCount(), columns - self.columnCount(),
+                   self.rowCount(), 8, 'QStandardItemModel::setColumnCount')
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel14setColumnCountEi', columns,
     )
@@ -1412,9 +1489,27 @@ class QStandardItemModel(QAbstractItemModel):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      'rows' or 'columns' is below 0.
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  QStandardItemModel::QStandardItemModel(int rows, int columns, QObject
     #      *parent)
+    if rows < 0 or columns < 0:
+      #  Qt makes lists of as many headers without a look.
+      infoSpec = "A QStandardItemModel has no %d rows and %d columns."
+      raise ValueError(infoSpec % (rows, columns))
+    self._cellsFor(0, rows, columns, 8,
+                   'QStandardItemModel::QStandardItemModel')
     self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStandardItemModelC1EiiP7QObject',
         rows, columns, self._addressOf(parent),
@@ -1526,9 +1621,22 @@ class QStandardItemModel(QAbstractItemModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QStandardItemModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.rowCount(*inside), count,
+                   self.columnCount(*inside), 8,
+                   'QStandardItemModel::insertRows')
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -1566,9 +1674,22 @@ class QStandardItemModel(QAbstractItemModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QStandardItemModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.columnCount(*inside), count,
+                   self.rowCount(*inside), 8,
+                   'QStandardItemModel::insertColumns')
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -1609,6 +1730,9 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  bool QStandardItemModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(row, count, self.rowCount(*inside)):
+      return False
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
@@ -1649,6 +1773,9 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  bool QStandardItemModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(column, count, self.columnCount(*inside)):
+      return False
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()

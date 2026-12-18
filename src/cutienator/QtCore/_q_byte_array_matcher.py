@@ -4,9 +4,9 @@ QByteArrayMatcher binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-15, and '__init__', written by hand
+#  on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -327,6 +327,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    #  The C++ object has the address of the bytes alone, so what they are
+    #  in lives as long as this one.
+    self.__kept_bytes__ = (other,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

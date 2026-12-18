@@ -1,7 +1,9 @@
 {
   "about": [
     "Written by hand: what every list, set and map of Qt does by its",
-    "QMetaSequence or QMetaAssociation. See cute_containers.cpp."
+    "QMetaSequence or QMetaAssociation; and whether the system has room",
+    "for as many bytes as a function of Qt asks for. See",
+    "cute_containers.cpp."
   ],
   "sigils": {
     "ritual_cute_sequence_insert": [
@@ -18,6 +20,7 @@
     ],
     "ritual_cute_association_next_text": [
       "text", "address", "address", "bool"
-    ]
+    ],
+    "ritual_cute_room": ["bool", "long long"]
   }
 }

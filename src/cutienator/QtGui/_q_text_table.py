@@ -6,7 +6,9 @@ QTextTable binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtexttable.h, Qt 6.12.0. Changes made here are lost, save 'cellAt',
 #  written by hand on 2026-12-17, and 'cellAt', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'removeRows', 'removeColumns', 'splitCell', 'resize',
+#  'insertRows', 'insertColumns', 'appendRows', 'appendColumns', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -429,7 +431,10 @@ class QTextTable(QTextFrame):
   @overload(int, int)
   def resize(self, rows: int, cols: int) -> None:
     """
-    Calls Qt's 'void QTextTable::resize(int rows, int cols)'.
+    Calls Qt's 'void QTextTable::resize(int rows, int cols)'. To no columns
+    it removes the table, as 'removeColumns' of all of them does, and does
+    nothing more: Qt went on to the rows of the table it had removed, and
+    ended the program.
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttable.html#resize
 
@@ -441,8 +446,26 @@ class QTextTable(QTextFrame):
 
     cols : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::resize(int rows, int cols)
+    if cols == 0 and self.columns() > 0:
+      #  Qt's 'removeColumns' takes the table away with its last column, and
+      #  Qt then went on to the rows of the table it had removed.
+      self.removeColumns(0, self.columns())
+      return
+    self._cellsFor(self.rows(), rows - self.rows(),
+                   max(cols, self.columns()), 64, 'QTextTable::resize')
+    self._cellsFor(self.columns(), cols - self.columns(), max(rows, 0), 64,
+                   'QTextTable::resize')
     self.uglySide.call('ritual_ZN10QTextTable6resizeEii', rows, cols)
 
   @overload(int, int)
@@ -460,8 +483,19 @@ class QTextTable(QTextFrame):
 
     num : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::insertRows(int pos, int num)
+    self._cellsFor(self.rows(), num, self.columns(), 64,
+                   'QTextTable::insertRows')
     self.uglySide.call('ritual_ZN10QTextTable10insertRowsEii', pos, num)
 
   @overload(int, int)
@@ -479,8 +513,19 @@ class QTextTable(QTextFrame):
 
     num : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::insertColumns(int pos, int num)
+    self._cellsFor(self.columns(), num, self.rows(), 64,
+                   'QTextTable::insertColumns')
     self.uglySide.call('ritual_ZN10QTextTable13insertColumnsEii', pos, num)
 
   @overload(int)
@@ -495,8 +540,19 @@ class QTextTable(QTextFrame):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::appendRows(int count)
+    self._cellsFor(self.rows(), count, self.columns(), 64,
+                   'QTextTable::appendRows')
     self.uglySide.call('ritual_ZN10QTextTable10appendRowsEi', count)
 
   @overload(int)
@@ -511,8 +567,19 @@ class QTextTable(QTextFrame):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::appendColumns(int count)
+    self._cellsFor(self.columns(), count, self.rows(), 64,
+                   'QTextTable::appendColumns')
     self.uglySide.call('ritual_ZN10QTextTable13appendColumnsEi', count)
 
   @overload(int, int)
@@ -532,6 +599,11 @@ class QTextTable(QTextFrame):
       Passed on as it is.
     """
     #  void QTextTable::removeRows(int pos, int num)
+    rows = self.rows()
+    if 0 < num and 0 <= pos < rows and rows - pos < num:
+      #  Qt does the same by 'pos + num', which overflows an int where 'num'
+      #  is large, and then removes past the last row.
+      num = rows - pos
     self.uglySide.call('ritual_ZN10QTextTable10removeRowsEii', pos, num)
 
   @overload(int, int)
@@ -549,8 +621,20 @@ class QTextTable(QTextFrame):
 
     num : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'num' is more than there are columns.
     """
     #  void QTextTable::removeColumns(int pos, int num)
+    columns = self.columns()
+    if 0 < num and 0 <= pos < columns and columns < num:
+      #  Qt takes the last 'num' columns where there are not 'num' from
+      #  'pos' on, and reads before the first where there are not so many.
+      infoSpec = "This QTextTable has %d columns, and not %d to remove."
+      raise IndexError(infoSpec % (columns, num))
     self.uglySide.call('ritual_ZN10QTextTable13removeColumnsEii', pos, num)
 
   @overload(int, int, int, int)
@@ -636,8 +720,18 @@ class QTextTable(QTextFrame):
 
     numCols : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'numRows' or 'numCols' is below 1.
     """
     #  void QTextTable::splitCell(int row, int col, int numRows, int numCols)
+    if numRows < 1 or numCols < 1:
+      #  Qt reads its rows from 'numRows' on without a look.
+      infoSpec = "A cell is split into at least 1 row and 1 column."
+      raise ValueError('%s Not %d by %d.' % (infoSpec, numRows, numCols))
     self.uglySide.call(
         'ritual_ZN10QTextTable9splitCellEiiii', row, col, numRows, numCols,
     )

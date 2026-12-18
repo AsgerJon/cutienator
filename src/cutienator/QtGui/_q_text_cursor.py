@@ -4,7 +4,9 @@ QTextCursor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost, save
+#  'insertTable', written by hand on 2026-12-18 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1457,9 +1459,19 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     Optional[QTextTable]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  QTextTable *QTextCursor::insertTable(int rows, int cols, const
     #      QTextTableFormat &format)
+    self._cellsFor(0, rows, cols, 64, 'QTextCursor::insertTable')
     address = self.uglySide.call(
         'ritual_ZN11QTextCursor11insertTableEiiRK16QTextTableFormat',
         rows, cols, self._valueOf(format),
@@ -1489,8 +1501,18 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     Optional[QTextTable]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  QTextTable *QTextCursor::insertTable(int rows, int cols)
+    self._cellsFor(0, rows, cols, 64, 'QTextCursor::insertTable')
     address = self.uglySide.call(
         'ritual_ZN11QTextCursor11insertTableEii', rows, cols,
     )

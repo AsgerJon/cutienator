@@ -5,8 +5,10 @@ QStandardItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', 'setData', written by hand on 2026-12-07, and 'clone', written
-#  by hand on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'data', 'setData', written by hand on 2026-12-07, and 'clone', written by
+#  hand on 2026-12-14, and 'setChild', 'setRowCount', 'setColumnCount',
+#  'insertRows', 'insertColumns', 'removeRows', 'removeColumns', written by
+#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1250,8 +1252,19 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
 
     rows : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setRowCount(int rows)
+    self._cellsFor(self.rowCount(), rows - self.rowCount(),
+                   self.columnCount(), 8, 'QStandardItem::setRowCount')
     self.uglySide.call('ritual_ZN13QStandardItem11setRowCountEi', rows)
 
   @overload(int)
@@ -1266,8 +1279,19 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
 
     columns : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setColumnCount(int columns)
+    self._cellsFor(self.columnCount(), columns - self.columnCount(),
+                   self.rowCount(), 8, 'QStandardItem::setColumnCount')
     self.uglySide.call('ritual_ZN13QStandardItem14setColumnCountEi', columns)
 
   @overload(int, int, THIS)
@@ -1296,8 +1320,22 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setChild(int row, int column, QStandardItem *item)
+    rows, columns = self.rowCount(), self.columnCount()
+    self._cellsFor(rows, row + 1 - rows, max(columns, column + 1), 8,
+                   'QStandardItem::setChild')
+    self._cellsFor(columns, column + 1 - columns, max(rows, row + 1), 8,
+                   'QStandardItem::setChild')
     self.uglySide.call(
         'ritual_ZN13QStandardItem8setChildEiiPS_',
         row, column, self._addressOf(item),
@@ -1320,8 +1358,22 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setChild(int row, QStandardItem *item)
+    rows, columns = self.rowCount(), self.columnCount()
+    self._cellsFor(rows, row + 1 - rows, max(columns, 1), 8,
+                   'QStandardItem::setChild')
+    self._cellsFor(columns, 1 - columns, max(rows, row + 1), 8,
+                   'QStandardItem::setChild')
     self.uglySide.call(
         'ritual_ZN13QStandardItem8setChildEiPS_', row, self._addressOf(item),
     )
@@ -1645,8 +1697,19 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::insertRows(int row, int count)
+    self._cellsFor(self.rowCount(), count, self.columnCount(), 8,
+                   'QStandardItem::insertRows')
     self.uglySide.call('ritual_ZN13QStandardItem10insertRowsEii', row, count)
 
   @overload(int, int)
@@ -1664,8 +1727,19 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::insertColumns(int column, int count)
+    self._cellsFor(self.columnCount(), count, self.rowCount(), 8,
+                   'QStandardItem::insertColumns')
     self.uglySide.call(
         'ritual_ZN13QStandardItem13insertColumnsEii', column, count,
     )
@@ -1719,6 +1793,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardItem::removeRows(int row, int count)
+    if not self._partThere(row, count, self.rowCount()):
+      return
     self.uglySide.call('ritual_ZN13QStandardItem10removeRowsEii', row, count)
 
   @overload(int, int)
@@ -1738,6 +1814,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardItem::removeColumns(int column, int count)
+    if not self._partThere(column, count, self.columnCount()):
+      return
     self.uglySide.call(
         'ritual_ZN13QStandardItem13removeColumnsEii', column, count,
     )

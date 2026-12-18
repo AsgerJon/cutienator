@@ -5,7 +5,8 @@ QStringListModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstringlistmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', written by hand on 2026-12-07 and kept by hand; see
+#  'data', written by hand on 2026-12-07, and 'insertRows', 'removeRows',
+#  'moveRows', written by hand on 2026-12-18, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -655,9 +656,22 @@ class QStringListModel(QAbstractListModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QStringListModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.rowCount(*inside), count,
+                   self.columnCount(*inside), 8,
+                   'QStringListModel::insertRows')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -697,6 +711,9 @@ class QStringListModel(QAbstractListModel):
     """
     #  bool QStringListModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(row, count, self.rowCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -745,6 +762,11 @@ class QStringListModel(QAbstractListModel):
     #  bool QStringListModel::moveRows(const QModelIndex &sourceParent, int
     #      sourceRow, int count, const QModelIndex &destinationParent, int
     #      destinationChild)
+    if not self._partThere(
+        sourceRow, count, self.rowCount(sourceParent)):
+      return False
+    if not 0 <= destinationChild <= self.rowCount(destinationParent):
+      return False
     ritual = 'ritual_ZN16QStringListModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():
       ritual = (

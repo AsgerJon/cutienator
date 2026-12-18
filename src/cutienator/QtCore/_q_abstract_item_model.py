@@ -11,8 +11,10 @@ QAbstractItemModel binding of the Qt C++
 #  'columnsRemoved', 'modelAboutToBeReset', 'modelReset',
 #  'rowsAboutToBeMoved', 'rowsMoved', 'columnsAboutToBeMoved',
 #  'columnsMoved', written by hand on 2026-12-17, and 'index', 'rowCount',
-#  'columnCount', 'data', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'columnCount', 'data', written by hand on 2026-12-17, and 'insertRows',
+#  'insertColumns', 'removeRows', 'removeColumns', 'removeRow',
+#  'removeColumn', 'moveRows', 'moveColumns', written by hand on 2026-12-18,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1933,9 +1935,22 @@ class QAbstractItemModel(QObject):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QAbstractItemModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.rowCount(*inside), count,
+                   self.columnCount(*inside), 8,
+                   'QAbstractItemModel::insertRows')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -1973,9 +1988,22 @@ class QAbstractItemModel(QObject):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than Qt counts in an int.
+
+    MemoryError
+      The system has no room for so many cells: C++ would end the program.
     """
     #  bool QAbstractItemModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    self._cellsFor(self.columnCount(*inside), count,
+                   self.rowCount(*inside), 8,
+                   'QAbstractItemModel::insertColumns')
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2016,6 +2044,9 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(row, count, self.rowCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2056,6 +2087,9 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(column, count, self.columnCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2105,6 +2139,11 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::moveRows(const QModelIndex &sourceParent, int
     #      sourceRow, int count, const QModelIndex &destinationParent, int
     #      destinationChild)
+    if not self._partThere(
+        sourceRow, count, self.rowCount(sourceParent)):
+      return False
+    if not 0 <= destinationChild <= self.rowCount(destinationParent):
+      return False
     ritual = 'ritual_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():
       ritual = (
@@ -2155,6 +2194,11 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::moveColumns(const QModelIndex &sourceParent,
     #      int sourceColumn, int count, const QModelIndex &destinationParent,
     #      int destinationChild)
+    if not self._partThere(
+        sourceColumn, count, self.columnCount(sourceParent)):
+      return False
+    if not 0 <= destinationChild <= self.columnCount(destinationParent):
+      return False
     ritual = (
         'ritual_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i')
     if self.uglySide.isOurs():
@@ -2260,6 +2304,9 @@ class QAbstractItemModel(QObject):
       passed on.
     """
     #  bool QAbstractItemModel::removeRow(int row, const QModelIndex &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(row, 1, self.rowCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2295,6 +2342,9 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::removeColumn(int column, const QModelIndex
     #      &parent)
+    inside = () if parent is None else (parent,)
+    if not self._partThere(column, 1, self.columnCount(*inside)):
+      return False
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()

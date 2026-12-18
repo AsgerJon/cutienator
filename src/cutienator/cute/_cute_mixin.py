@@ -388,6 +388,206 @@ class CuteMixin(BaseObject):
       raise IndexError(
           infoSpec % (type(self).__name__, size, count, place))
 
+  @staticmethod
+  def _roomFor(count: int, each: int, function: str) -> int:
+    """
+    Gives a count of things Qt makes room for, where the system has room for
+    so many: for a function of Qt that asks for memory and ends the program
+    where there is none, as 'QString::resize'. Room for more than a
+    megabyte is asked for first, and given back at once: as much as Qt may
+    ask for, the next power of two, which it takes where a list grows
+    ('qCalculateGrowingBlockSize'). Qt asks for less so often that a check
+    of each would cost more than it finds. A count of 0 or less asks for
+    nothing.
+
+    Parameters
+    ----------
+
+    count : int
+      How many.
+
+    each : int
+      How many bytes Qt takes for one of them.
+
+    function : str
+      The function of Qt, as 'QString::resize', for the words of the error.
+
+    Returns
+    -------
+
+    int
+      The count, as it was given.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for so many.
+    """
+    need = count * each
+    if need <= 2 ** 20:
+      return count
+    #  With the 16 bytes or so of the header Qt puts in front.
+    asked = 1 << (need + 32 - 1).bit_length()
+    if asked < 2 ** 63 and Rituals.callFrom(
+        'QtCore', 'ritual_cute_room', asked):
+      return count
+    infoSpec = """Qt's '%s' asks for room for %d bytes, and the system
+    has not so many: C++ would end the program there."""
+    raise MemoryError(' '.join((infoSpec % (function, need)).split()))
+
+  @staticmethod
+  def _digitsFor(precision: int, function: str) -> int:
+    """
+    Gives a number of digits Qt is to write a number with a fraction in,
+    where Qt can count them and the system has room for them. Qt counts
+    them in an int, adding as many as the whole part has, up to 309, and
+    one in the form 'e', and the library it writes with ends the program
+    where that overflows; four bytes of room are asked for each digit, for
+    the digits and the text Qt makes of them (see '_roomFor').
+
+    Parameters
+    ----------
+
+    precision : int
+      The number of digits, as Qt's function takes it.
+
+    function : str
+      The function of Qt, as 'QString::number', for the words of the error.
+
+    Returns
+    -------
+
+    int
+      The precision, as it was given.
+
+    Raises
+    ------
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count overflows.
+
+    MemoryError
+      The system has no room for so many digits.
+    """
+    if precision > 2 ** 31 - 1 - 400:
+      infoSpec = """Qt's '%s' counts the %d digits of the precision in an
+      int, with those of the whole part, and that overflows: C++ would end
+      the program there."""
+      raise OverflowError(
+          ' '.join((infoSpec % (function, precision)).split()))
+    return CuteMixin._roomFor(precision, 4, function)
+
+  @staticmethod
+  def _cellsFor(
+      size: int,
+      count: int,
+      other: int,
+      each: int,
+      function: str,
+  ) -> None:
+    """
+    Looks whether there may be as many more rows, or columns, as a count
+    says, before a function of Qt that makes them: a model of Qt or a text
+    table counts its cells in an int, and asks for room for them, without a
+    look at either. A count of 0 or less makes none.
+
+    Parameters
+    ----------
+
+    size : int
+      How many rows there are, or columns.
+
+    count : int
+      How many more there are to be.
+
+    other : int
+      How many columns each row has, or rows each column; a row has at
+      least one cell.
+
+    each : int
+      How many bytes Qt takes for a cell, at least.
+
+    function : str
+      The function of Qt, as 'QStandardItemModel::insertRows', for the
+      words of the error.
+
+    Raises
+    ------
+
+    OverflowError
+      There would be more cells than an int holds.
+
+    MemoryError
+      The system has no room for so many: C++ would end the program.
+    """
+    if count <= 0:
+      return
+    other = max(other, 1)
+    if (max(size, 0) + count) * other > 2 ** 31 - 1:
+      infoSpec = """Qt's '%s' counts the cells in an int, and %d more rows
+      or columns of %d cells are more than an int holds."""
+      raise OverflowError(
+          ' '.join((infoSpec % (function, count, other)).split()))
+    CuteMixin._roomFor(count * other, each, function)
+
+  @staticmethod
+  def _partThere(first: int, count: int, size: int) -> bool:
+    """
+    Whether there are as many rows, or columns, as a count says, from a
+    place on, and at least one: Qt's own look before 'removeRows' and its
+    like, done without its 'first + count', which overflows an int where
+    'first' or 'count' is large, and so passes, and C++ ends the program.
+
+    Parameters
+    ----------
+
+    first : int
+      The first place.
+
+    count : int
+      How many.
+
+    size : int
+      How many there are.
+    """
+    return 1 <= count and 0 <= first and first + count <= size
+
+  @staticmethod
+  def _baseOf(base: int, function: str) -> int:
+    """
+    Gives a base a function of Qt writes a whole number in, where it is one
+    from 2 to 36, as Qt asks: Qt's functions do not look, and with 0 or 1
+    their writing of the digits ends the program, with 37 and more it reads
+    past its letters.
+
+    Parameters
+    ----------
+
+    base : int
+      The base.
+
+    function : str
+      The function of Qt, as 'QString::number', for the words of the error.
+
+    Returns
+    -------
+
+    int
+      The base, as it was given.
+
+    Raises
+    ------
+
+    ValueError
+      The base is not one from 2 to 36.
+    """
+    if 2 <= base <= 36:
+      return base
+    infoSpec = """Qt's '%s' writes a whole number in a base from 2 to 36,
+    not %d."""
+    raise ValueError(' '.join((infoSpec % (function, base)).split()))
+
   def _callFilled(self, owner: type, name: str, *args) -> Any:
     """
     Calls an abstract method of Qt for its shorter form, the one that

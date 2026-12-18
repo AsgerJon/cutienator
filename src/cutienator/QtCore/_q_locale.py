@@ -11,8 +11,9 @@ QLocale binding of the Qt C++
 #  taking an int again on 2026-12-16), and 'toCurrencyString', written by
 #  hand on 2026-12-16, and '__eq__', '__ne__', '__doc__', written by hand on
 #  2026-12-13, and 'Territory', written by hand on 2026-12-17, and
-#  'DefaultTwoDigitBaseYear', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'DefaultTwoDigitBaseYear', written by hand on 2026-12-17, and 'toString',
+#  written by hand on 2026-12-18, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2186,11 +2187,16 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     OverflowError
       The number is below -2 ** 63 or above 2 ** 64 - 1, which no form of Qt
       holds.
+
+    MemoryError
+      The system has no room for what Qt asks for here: C++ would end the
+      program.
     """
     #  QString QLocale::toString(qlonglong number, int fieldWidth, char32_t
     #      fillChar) const
     #  QString QLocale::toString(qulonglong number, int fieldWidth, char32_t
     #      fillChar) const
+    self._roomFor(abs(fieldWidth), 2, 'QLocale::toString')
     from ..cute import CuteNumber
     ritual = CuteNumber.chooseForm(number, {
         'qlonglong': 'ritual_ZNK7QLocale8toStringExiDi',
@@ -2233,8 +2239,20 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    OverflowError
+      'precision' is so near the largest int that Qt's count of the digits
+      overflows.
+
+    MemoryError
+      The system has no room for so many digits: C++ would end the
+      program.
     """
     #  QString QLocale::toString(double f, char format, int precision) const
+    self._digitsFor(precision, 'QLocale::toString')
     if len(format) != 1:
       raise ValueError("'format' takes a 'str' of one letter.")
     return self.uglySide.call(

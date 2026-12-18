@@ -4,7 +4,9 @@ QLatin1StringMatcher binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlatin1stringmatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlatin1stringmatcher.h, Qt 6.12.0. Changes made here are lost, save
+#  'indexIn', '__init__', 'setPattern', 'pattern', written by hand on
+#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -108,14 +110,17 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     -------
 
     QLatin1String
-      A new cute QLatin1String around the copy Qt gave back. Python owns it.
+      A new cute QLatin1String around the view Qt gave back, of the letters
+      this matcher holds: it holds the matcher.
     """
     #  QLatin1StringView QLatin1StringMatcher::pattern() const
     address = self.uglySide.call(
         'ritual_ZNK20QLatin1StringMatcher7patternEv',
     )
     from . import QLatin1String
-    return QLatin1String._cuteOwning(address)
+    view = QLatin1String._cuteOwning(address)
+    view.__kept_bytes__ = (self,)
+    return view
 
   def caseSensitivity(self) -> Qt.CaseSensitivity:
     """
@@ -159,6 +164,11 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QLatin1StringMatcher::indexIn(QLatin1StringView haystack,
     #      qsizetype from) const
+    if from_ < 0:
+      #  Qt counts a place below 0 from the end, as 'QString::indexOf', and
+      #  reads before the text where it is still below 0: there it starts
+      #  from the first letter, as 'QString::indexOf' does.
+      from_ = max(from_ + haystack.size(), 0)
     return self.uglySide.call(
         'ritual_ZNK20QLatin1StringMatcher7indexInE13QLatin1Stringx',
         self._valueOf(haystack), from_,
@@ -184,6 +194,11 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QLatin1StringMatcher::indexIn(QStringView haystack,
     #      qsizetype from) const
+    if from_ < 0:
+      #  Qt counts a place below 0 from the end, as 'QString::indexOf', and
+      #  reads before the text where it is still below 0: there it starts
+      #  from the first letter, as 'QString::indexOf' does.
+      from_ = max(from_ + len(haystack.encode('utf-16-le')) // 2, 0)
     return self.uglySide.call(
         'ritual_ZNK20QLatin1StringMatcher7indexInE11QStringViewx',
         haystack, from_,
@@ -214,6 +229,8 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QLatin1StringMatcher10setPatternE13QLatin1String',
         self._valueOf(pattern),
     )
+    #  The C++ object has the address of the letters alone.
+    self.__kept_bytes__ = (pattern,)
 
   @overload(Qt.CaseSensitivity)
   def setCaseSensitivity(self, cs: Qt.CaseSensitivity) -> None:
@@ -311,6 +328,9 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         self._valueOf(pattern), cs.value,
     ))
     self._getUglySide()
+    #  The C++ object has the address of the letters alone, so what they are
+    #  in lives as long as this one.
+    self.__kept_bytes__ = (pattern,)
 
   @overload(THIS)
   def __init__(self, other: QLatin1StringMatcher) -> None:
@@ -336,6 +356,9 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    #  The C++ object has the address of the letters alone, so what they are
+    #  in lives as long as this one.
+    self.__kept_bytes__ = (other,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

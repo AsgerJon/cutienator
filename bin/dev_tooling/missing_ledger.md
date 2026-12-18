@@ -116,7 +116,7 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P180 | fault | A function taking memory and a length reads as far as the length says, past the memory a program handed it | some 2200 (1 tried, 'QCborValue.fromCbor') | by hand; see the entry |
+| P180 | fault | A function taking memory and a length reads as far as the length says, past the memory a program handed it | some 2200 (7 tried, 'QCborValue.fromCbor') | by hand; see the entry |
 | P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
@@ -147,7 +147,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 00:34 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 02:34 on
+2026-12-18
+P181 and P182 found and struck, places and counts Qt reads without a look
+in QtCore and QtGui, and three matchers; P180 grown; at about 00:34 on
 2026-12-18
 P156 struck, the places of the containers of CBOR and JSON; P180 new; at
 about 23:17 on
@@ -1155,11 +1158,62 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P181. Found and struck 2026-12-18, by hand, older: functions of QtCore and
+  QtGui that take a number Qt reads as a place or a count without a look. A
+  table tried each function of the 1027 whose number is named as a place or a
+  count (as 'i', 'index', 'row', 'count', 'size', 'width') and has no look in
+  Python: 941 of them, the other 86 being of classes that open files,
+  processes, threads, the clipboard or the screen; 621 of the 941 were
+  reached. Each number was given as 0, -1, the size, one past it, the largest
+  int (2 ** 40 for a 'qsizetype') and as far below, each in a program of its
+  own under a cap of 3 GB of memory: of 11586 calls, 100 functions ended the
+  program. Four kinds. A count Qt asks for room for ('resize', 'reserve',
+  'fill', 'insert' far past the end, 'repeated', 'leftJustified', the field
+  width of 'arg', the precision of 'number', 'QIODevice.read(maxlen)',
+  'QBitArray(n)') ended it with an abort where the system had not so much:
+  the system is asked first now, for as much as Qt may ask for, and
+  MemoryError raised. A precision near the largest int ended it on a machine
+  with room, as Qt counts its digits in an int and the library it writes with
+  stops where that overflows: OverflowError. A base of 0 or 1 in
+  'QString.number', 'setNum' and those of QByteArray divided by 0: refused
+  now with ValueError, as one above 36, which read past Qt's digits. Places
+  read without a look: 'QImage.color(i)' (any place of a picture with no
+  table of colors), 'row' and 'column' of a QMatrix4x4 and '(row, column)',
+  'elementAt' and 'setElementPositionAt' of a QPainterPath (which wrote
+  outside it): they raise IndexError; 'QVersionNumber.segmentAt' below 0
+  gives 0, as Qt for one past the last; 'QLatin1StringMatcher.indexIn' far
+  below 0 starts from the first letter, as 'QString::indexOf'; a proxy sorts
+  by no column below -1. The rows and columns of a model and the cells of a
+  text table, which Qt counts in an int: 'removeRows(2 ** 31 - 1, 1)'
+  overflowed Qt's own look and passed it, 'insertRows(0, 2 ** 31 - 1)',
+  'setItem(2 ** 31 - 1, 0)', 'QStandardItemModel(-1, 2)' and 'splitCell' with
+  -1 ended the program; the look is done in Python now (Qt's own False), more
+  cells than an int holds raise OverflowError, rows below 0 ValueError.
+  'removeColumns(1, 5)' of a table of 2 columns read before its first:
+  IndexError. 'resize(1, 0)' of a text table removed it and went on to its
+  rows: it removes the table and does no more. 'setNumColumns' of a QTextLine
+  after its layout ended read what was gone: RuntimeError, as 'setLineWidth'
+  warns in Qt. After: of the 100, 10 end the program still: 6 take memory
+  with a length (P180), 2 are QList's helpers '_erase' and '_read' no program
+  calls, 1 is Qt's own (a drop of foreign data: 'dropMimeData' and
+  'decodeData' read a count from it and ask for room for that many; a program
+  of C++ ends the same way, 3 of 3 times), and 1 is a long loop as asked
+  ('movePosition' 2 ** 31 - 1 times). 1990 such functions of the other
+  packages are not tried yet, 586 of them of QtWidgets.
+- P182. Found and struck 2026-12-18, by hand, older: a QLatin1StringMatcher
+  keeps the address of the letters of its pattern alone, and read them after
+  Python had let go of them: 'QLatin1StringMatcher(QLatin1String(text))'
+  found nothing where the text was, 3 of 3 ways (made with it, given it by
+  'setPattern', a copy of one), and so did a matcher made of what 'pattern()'
+  gives once the first was gone, and a copy of a QByteArrayMatcher made of a
+  view. Each holds what it reads now.
 - P180. Found 2026-12-18, open, older: a function taking memory and a length,
   'QCborValue.fromCbor(data, len)', hands Qt the start of the memory and the
   length as given: with 3 bytes and a length of 4000, Qt read 4000 bytes,
   past what the program handed it, and gave an answer. The length is not
-  compared with the size of the memory. Only this one was tried. By a rough
+  compared with the size of the memory. The table of P181 found 6 more that
+  end the program: 'QString.fromUtf16', 'fromUcs4' and 'fromWCharArray', two
+  forms of 'QByteArray.replace' and 'QRegion.setRects'. By a rough
   count of the class files (memory taken with a number whose name speaks of a
   length, a size or a count), 2222 functions take memory that way: 2071
   functions of OpenGL in QtOpenGL, 114 in QtGui, 23 in QtCore and 14 in six
@@ -2648,6 +2702,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 02:34: P181 and P182, by hand: 'CuteMixin' has '_roomFor',
+  '_digitsFor', '_cellsFor', '_partThere' and '_baseOf'; 131 checks in 22
+  class files of QtCore and QtGui, and the matchers hold their patterns;
+  QtCore's 'cute_containers.cpp' has 'ritual_cute_room'. Summon of QtCore:
+  OK, 1 new name, none lost. One new test file, 24 tests, of which 22 fail on
+  the code before. The whole suite: 270 of 270 test files pass (55 of them
+  skip something), in 14m54s; the five example checks exit 0.
 - 2026-12-18, 00:34: P156, by hand: the new file '_container_part.py', and
   QCborArray, QCborMap, QJsonArray, QJsonObject, QCborValueRef,
   QCborValueConstRef, QJsonValueRef and QJsonValueConstRef of QtCore, with 13

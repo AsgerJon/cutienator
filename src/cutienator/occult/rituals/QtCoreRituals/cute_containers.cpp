@@ -11,6 +11,8 @@
 #include <QtCore/qmetatype.h>
 #include <QtCore/qstring.h>
 
+#include <cstdlib>
+
 //  Puts a copy of a value into a list, in front of what stands at a place.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_sequence_insert(
@@ -83,4 +85,20 @@ QString *ritual_cute_association_next_text(
   QString *made = new QString();
   ritual_cute_association_next(meta, spot, mapped, made);
   return made;
+}
+
+//  Whether the system has room for as many bytes as 'need' says: asks for
+//  them and gives them back at once. 'CuteMixin._roomFor' asks it before a
+//  function of Qt that asks for room and ends the program where there is
+//  none, as 'QString::resize'. Written by hand on 2026-12-18.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_room(long long need) {
+  if (need < 0)
+    return false;
+  //  'volatile': a compiler may leave out a 'malloc' freed at once, and
+  //  take it to have given memory.
+  void *volatile room = std::malloc(size_t(need));
+  const bool there = room != nullptr;
+  std::free(room);
+  return there;
 }

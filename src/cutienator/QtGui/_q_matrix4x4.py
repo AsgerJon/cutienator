@@ -5,8 +5,9 @@ QMatrix4x4 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qmatrix4x4.h, Qt 6.12.0. Changes made here are lost, save
-#  'normalMatrix', 'toGenericMatrix', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'normalMatrix', 'toGenericMatrix', written by hand on 2026-12-07, and
+#  'row', 'column', 'setRow', 'setColumn', '__call__', written by hand on
+#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -171,8 +172,15 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
 
     QVector4D
       A new cute QVector4D around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  QVector4D QMatrix4x4::column(int index) const
+    index = self._placeAt(index, 4)
     address = self.uglySide.call('ritual_ZNK10QMatrix4x46columnEi', index)
     from . import QVector4D
     return QVector4D._cuteOwning(address)
@@ -195,8 +203,15 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
 
     QVector4D
       A new cute QVector4D around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  QVector4D QMatrix4x4::row(int index) const
+    index = self._placeAt(index, 4)
     address = self.uglySide.call('ritual_ZNK10QMatrix4x43rowEi', index)
     from . import QVector4D
     return QVector4D._cuteOwning(address)
@@ -570,8 +585,15 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     value : QVector4D
       Passed on as a value: Qt reads the C++ QVector4D, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  void QMatrix4x4::setColumn(int index, const QVector4D &value)
+    index = self._placeAt(index, 4)
     self.uglySide.call(
         'ritual_ZN10QMatrix4x49setColumnEiRK9QVector4D',
         index, self._valueOf(value),
@@ -593,8 +615,15 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     value : QVector4D
       Passed on as a value: Qt reads the C++ QVector4D, which stays Python's
       own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  void QMatrix4x4::setRow(int index, const QVector4D &value)
+    index = self._placeAt(index, 4)
     self.uglySide.call(
         'ritual_ZN10QMatrix4x46setRowEiRK9QVector4D',
         index, self._valueOf(value),
@@ -644,8 +673,16 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
 
     column : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, where C++ reads memory that is not its own.
     """
     #  const float &QMatrix4x4::operator()(int row, int column) const
+    row = self._placeAt(row, 4)
+    column = self._placeAt(column, 4)
     return self.uglySide.call('ritual_ZNK10QMatrix4x4clEii', row, column)
 
   @overload(THIS)
